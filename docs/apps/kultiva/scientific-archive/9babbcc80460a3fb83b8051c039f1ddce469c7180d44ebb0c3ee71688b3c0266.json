@@ -1,0 +1,1814 @@
+{
+  "source": {
+    "pmcid": "PMC13806419",
+    "doi": "10.3390/molecules31224211",
+    "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+    "authors": [
+      "Jianmei Li",
+      "Xiang Chen",
+      "Peng Peng",
+      "Haiyu Li",
+      "Qing Zuo",
+      "Zongyang Zhao",
+      "Yong Tang",
+      "Weiwei Liu",
+      "Qi Sun"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+    "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+    "reportSha256": "877639feb499daac491f1f9f408ecd90c534c9590ba40e12dab166347ba29bd5",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3390/molecules31224211:01b7ad2d0a08879de474db4fd862de9fc6fb1de108e8aadbd311465e2b4118d1",
+      "text": "Before use, each tip was connected to a 10 mL disposable syringe through an adapter and conditioned with 0.1 mL of methanol followed by 0.1 mL of ultrapure water. The sample solution (10 mL) was then pushed through the monolith at ca. 1 mL/min, and the effluent was discarded. The analytes were eluted with 80 μL of acetone, which was passed slowly through the bed and collected together with the residual solvent expelled with air. The eluate was evaporated to dryness under a gentle nitrogen stream at 50 °C, and the residue was reconstituted in 100 μL of mobile phase and filtered through a 0.22 μm hydrophilic PTFE membrane before analysis. For reuse, the tip was regenerated with 1 mL of acetone and 1 mL of methanol, followed by 1 mL of water before the next extraction.",
+      "textSha256": "01b7ad2d0a08879de474db4fd862de9fc6fb1de108e8aadbd311465e2b4118d1",
+      "section": "3.4. PT-μSPE Procedure",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:02d2bf651672405a65827dd5a7a0e55edb5664791830e102d5bd5563e628ad58",
+      "text": "The reusability of a single tip was evaluated over eight consecutive extraction–elution cycles (Figure 6d). The extraction efficiency for AVN remained at ≥ 91% of the initial value throughout (91.5% in the eighth cycle). For STC, the efficiency remained at ≥ 90% for the first six cycles but decreased to 86.9% and 70.3% in the seventh and eighth cycles, respectively, possibly because of partial blockage of the pores by co-extracted matrix components or gradual loss of exposed MOF particles. A single tip can therefore be used for six consecutive extractions for the co-extraction of both precursors, which reduces the cost per analysis.",
+      "textSha256": "02d2bf651672405a65827dd5a7a0e55edb5664791830e102d5bd5563e628ad58",
+      "section": "2.5. Method Validation Results",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:05f69d2dd4813cada1dd11dbc583f1f7e0ad6e6c1f09b4cc3b7af11249dfbbcc",
+      "text": "The method was validated in terms of linearity, sensitivity, accuracy, precision, tip reproducibility, and reusability, using blank rice in which neither AVN nor STC was detected. Matrix-matched calibration curves were constructed by spiking blank rice before extraction at 2, 5, 10, 20, 40, 100, and 200 μg/kg (AVN) and 5, 10, 20, 40, 100, and 200 μg/kg (STC); the spiked samples were processed through the entire procedure (Section 3.3 and Section 3.4), and the peak area was plotted against the spiked concentration (least-squares linear regression; n = 3 per level). The LOD and LOQ were defined as the concentrations giving signal-to-noise ratios of 3 and 10, respectively, estimated from spiked blank samples at the lowest calibration level. Accuracy was evaluated as the recovery (%) of blank rice spiked at three levels (2, 5, and 20 μg/kg for AVN; 5, 10, and 20 μg/kg for STC), calculated as the concentration found from the matrix-matched calibration curve divided by the spiked concentration. Intra-day precision was assessed from five replicate spiked samples analysed on the same day, and inter-day precision from five replicates analysed on five different days, both expressed as RSD (%",
+      "textSha256": "05f69d2dd4813cada1dd11dbc583f1f7e0ad6e6c1f09b4cc3b7af11249dfbbcc",
+      "section": "3.7. Method Validation",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:0df13e0e884a633db590b899096171b06b4cf8478a6577f221ffe227f2215f34",
+      "text": "The storage stability (shelf-life) of the tips was not systematically evaluated in this study; the tips were used within 30 days of preparation. Unlike packed particulate sorbents, the highly cross-linked poly(EDMA) monolith is a covalently continuous solid anchored to the tip wall, and it is reconditioned with methanol and water immediately before each use (Section 3.4); drying during storage is therefore not expected to cause bed collapse or channelling. Nevertheless, the extraction performance after defined storage periods under dry and solvent-wetted conditions must be established before the tips can be recommended for routine trace analysis, and this study is planned.",
+      "textSha256": "0df13e0e884a633db590b899096171b06b4cf8478a6577f221ffe227f2215f34",
+      "section": "2.5. Method Validation Results",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "storage": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:139d570a42f8f60d677d031ba231c73cd75409307212d66837ae8cc1e4d6d2f4",
+      "text": "The proposed method was compared with four reported methods for determining AFB1 precursors in cereals (Table 3). Among HPLC-based methods, its LOD for AVN (0.52 μg/kg) is lower than that of SiO2@mPMO-IL(im)2-DSPE (0.9–1.5 μg/kg) but higher than that of Fe3O4/ZIFs-MSPE (0.08 μg/kg), and its LOD for STC (0.97 μg/kg) is comparable to those of SiO2@mPMO-IL(im)2-DSPE and IL@CTP-DSPE-HPLC-UV (0.2–2.0 μg/kg) but higher than those of MMIPs-MSPE (0.63 μg/kg) and Fe3O4/ZIFs-MSPE (0.36 μg/kg). UHPLC-MS/MS provides much lower LODs (0.01–0.03 μg/kg) but requires expensive instrumentation. The proposed method therefore offers sensitivity comparable to that of other HPLC-UV methods, while its main advantages are practical: the extraction step itself requires no dispersion, centrifugation, or magnetic separation; elution consumes only 80 μL of acetone; two structurally distinct precursors are co-extracted in a single step; and the sorbent is reusable.",
+      "textSha256": "139d570a42f8f60d677d031ba231c73cd75409307212d66837ae8cc1e4d6d2f4",
+      "section": "2.6. Real-Sample Analysis and Method Comparison",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:1a1d9646c35aa507de8027555b4d4957a8eff9290883371eb4053eb7e2f91c61",
+      "text": "Results are expressed as mean ± standard deviation (n = 3 unless otherwise stated). Differences among elution solvents and among elution volumes were evaluated separately for each analyte by one-way analysis of variance (ANOVA) followed by Tukey’s post hoc test (p < 0.05) using SPSS Statistics 24.0 (IBM, Armonk, NY, USA). In Figure 6a,b, means of the same analyte that share a common letter are not significantly different; unprimed letters (a, b) refer to AVN and primed letters (a′, b′, c′) to STC.",
+      "textSha256": "1a1d9646c35aa507de8027555b4d4957a8eff9290883371eb4053eb7e2f91c61",
+      "section": "3.8. Statistical Analysis",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:1c82cb957eceaa53b6dcbf4d109595267e986e9519e27e1f896d04b70e3eb444",
+      "text": "atrix. Equilibrium isotherms, sorption kinetics, and the storage stability of the tips were not determined. The BAGI score of 67.5 confirms the practicality of the procedure, and the BAGI and GAPI assessments show that the remaining burden arises mainly from the upstream solvent extraction and evaporation steps rather than from the PT-μSPE step; these steps, together with parallel or multichannel operation of the tips, are the main targets for further improvement. More importantly, its ability to reveal precursor formation before AFB1 accumulates has yet to be demonstrated using fungus-inoculated or naturally contaminated samples. Future work will address these aspects and extend the target panel to include further precursors and AFB1.",
+      "textSha256": "1c82cb957eceaa53b6dcbf4d109595267e986e9519e27e1f896d04b70e3eb444",
+      "section": "4. Conclusions",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "storage": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:1de947558064cb0a2b7e3b620db30f183d8ad068df1250d18de8bc26d2f9aa41",
+      "text": "urized extraction techniques, such as MEPS and d-SPE (criterion 5), and the extraction, centrifugation, and evaporation steps can be performed in batches, with up to 12 tips operated in parallel on a conventional SPE vacuum manifold (criterion 4). Medium scores were obtained for the in-house synthesis of the sorbent and for the sample throughput (2–4 samples per hour), which is limited mainly by the 12 min chromatographic run.",
+      "textSha256": "1de947558064cb0a2b7e3b620db30f183d8ad068df1250d18de8bc26d2f9aa41",
+      "section": "2.7. Practicality and Greenness Assessment",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:2b87a7d29c525272db890272cb9e361900819917f0e6a77f861e7b904cfd7602",
+      "text": "31], MIL-68(Al)@PM provides class-selective rather than molecule-specific retention; this is advantageous for the co-extraction of structurally different precursors but places compound-specific discrimination on the chromatographic separation.",
+      "textSha256": "2b87a7d29c525272db890272cb9e361900819917f0e6a77f861e7b904cfd7602",
+      "section": "2.6. Real-Sample Analysis and Method Comparison",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:387a327acf94b20bd3520a294e8e5be9b1ad3c7508065b4015fa62c8025177c3",
+      "text": "It should be emphasized that the sorbent developed here is not a molecularly imprinted polymer (MIP). In molecular imprinting, the target analyte or a structural analogue is added to the prepolymerization mixture as a template, so that complementary cavities form around it and become available after template removal. No template or analyte was added in the present work. Instead, the poly(EDMA) skeleton serves as an inert, permeable scaffold, and retention is provided by the embedded MIL-68(Al) crystals, whose terephthalate linkers, carboxylate oxygens, and μ2-OH sites can interact with the planar, oxygen-rich polyketide skeletons shared by AVN and STC through hydrogen bonding and π–π stacking. The resulting class-selective (group-selective) retention favours the co-extraction of structurally related precursors in a single step, whereas compound-specific selectivity is achieved downstream by chromatographic separation. This design avoids template synthesis, template bleeding, and template-specific optimization, at the cost of lower molecular specificity than that of an MIP.",
+      "textSha256": "387a327acf94b20bd3520a294e8e5be9b1ad3c7508065b4015fa62c8025177c3",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:3988f2ec162357d921fe649929d2e8dbe6eb9ce0e471555047501412c6cb953b",
+      "text": "Adsorption isotherms and kinetic models were not determined in this work because the monolith is formed in situ and fixed in the tip, and batch equilibrium measurements would require removing and crushing the bed, which would no longer represent the flow-through format. The working capacity of a tip can nevertheless be bounded from the available data. Each tip contains ca. 0.6 mg of MIL-68(Al) (10 mg of MOF in ca. 316 mg of prepolymerization mixture, 20 μL per tip; Section 3.2). At the highest calibration level (200 μg/kg, i.e., 200 ng of each analyte and 400 ng in total loaded from 10 mL), the matrix-matched responses remained on the linear calibration (R2 ≥ 0.9994; Figure 6c), indicating that the tip was not saturated. The dynamic working capacity is therefore at least ca. 0.34 μg of each analyte (ca. 0.7 μg in total) per mg of MIL-68(Al), which covers the entire working range of the method. Likewise, the satisfactory recoveries obtained at the loading flow rate used (Section 2.5 and Section 3.4) indicate that mass transfer was not limiting at the residence times of the PT-μSPE format. Equilibrium isotherms and sorption kinetics of the bulk material will be determined in future w",
+      "textSha256": "3988f2ec162357d921fe649929d2e8dbe6eb9ce0e471555047501412c6cb953b",
+      "section": "2.4. Optimization of Extraction Conditions",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:3b8fee1f6672dcf38908d057e3bb2ac09818504ba187b9f39c28e64e554b22ac",
+      "text": "Rice samples were ground and passed through a 60-mesh sieve. A 2.0 g portion was mixed with 10 mL of acetonitrile/water (80:20, v/v) and then vortexed for 10 min. A 5 mL aliquot of the supernatant was evaporated to near dryness under a gentle nitrogen stream at 60 °C, and the residue was reconstituted in 10 mL of water to give the sample solution (equivalent to 1.0 g of rice). For spiked samples, blank rice was spiked with standard solutions and left for 1 h before extraction.",
+      "textSha256": "3b8fee1f6672dcf38908d057e3bb2ac09818504ba187b9f39c28e64e554b22ac",
+      "section": "3.3. Sample Preparation",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:433cbe16bfb394f1cf9d2024e1415fd4a187e56ddbe4590ec73fc1aca4e47077",
+      "text": "ultichannel or 96-well tip formats, which would further raise BAGI criteria 4, 6, and 9.",
+      "textSha256": "433cbe16bfb394f1cf9d2024e1415fd4a187e56ddbe4590ec73fc1aca4e47077",
+      "section": "2.7. Practicality and Greenness Assessment",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:480119308e0cf0215f13e26d046fc9dd5596b37ce963e6853701bad30cf8fa65",
+      "text": "The contribution of MIL-68(Al) was first assessed by comparing MIL-68(Al)@PM with a MOF-free poly(EDMA) monolith prepared using the same procedure and formulation but without MIL-68(Al) (EDMA/porogen 30:70, w/w). In these and the subsequent preparation experiments, each tip was loaded with 10 mL of an aqueous standard solution containing 1 μg of each analyte (100 μg/L). Neither AVN nor STC was detected in the eluate from the MOF-free monolith, whereas MIL-68(Al)@PM prepared with 10 mg of MIL-68(Al) per batch of prepolymerization mixture yielded peak areas of 117.8 and 70.9 mAU·s for AVN and STC, respectively (Figure 1a). These results indicate that the poly(EDMA) skeleton alone has negligible affinity for either precursor under the extraction conditions, and that the embedded MIL-68(Al) provides the retention sites.",
+      "textSha256": "480119308e0cf0215f13e26d046fc9dd5596b37ce963e6853701bad30cf8fa65",
+      "section": "2.1. Role of MIL-68(Al) and Optimization of Monolith Preparation",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:4c07cadc07297b21951ff8c8dea939da6e218578d433a26446d4e44cb8717ece",
+      "text": "The MIL-68(Al) framework was built from its crystallographic structure (orthorhombic, Cmcm; a ≈ 21.2, b ≈ 36.0, c ≈ 6.8 Å). To avoid interactions between periodic images of the guest molecules, a 1 × 1 × 2 supercell was used, and one AVN or STC molecule was placed in a hexagonal channel. The Brillouin zone was sampled at the Γ point. For the adsorbed systems, atomic positions were relaxed with the lattice parameters fixed at those of the optimized framework, until the energy change was below 1 × 10−5 eV and the residual forces were below 0.02 eV/Å. Gaussian smearing with a width of 0.05 eV was used. Isolated AVN and STC molecules were optimized in a 20 × 20 × 20 Å cubic box.",
+      "textSha256": "4c07cadc07297b21951ff8c8dea939da6e218578d433a26446d4e44cb8717ece",
+      "section": "3.6. DFT Calculation",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:4ebc223b064f3afc6a68706a36a164183996c23fb8d71e836bee2924bf2f2f3a",
+      "text": "The PDOS and frontier-orbital energies were obtained from single-point calculations on the optimized structures, with energies referenced to the vacuum level; further computational details are given in the Supplementary Materials (Section S1).",
+      "textSha256": "4ebc223b064f3afc6a68706a36a164183996c23fb8d71e836bee2924bf2f2f3a",
+      "section": "3.6. DFT Calculation",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:50722ba93bd32ba9d1bbe2114ae1b210b751a58ee292ead623cedc8e944f1134",
+      "text": "The MIL-68(Al) loading (5, 10, and 15 mg) and the EDMA/porogen mass ratio (30:70, 25:75, and 20:80, w/w; 1-propanol/1,4-butanediol fixed at 7:3, w/w) were then varied in a 3 × 3 full-factorial design (Figure 1b,c; Table S1). Because the same amount of each analyte was loaded in all preparation experiments, relative changes in extraction recovery (ER) equal relative changes in peak area. At an EDMA/porogen ratio of 30:70, increasing the loading from 5 to 10 mg increased the ERs of AVN and STC by 12.9% and 8.1% (relative), respectively, which can be attributed to the larger number of accessible adsorption sites. A further increase to 15 mg brought no additional improvement, possibly because excess particles become buried within the polymer globules or aggregate rather than being exposed at the pore surfaces. At 10 and 15 mg loading, the extraction of both analytes generally decreased (or remained unchanged) as the EDMA proportion decreased. Because EDMA is the sole monomer and cross-linker, a lower EDMA content in the prepolymerization mixture typically produces larger globules and pores, and hence a smaller accessible surface area and a mechanically weaker skeleton. The only excepti",
+      "textSha256": "50722ba93bd32ba9d1bbe2114ae1b210b751a58ee292ead623cedc8e944f1134",
+      "section": "2.1. Role of MIL-68(Al) and Optimization of Monolith Preparation",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:5b34c7c403d7655d00cdd94b951763fd399bf0f6601b0f71ce4d5c1e0342014f",
+      "text": "The MIL-68(Al)@polymer monolith was prepared in pipette tips by in situ thermal polymerization (Scheme 2). A prepolymerization mixture was prepared by mixing 90 mg of EDMA (monomer and cross-linker), 147 mg of 1-propanol and 63 mg of 1,4-butanediol (porogens), and 6 mg of AIBN (initiator); 10 mg of MIL-68(Al) was then dispersed in the mixture by ultrasonication for 20 min. No template or target analyte was added; the monolith is therefore a non-imprinted sorbent. One batch of mixture (ca. 316 mg, ca. 0.34 mL) is sufficient for about 15 tips; in practice, 12 tips were filled from each batch. The outlet of each 200 μL polypropylene pipette tip was sealed with a silicone rubber cap, and 20 μL of the freshly sonicated mixture was injected into the tip, forming a bed of about 5 mm in the tapered end; each tip therefore contains ca. 0.6 mg of MIL-68(Al). The tips were kept upright and polymerized at 70 °C for 12 h, during which the MIL-68(Al) particles were physically entrapped in the poly(EDMA) skeleton. After polymerization, the seal was removed, and each monolith was washed by passing 1 mL of methanol and 1mL of ultrapure water through the bed with a syringe to remove the porogens and",
+      "textSha256": "5b34c7c403d7655d00cdd94b951763fd399bf0f6601b0f71ce4d5c1e0342014f",
+      "section": "3.2. Preparation of MIL-68(Al)@PM Pipette Tips",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:5f2f3b2a0f5d0d124346966b8cec8add5122b59350879169bbc5561b0a7f9059",
+      "text": "In terms of sorbent properties and applicability (Table 3), the sorbents reported for AVN and STC—ionic-liquid-functionalized mesoporous silica [13], Fe3O4/ZIF magnetic composites [12], magnetic molecularly imprinted polymers [31], and an ionic-liquid-impregnated covalent triazine polymer [10]—are used as dispersed particles, so that each extraction requires a phase-separation step (centrifugation or magnetic collection), and their preparation involves multistep core–shell construction, post-synthetic functionalization, or template removal. MIL-68(Al)@PM instead combines a one-step solvothermal MOF synthesis with a single in situ polymerization in the tip; it is used as a fixed flow-through bed, which eliminates the phase-separation step and sorbent losses, allows direct elution with 80 μL of acetone, and permits the same tip to be used for repeated extractions (Section 2.5). Its weaknesses are a low accessible surface area (18.8 m2/g), because most MOF micropores are occluded by the polymer (Section 2.2), and a sensitivity that is comparable to that of other HPLC-UV methods but does not reach that of the Fe3O4/ZIFs-MSPE method or UHPLC-MS/MS. Unlike the imprinted sorbent for STC [",
+      "textSha256": "5f2f3b2a0f5d0d124346966b8cec8add5122b59350879169bbc5561b0a7f9059",
+      "section": "2.6. Real-Sample Analysis and Method Comparison",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:61ffb407a73ac9d9e900fdd60b86633182ebb6d814d2a35b01f26d1112a0e224",
+      "text": "Despite this, MOF–monolith composites have rarely been applied to AFB1 precursors, and the simultaneous extraction of precursors that differ markedly in structure and polarity, such as the polyhydroxylated anthraquinone AVN and the xanthone-based STC, on a single sorbent remains challenging. In addition, most studies report extraction performance without verifying which component of a composite sorbent is responsible for retention or elucidating the underlying sorbent–analyte interactions at the molecular level, which hampers rational sorbent design.",
+      "textSha256": "61ffb407a73ac9d9e900fdd60b86633182ebb6d814d2a35b01f26d1112a0e224",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:784585e3f7af2cad14800cf5fbabac20b519be24d4b73561350388e1cab8e1ed",
+      "text": "The practicality and greenness of the procedure were assessed with the Blue Applicability Grade Index (BAGI) [32] and the Green Analytical Procedure Index (GAPI) [33] (Table 4 and Table 5). Each criterion was assigned according to the published scoring tables; where an attribute lay between two levels, the closer level was chosen, as recommended by the developers of BAGI [32], and the basis of each assignment is given in Table 4 so that the assessment can be verified. The method obtained a BAGI score of 67.5 (possible range 25–100), above the value of 60 recommended for a method to be considered practical [32]. High scores were obtained for the small amount of sample (2 g), the use of HPLC-UV instrumentation available in most laboratories, the quantitative determination of two analytes from different chemical classes, the use of an autosampler, and the single-step enrichment achieved in the tip: the 100-fold volumetric enrichment (from 10 mL of sample solution to 100 μL of final extract) is obtained entirely in the PT-μSPE step, whereas the two evaporation steps serve only for solvent exchange. With ca. 0.6 mg of MOF and 80 μL of eluent per extraction, PT-μSPE belongs to the miniat",
+      "textSha256": "784585e3f7af2cad14800cf5fbabac20b519be24d4b73561350388e1cab8e1ed",
+      "section": "2.7. Practicality and Greenness Assessment",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:7a40c22b30598ec0cca386dc9787b0f35e1f33312e408b69496874bdcc65d37c",
+      "text": "Under the selected preparation conditions, the reproducibility of monolith preparation was also evaluated. For five monoliths prepared within the same batch, the intra-batch RSDs of the AVN and STC peak areas were 1.57% and 2.38% (Figure 1d), respectively; for five independently prepared batches, the corresponding inter-batch RSDs were 3.04% and 3.47% (Figure 1e). All RSDs were below 4%, indicating good control over the in situ polymerization and reproducible fabrication of tips with consistent extraction performance.",
+      "textSha256": "7a40c22b30598ec0cca386dc9787b0f35e1f33312e408b69496874bdcc65d37c",
+      "section": "2.1. Role of MIL-68(Al) and Optimization of Monolith Preparation",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:7b61b12022062c56f19ebbb1b1625d9f6decf6a86894d769565005462803220b",
+      "text": "All periodic density functional theory (DFT) calculations were performed using the Vienna ab initio Simulation Package (VASP) [34,35]. The projector augmented-wave (PAW) method was employed to describe the electron–ion interactions, with a plane-wave basis set for the expansion of valence electron wavefunctions. The Perdew–Burke–Ernzerhof (PBE) parametrization of the generalized gradient approximation (GGA) was used for the exchange–correlation functional. To account for long-range van der Waals (vdW) interactions, which are essential for accurately describing the host–guest interactions within the porous framework of MOF materials, Grimme’s DFT-D3 dispersion correction with Becke–Johnson damping was applied [36]. The plane-wave cutoff energy was 520 eV.",
+      "textSha256": "7b61b12022062c56f19ebbb1b1625d9f6decf6a86894d769565005462803220b",
+      "section": "3.6. DFT Calculation",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:7c5277aeef7c854800b33a933826b5fc13567e5d4cc7cc2f75161d9fc9a87795",
+      "text": "). Tip reproducibility was assessed with five tips filled from the same prepolymerization mixture (intra-batch) and with one tip from each of five independently prepared mixtures (inter-batch), all used to extract the same spiked solution. Reusability was evaluated by eight consecutive extraction–elution–regeneration cycles on a single tip, with the response of each cycle expressed relative to that of the first cycle. Selectivity was checked by comparing the chromatograms of blank and spiked rice extracts.",
+      "textSha256": "7c5277aeef7c854800b33a933826b5fc13567e5d4cc7cc2f75161d9fc9a87795",
+      "section": "3.7. Method Validation",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:7dd0076243298445e46072cdb3930b962cd38e77f0d02cc7fb2d569213c71bcc",
+      "text": "Ethylene glycol dimethacrylate (EDMA), 2,2′-azobisisobutyronitrile (AIBN), 1-propanol, 1,4-butanediol, and terephthalic acid (H2BDC) were purchased from Shanghai Macklin Biochemical Technology Co., Ltd. (Shanghai, China). Aluminum nitrate nonahydrate, N, N-dimethylformamide (DMF), and ethanol were obtained from Chengdu Kelong Chemical Co., Ltd. (Chengdu, China). HPLC-grade methanol and acetonitrile were supplied by Chengdu Chron Chemical Co., Ltd. (Chengdu, China), and HPLC-grade acetone was provided by Chongqing Chuandong Chemical (Group) Co., Ltd. (Chongqing, China). Averantin (AVN) was purchased from Beijing Vokai Biotechnology Co., Ltd. (Beijing, China), and sterigmatocystin (STC) was obtained from Beijing Chengbo Ruibio Technology Co., Ltd. (Beijing, China). All other chemicals and solvents were of analytical grade or higher. Ultrapure water (18.2 MΩ·cm) was used throughout the experiments. Polypropylene pipette tips (200 μL) were used as moulds for the monoliths. Stock solutions of AVN and STC (200 μg/mL) were prepared in acetonitrile and stored at −20 °C in the dark, and working solutions were prepared by dilution before use.",
+      "textSha256": "7dd0076243298445e46072cdb3930b962cd38e77f0d02cc7fb2d569213c71bcc",
+      "section": "3.1. Reagents and Materials",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:7e9b257894d7917541ccc0dae118000f3b7dbb8c2b3141add23b8fd0eec98983",
+      "text": "To gain molecular-level insight into the interactions between MIL-68(Al) and the two precursors, periodic DFT calculations were performed (Section 3.6). The optimized geometries, charge-density differences, and full projected densities of states (PDOS) are provided in the Supplementary Materials (Section S1, Figures S1–S3; Table S2).",
+      "textSha256": "7e9b257894d7917541ccc0dae118000f3b7dbb8c2b3141add23b8fd0eec98983",
+      "section": "2.3.1. DFT Calculation Results",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:7fb7289a41f88fab08041fe7d38d627fe6cb1a078d96cf6cd136f24c11c1b108",
+      "text": "Because the analytes are retained through non-covalent interactions (Section 2.3), the eluent should be able to disrupt hydrogen bonding and π–π stacking interactions with the sorbent. Four solvents were therefore compared using water spiked with 500 ng of each analyte (Figure 6a). For AVN, acetonitrile, methanol, and acetone gave statistically comparable ERs, all significantly higher than that obtained with ethanol (ca. 20% lower; p < 0.05). For STC, acetone afforded the highest ER, significantly higher than those obtained with acetonitrile and ethanol (74% and 50% of the acetone value, respectively), and not significantly different from methanol (91%). Therefore, acetone—a moderately polar hydrogen-bond acceptor with good solvating ability toward aromatic compounds—was selected as the eluent, providing the best overall response for both precursors. The elution volume was subsequently varied over 80–200 μL (Figure 6b). No significant differences were observed for either analyte (p > 0.05), indicating that 80 μL was sufficient for essentially complete desorption from the small monolith bed (20 μL). As a smaller elution volume shortens the subsequent nitrogen evaporation step and re",
+      "textSha256": "7fb7289a41f88fab08041fe7d38d627fe6cb1a078d96cf6cd136f24c11c1b108",
+      "section": "2.4. Optimization of Extraction Conditions",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:8f60977a517bb8d05a17275ee203aeb88532b5fa7c367ae6b1306bb09a708278",
+      "text": "The zeta potential of MIL-68(Al)@PM decreased from approximately +16 mV at pH 2 to −26 mV at pH 10 (Figure 2h), giving an isoelectric point (IEP) of approximately pH 4.4. AVN and STC are neutral, weakly acidic phenolic compounds that contain no carboxyl groups, and their phenolic hydroxyl groups are expected to remain largely protonated under weakly acidic to neutral conditions. Electrostatic interactions are therefore expected to play at most a secondary role in their adsorption.",
+      "textSha256": "8f60977a517bb8d05a17275ee203aeb88532b5fa7c367ae6b1306bb09a708278",
+      "section": "2.2. Morphology and Physicochemical Characterization of MIL-68(Al)@PM",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:91fbb3fd9cfb56b065717369aa7496e25df461aed20ed8d3f63aa11fa7375a05",
+      "text": "on was AVN at 5 mg loading, which showed the opposite trend (a relative increase of 7.4%); this may reflect the limited number of MOF sites at this loading, but the variation was small and should be interpreted with caution. Accordingly, 10 mg of MIL-68(Al) and an EDMA/porogen ratio of 30:70 were selected for further experiments.",
+      "textSha256": "91fbb3fd9cfb56b065717369aa7496e25df461aed20ed8d3f63aa11fa7375a05",
+      "section": "2.1. Role of MIL-68(Al) and Optimization of Monolith Preparation",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:971b8e90591c7dfcbc3322eb6b4bde2ea744808d83cb7bcc5f527f407cad11e8",
+      "text": "Under the optimized conditions, the analytical performance of the MIL-68(Al)@PM-based pipette-tip micro-solid-phase extraction (PT-μSPE)–HPLC-UV method was evaluated (Table 1; Figure 6c; see Section 3.7 for the validation design). The matrix-matched calibration curves were linear over 2–200 μg/kg for AVN and 5–200 μg/kg for STC (regression equations in Table 1), with R2 values of 0.9994 and 0.9995, respectively. The LODs and LOQs, defined as the concentrations giving signal-to-noise ratios of 3 and 10, were 0.52 and 1.74 μg/kg for AVN and 0.97 and 3.24 μg/kg for STC, respectively, sufficiently low for monitoring trace levels of AFB1 precursors in cereals.",
+      "textSha256": "971b8e90591c7dfcbc3322eb6b4bde2ea744808d83cb7bcc5f527f407cad11e8",
+      "section": "2.5. Method Validation Results",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:97689578043b735d4702a17c8f165cc44a19259a6eb9edaf19ac0b7b52075f0e",
+      "text": "SEM images (Figure 2a) show that the monolith consists of interconnected micrometre-sized globules aggregated into a cauliflower-like morphology, with irregular flow-through pores between the clusters. This hierarchical roughness increases the contact area between the sorbent and the sample solution, which is beneficial for mass transfer [27]. EDS mapping (Figure 2b–d) shows that C, O, and Al were uniformly distributed, with mass fractions of 86.1, 12.2, and 1.7 wt%, respectively (Figure 2e). The presence of Al confirms the incorporation of MIL-68(Al) into the polymer matrix, and its homogeneous distribution indicates that MIL-68(Al) is evenly dispersed throughout the monolith. Because EDS provides only semi-quantitative information for light elements, these mass fractions are indicative only.",
+      "textSha256": "97689578043b735d4702a17c8f165cc44a19259a6eb9edaf19ac0b7b52075f0e",
+      "section": "2.2. Morphology and Physicochemical Characterization of MIL-68(Al)@PM",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:9868ae123f8eaca8ff08c5a94b01cd66bb79d2946ba120aa5952b5bc45b4b740",
+      "text": "Taken together, the DFT results support a physisorption mechanism in which both precursors bind to MIL-68(Al) through multiple weak interactions (hydrogen bonding between their phenolic/carbonyl oxygens and the μ2-OH/carboxylate sites, and dispersion contacts and π–π stacking with the terephthalate linkers), with a slightly higher affinity for AVN. This is consistent with the absence of new chemical states in the XPS spectra (Section 2.3.2).",
+      "textSha256": "9868ae123f8eaca8ff08c5a94b01cd66bb79d2946ba120aa5952b5bc45b4b740",
+      "section": "2.3.1. DFT Calculation Results",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:9e1862ddcbe2e6b3a8092ecd141f33f6e231c3ffd2eeff11c64dd8918f230bb4",
+      "text": "In the GAPI assessment (Table 5), one field was green, eight were yellow, and six were red. The extraction itself is a micro-scale technique (field 6, yellow): the analytes are enriched in a 20 μL monolith bed and eluted with 80 μL of acetone. The red fields arise from requirements shared by virtually all chromatographic methods for mycotoxin-related compounds in cereals, namely off-line sampling, the need for extraction, the use of acetonitrile in the initial solvent extraction, open nitrogen evaporation, and more than 10 mL of untreated waste per sample, which is dominated by the HPLC effluent (ca. 12 mL), rather than from the PT-μSPE step. The synthesis of MIL-68(Al) additionally uses DMF (50 mL per batch); because one batch of MOF provides material for a large number of tips (ca. 0.6 mg per tip) and each tip is reusable, its contribution per analysis is small, but it should be included in a full life-cycle evaluation. Both metrics therefore indicate that the remaining potential for improvement lies outside the tip-based extraction, for example, in replacing acetonitrile with ethanol-based extraction solvents, loading diluted extracts directly without evaporation, and adopting m",
+      "textSha256": "9e1862ddcbe2e6b3a8092ecd141f33f6e231c3ffd2eeff11c64dd8918f230bb4",
+      "section": "2.7. Practicality and Greenness Assessment",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:a337ab9f8e2538ffe38ab856dc28f93318bc16a8f30c03865aa136350a0bd842",
+      "text": "The Al-based MOF was synthesized according to the method reported by Tan et al. [24] with slight modifications. Briefly, Al(NO3)3·9H2O (2.53 g, 6.74 mmol) and H2BDC (1.67 g, 10 mmol) were dissolved in 50 mL of DMF. The precursor solution was transferred into a 100 mL Teflon-lined stainless steel autoclave and heated at 125 °C for 18 h. The solid product was collected by centrifugation, washed with DMF to remove residual H2BDC, and then washed with ethanol to exchange residual DMF. The obtained sample was dried under vacuum at 80 °C for 12 h.",
+      "textSha256": "a337ab9f8e2538ffe38ab856dc28f93318bc16a8f30c03865aa136350a0bd842",
+      "section": "3.2. Preparation of MIL-68(Al)@PM Pipette Tips",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:b02014a5fb36dc2b4c8962616ad56befedc6ea147f952f2a51b1dce011381c9e",
+      "text": "Charge-density difference maps (Figure S2) show electron accumulation and depletion confined to the contact region between the guest molecules and the adjacent linkers and Al–OH sites, consistent with non-covalent interactions such as hydrogen bonding and π–π stacking. The PDOS of the framework (Figure 3) is dominated by C and O states, with only a minor Al contribution (see Section S2.4 of the Supplementary Materials). As shown in Figure 4, the HOMO–LUMO gap decreases from 3.71 eV for MIL-68(Al) to 2.57 eV for STC@MIL-68(Al) and 2.35 eV for AVN@MIL-68(Al). In brief, the HOMO of each complex (−5.73 and −5.54 eV) is close to that of the corresponding free molecule (−5.81 and −5.57 eV) and is localized on the guest, whereas the LUMO remains framework-based, indicating that adsorption does not substantially reconstruct the electronic structure of the framework.",
+      "textSha256": "b02014a5fb36dc2b4c8962616ad56befedc6ea147f952f2a51b1dce011381c9e",
+      "section": "2.3.1. DFT Calculation Results",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:b44b26f85e973e65549262a9cc65e224f1199c96ee8160fef0dd6bcb2b769948",
+      "text": "FTIR spectra (Figure 2f) were used to verify the composition of the composite. MIL-68(Al) exhibited the asymmetric and symmetric stretching vibrations of coordinated carboxylate groups at 1609 and 1413 cm−1, the O–H bending vibration of μ2-hydroxyl groups in the AlO4(OH)2 chains at 989 cm−1, and the out-of-plane C–H bending of the terephthalate ring at 755 cm−1. Poly(EDMA) showed saturated C–H stretching at 2954 cm−1 and a strong ester C=O stretching band at 1718 cm−1. The spectrum of MIL-68(Al)@PM displays the characteristic ester bands of the polymer together with the bands at 1413, 989 and 755 cm−1 assigned to MIL-68(Al) [28,29]. No new absorption bands were observed, suggesting that MIL-68(Al) is incorporated primarily by physical entrapment rather than covalent bonding.",
+      "textSha256": "b44b26f85e973e65549262a9cc65e224f1199c96ee8160fef0dd6bcb2b769948",
+      "section": "2.2. Morphology and Physicochemical Characterization of MIL-68(Al)@PM",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:b58ff5c29f71d101efcee32c5fb74a17ef54c2317c2e2c007fe07e18f25c41a1",
+      "text": "duces organic solvent consumption, 80 μL was selected.",
+      "textSha256": "b58ff5c29f71d101efcee32c5fb74a17ef54c2317c2e2c007fe07e18f25c41a1",
+      "section": "2.4. Optimization of Extraction Conditions",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:b5b78db7ab690dd487409eed17ef40ba80ddce73d40a25686956662ff8990141",
+      "text": "Nevertheless, AFB1 precursors usually occur at trace levels in cereals, whose matrices are rich in co-extractives such as starch, proteins, lipids, and pigments [17,18]. For chromatographic determination, sample preparation is therefore the key step governing sensitivity and reliability [19,20]. In recent years, various sample preparation strategies, including dispersive solid-phase extraction (DSPE), magnetic solid-phase extraction (MSPE), and molecularly imprinted solid-phase extraction, have been developed for AFB1 and its precursors, employing functionalized mesoporous silica, magnetic zeolitic imidazolate frameworks, ionic-liquid-impregnated covalent triazine polymers, and covalent organic frameworks as sorbents [10,12,13,20]. Although these methods have substantially improved extraction efficiency, many rely on multistep sorbent synthesis, dispersion–centrifugation or magnetic separation, and millilitre volumes of organic solvent, and only a few have targeted early- and late-stage precursors simultaneously.",
+      "textSha256": "b5b78db7ab690dd487409eed17ef40ba80ddce73d40a25686956662ff8990141",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:badb8147f7e75b20c8883c7090783ec4f3f2bfb2d2cc5f5dcda7af0b52d98a91",
+      "text": "Accuracy and precision were evaluated using blank rice spiked at 2, 5, and 20 μg/kg (AVN) and at 5, 10, and 20 μg/kg (STC) (Table 2). Intra-day recoveries (n = 5) were 87.3–107.7% for AVN and 79.6–93.8% for STC, and inter-day recoveries (n = 5) were 93.3–102.2% and 87.7–100.8%, respectively, all within the 70–120% range generally accepted for trace analysis. The intra-day RSDs were 1.0–8.7% for AVN and 6.5–16.2% for STC, and the inter-day RSDs were 2.4–7.4% and 1.6–9.2%, respectively. The highest RSD (16.2%) and the lowest recovery (79.6%) were both obtained for STC at 5 μg/kg, close to its LOQ (3.24 μg/kg), where larger relative signal fluctuations are expected; these values remain acceptable at this concentration level according to the Horwitz criterion, and precision improved markedly at higher levels.",
+      "textSha256": "badb8147f7e75b20c8883c7090783ec4f3f2bfb2d2cc5f5dcda7af0b52d98a91",
+      "section": "2.5. Method Validation Results",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:be9c81ce322b743483f3cd818ec86bad8818e42202d014affd61e0d91b673cd5",
+      "text": "For the bare MIL-68(Al) framework, a full structural relaxation of both atomic positions and lattice parameters was carried out until the following convergence criteria were simultaneously satisfied: the total energy difference between consecutive self-consistent field (SCF) cycles was less than 1 × 10−6 eV, and the Hellmann–Feynman forces on each atom were below 0.02 eV Å−1. Spin-polarized calculations were performed to properly account for the electronic configuration of the framework. All calculations were conducted within the framework of periodic boundary conditions along all three crystallographic directions.",
+      "textSha256": "be9c81ce322b743483f3cd818ec86bad8818e42202d014affd61e0d91b673cd5",
+      "section": "3.6. DFT Calculation",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:c30522c14c8f9f2c83695b801d7d748dfd40c67e68a41b768aabf5a1ca33fd2a",
+      "text": "microextraction in pipette-tip or in-tube formats [25,26].",
+      "textSha256": "c30522c14c8f9f2c83695b801d7d748dfd40c67e68a41b768aabf5a1ca33fd2a",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:c43ac909b9d2631ed4542f94df8469a7b9cd349e814f3d1473a18bffe2e85e5e",
+      "text": "Aflatoxin B1 (AFB1) is a polyketide-derived secondary metabolite produced mainly by toxigenic Aspergillus species, notably Aspergillus flavus and A. parasiticus. It is one of the most potent naturally occurring hepatocarcinogens and has been classified as a Group 1 carcinogen by the International Agency for Research on Cancer (IARC, 2012) [1,2,3]. Cereals are susceptible to invasion by toxigenic fungi during field growth, harvest, and storage, and the occurrence of AFB1 in staple grains such as rice, wheat, and maize, often at levels exceeding regulatory limits, is frequently reported worldwide, posing a persistent dietary risk to human health [4,5,6]. However, most current analytical methods target the toxin itself [7,8,9]. Because AFB1 can be detected only after it has accumulated, such end-point testing is inherently reactive and offers little opportunity for intervention before contamination becomes established [10].",
+      "textSha256": "c43ac909b9d2631ed4542f94df8469a7b9cd349e814f3d1473a18bffe2e85e5e",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "storage": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:c819f4738bc6c1f0948be8562006034fde3048e413c07e334456f5a13ca57ee1",
+      "text": "In the optimized structures, both STC and AVN reside in the hexagonal channel of MIL-68(Al), close to the pore wall (Figure S1). The calculated adsorption energies are −0.913 eV for STC and −1.128 eV for AVN (Table S2), indicating thermodynamically favorable adsorption of both analytes and a somewhat stronger interaction for AVN. This difference may be related to the larger number of hydroxyl groups of AVN and to its flexible hydroxyhexyl side chain, which can form additional dispersion contacts with the framework. It should be noted that these values are gas-phase electronic energies; solvation, entropy, and competition from matrix components were not considered, so they indicate trends rather than predict practical extraction efficiencies. Moreover, because most micropores of the embedded MOF are likely occluded (Section 2.2), the channel model is regarded here as a representative local environment of the terephthalate linkers and μ2-OH sites that are also present on MOF surfaces exposed at the pore walls of the monolith.",
+      "textSha256": "c819f4738bc6c1f0948be8562006034fde3048e413c07e334456f5a13ca57ee1",
+      "section": "2.3.1. DFT Calculation Results",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:d03ad443b27d14fe93d328046627f6d3622a08a980bb922e33c45714f57f482f",
+      "text": "Compared with the dispersive procedures summarized in Table 3, the fixed-bed format eliminates the centrifugation or magnetic collection of the sorbent after each adsorption and desorption step, and the same tip can be reused for repeated extractions (Section 2.5), which reduces the sorbent consumption per analysis. Compared with conventional SPE cartridges, which typically contain 30–500 mg of sorbent and are eluted with millilitre volumes of solvent, the PT-μSPE step uses ca. 0.6 mg of MIL-68(Al) and 80 μL of acetone per extraction, i.e., one to two orders of magnitude less sorbent and elution solvent.",
+      "textSha256": "d03ad443b27d14fe93d328046627f6d3622a08a980bb922e33c45714f57f482f",
+      "section": "2.7. Practicality and Greenness Assessment",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:d540e1a6b917737a1101f2f337c407d720f3482a10448c33f440347599d7ed53",
+      "text": "Nitrogen adsorption–desorption isotherms were measured to assess the porosity of the adsorbent. Pristine MIL-68(Al) displayed a steep uptake at low relative pressure, characteristic of micropores, followed by a second rise at P/P0 > 0.85 arising from interparticle voids, and had a BET surface area of 1089.09 m2/g. MIL-68(Al)@PM exhibited a type IV isotherm with a hysteresis loop at intermediate to high relative pressures, indicating a mesopore-dominated structure, and a BET surface area of 18.81 m2/g (Figure 2g). Given that MIL-68(Al) accounts for approximately 10 wt% of the dried monolith (10 mg of MOF and 90 mg of EDMA after removal of the porogens), a fully accessible framework would contribute ca. 109 m2/g. The much lower measured value indicates that most of the micropores of MIL-68(Al) are occluded by polymer chains during in situ polymerization, so that adsorption occurs mainly at MOF surfaces exposed on the walls of the mesopores and flow-through pores. This explains why a composite with a modest surface area still retains both analytes, whereas the MOF-free monolith does not (Figure 1a).",
+      "textSha256": "d540e1a6b917737a1101f2f337c407d720f3482a10448c33f440347599d7ed53",
+      "section": "2.2. Morphology and Physicochemical Characterization of MIL-68(Al)@PM",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:d7be8008d674fc0e1812381fc140efbaa1011b813395241b60a20b1a1cea3466",
+      "text": "Herein, MIL-68(Al) was embedded in situ in a poly(EDMA) monolith inside a pipette tip to fabricate a MIL-68(Al)@polymer monolith (MIL-68(Al)@PM; Scheme 2). The tip is used as a miniaturized flow-through column: the rice extract is passed once through the monolith, and AVN and STC are retained together and then eluted with 80 μL of acetone before HPLC-UV determination. The contribution of MIL-68(Al) to retention was verified with a MOF-free monolith, and the interactions involved were examined by XPS and density functional theory (DFT) calculations. The analytical performance of the procedure (linearity, sensitivity, accuracy, precision, tip-to-tip reproducibility, and reusability) was evaluated in rice, its practicality and greenness were assessed with established metrics, and it was tested on 15 commercial rice samples. To the best of our knowledge, this is the first application of a MOF-embedded monolith to the pipette-tip extraction of an early- and a late-stage AFB1 precursor, providing a sample preparation basis for precursor-based early warning of aflatoxin contamination.",
+      "textSha256": "d7be8008d674fc0e1812381fc140efbaa1011b813395241b60a20b1a1cea3466",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:d7f4a060612c364fd5655ce19f42bde1edefe62df31b9ac0dfbc1e78f207142d",
+      "text": " unreacted monomer. The resulting tips, denoted MIL-68(Al)@PM, were stored dry at room temperature until use. The tips are operated as miniaturized flow-through columns, i.e., the liquid passes once through the bed under syringe pressure, rather than in the repeated aspirate–dispense mode of commercial tip-based extraction devices.",
+      "textSha256": "d7f4a060612c364fd5655ce19f42bde1edefe62df31b9ac0dfbc1e78f207142d",
+      "section": "3.2. Preparation of MIL-68(Al)@PM Pipette Tips",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:df9c7f12e5350d2df7d4b3ce2ccf3b9cc8534737e3b9dbb64a3fd383e44479a4",
+      "text": "AFB1 is synthesized through a highly ordered pathway involving at least 27 enzymatic steps, most of which are encoded by genes clustered in a ~70-kb region of the fungal genome [11], in which averantin (AVN) and sterigmatocystin (STC) are representative early- and late-stage intermediates, respectively (Scheme 1). AVN (C20H20O7) is a polyhydroxylated anthraquinone bearing a 1′-hydroxyhexyl side chain, whereas STC (C18H12O6) is a xanthone fused to the bisfuran ring system that is retained in AFB1 (C17H12O6). Because these precursors are produced before AFB1 accumulates on a large scale, they have been proposed as molecular markers for the early warning of contamination, allowing risk prediction and intervention before substantial amounts of toxin are formed [10,12,13]. Moreover, STC itself is genotoxic and classified as possibly carcinogenic to humans (IARC Group 2B), so its occurrence in cereals warrants attention in its own right [14,15,16]. The simultaneous determination of an early-stage (AVN) and a late-stage (STC) precursor could therefore not only flag contamination risk at an earlier point but also provide an indication of the progression of toxin biosynthesis.",
+      "textSha256": "df9c7f12e5350d2df7d4b3ce2ccf3b9cc8534737e3b9dbb64a3fd383e44479a4",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:e01bddcb5a8df6f9f33071e7b77de858b808505c257de44952758f34bcc8886e",
+      "text": "Metal–organic frameworks (MOFs) offer high surface areas, tunable pores, and abundant adsorption sites, and have therefore been widely exploited as sorbents for sample preparation [21,22,23]. Among them, MIL-68(Al), constructed from infinite chains of trans-corner-sharing AlO4(OH)2 octahedra (μ2-OH bridged) linked by terephthalate ligands into a framework with triangular (~6 Å) and hexagonal (~16 Å) channels, combines low cost, good chemical stability, a high surface area, and low toxicity, making it an attractive adsorption building block [24]. However, MOF powders tend to aggregate, cause high back-pressure when packed, and are difficult to recover, which limits their reuse and application in flow-through formats. Organic polymer monoliths, which are continuous porous materials prepared in a single in situ polymerization step, offer facile preparation in confined formats, high permeability, rapid mass transfer, and mechanical stability, making them attractive scaffolds for immobilizing functional particles. Embedding MOFs within a polymer monolith can retain their adsorption capability while conferring good permeability and mechanical robustness, enabling convenient and reusable ",
+      "textSha256": "e01bddcb5a8df6f9f33071e7b77de858b808505c257de44952758f34bcc8886e",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:e121f0b9d1e3f73e9beeced882940a9e452dc9986afbdb23efdea86df2c5f7db",
+      "text": "HPLC-UV analysis was performed on an Agilent 1260 Infinity II high-performance liquid chromatograph coupled with a UV detector (Agilent Technologies, Santa Clara, CA, USA). Separation was achieved on an SB-C18 column (4.6 mm × 250 mm, 5 μm). The chromatographic conditions were set as follows: column temperature, 35 °C; injection volume, 10 μL; flow rate, 1 mL/min; and single run time, 12 min. The mobile phase consisted of acetonitrile, methanol, and water in a ratio of 35:35:30 (v/v/v) using an isocratic elution mode. The detection wavelength was 330 nm for both AVN and STC, and the retention times were ca. 6 and 9 min, respectively. Peak areas were used for quantification.",
+      "textSha256": "e121f0b9d1e3f73e9beeced882940a9e452dc9986afbdb23efdea86df2c5f7db",
+      "section": "3.5. HPLC-UV Analysis",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:e12d4bcb00db794845701116bd220004677a675e2348d5b6359c9ebf1e46c9db",
+      "text": "The method was applied to 15 commercial rice samples (five each of japonica, indica, and glutinous rice). Neither AVN nor STC was detected (<LOD) in any sample, consistent with the low aflatoxin risk of properly dried and stored commercial rice. Because no naturally contaminated samples were available, the applicability of the method to samples undergoing fungal growth remains to be confirmed.",
+      "textSha256": "e12d4bcb00db794845701116bd220004677a675e2348d5b6359c9ebf1e46c9db",
+      "section": "2.6. Real-Sample Analysis and Method Comparison",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:ed1bf17decbc252a8af5aa0aecde7a4f611619e38d35d432b3e833a74bce4d78",
+      "text": "For the optimization experiments (Section 2.1 and Section 2.4), the extraction recovery was calculated as ER (%) = (Ae/As) × 100, where Ae is the peak area obtained for the final extract (100 μL) and As is the peak area of a standard solution in mobile phase that contains the loaded amount of each analyte in 100 μL, i.e., the response expected for 100% recovery.",
+      "textSha256": "ed1bf17decbc252a8af5aa0aecde7a4f611619e38d35d432b3e833a74bce4d78",
+      "section": "3.4. PT-μSPE Procedure",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:efc007c0b9c59f49918f7c7032a25b0edccfae5f153cd8afe8c1a38671ff8b6d",
+      "text": "The surface chemical states before and after adsorption were examined by XPS (Figure 5). No new elements appeared after adsorption, consistent with the elemental composition of AVN and STC (C, H, and O) and with adsorption through non-covalent interactions. The C 1s spectrum of the pristine monolith was fitted with components at 284.5 eV (C–C/C=C), 285.8 eV (C–O), and 288.7 eV (O–C=O, mainly from the ester groups of poly(EDMA)); after adsorption, these components appeared at 284.7, 285.8, and 288.8 eV (AVN) and at 284.6, 285.6, and 288.7 eV (STC). In the O 1s region, the components at 531.8 eV (C=O/Al–O) and 533.2 eV (C–O/–OH) appeared at 531.7 and 533.3 eV after AVN adsorption and at 532.0 and 533.3 eV after STC adsorption [30]. These shifts are small (≤0.2 eV), close to the energy resolution of the instrument, and do not follow a consistent direction for the two analytes. The XPS results therefore confirm that no chemical bonds are formed during adsorption but cannot, on their own, discriminate between specific interactions; they are regarded as supporting evidence for the physisorption mechanism inferred from the DFT calculations.",
+      "textSha256": "efc007c0b9c59f49918f7c7032a25b0edccfae5f153cd8afe8c1a38671ff8b6d",
+      "section": "2.3.2. XPS Analysis",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224211:f94b0359ff1146d2fae074d2080974a9049921ba470e8659f4035d52a013f926",
+      "text": "A MIL-68(Al)-embedded poly(EDMA) monolith was fabricated in pipette tips and coupled with HPLC-UV for the single-step co-extraction of the AFB1 precursors AVN and STC from rice, followed by their chromatographic determination. Comparison with a MOF-free monolith showed that MIL-68(Al), which accounts for only ca. 10 wt% of the monolith, is primarily responsible for analyte retention. This retention is class-selective rather than imprinted, and compound-specific discrimination is provided by the chromatographic separation. DFT calculations, supported by XPS, indicated non-covalent adsorption of both precursors on MIL-68(Al) through hydrogen bonding, dispersion contacts and π–π stacking with the linkers and μ2-OH sites, with a slightly higher affinity for AVN. The method provided good linearity (R2 ≥ 0.9994), LODs of 0.52 and 0.97 μg/kg, recoveries of 79.6–107.7%, and good preparation reproducibility (RSD ≤ 3.5%), while consuming only 80 μL of eluent per extraction and allowing a single tip to be used for six consecutive extractions. Nevertheless, several limitations remain. Only the preparation and elution conditions were optimized, and the method was validated for a single cereal m",
+      "textSha256": "f94b0359ff1146d2fae074d2080974a9049921ba470e8659f4035d52a013f926",
+      "section": "4. Conclusions",
+      "source": {
+        "pmcid": "PMC13806419",
+        "doi": "10.3390/molecules31224211",
+        "url": "https://doi.org/10.3390/molecules31224211",
+        "title": "MIL-68(Al)-Embedded Polymer Monolith in Pipette Tips for Simultaneous Extraction of the Early- and Late-Stage Aflatoxin B1 Precursors Averantin and Sterigmatocystin from Rice",
+        "authors": [
+          "Jianmei Li",
+          "Xiang Chen",
+          "Peng Peng",
+          "Haiyu Li",
+          "Qing Zuo",
+          "Zongyang Zhao",
+          "Yong Tang",
+          "Weiwei Liu",
+          "Qi Sun"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13806419/fullTextXML",
+        "retrievalSha256": "b64fe3ea373bbfa56c54dda6812dfe73f0384edd74cb7eb2ca8f4a79366df28f"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

@@ -1,0 +1,1032 @@
+{
+  "source": {
+    "pmcid": "PMC13804715",
+    "doi": "10.3390/insects17111202",
+    "url": "https://doi.org/10.3390/insects17111202",
+    "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+    "authors": [
+      "Reham A. Aboelela",
+      "Azza A. Awad",
+      "Hassan F. Dahi",
+      "Ahmed M. A. Ibrahim",
+      "Hesham R. El-Seedi",
+      "Hend O. Mohamed"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+    "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+  },
+  "fragments": [
+    {
+      "id": "10.3390/insects17111202:216492e1801d6a29d998d6bd4fb7cd5c6e5852ddeb4f03bba23365a2b4d4e6d7",
+      "text": "to specific strains. Supporting this, a recent study stated that the determination of the fall armyworm strain should be taken into consideration to choose and assess the best control strategy [9]. Consistent with the previous data [22,23], the present study confirmed the coexistence of both strains in Egypt. In addition, the current study confirmed the association of C- and R-strains with the corn fields across Egyptian governorates, in agreement with Lebody et al. [22].",
+      "textSha256": "216492e1801d6a29d998d6bd4fb7cd5c6e5852ddeb4f03bba23365a2b4d4e6d7",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:26f42d244a1bde937cd2d23b8a1a2b56b4cd64f837c7ec4097529bd0f2c90d14",
+      "text": "On the contrary, the analyses also identified four haplotypes of the R-strain in Egypt. The most widely spread haplotype was 100% identical to the reference R-strain (U72977), as shown in Aswan, Sohag, Assiut, Menufia, and Kafr-Elsheikh Governorates. The second R-strain haplotype was found in Kaliopia (OP648094) Governorate with 99.85% similarity to the R-strain (U72974) and 98.16% similarity to the C-strain (U72977). In this haplotype, only one nucleotide at position N9 is mutated from Thymine to Cytosine (T to C), differing from both strains (Table 3 and Table 4). The third R-strain haplotype was obtained from Sohag (PP992967), where a single nucleotide substitution was determined at position 549, changing from Adenine to Thymine (A549T) (Table 3). The fourth haplotype (MT323220) displayed four specific nucleotide replacements (A281G, A420C, A461C, T570A) (Table 3).",
+      "textSha256": "26f42d244a1bde937cd2d23b8a1a2b56b4cd64f837c7ec4097529bd0f2c90d14",
+      "section": "3.3. Determination and Distribution of S. frugiperda Haplotypes in Egypt",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:36a3f3857f73d711a0186c9f9deaa79c51bf35087264b82f8396b2f502685536",
+      "text": "To investigate the genetic similarities, variations, and strain identities of S. frugiperda populations across different locations in Egypt, a broader comparative analysis of the current data and earlier published sequences was performed. The percentage identity of various populations was determined relative to the references of C- and R-strains with the accession numbers U72974 and U72977, respectively, and compared to an additional 18 previously published sequences in Egypt (Table 3). This comparative study showed that among the 27 analyzed sequences compiled from the present study and previously reported data, 18 belonged to the R-associated mtCOX1 strain (about 66%), and nine to the C-associated mtCOX1 strain (about 34%), indicating the predominance of the R-strain across Egyptian Governorates. These analyses showed the presence of three haplotypes of the C-strain (red color) of S. frugiperda in Egypt (Table 3). The most common haplotype of this strain is 100% identical to the C-strain (U72974) and was recorded exclusively in Karf-Elsheikh and Assiut Governorates (Table 3 and Table 4). Another C-strain haplotype was identified in Sohag Governorate (OP648105); it exhibited 99.37",
+      "textSha256": "36a3f3857f73d711a0186c9f9deaa79c51bf35087264b82f8396b2f502685536",
+      "section": "3.3. Determination and Distribution of S. frugiperda Haplotypes in Egypt",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:403101e9ee92e28db311c9aa42c3d8228cc01315b97a58508b1e77e05b73290c",
+      "text": "During the 2023 and 2024 growing seasons, ten to fifteen larvae of the fall armyworm, Spodoptera frugiperda (S. frugiperda) were randomly collected from infested maize plants (Zea mays L.) from nine locations in three Egyptian governorates (Aswan, Assiut, and Kafr Elsheikh), with a special focus on Assiut Governorate (Table 1). The collected larvae were preserved in 70% ethanol and stored at −20 °C until use.",
+      "textSha256": "403101e9ee92e28db311c9aa42c3d8228cc01315b97a58508b1e77e05b73290c",
+      "section": "2.1. Fall Armyworm Collection",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:5086bf03af63caf2008c6fcec109f8bb1aa6eb6b0b23beef4fba672e3cd17ae7",
+      "text": "% similarity to the C-strain (U72974) and 98.89% to the R-strain (U72977). Out of the eleven different nucleotides discriminating between the C- and R-strains, this haplotype showed higher genetic similarity to the C-strain than the R-strain, with seven nucleotides in common with the C-strain and only four nucleotides with the R-strain (Table 3). Another haplotype of the C-strain was observed in Qena (OP649581), differing at only two nucleotide positions (N78 and N132), which were replaced to be identical to the R-strain (Table 3). These two haplotypes observed in Sohag (OP648105) and Qena (OP649581) displayed an intermediate nucleotide profile between the main reference mitochondrial haplotypes of the C- and R-strains.",
+      "textSha256": "5086bf03af63caf2008c6fcec109f8bb1aa6eb6b0b23beef4fba672e3cd17ae7",
+      "section": "3.3. Determination and Distribution of S. frugiperda Haplotypes in Egypt",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:535fac02fef91f280e4732602325850e1200913dcd774f7778b2fdb322b84049",
+      "text": "The partial sequences (657 bp) of the mtCOX1 gene of the fall armyworm collected samples (Table 1) were determined after removing the two primer sequences from the total amplified mtCOX1 bands of about 708 bps (Figure 1).",
+      "textSha256": "535fac02fef91f280e4732602325850e1200913dcd774f7778b2fdb322b84049",
+      "section": "3.1. Molecular Identification of S. frugiperda",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:53ffc8492a167a91a2886da5d519de33c8aff09d4c99856d1ea08a41945f377d",
+      "text": "Sequencing data revealed substantial geographic variation in strain composition across Egyptian regions. Despite the complete absence of rice cultivation in Upper Egypt, most analyzed samples from Aswan Governorate belonged to the R-strain haplotypes (PX090779, OQ920901, OQ150895, and MT323220), whereas both strains coexisted in Qena, represented by the R-strain sequence PP992969 and the C-strain sequence OP649581. In Sohag Governorate, three genotypes were identified: a pure R-strain genotype (OP649582), another R-strain haplotype (PP992967) resulting from a single-nucleotide mutation at position N549 (A549T), and a haplotype (OP648105) potentially associated with genetic combination between R- and C-strains. Also, both strains occurred in Assiut, with the R-strain predominant in Qirqaris (PX091301), Manfalout (PX091299), Cid region (PX091302), Awlad Ibrahim (PX091303), and Assiut (PP992968). Conversely, the C-strain was identified in Manqabad (PX091297), the University Experimental Farm (PX091298), and the Agriculture Directorate (PX091300). In New Valley Governorate, only the R-strain (PP992966) was observed.",
+      "textSha256": "53ffc8492a167a91a2886da5d519de33c8aff09d4c99856d1ea08a41945f377d",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:5c6a378cf169ed761897cc737fb4ac8cc957ee950e1e3eefa82d41f6fc337a16",
+      "text": "The forward and reverse sequences of the mtCOX1 gene were investigated, and the consensus sequences were obtained using BioEdit Sequence Alignment software (BioEdit7.1) [29]. The nucleotide sequences of S. frugiperda mtCOX1 collected from the indicated locations were compared using the GenBank database at the National Centre for Biotechnology Information (NCBI). The obtained sequences were aligned using Clustal W (v2.1). Sequences were aligned and compared with the previously reported sequences of the C- and R-strains of the fall armyworm (accession numbers: U72974 for the C-strain and U72977 for the R-strain) (Table 2). Then, the identity of each mtCOX1 sequence was established by comparison with the available DNA sequences in the NCBI database and subsequently compared with the previously reported corn and rice haplotype sequences of the fall armyworm (Table 2). The newly obtained DNA sequences of the S. frugiperda larvae were deposited in the GenBank under the indicated accession numbers (Table 2).",
+      "textSha256": "5c6a378cf169ed761897cc737fb4ac8cc957ee950e1e3eefa82d41f6fc337a16",
+      "section": "2.5. mtCOX1 Sequence Analysis and Species Identification",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:5e4fef417f032d5ba1c4a98ffb848286e6a77ce3cd739bd5667e4c5a988737ac",
+      "text": "For mtCOX1 amplification, the PCR reaction mixtures of a final volume of 20 µL were prepared using 10 µL of 2 × Quick Taq™ HS DyeMix (Toyobo Co., Ltd., Osaka, Japan), 0.4 µL of each primer, 2 µL of DNA template, and completed by adding 7.2 µL of nuclease-free water. The PCR reaction conditions for amplifying mtCOX1 were as follows: initial denaturation at 92 °C for 5 min followed by 35 cycles of 92 °C for 60 s (denaturation), 55 °C for 60 s (annealing), and 72 °C for 60 s (extension), and a final extension at 72 °C for 5 min using a T100 Thermal Cycler (Bio-Rad, Hercules, CA, USA).",
+      "textSha256": "5e4fef417f032d5ba1c4a98ffb848286e6a77ce3cd739bd5667e4c5a988737ac",
+      "section": "2.3. PCR Amplification",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:6b02dcc9418448d773e7f9bb639657be37108ef365a021e5cad6c93d719a9f39",
+      "text": "To overcome this diagnostic limitation, molecular tools are essential to characterize the strain identity of the invading populations accurately and improve tailored control practices. Molecular identification methods, particularly those based on mitochondrial DNA (such as the cytochrome oxidase subunit I (mtCOX1) gene) and nuclear markers like the triosephosphate isomerase (Tpi) gene, have been widely used to differentiate FAW strains [14,19,20]. Within the African context, these diagnostic tools have not only helped identify strain types but also traced invasion routes and revealed complex patterns of population structure and gene flow in S. frugiperda [6,21].",
+      "textSha256": "6b02dcc9418448d773e7f9bb639657be37108ef365a021e5cad6c93d719a9f39",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:6f9c49d49b822cdc71f4933473627322a35428681bb33dc38da2f0c1549d4c7e",
+      "text": "Furthermore, the phylogenetic observations revealed that two haplotypes showed a mixed nucleotide profile between the rice and C-strains (OP648105 and OP649581) (Figure 4). In addition, three R-strain-derived haplotypes were noticed (OP648094, PP992967, and MT323220) (Table 3). In the Kaliopia population (OP648094), a substitution mutation at nucleotide N9 from A to T (A9T) was observed; therefore, this haplotype is derived mainly from the R-strain (Table 3 and Table 4). In Sohag, another R-strain-derived haplotype (PP992967) was observed by substitution of nucleotide A to T at position 549 (A549T) (Table 3). In another location in Egypt (MT323220), four SNP mutations were observed at the indicated positions (A281G, A420C, A461C, and T570A) (Table 3).",
+      "textSha256": "6f9c49d49b822cdc71f4933473627322a35428681bb33dc38da2f0c1549d4c7e",
+      "section": "3.4. Geographical Distribution of S. frugiperda Strains and Haplotypes Across Egypt",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:72ca349acd3a2e913cc1faa8b72b6ac2c9ba5a51b87acaca979de561e4bfdaf1",
+      "text": "The fall armyworm, Spodoptera frugiperda (S. frugiperda) (Lepidoptera: Noctuidae), is a polyphagous agricultural pest native to the Western Hemisphere. It attacks several economically important crops, including maize, rice, and sorghum [37], and has expanded rapidly into Africa, Asia, Europe, and Australia [4,6,8,38,39], causing substantial economic losses worldwide. This pest was first reported in Africa in 2016, and initially appeared in Benin, Nigeria, Togo, and São Tomé and Príncipe [6]. In Egypt, it was identified for the first time in June 2019 in Aswan Governorate, specifically in Kom-Ombo and Edfo, and subsequently spread to other agricultural regions, including Luxor, Qena, Sohag, and Assiut [12,40]. Maize is the main host infested by S. frugiperda, and to a lesser extent, sorghum [40]. However, during the study period, larvae were sampled exclusively from maize crops because no infestations were observed on alternative hosts.",
+      "textSha256": "72ca349acd3a2e913cc1faa8b72b6ac2c9ba5a51b87acaca979de561e4bfdaf1",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:7448fc415257e2bb56fed479f50d599a661d416b8faf828cfbb355eceef9284b",
+      "text": "Interestingly, data obtained from the phylogenetic analyses (Figure 4) revealed that, the R-strain haplotypes were found in most studied governorates including; Aswan (PX090779, OQ920901, and OQ150895), Qena (PP992969), Sohag (OP649582 and PP992967), Assiut (PX091301, PX091299, PX091302, PX091303, and PP992968), New Vally (PP992966), Menufia (OQ925919), Kafr-Elsheikh (OP647509, OP649580, and OQ920981), and Kaliopia (OP648094) (Table 3 and Figure 4). However, the C-strain populations were observed in fewer locations including; Aswan (PP992965), Qena (OP649581), Sohag (OP648105), Assiut (PX091297, PX091298, and PX091300), Kafr-El-Sheikh (PX090780), and El-Behira (PP249931, and PP658132) Governorates (Table 3, and Figure 4). The geographical distribution of the R-strain was observed in several regions without rice cultivation, such as Aswan, Qena, Sohag, New Valley, and Assiut Governorates (Figure 5).",
+      "textSha256": "7448fc415257e2bb56fed479f50d599a661d416b8faf828cfbb355eceef9284b",
+      "section": "3.4. Geographical Distribution of S. frugiperda Strains and Haplotypes Across Egypt",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:7930a889c2e2683993793b66bd78fb5911c492e2658249d9bc2124011fa4e4a2",
+      "text": "The predominance of the R-strain (about 66%) in the present study is consistent with findings from Kenya, where both strains coexisted, but the R-strain was more prevalent [10]. However, other studies have suggested that invasive populations are frequently associated with the C-strain [48]. These differences may reflect variation in invasion history, host availability, environmental conditions, and sampling design. Therefore, strain prevalence should be interpreted regionally and assessed through continued, standardized surveillance rather than generalized assumptions about invasive populations. Nevertheless, because in this study sampling was restricted exclusively to maize owing to the recent invasion of S. frugiperda into Egypt, the full extent of host-associated strain diversity and haplotypic variation may not be completely captured. Consequently, the observed strain distribution might not fully represent populations associated with alternative cultivated host plants.",
+      "textSha256": "7930a889c2e2683993793b66bd78fb5911c492e2658249d9bc2124011fa4e4a2",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:7c5ea440b32f21dc133dcbfd4b932f1f8144e306ed54ff1c067530b7a48a9071",
+      "text": "A major challenge in understanding the invasion biology and managing S. frugiperda is its internal genetic divergence. While morphologically identical, this species actually consists of two genetically distinct strains: the corn strain (C-strain) and the rice strain (R-strain) [14]. These sympatric strains have evolved divergent ecological, physiological, and behavioral profiles that dictate their interactions with host plants. The host plant preferences of the two strains differ significantly: the C-strain shows a strong affinity for large host plants, mainly maize and sorghum, whereas the R-strain is primarily associated with smaller host plants such as rice and wild pasture grasses [15]. While the evolutionary mechanisms maintaining this divergence have been extensively documented within their native Western Hemisphere habitats, the distribution, spatial interaction, and ecological behavior of these strains in newly invaded territories remain poorly understood. Early genetic investigations across the African continent have confirmed the presence of both parental strains alongside complex hybrid forms [16,17]. The emergence of these hybrids introduces significant ecological uncer",
+      "textSha256": "7c5ea440b32f21dc133dcbfd4b932f1f8144e306ed54ff1c067530b7a48a9071",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:86737bc99a38f759efcb786f56c9465c91497e8640c44c45f340c58ebeea91c4",
+      "text": "A phylogenetic tree for the mtCOX1 gene was constructed using the maximum likelihood (ML) method implemented in MEGA 12 software, following sequence alignment alongside reference sequences from GenBank using MUSCLE as sub-options in MEGA12. The best-fitting nucleotide substitution model was objectively selected using MEGA’s built-in model-selection procedure, which identified the Hasegawa–Kishino–Yano (HKY) model with a gamma distribution (+G) as the optimal model for our dataset. The robustness of the phylogenetic branches was evaluated using 1000 bootstrap replicates.",
+      "textSha256": "86737bc99a38f759efcb786f56c9465c91497e8640c44c45f340c58ebeea91c4",
+      "section": "2.5. mtCOX1 Sequence Analysis and Species Identification",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:931cdc95730816a2afbb4e9df2cb413a1c604e11f214f8b8e1dce06229098575",
+      "text": "Comparative sequence analyses of the S. frugiperda larvae collected from nine locations in Egypt against the previously studied C-strain (U72974) and R-strain (U72977) demonstrated that specimens from Aswan (PX090779), Qirqaris (PX091301), Manfalout (PX091299), Cid region (PX091302), and Awlad Ibrahim (PX091303) exhibited 100% identity with the R-strain, confirming their classification as R-strain haplotypes (Table 3). Conversely, specimens from Kafr El-Sheikh (PX090780), Manqabad (PX091297), Experimental Farm of Agriculture of Assiut University (PX091298), and Agriculture Directorate (PX091300) showed 100% identity with the C-strain (Table 2). In addition, phylogenetic analysis confirmed the same pattern of strain identification and diversity (Figure 3). Therefore, the present study revealed the presence of only two haplotypes in the tested specimens: one belonging to the R-strain haplotype 1, and the other to the C-strain haplotype 1 (Figure 3).",
+      "textSha256": "931cdc95730816a2afbb4e9df2cb413a1c604e11f214f8b8e1dce06229098575",
+      "section": "3.2. Sequence Analysis and Phylogenetic Tree for Identification of S. frugiperda Strains",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:9da6ad7f265ccafdfe0311f0ff903a8c1a6c6bcc4e480576fdeefb0b658a0851",
+      "text": "Sequence alignment analysis performed to determine the single nucleotide polymorphism (SNP) variations in the mtCOX1 gene fragment showed eleven different nucleotides (mtCOX133, mtCOX178, mtCOX1132, mtCOX1168, mtCOX1219, mtCOX1450, mtCOX1525, mtCOX1531, mtCOX1561, mtCOX1595, and mtCOX1624) between the corn and R-strains (Table 2 and Figure 2).",
+      "textSha256": "9da6ad7f265ccafdfe0311f0ff903a8c1a6c6bcc4e480576fdeefb0b658a0851",
+      "section": "3.1. Molecular Identification of S. frugiperda",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:a3c40fc1c9ebf03bb087de2df9b1dc5ee1fc0d4cf98d5671b9a7158cd5e75f51",
+      "text": "Overall, multiple mtCOX1 haplotypes were identified among both newly sampled and previously reported sequences of S. frugiperda in Egypt. These findings provide baseline molecular information that may be considered in future studies evaluating host association and developing strain-specific management strategies. Further large-scale investigations involving additional governorates, host plants, seasons, and nuclear genetic markers are needed to clarify dispersal patterns, the origin of potentially admixed haplotypes, and the biological significance of observed variation. Integrating these findings into regionally adapted IPM programs could offer insights for enhancing the precision and sustainability of S. frugiperda management in Egypt.",
+      "textSha256": "a3c40fc1c9ebf03bb087de2df9b1dc5ee1fc0d4cf98d5671b9a7158cd5e75f51",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:af5a8af95cc1a9e0e03b0bcb0200ef5cf7178cb16dd89fcd5fcf4ef10237997e",
+      "text": "The present study combined newly generated sequencing data with previously published information to investigate the geographic strain distribution and haplotype diversity of S. frugiperda in Egypt. Genetic markers are valuable for distinguishing the C- and R-strains and for supporting accurate monitoring [46,47]. This distinction is relevant because the strains may differ in host association, life-cycle characteristics, and mating behavior, potentially affecting population dynamics and the timing or effectiveness of management interventions [18]. While the progressive establishment of S. frugiperda may induce spatio-temporal variations over time, our current sampling framework remains justified. In this study, the limited number of newly sequenced specimens and the restriction to maize crops are likely explained by the recent pest introduction into the local environment. Consequently, the pest appears to be in its initial colonization phase, a hypothesis strongly supported by the fact that no infestations on wide alternative host plants were recorded during the study period.",
+      "textSha256": "af5a8af95cc1a9e0e03b0bcb0200ef5cf7178cb16dd89fcd5fcf4ef10237997e",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:b08bd6165ed5699f83c6963108e96e66b248f0d710276a1a0335b5b4c6283437",
+      "text": "The fall armyworm (FAW), Spodoptera frugiperda (S. frugiperda) (J.E. Smith) (Lepidoptera: Noctuidae), represents a major economic and ecological challenge for modern agriculture. Characterized by an exceptionally broad polyphagous host range, high reproductive capacity, rapid generation turnover, and remarkable long-distance migratory capabilities, this species poses a severe threat to global food security and agricultural economies [1,2,3]. Although historically indigenous to the tropical and subtropical regions of the Americas, S. frugiperda has recently transitioned into a global invasive pest, systematically breaching geographic barriers to establish persistent populations across sub-Saharan Africa, Asia, and parts of Europe, causing significant agricultural damage [2,4,5]. The ecological ramifications of this range expansion are profound; the pest targets critical economic and staple crops, including maize (Zea mays), sorghum (Sorghum bicolor), rice (Oryza sativa), and cotton (Gossypium hirsutum), alongside hundreds of other plant species, resulting in substantial yield losses and widespread market disruptions [1,2,3].",
+      "textSha256": "b08bd6165ed5699f83c6963108e96e66b248f0d710276a1a0335b5b4c6283437",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "pest": 1,
+        "tropical": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:b10985376d6e31274784d172d9b91692acf239f5f0b42af07a5171b4a402f7b5",
+      "text": "The PCR products were purified using the FavorPrep™ gel/PCR purification kit according to the manufacturer’s recommendations (Favorgen Biotech Corp., Pingtung, Taiwan). Purified PCR products of the mtCOX1 gene were then sequenced to screen mutations associated with genetic differentiations to discriminate C- and R-strains as previously described [5]. The purified DNA was sequenced using the BigDye Terminator v3.1 Cycle Sequencing Kit (Thermo Fisher Scientific, Applied Biosystems, Vilnius, Lithuania) and Applied Biosystems 3500/3500xL Genetic Analyzer (Applied Biosystems, Foster City, CA, USA).",
+      "textSha256": "b10985376d6e31274784d172d9b91692acf239f5f0b42af07a5171b4a402f7b5",
+      "section": "2.4. mtCOX1 Gene Sequencing",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:b1b6515c9593f8d7fde50a518d3068c60e2a1d3b94f2dedce40599689602fb50",
+      "text": "The PCR products of the amplified mtCOX1 gene were analyzed using 1% TBE agarose gel electrophoresis and visualized using HydraGreen™ Safe DNA Dye (ACTGene, INC., Piscataway, NJ, USA). The mtCOX1 bands with a product size of 708 bps were visualized under a UV illuminator along with a standard 1 kb Plus DNA marker (New England Biolabs, Ipswich, MA, USA) (Figure 1).",
+      "textSha256": "b1b6515c9593f8d7fde50a518d3068c60e2a1d3b94f2dedce40599689602fb50",
+      "section": "2.3. PCR Amplification",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:b3e23fe340c454b559236aecebcb91e88f8811b8b8ef0205a54c96964391d25c",
+      "text": "The mitochondrial Cytochrome Oxidase I (mtCOX1) gene sequence was used to discriminate between the C-strain and the R-strain of FAW, as previously shown [25,27]. Amplification of a partial sequence of the FAW mtCOX1 gene (708 bp) was performed using LCO 1490 and HCO 2198 universal primers (Macrogen, Seoul, Republic of Korea). The partial mtCOX1 gene was amplified using the primer pair LCOX1490 (5′-GGTCAACAAATCATAAAGATATTGG-3′) and HCO2198 (5′-TAAACTTCAGGGTGACCAAAAAATCA-3′) [28].",
+      "textSha256": "b3e23fe340c454b559236aecebcb91e88f8811b8b8ef0205a54c96964391d25c",
+      "section": "2.3. PCR Amplification",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:b6d0962f498630cfa70f8e705af29b557286ffcbb76efee8cf95c63c08791c9a",
+      "text": "Understanding the distribution and dynamics of S. frugiperda strains is a practical necessity with direct implications for integrated pest management (IPM), crop breeding programs, and national agricultural policy. As the pest consolidates its range across Africa and beyond, coordinated surveillance backed by robust molecular diagnostics is essential to design sustainable, long-term management strategies. This need is particularly pressing in Egypt. Since its introduction to Upper Egypt [12] and its subsequent expansion into the Nile Delta [13], S. frugiperda has threatened the stability of the country’s primary agricultural zones. The co-existence of both C- and R-strains has been confirmed across multiple regions in Egypt [22,23]. Despite the clear ecological and management risks associated with their co-occurrence, the current management framework in Egypt treats the pest as a single, uniform population. In this regard, there is a critical lack of high-resolution data regarding the geographical distribution of these strains and their specific haplotypes across different Egyptian governorates. Without identifying which strains dominate specific agricultural zones, current IPM and",
+      "textSha256": "b6d0962f498630cfa70f8e705af29b557286ffcbb76efee8cf95c63c08791c9a",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:c0b2ddc485567812d24c4887c2310970ddde4470ff08d5c6cae133e3c432a2e9",
+      "text": "The phylogenetic relationship was compared to those of the previously studied available sequences in the GenBank database using a maximum likelihood phylogenetic tree. The results revealed that 57% (5/9) of the specimens analyzed belonged to the mtCOX1-R-strain, whereas 43% (4/9) were identified as the COX1-C-strain. All the COX1-R-strain sequences (5 specimens) were 100% identical and likewise, all COX1-C-strain specimens were 100% identical (Table 2 and Figure 2).",
+      "textSha256": "c0b2ddc485567812d24c4887c2310970ddde4470ff08d5c6cae133e3c432a2e9",
+      "section": "3.1. Molecular Identification of S. frugiperda",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:c725756a65eed94c9729322d532f5b9d6cb15a19047adb65f264be30dd815085",
+      "text": "Effective management of an invasive species requires moving beyond simple detection to elucidate its underlying population structure. In newly invaded countries like Egypt, where diverse cropping systems of maize, sorghum, and rice coexist in close proximity, the presence of these strains and their potential hybrids could significantly alter the pest’s ecological footprint and its response to control measures. By employing molecular markers, specifically the mitochondrial cytochrome oxidase subunit I (mtCOX1) gene, this study provides the diagnostic precision required to map these host strains. Conducting a comparative sequence analysis of current and historical Egyptian haplotypes will allow us to track the evolutionary trajectory of the invasion, detect shifts in population dynamics, and provide Egyptian agricultural authorities with the empirical evidence needed to transition from reactive, broad-spectrum spraying to proactive, strain-specific management.",
+      "textSha256": "c725756a65eed94c9729322d532f5b9d6cb15a19047adb65f264be30dd815085",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:d33eddcf3bb00a1754dc25aca204d38ec98c4899c4fb9a6fcaf08b823b3c8ca8",
+      "text": "tainty, as genomic recombination between the strains may fundamentally alter the pest’s environmental adaptability, host-shifting capacity, and rate of insecticide resistance development [16,17,18]. Consequently, relying solely on visual taxonomic identification fails to capture the true functional diversity of the pest population. The existence of these strains and potential hybrids adds complexity to pest management, especially since the two strains differ in their reproductive behavior and susceptibility to insecticides [18].",
+      "textSha256": "d33eddcf3bb00a1754dc25aca204d38ec98c4899c4fb9a6fcaf08b823b3c8ca8",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:d7662ef9ce082933ca0532ca36c6aabb2fadde6e2076721a286f7c494d3fc583",
+      "text": " chemical control efforts will remain generalized. This lack of specificity potentially leads to an overreliance on broad-spectrum pesticides, accelerated resistance development, and suboptimal crop protection.",
+      "textSha256": "d7662ef9ce082933ca0532ca36c6aabb2fadde6e2076721a286f7c494d3fc583",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:e9dce063c6bafac75c0053406f481984a7c138a39da1a68240fd223e2383ad83",
+      "text": "Two genetically distinct lineages of S. frugiperda, commonly known as the corn (C) and rice (R) strains, have been reported in several African countries [9,10,41], and both have been confirmed in Egypt [22,23]. The C-strain is commonly associated with maize, cotton, and sorghum, whereas the R-strain is more frequently linked to rice, millet, and grasses [42]. Nevertheless, these host associations are not exclusive and may vary according to geographic and ecological conditions. Previous work documented both strains in Egyptian agricultural systems, including Nile corn plantations in Kafr-El-Sheikh, while the C-strain was also detected in summer corn plantations in the same governorate [22]. Recently, several studies have emphasized that many control and management strategies in Egypt have been implemented without considering the strain-specific responses of the fall armyworm [43,44,45]. Molecular surveillance is important for understanding population distribution and supporting locally appropriate control programs. The differentiation between C- and R-strains supports targeted pest management approaches, such as crop rotation and the development of resistant crop varieties tailored ",
+      "textSha256": "e9dce063c6bafac75c0053406f481984a7c138a39da1a68240fd223e2383ad83",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:ec80039e0a18fca6e236b326967cb1edd9943018f9c9266e239ecf2364fa30a7",
+      "text": "Understanding strain-specific host preferences can inform crop selection and rotation practices, while knowledge of genetic differences supports the development of targeted biocontrol agents and the strategic use of insecticides [49]. Strain and haplotype identification may contribute to more informed pest management by improving knowledge of host associations, population structure, and potential patterns of insecticide resistance. Nevertheless, the presence of a particular haplotype does not directly demonstrate a specific biological or resistance phenotype. Future studies should integrate molecular analyses with host-preference experiments, insecticide bioassays, field monitoring, and population genetic approaches.",
+      "textSha256": "ec80039e0a18fca6e236b326967cb1edd9943018f9c9266e239ecf2364fa30a7",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:ef67e6bed7c778af6c8bd24a2c97b7290781fd7445a35f0ef0379f77d0e79852",
+      "text": "At the Molecular Biology Institute of Assiut University, total genomic DNA was isolated from S. frugiperda larvae to sequence the mitochondrial cytochrome oxidase subunit I (mtCOX1) gene as previously described [24,25]. Larvae were washed twice with molecular-grade distilled water to remove residual ethanol and then homogenized after removing the heads and alimentary canals (Qiagen DNeasy Blood & Tissue Kit, Hilden, Germany) in a lysis buffer containing detergents and proteinase K for 2 h to disrupt cell membranes and digest proteins. Genomic DNA was purified using a silica-based column and eluted with distilled water. The purity of the extracted genomic DNA was investigated using spectrophotometry (A260/A280 ratios above 1.9) to ensure it was suitable for the downstream applications (PCR amplification and sequencing) of the mtCOX1 gene [26].",
+      "textSha256": "ef67e6bed7c778af6c8bd24a2c97b7290781fd7445a35f0ef0379f77d0e79852",
+      "section": "2.2. Genomic DNA Extraction",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:f6c96c2aac356d26939343c13a5e59a4032b05ee0e27c3544c9a8913b4eaaa48",
+      "text": "The first definitive bio-invasions outside its native range were confirmed in early 2016 within West and Central Africa, specifically across Benin, Nigeria, Togo, and São Tomé and Príncipe [6]. After this initial entry point, the pest expanded rapidly, continuously across the African continent, quickly establishing populations in major agricultural nations such as Ghana, Kenya, South Africa, Zambia, Cameroon, and Mozambique [7,8,9,10]. By 2019, FAW was first detected in Upper Egypt, rapidly becoming a major threat to staple crops such as maize and sorghum, which are essential to the country’s food security and economy [11,12]. The adaptive plasticity of the pest was further demonstrated in 2022, when extensive infestations were confirmed further north within the intensive, high-density cropping systems of the Nile Delta region [13]. This rapid northward expansion highlights the urgent need to understand the pest’s underlying population dynamics to mitigate its long-term economic impacts.",
+      "textSha256": "f6c96c2aac356d26939343c13a5e59a4032b05ee0e27c3544c9a8913b4eaaa48",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "cameroon": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111202:f7dbf0d1c6de5b3916d505f5245372c23819d374fc68bb0972963e3997c5e133",
+      "text": "In Lower Egypt and the Nile Delta, analysis of current and previously published sequences [22] indicated that the R-strain was the predominant strain in this geographical region. The C-strain was observed only in Kafr-El-sheikh (PX090780) and Elbehira Governorates (PP249931 and PP658132). The predominant R-strain main haplotype was identified in Menufia (OQ925919) and Kafr-Elsheikh Governorate (OP647509, OP649580, and OQ920981). A distinct R-strain haplotype from Kaliopia Governorate (OP648094) contained a single nucleotide polymorphism (SNP) mutation (a thymine-to-cytosine substitution at nucleotide position 9). Briefly, this study confirmed the presence of seven distinct S. frugiperda haplotypes, comprising three haplotypes belonging to the C-strain and four derived from the R-strain. Furthermore, two specific haplotypes (OP648105 and OP649581) were identified as potential products of inter-strain genetic exchange. Given the ongoing hybridization between these two strains, the emergence of additional C- and R-strain variants within Egypt is highly anticipated. Consequently, comprehensive and continuous genomic monitoring is imperative to optimize integrated pest management strate",
+      "textSha256": "f7dbf0d1c6de5b3916d505f5245372c23819d374fc68bb0972963e3997c5e133",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804715",
+        "doi": "10.3390/insects17111202",
+        "url": "https://doi.org/10.3390/insects17111202",
+        "title": "Identification and Distribution of the Fall Armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae), Strains and Haplotypes in Egypt",
+        "authors": [
+          "Reham A. Aboelela",
+          "Azza A. Awad",
+          "Hassan F. Dahi",
+          "Ahmed M. A. Ibrahim",
+          "Hesham R. El-Seedi",
+          "Hend O. Mohamed"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804715/fullTextXML",
+        "retrievalSha256": "596bd0ddc5ef30e8e5bdb094f0105df8f55453a1d4de484c1266f7d2cf3a2ff2"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

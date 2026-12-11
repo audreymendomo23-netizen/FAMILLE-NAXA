@@ -1,0 +1,1343 @@
+{
+  "source": {
+    "pmcid": "PMC13807374",
+    "doi": "10.3390/plants15223612",
+    "url": "https://doi.org/10.3390/plants15223612",
+    "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+    "authors": [
+      "Alfred Alinda Khamala",
+      "Edna Kirumba Muthamia",
+      "Patrick Kirsteen Okoth",
+      "Fidelis Levi Odhiambo Ombura",
+      "Fathiya Mbarak Khamis"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+    "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+  },
+  "fragments": [
+    {
+      "id": "10.3390/plants15223612:0f457f8667496449c837e4aa125c16a4c4a2fc9e31aa1ce948e0a0da03488344",
+      "text": "Plants contain bioactive metabolites with proven activity, including terpenoids, alkaloids, phenolics, glucosinolates, and flavonoids [14,15]. These plant-based derivatives have the potential to act through several mechanisms (ovicidal, larvicidal, antifeedant, repellent, growth-inhibitory, and fecundity-suppressing mechanisms) that ultimately reduce the risk of resistance and align well with integrated pest management (IPM) [16,17].",
+      "textSha256": "0f457f8667496449c837e4aa125c16a4c4a2fc9e31aa1ce948e0a0da03488344",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:0f69b198533a8561a4d179b9573e444da9c63c16d8b1254a2bef3ab392eabe10",
+      "text": "This study compiled peer-reviewed studies on plant extracts, essential oils, and phytochemicals tested against agricultural pests, disease vectors, and phytopathogens (Table 1 and Table A1). Recorded variables were plant species, active compound, type of extract, target organism, reported bioactivity, and the source publication. A record was included when a plant–target or compound–bioactivity relationship was reported in the cited publication. Records were excluded when the plant source, target organism, or bioactivity endpoint could not be identified. This review is an evidence map (scoping-type) and was not designed as a systematic review or meta-analysis.",
+      "textSha256": "0f69b198533a8561a4d179b9573e444da9c63c16d8b1254a2bef3ab392eabe10",
+      "section": "4.2. Data Compilation and Curation",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:11e1657dd7b792a545d1f8b276f2a0d7fc40f6636cb2c90b96b43006089e63d5",
+      "text": "Piperine is an alkaloid that has been obtained from Piper nigrum and manages S. litura and Mythimna separata [30,36]. The Piper species also contain other bioactive compounds like limonene, linalool, naphthalene, and caryophyllene, which exhibit ovicidal and larvicidal properties against Callosobruchus maculatus [37]. Piper ribesioides, for instance, contains pinocembrin and pinostrobin, which are toxic to beet armyworm (Spodoptera exigua) larvae [35]. The other bioactive compound extensively researched is capsaicin, which was found to delay larval development and reduce pupal moulting in H. armigera [14,39]. Similar effects of this metabolite have been observed against H. zea, Heliothis virescens, S. frugiperda, and S. latifascia [14,40]. Capsaicin’s antimicrobial activity has been demonstrated against several bacterial species [55,56], illustrating the ability of this metabolite to target several organisms.",
+      "textSha256": "11e1657dd7b792a545d1f8b276f2a0d7fc40f6636cb2c90b96b43006089e63d5",
+      "section": "Insect Pest Management",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:17e840ac455813376f8bd146846c144933790cd536bf4afa06ad58f458311509",
+      "text": "S. trilobata had the highest plant degree (9), but this came from two publications: three mosquito records [33] and six fungal or oomycete records [34], the latter from a review article. When fungi were excluded, its degree fell to 3, and when mosquitoes were also excluded, it had no remaining links. A. indica had a degree of 7 from six publications, but five of its seven links rested on a single study [23]. Among targets, S. litura had a degree of 9 (seven publications) and the highest betweenness centrality (0.30), connecting plants from several families. S. frugiperda (degree 4) and H. armigera (degree 3) followed. Degree correlated positively with the number of supporting publications for both plants and targets, as shown in Table 2.",
+      "textSha256": "17e840ac455813376f8bd146846c144933790cd536bf4afa06ad58f458311509",
+      "section": "2.2. Connectivity",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:180f276932ea49650800dce1aa5c0352c34b4bc026a800766dc3a8d3786d8964",
+      "text": "efore recommending practical IPM deployment.",
+      "textSha256": "180f276932ea49650800dce1aa5c0352c34b4bc026a800766dc3a8d3786d8964",
+      "section": "5. Conclusions",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:215948141f9d4362e6fa3b8d5934827a2bbede4d1f3c47e20f3caf10721d7c2a",
+      "text": "The clustered bipartite structure demonstrates specialization and existing redundancies within botanical pest-control strategies. Thus, it was clear that some plant species were closely associated with specific pests, while other plants exhibited broad cross-cluster connectivity. These different modes of action suggest both specific and broad bioactivity of botanical extracts against pests. Such observed redundancy is critical in pest management, especially in preventing drug resistance [16,17]. Therefore, these findings may propose alternating phytochemical use or adopting a rational combinational approach in designing phytochemicals with overlapping functional roles.",
+      "textSha256": "215948141f9d4362e6fa3b8d5934827a2bbede4d1f3c47e20f3caf10721d7c2a",
+      "section": "3.2. Structural Specialization and Functional Redundancies Using Bipartite Networks",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:25e2b9c722d7d4a08ac90bdceadcdefeda9848dcfaf41a3e2e9a3cac5424c2d2",
+      "text": "Other significant biological sources of bioactive metabolites have demonstrated insecticidal properties, such as the methanolic extracts of Gliricidia sepium against H. armigera [28,31]. Extracts of Curcuma longa were also found to mitigate weevils in stored maize [31]. Seed-oil extracts of Jatropha curcas show insecticidal activity against S. frugiperda, S. litura, Plutella xylostella, and Copitarsia decolora [46,47,50,51]. Essential oils of Sphagneticola trilobata possess ovicidal and larvicidal effects on mosquito vectors while remaining relatively safe to selected non-target microorganisms [33,34]. Hesperidin from citrus fruits exhibits larvicidal effects against Culex pipiens by inhibiting acetylcholinesterase [43]. Extracts of Schinus terebinthifolius are toxic to S. littoralis [44]. These data demonstrate that several plants act as potential sources of bioactive metabolites that can be employed in pest control, particularly in agricultural settings.",
+      "textSha256": "25e2b9c722d7d4a08ac90bdceadcdefeda9848dcfaf41a3e2e9a3cac5424c2d2",
+      "section": "Insect Pest Management",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:2fcdd68d61f74bb69a97acffcbe6229daf3ac0daee5be9f67e320eec06fe436b",
+      "text": "constituents, on the other hand, were strongly associated with contact toxicity, indicating their suitability for topical or fumigant applications. Interestingly, our predictions found some compounds with specialized activity, mainly associated with contact toxicity, such as piperine. Such specificity indicates the potential for targeted deployment in integrated pest-control strategies where selective modes of action are desirable.",
+      "textSha256": "2fcdd68d61f74bb69a97acffcbe6229daf3ac0daee5be9f67e320eec06fe436b",
+      "section": "3.4. Compound-Bioactivity Networks Reveal Functional Diversity and Mode-of-Action Specialization",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:366994a7a560ee279bb5507feafd0f89f641d72453a00ab2bde09756633e9607",
+      "text": "Table A1 lists 49 compounds or extracts, along with their reported bioactivity classes, where contact toxicity was recorded most often (25 entries), followed by antifeedant (20), larvicidal (13), ovicidal (11), and adulticidal (10) activity. Fecundity suppression was recorded twice, for azadirachtin and β-asarone. β-asarone was reported in six classes, and azadirachtin in five. Piperine was recorded for contact toxicity only. Out of the 18 entries for individual essential-oil constituents, 14 were reported for contact toxicity only, and four (linalool, caryophyllene, limonene, and naphthalene, counted by entry) for three classes. Figure 5 is an illustrative plot of a specificity index against the number of target organisms. Its values are simulated and calculated from the number of targets alone and were not used to prioritize compounds.",
+      "textSha256": "366994a7a560ee279bb5507feafd0f89f641d72453a00ab2bde09756633e9607",
+      "section": "2.5. Bioactivity Classes of Compounds and Extracts",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:3e1e15b078b06e2dc2fc5c7ce57812dfe30bab5dbf7b1ae2ef779bda99f738bb",
+      "text": "From the volcano-style plot, a narrow bioactivity spectrum was observed for rocaglamide and azadirachtin, though they had demonstrated high relative frequency, implying a more focused functional profile than broad-spectrum applications [25]. Such visualization frameworks illustrate how computational meta-analyses can assist in triaging candidate compounds for laboratory validation, bioassay design, and formulation optimization.",
+      "textSha256": "3e1e15b078b06e2dc2fc5c7ce57812dfe30bab5dbf7b1ae2ef779bda99f738bb",
+      "section": "3.5. Statistical and Analytical Basis for the Prioritization of Compound Efficacy",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:48732f7360ff6b5a248ac502b8135fd7574bf40ba87f13404606692b6993121b",
+      "text": "Datasets generated from the publications were organized either as plant/compound sources or as pest targets and represented as bipartite networks. In the network, the nodes denote botanical sources/phytochemicals or pest species, while the network edges represent documented bioactivity relationships. We used the NetworkX platform in Python to construct and visualize these networks, and graphical layouts were generated using a force-directed spring algorithm.",
+      "textSha256": "48732f7360ff6b5a248ac502b8135fd7574bf40ba87f13404606692b6993121b",
+      "section": "4.2. Data Compilation and Curation",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:4bbaa548cfb9b0b4b4631f8655168cb72c91d40bb06afcaeb57199b92c982d15",
+      "text": "Our analysis shows that these botanical pest-control methods could be structured within the ecological–chemical interaction network rather than viewed as a relationship between the plant and the pest. These predictions further point out that highly connected plant species function as valuable hubs for multi-target management, while group formations suggest common susceptibility among pest guilds. This study has observed existing redundancies of plant-derived bioactivities in targeting pests, highlighting the potential of phytochemicals in resistance management, compound rotation, or combinational formulations. Antifeedant activity of the bioactive compounds emerged as one of the most widely distributed functional traits, which is very promising as a sustainable, non-lethal mechanism of action. In contrast, fecundity suppression was relatively rare, identifying a promising but underexplored direction for future botanical pesticide discovery. Opportunities arise in this underutilized platform of insecticide development, where phytochemicals demonstrate an alternative approach for pest control. To enhance translationability, further laboratory and field trials on the candidate compoun",
+      "textSha256": "4bbaa548cfb9b0b4b4631f8655168cb72c91d40bb06afcaeb57199b92c982d15",
+      "section": "3.6. Translational Consequences for Integrated Pest Management and Botanical Pesticide Development",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:4c8fddf26369a5102547a59ee06c41f1b101547c17f5dc7d5c4f50fcad266e69",
+      "text": "Records were converted into bipartite graphs with plant sources and target organisms as nodes and documented relationships as edges. Graphs were built and analyzed with NetworkX (version 3.6.1; NetworkX developers, originally Los Alamos National Laboratory, Los Alamos, NM, USA) [65] in Python (version 3.12.3; Python Software Foundation, Wilmington, DE, USA). Heatmaps and layouts were drawn with Matplotlib (3.10.8), seaborn (0.13.2), and pandas (3.0.2) (open-source projects; fiscal sponsor NumFOCUS, Austin, TX, USA). Network density, connected components, degree, betweenness centrality, and the number of supporting publications per node were calculated. Communities were detected with the Louvain algorithm [60] (best of 10 random starts), and partition quality was measured as modularity (Q) [61]. To test whether Q exceeded chance expectation, 500 degree-preserving randomizations of the bipartite graph (edge swaps) were generated, and the empirical p-value was the proportion of randomized Q values greater than or equal to the observed value. The relationship between degree and number of supporting publications was tested with Spearman’s rank correlation (SciPy 1.17.1). Analyses were r",
+      "textSha256": "4c8fddf26369a5102547a59ee06c41f1b101547c17f5dc7d5c4f50fcad266e69",
+      "section": "4.3. Network Construction and Analysis",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:51d73faeeea8cf4f5508a9886dab67731ef9ba6435d4a79ccccb6206f88139c9",
+      "text": "Through the utilization of network and matrix visualizations, this study has demonstrated the usefulness in organizing complex botanical pesticide evidence and identifying promising plant sources, phytochemicals, pest targets, and research gaps. Our analysis suggests that the fall armyworm and related lepidopterans (S. frugiperda, S. litura, and H. armigera) are the best-studied targets, whereas aphids, storage pests, and many other taxa are poorly covered. Based on breadth of reported bioactivity and the number of pest targets, azadirachtin, β-asarone, capsaicin, piperine and the essential-oil constituents linalool, limonene and caryophyllene are proposed as priority candidates for standardized bioassays against fall armyworm. These findings are hypothesis-generating and not proof of efficacy, and they should be validated through laboratory bioassays, field trials, toxicity assessments, formulation studies and evaluation of non-target effects before IPM deployment. Therefore, future research is recommended to validate the prioritized compounds through standardized laboratory bioassays, field trials, toxicity assessments, formulation studies, and evaluations of non-target effects b",
+      "textSha256": "51d73faeeea8cf4f5508a9886dab67731ef9ba6435d4a79ccccb6206f88139c9",
+      "section": "5. Conclusions",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:52421f995cebb6010b3bff9c75d9d99885571166243dfb0e5e1d790879e5f902",
+      "text": "Currently, combination approaches are becoming popular, where it has been observed that the combinations of terpenoids and phenolics often display higher toxicity and reduced resistance risk compared with single agents [57,58]. Specifically, α-terpineol and thymol enhance the effectiveness of 1,8-cineole and linalool against Chilo partellus. Mixtures containing trans-anethole, citronellal, thymol, and α-terpineol improve control efficacy through multiple mechanisms that include interference with detoxification, feeding, and moulting pathways [41,42]. These findings illustrate the potential of combination approaches in effective management of pests through targeting different pathways in pests.",
+      "textSha256": "52421f995cebb6010b3bff9c75d9d99885571166243dfb0e5e1d790879e5f902",
+      "section": "Insect Pest Management",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:548d4f18c1937c796e25b8bbf4981a65fe04d9c91386e07bbd62d93159a1695d",
+      "text": "Using the adopted network and matrix-based analytical methods, the activity network option revealed a highly structured landscape of interactions distinguished by hubs, clusters, and modular linkage patterns. The dataset contained 54 plant–target records compiled from Table 1. These involved 22 plant taxa, one aggregate monoterpenoid blend (“assorted plants”), and 35 target organisms, giving 58 nodes. Network density was 0.067, meaning that only about 7% of possible plant–target pairs have been documented. The network split into six connected components, that is, groups of nodes that are linked to one another but not to any node outside the group. The largest component (37 nodes, 64% of all nodes) contained 15 plants and 22 insect targets. These targets were mainly crop and stored-product pests, such as S. frugiperda, S. litura, H. armigera, and Tribolium spp., and the component was held together by S. litura, which was tested against nine of the 15 plants. The second component (13 nodes) contained four plants (S. trilobata, Illicium verum, Syzygium aromaticum, and Trachyspermum ammi), three mosquito vectors, and six fungal or oomycete pathogens, and it was connected only through t",
+      "textSha256": "548d4f18c1937c796e25b8bbf4981a65fe04d9c91386e07bbd62d93159a1695d",
+      "section": "2.1. Network Structure of Plant–Insect Interactions",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:5e70e00cd0fd65935143232a48694a081a2087df8e857cf79f51c6e536352f45",
+      "text": "Louvain community detection [60,61] assigned the nodes to ten communities with a modularity of Q = 0.740. Because sparse bipartite graphs have high modularity by chance, Q was compared with 500 degree-preserving randomizations of the same graph (mean Q = 0.707 ± 0.018). The observed value was not clearly higher (p = 0.052). The same was true after excluding fungal records (Q = 0.730 vs. 0.701, p = 0.066) and after excluding fungal and mosquito records (Q = 0.677 vs. 0.665, p = 0.281). The six groups are therefore connected components of a sparse dataset, and they are not statistically supported knowledge domains. The reported (Q) values correspond to the network partitions obtained by maximizing modularity and demonstrated stepwise on Supplementary Files Table S1. Network metrics and community structure for Table S1A–F.",
+      "textSha256": "5e70e00cd0fd65935143232a48694a081a2087df8e857cf79f51c6e536352f45",
+      "section": "2.1. Network Structure of Plant–Insect Interactions",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:62b6ddfbb81e3ab243262b1e7a3afe3f5a86e9e2950beb88eaffb53f1a572042",
+      "text": "On one hand, the network topology indicated that several plant species acted as high-connectivity nodes, particularly A. indica (neem) and S. trilobata (creeping daisy). The nine targets of S. trilobata came from two publications [33,34], and the six fungal records came from a review rather than primary experiments [34]. Five of the seven targets of A. indica rest on one study [23]. Their extensive connectivity across multiple pest taxa supports documented longstanding evidence of broad-spectrum bioactivity. However, though presented as vital central components of multi-target pest-suppression strategies with higher degrees between nodes, these findings are provisional and need confirmation in primary studies, particularly in crop insects. From an application point of view, such high-degree nodes are promising candidates for integrated pest management (IPM) to simultaneously manage wide pest regimes.",
+      "textSha256": "62b6ddfbb81e3ab243262b1e7a3afe3f5a86e9e2950beb88eaffb53f1a572042",
+      "section": "3.1. Network-Based Characterization of Plant-Pest Bioactivity Landscapes",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:656cdb8b9ea82fc8c62486db63d9004051a0dc483cac827364f3686255816956",
+      "text": "Illustrative target-count transformation. Figure 5 was constructed using an illustrative log-transformed target-count index, calculated as follows:In=log10n+1 where n denotes the number of documented target organisms associated with a compound or extract. The addition of one allows the transformation to be defined when the target count is zero. Higher index values indicate more documented targets in the compiled evidence base. The index is a deterministic transformation of target count and does not measure biological specificity, effect size, statistical significance, or efficacy. It was used for illustration only and was not used to prioritize compounds, as reflected in Figure 5.",
+      "textSha256": "656cdb8b9ea82fc8c62486db63d9004051a0dc483cac827364f3686255816956",
+      "section": "2.5. Bioactivity Classes of Compounds and Extracts",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:718f00921e6f7cb444a8911d16fe3be51b944e1171e8f34f94d96782fcdd7933",
+      "text": "Neem is among the most extensively studied botanical sources of insecticidal compounds [22,23]. Neem extracts have been shown to control Tribolium confusum and Sitophilus oryzae [24]. When used in combination with Gliricidia sepium extracts, neem can suppress Murgantia histrionica, Pieris oleracea, Melanoplus sanguinipes, Phyllotreta cruciferae, and Lipaphis erysimi, while leaving beneficial arthropods largely unharmed [23]. The selective toxicity of neem-derived products is therefore desirable for sustainable crop protection. Another important metabolite is rocaglamide, which is obtained from Aglaia elaeagnoidea and has been demonstrated to exhibit inhibitory activity against Helicoverpa armigera [25]. Bioactive compounds from more than 30 Aglaia species have also shown activity against the gypsy moth (Lymantria dispar) and the cotton leafworm (Spodoptera littoralis) [38].",
+      "textSha256": "718f00921e6f7cb444a8911d16fe3be51b944e1171e8f34f94d96782fcdd7933",
+      "section": "Insect Pest Management",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:756b1c3c1d13d321938530a4863413585141d9d72a188ccd49fea2efb8a3961e",
+      "text": "Network density is the proportion of observed connections relative to the maximum possible number of connections among all nodes in the network. For the undirected network used in this study, density (D) was calculated as follows:D=2E/NN−1 where (E) is the number of observed edges, and (N) is the total number of nodes in the network. Substituting these values into the equation yielded a network density of 0.067. Thus, approximately 6.7% of all theoretically possible connections were present in the observed network, indicating that the network was relatively sparse.",
+      "textSha256": "756b1c3c1d13d321938530a4863413585141d9d72a188ccd49fea2efb8a3961e",
+      "section": "4.3. Network Construction and Analysis",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:770a90f6f41dd8c2cabc4db7101187c382873082e0a8089eb7390766119f01b4",
+      "text": "The dataset used in this study was assembled purposively, reflecting only the sampled literature and not the whole field. Some records used in this study relied on secondary sources, which may not be reliable. Moreover, extract types, solvents, life stages, and endpoints differ between studies, so records are not directly comparable. The study is mainly hypothesis-generating; thus, it used simulated values only to illustrate how prioritization could be displayed once standardized data are available. Simulated values cannot, therefore, support prioritization, so no conclusions are drawn from it. Future work should use standardized values such as LC50, LD50, repellency percentage, feeding inhibition index, or pooled effect sizes from meta-analysis.",
+      "textSha256": "770a90f6f41dd8c2cabc4db7101187c382873082e0a8089eb7390766119f01b4",
+      "section": "3.7. Limitations of the Study",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:8026aa3fb5f0ad84bdebeb09bb0f74a3b62d66bc44b020707950861901fc07d2",
+      "text": "Plant-derived secondary compounds are promising agents in sustainable pest management and provide an alternative in crop protection (Table 1). Studies have demonstrated their ability to induce larvicidal activity [18], repellency [19], fumigant activity, and antifeedant activity, and act as ovicides and oviposition deterrents [20]. Their eco-friendliness makes them attractive agents in this era of sustainable agriculture [21]. These attributes of biocompounds qualify their fitness in the IPM principles, which focus on sustainability and minimizing harm to non-target insects.",
+      "textSha256": "8026aa3fb5f0ad84bdebeb09bb0f74a3b62d66bc44b020707950861901fc07d2",
+      "section": "Insect Pest Management",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:80298453a9150e7835e39b630a8dad7b7d6f3b564ded07a02fb35c2040283ba4",
+      "text": "Though there are several studies on the utilization of phytochemical toxins against insects, a clear connection between plant species, protocols, pest targets, and endpoints of bioactivity has not been established. This limited information makes it challenging to identify underexplored pests and potential bioactive candidates useful in integrated pest management. Therefore, this study synthesized reported data using network and matrix-based visualization approaches to aid in further experimental validation.",
+      "textSha256": "80298453a9150e7835e39b630a8dad7b7d6f3b564ded07a02fb35c2040283ba4",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:821dca50f9e4b2b95399afa07c11ac8dfd9f7d3d36596ad6bf908a011c0e5dce",
+      "text": "Globally, food systems are increasingly under threat from invasive pests, climate change, biodiversity loss, and the associated cost of production [1]. Such challenges, particularly in Sub-Saharan Africa, have detrimental effects on food security, especially when staple food crops such as maize are vulnerable to pest outbreaks [2,3]. The fall armyworm (FAW; Spodoptera frugiperda) has been found to have a wide host range, high dispersal capacity, and resistance to chemical control measures, resulting in crop destruction [4,5,6,7]. The FAW has since migrated from its origin in the Americas to other regions, including Sub-Saharan Africa [8]. Its global impact on food security led the FAO to list it as a high-risk pest with serious effects on agriculture and livelihoods [9]. Moreover, weather and climate change can alter pests’ natural habitats and their growth and development, thus facilitating the migration of invasive pests that, in turn, affect crop production in areas newly colonized by the pests [9,10]. Such spreading of pests is associated with increased management costs and threatens food security across the affected regions.",
+      "textSha256": "821dca50f9e4b2b95399afa07c11ac8dfd9f7d3d36596ad6bf908a011c0e5dce",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:8d1ae8713839ec1b6b99b9437d6f2471dd871d82877cb7300797466c5dc300c5",
+      "text": "Conversely, the pest-side structure revealed strong centrality for S. litura and S. frugiperda, indicating their economic importance. S. litura, S. frugiperda, and H. armigera are economically important [4,5,6,7,9] and are therefore studied more often, and S. litura also had the highest betweenness centrality, because many plant families have been tested against it. Further, this extrapolates to a concentration of botanical research targeting lepidopteran herbivores. Their prominence within the network also suggests that current botanical insecticide research has concentrated on a few model pests [59], potentially leading to research that could be disproportionately focused on them and leaving other pest taxa comparatively underexplored. Therefore, the identification of sparsely connected pests highlights priority areas for expanding future botanical research.",
+      "textSha256": "8d1ae8713839ec1b6b99b9437d6f2471dd871d82877cb7300797466c5dc300c5",
+      "section": "3.1. Network-Based Characterization of Plant-Pest Bioactivity Landscapes",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:8fb74146c1296b37d02184cd50baabd556c3528e3f934dfdb46abc95da84e3db",
+      "text": "he shared mosquito Aedes aegypti. The remaining four components were single plant–target pairs (P. ribesioides–Spodoptera exigua, C. longa, Citrus spp., and Chilo partellus). Figure 1 shows the layered plant–compound–target relationships for a subset of these records.",
+      "textSha256": "8fb74146c1296b37d02184cd50baabd556c3528e3f934dfdb46abc95da84e3db",
+      "section": "2.1. Network Structure of Plant–Insect Interactions",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:9465597a0af3d3c5a98bc04fe4b9677195fc82f4d219b51a5c523747c495851d",
+      "text": "epeated without fungal records and with crop and stored-product insects only. Bioactivity classes in Table A1 (contact toxicity, antifeedant, ovicidal, larvicidal, adulticidal, and fecundity suppression) were converted into a binary compound × class matrix, and the number of classes per compound was used as a measure of breadth.",
+      "textSha256": "9465597a0af3d3c5a98bc04fe4b9677195fc82f4d219b51a5c523747c495851d",
+      "section": "4.3. Network Construction and Analysis",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:9730c132296856203514d13c407e2258cbe053ad65256d50f6c56086ca67b955",
+      "text": "The network interactions were then transformed into binary matrices, where 1 indicated a documented interaction, and 0 indicated no documented interaction in the reviewed dataset. Thereafter, heatmaps were generated to visualize the interaction density, redundancy, and gaps across botanical sources, pest targets, and bioactivity classes. A schematic map of active ingredients to report functional endpoints, including contact toxicity, antifeedant activity, larvicidal activity, ovicidal activity, adulticidal activity, and fecundity suppression, was established to identify compound bioactivity networks. Degree-based measures were used to identify compounds with broader reported activity profiles than others on a comparative scale.",
+      "textSha256": "9730c132296856203514d13c407e2258cbe053ad65256d50f6c56086ca67b955",
+      "section": "4.2. Data Compilation and Curation",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:a7be00bb7d09f340fd18a35306716ca5c1e20166eded241a8cf27d253b63d3db",
+      "text": "Notably, the heatmap was used to observe the frequency of documented bioactivity of the phytochemicals, redundancy in potential targets, and research gaps. Thus, this study observed significant overlaps among plant sources targeting the same pests, suggesting opportunities to develop synergistic formulations or perform comparative efficacy studies between the plants or their individual identified phytochemicals. On the contrary, heatmap regions with scattered interactions indicated that the pest taxa had limited botanical alternatives, implying an essential research gap for future phytochemical screening. Moreover, critical information could further be synthesized to provide information for data-driven decision-making in biosafety and pest control. In our case, it provided a scalable, systematic method for integrating substantial literature and discovering promising leads for implementing IPM strategies. Therefore, this tool can be used to develop and promote continuous discovery of new phytochemical–pest interactions, which can project the landscape of knowledge expansion and optimization.",
+      "textSha256": "a7be00bb7d09f340fd18a35306716ca5c1e20166eded241a8cf27d253b63d3db",
+      "section": "3.3. Interaction Density, Redundancy, and Research Gaps in Bioactive Compounds Against Pests",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:acbf20be2ef181c5914e6effa69304c8216903075fa9d7ea855b7aeeeac3baeb",
+      "text": "Heatmaps were generated to visualize interactions of plant, pest, and compound bioactivities, as represented in Figure 3. Cells with more than one record were the β-cyclodextrin essential oils against Ae. aegypti (n = 3), the ethanol-based extracts against S. frugiperda (n = 2), and the Piper essential-oil blend against Callosobruchus maculatus (n = 2). Capsaicin was linked to six lepidopteran targets and the petroleum-ether, ethyl acetate, and methanol extracts to eight targets. The S. litura column was the densest, whereas aphids, storage pests, and most non-lepidopteran targets appeared in one or two cells only, thus marking them as research gaps.",
+      "textSha256": "acbf20be2ef181c5914e6effa69304c8216903075fa9d7ea855b7aeeeac3baeb",
+      "section": "2.4. Interaction Density, Redundancy, and Research Gaps in Bioactives Against Pests",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:aea6d051718f74278cd2ddc0ed8bb8a718dc0fcbb41417a7caf7e27bf42d632f",
+      "text": "Taken together, the literature demonstrates that plant-derived phytochemicals can act as multi-target, eco-friendly agents when used alone or in combination. However, the evidence base remains fragmented, where different studies employed heterogeneous extraction methods, bioassay protocols, and endpoint definitions that make direct quantitative comparison difficult. Molecular mechanisms (e.g., acetylcholinesterase inhibition by hesperidin, enzyme-suppression activity of Alpinia extracts, or disruption of juvenile-hormone pathways by azadirachtin) are only partially characterized for most compounds. Moreover, many reports focus on laboratory mortality or antifeedant indices rather than field efficacy, non-target safety, or resistance-management potential. The network and matrix analyses presented in this study are intended to organize this heterogeneous body of evidence, identify highly connected plant sources and compounds, and select under-explored pest–compound combinations that merit standardized experimental validation before practical IPM deployment [16,59].",
+      "textSha256": "aea6d051718f74278cd2ddc0ed8bb8a718dc0fcbb41417a7caf7e27bf42d632f",
+      "section": "Insect Pest Management",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:b1e246c686c490ad12079ca8fa849f59175d22654a1527be38e7974bb73f0202",
+      "text": "Although insecticide use in crop protection has improved yields, misuse and prolonged use have contributed to resistance development, environmental pollution, and harm to beneficial and non-target organisms [4,5]. The role of chemical approaches in crop protection notwithstanding, their established effects on the environment and developing resistance necessitate alternatives in pest management [11,12,13]. Thus, controlling FAW is particularly challenging due to the above factors. Conversely, these challenges associated with synthetic pesticide use have necessitated the development of alternative agents for crop protection, where plant-derived metabolites have been considered due to their safety and environmental friendliness.",
+      "textSha256": "b1e246c686c490ad12079ca8fa849f59175d22654a1527be38e7974bb73f0202",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:b32a49fa09ed15ffb6223d13002cfdc530a0c6819dba0abb3d57892e517299e3",
+      "text": "It is important to note, however, that the effect sizes and p-values were simulated in this case; thus, the plots should be interpreted purely as an illustrative tool and not as empirical evidence of compound efficacy. Consequently, we recommend that future studies substitute the simulated values with standard values obtained from bioassays, such as LC50, LD50, repellency percentage, feeding inhibition index, oviposition deterrence index, or pooled effect sizes from meta-analysis. Experimental findings could bolster the reliability of these computational predictions, especially when a wide range of studies are conducted.",
+      "textSha256": "b32a49fa09ed15ffb6223d13002cfdc530a0c6819dba0abb3d57892e517299e3",
+      "section": "3.5. Statistical and Analytical Basis for the Prioritization of Compound Efficacy",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:b5185bf783cba35d146e2eff219477b4870d31775eae0b8b42b2dcc4356757de",
+      "text": "Q represents network modularity, which measures the extent to which a network can be divided into modules with more within-module connections than expected under a corresponding random network model. For an undirected and unweighted network, modularity was calculated using the Newman–Girvan equation:Q=1/2EΣijAij−kikj/2Eδci,cj where (Aij) is the element of the adjacency matrix describing whether nodes (i) and (j) are connected; kikj are the degrees of nodes (i) and (j), respectively; (E) is the total number of edges; ci, cj are the modules assigned to nodes (i) and (j); and δ(ci, cj) equals 1 when the two nodes belong to the same module, and 0 otherwise.",
+      "textSha256": "b5185bf783cba35d146e2eff219477b4870d31775eae0b8b42b2dcc4356757de",
+      "section": "4.3. Network Construction and Analysis",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:b6a0a3ac2a0d034c6c2ab8a3866a36a8451ee7591d9b23c182d4d56ad26b5464",
+      "text": "Using the network’s spring layout clustering in the modular clustering format, groups were formed around taxonomically related pests. This implies that the different secondary metabolites have shared susceptibility profiles or common phytochemical modes of action against various pests/insects. These shared profiles may suggest conserved physiological vulnerabilities among related pests/insects and provide a mechanistic basis for developing targeted botanical formulations. Thus, compounds tested on only one or two pests, such as piperine on S. litura and M. separata [36], or hesperidin on C. pipiens [43], could be tested against S. frugiperda and other pests.",
+      "textSha256": "b6a0a3ac2a0d034c6c2ab8a3866a36a8451ee7591d9b23c182d4d56ad26b5464",
+      "section": "3.2. Structural Specialization and Functional Redundancies Using Bipartite Networks",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:b89434b85f1ccd27b5ef953eb88b38a5fdf604442e083aecb99252d9a04c085f",
+      "text": "Purposive sampling of the literature on botanical control of fall armyworm and related target organisms was performed using online sources. The evidence base consists of the 35 publications cited in Table 1, published between 2001 and 2025, where 31 are research articles or conference papers, two are books [22,25], and two are review articles [21,34]. The 54 plant–target records were extracted from these publications, with up to eight records from a single publication [23]. This study is classified as an evidence map of a purposive sample, and it does not claim to be exhaustive. Reporting followed the PRISMA-ScR items [64] that apply to a non-systematic evidence map (rationale, objectives, eligibility criteria, data items, and synthesis).",
+      "textSha256": "b89434b85f1ccd27b5ef953eb88b38a5fdf604442e083aecb99252d9a04c085f",
+      "section": "4.1. Literature Search and Study Selection",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:baabea307ca9c67810c8e0ca32493bc609a1d1e4357b4ef7ba7a723505c82eec",
+      "text": "A bipartite graph (Figure 2), which provided a two-mode representation linking plant sources, active compounds, bioactivities, and pest targets, was developed. Using this graph, we identified six distinct clusters, indicating that botanical pest-management research is potentially organized into semi-isolated knowledge domains with limited cross-linkage. Shared nodes were observed between petroleum-ether, ethyl-acetate and methanol extracts (neem and Gliricidia), aqueous extracts (turmeric and C. longa), ethanol-based extracts (Datura and Acnistus), β-cyclodextrin essential oils (Illicium verum, Syzygium aromaticum and Trachyspermum ammi), and the caryophyllene–limonene–naphthalene–linalool oils (P. nigrum and P. retrofractum). This splitting could, therefore, suggest opportunities for translational synthesis, particularly testing bioactive metabolites across multiple pest systems.",
+      "textSha256": "baabea307ca9c67810c8e0ca32493bc609a1d1e4357b4ef7ba7a723505c82eec",
+      "section": "2.3. Bipartite Networks",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:c80f3bec641e251e2d58061a3977877eeb21109df0b7b2b6e8d7fd68a0205e4b",
+      "text": "Therefore, this study synthesized reported data using network and matrix-based visualization to map where evidence exists, where it is thin, and which compounds merit experimental validation. The primary focus is the fall armyworm and other crop pests. Records for mosquito vectors and phytopathogenic fungi were retained as comparator groups because the same plant extracts and compound classes (for example, essential oils) are tested across these groups, allowing the breadth of activity to be compared. A sensitivity analysis restricted to crop and stored-product insects is reported. This study is an evidence map of a purposively assembled dataset, not a systematic review or a meta-analysis. Specifically, we describe the structure of the plant–compound–target network, test whether its modular structure and hubs exceed what is expected from sparse data and unequal research effort, and summarize the bioactivity classes reported for each compound.",
+      "textSha256": "c80f3bec641e251e2d58061a3977877eeb21109df0b7b2b6e8d7fd68a0205e4b",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:d0bda717be7abb848bb050f4fa49edcfab22d02939e76221a5a8a02decd4221c",
+      "text": "Extracts from Alpinia galanga, Acorus calamus, Curcuma longa, and related species control Spodoptera litura [54]. Combinations of α- and β-asarone (from A. calamus) with N-isobutyl-(2E,4E,14Z)-eicosatrienamide (from Piper retrofractum) have been evaluated against lepidopteran pests. Mechanistically, β-asarone targets juvenile stages more effectively than piperine, while their combination increases both repellency and mortality [36]. Alpinia galanga extracts inhibit digestive and detoxification enzymes in S. litura larvae [29]. Comparative studies indicate that ginger (Zingiber officinale) phytochemicals possess higher larvicidal and antifeedant activity than turmeric [32].",
+      "textSha256": "d0bda717be7abb848bb050f4fa49edcfab22d02939e76221a5a8a02decd4221c",
+      "section": "Insect Pest Management",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:d29aae7a9607a65c762eb44f40b4024e586c8d6822256c48de89355034d872fa",
+      "text": "From the network, S. trilobata showed the greatest interaction diversity, engaging with nine pest targets, including mosquito vectors such as Anopheles stephensi and Aedes aegypti and phytopathogenic fungi (e.g., Rhizoctonia solani and Fusarium oxysporum) compared to other plant sources. The nine targets of S. trilobata came from two publications [33,34], and the six fungal records come from a review rather than primary experiments [34]. Although the data show the potential of Sphagneticola extracts in targeting various pests and pathogenic animals, the potential broad-spectrum activity remains provisional and needs confirmation in primary studies. Mosquito and fungal records were retained as comparator groups because the same extracts and compound classes—notably, essential oils—are tested on all of these organisms. These records do not show activity against crop pests, because modes of action and exposure routes differ between insect orders and fungi [59,62]. The sensitivity analysis restricted to crop and stored-product insects is therefore the more relevant view for pest management. Additionally, A. indica showed extensive connectivity with seven pest species, demonstrating its",
+      "textSha256": "d29aae7a9607a65c762eb44f40b4024e586c8d6822256c48de89355034d872fa",
+      "section": "3.2. Structural Specialization and Functional Redundancies Using Bipartite Networks",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:ded88d5a1c1c9bcd91971ea9f3f24bcb5f36b8db1059ff6554e42cb02544d90d",
+      "text": "Further presentation using a heatmap provided information as a binary plant × target matrix (23 plants × 29 targets; 48 filled cells, density 0.072). A. indica (7 targets), Capsicum spp. (6), and P. retrofractum (5) had the most filled cells. S. litura was linked to nine plants, S. frugiperda to four (Capsicum, J. curcas, D. stramonium, and A. arborescens), and H. armigera to three. Large empty regions show that most plant–pest combinations have not been tested, as depicted in Figure 4.",
+      "textSha256": "ded88d5a1c1c9bcd91971ea9f3f24bcb5f36b8db1059ff6554e42cb02544d90d",
+      "section": "2.4. Interaction Density, Redundancy, and Research Gaps in Bioactives Against Pests",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:f0cfc20ef154ecd72e30610be395bae8a5da884ac9620a123103a52a11208084",
+      "text": "Studies were selected purposively and not through a systematic search. Relevant publications were located by targeted searches of scholarly sources, including Google Scholar and Scopus, using combinations of keywords such as “plant extract”, “essential oil”, “botanical insecticide”, “phytochemical”, “fall armyworm”, Spodoptera, “insect pest”, larvicidal, and antifeedant. Studies were retained when the plant source, target organism, and reported bioactivity could be identified.",
+      "textSha256": "f0cfc20ef154ecd72e30610be395bae8a5da884ac9620a123103a52a11208084",
+      "section": "4.1. Literature Search and Study Selection",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:f2550b77603a4917724bbfcccc8dd3199f1040129801ec08e0c84721a8575255",
+      "text": " potential for use as a botanical pesticide [23]. The Capsicum family, i.e., Capsicum frutescens and C. annuum, and P. retrofractum had relatively moderate network connections but with functionally diverse interaction profiles.",
+      "textSha256": "f2550b77603a4917724bbfcccc8dd3199f1040129801ec08e0c84721a8575255",
+      "section": "3.2. Structural Specialization and Functional Redundancies Using Bipartite Networks",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:f9f80609c6604bbaaf4b9c036aea2eea1882b01c00c235204f4d454ec2c69265",
+      "text": "From the bioactivity bipartite networks, several compounds are linked to different bioactivities. Generally, the graphs show pronounced heterogeneity in functional frameworks of the compounds. For instance, broad-spectrum acting compounds such as β-asarone and azadirachtin were linked to multiple classes of biological activity [36]. Their ability to target various organisms and act through various mechanisms of action supports their potential as central components of multi-target IPM formulations [16]. For instance, capsaicin is transformed by multiple cytochrome P450 enzymes in H. armigera [39], and Helicoverpa assulta is more tolerant of capsaicin than other noctuids [40], suggesting that detoxification limits single-compound efficacy. Hesperidin inhibited acetylcholinesterase, and docking predicted this mode of action [43]. A. galanga extract suppressed digestive and detoxification enzymes in S. litura [29]. Terpenoid–phenolic mixtures acted on detoxification, feeding, and moulting pathways [41,42], and a piperine–β-asarone mixture increased mortality and repellency [36]. These findings support the use of mixtures and compound rotation to delay resistance [57,58]. Essential-oil ",
+      "textSha256": "f9f80609c6604bbaaf4b9c036aea2eea1882b01c00c235204f4d454ec2c69265",
+      "section": "3.4. Compound-Bioactivity Networks Reveal Functional Diversity and Mode-of-Action Specialization",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:f9fceadf1093cd741b91027aa1ef6f8e9036938b72cbbeb2584988e0892e820a",
+      "text": "The compound-level heatmap analysis also demonstrated the multimodal bioactivity potential of various phytochemicals, including β-asarone; azadirachtin; and essential-oil constituents such as linalool, caryophyllene, and limonene. The insecticidal mechanisms portrayed by these phytochemicals include larvicidal, ovicidal, and adulticidal effects. This agrees with neurotoxic modes of action described for monoterpenoids, including effects at octopaminergic sites [62,63]. As identified before, the compound-level analysis confirmed that many essential oils had strong contact toxicity but narrower functional spectra. This specificity predicted for essential oils suggests that they may have unique targets, and the other compounds could be acting as broad-spectrum agents [33]. Thus, this information is important in formulating drug combinations, as well as in the general use of these phytochemicals in crop protection. Importantly, these predictions and preliminary findings are critical in prioritization of which biocompound(s) are promising as a potential drug candidate against the fall armyworm.",
+      "textSha256": "f9fceadf1093cd741b91027aa1ef6f8e9036938b72cbbeb2584988e0892e820a",
+      "section": "3.3. Interaction Density, Redundancy, and Research Gaps in Bioactive Compounds Against Pests",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223612:fb5cf8a82911074af4e2d22705e2cc0de2c6509155747cf296017f74cf7f632f",
+      "text": "The interaction network singled out S. litura as the most highly targeted pest species, interacting with nine plant sources. Additionally, other economically important pests, such as H. armigera and S. frugiperda, formed secondary hubs, while storage pests and aphids had comparatively lower representation. Based on these interactions, it is demonstrated that botanical extracts possess the ability to control pests, especially the economically dominant pests, and this presents an opportunity for more research focused on underrepresented species.",
+      "textSha256": "fb5cf8a82911074af4e2d22705e2cc0de2c6509155747cf296017f74cf7f632f",
+      "section": "3.2. Structural Specialization and Functional Redundancies Using Bipartite Networks",
+      "source": {
+        "pmcid": "PMC13807374",
+        "doi": "10.3390/plants15223612",
+        "url": "https://doi.org/10.3390/plants15223612",
+        "title": "Network and Matrix-Based Visualization of Plant-Derived Bioactive Compounds for Sustainable Management of Fall Armyworm and Related Pests",
+        "authors": [
+          "Alfred Alinda Khamala",
+          "Edna Kirumba Muthamia",
+          "Patrick Kirsteen Okoth",
+          "Fidelis Levi Odhiambo Ombura",
+          "Fathiya Mbarak Khamis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a42943508dfe67d38a384365c54860e8afb6af582eda59b2406f6390db47ede0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807374&retmode=xml",
+        "retrievalSha256": "ca4f74699f15e524d496da02eff2d9c8eb10e73678ca30f4dded6b45d8689f3f"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

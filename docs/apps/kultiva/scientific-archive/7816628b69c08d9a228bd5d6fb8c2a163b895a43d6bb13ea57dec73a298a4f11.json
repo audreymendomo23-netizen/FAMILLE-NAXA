@@ -1,0 +1,1647 @@
+{
+  "source": {
+    "pmcid": "PMC13847863",
+    "doi": "10.3389/fpls.2026.1986144",
+    "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+    "authors": [
+      "Wang Qinjuan",
+      "Long Yilei",
+      "Wang Qianqian",
+      "He Yuhang",
+      "Zhu Yongqi",
+      "Ai Xiantao",
+      "An Mengjie"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+    "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+    "reportSha256": "645013310917a076115aad5405cc949c1d4e3dfa6a810be5ef497138c08de3e8",
+    "run": "48733385404",
+    "sha": "d745ca6426456d4c4f246eab37ed2c5dd379d831",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fpls.2026.1986144:04eefbe0db8d9824c090eeb8343fd0807da1812a683558700c457f6423166064",
+      "text": "Carbon metabolism is a key metabolic process in crops, and the carbon metabolic capacity plays a crucial role in crop yield formation (Balparda et al., 2023). The Calvin-Benson-Bassham cycle is the most fundamental pathway for carbon metabolism and is divided into carbon fixation (carboxylation), carbon reduction, and RuBP regeneration (Gurrieri et al., 2021). In the carbon metabolism of C3 plants, CA can provide available CO2 for carbon assimilation. RCA-activated Rubisco can catalyze the conversion of RuBP and CO2 to 3-phosphoglyceric acid (3-PG). Under the action of PGK, 3-PG generates 1, 3-diphosphoglycerate (BPG), which then undergoes a series of reactions to form fructose-1, 6-diphosphate (FBP). Catalyzed by FBPase, FBP becomes fructose-6-phosphate (F-6-P), which is then catalyzed by multiple enzymes to form RuBP (Bassham et al., 1950; Sharkey, 2019). Among these enzymes, Rubisco can catalyze carbon fixation (Tommasi, 2021), but its catalytic rate is slow and requires its molecular chaperone RCA to activate it (Shivhare et al., 2019). Meanwhile, CA can provide CO2 for the carboxylation reaction catalyzed by Rubisco, enhancing carbon sequestration efficiency (Igamberdiev and R",
+      "textSha256": "04eefbe0db8d9824c090eeb8343fd0807da1812a683558700c457f6423166064",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:05d6016aa92a63ae090f290e0aad66e90421dae77d2cf5400afa9f46964f375a",
+      "text": "ction with Rubisco. Instead, this activation comes from an indirect in vivo regulatory mechanism that depends on RCA activity (Amaral et al., 2024).",
+      "textSha256": "05d6016aa92a63ae090f290e0aad66e90421dae77d2cf5400afa9f46964f375a",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:179b93c293aac50284c06e35d965b3c37874c933b8966a5a35c472e2e6d1c557",
+      "text": "The RCA (ribulose 1, 5-diphosphate carboxylase/oxygenase activase) activity was measured by the Plant Rubisco Activating Enzyme (RCA) ELISA Detection Kit (JLC11135, Jingkang Bioengineering Co., Ltd., Shanghai, China) in accordance with the instructions. Leaf sample (0.1 g) of each accession was placed in a mortar pre-cooled with liquid nitrogen. After adding PBS (phosphate-buffered saline), the mixture was rapidly ground into a homogenate. After centrifugation, the supernatant was collected as the crude enzyme extract. Then, the crude enzyme extract, reference standard, and HRP (horseradish peroxidase)-labeled antibody were added to the microplate wells pre-coated with Rubisco activase antibody. After that, the mixture was incubated, followed by thorough washing. After adding TMB (3, 3′, 5, 5′-tetramethylbenzidine) for staining, the sample was incubated in the dark, followed by absorbance measurement at 450 nm. Finally, based on the standard linear regression curve, the RCA concentration was calculated.",
+      "textSha256": "179b93c293aac50284c06e35d965b3c37874c933b8966a5a35c472e2e6d1c557",
+      "section": "Measurement of the activities of enzymes related to the C3 pathway and carbonic anhydrase",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:1bda02acd9d765b18869d3f33cb1d8a9d30e0ef6e518f850c6d6e6e532a19de2",
+      "text": "Cotton (Gossypium spp., C3 plant) is an important global cash crop and a major raw material for the textile industry (Abdelraheem et al., 2019; Jia et al., 2026). Plant architecture significantly impacts cotton yield and fiber quality by regulating competition among plants and canopy ventilation and light transmittance (Zhang et al., 2021; Huang et al., 2022; Lakshmanan et al., 2025). Fruiting branch angle (FBA, the angle between the plant main stem and the fruiting branches) is a key morphological feature that impacts plant architecture (Li L. et al., 2024). Li et al. (Li H. et al., 2024) found that a compact plant structure shaped by small FBSs provided better conditions for canopy ventilation and light transmission, yielding higher photosynthetic efficiency and crop yield. More importantly, such a plant structure promoted leaf shedding during boll opening. This reduced impurity rate in machine-harvested cotton, thereby enhancing the fiber quality and farmers’ income. Therefore, optimizing FBA to shape a plant architecture suitable for mechanized harvesting has become an important goal of cotton breeding. FBA can profoundly impact cotton yield and fiber quality because it shapes ",
+      "textSha256": "1bda02acd9d765b18869d3f33cb1d8a9d30e0ef6e518f850c6d6e6e532a19de2",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:205f49776be082fd4c5e7f49f7670a34be1f36ba4231acae0d4eb79297afc506",
+      "text": "There were differences (p < 0.05) in FBA among the three types of upland cotton as well as among the nine upland cotton accessions (Figures 2a, b). The 4th, 5th, 6th, and 7th fruiting branch angles of Type II were 5.66%, 13.87%, 15.55%, and 20.38% larger than those of Type I, respectively (p < 0.05). The 4th, 5th, 6th, and 7th fruiting branch angles of Type III were 19.99%, 25.94%, 25.61%, and 29.52% larger than those of Type I, respectively (p < 0.05) (Figure 2a). Among them, the 4th, 5th, 6th, and 7th fruiting branch angles of CYM_168 was 15.80%, 17.44%, 24.43%, and 33.44% larger than those of XLM_21, respectively (p < 0.05). The 7th fruiting branch angle of LM_38 was 21.77% larger than that of XLM_21 (p < 0.05). The 4th and 6th fruiting branch angles of CYM_168 were 13.20% and 11.49% larger than those of LM_38, respectively (p < 0.05) (Figure 2b).",
+      "textSha256": "205f49776be082fd4c5e7f49f7670a34be1f36ba4231acae0d4eb79297afc506",
+      "section": "Agronomic traits of upland cotton accessions with different fruiting branch angles",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:33d01632a1abc955d255beede8cca155dee17f7cd8bdb730e3925723700e445e",
+      "text": "Fructose-1, 6-bisphosphatase (FBPase) and phosphoglycerate kinase (PGK) activities were measured using UV spectrophotometry (Sassenrath-Cole and Pearcy, 1994; Massange-Sánchez et al., 2020). Leaf samples (0.1 g) of each accession were placed in a mortar pre-cooled with liquid nitrogen. After adding the extraction buffer, the samples were ground, homogenized, and centrifuged. The supernatant was collected, followed by the measurement of FBPase activity using a detection kit (AKSU059U; Box Biotechnology Co., Ltd., Beijing, China). The PGK activity was measured using a detection kit (BC2250) produced by Solebao Technology Co., Ltd., Beijing, China.",
+      "textSha256": "33d01632a1abc955d255beede8cca155dee17f7cd8bdb730e3925723700e445e",
+      "section": "Measurement of the activities of enzymes related to the C3 pathway and carbonic anhydrase",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:364e6d2dcf7e1545dc1c5f0030c2f3477a5f6d40c1af96b122d7a5bf82e110f1",
+      "text": "One-way ANOVA (p < 0.05) was conducted on agronomic traits, chlorophyll content, and carbon assimilation-related enzyme activity using SPSS 27.0 (IBM, Chicago, IL, USA; https://www.ibm.com/products/spss-statistics). Statistical analysis and plotting were completed in SPSS 27.0 (IBM, Chicago, IL, USA; https://www.ibm.com/products/spss-statistics), OriginPro 2024 (OriginLab, Northampton, MA, USA; https://www.originlab.com), and Adobe Illustrator 2025 (Adobe Inc., San Jose, CA, USA; https://www.adobe.com/products/illustrator.html). The “ggplot2” (https://CRAN.R-project.org/package=ggcorrplot) in R 4.3.3 (https://www.R-project.org/) software was used to carry out PCA (principal component analysis) to reduce the dimensionality of transcriptome data and verify the reliability (Mekonnen et al., 2025). The pathways enriched by DEGs were analyzed using KEGG (Zhu et al., 2021). A random forest model was created to extract key traits (Che et al., 2023). The results of PCA, KEGG pathway analysis, and random forest analysis were plotted using the “ggplot2” package in R 4.3.3 software. Heatmaps of correlations between genes and physiological and agronomic traits of upland cotton accessions were ",
+      "textSha256": "364e6d2dcf7e1545dc1c5f0030c2f3477a5f6d40c1af96b122d7a5bf82e110f1",
+      "section": "Data analysis",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:38925d1087f60ccb3d9754ba6521d1c9b0cc99afd1676e8803537a2297f3c939",
+      "text": "Leaf samples (0.1 g) of each accession were placed in a mortar pre-cooled with liquid nitrogen. After adding barbitone buffer, grinding, homogenizing, and centrifuging, the supernatant was used to measure carbonic anhydrase activity with a detection kit (BC5440) produced by Solebao Technology Co., Ltd., Beijing, China (Wang et al., 2024).",
+      "textSha256": "38925d1087f60ccb3d9754ba6521d1c9b0cc99afd1676e8803537a2297f3c939",
+      "section": "Measurement of the activities of enzymes related to the C3 pathway and carbonic anhydrase",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:3b2d22bc6bd4f573df1036859c1852a8f30347745c784fc34a1ce6fd3364c859",
+      "text": "lated. Among the DEGs of Type I vs. III, CYP707A expression was significantly up-regulated, and crtZ expression was significantly down-regulated. The expression of the two DEGs of Type II vs. III (crtZ and CYP707A) was significantly up-regulated (Figure 6c). In the Porphyrin metabolism pathway, among the DEGs of Type II vs. III, por expression was significantly up-regulated, and HY2 expression was significantly down-regulated (Figure 6d). In the Glyoxylate and dicarboxylate metabolism pathway, among the DEGs of Type I vs. II, aceB expression was significantly up-regulated, and glnA expression was significantly down-regulated. Among the DEGs of Type I vs. III, aceB expression was significantly up-regulated, and glyA and GLYR expression were significantly down-regulated (Figure 6e). In the Brassinosteroids biosynthesis pathway, the expression of the DEGs (CYP90A1 and DET2) of Type I vs. II as well as the DEGs (CYP90A1, CYP85A1, and DET2) of Type I vs. III was significantly down-regulated (Figure 6f). In the Zeatin biosynthesis pathway, the expression of the DEGs (IPT & UGT85A) of Type I vs. II as well as the DEGs (IPT, UGT76C1_2, and UGT85A) of Type I vs. III was significantly down-r",
+      "textSha256": "3b2d22bc6bd4f573df1036859c1852a8f30347745c784fc34a1ce6fd3364c859",
+      "section": "Functional enrichment analysis",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:41d409bbf0e2ab83481132b30728ec615c92c9ea9bc180777a09bbd2bd441fa9",
+      "text": ".35 cm, and an average growing period of 140.77 days.",
+      "textSha256": "41d409bbf0e2ab83481132b30728ec615c92c9ea9bc180777a09bbd2bd441fa9",
+      "section": "Cluster analysis of 300 cotton accessions",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:46233303e9b414fb27e9da4e0e5c7ab870030ca50fe8423304cac4726a4fd9e3",
+      "text": "ter a series of reactions under the action of PGK, providing energy for plant growth (Malinova et al., 2014). Fructose-1, 6-bisphosphatase regulate starch and sucrose synthesis but also participate in carbon metabolism (Serrato et al., 2009). In this study, FBPase activity in LM_38 (Type II) and CYM_168 (Type III) was lower than in XLM_21 (Type I) (p < 0.05, Figure 4f); FBA was negatively correlated with FBPase (p < 0.05, Figure 7d). These findings indicate that cotton accessions with smaller FBAs have higher photosynthetic efficiency and carbohydrate accumulation (Li et al., 2020b). It was also found that AMY, a key gene in starch & sucrose metabolism, was up-regulated in Type II and III cotton accessions. The expression of AMY was negatively correlated with FBPase activity, Car content, Chl b content, Chl a content, and plant height, and positively correlated with single boll weight. These findings indicate that AMY in the starch and sucrose metabolism pathway inhibits FBPase. Studies have shown that α-amylase encoded by AMY is a key enzyme in starch degradation, and its degradation products, such as maltose, can be converted to sucrose in the cytoplasm by DEP2 (a glycosyltransfe",
+      "textSha256": "46233303e9b414fb27e9da4e0e5c7ab870030ca50fe8423304cac4726a4fd9e3",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:465ad63302d437a64d6c59ed56d56ffbc430f937eed42bb07a15cfb436ce56c4",
+      "text": "To carry out follow-up research, three accessions with the smallest FBAs were selected from Type I (Xinluzhong 21 (XLM_21), McNair 210 (MKNE_210), and Xinluzhong 28 (XLM_28)). Three accessions with medium FBAs were selected from Type II (Liaomian 38 (LM_38), Xinluzao 3 (XLZ_3), and Shikang126 (SK_126)). Three accessions with the largest FBAs were selected from Type III (Zhongmiansuo 16 (ZMS_16), SGK Zhong 156 (SGK_Z_156), and Chuangyoumian 168 (CYM_168)). The detailed FBA data for these nine accessions are shown in Supplementary Table S3.",
+      "textSha256": "465ad63302d437a64d6c59ed56d56ffbc430f937eed42bb07a15cfb436ce56c4",
+      "section": "Cluster analysis of 300 cotton accessions",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:4948200b079a6ea6baf6f30d5cc1773568dbbea9d5aa5bd4c08cfd0ff9f77785",
+      "text": "Chloroplasts are organelles involved in photosynthesis, absorbing and converting light into chemical energy to drive photosynthesis (Steccanella et al., 2015). However, chloroplasts are highly susceptible to various factors. The plant architecture can affect the performance of crop photosystems, ultimately impacting crop yield. Generally, low chlorophyll contents can be attributed to three factors (Che et al., 2023): inhibition of chlorophyll biosynthesis pathways, interference in the formation of light-harvesting complexes, and photooxidative decomposition of free chlorophyll. In this study, the chlorophyll a and chlorophyll b contents of CYM_168 (Type III) were lower than those of LM_38 (Type II) (p < 0.05, Figures 3b, d); FBA was negatively correlated with Chl a (p < 0.001) and Chl b (p < 0.01, Figure 7d). However, lower chlorophyll content in cotton accessions with a larger FBA may affect light-harvesting proteins, directly affecting the plant’s light-harvesting efficiency (Wang et al., 2022b). Besides, this study found that in the Type III cotton accessions, the gene por of the porphyrin metabolism pathway was positively correlated with Chl a and Chl b contents. Previous resea",
+      "textSha256": "4948200b079a6ea6baf6f30d5cc1773568dbbea9d5aa5bd4c08cfd0ff9f77785",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:4ccf09fc870e5e3891e596e149bc7d35ba5c48bb8ea479e62939213f2d3c5af4",
+      "text": "Differences (p < 0.05) were detected in C3 pathway-related enzyme activity among upland cotton accessions with different FBAs (Figure 4). The Rubisco activity of LM_38 and CYM_168 was 58.56% and 63.96% lower than that of XLM_21, respectively (p < 0.05) (Figure 4b). The RCA concentration of LM_38 was 15.13% higher than that of XLM_21, while the RCA concentration of CYM_168 was 15.25% lower than that of LM_38 (p < 0.05) (Figure 4d). The FBPase activity of LM_38 and CYM_168 was 39.29% and 70.54% lower (p < 0.05) than that of XLM_21, respectively. The FBPase activity of CYM_168 was 51.47% lower than that of LM_38 (p < 0.05) (Figure 4f). The PGK activity of CYM_168 was 52.29% higher than that of XLM_21, while the PGK activity of LM_38 was 11.86% lower (p < 0.05) than that of XLM_21. The PGK activity of CYM_168 was 72.78% higher (p < 0.05) than that of LM_38 (Figure 4h). The CA activity of LM_38 was 57.69% higher than that of XLM_21, while the CA activity of CYM_168 was 38.41% lower than that of LM_38 (p < 0.05) (Figure 4j).",
+      "textSha256": "4ccf09fc870e5e3891e596e149bc7d35ba5c48bb8ea479e62939213f2d3c5af4",
+      "section": "Analysis of enzyme activities related to the C3 pathway in upland cotton accessions with different fruiting branch angles",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:4f8a0663b76ee8e8a6c71f92cb35401f41cf0df5acadc003a1bec964e575659c",
+      "text": "oussel, 2012) and crop yield. In this study, Rubisco activity was lower in Type II and Type III than in Type I (p < 0.05, Figure 4a); FBA was negatively correlated with Rubisco (p < 0.001, Figure 7d). These findings indicate that cotton accessions with smaller FBAs adapt well to the light environment. Additionally, with sufficient nutrient supply in the later growth stages, they can maintain higher Rubisco activity, promoting growth. Lobo et al. (2024) reported that among photorespiratory metabolites, glyoxylic acid could reduce Rubisco activation. It is also a key component in the protective mechanism against photo-oxidative stress in the chloroplast electron transport chain (Messant et al., 2018). In this study, in cotton accessions with large FBAs (Types II and III), key genes (glyA and glnA) in the Glyoxylate and dicarboxylate metabolism pathway were down-regulated. glyA and glnA were positively correlated with Rubisco activity and the contents of Car, Chl a, and Chl b. These findings indicate that genes in the Glyoxylate and dicarboxylate metabolism pathway activate Rubisco. This activation does not result from regulation of RCA activity, changes in matrix pH, or direct intera",
+      "textSha256": "4f8a0663b76ee8e8a6c71f92cb35401f41cf0df5acadc003a1bec964e575659c",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:57e30d066229fde48f376c18e6a53c0fd56c634cd7afe9b36519fb0a428b651c",
+      "text": "The Rubisco (ribulose-1, 5-bisphosphate carboxylase/oxygenase) activity was measured by ultraviolet spectrophotometry using a detection kit (BC0440; Solebao Technology Co., Ltd., Beijing, China) (Camp et al., 1982). Leaf samples (0.1 g) of each accession were placed in a mortar pre-cooled with liquid nitrogen. After adding Tris-H2SO4 buffer, the mixture was rapidly ground into a homogenate, centrifuged, followed by supernatant (crude enzyme extract) collection. The reaction system included Tris-NaOH, KCl, EDTA (ethylenediaminetetraacetic acid), DTT (dithiothreitol), adenosine triphosphate (ATP), nicotinamide adenine dinucleotide hydrogen, MgCl2, NaHCO3, phosphocreatine, creatine phosphokinase, NAD-dependent glyceraldehyde 3-phosphate dehydrogenase, and 3-P glycerate kinase. The reaction was triggered using RuBP (ribulose 1, 5-bisphosphate), followed by absorbance measurement at 340 nm and the calculation of Rubisco activity.",
+      "textSha256": "57e30d066229fde48f376c18e6a53c0fd56c634cd7afe9b36519fb0a428b651c",
+      "section": "Measurement of the activities of enzymes related to the C3 pathway and carbonic anhydrase",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:5b52211d997a0cbb0a1f1349985c72430797a04a1834bf75f8ceb54bf4437890",
+      "text": "Differences were detected in single boll weight, first fruiting branch node position, fruiting branch number, plant height, and first fruiting branch node height among upland cotton accessions with different FBAs (p < 0.05) (Figures 2e, f, g, h). The single boll weight of LM_38 and CYM_168 was 24.30% and 24.25% higher than that of XLM_21, respectively (p < 0.05), the fruiting branch number was 6.90% and 15.09% higher than that of XLM_21, respectively (p < 0.05), while the first fruiting branch node position was 8.21% and 11.25% lower than that of XLM_21, respectively (p < 0.05) (Figure 2f). The plant height and first fruiting branch node height of CYM_168 were 14.33% and 20.17% lower than those of XLM_21, respectively (p < 0.05) (Figure 2h).",
+      "textSha256": "5b52211d997a0cbb0a1f1349985c72430797a04a1834bf75f8ceb54bf4437890",
+      "section": "Agronomic traits of upland cotton accessions with different fruiting branch angles",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:5f051fbe841ae6fcf08a15e100d4b8e9c6aff99b3684c7246024e1346aa82d27",
+      "text": "In the Starch and sucrose metabolism pathway, among the DEGs of Type I vs. II, PYG, GBE1, glgA, glgC, AMY, and WAXY expression was significantly up-regulated, and UGP2, E3.2.1.4, bglB, TPS, and GN1_2_3 expression was significantly down-regulated. Among the DEGs of Type I vs. III, SUS, glgA, AMY, TPS, and GN1_2_3 expression was significantly up-regulated, and UGP2, otsB, E3.2.1.4, and bglB expression was significantly down-regulated. Among the DEGs of Type II vs. III, SUS and TPS expression was significantly up-regulated, while GBE1 and WAXY expression was significantly down-regulated (Figure 6a). In the Glycolysis/gluconeogenesis pathway, among the DEGs of Type I vs. II, the expression of PK and FBP was significantly up-regulated, and that of ALDH and pckA was significantly down-regulated. Among the DEGs of Type I vs. III, pgm expression was significantly up-regulated, and ALDH, PDHB, and pfp expression were significantly down-regulated. Among the DEGs of Type II vs. III, pgm expression was up-regulated, and FBP expression was significantly down-regulated (Figure 6b). In the Carotenoid biosynthesis pathway, the expression of crtZ, a DEG of Type I vs. II, was significantly down-regu",
+      "textSha256": "5f051fbe841ae6fcf08a15e100d4b8e9c6aff99b3684c7246024e1346aa82d27",
+      "section": "Functional enrichment analysis",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:648a70fb23c9dc74eb6a1affb226cce5e1093fe9b16ea1313b6b1e362166cb69",
+      "text": "drawn using the “ggcorrplot” package in R 4.3.3, and 26 genes were selected from them. The 26 genes were subjected to the Mantel test with the agronomic and physiological traits using the “linkET” package (https://github.com/Hy4m/linkET) in R 4.3.3 (An et al., 2025). Random forest modeling was used to extract key traits.",
+      "textSha256": "648a70fb23c9dc74eb6a1affb226cce5e1093fe9b16ea1313b6b1e362166cb69",
+      "section": "Data analysis",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:6d4045773c08586180626c96ada784a456d0a015af25402e02ae37a31f8c1b12",
+      "text": "Six genes related to FBA were selected from the transcriptome data for qRT-PCR analysis to verify data reliability. The RNA extraction Kit (RN33; Chengdu Biofit Biotechnologies Co., Ltd., China) was used for RNA extraction. The cDNA SYNTHESIS Kit (PC1802; Aidlab Biotechnologies Co., Ltd., China) was used for reverse transcription. The qPCR primers were designed using Primer Premier 5.0 (https://www.premierbiosoft.com/primerdesign/, Supplementary Table S2) (Lu et al., 2022). The qRT-PCR experiment was conducted on a fluorescence-based quantitative PCR analyzer (BIO-RAD CFX Connect Real-Time System, USA). The reaction system (10 μL) included Reverse Primer (0.5 μL), cDNA (1 μL), Forward Primer (0.5 μL), 2×SYBR® Green Supermix (5 μL), as well as ddH2O (3 μL). The qRT-PCR included the following procedures: pre-denaturation at 95°C for 3 minutes; Subsequently, 39 cycles were carried out, each of which included denaturation (95°C, 10 seconds), annealing (62°C, 30 seconds), and fluorescence collection. After amplification, melting curve analysis was carried out (60°C-95°C; temperature increased by 1°C each cycle). Each temperature was maintained for 4 s. The 2-ΔΔCt method was used to comp",
+      "textSha256": "6d4045773c08586180626c96ada784a456d0a015af25402e02ae37a31f8c1b12",
+      "section": "Real-time quantitative PCR analysis",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:6de0587e9012529849bd3dc8ba860db0506a88b07e9333b9c07fbec1e2746391",
+      "text": "There were no differences in seed cotton quality, lint quality, lint percentage, fiber length, uniformity, fiber strength, and micronaire value among the three types of cotton accessions with different FBAs (p > 0.05) (Supplementary Figure S1a, c, e, S2a, c, e, g). However, there were differences in lint percentage, fiber length, fiber strength, and micronaire value among cotton accessions with FBAs (p < 0.05) (Supplementary Figure S1f, S2b, f, h). The lint percentage of CYM_168 was 6.27% and 8.30% higher than that of XLM_21 and LM_38, respectively (p < 0.05) (Supplementary Figure S1f). The fiber length of CYM_168 was 12.54% shorter than that of LM_38 (p < 0.05) (Supplementary Figure S2b). The fiber strength of CYM_168 was 17.53% and 12.31% lower than that of XLM_21 and LM_38, respectively (p < 0.05) (Supplementary Figure S2f). The micronaire value of CYM_168 was 15.75% and 17.36% higher than that of XLM_21 and LM_38, respectively (p < 0.05) (Supplementary Figure S2h).",
+      "textSha256": "6de0587e9012529849bd3dc8ba860db0506a88b07e9333b9c07fbec1e2746391",
+      "section": "Agronomic traits of upland cotton accessions with different fruiting branch angles",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:6ee3ecbb58ec789f72703a30cd99bd4499ec96428cf21d6e32693569916ce0e3",
+      "text": "The first fruiting branch node height, first fruiting branch node position, and plant height of the nine upland cotton accessions were measured with a ruler. The angles between the fruiting branches (4th, 5th, 6th, and 7th) and the main stem were measured with an electronic protractor. Each parameter was measured three times, and the average value was calculated for FBA. The fruiting branches and bolls of each plant were counted. Ten cotton bolls were collected from the middle of the cotton plants in each plot, dried, and weighed. The total weight was divided by 10 to obtain the average boll weight. In addition, six naturally opened and fully dehisced healthy cotton bolls were randomly selected from each plot, sun-dried, and weighed for seed cotton quality. Fiber length, uniformity, fiber strength, micronaire value, lint quality, and lint percentage were measured using a high-volume fiber testing system (HVI 1000, USTER TECHNOLOGIES AG, USTER, SWITZERLAND) according to the standard procedures (Aralbaevich et al., 2022).",
+      "textSha256": "6ee3ecbb58ec789f72703a30cd99bd4499ec96428cf21d6e32693569916ce0e3",
+      "section": "Measurement of plant morphological and agronomic traits",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:7034061de085d38a29f9d7704226ceac3cf88d2891cb4e37b441be8e44eb9e17",
+      "text": "The collected leaf samples were wrapped in aluminum foil, followed by liquid nitrogen-based freezing. All samples were sent to Beijing Biomarker Technologies Co., Ltd., China for transcriptome analysis. The RNAprep Pure Plant Kit (DP240605; Tiangen Biotech (Beijing) Co., Ltd., China) was used to extract plant RNA, followed by the measurement of RNA purity & concentration with the NanoDrop 2000 (Thermo, USA), as well as the measurement of RNA integrity with the RNA Assay Kit (Nano 6000, Agilent, USA). The Hieff mRNA Library Prep Kit (Yeasen, China) was used to generate a sequencing library. The library was sequenced on the Illumina NovaSeq platform. The raw RNA-seq reads of all 27 samples have been deposited in the NCBI Sequence Read Archive (SRA) under BioProject accession PRJNA1392387. The BioSample accession numbers for individual samples are shown in Supplementary Table S1.",
+      "textSha256": "7034061de085d38a29f9d7704226ceac3cf88d2891cb4e37b441be8e44eb9e17",
+      "section": "Sequencing",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:721973d30886c24a4d90fc56fc5e22445d3244e8ea2e49f2393bbc24110d4b80",
+      "text": "Phosphoglycerate kinase not only participates in carbon metabolism but is also an important enzyme of the glycolysis pathway. It catalyzes the conversion of 1, 3-bisphosphoglycerate and ADP (Adenosine diphosphate) to 3-phosphoglycerate and ATP (a phosphorylation reaction in glycolysis). This reaction is reversible (Rosa-Téllez et al., 2018). In this study, PGK activity in CYM_168 (Type III) was higher than in XLM_21 (Type I) (p < 0.05, Figure 4h); FBA was positively correlated with PGK (p < 0.001, Figure 7d). These findings suggest that cotton accessions with larger FBAs can rapidly consume ATP produced by the light reactions, reducing inhibition on the photosynthetic electron transport chain caused by ATP accumulation (Massange-Sánchez et al., 2020). Moreover, pgm, a gene in the glycolysis/gluconeogenesis pathway, was up-regulated in Type III cotton accessions. This indicates that pgm in the glycolysis/gluconeogenesis pathway activates PGK. Studies have shown that phosphoglucomutase, encoded by pgm, can catalyze the reversible reaction of glucose 1-phosphate and glucose 6-phosphate. Glucose 6-phosphate is the starting substrate of glycolysis. Adenosine triphosphate is generated af",
+      "textSha256": "721973d30886c24a4d90fc56fc5e22445d3244e8ea2e49f2393bbc24110d4b80",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:79ba93a0204eba291d24a9b0703e0344e030774ea9280ffbd3d7c9b9e51cf668",
+      "text": "In the PCA graph, there was a high degree of similarity among the three biological replicates of different types of upland cotton, and the PC1 axis distinguished Type I from Type II & III (Figure 5a). The clustering heat map showed that the DEGs in Type I vs. III, Type II vs. III, as well as Type I vs. II exhibited co-clustering phenomena (Figures 5d, e, f). A total of 734 DEGs were identified in Type I vs. II, of which 373 and 361 were up- & down-regulated genes, respectively. In Type I vs. III, we identified 799 DEGs, of which 395 and 404 were up- and down-regulated genes, respectively. There were 222 DEGs in Type II vs. III, of which 128 and 94 were up- & down-regulated genes, respectively (Figure 5b). The Venn diagram showed that the three comparison groups shared 12 common DEGs (Figure 5c).",
+      "textSha256": "79ba93a0204eba291d24a9b0703e0344e030774ea9280ffbd3d7c9b9e51cf668",
+      "section": "Transcriptome sequencing and DEGs identification",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:7c3d26d66d8db9c51266d433035988e9c4cecf390e82ac6e97e89ba1dc0e11dc",
+      "text": "The trial was carried out in 2022–2024 at the Kuqa Innovation Center of the Xinjiang Academy of Agricultural Sciences (40°46′-42°35′N, 82°35′-84°17′E, 1, 700-4, 599 m a.s.l., temperate continental climate) on the northern edge of the Tarim Basin in China. The cotton growth period is about 120 days. The annual sunshine hours are 2, 726.1 h. The average annual precipitation is 76.7 mm. The average frost-free period is about 223 days.",
+      "textSha256": "7c3d26d66d8db9c51266d433035988e9c4cecf390e82ac6e97e89ba1dc0e11dc",
+      "section": "Trial design",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:80282c8b083b7a9d120daf61fe868af2775c55fbe9b3b43a63e0a6cb4ba23a9b",
+      "text": "Based on cluster analysis of the 4th-7th fruiting branches of machine-picked cotton, FBA, plant height, first fruiting branch node position, first fruiting branch node height, number of fruiting branches, boll number per plant, single boll weight, and growing period in 2022 and 2023, 300 upland cotton accessions were divided into three categories: Type I, Type II, and Type III (Figure 1). Type I included 60 accessions, with an average FBA of 57.10°, 6.41 fruiting branches, 9.12 bolls per plant, 6.08 g per boll, 80.08 cm plant height, first fruiting branch node position at 6.25, first fruiting branch node height of 27.61 cm, and an average growing period of 142.01 days. Type II included 90 accessions, with an average FBA of 57.23°, 6.06 fruiting branches, 8.68 bolls per plant, 6.15 g per boll, 80.11 cm plant height, first fruiting branch node position at 6.43, first fruiting branch node height at 28.53 cm, and an average growing period of 141.51 days. Type III included 150 accessions, with an average FBA of 58.06°, 6.05 fruiting branches, 8.71 bolls per plant, 6.05 g per boll, 76.49 cm plant height, first fruiting branch node position at 6.29, first fruiting branch node height at 26",
+      "textSha256": "80282c8b083b7a9d120daf61fe868af2775c55fbe9b3b43a63e0a6cb4ba23a9b",
+      "section": "Cluster analysis of 300 cotton accessions",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:80e51a5f7b95c890cb0377b11ec9305ea02097f4a2b4eb0aebcf52aecb8b4306",
+      "text": "Based on WGCNA and KEGG pathway analysis, 15 genes positively correlated with average FBA and 11 genes negatively correlated with average FBA were extracted. Correlation analysis between these 26 genes and physiological and agronomic traits showed that Ghi_A12G10881 expression was negatively correlated with RCA concentration (r = -0.612, p < 0.01). Ghi_A09G03356, Ghi_A08G03901, Ghi_A08G06506, Ghi_A10G12271, Ghi_D08G06671, and Ghi_A13G03646 expression was positively correlated (p < 0.01) with Rubisco activity (r = 0.655, r = 0.737, r = 0.728, r = 0.809, r = 0.638, r = 0.801). Ghi_A11G01631 and Ghi_A05G12396 expression were negatively correlated with Rubisco activity (r = -0.610, r = -0.669) (p < 0.01). Ghi_A02G08566 expression was positively correlated with Car content (r = 0.638) (p < 0.01). Ghi_A13G03646 expression was negatively correlated with PGK activity (r = -0.632) (p < 0.01) (Figure 7c). Correlation analysis found that FBA was positively correlated with PGK and single boll weight (p < 0.001), and negatively correlated with Chl a (p < 0.001), Car (p < 0.001), Rubisco (p < 0.001), first fruiting branch node height (p < 0.001), Chl b (p < 0.01), CA (p < 0.01), and FBPase (p < ",
+      "textSha256": "80e51a5f7b95c890cb0377b11ec9305ea02097f4a2b4eb0aebcf52aecb8b4306",
+      "section": "Weighted gene co-expression network analysis and key traits",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:88378a0c345386734ab444a0ac6279638254159903042b23b63f21147403235e",
+      "text": "rase) (Chia et al., 2004). Therefore, the AMY inhibitory effect on FBPase in this study may be indirectly caused by competition and collaboration between starch degradation and sucrose synthesis in carbon allocation (Hu et al., 2023).",
+      "textSha256": "88378a0c345386734ab444a0ac6279638254159903042b23b63f21147403235e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:8898f294f3ab373b1aae395a81e4ae95aaa0dcd1c5698b6c79171906b566834a",
+      "text": "pact plant architecture suitable for mechanized harvesting. Moreover, DET2, a key gene in the brassinosteroid biosynthesis pathway, was down-regulated in Types II and III cotton accessions (Figure 6), and DET2 was significantly positively correlated with plant height. These results suggest that up-regulating DET2 in the brassinosteroid biosynthesis pathway may promote plant height. Fujioka et al. (1997) showed that 5α-reductase encoded by DET2 could convert campesterol to campestanol, a key step in brassinosteroid biosynthesis. In Arabidopsis (Arabidopsis thaliana (L.) Heynh.), the det2 mutant induces dwarf plants due to small cell volume. Application of exogenous brassinolide can restore the det2 mutant to the wild type (Li et al., 1996). Notably, overexpression of PagDET2 in poplar trees (Populus L.) can increase endogenous castasterone (CS) in the xylem, causing the BRs (brassinosteroids) content and tree height to increase (Wang et al., 2022a). Similarly, in this study, DET2 expression was downregulated alongside lower plant height in cotton.",
+      "textSha256": "8898f294f3ab373b1aae395a81e4ae95aaa0dcd1c5698b6c79171906b566834a",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:96e2149060b22c07a8a9badcdba779b04bf5b01cca68a445cd9ebf5d6162173f",
+      "text": "canopies. Dispersed canopies limited leaf light absorption and photosynthetic capacity, thereby causing low yield. Therefore, adjusting branch angles to enhance crop photosynthetic rates is essential, as it contributes to carbon assimilation and yield enhancement.",
+      "textSha256": "96e2149060b22c07a8a9badcdba779b04bf5b01cca68a445cd9ebf5d6162173f",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:98e6b41cf648a724e75b8dc783072fa1e5efa5ee32d451e2c836491ea5fb5f29",
+      "text": "In summary, existing research has confirmed that FBA significantly impacts light distribution and photosynthetic efficiency by shaping canopy structure, thereby determining yield potential. However, current understanding of the relationship between FBA and photosynthesis is largely based on morphological descriptions and gas exchange parameters-related phenotypic observations. While gas exchange parameters can directly reflect instantaneous leaf photosynthetic performance, they are inadequate for revealing the intrinsic biochemical limitations in carbon assimilation. In contrast, the Calvin cycle, the dark reaction of photosynthesis, is the core biochemical process of carbon sequestration. The activity of key Calvin-cycle enzymes directly determines the rate of CO2 assimilation and the efficiency of photoassimilate accumulation. Therefore, it is urgent to investigate the intrinsic relationship between Calvin-cycle enzyme activity and FBA formation, explaining, at the enzymatic level, the biochemical basis for differences in carbon assimilation efficiency among cotton accessions with different plant architectures. This can provide precise physiological targets for breeding high-phot",
+      "textSha256": "98e6b41cf648a724e75b8dc783072fa1e5efa5ee32d451e2c836491ea5fb5f29",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:9e0270049760035e431dd83c1ff3fb160c5063227a3e5376698ed01cd1203d35",
+      "text": "There were differences (p < 0.05) in Rubisco, PGK, and CA activities among the three types of upland cotton (Figure 4). The Rubisco activity of Types II and III was 56.18% and 56.54% lower than that of Type I, respectively (p < 0.05) (Figure 4a). The PGK activity of Type III was 56.84% higher (p < 0.05) than that of Type I (Figure 4g). The CA activity of Type III was 45.95% lower (p < 0.05) than that of Type II (Figure 4i).",
+      "textSha256": "9e0270049760035e431dd83c1ff3fb160c5063227a3e5376698ed01cd1203d35",
+      "section": "Analysis of enzyme activities related to the C3 pathway in upland cotton accessions with different fruiting branch angles",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:9e897c4202fd85abc0a1d3d7d09e475c41cd3d7566e27f9c20efc1fda1b4ca61",
+      "text": "Fruiting branch angle is a key agronomic trait that affects planting density and mechanized cotton harvesting (Zhao et al., 2014; Wang et al., 2023). Fruiting branch number, boll number per plant, and single boll weight are important factors that determine cotton yield. First fruiting branch node height affects the distance between the fruiting branches and the ground. The position of the first fruiting branch node determines the starting height of the lower canopy of cotton. When the first fruiting branch node is lower, the plant is shorter (Tian et al., 2024). In this study, the average FBA and single boll weight of LM_38 (Type II) and CYM_168 (Type III) were higher than those of XLM_21 (Type I), and the first fruiting branch node position was lower than that of XLM_21 (Type I). The plant height and first fruiting branch node height of CYM_168 (Type III) were lower than those of XLM_21 (Type I) (p < 0.05, Figure 2h); FBA was negatively correlated with first fruiting branch node height (p < 0.001, Figure 7d). Consistently, Ji et al. (2021) found that low plant heights, small FBAs, and short fruit branches could not only enhance canopy photosynthetic efficiency but also shape a com",
+      "textSha256": "9e897c4202fd85abc0a1d3d7d09e475c41cd3d7566e27f9c20efc1fda1b4ca61",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:a11c87465a65ab05390ccffbacfe18c3301a480b9a5087724a05d42558c827d1",
+      "text": "ute the six genes’ relative expression levels (internal reference gene: GhUBQ7) (Livak and Schmittgen, 2001). Three biological replicates were measured for each group.",
+      "textSha256": "a11c87465a65ab05390ccffbacfe18c3301a480b9a5087724a05d42558c827d1",
+      "section": "Real-time quantitative PCR analysis",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:a2854d7c8cddd7f5d7ca63e18e37a2deacc6894683f74553050f5d8a4fa441eb",
+      "text": "Small FBAs increase light capture, yielding a high photosynthetic rate and enabling high-density planting (Kumbhakar et al., 2025). For example, Fu and Zhou (2013) reported that when rapeseed (Brassica napus L., a C3 plant) had small branch angles (< 30°), the plant architecture was compact, significantly alleviating mutual shading between leaves and branches. This stimulated light capture and utilization by the leaves, thereby enhancing photosynthetic efficiency. Moreover, crops with compact plant architectures can keep leaves in a light-saturated state due to even light distribution. Leaves tend to be thicker and have higher chlorophyll a/b ratios and Rubisco content. Thus, the plant carbon assimilation efficiency is higher, stimulating the synthesis and accumulation of photosynthetic products (Li et al., 2020a; Zhang et al., 2022; Guo et al., 2025). Large FBAs result in a loose plant architecture. This architecture exacerbates shading between plants, negatively affecting photosynthesis and biomass accumulation (Sultana et al., 2023). For example, Zhu et al. (2025) found that tea plants (Camellia sinensis (L.) Kuntze, a C3 plant) with branch angles greater than 50° had dispersed ",
+      "textSha256": "a2854d7c8cddd7f5d7ca63e18e37a2deacc6894683f74553050f5d8a4fa441eb",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:a3a3d124d4cd3516020dbca5cf26d45c5f5e9b5cbf00c5c985a281be46b92d32",
+      "text": "smaller FBAs and a more compact plant architecture may have higher Calvin-cycle enzyme activity and carbon sequestration efficiency; (3) there might be key genes regulating the FBA of cotton. This study will deepen understanding of the regulatory mechanisms behind FBA formation in upland cotton and contribute to enhancing cotton yield and breeding cotton varieties suitable for mechanized harvesting.",
+      "textSha256": "a3a3d124d4cd3516020dbca5cf26d45c5f5e9b5cbf00c5c985a281be46b92d32",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:ab228fde960c102f31b30f309303bc851cd997685a91693332be6d7fb97668fe",
+      "text": "Seven KEGG pathways enriched by the DEGs of the three comparison groups were related to carbon assimilation-related enzymes and chlorophyll content (Figure 6). These pathways were the Glycolysis/gluconeogenesis pathway, Carotenoid biosynthesis pathway, Porphyrin metabolism pathway, Starch and sucrose metabolism pathway, Glyoxylate and dicarboxylate metabolism pathway, Brassinosteroid biosynthesis pathway, and Zeatin biosynthesis pathway.",
+      "textSha256": "ab228fde960c102f31b30f309303bc851cd997685a91693332be6d7fb97668fe",
+      "section": "Functional enrichment analysis",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:ad95765abb434fdccd7e12f50f48cca8b4eb1649824fec28d01c1e14774f0854",
+      "text": "The average number of fruiting branches, plant height, and first fruiting branch node height showed differences among the three types (p < 0.05) (Figures 1c, d). The average number of fruiting branches of Type II and Type III was 5.38% and 5.63% lower than that of Type I, respectively (p < 0.05), with Type I showing the greatest variation (Figure 1c). The average plant height of Type II was 4.48% lower than that of Type I; Type III was 4.51% lower than Type II (p < 0.05), with Type II showing the greatest variation (Figure 1d). The average first fruiting branch node height of Type III was 7.63% lower than that of Type II (p < 0.05), with Type I showing the greatest variation (Figure 1d).",
+      "textSha256": "ad95765abb434fdccd7e12f50f48cca8b4eb1649824fec28d01c1e14774f0854",
+      "section": "Cluster analysis of 300 cotton accessions",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:b436aad9ec3989bfe37cc0e41731eaa6c572749bb1e28d48994f1bdf9c492d84",
+      "text": "Notably, leaves are the main photosynthetic organs of cotton. Most studies on the genetic mechanisms of cotton FBA use axillary buds or the connection parts between fruiting branches and the main stem as materials. These studies, using genome-wide association studies (GWAS), quantitative trait locus (QTL) mapping, and gene cloning, have revealed key roles for gravity response, hormone signaling, and cell wall development in FBA formation (Shao et al., 2022; Xu et al., 2026). However, the molecular mechanisms by which FBA regulates the carbon assimilation capacity of functional leaves, and whether leaf physiological status can regulate plant architecture, remain unclear. There is still a lack of systematic research based on leaf transcriptomes and physiological and biochemical data. Based on this, this study comparatively analyzed agronomic traits, chlorophyll content, Calvin-cycle enzyme activity, and transcriptome data of nine cotton accessions with varying FBAs. The aim was to explore the physiological mechanisms and key genes regulating the FBA of cotton accessions. The study hypothesized that (1) FBA might have multiple effects on plant architecture; (2) Cotton accessions with ",
+      "textSha256": "b436aad9ec3989bfe37cc0e41731eaa6c572749bb1e28d48994f1bdf9c492d84",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:b53f9fa5ac98c0cc9da6a5729c91ea448f63875ccf95d08b31b50567d37d4060",
+      "text": "Gene Ontology analysis showed that many DEGs of the three comparison groups were enriched in biological regulation, metabolic process, & cellular process in Biological process; protein-containing complex, intracellular, & cell anatomical entity in Cellular component; as well as binding & catalytic activity in Molecular function (Supplementary Figure S3). Kyoto Encyclopedia of Genes and Genomes analysis exhibited that in the top twenty pathways enriched by DEGs of the three comparison groups, three pathways, including ABC transporters, Valine, leucine, and isoleucine degradation, as well as Starch and sucrose metabolism, were co-enriched (Supplementary Figure S4).",
+      "textSha256": "b53f9fa5ac98c0cc9da6a5729c91ea448f63875ccf95d08b31b50567d37d4060",
+      "section": "Functional enrichment analysis",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:b7fef05976a173fd14da3e8b169dd2886de2055aa41d11c5727620c0f12fc332",
+      "text": "In WGCNA, a total of 9 gene modules were identified, each containing 22–216 genes (Figures 7a, b). Compared with other modules, the MEblack module had a positive (p = 0.1) correlation with the FBA (r = 0.53), and the MEbrown module had a significantly negative correlation with the FBA (r = -0.8) (Figure 7b).",
+      "textSha256": "b7fef05976a173fd14da3e8b169dd2886de2055aa41d11c5727620c0f12fc332",
+      "section": "Weighted gene co-expression network analysis and key traits",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:be7570e722d72d0fbcb783c0ae900460174e0f3b5eef7d0a4d55529d9aef5350",
+      "text": "A total of 192.08 GB of Clean Data was obtained from 27 leaf samples (6.23 GB per sample), with a Q30 base percentage greater than 94.10%. The mapping rate of reads from each sample to the reference genome ranged from 90.88% to 96.10% (Supplementary Table S4).",
+      "textSha256": "be7570e722d72d0fbcb783c0ae900460174e0f3b5eef7d0a4d55529d9aef5350",
+      "section": "Transcriptome sequencing and DEGs identification",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:c0c50714cd3449e996951fcf6297fba9b1906f68ecf6b9f470d57ea199485a76",
+      "text": "Fruiting branch angle (FBA) can shape upland cotton plant architecture. The plant height and first fruiting branch node position, regulated by the key gene DET2, were higher in Type I (FBA ≤ 50°) cotton accessions than in Type II (FBA: 50°-60°) and III (FBA ≥ 60°) cotton accessions. At the same time, the activity of Rubisco and FBPase, regulated by the key genes (glyA, glnA, and AMY), was also higher in Type I cotton accessions. The chlorophyll content, regulated by the key gene por, was higher in the leaves of Type II cotton accessions. PGK activity, regulated by the key gene pgm, was higher in the leaves of Type III cotton accessions. Specifically, when the FBAs of cotton accessions were small, there was sufficient space in the lower canopy, which stimulated Calvin-cycle enzyme activity in the leaves. This could further enhance CO2 fixation efficiency and the continuous Calvin cycle, stimulating the synthesis of photosynthetic products to support cotton growth and ultimately increasing yield. Notably, when the FBA of cotton accessions was small, the activity of key enzymes in the Calvin cycle was enhanced by reducing leaf chlorophyll content. This adaptive strategy stimulates the",
+      "textSha256": "c0c50714cd3449e996951fcf6297fba9b1906f68ecf6b9f470d57ea199485a76",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:c303761426836ac6e68af025428443eea4b7a21fab7f834bfa29598e20d1f786",
+      "text": "The raw sequencing data underwent preliminary processing to remove reads containing adapters, reads with an undetermined base proportion greater than 10%, and reads with bases with a Q (quality value) smaller than 10 that accounted for more than half of the read. In addition, the percentages of Q30 and the ratio of Clean Data were calculated (Gao et al., 2025). High-quality Clean Data were obtained after quality control and saved in FASTQ format. Then, HISAT 2 (2.0.4) (https://daehwankimlab.github.io/hisat2/) was used to map the clean reads to the reference genome Gossypium_hirsutum.TM_1_v1.genome.fa (Huang et al., 2020). After mapping, the reads were assembled and quantified using StringTie (v2.2.1) (https://ccb.jhu.edu/software/stringtie/) (Pertea et al., 2015). The number of mapped reads and transcript length were normalized. Fragments Per Kilobase of transcript per million mapped fragments estimates were then used to compute gene expression levels (Chen et al., 2024).",
+      "textSha256": "c303761426836ac6e68af025428443eea4b7a21fab7f834bfa29598e20d1f786",
+      "section": "Sequencing",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:cf46544a97a03d206a5976436b3943036c2441b2685fff79ddd642e78c1b25db",
+      "text": " collected, immediately frozen in liquid nitrogen, and then stored at -80 °C for the analysis of physiological traits and transcriptomics.",
+      "textSha256": "cf46544a97a03d206a5976436b3943036c2441b2685fff79ddd642e78c1b25db",
+      "section": "Trial design",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:db8cc40b8e524ca2036694c3b9c4d5fd54d8388086ebd483d1336257cccbecd4",
+      "text": "To further explore the connection between genes and upland cotton with different FBAs, a co-expression network was constructed using WGCNA on the BMKCloud platform based on the DEGs of Type I vs. III, Type II vs. III, as well as Type I vs. II. The main WGCNA parameters for evaluating the correlation between the module and the physiological parameters of upland cotton accessions were: minimum gene count within the module = 15, expression threshold = 1, and module similarity threshold = 0.25. In addition, the r (Pearson’s correlation coefficient) between the module’s key genes and physiological and agronomic traits was measured. Genes with an r greater than 0.6 were regarded as key genes. The Mantel test was conducted on these key genes and traits.",
+      "textSha256": "db8cc40b8e524ca2036694c3b9c4d5fd54d8388086ebd483d1336257cccbecd4",
+      "section": "WGCNA (weighted gene co-expression network analysis) & key gene extraction",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:ddd1003b09cba1868c2fd5e5fe8ae6f6171ecce1dcd12410d5520fd0dcbee713",
+      "text": "osynthetic-efficiency cotton accessions.",
+      "textSha256": "ddd1003b09cba1868c2fd5e5fe8ae6f6171ecce1dcd12410d5520fd0dcbee713",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:dec5eebb67d1b1f01e41eee98e5ab9c1fe8be64feb540db7c0c8f732447a68a6",
+      "text": "Leaf samples (0.3 g) were sliced after removing the veins and placed in a test tube. Photosynthetic pigments were extracted with 95% ethanol and placed in the dark for 24 h. After the leaves turned completely white, the extract was transferred to a dish for colorimetry. The absorbance was measured at 470, 664.2, and 648.6 nm using a UV-756 spectrophotometer (Lichtenthaler and Buschmann, 2001). Then, the content of Car (carotenoids), chlorophyll a (Chl a), and chlorophyll b (Chl b) was computed according to Equations 1–3.",
+      "textSha256": "dec5eebb67d1b1f01e41eee98e5ab9c1fe8be64feb540db7c0c8f732447a68a6",
+      "section": "Measurement of photosynthetic pigment content in cotton leaves",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:e09333eca7a173ce291a0ab1bba56a6ebfe72f9313d0db3e838fc43cb3ffa7c7",
+      "text": "There was a difference (p < 0.05) in average FBA among the three types as well as among the nine upland cotton accessions (Figures 2c, d). The average FBA of Types II and III was 13.65% and 25.12% larger than that of Type I (p < 0.05), respectively (Figure 2c). The average FBA of LM_38 and CYM_168 was 10.76% and 22.31% larger than that of XLM_21 (p < 0.05), respectively. The average FBA of CYM_168 was 10.43% larger (p < 0.05) than that of LM_38 (Figure 2d).",
+      "textSha256": "e09333eca7a173ce291a0ab1bba56a6ebfe72f9313d0db3e838fc43cb3ffa7c7",
+      "section": "Agronomic traits of upland cotton accessions with different fruiting branch angles",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:e1dfefb5633e7bcd90e2d7735c5edfa103bb269ea6bba604eeb64d5316e1ccef",
+      "text": "rch has shown that Protochlorophyllide oxidoreductase (POR), encoded by por, is a key enzyme in the Chl a and Chl b synthesis pathways, catalyzing the reduction of protochlorophyllide (Pchlide) to chlorophyllide (Chlide) (Eguchi et al., 2002; Schoefs and Franck, 2003). Chlide is a direct precursor to Chl a synthesis, and Chl b can be obtained by Chl a transformation (Holtorf et al., 1995). Therefore, down-regulation of por in cotton accessions with large FBAs may lower POR content, providing fewer precursors for Chl a and Chl b biosynthesis (Ji et al., 2023).",
+      "textSha256": "e1dfefb5633e7bcd90e2d7735c5edfa103bb269ea6bba604eeb64d5316e1ccef",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:eb4fdcea6b7aeb3f343fc2b7c69bcba0880f4015bf512afcc86f4fd2bf473ed4",
+      "text": " Calvin cycle and enhances carbon assimilation efficiency and yield. Although this study analyzed the differences in the FBA-related transcriptome and Calvin-cycle enzyme activities among different cotton accessions, evidence at the metabolomic, stress-response levels and genetic functional verification (e.g., virus-induced gene silencing, VIGS) is still lacking. More extensive research is still needed to further elucidate the regulatory mechanisms of FBA and provide a basis for the breeding of cotton accessions suitable for mechanical harvesting.",
+      "textSha256": "eb4fdcea6b7aeb3f343fc2b7c69bcba0880f4015bf512afcc86f4fd2bf473ed4",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:ec98fa2c6ae5787485fef9694ec053e72a2f051f142787e12688afea83defbdc",
+      "text": "No differences in leaf Chl a, Chl b, and Car contents were detected among the three types of upland cotton (p > 0.05) (Figures 3a, c, e), but differences were detected among the nine upland cotton accessions (p < 0.05) (Figures 3b, d, f). The Chl a content of LM_38 was 18.07% higher than that of XLM_21 (p < 0.05). The Chl a content of CYM_168 was 16.58% and 29.34% lower than that of XLM_21 and LM_38, respectively (p < 0.05) (Figure 3b). The Chl b content of LM_38 was 49.16% higher than that of XLM_21. The Chl b content of CYM_168 was 39.75% lower than that of LM_38 (p < 0.05) (Figure 3d). The Car content of CYM_168 was 13.10% and 18.08% lower than that of XLM_21and LM_38, respectively (p < 0.05) (Figure 3f).",
+      "textSha256": "ec98fa2c6ae5787485fef9694ec053e72a2f051f142787e12688afea83defbdc",
+      "section": "Analysis of photosynthetic pigments in upland cotton accessions with different fruiting branch angles",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:ee94646ab412110a81c5ba8cb874836433dfed0931ba1c2e735ad6bb0f7d9f17",
+      "text": "0.05). Mantel test showed that genetic variation was correlated with Chl a (p < 0.01), Chl b (p < 0.01), Car (p < 0.01), Rubisco (p < 0.01), RCA (p < 0.01), FBPase (p < 0.05), FBA_5 (p < 0.05), FBA_6 (p < 0.05), FBA_7 (p < 0.05), and FBA (p < 0.05) (Figure 7d). Therefore, FBA, as an important plant architecture trait, had a synergistic relationship with photosynthetic pigments and Calvin-cycle enzyme activity. The random forest model found that the traits with mean decrease accuracy (random forest graph) greater than 15 included Chl a content, RCA concentration, PGK activity, CA activity, Chl b content, FBPase activity, Rubisco activity, and Car content (Figure 7e). Meanwhile, the log2Fold Change values obtained through qRT-PCR validation were coincident with the results of sequencing, indicating high reliability of the sequencing data as well as high objectivity of the sequencing results-based correlation analysis (Figure 8).",
+      "textSha256": "ee94646ab412110a81c5ba8cb874836433dfed0931ba1c2e735ad6bb0f7d9f17",
+      "section": "Weighted gene co-expression network analysis and key traits",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:f1f416151fa1bb4ec4779733136cd928399d3c1cf429737c5aa22ba33057a202",
+      "text": "The differentially expressed genes (DEGs) in upland cotton leaves during the boll development stage were extracted to investigate the impact of different FBAs on gene expression of various accessions. In this study, FC (fold change) ≥ 2 and p ≤ 0.05 were used to identify DEGs, and DEGs were analyzed using DESeq2 (1.30.1) (https://bioconductor.org/packages/release/bioc/html/DESeq2.html) (Love et al., 2014). The functional annotation of DEGs was completed using the platform BMKCloud (www.biocloud.net). The COGs (Clusters of Orthologous Groups) of proteins (http://www.ncbi.nlm.nih.gov/COG/), the Swiss-Prot Database (http://www.uniprot.org/), the KEGG (Kyoto Encyclopedia of Genes and Genomes, http://www.genome.jp/kegg/) database, and the GO (Gene Ontology, http://www.geneontology.org/) database were used for functional analysis. Hypergeometric testing in ClusterProfiler (v3.18.1) (https://bioconductor.org/packages/clusterProfiler/) was used for GO analysis (Yu et al., 2012).",
+      "textSha256": "f1f416151fa1bb4ec4779733136cd928399d3c1cf429737c5aa22ba33057a202",
+      "section": "Differential gene expression and functional enrichment analysis",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:f29d7b314babf9440d21b0f31f4ec7e5d0b48ec88df5ac9fe13fb3ed5ff42017",
+      "text": "Three hundred cotton accessions were sown on April 9, 2022, and 2023. The experiment used a randomized complete block design. Each treatment had three replications. The soil fertility was consistent across all plots. The row spacing configuration was 10 + 66 + 10 + 66 + 10 cm, and plant spacing was 10 cm. Plastic film mulching and drip irrigation were adopted, with six rows under one film. Field management was the same as that in local fields. Six representative plants of each variety were chosen from the 300 cotton accessions, and measurements of fruit branch angle and agronomic traits were taken during June-October in 2022 and 2023, respectively. Based on cluster analysis of the FBAs and agronomic traits of machine-picked cotton of 300 accessions in 2022 and 2023 (Figure 1), this experiment divided the 300 accessions into Type I, II, & III. On this basis, three extreme cotton accessions were selected from each type in 2024, resulting in a total of nine accessions for field planting. During the boll development stage of cotton (70% of the cotton plants began to form bolls), five cotton plants were selected from each plot to measure plant architecture traits. Functional leaves were",
+      "textSha256": "f29d7b314babf9440d21b0f31f4ec7e5d0b48ec88df5ac9fe13fb3ed5ff42017",
+      "section": "Trial design",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1986144:ff3513370fb2a5c9555b4c02f5b77fb6d5b7ed41a05194191913ad5b733f707b",
+      "text": "the canopy structure, which in turn regulates plant photosynthesis. Additionally, FBA significantly impacts planting density, a key factor impacting cotton yield, by changing photosynthetic efficiency (Zhao et al., 2014; Lei et al., 2025).",
+      "textSha256": "ff3513370fb2a5c9555b4c02f5b77fb6d5b7ed41a05194191913ad5b733f707b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847863",
+        "doi": "10.3389/fpls.2026.1986144",
+        "url": "https://doi.org/10.3389/fpls.2026.1986144",
+        "title": "Joint analysis of agronomic traits, Calvin cycle enzymes, and transcriptomics clarifies the variation in fruiting branch angles of different upland cotton accessions",
+        "authors": [
+          "Wang Qinjuan",
+          "Long Yilei",
+          "Wang Qianqian",
+          "He Yuhang",
+          "Zhu Yongqi",
+          "Ai Xiantao",
+          "An Mengjie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0473727532f2ed808755197b7b2f1ca0ba880295f6a17af29d883eda2f9e4385",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847863&retmode=xml",
+        "retrievalSha256": "947f3b37631ec636acf38d8f8405db2cd8613ccbad4589118218572064b72e44"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

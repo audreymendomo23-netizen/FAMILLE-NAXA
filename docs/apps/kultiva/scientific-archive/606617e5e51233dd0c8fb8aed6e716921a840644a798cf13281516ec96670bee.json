@@ -1,0 +1,1901 @@
+{
+  "source": {
+    "pmcid": "PMC13804309",
+    "doi": "10.3390/insects17111129",
+    "url": "https://doi.org/10.3390/insects17111129",
+    "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+    "authors": [
+      "Omar Alejandro Posos-Parra",
+      "Barry Robert Pittendrigh",
+      "Henry Teran-Santofimio",
+      "John C. Wise",
+      "Christina DiFonzo",
+      "Eric Patterson",
+      "David Mota-Sanchez"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+    "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+  },
+  "fragments": [
+    {
+      "id": "10.3390/insects17111129:03268ea72b4ab7ce238dbd658b811999beb5468a5338b68f9858bbc857f22350",
+      "text": "In this equation, MSS, MRS and MRR represent the mortality proportions of the susceptible parental strain (SUS), F1 hybrid progeny (H1 or H2), and resistant parental strain (PPR), respectively, at the same insecticide concentration. Mortality was expressed as a proportion ranging from 0 to 1, whereas insecticide concentrations were expressed in µg/cm2. The degree of dominance DM is dimensionless. A DM value approaching 1 indicated a pattern of complete dominance in inheritance, whereas a value near 0 suggested completely recessive inheritance. To further elucidate the relationship between resistance dominance and insecticide concentration, a concentration range was defined across which mortalities for both sets of reciprocal crosses were observed (2–98%).",
+      "textSha256": "03268ea72b4ab7ce238dbd658b811999beb5468a5338b68f9858bbc857f22350",
+      "section": "2.5. Data Analysis",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:06a08d7452d20a341db6243a25a3df56c17e2e1d9c71bed1420c7af243af3726",
+      "text": "In the present study, the similar responses of the reciprocal F1 crosses indicated that spinosad resistance was consistent with an autosomal, incompletely recessive inheritance pattern at the LC50 level. However, the effective dominance of resistance varied with insecticide concentration, with greater dominance generally observed at lower concentrations. This inheritance pattern is broadly consistent with previous observations of spinosad resistance reported by [15].",
+      "textSha256": "06a08d7452d20a341db6243a25a3df56c17e2e1d9c71bed1420c7af243af3726",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:0e78ed49d8f74d5b0d4df5b6b44786cfade69d06d9af5b91de24094159646447",
+      "text": " to spinosyns has also been reported in FAW populations from geographic regions. For example: [46] reported spinetoram resistance exceeding 100-fold in Pakistan, whereas [56] and reduced susceptibility to spinosad in an Egyptian population (RR50) = 2.6.",
+      "textSha256": "0e78ed49d8f74d5b0d4df5b6b44786cfade69d06d9af5b91de24094159646447",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:0f653e6e2979c7290348326672ae96051a7f4030177264d222a8e0122bbb0741",
+      "text": "The PPR population exhibited very high levels of resistance to spinosad, with a 213.7-fold at the RR50 and 2140-fold at RR90. For spinetoram, the resistance levels were lower than spinosad with a 63.3-fold at RR50 and a 111-fold at RR90 (Table 2). The analysis of the spinosad LC50 values for the H1 and H2 populations revealed overlapping 95% confidence intervals (CIs), suggesting that resistance is inherited autosomally (Table 2; Figure 1). In contrast, for spinetoram, the distinct lack of overlap in LC50 values (95% CI) between the H1 and H2 populations suggests that the inheritance of resistance may be X-linked and thus based on a different mechanism.",
+      "textSha256": "0f653e6e2979c7290348326672ae96051a7f4030177264d222a8e0122bbb0741",
+      "section": "3.1. Concentration–Response Bioassays for Spynosins",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:146b5e022e41280c718fa6bc2e7616f5dd19fd6d40d3ec12b7c270dc7563e4c5",
+      "text": "Puerto Rico’s favorable climate for seed corn is also favorable to FAW, allowing for up to ten generations per year and four plantings of corn annually (i.e., continuous presence of a host crop) [13,19,25,26]. However, if uncontrolled, FAW can cause a complete loss of the crop. This high pest pressure necessitates extensive pest management efforts in seed corn fields. However, extensive pesticide use is required to manage larval injury in seed production, with up to 30 applications per season from at least nine different modes of action [25], leading to the evolution of pesticide resistance in local (Puerto Rico) FAW populations. This resistance encompasses a wide array of synthetic insecticides plus Bacillus thuringiensis (Bt) proteins in genetically modified (GM) corn, further complicating management efforts and threatening the sustainability of seed production [13,19,25,26,27,28,29].",
+      "textSha256": "146b5e022e41280c718fa6bc2e7616f5dd19fd6d40d3ec12b7c270dc7563e4c5",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:15d07dde268d88f80d71e65d177bbe5417f7f553b19e918893be055d36c04f99",
+      "text": "This study aimed to characterize the resistance to spinosad and spinetoram in a FAW population from Puerto Rico’s seed production region. Reciprocal crosses and concentration–response bioassays were used to assess the inheritance of resistance and concentration-dependent dominance of resistance, respectively. Synergistic bioassays were conducted to investigate the potential involvement of detoxification and transport processes that impact spinosyns. In addition, bioassays with insecticides from other classes were used to evaluate resistance patterns. Understanding these resistance characteristics is crucial for developing effective resistance management strategies in seed corn production systems and maintaining the sustainability of spinosyns in integrated pest management (IPM) programs.",
+      "textSha256": "15d07dde268d88f80d71e65d177bbe5417f7f553b19e918893be055d36c04f99",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:1cb345bf249986913084c3240cce471fcb6856583e6042f6710400cae5ecda09",
+      "text": "To characterize the response of the four FAW populations—two parental strains (PPR and SUS) and two F1 groups (H1 and H2)—to spinosyns, concentration–response bioassays were conduct using the diet overlay method previously described in [28]. Bioassays were performed in 24-well trays (ProCell, Alkali Scientific Inc., Fort Lauderdale, FL, USA). In each tray, 1 mL of FAW artificial diet (Southland Products Inc., Lake Village, AR, USA) was dispensed into each well, followed by the application of 30 µL of a specific insecticide or control solution, to achieve coverage of the 2.0 cm2 surface area well.",
+      "textSha256": "1cb345bf249986913084c3240cce471fcb6856583e6042f6710400cae5ecda09",
+      "section": "2.2. Spinosyns Bioassay",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:27b1ce518297aa73012e2c0d8da5b6ef6003ac272b28421989efa8c12c4e94b7",
+      "text": "Spodoptera frugiperda, the fall armyworm (FAW), is a significant threat to global agriculture, particularly in corn production [1,2]. Originating from the Americas [3,4,5], this adaptable and prolific pest has expanded its range from the Americas into Africa, Asia, Australia, and Europe, impacting agriculture production worldwide [4,6,7,8,9,10,11,12]. Its wide host range, combined with swift adaptation to various environments [1,2,13], accentuates the need to develop innovative pest management strategies against it. Further complicating this challenge is its resistance to an extensive number of insecticides [13,14,15,16,17,18,19]. To date, there are 250 cases of resistance by FAW against 45 different active ingredients [20]. Thus, FAW has emerged as a significant concern globally.",
+      "textSha256": "27b1ce518297aa73012e2c0d8da5b6ef6003ac272b28421989efa8c12c4e94b7",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:34403f1a115ea564debd19755fd9f32a1cb517f705a5c364ac335d39fc74ccf7",
+      "text": "To investigate the potential involvement of detoxification and transport processes in spinosyn resistance, PPR and SUS larvae were exposed to spinosad or spinetoram in combination with four high-purity synergists: piperonyl butoxide (PBO), inhibiting cytochrome P450 enzymes; S,S,S-tributyl phosphorotrithioate (DEF), inhibiting esterases; diethyl maleate (DEM), inhibiting glutathione S-transferase; and (±)-verapamil hydrochloride (VER), an ATP-binding cassette transporter (ABC transporters) inhibitor. All synergists and organic solvents were obtained from Sigma-Aldrich (Saint Louis, MO, USA). Synergists were administered either through diet-overlay exposure or topical application. These approaches were used as complementary methods and were not considered quantitatively equivalent exposure routes. Preliminary experiments were conducted to establish the highest non-lethal concentration for each synergist when applied alone to third-instar larvae. The highest non-lethal concentrations selected for diet-overlay application were 4.5 μg/cm2 for PBO, 1.5 μg/cm2 for DEF, 0.45 μg/cm2 for DEM, and 0.45 μg/cm2 for VER [28]. For topical application, the selected concentrations were 0.3 μg/μL f",
+      "textSha256": "34403f1a115ea564debd19755fd9f32a1cb517f705a5c364ac335d39fc74ccf7",
+      "section": "2.3. Synergism Bioassays",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:34a7781b311d73dc0004d233a6b8fb13bb7649d3e6b24fa6ee4f0e34161c97c7",
+      "text": "Following application, the plates were left to air-dry for approximately 1 h before the early-third instar FAW larvae was placed in each well. Mortality was assessed four days after treatment. Larvae were classified as dead when they were visibly dead or moribund. Moribund larvae were defined as individuals that failed to respond or were unable to perform coordinated movement following a gentle stimulation with a small paintbrush or forceps. Severe intoxication (necrosis and interrupted molting) was used as supplementary evidence of a moribund condition but was not sufficient by itself to classify an otherwise responsive larva as dead.",
+      "textSha256": "34a7781b311d73dc0004d233a6b8fb13bb7649d3e6b24fa6ee4f0e34161c97c7",
+      "section": "2.2. Spinosyns Bioassay",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:3907864c97d9c185e1b7b85c28c418cdc3d23cb1ac1046ed1854ae26e12375b4",
+      "text": "ABC transporters have also been associated with resistance to Bt proteins in FAW, including Cry1F resistance in a Puerto Rican laboratory colony established in 2007 [105,106], and genetic changes involving ABC transporter-related sequences have been reported in Helicoverpa armigera [107]. However, the role of ABC transporters as receptors for Bt Cry proteins is mechanistically distinct from their potential involvement in the transport or detoxification of small-molecule insecticides such as spinosad. Consequently, the evidence concerning Bt resistance cannot be directly extrapolated to the spinosyn resistance observed in the PPR strain. Verapamil has previously been used as a pharmacological inhibitor to investigate the potential involvement of ABC transporters in insecticide responses in other arthropods, including Rhipicephalus (Boophilus) and Anopheles gambiae exposed to pyrethroids [108,109]. Molecular and biochemical analyses of the PPR strain will be required to identify the specific ABC transporters involved, determine their functional roles, and establish whether genetic or expression changes contribute to spinosyn resistance.",
+      "textSha256": "3907864c97d9c185e1b7b85c28c418cdc3d23cb1ac1046ed1854ae26e12375b4",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:3f31b2e9830b94381d616aa237e000237e7ecee87d15e596eb06444bd6bbf809",
+      "text": "Consistent with previously described methodology [28], each 24-well tray was exclusively assigned to a single FAW population, insecticide and concentration. For organizational and data-recording purposes, each plate was divided into two groups of 12 wells. Each 12-well group was considered one replicate, with one early third-instar larva placed individually in each well. For each concentration, experiments were conducted with four to five replicates, resulting in a total of 48 to 60 larvae per concentration.",
+      "textSha256": "3f31b2e9830b94381d616aa237e000237e7ecee87d15e596eb06444bd6bbf809",
+      "section": "2.2. Spinosyns Bioassay",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:4b0d53097cefa49d33e576d2b3414eb50dd046fd8f425e4bca9be033097dc6df",
+      "text": "For topical application, 1 μL of the corresponding synergist solution was applied to the dorsal thoracic region of each third-instar larva using a 50 μL micro-syringe equipped with PB600-1 repeating dispenser (Hamilton Company, Reno, NV, USA) as described by [13]. Two hours after application, the larvae were individually transferred to the wells containing diet overlaid with the corresponding spinosyn insecticides, as described in [48]. Four replicates were evaluated per concentration, with each replicate comprising 12 wells and one third-instar larva placed individually in each well. Thus, 48 larvae were evaluated per concentration. Depending on the number of concentrations tested, each concentration–response bioassay included at least 240 larvae. Synergism ratios were calculated separately for diet-overlay and topical application bioassays. The results of the diet-overlay and topical application bioassays were analyzed and presented separately according to their respective exposure routes. Results obtained using different exposure routes were analyzed separately and were not considered directly comparable. Comparisons between PPR and SUS were interpreted descriptively only when t",
+      "textSha256": "4b0d53097cefa49d33e576d2b3414eb50dd046fd8f425e4bca9be033097dc6df",
+      "section": "2.3. Synergism Bioassays",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:4bac250a2de1dcc3b53be0f432bf9749445ad3f84dc4873e50f7b836db92914e",
+      "text": "Because target-site mutations were not evaluated in the present study, no conclusions can be drawn regarding their presence or contribution to spinosyn resistance in the PPR strain. The synergistic responses observed with PBO, DEM, DEF, and VER provide indirect evidence consistent with the potential involvement of multiple detoxification and transport processes. The potential coexistence of multiple resistance mechanisms has also been reported in other insecticide-resistant populations [110]. However, these bioassays did not directly measure enzyme or transporter activity, expression, or genetic variation and do not demonstrate four distinct or independent resistance pathways. Furthermore, the incomplete restoration of susceptibility following synergist treatment indicates that additional mechanisms cannot be excluded. Biochemical assays, gene-expression analyses, target-site sequencing, and functional validation will be required to determine the mechanisms underlying resistance in the PPR strain. The high resistance levels observed in this population reinforce the importance of resistance monitoring and the implementation of resistance-management practices, including adherence to ",
+      "textSha256": "4bac250a2de1dcc3b53be0f432bf9749445ad3f84dc4873e50f7b836db92914e",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:4c08caf4879533bdc0a94e3eaba1ce234b9db63842b4d229563026105bf8dc6d",
+      "text": "Comparisons of RR50 against the SUS strain for spinosad revealed a low resistance by 2.1-fold in the H1 population and by 3.1-fold in the H2 population. For spinetoram, the resistance was more varied, with a 2.6-fold in the H1 population and a 12-fold in the H2 population (Table 2).",
+      "textSha256": "4c08caf4879533bdc0a94e3eaba1ce234b9db63842b4d229563026105bf8dc6d",
+      "section": "3.1. Concentration–Response Bioassays for Spynosins",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:4e83bce59e67135a7c0f290791c3f5f28b6dd941b45f04ea90b6da3c75dfd95d",
+      "text": "ance. Additional experiments using strains with well-characterized selection histories or genetic approaches would be required to establish whether shared resistance mechanisms contribute to the observed responses.",
+      "textSha256": "4e83bce59e67135a7c0f290791c3f5f28b6dd941b45f04ea90b6da3c75dfd95d",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:51fa96f666cccc4d55665c72134dbedc17ef15990a54a8d424278ce62c0e1508",
+      "text": "The PPR strain exhibited reduced susceptibility to abamectin compared with the SUS strain, with an RR50 of 13.7. However, the corresponding RR90 was only 1.12, indicating that the difference in susceptibility was substantially smaller at higher mortality levels. This discrepancy was associated with the markedly different slopes of the concentration–mortality responses for PPR and SUS (4.8 and 1.2, respectively), resulting in convergence of the fitted curves at higher concentrations. Therefore, the observed differences in susceptibility were dependent on the mortality response level and should not be interpreted as uniform resistance across the entire concentration range. This PPR strain exhibited high resistance ratios to methoxyfenozide, with RR50 and RR90 values of 62.5 and 216, respectively. In contrast, the resistance ratios for novaluron were only 1.6 at the LC50 level and 2.0 at the LC90 level, indicating similar susceptibility between the PPR and SUS strains (Table 6).",
+      "textSha256": "51fa96f666cccc4d55665c72134dbedc17ef15990a54a8d424278ce62c0e1508",
+      "section": "3.4. Susceptibility of the PPR and SUS Strains to Abamectin, Novaluron and Methoxyfenozide",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:52f1d1943e44e2c699eb84186bb39fca929ee22cd15886a7292497145b76edbe",
+      "text": "he same synergist and exposure route were used under equivalent experimental conditions. The datasets generated using the two administration routes were analyzed separately and were not pooled. Each synergism ratio was calculated relative to the corresponding insecticide-alone bioassay for the same strain and interpreted only within its respective administration route. Because topical and diet-overlay applications may differ in synergist absorption and bioavailability, the resulting synergism ratios were considered complementary evidence and were not directly compared, ranked, or statistically contrasted between strains or application routes. Mortality was assessed after four days, as described in Section 2.2.",
+      "textSha256": "52f1d1943e44e2c699eb84186bb39fca929ee22cd15886a7292497145b76edbe",
+      "section": "2.3. Synergism Bioassays",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:57846d2f1d4ed16d9af66cc8abedf35a9b58955efbaf2e50c90b6f74f672fd09",
+      "text": "Our results demonstrate that the effective dominance of spinosyn resistance in FAW was concentration dependent. For spinosad, resistance showed relatively high incomplete dominance at the lowest concentrations tested, whereas dominance decreased as concentration increased, approaching recessivity at the highest concentrations. A generally similar decline was observed for spinetoram in the H1 progeny, although the H2 progeny exhibited a variable response. The results indicate that heterozygous individuals may have a greater probability of survival at low or intermediate concentrations than at the highest concentrations. Under field conditions, sublethal exposure may occur because of declining insecticide residues, incomplete spray coverage, or applications below the labeled rate, potentially favoring the survival of heterozygotes and the persistence of resistance alleles [88]. However, the laboratory concentrations evaluated in this study were not directly related to labeled field application rates, and heterozygote survival was not evaluated under field conditions. Therefore, our results should not be interpreted as direct evidence that a particular field application rate will prev",
+      "textSha256": "57846d2f1d4ed16d9af66cc8abedf35a9b58955efbaf2e50c90b6f74f672fd09",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:5a941e11f50cf385b119fe847c29b56b103fe615bb895ff64947e4574b469ed9",
+      "text": "as9-generated nicotinic ac-etylcholine receptor α6 knockout strain of the diamondback moth, Plutella xylostella [87].",
+      "textSha256": "5a941e11f50cf385b119fe847c29b56b103fe615bb895ff64947e4574b469ed9",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:632d4c2d398798afb6b050e197bdb751c0bcc76ba80391080db24e024a54f223",
+      "text": "Spatially and temporally structured monitoring of FAW populations from different agricultural regions of Puerto Rico is needed to determine the geographic distribution and temporal stability of spinosyn resistance. Combining concentration–response bioassays with population-genetic analyses and documented insecticide-use histories would help determine the relative contributions of local selection, migration, and gene flow to the distribution of resistance.",
+      "textSha256": "632d4c2d398798afb6b050e197bdb751c0bcc76ba80391080db24e024a54f223",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:74211a80eaa6d08d5e929f85da77e349b1f57a4d3fd1ebcaef30e93b2b3af014",
+      "text": "The degree of dominance at the median lethal concentration (LC50) was estimated using Stone’s equation [54]. In this equation Y1, Y2, and Y3 represent the log10-transformed LC50 values of the resistant parental strain (PPR), the F1 hybrid progeny (H1 or H2), and the susceptible parental strain (SUS), respectively. The interpretation of D values ranged from −1, indicating completely recessive, to +1, indicating completely dominant, with values in between representing varying degrees of incomplete dominance or recessiveness:D = (2Y2 − Y1 − Y3)/(Y1 − Y3)(1)",
+      "textSha256": "74211a80eaa6d08d5e929f85da77e349b1f57a4d3fd1ebcaef30e93b2b3af014",
+      "section": "2.5. Data Analysis",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:765414b9d1fc2d4d7494c3a58d7e2f6b7043aa8f239cc4b501b4fe11764c14dc",
+      "text": "Moreover, resistance to spinosad is not confined to FAW but has been observed in other Lepidoptera species, including cotton bollworm (Helicoverpa armigera) [57,58,59], beet armyworm (Spodoptera exigua) [60,61,62,63,64], diamondback moth (Plutella xyllostela) [65,66,67,68,69,70,71], Mediterranean climbing cutworm (Spodoptera litura) [72,73,74,75,76] and tomato leafminer (Tuta absoluta) [77,78,79,80], underscoring its widespread nature. Resistance to spinetoram is less frequent, perhaps due it being much more expensive than spinosad [81]. However, notable cases have been recorded in diamondback moth and beet armyworm [64,68,82], indicating a need for vigilance and ongoing research to better understand and manage insecticide resistance. Environmental factors may further influence these resistance patterns: [83] reported that spinetoram-resistant FAW suffer fitness costs that intensify under temperature extremes, suggesting that climatic fluctuations might slow the spread of resistant populations or reduce their competitive advantage in the field.",
+      "textSha256": "765414b9d1fc2d4d7494c3a58d7e2f6b7043aa8f239cc4b501b4fe11764c14dc",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:8435006813b6614888b0dc72d2b586a051eceaa839fa97ff04896bd311ee4fd0",
+      "text": "or PBO, and 1 μg/μL for DEF, DEM, and VER.",
+      "textSha256": "8435006813b6614888b0dc72d2b586a051eceaa839fa97ff04896bd311ee4fd0",
+      "section": "2.3. Synergism Bioassays",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:86adf2bfefc6d7b3140f3b4d1970fc4c26b4998a66ca8c91d6dfa6493fbe63be",
+      "text": "Two commercial spinosyn formulations used for FAW management in Puerto Rico were tested: spinosad (Entrust® SC; 22.5% and 239.65 g a.i./L; Corteva Agriscience LLC, Indianapolis, IN, USA) and spinetoram (Delegate® WG; 25% and 250 g a.i./kg; Corteva Agriscience LLC, Indianapolis, IN, USA). In exploratory bioassays, serial dilutions of 1000, 100, 10, 1, 0.1, 0.001 and 0.001 ppm were utilized to identify concentrations resulting in approximately 95% and 5% mortality. For each FAW population and insecticide, a range of five to ten concentrations was chosen to achieve the mortality rates spanning from approximately 5% to 95%. Control wells were administered with 30 µL of distilled water containing 0.05% (v/v) Triton X-100 (Sigma-Aldrich, St. Louis, MO, USA) as a surfactant.",
+      "textSha256": "86adf2bfefc6d7b3140f3b4d1970fc4c26b4998a66ca8c91d6dfa6493fbe63be",
+      "section": "2.2. Spinosyns Bioassay",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:873e30d4eb6bcb113d658ea7261f66ca26ade3192a7d9305ffd4b275dd394b9c",
+      "text": "The analysis of bioassay and synergism results was conducted using a probit analysis [49] employing the PROC PROBIT function of SAS software (version 9.4; SAS Institute Inc., Cary, NC, USA). This statistical approach facilitated the estimation of several key parameters: slope values, standard errors, median and 90% lethal concentrations (LC50 and LC90), 95% fiducial limits, and the chi-square (χ2) value for parent and hybrid populations. Resistance ratios for 50% mortality (RR50) and 90% mortality (RR90) were calculated by dividing the LC50 and LC90 values of the PPR population by those of SUS population. To account for natural mortality, adjustments to the mortality data were made using Abbott’s formula [50].",
+      "textSha256": "873e30d4eb6bcb113d658ea7261f66ca26ade3192a7d9305ffd4b275dd394b9c",
+      "section": "2.5. Data Analysis",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:93932834d754d139bffb8fcadb96e9ec37568297f430f26d29ad8c9c64313248",
+      "text": "For spinetoram, the reciprocal F1 crosses differed in their concentration–mortality responses. Based on the LC50 estimates and Stone’s method, resistance was incompletely recessive in the H1 cross but incompletely dominant in the H2 cross, as shown in Figure 1A,B. This reciprocal-cross asymmetry indicates that spinetoram resistance cannot be described confidently as strictly autosomal based on the present data. Although the observed difference could be consistent with sex-linked inheritance, other explanations—including maternal effects, cytoplasmic inheritance, differences in parental genetic composition, or experimental variation—cannot be excluded. Therefore, the present results should be considered suggestive rather than conclusive evidence of sex linkage. Additional genetic experiments, including sex-specific backcrosses, evaluation of subsequent generations, and molecular marker analyses, would be required to distinguish among these possibilities. The observed pattern differs from the autosomal, incompletely recessive inheritance of spinetoram resistance reported by [41] in a lab-selected Brazilian FAW strain and from the autosomal recessive inheritance reported in a CRISPR/C",
+      "textSha256": "93932834d754d139bffb8fcadb96e9ec37568297f430f26d29ad8c9c64313248",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:9ca34e8baaa3172977c0d0e8990ff8d7ba7db7e24b93fc7e7258775a32596ca9",
+      "text": "Spinosyns, derived from the aerobic fermentation of Saccharopolyspora spinosa isolated from soil, represent a groundbreaking class of macrolide insecticides. Spinosad and spinetoram, the most prominent members of this group, generated sales approaching USD 600 million in 2018 [30,31]. Their popularity is partly attributed to an eco-friendly profile, with minimal impact on non-target species and ecosystems [32]. For example, the lethal concentration (LC50) for the honeybee Apis mellifera is higher for spinosad (11.5 ppm) than for the pyrethroid cypermethrin (1.2 ppm) [33,34]. Spinosyns possess a unique mode of action (IRAC Group 5), targeting nicotinic acetylcholine receptors and GABA-gated ion channels in insects. This interaction induces rapid nervous system excitation, involuntary muscle contractions, tremors, paralysis, and ultimately death [35,36,37]. These characteristics make spinosyns valuable in cropping systems where pests have developed resistance to insecticides with older modes of action.",
+      "textSha256": "9ca34e8baaa3172977c0d0e8990ff8d7ba7db7e24b93fc7e7258775a32596ca9",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:a4e2e0a747fa82c8bbe51e2a4cb5b526b184726e1fa5fc6f042a27165ea6f5fb",
+      "text": "Pairwise comparisons of the log concentration–mortality regressions were performed using likelihood-ratio chi-square test in PoloJR Suite [51]. Tests of parallelism evaluated the null hypothesis that the compared regression lines had a common slope, whereas tests of equality evaluated the null hypothesis that both their slopes and intercepts were equal. The curves were considered nonparallel or unequal when the corresponding null hypothesis was rejected at p < 0.05. For the synergism bioassays, comparison were conducted between the concentration–mortality curves for each insecticide alone and the corresponding insecticide–synergist combination within the same strain and application route. Curves obtained using topical and diet-overlay synergist applications were not included in direct statistical comparisons. Concentration–mortality curves and other graphical outputs were generated using PoloJR Suite [51], GraphPad Prism [52] and Origin [53].",
+      "textSha256": "a4e2e0a747fa82c8bbe51e2a4cb5b526b184726e1fa5fc6f042a27165ea6f5fb",
+      "section": "2.5. Data Analysis",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:ab281761a9187b4fcb420cd63597a29b0fa59a3885bcf19026a083e58c0fe2ab",
+      "text": "DM determined through the [55] equation for both insecticides demonstrated a consistent trend across reciprocal crosses (H1 and H2). For spinosad, the highest DM value for both H1 (0.85) and H2 (0.7) were observed at the lowest tested concentration of 0.002 μg/cm2 (Figure 2A). The degree of dominance subsequently declined with increasing insecticide concentration, approaching zero at the highest concentration tested (10 μg/cm2). This pattern indicates that resistance was predominantly dominant at low concentrations but became increasingly recessive as insecticide concentration increased. These findings demonstrate the concentration-dependent nature of effective dominance and suggest that heterozygous individuals may survive exposure to lower insecticide concentrations more readily than at higher concentrations.",
+      "textSha256": "ab281761a9187b4fcb420cd63597a29b0fa59a3885bcf19026a083e58c0fe2ab",
+      "section": "3.2. Degree of Dominance",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:ac0ae350b30ef151632624ff79e0513322ce917625dbd4eef49a4a9227d36d32",
+      "text": "Autosomal recessive inheritance of spinosad resistance has been in several insect species, including the western flower thrips (Frankliniella occidentalis) [84], the diamondback moth, the tomato leafminer [85], and the beet armyworm [86]. Under a completely recessive autosomal model, heterozygous individuals do not fully express the resistance phenotype, and resistance is primarily expressed by individuals inheriting a resistance allele from both parents. Although recessive inheritance has been observed in taxonomically diverse species, similar phenotypic patterns do not necessarily imply a shared genetic or molecular mechanism.",
+      "textSha256": "ac0ae350b30ef151632624ff79e0513322ce917625dbd4eef49a4a9227d36d32",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:af9815bf23442b39fa38ae6202f8a2684c3692715d2b2c405b000c6ebc81a880",
+      "text": "ent resistance development. Nevertheless, applying spinosyns according to label recommendations, ensuring adequate spray coverage, and rotating insecticides with different modes of action remain important components of insecticide resistance management programs.",
+      "textSha256": "af9815bf23442b39fa38ae6202f8a2684c3692715d2b2c405b000c6ebc81a880",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:b11a063cf26074156341f7ddae112198d47b53a74e361045b79715e1cbdf7262",
+      "text": "The spinetoram-synergist bioassays reinforced these findings, with the PPR strain exhibiting high increases in toxicity, particularly with DEM (SR50 = 15.8-fold) and VER (SR50 = 11.9-fold), further emphasizing the strain’s enhanced susceptibility after applying these synergists (Table 5).",
+      "textSha256": "b11a063cf26074156341f7ddae112198d47b53a74e361045b79715e1cbdf7262",
+      "section": "3.3. Synergist Bioassays",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:b1c6fd62416312bc2c9112415cea8d6ea104e8241220ecc519f502b57077d13a",
+      "text": "Since its introduction to the market in 1997, spinosad’s effectiveness against lepidopteran pests has been closely monitored, with resistance becoming a significant concern [31]. Investigations have identified that resistance to spinosad primarily arises through target site mutations in approximately two-thirds of cases, while the remaining instances involve metabolic resistance, engaging multiple genes and mechanisms [37]. Focusing on the mechanism of resistance, particularly for spinosad, target site mutations have been a common theme. The Dα6 subunit of the nicotinic acetylcholine receptor (nAChR) has been implicated in the resistance observed in the diamondback moth, fruit fly (Drosophila melanogaster), and housefly (Musca domestica), illustrating a pattern of target site mutation [97,98]. Additionally, specific receptor transmembrane point mutations, notably the G275E mutation, have been identified in several species, including the melon thrips (Thrips palmi), Western flower thrips (Frankliniella occidentalis), and the tomato leafminer, further evidencing the diverse genetic foundations of resistance to spinosyns [80,99,100]. The Arthropod Pesticide Resistance Database (APRD) ",
+      "textSha256": "b1c6fd62416312bc2c9112415cea8d6ea104e8241220ecc519f502b57077d13a",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:b263d5e3cfca1229dc0e3426b6895ea00f48248c87835de9bed6def4859e000f",
+      "text": "Previous functional studies provide relevant context for the possible involvement of ABC transporters in the response of FAW to spinosad. CRISPR/Cas9-mediated knockout of the SfABCC2 and SfABCC3 increased the susceptibility of laboratory FAW strains to spinosad and abamectin, demonstrating that these transporters can influence the response to small-molecule insecticides [104]. In the present study, the increase in spinosad susceptibility following exposure to VER is consistent with the potential involvement of ABC transporter-mediated processes in the PPR resistance phenotype. However, VER is not specific to an individual ABC transporter, and the synergist bioassays did not measure transporter expression, activity, or genetic variation. Therefore, these results provide indirect evidence and do not identify SfABCC2, SfABCC3, or any other specific transporter as a resistance mechanism.",
+      "textSha256": "b263d5e3cfca1229dc0e3426b6895ea00f48248c87835de9bed6def4859e000f",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:bcff71fc5bc968691eba1a02678daa16b8ed748c736604833b14ed21b478e6bb",
+      "text": "These reports indicate reduced incidence of FAW resistance to spinosyns; however, spatial and temporal monitoring is needed to determine whether this is a global trend given the widespread use of spinosyns to manage FAW. In other systems, resistance to spinosyns has been documented across multiple insect species and crops, particularly among thrips and lepidopteran pests [37].",
+      "textSha256": "bcff71fc5bc968691eba1a02678daa16b8ed748c736604833b14ed21b478e6bb",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:bee4781bf2be6347c77586fe61843d656250068f652a39bca5b73e1c1d20e1d9",
+      "text": "labeled application rates, adequate spray coverage, and rotation among insecticides with different modes of action.",
+      "textSha256": "bee4781bf2be6347c77586fe61843d656250068f652a39bca5b73e1c1d20e1d9",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:c064ef732c702e6e120234b32644d49116fe46d19b911157fae5302752a5f3cc",
+      "text": "About 300 FAW 4th−5th instar larvae from corn fields in Ponce, Puerto Rico (PPR), where spinosad and spinetoram were used to control FAW, were collected and shipped to Michigan State University in 2019, where a colony was established. A known insecticide susceptible strain of FAW (SUS) was obtained from Bayer USA’s research facilities (Memphis, TN, USA). Larvae of both strains were reared individually in 60 mL plastic containers with 20 mL of a specialized artificial diet for FAW (Southland Products Inc., Lake Village, AR, USA) until pupation. Pupae were separated into females and males based on sexual dimorphism, following the methodology outlined by [47] and pairs were placed in 5 L paper bags for mating. Paper bags were confined inside of mesh cages to avoid escaping. Adults were fed with cotton balls soaked in lime or orange-flavored Gatorade® (The Gatorade Company, Chicago, IL, USA). Cages were monitored biweekly for food replenishment and to collect egg masses, which were then incubated on the artificial diet until hatch. Newly hatched individuals were carefully transferred to separate containers using a paintbrush. Both strains were maintained under optimal conditions at a t",
+      "textSha256": "c064ef732c702e6e120234b32644d49116fe46d19b911157fae5302752a5f3cc",
+      "section": "2.1. FAW Strains and Rearing",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:c250942ac7cce88e4c55f95e226248ec449d83e776e92307da3194a639b4c1ba",
+      "text": "The PPR strain exhibits high levels of resistance to both spinosyns. In the diet-overlay synergist bioassays, the addition of DEM, DEF, VER, and PBO increased the susceptibility of PPR larvae to varying degrees. For spinosad, the greatest synergistic responses were observed with DEM and DEF, followed by VER and PBO. These synergistic responses suggest that exposure to the tested compounds can modify spinosyn susceptibility; however, they do not establish the specific detoxification or transport mechanisms responsible for resistance in the PPR strain. Differences in synergism ratios between the PPR and SUS strains should be interpreted cautiously, as synergist effects may be influenced by compound-specific absorption, bioavailability, and experimental conditions. Furthermore, synergism ratios obtained using different exposure routes cannot be directly compared because topical and diet-overlay applications may result in different levels of internal exposure. Even under equivalent exposure conditions, differences in synergism ratios do not necessarily demonstrate differences in the activity of specific detoxification enzymes or transporters. Therefore, the observed responses should be",
+      "textSha256": "c250942ac7cce88e4c55f95e226248ec449d83e776e92307da3194a639b4c1ba",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:c9f1bdd49093f2afa11055d1730fce31ccb349326badee7d5caa439667da909e",
+      "text": "The PPR strain exhibited high levels of resistance to both spinosyn insecticides. Resistance ratios at the LC50 and LC90 levels were 213- and 2140-fold, respectively, for spinosad, and 63- and 111-fold, respectively, for spinetoram. These resistance ratios were higher than the values below 14-fold previously reported by [13], for FAW populations from Ponce, Puerto Rico. However, because the studies involved populations collected at different times and potentially evaluated under different experimental conditions, this comparison should not be interpreted as a direct estimate of the temporal rate of resistance evolution. Resistance to spinosyns has previously been documented in a field-derived FAW population from Ponce, Puerto Rico. The historically intensive use of spinosad and other insecticides in Puerto Rican seed corn production areas and adjacent crops may have contributed to the selection of resistant individuals [25]; although the present study was not designed to establish a direct causal relationship between specific application histories and the observed resistance levels, the end result was practical resistance in seed corn production areas. High or increasing resistance",
+      "textSha256": "c9f1bdd49093f2afa11055d1730fce31ccb349326badee7d5caa439667da909e",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:ca40d27fd67618c065992437d860d1215c89d4313cc256506f03af150d2f547c",
+      "text": " considered preliminary pharmacological evidence, and further biochemical, molecular, and functional studies are required to clarify the mechanisms underlying spinosyn resistance. Potential metabolic contributions to insecticide resistance have also been reported in other pests including the diamondback moth [101], cotton bollworm [59], beet armyworm [102], and Western flower thrips [103], although the specific mechanisms and supporting evidence differ among species.",
+      "textSha256": "ca40d27fd67618c065992437d860d1215c89d4313cc256506f03af150d2f547c",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:cb1904d72ecfb52b06b9a393d5f5c24ac34be3554b64f18856d3632922580640",
+      "text": "Utilizing Stone’s method [54] to determine the degree of dominance (D) at the LC50 level, for the value for spinosad was −0.729 for H1 and −0.578 for H2, indicating that resistance was incompletely recessive for both crosses. For spinetoram, the values were −0.527 for H1 and 0.198 for H2; the H1 strain was incompletely recessive but the H2 strain shifted towards incompletely dominant.",
+      "textSha256": "cb1904d72ecfb52b06b9a393d5f5c24ac34be3554b64f18856d3632922580640",
+      "section": "3.1. Concentration–Response Bioassays for Spynosins",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:cb74a96de6c335337a61b1ef8e9b61c7ded729b98074da15dc4c1ec5b8f7332f",
+      "text": "Repeated insecticide exposure, intensive crop production, and favorable climatic conditions that permit continuous pest activity can increase selection pressure for pesticide resistance [19]. Field-evolved or practical resistance to spinosad has previously been documented in other pest–production systems, including diamondback moth populations in Hawaii [111], populations exposed shortly after the registration of spinosad for potato production in Long Island, USA [92,112] and western flower thrips populations associated with intensive greenhouse production in Almeria and Murcia, Spain [84]. These examples illustrate that repeated exposure can favor the evolution of spinosad resistance under different production conditions. However, they involve different pest species, geographic settings, insecticide-use histories, and management systems and therefore should not be interpreted as direct analogues of spinosyn resistance in Puerto Rican FAW.",
+      "textSha256": "cb74a96de6c335337a61b1ef8e9b61c7ded729b98074da15dc4c1ec5b8f7332f",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:ce09b988a29b31290eea26259c8ed682d6ffa414d5de63d77bee94a045a802da",
+      "text": "Spinosyns are valued for their insecticidal activity, relatively favorable selectivity toward several beneficial arthropods [89,90], and distinctive mode of action compared with other insecticide classes [30,91], making them important components of Integrated Resistance Management (IRM) strategies [37,38]. Their availability for use in both (conventional and organic farming) might inadvertently facilitate the development of ‘practical resistance’ [19,28,92,93]. Studies of other insect species in island or geographically structured systems have shown that local selection, migration, and population connectivity can influence spatial variation in insecticide susceptibility [94,95,96]. This study focused on a single field-derived population and did not assess spinosyn usage patterns, gene flow, migration, or the population genetic structure of FAW in Puerto Rico. Notably, the majority of seed corn production occurs in the southern region, encompassing approximately 1500–3000 hectares, and shares a similar history of pesticide application and management practices. The FAW population collected was indicative of the insecticide regime.",
+      "textSha256": "ce09b988a29b31290eea26259c8ed682d6ffa414d5de63d77bee94a045a802da",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:cf7471a91c72393664f08838886f87815b9bb09357a43b1857f5bb9da4aa0756",
+      "text": "The expansion of FAW into new geographic regions and the continued reliance on insecticides have increased the importance of susceptibility monitoring and locally adapted IRM programs [11,113]. In year-round seed corn production and sustained FAW pressure creates conditions under which resistance management is particularly important, although the present study did not directly quantify the contributions of climate, pesticide-use intensity, migration, or geographic isolation to resistance evolution. IRAC-US and PRABIA have previously supported an area-wide resistance management program, focusing on field trials, pesticide rotation, scouting, implementation, and monitoring efforts to curb spinosad resistance [24]. The high resistance levels observed in the PPR strain reinforce the value of these activities and support continued spatial and temporal monitoring of spinosyn susceptibility in Puerto Rican FAW populations. Additional field collections and documented insecticide-use histories will be necessary to determine the current distribution of resistance and evaluate the effectiveness of resistance-management practices.",
+      "textSha256": "cf7471a91c72393664f08838886f87815b9bb09357a43b1857f5bb9da4aa0756",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:d0dbf366b612d269b23dae562e7a7e0ac4541be9e6720f438006d0f8f809ff5e",
+      "text": "For spinetoram, a similar concentration-dependent decline was observed in the H1 progeny, with DM values approaching 1.0 at lower concentrations and decreasing as the concentration increased (Figure 2B). For H2 progeny, the dominance pattern followed an inverted U-shaped curve, with DM values at the lowest and highest concentrations and higher values at the intermediate concentrations. Overall, these concentration-dependent patterns suggest that exposure to concentrations at which resistance is partially dominant may favor the survival of heterozygous individuals and potentially contribute to the spread of resistance alleles.",
+      "textSha256": "d0dbf366b612d269b23dae562e7a7e0ac4541be9e6720f438006d0f8f809ff5e",
+      "section": "3.2. Degree of Dominance",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:d6dd768cb18b960ab3e8bc5cffe58fa02fb76d7384498361b92707b2bab6cbd7",
+      "text": "Following this, the degree of dominance (DM) of resistance to spinosyn was quantified using the formula by [55]:DM = (MRS − MSS)/(MRR − MSS)(2)",
+      "textSha256": "d6dd768cb18b960ab3e8bc5cffe58fa02fb76d7384498361b92707b2bab6cbd7",
+      "section": "2.5. Data Analysis",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:d72741cfd48bfa1fe0f3bd6b302a346915427ed264f21e79da5fd4fde51bfc7c",
+      "text": "In addition to the original PPR and SUS strains, male and female pupae from both populations were separated and used to make reciprocal crosses (30 mated pairs of each), resulting in two F1 hybrid groups: H1 (♂ SUS × ♀ PPR) and H2 (♀ SUS × ♂ PPR). Larvae from the crosses were handled and maintained in a similar way as the parent colonies. The PPR population was maintained in the laboratory without insecticide selection pressure. Bioassays were subsequently conducted on the F5 to F7 generations.",
+      "textSha256": "d72741cfd48bfa1fe0f3bd6b302a346915427ed264f21e79da5fd4fde51bfc7c",
+      "section": "2.1. FAW Strains and Rearing",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:dad5b16d9d33184ff795a3311925a810b336edf2b341ff26317b128ceb1e494a",
+      "text": "emperature of 26 ± 2 °C and a 16:8 h light–dark cycle, with daily checks to monitor healthy development.",
+      "textSha256": "dad5b16d9d33184ff795a3311925a810b336edf2b341ff26317b128ceb1e494a",
+      "section": "2.1. FAW Strains and Rearing",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:dc55ff5f1eb698cc4e062971cc16230e35104f168176573ebeea7e663ab00fd6",
+      "text": "The PPR strain exhibited reduced susceptibility to abamectin relative to the SUS strain, with an RR50 of 13.7, whereas the RR90 was only 1.12. This substantial difference between resistance ratios reflects the markedly different slopes of the concentration–mortality curves and indicates that the relative susceptibility of the two strains varied across the mortality response range. A previous study reported a seven-fold resistance ratio to abamectin in a Puerto Rican FAW population in 2015 [13]. Although available pesticide-use records indicate that abamectin was not used specifically for FAW management in Puerto Rican seed corn production during the period associated with the establishment of the PPR strain, this does not exclude previous exposure to abamectin or selection by other insecticides. Given the field-derived origin of the PPR strain and its potential exposure to multiple insecticides, the reduced susceptibility to abamectin cannot be attributed specifically to cross-resistance associated with spinosyn resistance. Therefore, these findings should be interpreted as differences in susceptibility between the PPR and SUS strains rather than definitive evidence of cross-resist",
+      "textSha256": "dc55ff5f1eb698cc4e062971cc16230e35104f168176573ebeea7e663ab00fd6",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:de01e98409dae5dc6fbb8e697bd5d05e4aafe1d64304515bafafe71d1cf80a49",
+      "text": "In Puerto Rico, the first spinosad-based product, Tracer (Dow AgroSciences LLC, Indianapolis, IN, USA; EPA Reg. No. 62719-267), was registered in August 2008 and initially demonstrated excellent control of FAW. Following its introduction, an aggressive marketing campaign offering attractive discounts and rebates led many farms to stockpile the product. Within four years, however, its effectiveness had declined to less than half of its initial level. Pesticide application records from that period indicate at least three sprays were commonly made during the V8, V11, and R3 growth stages of corn [38]. The second spinosad-based product, Entrust (Dow AgroSciences LLC, Indianapolis, IN, USA; EPA Reg. No. 62719-621), was introduced in September 2013. Lessons learned from earlier overuse, along with coordinated recommendations from IRAC-US and seed companies, helped preserve its effectiveness for FAW control until 2021, when the first signs of resistance were detected. Resistance to spinosad has previously been documented in FAW populations from Brazil and China, while resistance to spinetoram has also been reported in other populations [13,25,38].",
+      "textSha256": "de01e98409dae5dc6fbb8e697bd5d05e4aafe1d64304515bafafe71d1cf80a49",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:e82cca99ab22b77e1dde6f4f6f5565859d799a07a84bc4eda9076955ec49e2be",
+      "text": "The direct losses to food and feed corn due to FAW can be substantial, reaching yield reductions of nearly 60% [21,22,23]. However, the impact of FAW on the global seed corn industry is less recognized. Puerto Rico plays a critical role as a hub for corn seed breeding and production. The island boasts advantages such as skilled labor, a tropical climate, quality soil, proximity to the U.S. mainland, efficient transportation, and strong intellectual property laws, which have attracted major agricultural companies like Bayer, Corteva Agriscience and Syngenta. These companies make a significant contribution to the local economy as well as the national and global food supply chains. According to the Puerto Rico Agricultural Biotechnology Industry Association, more than 85% of the seeds used in global biotechnological agriculture are developed in Puerto Rico, taking advantage of its optimal conditions at some stage of their development [24]. These factors underscore Puerto Rico’s leading position in the agricultural biotechnology sector.",
+      "textSha256": "e82cca99ab22b77e1dde6f4f6f5565859d799a07a84bc4eda9076955ec49e2be",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "pest": 1,
+        "tropical": 1,
+        "yield": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:e8a993e2603e05a72725313fe9cbebf0be835c964e12c626e4e3980ed53ba596",
+      "text": "In contrast, the SUS strain exhibited a more moderate response, with the greatest increase in toxicity observed with PBO (SR50 = 7.3). The other individual synergists produced only a slight or no increase in toxicity. In the PPR strain, the combined application of PBO, DEM, DEF, and VER substantially increased spinosad toxicity (SR50 = 77.5); however, this effect was lower than that observed with DEF (SR50 = 155) and DEM (SR50 = 122) applied individually. Therefore, the combined treatment did not produce an additive or cumulative effect. In the SUS strain, the combined synergists produced an SR50 below 1, indicating slight antagonism. The topical administration of synergists led to an increase in spinosad toxicity in the PPR strain, as indicated by SR50 values ranging from 41 to 51. In contrast, the SUS strain exhibited only a comparatively minor increase in toxicity when treated with PBO (Table 4).",
+      "textSha256": "e8a993e2603e05a72725313fe9cbebf0be835c964e12c626e4e3980ed53ba596",
+      "section": "3.3. Synergist Bioassays",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:e9b809c988ebfe8c58ca27c4e6420f102654b7d694d950ec578aea0639b1e15a",
+      "text": "Diet-overlay and topical synergist applications were used as complementary approaches to assess changes in spinosad susceptibility following exposure to compounds associated with the inhibition of detoxification or transport processes. Because these administration routes may differ in absorption, bioavailability, and internal exposure, the resulting synergism ratios were interpreted separately. The observed responses provide pharmacological evidence of altered insecticide susceptibility following synergist treatment but do not directly establish the activity, expression, or relative contribution of specific detoxification enzymes or transporters to the resistance phenotype.",
+      "textSha256": "e9b809c988ebfe8c58ca27c4e6420f102654b7d694d950ec578aea0639b1e15a",
+      "section": "3.3. Synergist Bioassays",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:ec03bcfaf551dcd2332cc7064bbbc2f9572f4a287db6ff780c4fc3f54c112fb1",
+      "text": "The toxicity of spinosad to the PPR strain was enhanced in the presence of the synergist (Table 3). LC50 level DEF exhibited the highest synergism ratio (SR50 = 155), followed by DEM (SR50 = 122), VER (SR50 = 52), and PBO (SR50 = 4). The corresponding SR50 values for the SUS strain were 1.5, 3.6, 2.9, and 7.3 for DEF, DEM, VER, and PBO, respectively. Although differences in synergism ratios were observed between the PPR and SUS strains, these results should be interpreted cautiously. The observed synergistic responses indicate changes in spinosad susceptibility following exposure to individual synergists but do not directly establish differences in detoxification enzyme activity or transporter function between strains.",
+      "textSha256": "ec03bcfaf551dcd2332cc7064bbbc2f9572f4a287db6ff780c4fc3f54c112fb1",
+      "section": "3.3. Synergist Bioassays",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:efa6c4add612903b1394804880499078618d90dc07d1a36bf8d7c3d2339a5afe",
+      "text": "Ensuring the prolonged, safe, and effective use of spinosyns is essential for their continued success as a tool in integrated pest management (IPM) programs for seed corn production. Over the last decade, researchers worldwide have monitored and documented resistance cases, with most FAW resistance reports coming from Pakistan, Brazil, China, and Puerto Rico (Table 1).",
+      "textSha256": "efa6c4add612903b1394804880499078618d90dc07d1a36bf8d7c3d2339a5afe",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:f31d1c72c8c3ae11e8a9f4202c7b4c811095718c5e95c7c86cb710f659dcef9e",
+      "text": "The diet-overlay synergist bioassay followed, the general procedure described in Section 2.2, with five to seven concentrations of the insecticides applied to the diet. The plates were left to dry before the larvae were introduced. When synergists were administered through diet-overlay exposure, a 30 μL aliquot of insecticide solution and a separate 30-μL aliquot of synergist solution were applied sequentially to the diet surface of each one. After both solutions had been applied, the plates were left to dry for 1 to 2 h. One early third instar larva was introduced into each well.",
+      "textSha256": "f31d1c72c8c3ae11e8a9f4202c7b4c811095718c5e95c7c86cb710f659dcef9e",
+      "section": "2.3. Synergism Bioassays",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:f4a4d639012243a8579bd332d57ef4618048a6613f83059b402a16bd7f6e4f95",
+      "text": "Recent molecular studies provide additional context for interpreting spinosyns resistance in FAW. [46] reported that spinetoram resistance in Brazilian FAW populations was primarily associated with target-site alterations in the nicotinic acetylcholine receptor, with a comparatively limited contribution from metabolic detoxification. However, neither target-site mutations nor changes in receptor expression were evaluated in the present study. The synergistic responses observed in the present study provide indirect evidence that detoxification and transport processes may contribute to spinosyn resistance in PPR. Nevertheless, because susceptibility was not consistently restored across synergists and response levels, the involvement of additional mechanisms cannot be excluded. Biochemical and molecular analyses are required to identify these mechanisms.",
+      "textSha256": "f4a4d639012243a8579bd332d57ef4618048a6613f83059b402a16bd7f6e4f95",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:f56b40f969d5ec9766fdede1d51cc3e79e3b94eb8677033415ee106f6c8b48f5",
+      "text": "has documented 363 instances of resistance to spinosyns across approximately 36 species. Notably, resistance to spinosad and spinetoram in the FAW has been observed since 2017 in several countries, including Brazil [15,41,43], China [42,44], and Puerto Rico [13]. Despite the relatively rare occurrence of field-evolved resistance—highlighted by significant events in China (2021 and 2022) and Puerto Rico (2019)—the mechanisms underlying this resistance often remain unexplored.",
+      "textSha256": "f56b40f969d5ec9766fdede1d51cc3e79e3b94eb8677033415ee106f6c8b48f5",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:f59160664da85684f3af37524181a7a6d785027d08a25c29d52e77fd546847d3",
+      "text": "In addition to spinosyns, other insecticides were considered in this study to better understand potential resistance patterns in FAW. Abamectin, derived from Streptomyces avermitilis, is commonly used to manage soft-bodied insects such as thrips and aphids in soybeans, eggplants [39] and many other crops though it is not a standard tool for FAW control. Methoxyfenozide, an ecdysone receptor agonist (Group 18), has been employed against FAW; however, field failures have been reported in recent years [40], novaluron, a chitin biosynthesis inhibitor (Group 15), is not registered for use in corn in Puerto Rico but could be encountered by FAW populations through adjacent crop applications. Including these compounds allows for a broader evaluation of resistance profiles in FAW.",
+      "textSha256": "f59160664da85684f3af37524181a7a6d785027d08a25c29d52e77fd546847d3",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:ffcab2d46c9cb0d7c2c672e5fbc08f6154bef0ff8581fb2c24f14fd6228fd091",
+      "text": "The responses to insect growth regulators (IGRs) also varied among active ingredients. The PPR strain exhibited high resistance ratios to methoxyfenozide at both the LC50 and LC90 levels (62.5-fold and 216-fold, respectively). This resistance was associated with a decrease in the effectiveness of this insecticide in managing FAW in field crops. In contrast, no significant differences were observed between PPR and SUS for novaluron (RR50 = 1.6; RR90 = 2.0). However, a Puerto Rican field exhibited a 20-fol resistance ratio to triflumuron, another chitin biosynthesis inhibitor [13]. The contrasting responses to methoxyfenozide, novaluron, and triflumuron indicate that the Puerto Rican FAW population should not be considered universally resistant or cross-resistant to all insect growth regulators.",
+      "textSha256": "ffcab2d46c9cb0d7c2c672e5fbc08f6154bef0ff8581fb2c24f14fd6228fd091",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111129:fff30ea2c3e57964d3013b5520d193cdcfc6d22a219bc12b4b4c208e560204d4",
+      "text": "Resistance was assessed using the same methodology described for the spinosyn bioassay, exposing the PPR and SUS strains to formulations of three other biopesticides: abamectin Agri-Mek® SC; 8% and 83.88 g a.i./L; Syngenta Crop Protection LLC, Greensboro, NC, USA), novaluron (Rimon® 0.83 EC; 8.3% and 98.9 g a.i./L; Makhteshim Agan of North America, Inc. [ADAMA], Raleigh, NC, USA), and methoxyfenozide (Intrepid 2F®; 22.6% and 239.65 g a.i./L; Corteva Agriscience LLC, Indianapolis, IN, USA). Based on the available pesticide-use information, abamectin and novaluron were not used for FAW control in seed corn production in Puerto Rico during the period associated with the establishment of the PPR strain. In contrast, methoxyfenozide has been used for FAW management, including applications in combination or rotation with pyrethroids and botanical insecticides, such as neem-based products [25].",
+      "textSha256": "fff30ea2c3e57964d3013b5520d193cdcfc6d22a219bc12b4b4c208e560204d4",
+      "section": "2.4. Susceptibility Bioassays with Abamectin, Novaluron, and Methoxyfenozide",
+      "source": {
+        "pmcid": "PMC13804309",
+        "doi": "10.3390/insects17111129",
+        "url": "https://doi.org/10.3390/insects17111129",
+        "title": "Field-Evolved Resistance to Spinosyns in Fall Armyworm Spodoptera frugiperda (Lepidoptera: Noctuidae) from Puerto Rico: Consequences for Resistance Management",
+        "authors": [
+          "Omar Alejandro Posos-Parra",
+          "Barry Robert Pittendrigh",
+          "Henry Teran-Santofimio",
+          "John C. Wise",
+          "Christina DiFonzo",
+          "Eric Patterson",
+          "David Mota-Sanchez"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e7c9cbec54a77fb0c0252b8e0c40d27031a7c84543a8b68f753d8057a207c298",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13804309&retmode=xml",
+        "retrievalSha256": "0c17afefd8c0eb829413ce69766247ac33a4c5658638941f0cf3910657ccc186"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

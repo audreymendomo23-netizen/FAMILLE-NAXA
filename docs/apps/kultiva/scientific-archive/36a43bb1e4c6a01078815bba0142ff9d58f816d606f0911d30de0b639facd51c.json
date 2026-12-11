@@ -1,0 +1,1416 @@
+{
+  "source": {
+    "pmcid": "PMC13848720",
+    "doi": "10.1155/vmi/1106879",
+    "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+    "authors": [
+      "Innocent Mbewe",
+      "Mayeba Shikapulu",
+      "Kingdom Simfukwe"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+    "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+    "reportSha256": "503ea159e0ce142ac233b3b2e5b3d2e5afcf35b533fa160f2ae7c14d0376992c",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.1155/vmi/1106879:00abe4a920d6bf7684bf37d9aae68fbc5dfa287e92d06ff7eae170d426b9d477",
+      "text": "Component 3 explained 19.59% of the variance, with high loadings for trust (0.827) and decline (0.819). The statistical pairing does not identify what was trusted or what was perceived to be declining. Numerical labels are therefore appropriate for all three components, as adopted in the revised Results. Although other ethnoveterinary studies discuss trust and the preservation of knowledge [9, 12], these concepts cannot be assigned to the present components solely from abbreviated labels.",
+      "textSha256": "00abe4a920d6bf7684bf37d9aae68fbc5dfa287e92d06ff7eae170d426b9d477",
+      "section": "4.4. Farmers’ Perceptions of TVRs",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:03d086755ff317ecb317d7ff96f208eb9db4043d87a1d8aedef8254c6cf8d206",
+      "text": "The sample composition places these findings in context. Participants aged 51 years or older accounted for 70.5% of respondents, and men constituted 76.2% (Table 6). Consequently, the results primarily reflect the experiences of older, male participants recruited in the visited communities. Studies elsewhere have documented older livestock keepers as important holders of ethnoveterinary knowledge [9, 12], but the present age distribution does not establish an age‐related difference in knowledge or use. The age estimates were imprecise: Compared with participants aged 18–30 years, aORs were 1.122 (95% CI: 0.196–6.418) for 31–40 years, 1.822 (0.087–38.162) for 41–50 years and 1.410 (0.260–7.634) for ≥ 51 years (Table 4). The limited representation of younger farmers and the nonprobability recruitment procedure also preclude conclusions about intergenerational trends or the wider farming population.",
+      "textSha256": "03d086755ff317ecb317d7ff96f208eb9db4043d87a1d8aedef8254c6cf8d206",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:111a3b9aa53dbd4a3817b5287fce5e99cc6c61bf84bfffee62ea320f44793410",
+      "text": "Livestock are central to rural livelihoods in Zambia, supporting household income, food and nutrition security, employment, draft power, manure production and sociocultural functions [1–3]. Cattle, goats, pigs, sheep and village poultry also provide assets that can buffer households against climatic and economic shocks [1, 4]. However, endemic disease, shortages of animal‐health personnel, uneven veterinary infrastructure, the cost of conventional medicines and limited extension coverage constrain their productivity [2, 3]. These constraints are particularly acute for geographically dispersed smallholder communities.",
+      "textSha256": "111a3b9aa53dbd4a3817b5287fce5e99cc6c61bf84bfffee62ea320f44793410",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "poultry": 1,
+        "cattle": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:11ba58d1a250c890d6f7a8f8394f9844e67dd7223f928800cd38e00932b8411b",
+      "text": "Local accessibility, perceived effectiveness and traditional beliefs were prominent reasons for using TVRs (Figure 4), whereas relatively few respondents identified the complete absence of veterinary services as a reason. These reported reasons encompass both preference and constraint.",
+      "textSha256": "11ba58d1a250c890d6f7a8f8394f9844e67dd7223f928800cd38e00932b8411b",
+      "section": "3.2.5. Reasons for Using TVRs",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:1baaf08eb511813eee3f16ec73da25f8329f83e3a1b582541a64b31cedb01a63",
+      "text": "This research adhered to ethical guidelines for human subjects. Participation was voluntary, and respondents were informed of the research goals, confidentiality procedures and their right to withdraw at any time without penalty. All subjects provided written informed consent before the interviews began. Personal information was removed during data analysis to ensure subjects’ anonymity.",
+      "textSha256": "1baaf08eb511813eee3f16ec73da25f8329f83e3a1b582541a64b31cedb01a63",
+      "section": "2.5. Ethical Considerations",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:2168084fc4a4bc618c202c94a5fc0cd5fc2b118333d2e997f9a88f880e080dc8",
+      "text": "Figure 3 presents the proportion of all surveyed respondents reporting the use of TVRs for different livestock species. Reported use was highest for pigs (52.2%), followed by cattle (51.5%), poultry (42.3%), goats (27.8%) and sheep (13.2%). Percentages were calculated using the total sample of 454 respondents. Respondents could report use for more than one livestock species.",
+      "textSha256": "2168084fc4a4bc618c202c94a5fc0cd5fc2b118333d2e997f9a88f880e080dc8",
+      "section": "3.2.4. Reported Use of TVRs",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {
+        "poultry": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:276aff02cb59a7e1fe97c7dd288e4829d1a19581489cadb1bed4277867235fb6",
+      "text": "The reasons for using TVRs provide a complementary perspective. Local accessibility, perceived effectiveness and traditional beliefs were prominent, whereas complete absence of veterinary services was reported less frequently (Figure 4). This pattern suggests that respondents’ treatment choices involved considerations extending beyond whether a formal service existed. Cultural familiarity and local availability are also described in ethnoveterinary studies from Mozambique, South Africa and Ethiopia [5, 9, 12]. The present study did not measure the relative contributions of these considerations or determine whether remedies supplemented or replaced conventional treatment in individual disease episodes.",
+      "textSha256": "276aff02cb59a7e1fe97c7dd288e4829d1a19581489cadb1bed4277867235fb6",
+      "section": "4.2. Patterns of Use of TVRs",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:28e7cb1f60dd620d8ade2f7e80a48f381a91fd580d436473292edb73c50bc85a",
+      "text": "A strength of the study is its coverage of four contrasting livestock settings and its combination of descriptive, regression and perception analyses. The revised presentation separates reported use from therapeutic efficacy, identifies the regression comparison and makes the all‐respondent denominator explicit for species‐specific reports. These features improve interpretability, but several limitations remain. Districts were purposively selected, and farmers were recruited through village‐to‐village nonprobability sampling without registers or known inclusion probabilities. Mitete contributed half of the respondents, so pooled percentages reflect the achieved sample composition rather than equal district representation or population weighting. The findings should therefore not be generalised to all livestock farmers in the districts or Zambia.",
+      "textSha256": "28e7cb1f60dd620d8ade2f7e80a48f381a91fd580d436473292edb73c50bc85a",
+      "section": "4.5. Strengths and Limitations",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:399db123bfdeb1a9faf483cbbe93548a75e4b3ba07dbef8cacb7a5d0bca755f9",
+      "text": "Studies from Ethiopia, Mozambique, South Africa, Tanzania, Zambia and Zimbabwe document plant‐based remedies for ectoparasites, gastrointestinal disorders, diarrhoea, respiratory disease, wounds, mastitis and poultry diseases [5, 9–15]. Although this evidence demonstrates breadth of use, it does not establish clinical efficacy. Unstandardised preparation, uncertain dosage, possible toxicity and delayed recourse to effective treatment remain important animal‐health and public‐health concerns [7, 16]. Responsible engagement with TVRs must therefore combine respect for indigenous knowledge with systematic evaluation of safety and efficacy.",
+      "textSha256": "399db123bfdeb1a9faf483cbbe93548a75e4b3ba07dbef8cacb7a5d0bca755f9",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:3eb8f86cdcee2d4a79dd7aab716d0a20d2b39826eb0f78b44b55707513c046aa",
+      "text": "TVRs form part of reported smallholder livestock healthcare in the four study districts. In an exploratory Firth model comparing regular users with partial users, monthly or quarterly extension contact was associated with higher odds of regular use. Cattle holdings and the widowed and divorced/separated marital‐status categories were associated with lower odds; the distance estimate remained imprecise (aOR = 2.327; 95% CI: 0.805–6.730). These associations do not establish causality, and estimates require caution because only 20 respondents were partial users and district differences were not modelled. Three perception components explained 65.24% of response variance. Veterinary services should strengthen access, equip extension personnel to discuss reported practices and risks and encourage timely veterinary referral. Research should prioritise remedy identification, preparation and dose standardisation, toxicity testing and controlled efficacy studies. These findings do not justify endorsing unvalidated treatments.",
+      "textSha256": "3eb8f86cdcee2d4a79dd7aab716d0a20d2b39826eb0f78b44b55707513c046aa",
+      "section": "5. Conclusions and Recommendations",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:4120b097f786e7cd6656bee8df3effba30e58ec6cdc78b1f9d4d70139a2558ff",
+      "text": "The three retained PCA components explained 65.24% of the variance in the eight perception responses (Table 5). This provides a compact description of response patterns, but it does not mean that the components explain 65.24% of TVR use or treatment effectiveness. KMO of 0.606 indicates modest sampling adequacy, while Bartlett’s test (χ 2(28) = 754.97; p < 0.001) supports the presence of correlations suitable for exploratory investigation. Neither statistic establishes that the components are validated psychological or cultural constructs. PCA should therefore be interpreted as exploratory data reduction, consistent with the distinction between mathematical components and substantive interpretation discussed by Jolliffe and Cadima [24].",
+      "textSha256": "4120b097f786e7cd6656bee8df3effba30e58ec6cdc78b1f9d4d70139a2558ff",
+      "section": "4.4. Farmers’ Perceptions of TVRs",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:4a96c80586dcfa26900fa1221d8a81111e2a3f2a5a1b9ce4a56d68b270d170e9",
+      "text": "The district differences in livestock holdings (Table 1) demonstrate that the survey covered contrasting production contexts. Namwala had the largest mean cattle, goat and chicken holdings, whereas Chipata had the largest mean pig and sheep holdings. Because the means include zero holdings, these comparisons reflect both the distribution of ownership and the numbers kept; they should not be read as average herd or flock sizes among owners alone. Such heterogeneity is consistent with the varied livelihood roles of livestock described in Zambia [1–3].",
+      "textSha256": "4a96c80586dcfa26900fa1221d8a81111e2a3f2a5a1b9ce4a56d68b270d170e9",
+      "section": "4.1. Livestock Ownership Patterns and Farmer‐Reported Disease Occurrence",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:571a952ba054f2e14e3ded666526b22495600122b01d10263abe20ceccea81b0",
+      "text": "This study examined patterns of TVR use among smallholder livestock farmers in selected Zambian districts, explored household, livestock and service‐access factors associated with regular rather than partial TVR use and characterised correlations among farmers’ perception responses. The findings can inform veterinary extension and prioritisation of validation research without establishing causal effects or therapeutic efficacy.",
+      "textSha256": "571a952ba054f2e14e3ded666526b22495600122b01d10263abe20ceccea81b0",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:5786d1457fdce761940651939056ca55489cc0fb28c3f8afd198a8559fadfa37",
+      "text": "e+β4Extension Services+β5Education level+β6Household size+β7Number of Chickens+β8Number of pigs+β9Experience+β10Cooperative Member, where Y i denotes the reported‐use category for farmer i (1 = regular use; 0 = partial use); β 0 is the intercept; β k represents the coefficient for predictor k; and X ki is the value of predictor k for farmer i.",
+      "textSha256": "5786d1457fdce761940651939056ca55489cc0fb28c3f8afd198a8559fadfa37",
+      "section": "2.6. Data Analysis",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:57afb79a9e96af1fd3f7d9fb00a2f6eb9828384539f69dac718c798be52c77c2",
+      "text": "Diarrhoea, Newcastle disease and mange/skin disease were the most frequently reported animal‐health conditions overall (Table 3). Reports of Newcastle disease were especially common in Chipata and Namwala, while ticks/lice/fleas and foot‐and‐mouth disease were prominent in Namwala. These findings identify conditions that farmers recognise as management concerns, consistent with documented animal‐health constraints in smallholder systems [2, 18]. Nevertheless, percentages based on all surveyed households cannot separate differences in species ownership from differences in disease occurrence among owners. Self‐reported disease names also lack clinical confirmation. The results therefore support targeted follow‐up investigation and farmer education, rather than estimates of confirmed disease prevalence or claims that particular remedies controlled these conditions.",
+      "textSha256": "57afb79a9e96af1fd3f7d9fb00a2f6eb9828384539f69dac718c798be52c77c2",
+      "section": "4.1. Livestock Ownership Patterns and Farmer‐Reported Disease Occurrence",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:5844ddd1e32a99651511e75d171fa3a4807ec984e15a774e62ae40498108f22c",
+      "text": "The cross‐sectional design cannot establish temporal order or causality, and self‐reports are vulnerable to recall and social‐desirability bias. Clinical diagnoses, remedy identity, preparation, dose, efficacy and toxicity were not independently verified. The regular‐versus‐partial classification was retained from the questionnaire rather than independently reconstructed from use frequency. Only 20 respondents were partial users relative to 19 predictor coefficients, leaving the regression exploratory despite Firth penalisation. District differences and possible within‐village dependence were not explicitly modelled. ANOVA assumptions were not assessed in the reported analysis, and unadjusted testing across multiple outcomes increases the possibility of chance findings. The provisional income/sales chi‐square result also requires confirmation because of small expected counts.",
+      "textSha256": "5844ddd1e32a99651511e75d171fa3a4807ec984e15a774e62ae40498108f22c",
+      "section": "4.5. Strengths and Limitations",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:5de19d47668b42aa014e81ada9f9a57f1d05ad90b84cb2c11890a425d974e74c",
+      "text": "Component 1 explained 22.99% of the variance and had its largest loadings on effectiveness (0.821) and preparation (0.820). These items contributed strongly to a common numerical pattern. However, safety (0.439) and proximity (0.407) also exceeded the 0.40 interpretive threshold stated in the Methods, indicating that the component was not completely separate from other items. Component 2 explained 22.66% and combined positive loadings for discouragement (0.632) and proximity (0.767) with negative loadings for safety (−0.617) and expense (−0.641). These signs describe relative directions within the component, not favourable or unfavourable opinions in themselves. Without verified full statements and response anchors, the pattern cannot establish that respondents considered remedies unsafe, expensive or a substitute for inaccessible formal services.",
+      "textSha256": "5de19d47668b42aa014e81ada9f9a57f1d05ad90b84cb2c11890a425d974e74c",
+      "section": "4.4. Farmers’ Perceptions of TVRs",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:5e26aa8521537143bc754ed369df098a5f914e619ba747225e48ace2b22541dc",
+      "text": "The study was conducted in Chipata District (Eastern Province), Chongwe District (Lusaka Province), Mitete District (Western Province) and Namwala District (Southern Province) (Figure 2). The districts were purposively selected to capture contrasting livestock‐keeping settings, geographic accessibility and cultural contexts across four provinces where livestock production forms part of rural livelihoods. Chipata is a provincial headquarters; Chongwe is situated close to Lusaka, the national capital; and Mitete represents a remote rural setting. Namwala provides a contrasting cattle‐oriented production setting in Southern Province. These locations offered an opportunity to examine reported TVR use among farmers living in different administrative, geographic and sociocultural environments.",
+      "textSha256": "5e26aa8521537143bc754ed369df098a5f914e619ba747225e48ace2b22541dc",
+      "section": "2.1. Study Area",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:61970b58c7302c2f3790b5ffd78a2875dcd2ebb05a6d5c81168fbd606f8b40f8",
+      "text": "The overall model comparison (penalised likelihood‐ratio χ 2(19) = 36.987; p = 0.008) indicates evidence against the intercept‐only model under the fitted specification. It does not establish predictive performance or eliminate concerns about model stability. McFadden’s pseudo‐R 2 of 0.207 is a descriptive fit measure, not the proportion of variation in TVR use explained. Future analyses should use larger comparison groups and a more parsimonious, prespecified predictor set, with district context and possible within‐village dependence considered where adequate location data are available.",
+      "textSha256": "61970b58c7302c2f3790b5ffd78a2875dcd2ebb05a6d5c81168fbd606f8b40f8",
+      "section": "4.3. Factors Associated With Regular Versus Partial TVR Use",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:6405d31b9247762952427c52ab1903b4e8fd656e404a4af7900b3f8b094568e4",
+      "text": "The adjusted distance estimate was imprecise and compatible with both lower and higher odds of regular use (> 20 versus ≤ 20 km: aOR = 2.327; 95% CI: 0.805–6.730; Wald p = 0.12). This result does not demonstrate that geographic access is unimportant: The CI is wide, and distance alone does not describe affordability, service quality or availability. Likewise, the nonsignificant comparisons for sex, age, education, household size, other livestock counts, cooperative membership and reported negative effects should not be interpreted as proof of no association. Only 20 respondents were partial users relative to 19 predictor coefficients, limiting precision even with penalisation [20, 21].",
+      "textSha256": "6405d31b9247762952427c52ab1903b4e8fd656e404a4af7900b3f8b094568e4",
+      "section": "4.3. Factors Associated With Regular Versus Partial TVR Use",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:6c63664205e2577dd30f4e4e2a2eccb7cb77536e5017539e074304122c431d16",
+      "text": "Exploratory Firth penalised binary logistic regression estimated adjusted associations with regular use (1; n = 434) versus partial use (0; n = 20). The model included the 19 predictor coefficients and reference categories listed in Table 4; categorical predictors were represented by indicator variables, and livestock counts were modelled per additional animal. District was not included as a predictor. Firth penalisation was used because the comparison group was sparse relative to the number of coefficients. Two‐sided Wald tests of individual coefficients evaluated the null hypothesis β = 0, using the coefficient divided by its standard error. Coefficients, standard errors, adjusted odds ratios (aORs) and 95% confidence intervals (CIs) are reported. Overall model significance was assessed using a penalised likelihood‐ratio χ 2 test with 19 degrees of freedom against an intercept‐only model. The ordinary log likelihood evaluated at the Firth estimates and the corresponding descriptive McFadden’s pseudo‐R 2 were reported as fit summaries, not as measures of the percentage of use explained. The model was specified as follows: (3) LogitP=β0+β1Marital Status+β2Number of Cattle+β3Distanc",
+      "textSha256": "6c63664205e2577dd30f4e4e2a2eccb7cb77536e5017539e074304122c431d16",
+      "section": "2.6. Data Analysis",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:84b1d28e7c2830e094d0503132be28d9a4fec260fc10782daf099a2bf77efa84",
+      "text": "Reported effectiveness is a perception rather than a clinical outcome. The survey did not verify plant identity, formulation, dose, treatment response or toxicity, so frequent use cannot establish therapeutic benefit or safety. Reviews emphasise the need to evaluate biological activity and potential toxicity alongside documentation of traditional applications [7, 16]. Practical engagement should therefore combine respectful documentation of farmer knowledge with advice on timely veterinary consultation and reporting of suspected adverse effects.",
+      "textSha256": "84b1d28e7c2830e094d0503132be28d9a4fec260fc10782daf099a2bf77efa84",
+      "section": "4.2. Patterns of Use of TVRs",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:88e3b4bd976edd218876bad50c3153e95dbc12f47ee1e0d061d42ae0ae319110",
+      "text": "A significance threshold of α = 0.05 was used, and 95% CIs were reported for aORs. Individual regression Wald tests and Tukey–Kramer pairwise comparisons were two‐sided. The ANOVA F tests, Pearson χ2 tests, Bartlett’s χ2 test and penalised likelihood‐ratio χ2 test were omnibus tests evaluated using their conventional upper‐tail reference probabilities; they did not specify a directional alternative for the underlying group differences or associations. Tukey–Kramer comparisons accounted for multiple pairwise comparisons within each livestock outcome. No additional adjustment was applied across the separate omnibus outcomes, so these analyses were interpreted as exploratory.",
+      "textSha256": "88e3b4bd976edd218876bad50c3153e95dbc12f47ee1e0d061d42ae0ae319110",
+      "section": "2.6. Data Analysis",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:8b48efe9364c01f322ee3f1494a5177975d9fb950ea952b6db0a67e6ffe4f067",
+      "text": "PCA was conducted on the Pearson correlation matrix of eight numerically coded Likert‐scale perception items, using principal component extraction, Varimax rotation and Kaiser normalisation. All 454 respondents were included, and original coding was retained without reverse‐scoring. Sampling adequacy was summarised using the Kaiser–Meyer–Olkin (KMO) statistic, which is a diagnostic measure rather than a hypothesis test. Bartlett’s test of sphericity evaluated the null hypothesis that the eight‐item population correlation matrix was an identity matrix, using a χ2 reference distribution with 28 degrees of freedom. Components with eigenvalues > 1 were retained. Absolute rotated loadings ≥ 0.40 were considered when describing component structure, while Table 5 highlights loadings ≥ 0.50. Components were labelled numerically because the abbreviated item descriptions did not support reliable thematic interpretation.",
+      "textSha256": "8b48efe9364c01f322ee3f1494a5177975d9fb950ea952b6db0a67e6ffe4f067",
+      "section": "2.6. Data Analysis",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:8bdd1b2a875d78f7ba38a31a395ec37a7cb201a2f504c31a514905d448244d09",
+      "text": "Interpretation considered the compared data, effect sizes and precision alongside p values. p values were reported as p < 0.001 below 0.001, to three decimal places from 0.001 to < 0.01, to two decimal places from 0.01 to 0.99, and as p > 0.99 above 0.99. Rounded p values were used only for presentation. The nonprobability recruitment procedure, possible within‐village dependence, sparse partial‐use group and unassessed ANOVA assumptions limit inferential interpretation; nominal p values and CIs do not correct these design and model limitations.",
+      "textSha256": "8bdd1b2a875d78f7ba38a31a395ec37a7cb201a2f504c31a514905d448244d09",
+      "section": "2.6. Data Analysis",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:8f900e83a2b4fc2318a20e631eee2cb569abfcb1d69795a557ffaf8ccb81e91e",
+      "text": "The achieved sample comprised 454 farmers: Chipata (101), Chongwe (64), Mitete (227) and Namwala (62). Tables 1, 2, 3, 4 and 5 used all 454 respondents. In the absence of a complete sampling frame and known selection probabilities, selection bias cannot be excluded, and the findings should not be assumed to represent all livestock farmers in the selected districts or Zambia.",
+      "textSha256": "8f900e83a2b4fc2318a20e631eee2cb569abfcb1d69795a557ffaf8ccb81e91e",
+      "section": "2.3. Sampling Procedure and Sample Size",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:92ad133f9531645ba98b7cfecb2c2f2d10b041ef6380d43d5372599d5a231486",
+      "text": "Where timely formal care is difficult to obtain, farmers often use traditional veterinary remedies (TVRs), commonly discussed within the broader field of ethnoveterinary medicine. Ethnoveterinary medicine comprises locally developed knowledge, beliefs and practices used to prevent or manage animal disease, including preparations derived from plants, minerals and other readily available materials [5, 6]. Such practices remain important across Africa because they are locally accessible, comparatively inexpensive and culturally familiar [7, 8]. They also represent indigenous knowledge transmitted through families and communities.",
+      "textSha256": "92ad133f9531645ba98b7cfecb2c2f2d10b041ef6380d43d5372599d5a231486",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:93f20cc993f237fc1a53cfa85df1e3e48fc524fea1596a16be098d416c4608f9",
+      "text": "Monthly or quarterly extension contact had the largest positive association with regular use in the exploratory Firth model (aOR = 7.60; 95% CI: 2.41–23.98; Wald p < 0.001; Table 4). This finding is important because it does not fit a simple interpretation of TVR use as occurring only where farmers have no advisory contact. However, contact frequency does not reveal what advice was provided, who initiated contact or whether contact preceded regular use. Farmers reporting regular use may seek advice more often, and unmeasured characteristics may influence both variables. The association therefore supports further investigation of the content and timing of extension interactions, rather than a conclusion that extension caused or endorsed TVR use.",
+      "textSha256": "93f20cc993f237fc1a53cfa85df1e3e48fc524fea1596a16be098d416c4608f9",
+      "section": "4.3. Factors Associated With Regular Versus Partial TVR Use",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:96f1d5c47a7b96681e5516399e8d5ee78d24ecc0b70f833a6a1bfe68f58e4439",
+      "text": "This study contributes evidence on how TVRs are reported within diverse smallholder livestock settings in four Zambian districts. Its principal finding is the predominance of regular use within the surveyed sample: 434 respondents (95.6%) were classified as regular users and 20 (4.4%) as partial users. The regression therefore addresses differences in the recorded pattern of use, rather than the decision to begin using TVRs or a contrast between users and non‐users. The revised species‐specific results also describe proportions of all respondents, while the PCA summarises correlations among perception responses. Maintaining these distinctions is essential when translating the findings into veterinary‐extension and research priorities.",
+      "textSha256": "96f1d5c47a7b96681e5516399e8d5ee78d24ecc0b70f833a6a1bfe68f58e4439",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:9747c884ab286d1f5d720628e9a81a0d47f498ffaba49b200b0e55ce51557806",
+      "text": "Table 2 shows that income/sales was the most commonly reported reason for keeping livestock (97.4%), followed by manure (78.9%) and draft power (51.8%). Home consumption and cultural or ceremonial purposes were reported by 28.6% and 23.8% of households, respectively. Cultural or ceremonial purposes were particularly common in Chipata (91.1%), while manure was frequently reported in Mitete (98.7%) and Chipata (98.0%). Table 2 provides the compared district counts and percentages, Pearson χ 2 statistics (df = 3), p values and Cramér’s V. The district associations ranged from V = 0.368 for income/sales to V = 0.846 for cultural or ceremonial purposes; the income/sales test remains provisional because of small expected counts.",
+      "textSha256": "9747c884ab286d1f5d720628e9a81a0d47f498ffaba49b200b0e55ce51557806",
+      "section": "3.2.2. Reasons for Keeping Livestock",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:98ef569336d55f0dc9793cb9578e64b5b0d824794ae69a57b983d77f19142fe2",
+      "text": "One‐way analysis of variance (ANOVA) compared mean holdings for each livestock category across Chipata, Chongwe, Mitete and Namwala. The omnibus null hypothesis was equality of the four district means, evaluated using F tests with 3 and 450 degrees of freedom. Tukey–Kramer pairwise comparisons accommodated unequal district sample sizes and provided the groupings, as shown in Table 2. Mean ± standard error values describe the compared holdings and their estimated precision. Approximate eta‐squared (η 2) effect sizes were calculated from the reported rounded F statistics as 3F/(3F + 450), summarising the proportion of observed total variation associated with district.",
+      "textSha256": "98ef569336d55f0dc9793cb9578e64b5b0d824794ae69a57b983d77f19142fe2",
+      "section": "2.6. Data Analysis",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:9c2eb28fc3bfaa5dd2ae119cb7205917547600264f24d062d6ed060ef90e2353",
+      "text": "A total of 454 farmers were interviewed during village‐to‐village data collection, exceeding the initial sample‐size estimate.",
+      "textSha256": "9c2eb28fc3bfaa5dd2ae119cb7205917547600264f24d062d6ed060ef90e2353",
+      "section": "2.3. Sampling Procedure and Sample Size",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:9dce42efba19252168be609645fbcafbbb6f7e1341e7c35f677bd7bdf499cf63",
+      "text": "Sampling involved purposively selecting study districts, followed by village‐to‐village recruitment of eligible livestock farmers. Chipata, Chongwe, Mitete and Namwala districts were selected to capture variation in livestock production systems, geographic accessibility and veterinary‐service contexts. Although the study proposal envisaged systematic selection of farmers from registers, these registers were not made available during fieldwork, preventing construction of a complete sampling frame and implementation of the planned procedure. Recruitment therefore proceeded through visits to villages within each district, where smallholder farmers keeping at least one livestock species were interviewed after providing informed consent. This field‐based approach enabled data collection across the selected settings, but neither village‐to‐village coverage nor the achieved sample size established random selection or known individual inclusion probabilities. The achieved sample was consequently classified as a nonprobability sample, with potential selection bias and limited population representativeness. Cochran’s formula [17] was used at the planning stage to establish an initial sample‐",
+      "textSha256": "9dce42efba19252168be609645fbcafbbb6f7e1341e7c35f677bd7bdf499cf63",
+      "section": "2.3. Sampling Procedure and Sample Size",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:9eb3d3659941e0e4428430e0361af60d481c4c906b3a8a8f268a540e634bd4bf",
+      "text": "size benchmark, assuming a 95% confidence level, an expected proportion of 0.50 and a 5% margin of error: (1) n=z2p1−pe2, where n is the initial sample‐size estimate, Z is the standard normal value corresponding to a 95% confidence level (1.96), p is the assumed population proportion (0.50), and e is the desired margin of error (0.05). These assumptions yielded an initial estimate of 384.16 farmers, conventionally rounded up to a minimum of 385. The formula provided a planning benchmark; the stated confidence level and margin of error cannot be interpreted as design‐based precision for the village‐to‐village nonprobability sample: (2) n=1.9620.5010.50−0.052=384.",
+      "textSha256": "9eb3d3659941e0e4428430e0361af60d481c4c906b3a8a8f268a540e634bd4bf",
+      "section": "2.3. Sampling Procedure and Sample Size",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:a0935dab49f4e57a75f0374320260299a0202dd5288f99a663f1362414c1b810",
+      "text": "Analyses were performed using IBM SPSS Statistics Version 25 (IBM Corp., Armonk, New York, USA) and Stata Version 17 (StataCorp LLC, College Station, Texas, USA). Frequencies and percentages summarised categorical variables, while means and standard errors summarised livestock holdings. Tables 1, 2, 3, 4 and 5 included all 454 respondents. Complete‐case analysis was used for the regression. For multiple‐response questions, each option was treated as a separate binary indicator. Percentages used all respondents in the relevant district or the full sample, as specified in the results and table notes, rather than species‐owner denominators; respondents could contribute to more than one response category.",
+      "textSha256": "a0935dab49f4e57a75f0374320260299a0202dd5288f99a663f1362414c1b810",
+      "section": "2.6. Data Analysis",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:a6387d0091b5e1afe0543a15e36e9062dfb420212ce30136c1cc956c0dcc053b",
+      "text": "For practice, the extension finding identifies an opportunity to discuss existing treatment behaviour during farmer–adviser interactions. Extension personnel could document commonly reported remedies, clarify when veterinary referral is needed and connect local knowledge with research institutions. This interpretation is consistent with farmer‐responsive advisory systems and stronger links between research and extension [22, 23]. It does not justify promoting unvalidated preparations. Reports of suspected African swine fever or foot‐and‐mouth disease warrant particular attention to timely veterinary assessment and official disease‐control advice.",
+      "textSha256": "a6387d0091b5e1afe0543a15e36e9062dfb420212ce30136c1cc956c0dcc053b",
+      "section": "4.3. Factors Associated With Regular Versus Partial TVR Use",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:a6c6ec679e16060757a0791140e50d24502527998b22939e99b71906278c12cb",
+      "text": "A cross‐sectional survey was conducted among smallholder farmers keeping at least one livestock species in the selected districts. The design described reported TVR use and examined household, livestock and service‐access factors associated with regular‐versus‐partial TVR use. Because exposures and outcomes were measured at the same time, relationships are interpreted as associations rather than causal effects.",
+      "textSha256": "a6c6ec679e16060757a0791140e50d24502527998b22939e99b71906278c12cb",
+      "section": "2.2. Research Design",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:aae751be03d81d389bd2b0669f1e1cca51e6fdff61c866a62187705e5b3f2a19",
+      "text": "Species‐specific TVR percentages and disease‐reporting percentages based on all respondents cannot establish use rates or disease occurrence among owners of each species. Furthermore, district differences in holdings and reported conditions do not demonstrate district differences in remedy use. The PCA has modest sampling adequacy, overlapping item loadings and abbreviated item descriptions, limiting thematic interpretation and the construction of validated perception scores. Economic costs and benefits, detailed knowledge‐transmission processes and legal frameworks were not assessed. Together, these limitations favour using the results to guide targeted follow‐up studies and extension discussions rather than to rank remedy efficacy, infer causal drivers or prescribe particular treatments.",
+      "textSha256": "aae751be03d81d389bd2b0669f1e1cca51e6fdff61c866a62187705e5b3f2a19",
+      "section": "4.5. Strengths and Limitations",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:ac7ce0dadeafb618db5a6900094357abc189790fdaef3f0b01c5719731e8569c",
+      "text": "The PCA findings support a clear next step: recover the complete questionnaire statements, verify the response coding and assess whether the item groupings have coherent meanings. Any subsequent composite scores would require further assessment of their reliability and validity. Until then, the components should be reported as exploratory response structures, while the separately recorded reasons for using TVRs provide the more direct basis for discussing accessibility, perceived effectiveness and traditional beliefs.",
+      "textSha256": "ac7ce0dadeafb618db5a6900094357abc189790fdaef3f0b01c5719731e8569c",
+      "section": "4.4. Farmers’ Perceptions of TVRs",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:aee1f50802ddb218fc746d5fef662fce639d6abd85e326c529570d0df1d2fd0a",
+      "text": "The predominance of regular TVR use and the species‐specific reports in Figure 3 indicate that these practices formed part of livestock healthcare among the surveyed respondents. Pigs (52.2%) and cattle (51.5%) were the most frequently reported species, followed by poultry (42.3%), goats (27.8%) and sheep (13.2%). These percentages use all 454 respondents as the denominator, and respondents could name more than one species. They consequently describe the distribution of reports across the sample; they do not establish greater preference for TVRs among pig owners than among sheep owners. Differences in species ownership and the composition of the sample may contribute to this ordering. Comparisons with other ethnoveterinary surveys likewise require attention to sampling, species coverage, recall periods and definitions of use [8, 10, 19].",
+      "textSha256": "aee1f50802ddb218fc746d5fef662fce639d6abd85e326c529570d0df1d2fd0a",
+      "section": "4.2. Patterns of Use of TVRs",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {
+        "poultry": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:ba630189308a98d390c8226ee328b6c081a48568136ddd3a2bda9138be0a5192",
+      "text": "Pearson’s χ 2 tests of independence compared the four districts for each reported livestock‐keeping purpose, and each reported disease or condition (Tables 2 and 3). Each analysis used a 4 × 2 district‐by‐response contingency table with 3 degrees of freedom. Counts and percentages identify the data compared, while Cramér’s V = √(χ 2/454) summarises association magnitude, calculated from the rounded Pearson statistic. Expected frequencies were reviewed: All expected counts exceeded five for the disease comparisons, but three of eight expected counts were below five for income/sales. The income/sales asymptotic p value was therefore retained as provisional; exact or Monte Carlo confirmation was not reported as having been performed.",
+      "textSha256": "ba630189308a98d390c8226ee328b6c081a48568136ddd3a2bda9138be0a5192",
+      "section": "2.6. Data Analysis",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:c233eb4fad7602c96fd6e6b8828386f491ce59bd43099708f1c451d4169e8688",
+      "text": "Data were collected using an interviewer‐administered structured questionnaire covering sociodemographic characteristics, livestock ownership, reported diseases and conditions, TVR use, veterinary and extension services and eight perception items. The regression outcome was the recorded reported‐use category, presented as regular use = 1 (434 respondents) and partial use = 0 (20 respondents). These terms relabel the existing questionnaire categories without changing respondents’ classifications. Partial users were not classified as non‐users. This classification was analysed separately from the ever‐use question and was not reconstructed from reported‐use frequency. Regression predictors comprised household characteristics, livestock holdings, veterinary‐service distance, extension‐contact frequency, cooperative membership and reported negative effects, as specified in Table 4. Farmers reported disease occurrence, remedy use and perceived effectiveness; these were not clinically or laboratory confirmed.",
+      "textSha256": "c233eb4fad7602c96fd6e6b8828386f491ce59bd43099708f1c451d4169e8688",
+      "section": "2.4. Data Collection Methods",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:c5340a275a2d820c5d1caf1fab58d38a1940cdaba06ea41db0f4c186e0c85b83",
+      "text": "Cattle holdings were negatively associated with regular use (aOR = 0.996 per additional animal; 95% CI: 0.993–0.999; Wald p = 0.01). The unit of interpretation matters: This is a small difference in adjusted odds per additional animal, not a 0.4‐percentage‐point reduction in the probability of regular use. Differences in resources or treatment options could be investigated as possible explanations, but they were not established as mechanisms. The large district contrasts in cattle holdings also make unmodelled geographic context relevant. Widowed and divorced/separated respondents had lower odds than married respondents (aOR = 0.222; 95% CI: 0.055–0.894, and aOR = 0.213; 95% CI: 0.053–0.853, respectively), but the data cannot determine whether these associations reflect household resources, decision‐making arrangements or other factors.",
+      "textSha256": "c5340a275a2d820c5d1caf1fab58d38a1940cdaba06ea41db0f4c186e0c85b83",
+      "section": "4.3. Factors Associated With Regular Versus Partial TVR Use",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:c8266f0aa46fca7f1844afe3a9d8040d575f6787692a4df9fea8e214b12c7df7",
+      "text": "Published Zambian research has documented ethnoveterinary treatments for common cattle diseases, and a regional review includes evidence from Zambia [10, 14]. Less is known about the household, livestock and service‐access factors associated with farmers’ reported use, or about the latent dimensions that structure their perceptions. This limits the ability of extension, research and policy institutions to distinguish culturally valued practices from service‐driven coping strategies and to identify remedies that warrant scientific investigation.",
+      "textSha256": "c8266f0aa46fca7f1844afe3a9d8040d575f6787692a4df9fea8e214b12c7df7",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:ce1462034f2c356927de48b8d8799c090dbc7f44d4bd0096ad133b47ac68287a",
+      "text": "Innocent Mbewe: conceptualisation, methodology, investigation, data curation, visualisation and writing–original draft. Mayeba Shikapulu: conceptualisation, methodology, supervision and writing–review and editing. Kingdom Simfukwe: formal analysis, data curation, visualisation, methodology and writing–review and editing.",
+      "textSha256": "ce1462034f2c356927de48b8d8799c090dbc7f44d4bd0096ad133b47ac68287a",
+      "section": "Author Contributions",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:d175c91f2e10520ab0c1e3f43dcc4da18afd36f561abbae43df7347b42c352e4",
+      "text": "As shown in Table 5, three components explained 65.24% of the total variance in perception responses. Effectiveness and preparation loaded strongly on Component 1; safety, expense, discouragement and proximity on Component 2; and trust and decline on Component 3. Components were labelled numerically because the abbreviated item descriptions did not provide sufficient information for reliable thematic interpretation.",
+      "textSha256": "d175c91f2e10520ab0c1e3f43dcc4da18afd36f561abbae43df7347b42c352e4",
+      "section": "3.4. Farmers’ Perceptions of TVRs",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "text": "The authors declare no conflicts of interest.",
+      "textSha256": "d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "section": "Conflicts of Interest",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:dbdc1d35a5ca2963c89ccb60172c9715330c16d5f4823787d859d4dc0ad155e5",
+      "text": "Table 1 presents the district means and standard errors for livestock holdings, together with one‐way ANOVA statistics (df = 3, 450), p values and approximate η 2 effect sizes. District accounted for approximately 59.2% of the observed variation in chicken holdings, 50.2% in goat holdings and 41.7% in cattle holdings, compared with 2.4% in pig holdings. Namwala recorded the highest mean cattle (220.90 ± 26.24), goat (61.13 ± 6.17) and chicken (95.94 ± 6.70) holdings per household. Chipata recorded the highest mean pig (9.05 ± 0.85) and sheep (6.25 ± 0.52) holdings. These means include zero holdings. Tukey–Kramer groupings in Table 1 show that the Mitete pig mean shared a group with each of the other district means; the omnibus pig comparison was F(3, 450) = 3.63, p = 0.01, η 2 = 0.024.",
+      "textSha256": "dbdc1d35a5ca2963c89ccb60172c9715330c16d5f4823787d859d4dc0ad155e5",
+      "section": "3.2.1. Livestock Ownership Patterns",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:e7add860609d7e2869a4934b475473d6c60fa06cfd6c95c9b2ab653d1e20fac8",
+      "text": "Table 4 presents the exploratory Firth penalised logistic regression results for factors associated with regular‐versus‐partial TVR use among 454 respondents. Monthly or quarterly extension contact was associated with higher odds of regular use than annual, rare or no contact (aOR = 7.60; 95% CI: 2.41–23.98; Wald p < 0.001). Cattle numbers were negatively associated with regular use (aOR = 0.996 per additional animal; 95% CI: 0.993–0.999; Wald p = 0.01). Compared with married respondents, widowed respondents had an aOR of 0.222 (95% CI: 0.055–0.894; Wald p = 0.03), and divorced/separated respondents had an aOR of 0.213 (95% CI: 0.053–0.853; Wald p = 0.03). The remaining adjusted comparisons and their CIs are shown in Table 4; several intervals were wide and compatible with associations in either direction. Compared with an intercept‐only model, the overall penalised likelihood‐ratio statistic was χ 2(19) = 36.987, p = 0.008 (N = 454; descriptive McFadden’s pseudo‐R 2 = 0.207). These findings require cautious interpretation because only 20 respondents were partial users relative to the number of model parameters.",
+      "textSha256": "e7add860609d7e2869a4934b475473d6c60fa06cfd6c95c9b2ab653d1e20fac8",
+      "section": "3.3. Factors Associated With Regular Versus Partial TVR Use",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:e801d8eb384ad4db152ca1ea83754ee7539786e98035b8b2247b85f6c71df33f",
+      "text": "Table 6 summarises the socioeconomic profile of the 454 respondents. Participants were predominantly male and married. Of the 454 respondents, 320 (70.5%) were aged 51 years or older. This age distribution describes the surveyed respondents and does not establish the age profile of smallholder livestock farmers in the wider study districts or Zambia. Primary education was the most common level attained, while relatively few respondents had tertiary education. Most households comprised 6–10 members, and most farmers had kept livestock for more than 10 years. Overall, the sample was characterised by substantial practical livestock‐keeping experience but comparatively limited formal education.",
+      "textSha256": "e801d8eb384ad4db152ca1ea83754ee7539786e98035b8b2247b85f6c71df33f",
+      "section": "3.1. Socioeconomic Characteristics of Respondents",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:f170990d7f010e5038f2dc89ebab7839745d58f6af67ba5274b4902c1c511e2c",
+      "text": "Cattle, goats, pigs and poultry contribute to household income, food, draft power and manure in the study settings. The livestock holdings reported in this survey illustrate differences in production systems, including larger mean cattle holdings in Namwala and relatively high poultry holdings in Namwala and Chipata (Table 1). The selection also captured contrasting geographic contexts relevant to access to veterinary services. However, proximity to a provincial headquarters or the national capital was not treated as evidence that individual farmers had adequate services. We assessed distance to veterinary services and access to extension at the respondent level. Purposive selection aimed to capture contextual diversity rather than provide a nationally representative sample or establish differences in remedy use based on district characteristics alone.",
+      "textSha256": "f170990d7f010e5038f2dc89ebab7839745d58f6af67ba5274b4902c1c511e2c",
+      "section": "2.1. Study Area",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {
+        "poultry": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:f5b45d42fb77dd7ccbd226f8f73ede7af70b71ad2c6c89856a18ba2ab2eabb9e",
+      "text": "As presented in Table 3, diarrhoea (39.0%), Newcastle disease (36.6%) and mange/skin disease (34.8%) were the most frequently reported livestock diseases and conditions overall. Newcastle disease was reported by 98.0% of households in Chipata and 82.3% in Namwala. Worms were frequently reported in Chongwe (76.6%) and Chipata (74.3%), whereas ticks/lice/fleas (90.3%) and foot‐and‐mouth disease (77.4%) were especially common reports in Namwala. Table 3 presents the compared district counts and percentages with Pearson χ 2 tests (df = 3), p values and Cramér’s V. The observed district associations ranged from V = 0.232 for wounds to V = 0.868 for Newcastle disease; these associations concern farmer reports using all district respondents as the denominator.",
+      "textSha256": "f5b45d42fb77dd7ccbd226f8f73ede7af70b71ad2c6c89856a18ba2ab2eabb9e",
+      "section": "3.2.3. Major Livestock Diseases Reported by Farmers",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:f8be891de7d5f38efd778ff8c1a3d616ce2d53eee0a06fa8436dd85a5da15c46",
+      "text": "Income/sales was the most frequently reported purpose of keeping livestock (97.4%), alongside manure (78.9%) and draft power (51.8%; Table 2). These multiple‐response findings show that livestock served overlapping commercial and household‐production functions. The marked district contrasts in reported purposes further indicate that a uniform description of smallholder livestock management would obscure important contextual differences. They do not, however, establish that any particular production objective caused farmers to use TVRs.",
+      "textSha256": "f8be891de7d5f38efd778ff8c1a3d616ce2d53eee0a06fa8436dd85a5da15c46",
+      "section": "4.1. Livestock Ownership Patterns and Farmer‐Reported Disease Occurrence",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:fc07bd657e526b3c4ed4e1b3f8c8c13ae660fbe917824009c9a3cd4823f323b5",
+      "text": "The conceptual framework links household characteristics, livestock resources and access to services with farmers’ reported use of TVRs (Figure 1). It provides an interpretive context for the exploratory regression, which included sex, age, marital status, education, household size, livestock holdings, distance to veterinary services, extension‐contact frequency, cooperative membership and reported negative effects. Perceptions were analysed separately using principal component analysis (PCA) and were not regression predictors. Framework arrows represent hypothesised associations rather than causal relationships.",
+      "textSha256": "fc07bd657e526b3c4ed4e1b3f8c8c13ae660fbe917824009c9a3cd4823f323b5",
+      "section": "1.1. Conceptual Framework",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:fccaf70dd087261e968aa41daf4dd1bd55cc575fdbd5adc2bb6c26099b0a97b2",
+      "text": "The authors have read and agreed to the published version of the manuscript.",
+      "textSha256": "fccaf70dd087261e968aa41daf4dd1bd55cc575fdbd5adc2bb6c26099b0a97b2",
+      "section": "Disclosure",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/1106879:fdb3dde9c3006709f7fec25f59f4a576ad974bc7127f4de6ce25b737e68b00b1",
+      "text": "This study received no external funding.",
+      "textSha256": "fdb3dde9c3006709f7fec25f59f4a576ad974bc7127f4de6ce25b737e68b00b1",
+      "section": "Funding",
+      "source": {
+        "pmcid": "PMC13848720",
+        "doi": "10.1155/vmi/1106879",
+        "url": "https://doi.org/10.1155/vmi/1106879",
+        "title": "Reported Use of Traditional Veterinary Remedies Among Smallholder Livestock Farmers in Zambia: Patterns, Associated Factors and Perceptions",
+        "authors": [
+          "Innocent Mbewe",
+          "Mayeba Shikapulu",
+          "Kingdom Simfukwe"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848720/fullTextXML",
+        "retrievalSha256": "72f8563f83c75f9fe6c4fd86d00b2fd2b6a22a64cff54f27b50d43f0872bed28"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

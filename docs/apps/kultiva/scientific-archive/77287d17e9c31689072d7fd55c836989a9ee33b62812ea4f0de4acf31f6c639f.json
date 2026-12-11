@@ -1,0 +1,1202 @@
+{
+  "source": {
+    "pmcid": "PMC13849437",
+    "doi": "10.1002/pei3.70265",
+    "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+    "authors": [
+      "Mst Shopna Akter",
+      "Md Sadique Rahman",
+      "Mosammod Mahamuda Parvin",
+      "Md Omar Faruk Bhuiyan",
+      "Shah Johir Rayhan",
+      "Zerina Haque"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+    "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+    "reportSha256": "e7143cd156502999647433445f7010665bb421680175e95e311417df2748e08a",
+    "run": "48733385404",
+    "sha": "d745ca6426456d4c4f246eab37ed2c5dd379d831",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.1002/pei3.70265:0543e39b280c0ac17c7f86947647f8e0cf1c7730121ed1959fbdcc0c4d72327c",
+      "text": "Our findings also suggest an inverse relationship between the number of people employed in a household and the adoption of EPDM. The findings seem counterintuitive, as employment can boost household income and, in turn, the financial capacity to invest in new agricultural technologies. Several previous studies across the globe also showed a positive association between employment status and agricultural technology adoption (Li et al. 2023; Zhao et al. 2024). In the case of our study, one possible alternative interpretation is that household working members are mainly engaged in non‐agricultural activities and thus less labor and attention are devoted to agricultural supervision. In some EPDM practices, ongoing surveillance and control are necessary, so the availability of labor can be particularly important (Mutyasira et al. 2018). But this interpretation is tentative rather than definitive because the data do not adequately distinguish between agricultural and nonagricultural employment. This finding reveals a key limitation and suggests that future studies should differentiate between types of occupation, labor allocation, and off‐farm income when assessing their effect on EPDM a",
+      "textSha256": "0543e39b280c0ac17c7f86947647f8e0cf1c7730121ed1959fbdcc0c4d72327c",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:1047ce6cd84d318b7e823abb2b5803298db88edbea8c73dcc624a1b4f5768aac",
+      "text": "Facilitating the adoption of EPDM among farmers can play a critical role in preventing environmental degradation and promoting sustainable agricultural development. However, limited financial resources often deter farmers from adopting EPDM. This study was therefore conducted to examine the influence of credit‐related factors on adopting EPDM. The adoption analysis revealed that approximately 44% of farmers did not implement any EPDM practices. Prior research showed that approximately 28% of respondents used vermicompost in Bangladesh (Rahman and Majumder 2021), whereas our survey shows a slightly higher adoption rate. Similarly, earlier studies found that, on average, 30% of respondents used sex pheromone traps in vegetable cultivation (Rahman et al. 2018), while our analysis revealed that around 40% of respondents used this practice. These results suggest that the adoption of EPDM is gradually increasing in Bangladesh. Nonetheless, a substantial proportion of farmers remain non‐adopters. This gap may be attributed to limited financial capacity, lack of knowledge, easy access to and reliance on chemical pesticides, and inadequate extension services. Stronger institutional measures",
+      "textSha256": "1047ce6cd84d318b7e823abb2b5803298db88edbea8c73dcc624a1b4f5768aac",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:127425143390b72e3d09aa85799b150e7ed66fe21dc2ab318485e418479524d6",
+      "text": "On the other hand, the credit constraint theory posits that individuals face credit constraints that restrict their ability to purchase innovations (in this study, EPDM). Access to credit thus serves as a critical external factor (beyond farm and farmer characteristics) by providing the necessary capital for adoption. It helps relax liquidity constraints, enabling farmers to adopt these technologies. Consequently, access to credit for farmers has historically been crucial in rural development plans (Regassa et al. 2023). In this study, access to credit refers to agricultural loans obtained from either formal banking or semi‐formal non‐governmental (NGO) sources. Borrowers typically receive a lump sum at the start of the loan and repay it through regular, fixed installments over a specified period, along with interest. Credit provided by NGOs is commonly referred to as micro credit in Bangladesh. Additionally, farmers may perceive EPDM technologies as complex or risky due to unfamiliar practices or uncertain returns. Access to credit helps mitigate perceived risk by providing a financial cushion during the adoption process (Lemecha 2023). In Bangladesh, governmental and non‐governme",
+      "textSha256": "127425143390b72e3d09aa85799b150e7ed66fe21dc2ab318485e418479524d6",
+      "section": "Theoretical Framework",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:15fbfe6a7558c56dd81419f5bb3cb61f39d8bbadae3cc6dc408a4287356e8d59",
+      "text": "us African contexts has explored the impact of loans on adopting agricultural technology (e.g., Nakano and Magezi 2020; Lemecha 2023; Regassa et al. 2023). The detailed comparison of existing related studies is given in Table 1.",
+      "textSha256": "15fbfe6a7558c56dd81419f5bb3cb61f39d8bbadae3cc6dc408a4287356e8d59",
+      "section": "Literature Review",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:1ed3a1d71f424e1f6b39ba3dfeeddb36b9c3d0518c5eb5a66fcd78878ed5cd01",
+      "text": "EPDM refers to a simple and environmentally friendly approach to carefully managing and cultivating crops, including reduced use of fertilizer and insecticides (Srisruthi et al. 2016; Suji and Kumar 2020). EPDM is recognized as a holistic approach that integrates ecological and social responsibility to improve rural livelihoods, preserve biodiversity and ecosystem services, and promote the development of more sustainable and productive agricultural systems (Jew et al. 2017; Olawuyi 2019; Xie et al. 2023). EPDM helps prevent environmental deterioration and supports sustainable development (Zhang et al. 2019). Therefore, promoting the adoption of EPDM among farmers can play a vital role in achieving sustainable production (Qi et al. 2021). Adopting EPDM is essential in vegetable farming where pest infestations are more frequent and severe (Rahman 2021). Moreover, vegetable cultivation significantly enhances farmers' financial standing, substantially improving their living standards (Rahman et al. 2018). However, the amount of pesticide applied to vegetables in Bangladesh is six times higher (1.12 kg/ha) than that used on rice (0.20 kg/ha) (Alam et al. 2013; Rahman et al. 2018). The h",
+      "textSha256": "1ed3a1d71f424e1f6b39ba3dfeeddb36b9c3d0518c5eb5a66fcd78878ed5cd01",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "disease": 1,
+        "pest": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:22092009e132184b96a1bf81dd77ed9b166b759d211e3c6a1689d4f820b2bf00",
+      "text": "However, the adoption of new technology is not merely a binary decision (Noltze et al. 2012). Farmers may implement a single technology or a whole array of technologies (Rahman et al. 2021). Binary logit regression, which restricts the dependent variable to two possible values (1 and 0), is therefore limited in this context. For example, a farmer who adopts all four EPDM practices receives the same score (1) as a farmer who adopts only one. In this study, farmers face two decisions: whether to adopt EPDM and, if so, how many practices to adopt from the available options. Therefore, a probit or logit model, with values of 0 or 1, is not appropriate when the dependent variable has more than two values. Heckman (1979) proposed a two‐stage selection model to address this issue. The first stage involves a full‐sample probit estimation to assess the probability of adoption, followed by a second‐stage estimation of the adoption level contingent upon the probability of adoption. The use of Heckman's model depends on the presence of selection bias, indicated by the significant value of the inverse Mills ratio (IMR). In our analysis, the IMR was not significant; therefore, we did not apply H",
+      "textSha256": "22092009e132184b96a1bf81dd77ed9b166b759d211e3c6a1689d4f820b2bf00",
+      "section": "Model Specification",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:355f76b478ffa63ecd4d6ee793e2b548c272772e18a34aeb75a4cc484bec8f0b",
+      "text": "Considering all these factors, we analyzed the data using an ordered probit model, which allows the response variable to take on more than two discrete values (Rahman, Zulfiqar, et al. 2023; Majumder et al. 2024). The dependent variable captured the ordered levels of EPDM adoption by farmers. Adoption was categorized into three categories: Non adopters (did not adopt any EPDM practice), partial adopters (adopted 1–3 EPDM practices), and full adopters (adopted all four EPDM practices). These categories were coded as 0 = non adopters, 1 = partial adopters, and 2 = full adopters. This classification was designed to capture progressively higher levels of engagement with EPDM technologies. Since the categories represent a natural progression from no adoption to higher adoption, an ordered probit model was considered appropriate for the analysis. The underlying assumption is that the expected condition associated with Category 1 is greater than that of Category 0, and Category 2 exceeds Category 1. Thus, these three categories of adoption levels are naturally ordered because Category 2 > 1 > 0. Due to this interrelation between categories, the estimation of factors that affect technology",
+      "textSha256": "355f76b478ffa63ecd4d6ee793e2b548c272772e18a34aeb75a4cc484bec8f0b",
+      "section": "Model Specification",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:3b4ae98581ce1ae13d7b98a9357d75ee60be42a0310657d849696edb1d26001e",
+      "text": "eckman's model. Additionally, the presence of numerous zeros in the dependent variable may lead to biased outcomes when using the ordinary least squares method.",
+      "textSha256": "3b4ae98581ce1ae13d7b98a9357d75ee60be42a0310657d849696edb1d26001e",
+      "section": "Model Specification",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:3c260b19befad1f534056c7efe2193823fd4ba5cbd4474bd27035b8121b991b3",
+      "text": "In our study, we find a strong positive association of adoption with knowledge, IPM club membership and participation in EPDM training, which is consistent with the findings of several previous studies (Yu et al. 2025; Ahmad et al. 2025). The findings indicate that expertise and organizational networks are as important as financial assets. Vegetable production is especially vulnerable to pest infestations and, given that farmers are unaware of alternative management strategies, they may resort to the chemical pesticides at their disposal. IPM clubs can offer a formal context for interaction between farmers and extension workers, and among farmers themselves, to share practical knowledge, learn about alternative pest management options, and reduce confusion about eco‐friendly practices. Training can also improve the technical skills and self‐confidence of farmers in implementing EPDM. These analyses are consistent with findings that pesticide‐related behavior is influenced by knowledge and training (Damalas and Koutroubas 2017), and that education and demonstration efforts can encourage the adoption of environment‐friendly agricultural practices (Mgendi et al. 2022; Parwada et al. 2",
+      "textSha256": "3c260b19befad1f534056c7efe2193823fd4ba5cbd4474bd27035b8121b991b3",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:434e722864e25e43d42f42d883e578ad17ffc4788ccb676438107b6114d6dd28",
+      "text": "ly to adopt environmentally friendly agricultural practices than their counterparts (Rohila et al. 2019). The research by Majumder et al. (2024) revealed that farmers utilizing mobile phones exhibited a higher propensity for adopting climate‐smart practices than their peers in Bangladesh. The findings indicated that small farms are adopting more than larger farms. This can be attributed to the relative cost and convenience of use of EPDM at small farms as opposed to large farms. According to descriptive statistics, a higher proportion of adopters are members of the IPM club than non‐adopters. Prior research indicated that joining and maintaining membership in farmers' organizations may enhance technological adoption (Manda et al. 2020; Amfo and Baba Ali 2021). We have incorporated all the variables listed in Table 3 into the econometric models to determine if there is a statistically significant association with adopting EPDM.",
+      "textSha256": "434e722864e25e43d42f42d883e578ad17ffc4788ccb676438107b6114d6dd28",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:4d38c53236afe67af6e63b2a3c9dba14e6d021b4bdf75b4ed4bd1aa622250086",
+      "text": "Although previous studies examined the adoption of individual environmentally friendly technologies and the role of agricultural credit, the studies summarized in Table 1 provide limited integrated evidence on the financial, socio‐economic, and institutional drivers of the adoption of multiple EPDM practices by vegetable farmers in Bangladesh. In particular, the relationships among the credit source, amount, and the level of EPDM adoption remain poorly understood in this context. The present study attempted to fill these gaps by investigating the financial and socio‐economic determinants associated with non‐adoption, partial adoption, and full adoption of selected EPDM practices.",
+      "textSha256": "4d38c53236afe67af6e63b2a3c9dba14e6d021b4bdf75b4ed4bd1aa622250086",
+      "section": "Literature Review",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:50fca5d4f844975c5e3dbe070af2d9f3e4e2154e66c380927ca5c5a6c0a494cc",
+      "text": "Vegetables play a significant role in Bangladesh's economic growth, as they are considered high‐value crops essential to the agricultural sector (Farouque et al. 2024). Bangladesh ranks third in global vegetable production, following China and India, with approximately 60 types of vegetables cultivated out of the more than 500 varieties grown worldwide (Boliko 2019). Accordingly, this study focuses on vegetable farmers due to their economic importance and contribution to sustainable agricultural development. A multistage sampling technique was employed to collect data. In the first stage, two major vegetable‐producing districts (administrative units)—Cumilla and Narsingdi—were purposively selected (Figure 1). These two districts, being the foremost vegetable‐producing districts in Bangladesh, have adopted EPDM practices among vegetable farmers. In the second stage, four upazilas (sub‐districts) were chosen from each district based on the extent and production of vegetable cultivation. In the third stage, a list of unions, the lowest administrative units, was compiled for each selected upazila, from which one union was randomly selected for data collection. Since a complete list of ",
+      "textSha256": "50fca5d4f844975c5e3dbe070af2d9f3e4e2154e66c380927ca5c5a6c0a494cc",
+      "section": "Data Sources",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:5a1b6f43b85a1f92a879bfc481b9c9aa6cc954cf90970c63d3b55a887b9c48c2",
+      "text": "We employed various credit‐related variables to assess the influence of credit access on EPDM adoption. In the study area, farmers predominantly obtain credit from two sources: the banking sector and non‐governmental organizations (NGOs). Credit from the banking sector is classified as formal credit, while credit provided by NGOs is considered semi‐formal or micro credit. Accordingly, these two sources were treated as distinct variables in the analysis. This study considers farmers who applied for agricultural credit and received either the full or partial amount as having access to credit. Farmers who did not apply for agricultural credit or whose applications were rejected are classified as without access to credit. In addition to credit‐related variables, and based on previous literature, a total of 12 potential independent variables were selected to examine their influence on EPDM adoption (Teki 2017; Rahman et al. 2018; Rahman 2021; Rahman and Majumder 2021; Xie et al. 2023; Zhang et al. 2025). The data set used for the analysis is provided in the Supporting Information as EPDM Data. Descriptions of the independent variables used in the model are provided in Table 3.",
+      "textSha256": "5a1b6f43b85a1f92a879bfc481b9c9aa6cc954cf90970c63d3b55a887b9c48c2",
+      "section": "Key Variable Measurement",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:78410668ca806245ddd2fdefd7055289d767704a684a2798d0fef5eafe0eefbd",
+      "text": "of bank credit on EPDM adoption. This may be attributed to the intricate security procedures of banks and restricted access to information for farmers. Prior research suggests that the NGOs' improved coordination in credit management procedures enables users to utilize the acquired cash more efficiently (Rayhan et al. 2023). However, the positive association between NGO credit and adoption should be treated with caution. The estimated association is marginally significant and may reflect borrower self‐selection or unobserved variability, rather than a purely causal effect of NGO credit. Thus, the findings cast doubt on the simplistic view that more credit results in higher adoption and underscore the need to design agricultural finance that is timely, accessible, and effectively linked to the adoption of environment‐friendly technologies.",
+      "textSha256": "78410668ca806245ddd2fdefd7055289d767704a684a2798d0fef5eafe0eefbd",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:7a76f36ef4e74b5b3e739114d1633d93aae9c1b46132a5cd20724dea6b7040a1",
+      "text": "es and to reduce risks to human health and the ecosystem (FAO 2025). The indicators are thus varied enough to encapsulate the wider concept while being adequately detailed, observable, and pragmatic for dependable assessment at the farm level. However, together, they provide a focused set of indicators for examining farmers' adoption, but they do not comprehensively represent EPDM, which also includes cultural, biological, and botanical approaches. Therefore, the findings concern adoption of the four selected practices, and “full adoption” refers only to adoption of all four—not complete implementation of EPDM. Detailed descriptions of these EPDM practices are presented in Table 2.",
+      "textSha256": "7a76f36ef4e74b5b3e739114d1633d93aae9c1b46132a5cd20724dea6b7040a1",
+      "section": "Key Variable Measurement",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:7ac611411133a23af952b3a8edfcfbc18a0e628abfd13e010bfe8d1abc68c643",
+      "text": "Various theoretical frameworks have historically been employed to explain patterns of technology adoption across different contexts (Karbo et al. 2024). However, no single, definitive approach exists for studying adoption decisions. As a result, researchers have developed integrative frameworks that amalgamate features from different approaches (Kim et al. 2014; Soon et al. 2016). This study adopted a theoretical framework grounded in the diffusion of innovation theory (Rogers 1983) and credit constraint theory (Flavin 1981). The diffusion of innovation theory outlines how new technologies are adopted through stages—knowledge, persuasion, decision, implementation, and confirmation—based on individual characteristics, communication channels, and the broader social system. The variation in adoption is attributable to factors such as observability, relative advantage, compatibility, trialability, and complexity (Patnaik and Bakkar 2024). Within this framework, access to credit plays a critical role, directly and indirectly influencing several of these dimensions.",
+      "textSha256": "7ac611411133a23af952b3a8edfcfbc18a0e628abfd13e010bfe8d1abc68c643",
+      "section": "Theoretical Framework",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:7ea2b217440774fc485d31e3801578d9b2ff5d488187894e63413cf86df2115e",
+      "text": "In the study, vermicompost, sex pheromone traps, yellow sticky traps and light traps were selected as representative indicators, as the four practices together capture complementary dimensions of EPDM. These methods are well‐known and widely adopted by farmers in Bangladesh, as supported by previous research (Rahman et al. 2018; Rahman and Norton 2019). Among them, sex pheromone, yellow sticky, and light traps offer non‐chemical insect control. In contrast, vermicompost enriches the soil with essential nutrients and helps reduce soil‐borne diseases. Vermicompost is a proactive approach for soil health and crop resilience, whereas sex pheromone traps offer targeted behavioral observation and management of pests (Oyege and Bhaskar 2023; Kabir et al. 2024). Yellow sticky traps are for visual monitoring and passive control of small flying pests. Light traps are for physical monitoring and control of flying insects The methods are prevention, surveillance, early detection, behavioral modification and non‐chemical pest control. These are in line with the integrated pest management principle that a variety of compatible strategies should be combined to reduce reliance on chemical pesticid",
+      "textSha256": "7ea2b217440774fc485d31e3801578d9b2ff5d488187894e63413cf86df2115e",
+      "section": "Key Variable Measurement",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:7f570ae3ee1772e6f3e6fa6078ab4114bd519dbdaed176f5a8b146db53697fec",
+      "text": "Previous studies have also used this formula to determine the minimum sample size when the exact population is unknown (Rahman, Kazal, et al. 2023; Majumder et al. 2024). Based on the calculation, the minimum required sample size was 267. Accordingly, we surveyed 270 vegetable farmers, with 135 farmers selected from each district. Since no list of vegetable farmers is available for each union, our data collectors conducted a random walk through the unions to identify the respondents. A farmer's inclusion in the sample depends on whether he/she has cultivated vegetables, is a resident of the selected union, and is actively involved in farming decisions related to pest and disease management. We excluded farmers who stopped farming vegetables or were not involved in production decisions. Since each district comprised four selected unions, 34 vegetable farmers from each of the three unions and 33 from the remaining union were identified. Thus, a total of 135 respondents were selected from each district, making a total of 270 respondents.",
+      "textSha256": "7f570ae3ee1772e6f3e6fa6078ab4114bd519dbdaed176f5a8b146db53697fec",
+      "section": "Data Sources",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:808c9826b4fbcbaddb7e99d9539c18463c157d7675a4a3243967a0acfd6c7c59",
+      "text": " and policy support are essential to facilitate the transition from chemical‐dependent production systems. Descriptive statistics shown in Table 4 imply that the average amount of bank and NGO credit obtained by adopters of EPDM is notably more than that of non‐adopters, consistent with the results of prior research (Rayhan et al. 2023). Adopting new technology necessitates a higher initial investment, requiring farmers to secure credit to cover expenses. Furthermore, the descriptive statistics indicated that most adopters encountered various credit constraints, such as intricate paperwork, collateral requirements, and unauthorized fees or commissions imposed by the staff, which could impede the adoption of EPDM. The higher level of education of adopters indicates that academically educated farmers are more likely to adopt EPDM, which is consistent with the findings of several previous studies (Khonje et al. 2015; Paul et al. 2017; Ekemini‐Richard et al. 2020; Yokamo 2020). The percentage of farmers utilizing mobile phones is higher among those who have adopted these technologies than among those who have not. A study undertaken in India revealed mobile phone farmers were more like",
+      "textSha256": "808c9826b4fbcbaddb7e99d9539c18463c157d7675a4a3243967a0acfd6c7c59",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:87cce036ce9fcad06ae871f9ba5cba4f66a69da50ca17617426e236f38c0c47e",
+      "text": "Among the credit‐related variables, the amount of NGO credit (X4) positively and significantly affects EPDM adoption (Table 5). Marginal‐effect estimates suggest that the amount of NGO credit (X4) is positively and significantly associated with the adoption of EPDM. For example, an increase of one unit in the amount of credit from the NGO is associated with a reduction of 1% in the probability that the farmers are in the non‐adopters group and increases the probability of being in the full adopter group by 1.3% (Table 6). However, access to NGO credit was not statistically significant. Our empirical results show a significant difference between financial inclusion and credit sufficiency. This implies that access to NGO credit is not a sufficient condition to guarantee technology adoption if the credit size is inadequate. Microfinance provided by NGOs in smallholder settings tends to be small and very fungible, often diverted to household consumption needs or to plug cash shortfalls. However, when the credit volume exceeds a critical threshold, it loosens rigid capital constraints and enables farmers to allocate funds to production inputs like EPDM. This result emphasizes the import",
+      "textSha256": "87cce036ce9fcad06ae871f9ba5cba4f66a69da50ca17617426e236f38c0c47e",
+      "section": "Factors Affecting Adoption",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:8aa6ac0b976693af0fd040690f96efb08796bed54ac00628f85a91637205c632",
+      "text": "Following verbal explanation of the study's purpose and data collection procedures, all participants gave their verbal consent. Everyone who took part in the survey did so voluntarily. The interview was completely voluntary, and respondents could discontinue or decline at any point. The office of the Dean, Post‐graduate Studies and Department of Agricultural Finance and Management, Sher‐e‐Bangla Agricultural University, Dhaka, Bangladesh granted ethical approval for this study.",
+      "textSha256": "8aa6ac0b976693af0fd040690f96efb08796bed54ac00628f85a91637205c632",
+      "section": "Ethics Statement",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:8e52f7b90c5cf0ea4bb3fbb85a4c3d62b89600b5b94a9f8e937f222691c525a8",
+      "text": "Data was collected using a structured interview schedule. Three enumerators were recruited and underwent training before data collection. Each interview lasted approximately 30 to 35 minutes. The interview schedule captured data on farmers' socio‐demographic profiles, vegetable farming practices, and access to financial resources. The detailed interview schedule is provided in the Supporting Information as the Survey Questionnaire.",
+      "textSha256": "8e52f7b90c5cf0ea4bb3fbb85a4c3d62b89600b5b94a9f8e937f222691c525a8",
+      "section": "Data Sources",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:a0be205611c6cfffbaa3791f994a6515fd5ca6706f5219b16dcac631203a394b",
+      "text": "To determine whether an individual will adopt new technology (in this study EPDM), he/she will assess the expected benefits which are quantified in terms of utility, by comparing the new technology to existing practices. According to this framework, farmers adopt EPDM if the utility derived from adoption exceeds that of non‐adoption (Fischer and Qaim 2012). The utility gain from adoption, a latent variable, can be expressed as a function of several variables, including access to credit and socio‐demographic factors. The adoption of EPDM (z*) was therefore expressed as a function of explanatory variables (xi): (2) where z* is a latent variable that can be observed through zi = 1 (Adopt) and zi=0(do not adopt). βk is the vector of parameters to be estimated, Xki is a vector of independent variables.",
+      "textSha256": "a0be205611c6cfffbaa3791f994a6515fd5ca6706f5219b16dcac631203a394b",
+      "section": "Model Specification",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:a40b907b6cc1353483ed354a9810cf8a723568f3e4c33e42be981a980b16da84",
+      "text": "union‐level vegetable farmers was unavailable, the survey team held several meetings with local agricultural extension offices to estimate the total number of vegetable farmers in each selected union. These discussions revealed that the number of vegetable farmers was relatively consistent across unions. Therefore, the sample was distributed equally across all selected unions, resulting in an equal number of respondents from each district. To decide the minimum required sample size for the study, Cochran's formula was applied, expressed as: (1) n0=z2×pqe2 where 𝑛0 = Minimum sample size. z 2 = Selected critical value of desired level of confidence or risk. This study calculated the sample size at a 95% confidence interval. 𝑝 = Estimated proportion of an attribute that is present in the population or maximum variability of the population (we assume 50%), 𝑞 = 1 − 𝑝. 𝑒 = error margin.",
+      "textSha256": "a40b907b6cc1353483ed354a9810cf8a723568f3e4c33e42be981a980b16da84",
+      "section": "Data Sources",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:abc6fe1b8b2614490048df747ff739b1504fdade7b9da66b9a69e330cfbe7627",
+      "text": "Integrating these theories, the framework posits that credit access facilitates the diffusion and adoption of EPDM by (i) easing liquidity constraints, (ii) reducing risk, and (iii) improving access to information and training. Furthermore, farmer characteristics such as age, education, farm size, and income further influence these relationships. Thus, the theoretical foundation combines behavioral diffusion dynamics with economic constraints to explain variations in EPDM adoption among vegetable farmers.",
+      "textSha256": "abc6fe1b8b2614490048df747ff739b1504fdade7b9da66b9a69e330cfbe7627",
+      "section": "Theoretical Framework",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:b15d51a7bff8872200c9dfbee306fecc6d3a5bde9ca9472be16ddd69b4488611",
+      "text": "ntal organizations (NGOs) provide training and field demonstration campaigns (Haque et al. 2023), enhancing trialability and observability—key accelerators in the diffusion process.",
+      "textSha256": "b15d51a7bff8872200c9dfbee306fecc6d3a5bde9ca9472be16ddd69b4488611",
+      "section": "Theoretical Framework",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:b27a5b05e2638e2482d31d3190a700afb672d489cdd8ea3e4173939a6ceca741",
+      "text": "armful effects of these synthetic chemicals on human health and the environment can be mitigated using EPDM (Rahman and Majumder 2021). Techniques such as soil amendment, sex pheromone traps, the release of natural pest enemies, light traps, vermicompost application, and yellow sticky traps have been recommended as effective EPDM practices for vegetable production. Bangladesh's Department of Agricultural Extension has organized various initiatives, including training and field days, to promote these practices. To situate this study within the existing evidence, the following section critically reviews relevant studies, comparing their geographical contexts, analytical approaches, and major findings to identify research gaps in vegetable farmers' adoption of EPDM.",
+      "textSha256": "b27a5b05e2638e2482d31d3190a700afb672d489cdd8ea3e4173939a6ceca741",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:ba70ccdfeaee750aa96b4a16a1e8cf929b1e33927f72fe11dc07e66a3fdb5980",
+      "text": "significance of these findings, the study has several limitations. Due to data constraints, we did not evaluate the causal relationship between credit access and adoption, nor did we account for the interdependence among EPDM practices. These limitations offer valuable directions for future research. Additionally, the cost–benefit aspect of EPDM was not considered, though it may play a vital role in the adoption decision. Thus, a more comprehensive study incorporating economic evaluations could yield deeper policy insights.",
+      "textSha256": "ba70ccdfeaee750aa96b4a16a1e8cf929b1e33927f72fe11dc07e66a3fdb5980",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:c1545041bdb4662fcc9c98683887cade3e341ee91c488870e039a34f9a36908b",
+      "text": "The log‐likelihood function was estimated as: (3) L=∑j=1j∑yi=jlogΦμj−βiXi−Φμ1−βiXi where j represents the group category (0–2), μ is the threshold value, Φ is the cumulative standard function of a standard normal distribution. βi is the vector of parameters to be estimated and Xi is a vector of independent variables.",
+      "textSha256": "c1545041bdb4662fcc9c98683887cade3e341ee91c488870e039a34f9a36908b",
+      "section": "Model Specification",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:c1e95b78a9656571aaf9d7dbf0db07c9d546f0f2c0feec28f9888547fcde3af7",
+      "text": "Econometric analysis presented in Tables 5 and 6 revealed a positive and significant association between the amount of NGO credit and the adoption of EPDM. This might be because applying for credit from an NGO is simple, and farmers usually get the money they need in a matter of days. Prior research has also indicated that poor and non‐poor individuals encounter significant levels of financial exclusion in several developing nations and have substantial obstacles in obtaining formal bank credit (Fayyad and Al‐Sinnawi 2024). The demand for financial resources in agriculture is immediate. Farmers must act swiftly to implement protective measures in the event of a pest outbreak. Consequently, NGO credits are more desirable and favorably influence the decision to adopt EPDM. Globally, NGO credit is widely recognized as a vital approach to meet the credit requirements of rural households (Xiang et al. 2014; M. S. Islam 2024). Furthermoe, studies suggested that financial institutions adopt a proactive approach towards environmental issues and enable farms and stakeholders to invest in environmental management and relevant technology (Gupta 2015). Our study found no substantial influence ",
+      "textSha256": "c1e95b78a9656571aaf9d7dbf0db07c9d546f0f2c0feec28f9888547fcde3af7",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:c80a706c655b54d609cd8a739275945fc07ff9e53de4d4baafcc256c9ac52c1b",
+      "text": "Out of the total sample, 47% of vegetable farmers (127 farmers) were partial adopters of EPDM, while approximately 44% (118 farmers) did not adopt EPDM on their vegetable pots. Only around 9% of the farmers adopted all the selected EPDM practices (Figure 2). Regarding specific EPDM practices, the highest adoption rate was 46.6% for vermicomposting, followed by 39.6% for sex pheromone traps, while only 13.7% adopted light traps (Figure 3).",
+      "textSha256": "c80a706c655b54d609cd8a739275945fc07ff9e53de4d4baafcc256c9ac52c1b",
+      "section": "Adoption Status",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:cc6dcaa8df8b7940baab5a215f9ab9be2fdef7e24af9221c81eb7e08b8942730",
+      "text": "ance for micro finance institutions to shift from the expansion of nominal access to the ascertainment of appropriate credit sizes aligned with the actual capital needs. Beyond credit, other significant factors include farmers' knowledge, IPM club membership, and participation in EPDM training. Conversely, an increase in the number of working household members decreases the likelihood of EPDM adoption. Marginal effect analysis shows that an increase in farmers' knowledge reduces the probability of being in the non‐adopter category by 17.4% and enhances the probability of being in the full adopter category by 23.9%. Similarly, training in EPDM practices increases the likelihood of being in the full adopter category.",
+      "textSha256": "cc6dcaa8df8b7940baab5a215f9ab9be2fdef7e24af9221c81eb7e08b8942730",
+      "section": "Factors Affecting Adoption",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:cdfe82bfc961ec94994a0c623ee20a58f95f8d2b631ea022da03c9b4b49dcad5",
+      "text": "Table 5 presents the empirical findings on factors influencing the adoption of EPDM. The significant Wald χ 2 value and the non‐significant result from the link test (hat square) indicate a good model fit.",
+      "textSha256": "cdfe82bfc961ec94994a0c623ee20a58f95f8d2b631ea022da03c9b4b49dcad5",
+      "section": "Factors Affecting Adoption",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "text": "The authors declare no conflicts of interest.",
+      "textSha256": "d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "section": "Conflicts of Interest",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:da212cfb801628b32926eeb43cc64059f453e4abd8e174aa4e93aa8cd7d30a8f",
+      "text": "Studies have shown that training and extension contact substantially influence the adoption of EPDM (Rahman and Norton 2019; Omara et al. 2021; Rahman and Majumder 2021). Nevertheless, adopting EPDM remains significantly limited (Rahman and Majumder 2021; Kabir et al. 2024). Prior research has indicated that adopting agricultural technologies, alongside socio‐economic and other factors, requires improved financial accessibility (Musafiri et al. 2022). Without adequate financial resources, farmers often rely on traditional technologies, leading to inefficient resource use and environmental degradation. Previous studies suggest that access to credit significantly increases farmers' spending on chemical pesticides and sustainable pest management practices (Zhang et al. 2025). When farmers have sufficient access to credit, they are more likely to be motivated to implement EPDM. For example, access to microfinance has been shown to increase the adoption of environmentally friendly technologies among forest communities in India (Teki 2017). Rayhan et al. (2023) examined the effect of credit access on the adoption of rice production technologies in Bangladesh. Similarly, research in vario",
+      "textSha256": "da212cfb801628b32926eeb43cc64059f453e4abd8e174aa4e93aa8cd7d30a8f",
+      "section": "Literature Review",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:e1c4e12c64ca53e9b3787fb775142730705ed68e4d2628298527d23eae7a6bcf",
+      "text": "According to the descriptive statistics, approximately 88% of the full adopters have access to bank credit, compared to only 11% of non‐adopters (Table 4). On average, non‐adopters received significantly less credit from both banks and NGO credit than partial and full adopters. Overall, the amount of bank credit was higher than that of NGO credit. Among socio‐economic variables, farmers' average year of schooling was higher for full adopters than non‐adopters and partial adopters. On average, more full adopters (96%) use mobile phones to receive information about EPDM than non‐adopters (25%). The area of vegetable land was larger for non‐adopters than among partial and full adopters, suggesting that smaller‐scale farmers were more likely to adopt EPDM practices. Regarding membership in the IPM club, there was a significant difference between non‐adopters and full adopters.",
+      "textSha256": "e1c4e12c64ca53e9b3787fb775142730705ed68e4d2628298527d23eae7a6bcf",
+      "section": "Descriptive Statistics of Independent Variables",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:f7133836db963c684ea4724faf0e8dec0b08efda6272d1908c439590b4792fd5",
+      "text": "As a developing country, Bangladesh must eventually adopt EPDM to preserve biodiversity, protect ecosystems, and develop more productive and sustainable farming systems. However, the adoption of such technologies requires adequate capital. This study was therefore conducted to examine the influence of credit‐related factors on adopting EPDM. The findings indicate that NGO credit significantly influences farmers' decisions to adopt EPDM. To increase adoption rates, farmers must have easy access to credit. Expanding the outreach of NGO credit programs can strengthen their impact. Formal banks could revise their credit policy by introducing less documentation and an easy collateral policy. Policymakers should integrate credit support with mandatory training and awareness programs, ensuring financial services are linked to knowledge dissemination. Beyond credit, our findings highlight the importance of training, information access, and farmer knowledge in facilitating adoption. Extension services should prioritize practical demonstrations and information delivery, creating an enabling environment where access to credit and knowledge jointly drive sustainable EPDM adoption. Despite the ",
+      "textSha256": "f7133836db963c684ea4724faf0e8dec0b08efda6272d1908c439590b4792fd5",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:f7d88558ec10494cf073162a015f6352d1180617830288428d1eaa81a7c8c870",
+      "text": " adoption is based on an ordered probit model. The positive sign of the parameter estimates indicates that there is a positive influence on the likelihood of adoption, whereas a negative sign suggests a negative effect on adoption.",
+      "textSha256": "f7d88558ec10494cf073162a015f6352d1180617830288428d1eaa81a7c8c870",
+      "section": "Model Specification",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70265:f936afda497aba92bf9234487be0d2feeb56f618cf74d6a680d357d96c15330d",
+      "text": "Agriculture has significantly contributed to Bangladesh's sustainable and economically prosperous development (Quddus 2018). Over the past three decades, food production has increased markedly, despite a 1% annual decrease in land usage (Kabir et al. 2017). However, to enhance production, many farmers resort to excessively applying pesticides and chemical fertilizers (Rahman 2022). This imprudent use has led to numerous environmental and human health complications (Chakraborty et al. 2023; Damalas et al. 2024). Furthermore, the ecological integrity of land and water resources has been compromised due to high‐input production techniques that require large quantities of fertilizers, pesticides, and irrigation (Liu et al. 2020; Rahman and Majumder 2021; Xie et al. 2023). Nowadays, agricultural practices are shifting from traditional methods to environment‐friendly pest and disease management practices (EPDM), which are gaining popularity and becoming a global phenomenon (Kassam et al. 2015; Ayenew et al. 2020).",
+      "textSha256": "f936afda497aba92bf9234487be0d2feeb56f618cf74d6a680d357d96c15330d",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13849437",
+        "doi": "10.1002/pei3.70265",
+        "url": "https://doi.org/10.1002/pei3.70265",
+        "title": "Financial and Socio‐Economic Adoption Drivers of Environment‐Friendly Pest and Disease Management Practices in Vegetable Farming",
+        "authors": [
+          "Mst Shopna Akter",
+          "Md Sadique Rahman",
+          "Mosammod Mahamuda Parvin",
+          "Md Omar Faruk Bhuiyan",
+          "Shah Johir Rayhan",
+          "Zerina Haque"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9d64cfd265e07e323d9cca1dd488041dfac4a0f3a51e192257f891a29853d275",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849437&retmode=xml",
+        "retrievalSha256": "88b79929aee403685fcb43525c57921e8a89893e68f21281a243e2a4028226dd"
+      },
+      "conceptVector": {
+        "irrigation": 1,
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

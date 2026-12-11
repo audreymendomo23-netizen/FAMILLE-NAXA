@@ -1,0 +1,1332 @@
+{
+  "source": {
+    "pmcid": "PMC8568106",
+    "doi": "10.1371/journal.pone.0257736",
+    "url": "https://doi.org/10.1371/journal.pone.0257736",
+    "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+    "authors": [
+      "Zewdu Abro",
+      "Emily Kimathi",
+      "Hugo De Groote",
+      "Tadele Tefera",
+      "Subramanian Sevgan",
+      "Saliou Niassy",
+      "Menale Kassie"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+    "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0257736:031b436bd23a9020b7e0f374886f94875d55294b5fbd2d4196f83fc19b124caa",
+      "text": "Among the communities we surveyed, 71 villages are classified as wet upper mid-altitudes, 48 are in the highlands, 28 are in the dry mid-altitudes, two are found in the wet lower mid-altitudes, and one is in the dry lowlands. Over the study period, nearly 96% of the maize production in the country came from three major MMEs: the wet upper mid-altitudes (45%), the highlands (39%), and the dry mid-altitudes (12%). The remainder of the country’s maize production came from the wet lower mid-altitudes, wet lowlands, and dry lowlands, each contributing nearly 1% (Table 1).",
+      "textSha256": "031b436bd23a9020b7e0f374886f94875d55294b5fbd2d4196f83fc19b124caa",
+      "section": "Study areas",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:0b0d81848a1e6692adef1c24c9da5811fee4009534b90542ee065f1aac3daa00",
+      "text": "To measure FAW’s effects on maize production and achieve the secondary objectives, we combined agroecology-based community surveys using focus groups discussion (FGD) with nationally representative datasets collected by Ethiopia’s Central Statistical Agency (CSA). We covered 150 villages/communities and 1,100 farmers distributed across 30 districts of maize-growing agro-ecological zones. We also collected data from 180 agricultural development agents (DAs) and their supervisors in these communities to validate the results from the community survey data. The DAs live and work in the villages, have extensive knowledge of the farming system in the study communities, and conduct campaigns and scouting exercises, distribute insecticides and provide advisory services to farmers to manage FAW. Supervisors visit and provide technical support to DAs. We recorded yield and yield losses agreed by each member of the FGD, often after a hot debate. This can help to minimize recall bias and avoid too high or too low estimates. The datasets from the CSA’s Agricultural Sample Survey showed a good picture of maize production in Ethiopia. On average, the data covers 17,833 maize-growing farmers acros",
+      "textSha256": "0b0d81848a1e6692adef1c24c9da5811fee4009534b90542ee065f1aac3daa00",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:10f9dfa285af1200880124707c7fc0fd9a20767f649ced51fdae0d0a5df30fdf",
+      "text": "Self-report data, especially when collected over time, might be prone to recall bias. Although we cannot entirely rule out recall bias, we developed confidence in farmers’ yield and yield losses estimates for the following reasons: (1). we recorded yield and yield losses data agreed by each member of the FGD, often after a hot debate. This can help to minimize recall bias and avoid too high or too low estimates. This helps to minimize recall bias and avoid too high or too low estimates. A recent study [43] in Ethiopia also shows that difference in self-reported and objectively measured yield is not big. Even in some cases, farmer’s reported yield is better than yield objectively measured by W-walk and Transect methods [44]; (2) because of the community-level campaigns and intensive information exchange through extension and other local communication channels to control FAW, farmers provided attention to the pest, and its impact, which can help them provide reasonable estimates of yields and yield losses data; (3) Farmers cultivate maize on same plot year after year, and production variation across years is limited-implying recalling recent years’ data might not be difficult; and (4",
+      "textSha256": "10f9dfa285af1200880124707c7fc0fd9a20767f649ced51fdae0d0a5df30fdf",
+      "section": "Data sources and collection",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:11104fab34df9ea0f712a4a21ade6791a5029709e384fd2aa9c35db82f8c4050",
+      "text": "To understand farmers’ FAW awareness and knowledge levels, we asked each FGD participant two questions: (1) Are you aware of FAW? and (2) Can you identify FAW from these pictures? (Fig 2). Awareness implies that the farmers have heard about FAW through fellow farmers and development agents, but they may not experience the pest in their fields. Knowledge is much more than awareness, and farmers must identify or know FAW from the pictures, and we asked question (2) if the farmers said yes to question (1). The questionnaire had an introductory statement to obtain verbal consent from respondents and agricultural experts. We have also got approval from icipe’s science committee.",
+      "textSha256": "11104fab34df9ea0f712a4a21ade6791a5029709e384fd2aa9c35db82f8c4050",
+      "section": "Data sources and collection",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:126dded3f82c5378d70a070bd7739afa07d972460f8fb4b05211fc413fcfbc98",
+      "text": "This sub-section reports the total maize production losses computed using Eq (1), presented by agro-ecological zones (Table 7) and administrative regions (Table A4 in S3 File). For 2017, we estimated Ethiopia lost 0.18 million tonnes of maize to FAW (Table 7). The production loss increased from 0.22 million tonnes in 2018 to 0.25 million tonnes in 2019. The increase in loss over time could be attributable to changes in the proportion of farmers affected (Table 5), the percentage yield losses (Table 6), the number of maize farmers (Table A2 in S3 File), and maize land size (Table A3 in S3 File). The highest production losses are in the wet upper mid-altitude, highland, and dry mid-altitude agro-ecological zones. The production losses are small compared to the first estimates by Day and colleagues [12,26]. For 2017, our estimate was 7% of the 2.74 million tonnes of maize production loss in Ethiopia, estimated by Day and colleagues [26]. Similarly, our estimated losses were 13% of the 1.67 million tonnes of maize loss in 2018 estimated by Rwomushana and colleagues [12].",
+      "textSha256": "126dded3f82c5378d70a070bd7739afa07d972460f8fb4b05211fc413fcfbc98",
+      "section": "Production losses: Economic and food security implications",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:12a8742488c1794a134e467ceb234e5ba1f663e8e22cb29ee67b6c20ce81a1c2",
+      "text": "s the country. We developed a simple arithmetic formula to quantify maize production losses at the national level. Using secondary data obtained from the Ministry of Agriculture (Ethiopia), we applied the environmental impact quotient (EIQ) approach to quantify adverse health risks and the environmental effects of insecticides used to manage FAW [32,33].",
+      "textSha256": "12a8742488c1794a134e467ceb234e5ba1f663e8e22cb29ee67b6c20ce81a1c2",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:1c6633cf2c67ab3a4a3de8f7d08bf69da6731f155be134f4d80cb0ad05fcd013",
+      "text": "Although the economic and food security costs are high at the national level, the food security impact does not seem to be high at the household level-the per capita maize production loss is 60 kg per year (0.22 million tonnes divided by 3.7 million affected framers). A study in southern Ethiopia finds no significant effect of FAW on per capita maize consumption at the household level [10]. However, if the pest persists, it can have food security and poverty implication at the household level by reducing marketed surplus and income [10].",
+      "textSha256": "1c6633cf2c67ab3a4a3de8f7d08bf69da6731f155be134f4d80cb0ad05fcd013",
+      "section": "Production losses: Economic and food security implications",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:22c27a7c5b8cb1f2de8f6d09628cd3e39c261cd02ff2194f94332dfea2859f61",
+      "text": "Invasion by FAW has significantly increased insecticide use in most invaded regions [10,17]. The majority of studies have focused on the efficacy of insecticide for the management of FAW in the invaded regions [29,30], but the increased use of insecticides for FAW control is affecting the health of farmers. For instance, farmers have reported sickness in Ghana and Zambia after applying insecticides recommended for controlling FAW [12]. However, no systematic study has been conducted so far to document the health and environmental effects of insecticides.",
+      "textSha256": "22c27a7c5b8cb1f2de8f6d09628cd3e39c261cd02ff2194f94332dfea2859f61",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:33b671df881e96c988583e826354af63048676e2abba5b7712a1404e93e99be7",
+      "text": "We used data from three sources: first, we used primary community survey data collected using FGD and expert opinion data collected through individual interview. These datasets collected between June and July 2020 from 150 communities. On average, seven farmers participated per FGD, making 1,100 (10% women) farmers in total. The expert opinion survey involved 180 agricultural experts, of whom 150 were development agents (DAs) who worked closely with the farmers, and 30 were DAs supervisors who worked in the districts’ agriculture offices. These experts have direct knowledge and expertise on agricultural production and districts and villages’ farming systems. They coordinated FAW awareness campaigns and management, conduct scouting exercises, and distributed insecticides. The DAs are also responsible for reporting production and related data to the district agricultural office, including areas affected by FAW and the numbers of farmers affected in their respective command areas. We used a structured questionnaire covering various topics, including farmers’ awareness and knowledge of FAW, the percentage of farmers affected by FAW, control strategies, attainable yield, actual yield, a",
+      "textSha256": "33b671df881e96c988583e826354af63048676e2abba5b7712a1404e93e99be7",
+      "section": "Data sources and collection",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:3d9d0564014aa308e5628336634c6fd22cf4300a4525d3812b88dffc3def5e58",
+      "text": "nd yield losses due to FAW. We collected data on the percentage of farmers affected by FAW in their respective villages and the yield losses due to FAW in the 2017, 2018, and 2019 production seasons.",
+      "textSha256": "3d9d0564014aa308e5628336634c6fd22cf4300a4525d3812b88dffc3def5e58",
+      "section": "Data sources and collection",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:3e7488d6cdece2077ff2f6707677a12ea497bf01d9ab767015305308a5b33e17",
+      "text": "We estimated that, on average, FAW causes an annual loss of 36% in maize production (Table 6), despite the use of control measures. This estimate was close to the agricultural experts’ estimate of 32% (Table A1 in S3 File). The map in Fig 5 shows the distribution of the yield losses by agro-ecology. In the wet mid-altitudes and highland agro-ecological zones, losses were close to the country’s average of 36%. However, yield losses in the dry lowlands were higher than the country’s average. This was perhaps because of the limited support farmers had received for FAW control in this zone (Table 4), the resulting limited use of control strategies (Fig 3), and the absence of hosts other than maize. The variability in yield loss could be due to several factors, including farming practices, natural enemies’ availability, and climatic factors [18]. Several studies have established the role of climatic factors in FAW incidence. The combined effect of natural enemies, including predators and parasitoids, could be up to 60% effective in controlling FAW if these natural enemies were conserved [29,58]. Heavy downpours can reduce FAW by washing away neonates and affecting the flight capability ",
+      "textSha256": "3e7488d6cdece2077ff2f6707677a12ea497bf01d9ab767015305308a5b33e17",
+      "section": "Maize yield losses due to FAW",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:4a7ef5642ffe8b5a5d81aa317bd48b5d0ab6217a320ef4ab230c75c42b2b5ecc",
+      "text": "We calculated the total production loss (PLi) due to FAW using Eq (1) as follows: PLi=∑ikAi×[(Ya-Y)×Li]×(Nhi×Fai) (1) where the index i represents agro-ecological zones; k denotes the number of agro-ecological zones; Ai is the average land size (ha) devoted to maize in that zone; Ya is the attainable yield without production stresses, including FAW (tonnes/ha); and Y is the actual yield in the presence of FAW and other production stresses (tonnes/ha). Li is the proportion of the average yield losses attributed to FAW (%); Nh is the number of maize-growing households; and Fai is the proportion of farmers affected by FAW. We obtained the values for Ya, Y, Li and Fai from the community survey data, while the values of Ai and Nhi were from the CSA datasets (Table 2).",
+      "textSha256": "4a7ef5642ffe8b5a5d81aa317bd48b5d0ab6217a320ef4ab230c75c42b2b5ecc",
+      "section": "Measuring maize production losses",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:4cf7fe141cd635d441e0c9a5cfa48c00831f1fa6c856e3bc1540b7f819067fee",
+      "text": "Maize is a staple food for more than 300 million Africans [1,2]. Despite the importance of maize, its production is constrained by several biotic and abiotic factors that contribute to sub-Saharan ‘Africa’s (SSA) pervasive food insecurity. For a long time, stemborers and Striga weed were the main maize pests in SSA, a combination known to cause complete maize production failure [3]. The recent invasion (since 2016) of maize by fall armyworm (FAW), Spodoptera frugiperda, hereafter referred to as FAW, has exacerbated the already fragile food systems and food security in the region [4–8]. Farm-level estimates in some SSA countries showed that FAW causes maize production losses of between 11% and 67% [6,9–14].",
+      "textSha256": "4cf7fe141cd635d441e0c9a5cfa48c00831f1fa6c856e3bc1540b7f819067fee",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:529486a46ef5b89256deb7efcf0654cce895d34d18053416866a6363fb41454e",
+      "text": "Since FAW first occurrence in West Africa in 2016, it has spread quickly throughout SSA, including Ethiopia [12,26]. In Ethiopia, FAW is a threat to over 9 million maize-growing farm households. It was first observed in 2017 [34] and is currently one of the most destructive maize pests in the country. Maize is an economically important and strategic food security crop covering 20% of cultivated land and accounting for 30% of cereal production [35]. It provides the largest share of calories (22%) for most Ethiopians [36]. It is also the most productive cereal crop in the country, with an average yield of 4 tonnes/ha [35].",
+      "textSha256": "529486a46ef5b89256deb7efcf0654cce895d34d18053416866a6363fb41454e",
+      "section": "Context and responses to FAW occurrence in Ethiopia",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:55bb1fdd6b59429055fb7a1c7e2b9b9071a0033b1bdb266c92f4537a6e12afec",
+      "text": "Maize yield loss is the difference between attainable yield without FAW and actual yield in FAW presence [6]. However, FAW is not the only cause of yield loss. Several other factors contribute to yield loss, including abiotic factors (e.g., drought and soil fertility) and other biotic factors (e.g., diseases, stemborers, and locusts). Results may be biased if farmers are asked directly to estimate yield loss due to FAW alone without considering the potential yield loss attributable to other production constraints. To mitigate this problem, we first asked farmers to compute the actual maize yield in the community in the presence of all production constraints, including FAW. Second, we asked them to estimate the attainable yield in the absence of production constraints. Third, we asked farmers to quantify FAW’s contribution and other production constraints to the yield gap, the difference between the attainable and actual yields.",
+      "textSha256": "55bb1fdd6b59429055fb7a1c7e2b9b9071a0033b1bdb266c92f4537a6e12afec",
+      "section": "Measuring maize production losses",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "drought": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:5b2df62405c5236d72d83de64a85d9d3eb85fab059e409c2fd3922b1cc3ea949",
+      "text": "The impact of the pest may depend on the type of support the community receives to manage the pest. We asked the FGD participants to assess if the community they belonged to had received external support (e.g., training and funding) for controlling FAW. We also asked whether the support had increased, decreased, or remained the same. The support included training in FAW management, provision of credit, free insecticides, and spraying equipment. Farmers receive support from the regional and federal governments, Agricultural Research Systems, and development organizations. More than half of the communities (61%) had not received any support (Table 4). For 6% of the communities, support had remained the same, suggesting that farmers had received continuous support since the first occurrence of FAW in their respective communities. About 21% of the communities reported that external support for FAW control had increased. On the other hand, 11% of the studied communities reported that they had received external support, but it had decreased over time. The absence or low level of support may have contributed to higher production losses.",
+      "textSha256": "5b2df62405c5236d72d83de64a85d9d3eb85fab059e409c2fd3922b1cc3ea949",
+      "section": "External support for FAW control",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:5d9f17c273f776e5d742436162e8f42c2581faf2149f59f58ab470e7904bf321",
+      "text": "or consumers and producers. However, repeated exposure to small doses of insecticides can lead to long-term effects in humans. This calls for judicious and appropriate use of synthetic insecticides to successfully manage FAW and sustain the increased productivity of maize in Ethiopia and elsewhere in Africa. Previous reports show that Ethiopia is home to many natural enemies of FAW [68]. The adverse impacts of these insecticides on non-target and beneficial organisms and the environment might also explain pest incidence variations and yield losses because of the negative impact of insecticides on biological control agents. Our results suggest the importance of control strategies that effectively suppress the pest without compromising the natural environment. These may include biopesticides [69], predators, parasitoids, and pathogens [68,70], and push-pull strategies [18,71].",
+      "textSha256": "5d9f17c273f776e5d742436162e8f42c2581faf2149f59f58ab470e7904bf321",
+      "section": "Human and environmental effects of insecticides used for FAW control",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:5fb094b09fa2bf1b257afd01706e1d56b77c37d2768a8973b960ca5cb21d145c",
+      "text": "We report three key results. First, 97% and 88% of the farmers interviewed were aware of and correctly identified FAW, respectively. Knowledge of farmer’s awareness of FAW is vital to estimating its effects accurately. Second, FAW has a considerable socioeconomic impact in Ethiopia that varies by agro-ecology. From 2017 to 2019, the country lost 0.67 million tonnes of maize production, worth US$ 200 million (0.08% of the Gross Domestic Product). This lost maize could have met the maize consumption requirement of 4 million food-insecure households. Third, FAW has a negative spillover effect on biodiversity and the human population. In the short term, the application of insecticides to control FAW has greater potential toxic effects on the environment than on humans. It also aggravates food insecurity by killing beneficial insects and contaminating other essential natural resources in the long term.",
+      "textSha256": "5fb094b09fa2bf1b257afd01706e1d56b77c37d2768a8973b960ca5cb21d145c",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:663b8de3d01352eb2627ea52586817b665be68db55adba794f79efff0d7d7a0c",
+      "text": "Infestation by invasive transboundary pests such as FAW also causes additional costs due to insecticide use and labor to control the pest [10,15–17]. The application of insecticides is the primary FAW control strategy in SSA countries [18]. This inevitably has impacts beyond abating maize production losses; insecticide pollution can adversely affect the environment, biodiversity, and health of the producers and consumers [12,19–22]. Furthermore, FAW invasions can affect trade, income, and food consumption due to reductions in maize supply. FAW invasions can also increase health expenditure arising from exposure to insecticides and affect the performance of businesses along the maize value chain, such as maize input suppliers and contributors to the livestock feed sector [23–25]. Unless effective control strategies are implemented, the pest will continue to cause massive destruction to maize and affect the livelihoods of millions of people in SSA. Implementing such control strategies requires updates on the current impact of FAW on the economy, food security, and health (human and environmental).",
+      "textSha256": "663b8de3d01352eb2627ea52586817b665be68db55adba794f79efff0d7d7a0c",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:6b55ff3d1103059506fac71c78484057867c587657cb49b68f2ad8510d0e36c5",
+      "text": ") the data were collected after well-trained enumerators and supervisors carefully explained until the FGD participants understand the questions.",
+      "textSha256": "6b55ff3d1103059506fac71c78484057867c587657cb49b68f2ad8510d0e36c5",
+      "section": "Data sources and collection",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:6f04e5926d94cc23472478fca65397232da8e096d63a4ad969741cff63026c75",
+      "text": "To measure the effect of FAW, we combined the community survey data with the CSA data, from which we obtained the total maize area and the number of maize-growing farmers in the country CSA datasets. We identified the agro-ecological zones for each survey community by overlaying their coordinates with the global maize mega-environments’ shapefile. Because we did not have access to the farmers’ coordinates in the CSA survey, we used the centroids of the CSA’s survey areas to identify the key MMEs. Finally, we used region, zone, district, and MMEs as unique identifiers to combine the two datasets.",
+      "textSha256": "6f04e5926d94cc23472478fca65397232da8e096d63a4ad969741cff63026c75",
+      "section": "Data sources and collection",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:707aebe92056e47f1dc9f17c24f36ff004910622c82cb23153d3df00cc41057e",
+      "text": "Despite FAW’s economic importance, there are limited studies on its impact on production, the cost of control, including insecticides, and the unintended negative consequences of insecticide use on human and environmental health. Using survey data from Ghana and Zambia, Day, Rwomushana and colleagues extrapolated production losses due to FAW for twelve SSA countries [12,26]. Country-specific studies are crucial because the effects of FAW vary across and within countries due to differences in agro-ecology, farming practices, and farm and farmer characteristics. De Groote and colleagues showed that losses caused by FAW vary by agro-ecological zones [6]. Many of the existing studies did not capture the large degree of agro-ecological and socioeconomic heterogeneity of smallholder farmers in SSA because the studies rely on limited geographical areas [9,10,13,27]. Many of these studies also use data collected at the early stages of FAW invasion. The real impacts of FAW infestation may take time to become evident as the infestation varies from season to season. The arrival of FAW has changed the dynamics of existing farming system constraints to maize production, leading to a new status ",
+      "textSha256": "707aebe92056e47f1dc9f17c24f36ff004910622c82cb23153d3df00cc41057e",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:743d9881aa5fa4db3b2d3b5a2dca807625c635cdaed055d34d4a05b8a1dee5ba",
+      "text": "To measure the potential risks to human health and the environment caused by insecticides used to control FAW, we used the environmental impact quotient (EIQ) [32,33]. For the empirical application of this method in the agriculture sector, see [21,48,53]. Although the EIQ uses arbitrary weights to measure the effects of the insecticides, it has been used in other studies as there is no readily available alternative to EIQ at present [21,48,54,55]. In any event, it is vital to consider the health and environmental effects [21]. We calculate the EIQ for each active insecticides ingredient as follows: EIQ=CDT×5+DT×P+C×S+P2×SY+L+[F×R+D×S+P2×3+Z×P×3+B×P×5]}/3 (2) where C is chronic toxicity; DT is dermal toxicity; SY is systemicity; F is fish toxicity; L is leaching potential; R is surface loss potential; D is bird toxicity; S is soil residues half-life; Z is bee toxicity; B is beneficial arthropod toxicity; P is plant surface residues half-life. The first, the second, and the third part of the Eq (2) within the square brackets are the producer, consumer, and environmental effects of the pesticides, respectively. We used the EIQ Field Use [33]. We obtain the EIQ Field Use by multiplying",
+      "textSha256": "743d9881aa5fa4db3b2d3b5a2dca807625c635cdaed055d34d4a05b8a1dee5ba",
+      "section": "Measuring the impacts of insecticides on environmental and human health",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:7d021cf67e657e245f23fa28de1c12c5992cc4a58e6065a795dae890cf6b0e72",
+      "text": "Overall, our findings present a cautionary note about the impacts of FAW. Lack of appropriate control measures against FAW combined with other production constraints can lead to high economic losses to society and monetary expenditures associated with managing this pest. Although the food security cost is not high at the household level (60 kg per year per affected farmer), the economic and biodiversity losses are high at the national level. For example, from 2017 and 2019, the country lost US$ 204 million worth of income due to maize production losses and insecticides purchases. However, if the pest persists, it can cause food security and poverty problems in the long run by reducing marketed surplus and income [10].",
+      "textSha256": "7d021cf67e657e245f23fa28de1c12c5992cc4a58e6065a795dae890cf6b0e72",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:84f5194f819b4e3d3e8d40cb746d472c1f737f25e8c7d07288d421415d1d66db",
+      "text": "Four insecticides were used in Ethiopia to reduce the impact of the pest (Table 8). According to the World Health Organization (WHO), malathion is slightly hazardous while the other chemicals are moderately hazardous [64]. All these insecticides have a high toxicity impact on the environment (e.g., by killing beneficial insects). Malathion, diazinon, and dimethoate carry considerable risk for the environment [51], as shown by the high EIQ values (Table 8). Synthetic insecticides are important management options for FAW control, but repeated application increases the accumulation of insecticides in the environment and raises major concern, as demonstrated by the high EIQ values. Furthermore, resistance to major classes of synthetic insecticides in the native regions of this pest is another problem. The efficacy of a synthetic insecticide-based management strategy is not guaranteed, as FAW has developed resistance to many active ingredients from different classes of insecticides [8,65–67]. This suggests an urgent need for resistance management as a vital component of integrated pest management. The risk impact on human health is relatively low, given the relatively low value of EIQ f",
+      "textSha256": "84f5194f819b4e3d3e8d40cb746d472c1f737f25e8c7d07288d421415d1d66db",
+      "section": "Human and environmental effects of insecticides used for FAW control",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:a7a73b1bb3bd4c60e3cd7c966079410ce5f9077f01820dab22dab9511bc285c3",
+      "text": "This study covers the major maize-producing districts and agro-ecological zones of Ethiopia. We used the sampling frame prepared by the Sustainable Intensification of Maize-Legume Cropping Systems in Eastern and Southern Africa (SIMLESA) project of the International Wheat and Maize Improvement Center (CIMMYT) [38]. The SIMLESA survey was designed to represent the key maize-producing agro-ecological zones of Ethiopia. It covered 225 maize-producing villages in 39 districts in Amhara, Benishangul Gumuz, Oromia, Southern Nations and Nationalities (SNNP), and the Tigray Regional States. In our study, we cover 30 districts and 150 villages. We dropped seven districts in the Oromia Regional State due to security reasons and excluded the Benishangul Gumuz and the Tigray Regional States for logistical reasons. The three remaining Regional States (Amhara, Oromia, and SNNPR) jointly produce more than 86% of the country’s maize, as reported in Table 1 [35].",
+      "textSha256": "a7a73b1bb3bd4c60e3cd7c966079410ce5f9077f01820dab22dab9511bc285c3",
+      "section": "Study areas",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:ac3998d473ddc1139b234694a0e1bb38dab6371b72ba0cbb9945d79ca7fb423a",
+      "text": "The sudden invasion of FAW has forced the government of Ethiopia and stakeholders to use insecticides as an emergency measure in FAW-affected maize fields. Over the study period, the Ministry of Agriculture of Ethiopia (MOA), through the Regional and District Bureaus of Agriculture, distributed 457,427 liters of insecticides, sprayed on 1.5 million ha of maize [37]. The direct cost of insecticides to the government was about US$ 4 million [37]. This does not include the insecticides that farmers purchased themselves through other means or the costs of surveillance and management, on which no data are available. While insecticides were used to reduce losses due to FAW, they have unintended consequences on human and environmental health [12,26].",
+      "textSha256": "ac3998d473ddc1139b234694a0e1bb38dab6371b72ba0cbb9945d79ca7fb423a",
+      "section": "Context and responses to FAW occurrence in Ethiopia",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:ad7c58ddfea3e204b7b2938b86749e59e36d09689c018ceef4a93fdeb6c51721",
+      "text": " the EIQ value with the active ingredient of the pesticides used and its application rate [32]. From Eq (2), the average of the producer, consumer, and environmental effects provide the EIQ. The environmental effects of insecticides include the threat to birds, bees, and other beneficial insects. It may also contaminate groundwater and soil due to the potential leaching of the insecticides [46]. Low EIQ values indicate the negative impacts of insecticides are low and vice versa. EIQ relies on published toxicology and environmental fate data [32,33].",
+      "textSha256": "ad7c58ddfea3e204b7b2938b86749e59e36d09689c018ceef4a93fdeb6c51721",
+      "section": "Measuring the impacts of insecticides on environmental and human health",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:b831c79bfda248af8761b7ad9e3bd8857217d8b9f1274fe821096a77be942270",
+      "text": "A key implication of these findings is that developing and promoting affordable, accessible, ecologically friendly control strategies must be facilitated to control the pest sustainably and effectively. Our analysis has the following caveats. First, we did not capture the total management costs, such as insecticides and labor costs, in controlling the pest. Second, although we indicate the toxicity of insecticides for the environment and human health, the insecticides application’s health, and environmental costs (monetary costs to the society) are not factored into the analysis. Third, we cannot entirely rule out recall bias, although we recorded the yield and yield losses data agreed by each member of the FGD that can help minimize recall bias and avoid too high or too low estimates. We recommend future studies to (1) consider both the direct and total indirect costs of the pest to reflect its overall cost, and (2) introduce effective, healthy, and environmentally friendly management strategies for FAW control and conduct comprehensive agroecological zone-specific evaluations of their effectiveness.",
+      "textSha256": "b831c79bfda248af8761b7ad9e3bd8857217d8b9f1274fe821096a77be942270",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:c4d07e4ff46acc2d4b930a4005442e246cdae9469208661454d1ebbadcc53fa2",
+      "text": "While insecticides were used to boost crop productivity, they have unintended consequences on human and environmental health. The use of insecticides poses a risk to human health, water quality, food safety, aquatic species, and beneficial insects [21,45–51]. The objective of measuring the health and environmental impacts of insecticides used to control FAW was to account for the indirect cost of the pest, regardless of who used the insecticides and their impact on individual farmers. In developing countries, insecticides spraying is often conducted manually, without adequate measures to prevent negative effects on human health and the environment [12,52].",
+      "textSha256": "c4d07e4ff46acc2d4b930a4005442e246cdae9469208661454d1ebbadcc53fa2",
+      "section": "Measuring the impacts of insecticides on environmental and human health",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:d16fc373b8d8deba1e450e03b564fbc2ff17dfe38ae9069de3e02d7426a79d55",
+      "text": "The second dataset comes from the agricultural sample survey datasets for 2017, 2018, and 2019 main seasons. These datasets are nationally representative household survey data collected by Ethiopia’s Central Statistical Agency [35]. The agency obtained verbal consent from respondents. The third datasets consist of insecticide data collected by the authors from the Ministry of Agriculture [37].",
+      "textSha256": "d16fc373b8d8deba1e450e03b564fbc2ff17dfe38ae9069de3e02d7426a79d55",
+      "section": "Data sources and collection",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:d1cedffbae47450ec5a2380885f1a0847800768d69210e8a85a1c524737e1133",
+      "text": "In this paper, we present evidence on the economic and health cost of FAW. Particularly, we estimated the pest’s effect on maize production, food security, and the effects of insecticide use on public and environmental health. The evidence will help prioritize investment in FAW management strategies that simultaneously reduce losses and maintain ecological balance. As secondary objectives, we endeavor to understand farmers’ current FAW control measures, effectiveness, and support that communities receive in combating the pest. Since the accuracy of production loss estimates depends on farmers’ knowledge of the pest [31], we examined farmers’ awareness and knowledge about FAW.",
+      "textSha256": "d1cedffbae47450ec5a2380885f1a0847800768d69210e8a85a1c524737e1133",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:d31da78780bd138202d04b08c8f34b07694835aa28fe651a44153c8f3266d286",
+      "text": "ed that intercropping was more effective than monocropping in controlling FAW and stemborers [57].",
+      "textSha256": "d31da78780bd138202d04b08c8f34b07694835aa28fe651a44153c8f3266d286",
+      "section": "FAW control strategies used by farmers",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:d41aef9d70bb59fd33ecc0ac72f2490aac1b8039445547081a8addf95966e306",
+      "text": "We found that 97% of the FGD participants were aware of FAW. Moreover, 88% of the farmers in the FGDs correctly identified FAW (Table 3), slightly more than those in Kenya (82%) [6]. Fewer farmers in the wet upper mid-altitude and highland MMEs correctly identified FAW than farmers in other agro-ecological zones. These two agro-ecological zones contribute more than 80% of the country’s maize production, suggesting that the extension system may need additional capacity-building activities for farmers.",
+      "textSha256": "d41aef9d70bb59fd33ecc0ac72f2490aac1b8039445547081a8addf95966e306",
+      "section": "FAW awareness and knowledge of farmers",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:d439353f7e5954e7beda5d6b74ac0e291e542831f23958c0340faae154420f01",
+      "text": "It seems the effectiveness of FAW control strategies varied by agro-ecology (Fig 3). Farmers in the wet lower mid-latitude and dry lowland agro-ecological zones named a few control methods. We asked farmers to score their effectiveness on a scale from zero (none) to ten (maximum). Insecticides received an average score of six (Fig 3 Panel A). The effectiveness of chemicals remained the highest (Fig 3, Panels B-F). Cultural (e.g., rotation and fallow) and biological (e.g., caring for the striped earwig species during field management) pest control techniques received a score of five. The effectiveness of botanical extracts (e.g., neem-based products) and mechanical control (e.g., killing larvae of the pest) received below-average scores. The FGD participants gave a low effectiveness score (two) for agro-ecological approaches (e.g., cropping systems such as intercropping), which were promoted to control FAW in Ethiopia and elsewhere [2,7,18,56]. This result is in line with a study in southern Ethiopia that found that intercropping (maize-legume) had little impact on controlling maize production losses due to FAW in southern Ethiopia [10]. However, an experimental study in Uganda show",
+      "textSha256": "d439353f7e5954e7beda5d6b74ac0e291e542831f23958c0340faae154420f01",
+      "section": "FAW control strategies used by farmers",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:d5e7f3a20d0fa2abe812fd2cd6f6c7080748f9496ddd8acddb5f3b16bd31d541",
+      "text": "Although farmers and government incur management costs, we focused on production losses (PLi) because we did not have full management cost data. However, as discussed in the next section, we report the insecticides costs and measure the impacts of insecticides spraying on human health and the environment.",
+      "textSha256": "d5e7f3a20d0fa2abe812fd2cd6f6c7080748f9496ddd8acddb5f3b16bd31d541",
+      "section": "Measuring maize production losses",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:d7159da9231139842ff4fa4f6369201d6bb6491626e50c894aa75b10dd247eb2",
+      "text": "The study villages and their corresponding agro-ecological zones are represented in Fig 1. The agroecological zone classifications are from the CIMMYT’s maize mega-environments (MMEs). An MME is a homogenous production environment with similar agro-climatic conditions defined using rainfall and temperature [39,40]. Rainfall and temperature are key parameters that affect maize production and the biology and spread of FAW [41,42].",
+      "textSha256": "d7159da9231139842ff4fa4f6369201d6bb6491626e50c894aa75b10dd247eb2",
+      "section": "Study areas",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:da00ac45d590645ed6b492b5b08bb31f6149b6c7fab6c691e729cf6dd937b539",
+      "text": "The map in Fig 4 shows the distribution of the affected farmers by agro-ecology. The FGD results indicated that FAW affected 40% of maize farmers (Table 5), while the expert opinion interviews estimated that 51% of the farmers were affected (Table A1 in S3 File). In the wet lower mid-altitudes containing 3% of all maize farmers (Table A2 in S3 File), farmers were the most affected (59%). In the dry lowlands, where 4% of maize farmers are located, FAW affected 17% of farmers. For the other agro-ecological zones, the proportion of farmers affected by FAW was close to the country’s average at 40%. The total number of farmers affected by FAW over the study period was 3.7 million per annum.",
+      "textSha256": "da00ac45d590645ed6b492b5b08bb31f6149b6c7fab6c691e729cf6dd937b539",
+      "section": "Farmers affected by fall armyworm",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:def894bb20ebb4accd916773fc1cc07f4dd1d20226fc1c8a3c7c888d7d822613",
+      "text": "of adult moths. Soil health in terms of soil moisture and fertility enhance plant vigor, which, in turn, protects crops against heavy damage [59,60]. The yield loss estimates are lower than those reported in Kenya [6]. However, this comparison should be interpreted with caution as yield losses depend on several factors (agro-ecology, farm management, years of data collection, estimation approach, etc.).",
+      "textSha256": "def894bb20ebb4accd916773fc1cc07f4dd1d20226fc1c8a3c7c888d7d822613",
+      "section": "Maize yield losses due to FAW",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:ea2a794f4337c27190d3751d672967a36bbcd434a3a3ba78519e16811623b2de",
+      "text": "Data on production losses are crucial for informed management of pests and evaluating the effectiveness of pest control measures. In this paper, we present the first comprehensive estimate of the impact of FAW on maize production, food security, and health in Ethiopia, contributing to the few existing studies in SSA. We used primary community survey data combined with a nationally representative agricultural household survey to achieve our objectives.",
+      "textSha256": "ea2a794f4337c27190d3751d672967a36bbcd434a3a3ba78519e16811623b2de",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:f2148561a070ac4e93afc92bf1b3492bbee8798ab32af2ef5721b748759ddaac",
+      "text": "The pest caused significant economic and food losses at the country level. About 0.67 million tonnes of maize were lost, equivalent to 2.54% of the maize production (25.96 million tonnes) over the study period. This generates US$ 200 million (0.08% of the country’s GDP) economic loss. These results vary by agro-ecology, which is vital for prioritizing investment. At the country’s current 152 kg per capita consumption of maize, the maize lost to FAW could have met the maize consumption requirement of over 4 million food-insecure people. In the long run, together with other co-existing production constraints, FAW can put the livelihoods of many poor people at risk and may reverse the gains already made in productivity and poverty reduction that the country has achieved over the last three decades. Apart from the direct economic and food security losses, controlling FAW using pesticides contributes to environmental damage, threatening sustainable food production.",
+      "textSha256": "f2148561a070ac4e93afc92bf1b3492bbee8798ab32af2ef5721b748759ddaac",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0257736:f8461f2098e12172e4f6b854111c961cd4fa18d2ad686ba8dee56e752c9dfb86",
+      "text": "Over the study period, the total production loss was 0.67 million tonnes of maize, generating an economic loss of US$ 200 million to the Ethiopian economy (Table 7). The economic loss is equivalent to 0.08% of the country’s Gross Domestic Product (US$ 262 billion) from 2017 to 2019 [61]. Alternatively, the losses were equivalent to 3% of the total foreign direct investment (US$ 7,327 million) in 2017 and 2018 alone [4]. Using the 152 kg per capita consumption of maize in Ethiopia [62], the quantity of maize lost could have met the per capita maize consumption of over 50% (4.3 million) of the country’s chronically food-insecure (8.5 million people) [63].",
+      "textSha256": "f8461f2098e12172e4f6b854111c961cd4fa18d2ad686ba8dee56e752c9dfb86",
+      "section": "Production losses: Economic and food security implications",
+      "source": {
+        "pmcid": "PMC8568106",
+        "doi": "10.1371/journal.pone.0257736",
+        "url": "https://doi.org/10.1371/journal.pone.0257736",
+        "title": "Socioeconomic and health impacts of fall armyworm in Ethiopia",
+        "authors": [
+          "Zewdu Abro",
+          "Emily Kimathi",
+          "Hugo De Groote",
+          "Tadele Tefera",
+          "Subramanian Sevgan",
+          "Saliou Niassy",
+          "Menale Kassie"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "77868a1e736ad00421ff9e700808f596c084764eb1ae9ada0817eee8a57a7b71",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8568106&retmode=xml",
+        "retrievalSha256": "2719d4b1d391e2ba537588feccd8bc49461f96d0df84fcddb929083cdc58b91e"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

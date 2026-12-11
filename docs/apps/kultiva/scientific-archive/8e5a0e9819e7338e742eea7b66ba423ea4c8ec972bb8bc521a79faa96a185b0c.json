@@ -1,0 +1,1143 @@
+{
+  "source": {
+    "pmcid": "PMC6160137",
+    "doi": "10.1371/journal.pone.0204570",
+    "url": "https://doi.org/10.1371/journal.pone.0204570",
+    "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+    "authors": [
+      "Yang Li",
+      "Juanqi Li",
+      "Lihong Gao",
+      "Yongqiang Tian"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+    "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0204570:019f934bb9e582a3cb9ef45c0c974a5715458565b526458030f65a1ea3553831",
+      "text": "In addition to excessive fertilization, excessive irrigation is another common agricultural practice needed to be concerned in solar greenhouse vegetable production systems [10]. Compared with open-field crops, solar greenhouse vegetable crops often require more irrigation water input [13,14]. It seems reasonable to increase irrigation amount in solar greenhouse vegetable production because there is no precipitation in solar greenhouse and because plant transpiration rate is generally higher in greenhouse than in open field. However, since excessive fertilization can easily result in soil secondary salinization, which often un-benefits crop growth, excessive irrigation is commonly applied by farmers to reduce nutrient accumulation in top soils. Because of the lack of subsurface drainage water in greenhouse, excessive irrigation, combined with excessive fertilization, may easily lead to serious nutrient leaching and then groundwater contamination [15,16].",
+      "textSha256": "019f934bb9e582a3cb9ef45c0c974a5715458565b526458030f65a1ea3553831",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:0354525433d03ec1ba0d2078a0e7a2701c16ff46d7834ef637c2dc4c0c1765a2",
+      "text": "Most previous researches mainly concentrated their attention upon the P loss that was induced by erosion and surface run-off, because the P loss through leaching was generally thought to be insignificant [44]. Recently, however, an increasing number of studies have found that there were significant quantities of P in drainage waters collected from the crop production systems. For instance, Fortune [45] investigated four UK field sites and found the annually cumulative loss of P in drainage waters ranged from 0.03–5 kg P ha-1 during the years 2001–2002. This result was basically consistent with the TDP loss in our experiment. Compared to the N and P loss, less attention has been paid to the K loss in previous studies. Generally, K can be leached in sandy soil with low clay by rainfall and irrigation water [45]. Alfaro [46] reported that under 480 mm rainfall over a 7-month period, the K loss due to leaching ranged from 1–39 kg ha-1. In this study, however, the cumulative loss of total K exceeded 50 kg ha-1 over a 3-month period under conventional irrigation treatments in the WS season. It seems that the K loss due to leaching could easily occur in an excessively fertilized soil.",
+      "textSha256": "0354525433d03ec1ba0d2078a0e7a2701c16ff46d7834ef637c2dc4c0c1765a2",
+      "section": "Cumulative leaching of water and mineral elements",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:05a634d3db4a9c61f035bb40aa221a4b02f20a6c1201fdee9eb3be436f97b140",
+      "text": "Cucumber is a worldwide cultivated crop and China accounts for about 77% of the global production [23], it is also one of the major solar greenhouse vegetables in China. Both excessive fertilization and excessive irrigation are common agricultural practices in solar greenhouse cucumber production, causing imbalanced soil nutrients, increased nutrient leaching loss, and decreased nutrient and water use efficiencies. Thus, not only to alleviate environmental problems caused by excessive fertilization, but also to guarantee the crop production, farmers should be encouraged to reduce not only fertilizer use, but also irrigation water input. However, since most related researches focused on excessive fertilization [1,6], the importance of reducing irrigation water inputs has been ignored, at least partly. The preferential flow was the prerequisite for the leaching process, therefore, we hypothesize that irrigation has more influence than fertilization on nutrient leaching and leaching water quality in excessively fertilized soils, and that optimal irrigation is more efficient than optimal fertilization in reducing nutrient leaching in excessively fertilized soils. To test this hypothesi",
+      "textSha256": "05a634d3db4a9c61f035bb40aa221a4b02f20a6c1201fdee9eb3be436f97b140",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:0d831aa7f2eee4df40a0cd32c57d0417129de25c43ff574a82f42c3d1118ab1e",
+      "text": "The experimental period comprised two growth cycles including the autumn-winter (AW) (from September 29 to January 20) and winter-spring (WS) (from March 1 to May 28) seasons. Cucumber seedlings (Cucumis sativus L. cv. Zhongnong No. 3) with two leaves were transplanted into soils by hand, with double rows of 90-cm row spacing and 30-cm plant spacing on the seedbed. Before transplanting, chicken manure (15 t ha-1; total N, total P, and total K contents were 33.5 g kg−1, 13.1 g kg−1 and 2.83 g kg−1, respectively) were incorporated into topsoils as basal fertilizer for two cropping seasons, and then were ploughed and harrowed.",
+      "textSha256": "0d831aa7f2eee4df40a0cd32c57d0417129de25c43ff574a82f42c3d1118ab1e",
+      "section": "Site description and experimental design",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:17d4529be9f0e5f3b47686157b0a61a1ae48c9fc0b288a3e10d437d72b45a0c8",
+      "text": "t-zone (0–20 cm) was less under optimal fertilization conditions than under conventional fertilization conditions (Fig 2C and 2D). This phenomenon is important because it is essential to maintain a relative stable nutrient supply in cucumber root-zone [10]. However, conventional interval fertigation is still common in intensive vegetable production systems in China. Consequently, the nutrient concentration in soils may exceed plant requirement on the first day after fertigation, and then gradually decrease to reach deficit levels before next fertigation event [36]. Interestingly, optimal irrigation generally increased soil mineral N in the 0–20 cm layer under the same fertilization conditions (compare IoNc versus IcNc, and compare IoNo versus IcNo) at most sampling times within an irrigation cycle, especially under the conventional fertilization (Fig 2C and 2D). This could be due to that the water leaching loss was higher under conventional irrigation conditions than under optimal irrigation conditions (Fig 3), resulting in a relatively higher N leaching to the groundwater under conventional irrigation conditions. Indeed, mineral N and nitrate in particular, is hardly retained in s",
+      "textSha256": "17d4529be9f0e5f3b47686157b0a61a1ae48c9fc0b288a3e10d437d72b45a0c8",
+      "section": "Soil water content, mineral N, available P and available K",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:1d0c4c22ecf351076f2fd0372f35a9a9b952d113aa2c3b38418e8d810e7f070e",
+      "text": "The pH of leaching water was significantly influenced by irrigation in the AW season (Table 4). However, the effect of irrigation was strongly influenced by fertilization (PI×N < 0.001) (Table 4). Thus, it was hard to find a general trend in the pH of leaching water among irrigation treatments in the AW season (Fig 4A). Despite this, a significantly higher pH in leaching water was found under the IoNo treatment as compared to other three treatments on day 30 after transplanting. Similar to the pH, the EC of leaching water was also significantly influenced by irrigation in the AW season, and by the interaction of irrigation and fertilization in the WS season (Table 4). However, only on days 30 and 51 after transplanting, the EC of leaching water was significantly higher under the IcNc treatment than other three treatments (Fig 4B), indicating that the combination of excessive irrigation and excessive fertilization markedly enhanced nutrients and/or salt-related elements leaching. In summary, irrigation had more influence than fertilization on nutrient leaching loss. These results could also be verified in the Gardenia jasminoides cultivation system [42].",
+      "textSha256": "1d0c4c22ecf351076f2fd0372f35a9a9b952d113aa2c3b38418e8d810e7f070e",
+      "section": "The pH, EC and mineral elements in leaching water",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:1fe524ed290b2026ccb89e9dfea0fffcde50780f098ffd5a533e933bdcfffc2e",
+      "text": "Soil mineral N in the 0–40 cm layer was significantly influenced by both irrigation and fertilization, and the influence of fertilization was more significant than that of irrigation (FN>FI, PN<PI; Table 2). This could be easily explained by the higher N input under the IcNc and IoNc treatments as compared to the IcNo and IoNo treatments (Table 1). In general, soil mineral N in the main cucumber root-zone (0–20 cm) [10] was higher under conventional fertilization treatments (IcNc and IoNc) than under optimal fertilization treatments (IcNo and IoNo), especially in the WS season (Fig 2C and 2D). A possible reason is that the soil temperature was overally higher in the WS season than in the AW season [10, 34], resulting in relatively higher soil organic N mineralization and mineral N level in soils in the WS season [35]. Moreover, N requirement by plants was generally higher in the WS season than in the AW season. As a result, relatively higher N input under conventional N fertilization might exceed the N requirement of plants, leading to a relatively higher mineral N in soils in the WS season. We noted that within an irrigation cycle, the fluctuation of soil mineral N in the main roo",
+      "textSha256": "1fe524ed290b2026ccb89e9dfea0fffcde50780f098ffd5a533e933bdcfffc2e",
+      "section": "Soil water content, mineral N, available P and available K",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:2ab49d221a4a5abacf1b0b22cc81ae2d1400649edf1588ba6eb32f3ce91a8091",
+      "text": "China’s population accounts for approximately 19% of the world’s population. However, China’s arable land accounts for only about 7% of the cultivated land in the world. To produce adequate food, since the early 1980s, Chinese agriculture has intensified greatly on a limited land area with large inputs of fertilizers, and has finally obtained relatively high crop yields on limited land [1]. Solar greenhouse is a common vegetable cultivation facility in China. Since solar greenhouse uses solar energy as the sole source of light and heat for vegetable production, it has developed rapidly in China [2], encompassing 4.0 million ha in 2015 [3]. Unfortunately, to obtain high crop yields, Chinese farmers often apply excessive fertilizers and irrigation water during crop production. For instance, in some greenhouse vegetable cultivation regions in China, annual irrigation rate was as high as 1000 mm, and fertilizer N apparent recovery efficiency was only 18–33% of applied N taken up by the vegetables. [4]. Consequently, redundant water and fertilizers can cause serious environmental problems, such as greenhouse gas emission, soil degradation, freshwater contamination, and natural resource ",
+      "textSha256": "2ab49d221a4a5abacf1b0b22cc81ae2d1400649edf1588ba6eb32f3ce91a8091",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:2d57d3ac2b21cc61a1813fcf062b2938a5901857dfd64538112e910aeccecd01",
+      "text": "To evaluate the migration of soil water and nutrients under different fertigation treatments, soil samples from five cores per subplot were collected five times within a single fertigation cycle during the middle fruit harvest period when daily fruit production was very high in each cropping season. For the WS season, soil were samples on May 8, May 10, May 12, May 14, and May 16. For the AW season, the corresponding sampling times were December 28, December 30, January 2, January 6, and January 10. Soils samples were taken at 0–20, 20–40, 40–60, 60–80 and 80–100 cm depths. Soil samples of each plot at each depth were mixed thoroughly and then passed through a 2-mm sieve. Soil water content was measured drying 20 g fresh soil at 105 °C to constant weight. Soil nitrate and ammonium were extracted using 0.01 M CaCl2 solution, and the extracts were analyzed by using a continuous flowing analyzer (TRAACS2000, USA) [28]. Soil available P was analyzed as the method described by Olsen et al. (1954) [29]. Soil available K were extracted using 1mM NH4OAc, and the extracts were analyzed by using a flame photometry (Flame Photometer 410, UK).",
+      "textSha256": "2d57d3ac2b21cc61a1813fcf062b2938a5901857dfd64538112e910aeccecd01",
+      "section": "Soil properties",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:343d0f894a11992e2a68f15332713cdd2ec946cc12854261ce1992c0d8d5a787",
+      "text": "s, in this study we conducted a solar greenhouse field experiment to investigate the effects of conventional fertilization and irrigation, and optimal fertilization and irrigation on soil water and nutrients, leaching water quality, plant growth, cucumber yield, irrigation water use efficiency (IWUE) and partial factor productivity of applied nitrogen (PFPN). To our knowledge, little information is available regarding leaching water quality including N, P, K, Ca, Mg, Na, Fe, Cu, and Zn in Chinese intensive greenhouse vegetable production systems. The aims of this study were to examine (1) whether nutrient leaching caused by excessive fertilization can be reduced by optimal irrigation, (2) how leaching water quality and plant growth may be affected by conventional excessive and/or optimal fertilization and irrigation, and (3) quantify the amount of nutrient elements in leaching water under both excessive (conventional) and optimal (recommended) irrigation and fertilization conditions.",
+      "textSha256": "343d0f894a11992e2a68f15332713cdd2ec946cc12854261ce1992c0d8d5a787",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:34b57af9987ef171623027774231121afd9ac6d25dd01d51126fc9f9aef3e9c5",
+      "text": "In addition, for all tested elements, strongly positive relationships were found between the leachate volume and cumulative leached amount, and these relationships were obviously influenced by irrigation (compare IoNc versus IcNc, compare IoNo versus IcNo) but not fertilization (compare IoNo versus IoNc, compare IcNo versus IcNc; Fig 7). These results further demonstrated the importance1 of irrigation management in intensive vegetable production system.",
+      "textSha256": "34b57af9987ef171623027774231121afd9ac6d25dd01d51126fc9f9aef3e9c5",
+      "section": "Cumulative leaching of water and mineral elements",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:3896fbeac8b3cab8183cb2ec47ebf5ea19bf80f1d40c3f9a4a76d9c7557bc364",
+      "text": "Based on general knowledge, under the same irrigation, excessive fertilization should have higher nutrient leaching and more influence on leaching water quality than optimal fertilization. In our intensive greenhouse vegetable production systems, however, we surprisingly found that under the same irrigation condition, generally no influence of fertilization on total nutrient leaching and leaching water quality was found (Figs 6 and 7). Moreover, under the same fertilization condition, excessive irrigation strongly increased nutrient leaching and influenced leaching water quality. This means irrigation must be paid more attention during fertilization management in Chinese intensive greenhouse vegetable production systems.",
+      "textSha256": "3896fbeac8b3cab8183cb2ec47ebf5ea19bf80f1d40c3f9a4a76d9c7557bc364",
+      "section": "Cumulative leaching of water and mineral elements",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:3bfe89c593ee0862e9d5a360fd87f732c5ce5561aed937702dcf8d423f4890bd",
+      "text": "Fertilization and irrigation were managed (Table 1) to create treatments as follows:",
+      "textSha256": "3bfe89c593ee0862e9d5a360fd87f732c5ce5561aed937702dcf8d423f4890bd",
+      "section": "Site description and experimental design",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:3e8fcc0e70c502375ef9562bdf5ad5a51bf756f5d1c4ac519c5788138febbc3c",
+      "text": "Excessively fertilized vegetable soils generally had high nutrient leaching. Optimal irrigation was more efficient than optimal fertilization in reducing nutrient leaching in excessively fertilized soils. In addition, irrigation had more influence than fertilization on leaching water quality in excessively fertilized soils. In general, fertilization merely influenced concentrations of nitrate (NO3-), phosphorus (P) and potassium (K), but did not affect most leaching water characteristics. In contrast, irrigation influenced pH, EC and concentrations of P, K, Ca, Mg, Na and Cu. Cumulative leached amounts of NO3-, P, K, Ca, Mg, Na, Fe, Cu and Zn were significantly decreased by optimal irrigation as compared to conventional irrigation under same fertilization conditions, but not by optimal fertilization as compared to conventional fertilization under same irrigation conditions.",
+      "textSha256": "3e8fcc0e70c502375ef9562bdf5ad5a51bf756f5d1c4ac519c5788138febbc3c",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:4bd0c12d9891537e38bac6418cbc26a648e143ccdd59f5e6432e7207d48d3831",
+      "text": "Soil available P and K were not influenced by both irrigation and fertilization in most tested soil layers (Table 2). One reason is that P and K inputs from fertilizers were equal for all treatments (Table 1). Another reason is probably due to that compared to nitrate N, P and K were more easily retained in soils and relatively hard to lose from soils through leaching [9,37]. Consequently, no marked difference in both soil available P and K was found among treatments (Fig 2E–2H). However, soil available P and K were strongly influenced by cropping season (Table 2). In general, the contents of available P and K were higher in the WS season than in the AS season (Fig 2E–2H). A possible explanation is that microbial activity is more vigorous in the WS season due to the relatively higher soil temperature [10,27], resulting relatively higher organic matter mineralization and available P and K in soils in the WS season [38,39].",
+      "textSha256": "4bd0c12d9891537e38bac6418cbc26a648e143ccdd59f5e6432e7207d48d3831",
+      "section": "Soil water content, mineral N, available P and available K",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:52bc6d9d20b3a6a15ea170193a21aacf3e79686a4c1c6b0e2fe8e2e8d8345243",
+      "text": "Leachate volume differed during the various collection periods due to plant transpiration and soil evaporation [17]. In our experiment, under the same irrigation rate, the leachate volume was less in the WS than in the AW season. This is probably due to the fact that the higher average temperature in the WS season led to relatively higher plant transpiration and soil evaporation. Furthermore, solution volume transferred by leaching was positively correlated with the amount of irrigation but not fertilization (Table 3), the optimal irrigation significantly decreased the water leaching loss at most sampling times (Fig 3). In this study, no significant effect of fertilizer rate on leachate volume was found. Similarly, Fare et al. [40] found that the fertilizer treatment had no effect on leachate volume collected from the soil growing Ilex crenata. Bayer [41] showed that the leachate volume of L. camara ‘Sunny Side Up’ increased with increasing irrigation duration, regardless of fertilizer rate. As mentioned above, the leaching process of soil water was generally occurred in a few hours after irrigation. Once soil water content exceeded the field capacity (29%) of soils (Fig 2), the ex",
+      "textSha256": "52bc6d9d20b3a6a15ea170193a21aacf3e79686a4c1c6b0e2fe8e2e8d8345243",
+      "section": "Leaching volume",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:57b8d40f47c8249e376d81f2ff37151b1a6df3536a7c807405ebd32d8705e3f5",
+      "text": "The nitrate concentration in leaching water was significantly influenced by fertilization in both AW and WS seasons (Table 4). In particular, the lowest nitrate concentration was found under the IoNo treatment on days 4, 16 and 30 after transplanting in the AW season and under the IcNo treatment on days 31, 42, 54, 70 and 78 after transplanting in the WS season, respectively (Fig 4C). Since both the IoNo and IcNo treatments received optimal N inputs, optimal fertilization might be efficient in decreasing the nitrate concentration in leaching water. The benefits of optimal N fertilization have been previously proven in the vegetable productive system [10,43]. However, we noted it was hard to find general trends in the nitrate concentration of leaching water among irrigation and fertilization treatments (Fig 4C). This is probably due to that nitrate leaching from soils can be influenced by several factors, such as plant absorption, microbial mineralization and immobilization, soil temperature and nutrient-holing capacity [9,28].",
+      "textSha256": "57b8d40f47c8249e376d81f2ff37151b1a6df3536a7c807405ebd32d8705e3f5",
+      "section": "The pH, EC and mineral elements in leaching water",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:66a3b6980c9e3553a5690f0141547b0c46288041ff428f9702310c39baae653d",
+      "text": "Leaching of N and P from agricultural soils, due to the excessive manure and synthetic fertilizer use, has been shown to contribute to the increased NO3- concentrations and eutrophication of groundwater [17]. In addition to N and P, other nutrients, such as K, Ca, Mg, Na, Fe, Cu and Zn, may also be leached into groundwater under excessive irrigation conditions. To date, however, little information is available regarding the leaching loss of other nutrients (e.g. K, Ca, Mg, Na, Fe, Cu and Zn) under excessive fertilization conditions in solar greenhouses.",
+      "textSha256": "66a3b6980c9e3553a5690f0141547b0c46288041ff428f9702310c39baae653d",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:6ad88a94f2f5b4917cb9ea9629b61c8d0c310bae73f1559c0611b1c86afd73d6",
+      "text": "Optimal irrigation and fertilization have been widely used to reduce water and fertilizer inputs without affecting crop yields [8] and to minimize water and nutrient losses due to leaching, evaporation and volatilization [21]. Optimal fertilization is a technique used to enhance fertilizer use efficiency according to the actual nutrient requirement of the plants, through applying appropriate rate and time of fertilization, fertilizer formulation, and the application method of fertilizer. With respect to optimal irrigation, it is a technique used to manage water supply for crops based on the actual water requirement of the plants, soil evapotranspiration and soil water content [8,22]. Traditionally, however, farmers often apply fertilizers and water based on experience or advice from other farmers without considering the actual nutrient and water requirement of the plants. As a result, under traditional fertilization and irrigation, the amounts of fertilizer and water are too high for crop to efficiently use.",
+      "textSha256": "6ad88a94f2f5b4917cb9ea9629b61c8d0c310bae73f1559c0611b1c86afd73d6",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:6b89ca66a6c69b4ec8f6dbf8508b25677bbd6ac18ad6c5c851eb98ffe18fdc92",
+      "text": "Generally, effects of irrigation and fertilization on most mineral elements in shoots and roots were not significant (Table 5). However, total N in roots was significantly influenced by irrigation, and total P in roots was significantly influenced by both irrigation and fertilization. Specifically, only total P in the root was significantly higher under the IoNc treatment than under the IcNo treatment (Table 6), suggesting the slight influence of conventional irrigation and fertilization on nutrient absorption by plants. With respect to micronutrients in plant tissues, there was no significant influence by irrigation and fertilization. The microelement plays a very important role in plant growth at both the physiological and molecular levels, however, plants could maintain a relatively stable microelement content unless under severe growth conditions [49].",
+      "textSha256": "6b89ca66a6c69b4ec8f6dbf8508b25677bbd6ac18ad6c5c851eb98ffe18fdc92",
+      "section": "Nutrient elements in shoots and roots",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:6cb890daf3ba1665f4045459f93fddd87e6f370194cfb50e23a47739bacfaab5",
+      "text": "To our knowledge, the leaching loss of P, K, Ca, Mg, Fe, Cu and Zn was generally ignored in previous studies regarding N fertilization. Optimal irrigation also significantly decreased cumulative leached amounts of TDP, TDK, TDCa, TDMg and TDNa in both AW and WS seasons, and TDFe, TDCu and TDZn in the WS season (compare IoNo and IoNc versus IcNo and IcNc; Fig 5C–5J), respectively, further demonstrating the important role played by irrigation in reducing the potential environmental risk caused by leaching. As mentioned above, water is essential for the nutrient leaching process. More importantly, since these nutrients were not leached under optimal irrigation, nutrients remain in the soil and could be used by the plant. Interestingly, under optimal irrigation, conventional N fertilization significantly increased the cumulative leached amount of TDP in both AW and WS seasons (compare IoNc versus IoNo; Fig 5C). One possible reason is that higher nitrate might increase soil microbial mineralization, thereby increasing mineral P in soils and enhancing P leaching [47, 48]",
+      "textSha256": "6cb890daf3ba1665f4045459f93fddd87e6f370194cfb50e23a47739bacfaab5",
+      "section": "Cumulative leaching of water and mineral elements",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:6efc5aac177924e3ebc8a544efa092b6d515d63cf370f8d046664b72f0b1f502",
+      "text": "In addition to water and fertilizer management, soil physical conditions can also influence soil properties, nutrient leaching and crop yields. For instance, a previous study [18] reported that the amount of irrigation water and soil texture could interactively affect soil evapotranspiration, crop yield and crop water productivity in a cotton-wheat rotation system. The same study found that, with reducing irrigation water from 300 to 75 mm, the cotton yield was decreased by 17.7%, 58.2% and 74.0% in silt loam, sandy loam and loamy sand soils, respectively. This indicates that soils with different physical properties have different response to similar irrigation management. In addition to irrigation, fertilization may also show different effects on plant growth and crop yields under different soil physical conditions. For example, in an experiment related to maize production, urea application resulted in higher soil N availability and maize yields at clayey than at sandy soil types [19]. Moreover, nutrient leaching can also be influenced by soil types. Generally, nitrate concentration in upper groundwater is obvious lower in clay than in sandy soils [20]. Therefore, effects of soil ",
+      "textSha256": "6efc5aac177924e3ebc8a544efa092b6d515d63cf370f8d046664b72f0b1f502",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:75c2e84b9b12d6f43e7caf1df8d6585152822ec6544d880606781b8106bb436c",
+      "text": "types on water and fertilizer use efficiency should be considered to optimize the irrigation and fertilization.",
+      "textSha256": "75c2e84b9b12d6f43e7caf1df8d6585152822ec6544d880606781b8106bb436c",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:7d4b027b85d53708f2d4b8c61be4b67eef05e86cbff9d1acb72f4ba2a77ca3d9",
+      "text": "The experiment was conducted in a solar greenhouse, covered with polyethylene film (ground area 70 m × 6 m) without supplementary lighting and heating, in Shunyi district, Beijing, China, from 2013 to 2014. The surface soil in the greenhouse (0–40 cm layer) had a pH (1:2.5 soil/water; w/v) of 6.83, an electrical conductivity (EC) (1:5 soil/water w/v) of 0.38 mS cm-1, a field capacity of 29% and a bulk density of 1.36 g cm-3, and contained 18.6 g kg-1 organic matter, 1.27 g kg-1 total nitrogen, 166.6 mg kg-1 mineral N, 193.48 mg kg-1 available phosphorus (P) and 357.8 mg kg-1 available potassium (K).",
+      "textSha256": "7d4b027b85d53708f2d4b8c61be4b67eef05e86cbff9d1acb72f4ba2a77ca3d9",
+      "section": "Site description and experimental design",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:9e8db312bd613c02720af61f8d70edd122a05934b748f4882dfa7b515b8ce34d",
+      "text": "The experiment was a randomized block design with four replications and the size of each replicate plot was 3.6 m × 5.6 m. Each replicate plot had three cultivation furrows and was separated from the adjacent plots by plastic films buried at a depth of 100 cm. For each season, irrigation rates under optimal and conventional treatments were 225 and 450 m³ ha-1 in the AW season, and were 300 and 450 m³ ha-1 in the WS season, respectively. The chemical compound fertilizer used in this study was a water-soluble fertilizer called Shengdanshu (N-P-K = 19%-8%-27%). In the conventional fertilization treatments, extra N was provided in the form of urea (46% N). All chemical fertilizers were dissolved and applied through the irrigation water.",
+      "textSha256": "9e8db312bd613c02720af61f8d70edd122a05934b748f4882dfa7b515b8ce34d",
+      "section": "Site description and experimental design",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:a53fe3877384a1ac930750378332d8e99909d62e2e39f0c2f1a0c2744fece15e",
+      "text": "Commercial yield was measured for whole cucumber growth cycles in each plot and translated into commercial yield weight per hectare. The ratio of yield to water supply was referred to as irrigation water use efficiency (IWUE, kg m-³): IWUE=Y/W(4) Where Y and W represent the commercial yield (kg ha-1) and the amount of water (m³) applied to the cucumber during the growing cycle, respectively. The ratio of yield to N supply is referred to as partial factor productivity of applied N (PFPN, kg kg-1): PFPN=Y/F(5) Where F is the amount of fertilizer N (kg ha-1) applied to the cucumber during the growing cycle.",
+      "textSha256": "a53fe3877384a1ac930750378332d8e99909d62e2e39f0c2f1a0c2744fece15e",
+      "section": "Cucumber fruit yield, irrigation water use efficiency and partial factor productivity of applied nitrogen",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "irrigation": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:aa5d7d1e973c1a398f1c48da2c2c085f7d453938633838b4c92a802176e24b71",
+      "text": "Overally, the total leached amounts of most tested elements were significantly influenced by irrigation but not fertilization (Table 3). Only TDP and TDFe were significantly influenced by fertilization in the AW season. In addition, the interaction of irrigation and fertilization significantly influenced NO3-, TDCa, TDMg and TDZn in the AW season. In specific, the total leached amount was decreased by optimal irrigation but not optimal fertilization (Fig 6).",
+      "textSha256": "aa5d7d1e973c1a398f1c48da2c2c085f7d453938633838b4c92a802176e24b71",
+      "section": "Cumulative leaching of water and mineral elements",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:af6906fba3b17461381a9cbefa051ad5a3415ea98effc88012963f35875bbf9d",
+      "text": "The spatial and temporal distribution of water and mineral ions is heterogeneous in soil. Plant growth is generally influenced not only by nutrient concentrations, but also by the spatiotemporal variation of water and nutrients [31,32]. In our experiment, within an irrigation cycle, for all treatments soil water content increased rapidly and then decreased gradually to relatively stable levels in the AW season, and sustainedly decreased in the WS season (Fig 2A and 2B). Both irrigation and fertilization treatments did not statistically influence soil water content in all tested soil layers (Table 2). For the optimal irrigation treatments, the soil water content reached the 95% upper limitation of field capacity that we set. It seems unreasonable since the irrigation amount was obviously higher for the optimal treatments as compared to the conventional treatments (Table 1). However, the volume of leachate occurred in the first 24h was accounted for 94.5% of the total volume of leachate in a simulation experiment [33], hence, this phenomenon could be easily explained because the leaching process of soil water was generally occurred in a few hours after irrigation and for all treatmen",
+      "textSha256": "af6906fba3b17461381a9cbefa051ad5a3415ea98effc88012963f35875bbf9d",
+      "section": "Soil water content, mineral N, available P and available K",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:bd996c5a4da17815a5c7c74e68ff81dc771c961a0f922f7286310b2b82a3a679",
+      "text": "Due to the similar nutrient and water levels in the root-zone soils in, there were no significant difference among treatments for both plant biomass and cucumber fruit yield in same cropping season (Fig 8A and 8B). However, because the WS season had a higher average temperature (23.3 °C) compared to the AW season (13.4 °C), all treatments showed higher plant biomass and fruit yield in the WS season than in the AW season. However, the IWUE was significantly increased by optimal irrigation (compare IoNo versus IcNo, compare IoNo versus IcNc; Fig 8C), while the PFPN was significantly increased by optimal fertilization (compare IoNo versus IoNc, compare IcNo versus IcNc; Fig 8D). In particular, the IoNo treatment increased PFPN by 87.3% in the AW season, and IWUE, PFPN by 40.7% and 249% in the WS season, respectively, when compared to the IcNc. This finding strongly suggests that the most effective strategy to reduce nutrients is to encourage farmers applying the appropriate amount of water and fertilizer, especially for the water. In addition, the application time and method of fertigation need to be considered and researched in future studies.",
+      "textSha256": "bd996c5a4da17815a5c7c74e68ff81dc771c961a0f922f7286310b2b82a3a679",
+      "section": "Plant biomass, fruit yields, IWUE and PFPN",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "irrigation": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:ca868999a5b567ff94b4c9d480e5036f3ab938c4440c0cbd8fc49eb2710d0b23",
+      "text": "ts soil water content after once irrigation exceeded the field capacity (29%; Fig 2) in all tested soil layers in both cropping seasons.",
+      "textSha256": "ca868999a5b567ff94b4c9d480e5036f3ab938c4440c0cbd8fc49eb2710d0b23",
+      "section": "Soil water content, mineral N, available P and available K",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:ccc3aaa281175f759c966a80d10e4d1c4a4d0133f05472cc6e611641c136d301",
+      "text": "cessive water would leach from soils into groundwater (Fig 3). Unsurprisingly, no effect of fertilization on solution volume transferred by leaching was found (Fig 3). It has been demonstrated that increased application of organic fertilizer (manure) could decrease the amount of leachate [37], due to the enhanced water-holding capacity by organic fertilizer. Organic fertilizer application can enhance soil water holding capacity by improving not only physical properties, but also the biological characteristics of soils. In this study, increased application of inorganic fertilizer probably did not influence soil water-holding capacity (Fig 2A and 2B).",
+      "textSha256": "ccc3aaa281175f759c966a80d10e4d1c4a4d0133f05472cc6e611641c136d301",
+      "section": "Leaching volume",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:d2f5e001ec47cf88976c776e88c5b419558b512b8bca3ec8b8f4192e219d52de",
+      "text": "Data were subjected to analysis of variance (ANOVA) carried out by SPSS 19.0. Soil properties and plant parameters were analyzed by three-way ANOVA with the factors irrigation (I), N fertilization (N), cropping season (CS), the I×N, I×CS, N×CS, and I×N×CS interactions. Leachate characteristics were analyzed by three-way ANOVA with the factors irrigation I, N, sampling time (ST), the I×N, I×ST, N×ST, and I×N×ST interactions. When analysis generated a significant F value (P < 0.05) for the treatments, the means were compared by least significant difference (LSD) test.",
+      "textSha256": "d2f5e001ec47cf88976c776e88c5b419558b512b8bca3ec8b8f4192e219d52de",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:d5cd2edfbb153086dc66b403f1fb08f876a75047620f5fc74fb20063f6aef35f",
+      "text": "Twelve cucumber plants were sampled in each plot after harvest. Plants were separated into roots, leaves and stems. Fresh plant samples were dried in an oven at 70 °C to constant weight, and then the dry samples were analyzed for total N, P, Ca, Mg, and K. The total N was determined by the Kjeldahl technique [30]. The elements P, Ca, Mg, and K were measured using an inductively coupled plasma spectrometer (iCAP 6300, Thermo Scientific, USA).",
+      "textSha256": "d5cd2edfbb153086dc66b403f1fb08f876a75047620f5fc74fb20063f6aef35f",
+      "section": "Plant parameters",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:d5e981934725353f9556f23dbb7060dd9f5cae123bd3835be04c9e0b83983c41",
+      "text": "oils and can be easily lost from soils through leaching [9]. Thus, optimal irrigation was more efficient to maintain a relatively high and stable soil mineral N level at root zone and might benefit crop growth.",
+      "textSha256": "d5e981934725353f9556f23dbb7060dd9f5cae123bd3835be04c9e0b83983c41",
+      "section": "Soil water content, mineral N, available P and available K",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:d696d96d010983ee8764ff590b5b6a566877aec9bdcb60c8fc99f047c60fc102",
+      "text": "Sixteen drainage lysimeters were installed in each plot, with 150 cm length, 130 cm width, and 90 cm height. The drainage lysimeter occupied an area of 1.95 m2, and was installed on top of the soil surface to facilitate farming (Fig 1). During every irrigation cycle, the leached water was collected by using a vacuum pump. The leachate sample was collected in a polyethylene bottle. After measuring the leachate volume, the leachate sample was filtered (0.45 μm) and then stored at 4 °C until the further analysis. Total dissolved P (TDP), K (TDK), Ca (TDCa), Mg (TDMg), Na (TDNa), Fe (TDFe), Mn (TDMn), Cu (TDCu) and Zn (TDZn) were determined by inductively coupled plasma optical emission spectroscopy (ICP-OES; iCAP 6300, Thermo Scientific, USA). The nitrate and ammonium N were determined by continuous flowing analyzer (TRAACS2000, USA).",
+      "textSha256": "d696d96d010983ee8764ff590b5b6a566877aec9bdcb60c8fc99f047c60fc102",
+      "section": "Leaching water characteristics",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:e20389cf5c7a0edcf066bc47d928a6d69e388e9387fb012d98bea48622bddfec",
+      "text": "In recent years, efficient water and fertilizer managements have been increasingly applied in vegetable production in solar greenhouse. For instance, under moderate deficit irrigation (90% evapotranspiration (ET)) condition, a reduction of N fertilizer input did not decrease melon yield, but increased water and N fertilizer use efficiencies [7]. Similarly, Migliaccio et al. [8] reported water savings of 64–69% using tensiometers set at 10, 15 and 25 kPa compared with irrigation based on local schedule in papaya cultivation system in southern Florida.",
+      "textSha256": "e20389cf5c7a0edcf066bc47d928a6d69e388e9387fb012d98bea48622bddfec",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "irrigation": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:e49147171105ec2c3279233819322de0bcc88a767343ea8a77817a71da84a27f",
+      "text": "The amount (mg) of nutrient load leached (NL) was computed as follows: NL=VT×Ce(2) where Ce is the concentration (mg L-1) of any of the nutrient leached elements, VT is the total volume of water leached per hectare in each growth cycle (L). The total volume of water leached (VT) was determined as follows: VT=VB×10000/AC(3) where VB is the volume of water pumped from the bucket lysimeter (L), and AC is the area of the bucket lysimeter’s catch pan (m2).",
+      "textSha256": "e49147171105ec2c3279233819322de0bcc88a767343ea8a77817a71da84a27f",
+      "section": "Leaching water characteristics",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:e4e03d71bc7baded43701e66c35adcdddae91dee3f5e95f5d54acbb9d9de4ab0",
+      "text": "Excessive fertilization is still common in solar greenhouse vegetable production in China [9,10]. However, farmers commonly use a large amount of fertilizers to avoid any possible negative effects on yield due to nutrient shortage and to ensure maximum yields of the marketable products [11] in solar greenhouse vegetable production. For instance, the annual nitrogen (N) input was > 3000 kg ha-1 in a solar greenhouse vegetable production system in China [9]. Obviously, this fertilization rate is too high to ensure not only fertilizer use efficiency, but also food safety. Due to excessive N fertilizer application, the fertilizer N recovery rate was less than 10% in most solar greenhouse vegetable production systems. This means that a large amount of N might leach into groundwater, enhancing the potential groundwater contamination. Indeed, a recent survey found that in solar greenhouse vegetable production systems, the nitrate concentration of the leachate ranged from 100 to 289 mg L-1, and exceeded the threshold of drinking water (50 mg L-1) recommended by the World Health Organization [12].",
+      "textSha256": "e4e03d71bc7baded43701e66c35adcdddae91dee3f5e95f5d54acbb9d9de4ab0",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "irrigation": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:e7e90e20f477fb1b3ec8641f3fd6768c028270b02149db6971361e4ecb64c59c",
+      "text": "The potential environmental risk is strongly influenced by the cumulative leaching of mineral elements. Since the concentration of ammonium was very low and much lower than that of nitrate, and since no significant difference in the concentration of ammonium was found among treatments, only nitrate in leaching water was considered in this study. Generally, cumulative leached amounts of all tested mineral elements were more significantly influenced by irrigation in both AW and WS seasons, and by interaction of irrigation and fertilization in AW season (Table 3). The fertilization only influenced cumulative leached amounts of TDP and TDFe in the AW season. Moreover, the influence of irrigation on TDP and TDFe were more significant than that of fertilization (Table 3). These results suggested that irrigation had more influence than fertilization on the potential environmental risk caused by leaching. Due to the significant leaching under conventional irrigation (Fig 5A), cumulative leached amounts of nitrate were significantly higher under the IcNo and IcNc treatments than under the IoNo and IoNc treatments in both AW and WS seasons (Fig 5B).",
+      "textSha256": "e7e90e20f477fb1b3ec8641f3fd6768c028270b02149db6971361e4ecb64c59c",
+      "section": "Cumulative leaching of water and mineral elements",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0204570:e84f3ade602309e20957109dadfcd7ed00ecea984132a8062a0d8f5d689c8bba",
+      "text": "Concentrations of TDP and TDK in leaching water were significantly influenced by both irrigation and fertilization in the AW season, and by irrigation in the WS season (Table 4). Overally, the effect of irrigation was more significant than that of fertilization (FI >FN, PI < PN). Moreover, concentrations of TDCa, TDMg, TDNa, and TDCu in leaching water were significantly influenced by irrigation in the AW season (Table 4). These results suggested that irrigation had more influence than fertilization on leaching water composition in the AW season. Moreover, the soil temperature, soil water evaporation and plant nutrient absorption were generally lower in the WS season than in the AW season [10,27] which may reduce the influence of irrigation on the leaching of Ca, Mg, Na and Cu in in the WS season. Similar to nitrate (Fig 4C), concentrations of TDP, TDK, TDCa, TDMg, TDNa, TDFe, TDCu aand TDZn did not show general trends (Fig 4D–4K).",
+      "textSha256": "e84f3ade602309e20957109dadfcd7ed00ecea984132a8062a0d8f5d689c8bba",
+      "section": "The pH, EC and mineral elements in leaching water",
+      "source": {
+        "pmcid": "PMC6160137",
+        "doi": "10.1371/journal.pone.0204570",
+        "url": "https://doi.org/10.1371/journal.pone.0204570",
+        "title": "Irrigation has more influence than fertilization on leaching water quality and the potential environmental risk in excessively fertilized vegetable soils",
+        "authors": [
+          "Yang Li",
+          "Juanqi Li",
+          "Lihong Gao",
+          "Yongqiang Tian"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6160137/fullTextXML",
+        "retrievalSha256": "054393d97d54c2b0d04d8fb476cfba4da7898fcdc07c013bf0d1ae23063b755f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

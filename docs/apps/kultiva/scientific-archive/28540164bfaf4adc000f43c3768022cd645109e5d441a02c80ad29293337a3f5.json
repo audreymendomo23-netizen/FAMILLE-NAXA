@@ -1,0 +1,1091 @@
+{
+  "source": {
+    "pmcid": "PMC3628786",
+    "doi": "10.1371/journal.pone.0060662",
+    "url": "https://doi.org/10.1371/journal.pone.0060662",
+    "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+    "authors": [
+      "Ji Eun Kim",
+      "Brett R. Bunderson",
+      "Amanda Croasdell",
+      "Kent M. Reed",
+      "Roger A. Coulombe"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+    "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0060662:0239ac47b10779a15f6c9e4b422a77756c90108a46ca6f8f3ac551bcee1ddcdc",
+      "text": "In humans and most animals, the major AFB1 detoxification route is via conjugation of the AFBO to endogenous glutathione (GSH) catalyzed by the classical detoxification enzymes glutathione S-transferases (EC 2.5.1.18: GSTs). This family of multifunctional proteins is involved in phase II metabolism and detoxification of electrophilic xenobiotics such as anti-cancer drugs, chemical carcinogens and environmental pollutants [9], [10]. While mice efficiently bioactivate AFB1, they are remarkably AFB1-resistant owing to the expression of the A3 subunit (mGSTA3) which has high catalytic activity toward AFBO [11]. GSTA3 knockout mice are exquisitely sensitive to the toxic and genotoxic effects of AFB1 compared to the wild type [12] affirming the centrality of GSTs in species susceptibility toward AFB1. Current consensus is that efficiency of GST conjugation is a principal “rate-limiting” determinant for AFB1 action in individuals and species regardless of the efficiency of AFB1 bioactivation [13]. Studies in our laboratory have consistently demonstrated that GSTs from the livers of domestic turkeys have little or no AFBO affinity activity toward AFB1, a condition postulated as an importan",
+      "textSha256": "0239ac47b10779a15f6c9e4b422a77756c90108a46ca6f8f3ac551bcee1ddcdc",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:0854ced732cf10196ce9e96ff4c0fb658ea19be57ed5d695505e06d0a38ca8a5",
+      "text": "Enzyme activities of hepatic cytosolic and recombinant GSTAs were compared and analysed by ANOVA and post hoc LSD for mean separation using SAS/STAT software with a level of significance set at P<0.05.",
+      "textSha256": "0854ced732cf10196ce9e96ff4c0fb658ea19be57ed5d695505e06d0a38ca8a5",
+      "section": "Statistical Analysis",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:0bb697aa9fbcc5537063fb8879b1954ed3c833738653ad165aad5aa231024985",
+      "text": "The amino acid sequences of wild and heritage turkey GSTAs were 98–100% similar to those of domestic turkeys. Like domestic turkeys, the open reading frame (ORF) of each gene was predicted to encode proteins in the range of 220–229 aa (25–26 kDa). Multiple sequence alignments comparing the amino acid residues as well as the secondary structure of GSTAs of the various turkey strains to those of revealed that all GSTAs contain a typical GST structure, consisting of two distinct conserved domains and four alpha-class signature motifs (Figure 3). Two domains consist of a thioredoxin-like N-terminal domain and a helical C-terminal domain. Like domestic breeds [20], all GSTAs from wild and heritage turkeys possess ten α-helices and five β-strands; N-terminal domain contains α1-β3/β1–4 and C-terminus contains α4-α10/β5. These alignments showed that all GSTAs possess four alpha-class signature motifs, except that GSTA1.1 lacked one motif (PVxEKVLKxHGxxxL) in residues 134–148 of the C-terminal domain, which did not appear to have a discernible effect on the catalytic activities of this form toward GST substrates (Table 4).",
+      "textSha256": "0bb697aa9fbcc5537063fb8879b1954ed3c833738653ad165aad5aa231024985",
+      "section": "Secondary Structure of Alpha-class GSTs",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:0ca462b2641a3033f388c8862bca01fea8ca15db32fb3203099c47687fea40be",
+      "text": "Purified recombinant tGSTA proteins were visualized by Coomassie Brilliant Blue staining on a 15% Tris-HCl Ready Gel (Bio-Rad, Hercules, CA). The SDS-PAGE gel was blotted onto PVDF membrane and blocked with 2% nonfat milk powder in TBST buffer (20 mM Tris-HCl, pH 7.6, 137 mM NaCl and 0.1% Tween 20) for 1 h at room temperature. After washing, the membrane was incubated with anti-His probe (1∶200) overnight at 4°C. On the next day, the membrane was incubated with bovine anti-mouse IgG HRP-conjugated secondary antibody (1∶8,000) for 1 h at room temperature and washed 5 times with TBST buffer for 60 min. Images were visualized by chemiluminescence using the Luminol reagent system and Cruz Marker TM molecular weight standard (Santa Cruz Inc, Santa Cruz, CA). Immunoblots were archived using a Nucleovision E20 Imaging Workstation (Nucleotech, Hayward, CA).",
+      "textSha256": "0ca462b2641a3033f388c8862bca01fea8ca15db32fb3203099c47687fea40be",
+      "section": "SDS-PAGE and Immunobloting",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:115d07b6dc237f37d5956c36c6dc564cf6c3c32a3c285852609dacf880f33f09",
+      "text": "Domestication is a complex process, with human-animal interactions that vary considerably in terms of the degree of human intervention and the intensity of selection [33]. Genetic changes have accompanied animal domestication and breed development as domestic animals pass through severe bottlenecks during selection from wild counterparts for human benefit [34] Significant loss of species-wide minor alleles in commercial populations is well documented [19]. A number of genetic diversity studies in chicken have reported loss of genetic diversity in commercial populations because of high selection pressure and low effective population size [35], [36]. Genome-wide assessment of chicken SNP genetic diversity indicates significant absence of rare alleles (50% or more) in commercial breeds compared to ancestral breeds [19]. Whole genome SNP discovery in the turkey has identified 5.49 million putative SNPs, and comparative analyses indicate that specific haplotypes have been selected in the modern domesticated bird [37].",
+      "textSha256": "115d07b6dc237f37d5956c36c6dc564cf6c3c32a3c285852609dacf880f33f09",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:11dc8b9e00673d176f6cfc50c6516b81efd80b51b40d14a70201bb85c75519f4",
+      "text": "In this study, neither of the synonymous mutations in GSTA2 or GSTA4, nor non-synonymous mutations in A1.1, 1.2, 1.3 and A3 appeared to result in measurable differences in enzyme activities of the E. coli-expressed enzymes. This observation implies that regulation of GSTAs in turkey liver also occur in regions outside the coding sequence. There is ample evidence for this in humans where hypermethylation in the promoter region of GSTP1 results in reduced GSTP1 expression affecting hepatocellular, breast, renal, lung, and colon cancer, as well as some lymphomas [35], [48], [49].",
+      "textSha256": "11dc8b9e00673d176f6cfc50c6516b81efd80b51b40d14a70201bb85c75519f4",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:356accf313b560cd408261953cf95ba67bd166b97147a7fd45a6ab30cdf20bec",
+      "text": "The full-length cDNAs of six alpha-class GST genes (GSTAs) were isolated and cloned from the liver of two wild turkey subspecies (Eastern Wild: EW and Rio Grande Wild: RGW) and one heritage turkey breed (Royal Palm: RP). Each GSTA was identical in length to the corresponding homologs from domestic turkey (DT) (GSTA1.1, 663 bp; GSTA1.2, 666 bp; GSTA1.3, 666 bp; GSTA2, 669 bp; GSTA3, 672 bp; GST4, 690 bp) (Figures S1, S2, S3, S4, S5, S6). Nomenclature for wild and heritage turkey cytosolic GSTs were based on identities of the primary gene structures to the domestic homologs, and were assigned the following GenBank accessions: Eastern wild (M. g. silvestris), EWtGSTA1.1–EWtGSTA4: JN575076–JN575081; Rio Grande wild (M.g.intermedia), RGWtGSTA1.1–RGWtGSTA4: JN575082–JN575087; Royal Palm heritage breed, RPtGSTA1.1–RPtGSTA4: JN575088–JN575093.",
+      "textSha256": "356accf313b560cd408261953cf95ba67bd166b97147a7fd45a6ab30cdf20bec",
+      "section": "Single Nucleotide Polymorphisms (SNPs)",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:3d8db687e3da74431923bc3330cd6bebbd9f7822c9312ad7d7c55a9f4cc09957",
+      "text": "The mycotoxin AFB1 is not toxic per se, but requires enzymatic “bioactivation” by hepatic cytochromes P450 (P450 s) that catalyze the formation of the electrophilic, carcinogenic and mutagenic intermediate the aflatoxin B1-8,9-epoxide (AFBO) [2], [6]. Turkeys bioactivate AFB1 primarily by high-efficiency P450 s 1A5 and 3A37 which we have recently cloned, sequenced and functionally characterized [6]–[8]. At pharmacological AFB1 concentrations, P450 1A5 is responsible for more than 98% of the bioactivation in turkey liver [6].",
+      "textSha256": "3d8db687e3da74431923bc3330cd6bebbd9f7822c9312ad7d7c55a9f4cc09957",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:3f1edde9154dea8922ba731431739d79f66f5319e0da173582108627800ef924",
+      "text": "Phylogenetic trees of the turkey GSTAs sequenced in this study (EW, RGW, heritage RP and domestic turkey DT) and those of chicken were constructed to illustrate the relatedness of the amplified GSTAs among these avian taxa (Figure 2). Clustering of nucleotide and amino acid sequences resulted in trees with identical overall topologies. In all cases the GSTA sequences of wild and heritage birds clustered with their domestic turkey homologs, confirming amplification of the target loci. On average, amino acid sequences of GSTAs from turkeys and chicken orthologues were 95% similar with the exception of chicken GSTA1 (cGSTA1) and domestic turkey tGSTA1.2 (81%), tGSTA1.3 (82%) [20], [21]. Clustering of the turkey and chicken sequences reflects the duplication of GSTAs prior to divergence of the two avian species.",
+      "textSha256": "3f1edde9154dea8922ba731431739d79f66f5319e0da173582108627800ef924",
+      "section": "GST Phylogeny",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:4079515f4b6f8fa04272df1f24bf9704534f95024a820c1d0067832f26c11cdc",
+      "text": "Vector constructs for PCR were assembled using a strategy similar to that used in a previous study [21]for expression of six GSTA genes from domestic turkey (DT), which are also used here for comparison purposes. Sequencing revealed numerous allelic redundancies, so the following unique expression vectors were constructed pGSTA1.1: EW ( = RP), DT ( = RGW), pGSTA1.2: EW, RGW, RP, DT, pGSTA1.3: RGW ( = EW = RP), DT, pGSTA2: RGW, RP ( = EW), DT, pGSTA3: RP ( = EW), DT ( = RGW), pGSTA4: EW, RGW, DT ( = RP). To express His-tag fusion GSTA protein in E. coli, gene-specific primers with two restriction sites, NdeI at 5′-end (BamHI at 5′-end for tGSTA4) and XhoI at 3′-end, were designed to amplify the open reading frame (ORF) fused c-terminal 6X His tag to generate recombinant GSTA proteins using proofreading DNA polymerase (Table 2). The PCR profile was: 2 min at 94°C, 30 s at 94°C, 30 s at 60–63°C (25 cycles) and 1 min and 40 s at 72°C, followed by a final extension for 8 min at 72°C. Gel-purified gene PCR fragments were cloned into bacterial expression vector pET21α (Novagen, San Diego, CA), and then were transformed into E. coli strain BL21 (DE3). Colonies were inoculated to 30 mL of L",
+      "textSha256": "4079515f4b6f8fa04272df1f24bf9704534f95024a820c1d0067832f26c11cdc",
+      "section": "Expression and Purification of Recombinant GSTAs in E. coli",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:487797b139dcdf79af1b14dc244ca7511ca8371a1bfae19cc770563b64cb2d55",
+      "text": "Liver cytosol from BHA-induced mice, which expresses high amounts of mGSTA3, the “gold standard” of AFBO-conjugating activity, possessed AFBO-conjugating activity 41, 44 and 26-fold greater than that in livers from EW, RP and RGW, respectively. The rate of AFBO conjugation measured in mouse liver was close to that published for similarly BHA-induced Swiss Webster mice [30].",
+      "textSha256": "487797b139dcdf79af1b14dc244ca7511ca8371a1bfae19cc770563b64cb2d55",
+      "section": "GST-specific Catalytic Activities of Recombinant GSTAs and Hepatic Cytosolic Fractions",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:4acaf1c40841173ae37dc843ef85521e1e0b55e8f64df70b59528922021aa821",
+      "text": "Activities of recombinant turkey GSTAs were compared to those of their respective hepatic cytosols. Turkey liver cytosols were prepared as previously described [2]. All steps were at 4°C. Frozen liver was homogenized using a Polytron (Brinkman, Westbury, NY) in 2 vol of cold lysis buffer (50 mM Tris, 1 mM EDTA, 0.25 M sucrose, 150 mM KCl, 20 mM BHT and 200 mM PMSF buffer, pH 7.4). The homogenate was centrifuged at 600 g and then at 10,000 g for 10 min each. The supernatant was centrifuged at 16,000 g for 10 min and then was further centrifuged at 105,000 g for 1 h. The final supernatant (cytosols) was collected and stored at −80°C until use. As a comparison, liver cytosolic fraction from butylated hydroxyanisole (BHA)-induced Swiss Webster mice, the GSTs from which are reported to have the highest known conjugation activity due to the presence of mGSTA3 with high affinity toward AFBO [13] were included as a positive control, by methods we have published [21].",
+      "textSha256": "4acaf1c40841173ae37dc843ef85521e1e0b55e8f64df70b59528922021aa821",
+      "section": "Preparation of Hepatic Cytosols",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:527c79f7a7951d27c85e7149b551f16e49588f3f0fd8a30c0840a7f9a73c57a2",
+      "text": "t mechanism for their extreme sensitivity [2], [14]–[16]. Comparative toxicology studies have shown that wild turkeys are substantially more resistant to AFB1 compared to domestic turkeys [17]. Reflecting this relative resistance, livers from wild turkeys, unlike their domestic counterparts, possess functional, AFBO-detoxifying GSTs [18]. It is possible that AFB1-protective GST alleles were inadvertently lost through years of intensive breeding, and industry consolidation to produce the modern domestic turkey. Indeed, it has been reported that similar breeding pressures have resulted in a marked loss of rare alleles and genetic diversity of SNPs in commercial breeds of chickens [19].",
+      "textSha256": "527c79f7a7951d27c85e7149b551f16e49588f3f0fd8a30c0840a7f9a73c57a2",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:5c9f20408fc0e192fe569a1c0c5e25f5dca5ba9a11ec9462f95ef301941ed761",
+      "text": "Activities of cDNA-expressed recombinant GSTAs as well as their hepatic cytosolic forms toward conjugation of CDNB, DCNB, ECA and CHP were measured and compared under standard conditions (Table 4). All recombinant GSTA proteins possessed detectable enzymatic activities toward these prototype substrates, with few discernible trends where one recombinant protein consistently showed either high or low conjugation activity. However, the highest activity toward CDNB was observed for tGSTA1.2 cloned from domestic turkey and the GSTA3 allele cloned and expressed from RP had substantially higher ECA and CHP activity than all others. As we have previously observed in GSTA1.1 from domestic turkey [20], [21], all GSTA1.1 isoforms lack a signature motif (PVxEKVLKxHGxxxL; residues 134–148) in the C-terminal domain. However, this did not appear to discernibly affect enzyme activity of these recombinant, expressed isoforms. Indeed, the specific enzyme activities of GSTA1.1 were well within the range of that seen from other isoforms.",
+      "textSha256": "5c9f20408fc0e192fe569a1c0c5e25f5dca5ba9a11ec9462f95ef301941ed761",
+      "section": "GST-specific Catalytic Activities of Recombinant GSTAs and Hepatic Cytosolic Fractions",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:603f8bb0d875c5d1c806f6cd3b1ee0c67e746303c361006b80e75fbf32c3dc8a",
+      "text": "The catalytic activity of turkey GSTAs toward AFBO were substantially lower than that for mGSTA3, the “gold standard” detoxification activity used here as positive control. However, there is evidence that low expression of GSTs is functionally important in animals. For example, human hepatocytes with one or two functional GSTM1 alleles had three-fold lower lower AFB1-DNA adducts than GSTM1 null hepatocytes [47]. Thus, it seems reasonable that the relatively low specific activity of turkey GSTAs may well account for the observed phenotypic differences in susceptibility between wild and domestic turkeys.",
+      "textSha256": "603f8bb0d875c5d1c806f6cd3b1ee0c67e746303c361006b80e75fbf32c3dc8a",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:6d460962ea809a7a634f522be9b91bf66cae1c73b66f3a586dd8e8134c25f0e8",
+      "text": "Domestic turkeys possess six alpha-class GST genes (tGSTAs) the homologues to AFB1-protective GSTAs in mice and in other species [20], [21]. Unlike the hepatic forms of turkey GSTs, which show no detectable AFBO-trapping ability, all recombinant and heterologously-expressed tGSTAs possessed measurable and comparable AFBO-conjugating activity; further, there is no apparent correlation between individual amino acid residues and AFBO-conjugation activity among the tGSTAs [21]. The purpose of this study was to determine whether there are genotypic and functional differences of hepatic GSTAs cloned, and heterologously expressed from two subspecies of wild turkeys, a “heritage” line and, domestic birds that might shed light on molecular evolution of this important disease-protective gene, as well as on the molecular mechanisms of resistance to AFB1.",
+      "textSha256": "6d460962ea809a7a634f522be9b91bf66cae1c73b66f3a586dd8e8134c25f0e8",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:6db2e2f06230c759138b728ca4bdbeae6b6f32261e17e08b000eadb846e37743",
+      "text": "Recombinant 6X His-tagged clones in pET21α (pGSTA1.1: EW DT, pGSTA1.2: EW, RGW, RP, DT, pGSTA1.3: RGW, DT, pGSTA2: RGW, RP, DT, pGSTA3: RP, DT, pGSTA4: EW, RGW, DT) were expressed in E. coli BL21 (DE3). The molecular mass of 6X His-tagged recombinant GSTAs were predicted as follows: GSTA1.1∶26.3 kDa; GSTA1.2∶26.4 kDa; GSTA1.3∶26.5 kDa; GSTA2∶26.7 kDa; GSTA3∶26.7 kDa; and GSTA4∶28.8 kDa. A series of affinity-purified 6X His-tagged GSTA1.2 recombinant proteins from domestic, Eastern Wild, Rio Grande Wild and Royal Palm heritage separated on SDS/PAGE revealed the expected band with a MW of 28 kDa (Figure 4). Protein bands of the same mass were also observed in immunoblots (Figure 5). Other GSTAs had a similar appearance on SDS/PAGE and in immunoblots (data not shown).",
+      "textSha256": "6db2e2f06230c759138b728ca4bdbeae6b6f32261e17e08b000eadb846e37743",
+      "section": "Expression and Identification of Recombinant GSTA Proteins",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:6f25d1ce07cd1f39cf7d068de506dfd6e93cae3aa704ce3164f8d478652de7c6",
+      "text": "Liver samples were homogenized using a Polytron (Brinkman, Westbury, NY) and mRNA was extracted using Oligotex direct mRNA kit (QIAgen, Valencia, CA). The first strand cDNA was synthesized using SuperScript first-strand synthesis kit for RT-PCR (Invitrogen, Carlsbad, CA). For amplification of the coding region of GSTA fragments, PCR was performed using pfuUltra high fidelity DNA polymerase (Stratagene, La Jolla, CA) with gene-specific primers (Table 1). The PCR profile was 2 min at 94°C, 30 s at 94°C, 30 s at annealing temperature 56–60°C (25 cycles), and 90 s at 72°C, followed by a final extension at 72°C for 10 min. Full-length cDNA of each tGSTA was subcloned into Zero Blunt PCRII vector (Invitrogen, Carlsbad, CA) and sequenced at Utah State University’s core facility. Sequence data were analyzed using Lasergene SeqManII software (DNASTAR Inc., Madison, WI).",
+      "textSha256": "6f25d1ce07cd1f39cf7d068de506dfd6e93cae3aa704ce3164f8d478652de7c6",
+      "section": "RNA Extraction and Gene Amplification",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:792c74fe0664b55c6d020533c83e59b482ab660a43aa855c30dccc656c90cb68",
+      "text": "A recent study on the inheritance of epigenetic variation demonstrated a difference in the profile of brain gene expression and promoter methylation between domesticated White Leghorn layers and their wild ancestors, the Red Jungle fowl [45] speculated to be a result of either selection of genotypes affecting epigenetic states, or inheritable methylation states during chicken domestication. The mechanism of genetic and epigenetic variation and inheritance of hepatic GSTA gene between wild and domestic turkeys is the subject of current studies in our laboratory.",
+      "textSha256": "792c74fe0664b55c6d020533c83e59b482ab660a43aa855c30dccc656c90cb68",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:99beb0f84b58e26d23da04bfe3b47843a8d3109ef66887b94b3df3fec7680a58",
+      "text": "B media containing ampicillin (100 mg/L) and grown overnight at 37°C. The starter culture was then inoculated (1∶100 dilution) into 500 mL of LB containing ampicillin (100 mg/L), and incubated at 37°C until OD600 reached 0.6–0.65 with shaking (250 rpm). After 3 h induction with 0.4 mM isopropyl-β-thiogalactopyranoside (IPTG), E. coli cells with the recombinant GSTA proteins were harvested and pelleted by centrifugation (5,000 g) at 4°C. Purification was by a modification of the manufacturer’s (QIAgen, Valencia, CA) instructions as follow: Harvested cell pellets were resuspended in lysis buffer (2.5 mM NaH2PO4, 300 mM NaCl, 10 mM imidazole, pH 8.0), disrupted by sonication (Fisher 60 Sonic, Fischer Scientific, Pittsburgh, PA) and lysates were centrifuged at 10,000 g for 50 min at 4°C. The clear supernatant was saved for purification. NI-NTA agarose was added to the supernatant and mixed by orbital shaker at 200 rpm for 60 min at 4°C. This mixture was loaded to the polypropylene column and the resins were washed twice by washing buffer (50 mM NaH2PO4, 2 M NaCl, 10 mM imidazole, pH 8.0, 50% glycerol, 1% Tween 20) and were eluted four times with elution buffer (50 mM NaH2PO4, 2 M NaCl,",
+      "textSha256": "99beb0f84b58e26d23da04bfe3b47843a8d3109ef66887b94b3df3fec7680a58",
+      "section": "Expression and Purification of Recombinant GSTAs in E. coli",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:9bfcbba6bda093cc1cb95e4bc1be5c8198a1dfb7d2562b262897d3149bd18510",
+      "text": "Fresh livers were obtained from two subspecies of wild turkey: the Eastern wild (“EW”; Meleagris gallopavo silvestris) common to the eastern half of the United States; and the Rio Grande wild (“RGW”; M.g. intermedia) native to the central and southern plains states, western Texas, and northeastern Mexico [22]. Livers from Royal Palm (“RP”), a heritage breed developed in the early twentieth century [22], were included as a representative of an early domesticated breed. These livers were flash-frozen in liquid N2, shipped overnight in dry ice, and stored at −80°C until use. Livers of modern domestic turkeys (“DT”; M. gallopavo; Nicholas strain) were provided by Moroni Feed Cooperative (Moroni, UT). Swiss-Webster mice were obtained from Charles River Laboratories (Wilmington, MA, USA) through Laboratory Animal Research Center, Utah State University and were given a diet containing 0.75% butylated hydroxyanisole (BHA) using corn oil for 14 days. Animals were cared for under institutional approval in an AAALAC-accredited facility. Utah State University’s Animal Use and Care Committee approved all procedures involving animal care, euthanasia and tissue collection.",
+      "textSha256": "9bfcbba6bda093cc1cb95e4bc1be5c8198a1dfb7d2562b262897d3149bd18510",
+      "section": "Tissues",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:9cdd2379349ac4c34335b0deab9dc47345a5a941e0625160a8b7a4cdc84e6476",
+      "text": "Aflatoxin B1 (AFB1), produced by Aspergillus fungi, is a ubiquitous dietary hepatotoxin and hepatocarcinogen, and a major public health concern worldwide, especially in locales where contaminated commodities, such as corn and peanuts, are consumed as a dietary staple [1], [2]. The annual global burden of human hepatocellular carcinoma caused by AFB1 is as high as 155,000 cases, with most occurring in sub-Saharan Africa, Southeast Asia and China [3]. Aflatoxin B1 was discovered in the early 1960 s as the principal etiological agent of ‘Turkey X Disease’ responsible for the deaths of poultry throughout Europe as a result of contaminated peanut-based meal [1], [4], [5]. There are considerable species-specific differences with respect to susceptibility to the toxic effects of AFB1, and domestic turkeys (Meleagris gallopavo) are one of the most susceptible species known. Because of their extreme sensitivity, turkeys have been posited as effective surrogates to study AFB1 susceptible human populations [6].",
+      "textSha256": "9cdd2379349ac4c34335b0deab9dc47345a5a941e0625160a8b7a4cdc84e6476",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "disease": 1,
+        "poultry": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:9fa334afeba794384c7bca10503f53e24882da82013e24a122e40f4fe984aa28",
+      "text": "With a rich historic background [22], turkeys are the fourth-largest in US animal production [38], but little is known about the genetic diversities of wild ancestors compared to commercially domesticated avian species. Recent studies on the major histocompatibility complex (MHC) revealed increased haplotype variability in wild turkey as compared to domestic turkeys [39], [40]. The domestic turkey is recognized as a single breed with eight different varieties defined primarily by plumage color [41], [42]. Sub-specific classification of wild turkeys is supported by analysis of nuclear and mitochondrial DNA markers [43]. Phylogenetic comparison of the amino acid sequences of turkey and chicken GSTAs indicates that turkey GSTAs are orthologous to chicken GSTAs [20]. Although it has been reported that GSTA subfamilies arose from gene duplications that subsequently diverged in each species through evolution [32], our study confirmed that the GSTA loci in turkey and chicken were established prior to speciation.",
+      "textSha256": "9fa334afeba794384c7bca10503f53e24882da82013e24a122e40f4fe984aa28",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:a4953b4676c8d44937aae8529f51c35ddf2548a2f2b520d77dd8916eb6d0eab1",
+      "text": "Activities toward such prototype substrates are important in confirming that expressed GSTs are catalytically active proteins. However, activities toward these substrates are not associated with that against specific substrates such as AFB1. When GST activity toward AFBO was measured all recombinant GSTAs possessed detoxification activity toward this in situ - generated reactive intermediate (Table 4). Recombinant GSTA1.1 and A1.3 from EW and RGW birds appeared to have the highest AFBO trapping activity. This is especially interesting given the absence of the motif in residues 134–148 in the former protein. Unlike recombinant and expressed GSTs, there were significant differences in the conjugation activities of hepatic cytosols. While liver cytosols from EW, RGW, and RP turkeys had substantial AFBO trapping activity, the DT cytosols did not.",
+      "textSha256": "a4953b4676c8d44937aae8529f51c35ddf2548a2f2b520d77dd8916eb6d0eab1",
+      "section": "GST-specific Catalytic Activities of Recombinant GSTAs and Hepatic Cytosolic Fractions",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:ab454592e62e7745050410241332a1b4872108bcc60d39cff1207bb67d478831",
+      "text": "Specific enzyme activities of E. coli-expressed GSTAs proteins and hepatic cytosolic GSTs were assayed for their conjugation activities toward substrates 1-chloro-2,4-dinitrobenzene (CDNB), 1,2-dichloro-4-nitrobenzene (DCNB), ethacrynic acid (ECA) [24], [25] and cumene hydroperoxide (CHP) [26], [27], which are used as prototype substrates to probe GST activities in various tissues. Because of ORF sequence redundancies, enzyme activities were determined only from those heterologously expressed proteins with unique sequences: GSTA1.1 (EW), GSTA1.2 (EW, RGW, RP), GSTA1.3 (RGW), GSTA2 (RGW, RP), GSTA3 (RP) and GSTA4 (EW, RGW). Heterologously-expressed GSTAs cloned from domestic turkey (DT) [21]were included as controls in all enzyme assays. Conditions of all assays were optimized in a final volume 1 mL containing 100 mM potassium phosphate buffer at room temperature (25°C) using spectrophotometer (Thermo Scientific, Madison, WI). Substrate and GSH concentrations optimized for each assay (run for 2 min) were: (a) 1 mM CDNB, 1 mM GSH, ΔA340 nm (Extinction coefficient: 9.6 mM−1 cm−1), buffer pH6.5 (b) 1 mM DCNB, 5 mM GSH, ΔA345 nm (8.5 mM−1 cm−1), buffer pH 7.5 (c) 0.2 mM ECA, 0.25 mM GSH",
+      "textSha256": "ab454592e62e7745050410241332a1b4872108bcc60d39cff1207bb67d478831",
+      "section": "Prototype GST Enzymatic Activities",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:b1c9b0deb1b1e77ab33d94cfdc10df670c57df28578827d6513818a136d3b24c",
+      "text": "encoded silent mutations. Although one hallmark of adaptive evolution is a greater rate of substitution at non-synomymous than at synonymous sites, [29], we found that these mutations did not result in large differences of enzyme activities among GSTA isomers.",
+      "textSha256": "b1c9b0deb1b1e77ab33d94cfdc10df670c57df28578827d6513818a136d3b24c",
+      "section": "Single Nucleotide Polymorphisms (SNPs)",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:b207067d47629f8816a93d037eae9c0a788fb00038ea606d35508098d2f5b471",
+      "text": "Numerous functional, allelic SNPs are known to exist within regulatory elements of human GSTAs resulting in attenuation or loss of enzyme activity [46]. Epigenetic regulation of GSTA gene expression or post-translational modifications may also be in play, suppressing GSTAs enzymatic activities in the livers of domestic turkeys. It is possible that artificial selection has reduced polymorphism levels [43] with significant allelic loss of hepatic GSTs in domestic commercial turkeys resulting from selective pressures on genes related to economically-desirable traits such as higher growth rates and meat production [33].",
+      "textSha256": "b207067d47629f8816a93d037eae9c0a788fb00038ea606d35508098d2f5b471",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:b47fae65d17d6cb8b59b1973b623655b5836243c37298a73bfdab8c4e1018ee0",
+      "text": "Turkey liver microsomes and cytosolic fractions were prepared as previously described [14]. Glutathione S-transferase-mediated AFBO conjugation activity was measured for turkey hepatic GSTs [2], [16], and for E. coli-expressed GSTAs [21]. Turkey liver microsome (∼ 400 µg total protein) used to generate AFBO, were reacted with 100 µM AFB1 in spectral grade dimethyl sulfoxide, 2 mM NADPH, 5 mM GSH, and turkey cytosol (∼ 800 µg total protein) containing GST [2], [21], [28] or E. coli-expressed GSTAs (∼ 2 µg total protein). This mixture was incubated in AFBO trapping buffer (5 mM MgCl2, 25 mM KCl, 0.25 mM sucrose and 80 mM potassium phosphate, pH 7.6) to give a final volume of 250 µL, incubated at 37°C for 20 min with gentle shaking and stopped by adding 250 µL of cold MeOH spiked with 24 µM aflatoxin G1 (AFG1) as an internal HPLC standard. The samples were stored overnight at −20°C to facilitate protein precipitation and then centrifuged at 13,000 g for 10 min. The supernatants were filtered through a 0.2 µM nylon membrane (Millipore, Billerica, MA) and 100 µL was injected into the HPLC. Metabolites were separated on a Shimadzu LC system (Shimadzu, Pleasanton, CA), equipped with a mod",
+      "textSha256": "b47fae65d17d6cb8b59b1973b623655b5836243c37298a73bfdab8c4e1018ee0",
+      "section": "Determination of GST-mediated AFBO Conjugation Activity",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:b63d3ac3353495da1011436863f02088443d9856b805b75552622f3d59bed335",
+      "text": "el LC-20AD pump, a model SPD-20AV UV/vis detector, and an Econosphere C18 (150 mm×4.6 mm) column (Grace Davison Discovery Sciences, Deerfield, IL) kept at 4°C. The elution of the peaks was monitored by UV absorbance (λ = 365 nm). Mobile phases were used: solvent A was H2O adjusted to pH 3.65 with phosphoric acid and solvent B with 5% tetrahydrofuran in methanol. Amounts of metabolite formation were calculated by establishing calibration curves between the peak areas in the chromatograms and the amount of metabolite injected, using an authentic exo-AFB1-GSH standard.",
+      "textSha256": "b63d3ac3353495da1011436863f02088443d9856b805b75552622f3d59bed335",
+      "section": "Determination of GST-mediated AFBO Conjugation Activity",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:be2fd35958e4791297c95d4bf95da6f582b7acf3053dc0cc7dd4a0509cf6ab24",
+      "text": " 250 mM imidazole, pH 8.0, 50% glycerol, 1% Tween 20). All eluates were pooled and used for SDS-PAGE, immunoblots and enzyme assays. Protein was then measured using the Bradford Protein Assay Kit (Bio-Rad, Hercules, CA).",
+      "textSha256": "be2fd35958e4791297c95d4bf95da6f582b7acf3053dc0cc7dd4a0509cf6ab24",
+      "section": "Expression and Purification of Recombinant GSTAs in E. coli",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:bee2de762e9694ad312f7cfc9012c4fed7818ddd01b632a1ce6007c8df26c120",
+      "text": "Both nucleotide and amino acid sequences of the turkey GSTAs (EW, RGW, RP and DT), and chicken alpha class GSTs (cGSTAs) were aligned and compared using the phylogenetic and molecular evolutionary analysis software, MEGA version 5.05 (http://www.megasoftware.net/mega.php) [23]. Bootstrapped neighbor-joining method was used for phylogenetic reconstruction. A total of 500 bootstrap replicates were employed.",
+      "textSha256": "bee2de762e9694ad312f7cfc9012c4fed7818ddd01b632a1ce6007c8df26c120",
+      "section": "Phylogenetic Analysis",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:c988d017a5bf9b5544f815df04c43aa3e78aeb0d10beb5b53aa64f8cad62831c",
+      "text": ", ΔA270 nm (5 mM−1 cm−1), buffer pH 6.5, and (d) glutathione peroxidase activity with (CHP) as substrate was determined with 1.2 mM CHP, 2 mM GSH, 1 U glutathione reductase, 0.2 mM NADPH, ΔA340 nm (6.22 mM−1 cm−1) and buffer pH 7.0.",
+      "textSha256": "c988d017a5bf9b5544f815df04c43aa3e78aeb0d10beb5b53aa64f8cad62831c",
+      "section": "Prototype GST Enzymatic Activities",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:d09893d93d14618fb7e0adf890f08181d39bc03aafcde1e448f1909c49cab5a6",
+      "text": "Sequencing revealed numerous putative SNPs within the protein coding region of GSTAs among the turkeys examined. As can be graphically seen in Figure 1, the allelic diversity as measured by frequency of SNPs in the turkeys investigated here - EW, RGW and RP - differed among the six GSTAs with respect to modern domestic turkeys (DT). The greatest allelic diversity in GSTA occurred in GSTA1.1 and GSTA1.2, in which EW and RP turkeys contained 5 SNPs each, and 2, 6 and 4 SNPs in GSTA1.2 for EW, RGW and RP, respectively. Sequences of GSTA1.1 and GSTA3 of RGW were identical to that of DT. The GSTA1.3 variant in EW, RGW and RP possessed 3 SNPs compared to DT. There was only 1 SNP in GSTA3 from EW and RP turkeys, and 2 and 1 SNP in GSTA4 from EW and RGW, respectively, indicating that these genes possessed generally lower allelic variation. The identities and positions of mutations and predicted amino acids resulting from all SNPs are shown in Table 3. Four of the GSTA isoforms possessed the following encoding point mutations: GSTA1.1: Ser/Thr12, Ser/Phe49 and Thr/Ile190; GSTA1.2: Cys/Ser49, Leu/Phe140 and Gly/Trp166; GSTA1.3: Pro/Ser172 and Ser/Ala125 in GSTA3. The SNPs of GSTA2 and GSTA4 ",
+      "textSha256": "d09893d93d14618fb7e0adf890f08181d39bc03aafcde1e448f1909c49cab5a6",
+      "section": "Single Nucleotide Polymorphisms (SNPs)",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:d66ff10c796eb32e302fdcab7678c1dedb94eabc5b845679858a9cd93590c3f0",
+      "text": "Susceptibility of animals and humans to the toxic and carcinogenic properties of AFB1 arises from a complex process involving a balance between P450-mediated bioactivation of AFBO, and the efficiency with which this reactive and toxic intermediate is detoxified, principally through GST conjugation [11]. Among animal species studied to date, turkeys are one of the most susceptible [2], [15], [21]. In turkey liver, AFB1 is rapidly metabolically activated to the putative toxic and carcinogenic intermediate AFBO, by high-efficiency cytochromes P450 1A5 [31] and P450 3A37 [6], though the former is responsible for >98% of bioactivation at pharmacological concentrations of AFB1 in the liver [6].Bioactivation by P450 s is a critical and requisite step for the toxicity of thousands of drugs and environmental chemicals. In the case of AFB1, it appears that the presence of hepatic GSTs with ability to catalytically conjugate GSH with AFBO is the principal “rate-limiting” determinant for AFB1 toxicity, regardless of the efficiency of AFB1 bioactivation [13]. Studies in our laboratory have consistently shown that while livers from domestic turkeys have GST activity against prototype substrates,",
+      "textSha256": "d66ff10c796eb32e302fdcab7678c1dedb94eabc5b845679858a9cd93590c3f0",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:ea3ca9b2f6cf7e80f91b4939c116a1db0823dd4f0b51594cca919466823c59de",
+      "text": "A significant observation in this study was that hepatic cytosols from wild and heritage turkeys possessed significant catalytic detoxification capacity toward the carcinogenic intermediate AFBO, while such activity from those from domestic birds was not detectable. On the other hand, E. coli-expressed GSTAs expressed from both domestic, wild and heritage breeds all possessed AFBO conjugating activity. There are many possible explanations for this observation. Down-regulation of GSTs is known to occur through a variety of mechanisms, and is often associated with variations in enzyme activity. In humans, two non-synonymous SNPs in the electrophile-binding region of GST Pi 1 (GSTP1) isolated from malignant gliomas appear to be associated with reduced GSTP1-related enzyme activity compared to normal glioma tissue [44]. Variants of GST M1, T1 and P1 were associated with reduced oxyplatin-induced neuropathy in cancer patients predictive of differences in enzyme activities related to these genes [45].",
+      "textSha256": "ea3ca9b2f6cf7e80f91b4939c116a1db0823dd4f0b51594cca919466823c59de",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:f1774ae953b268a2b37ccde1fadd97614f1137ac85d4b80261f920e0516a1269",
+      "text": " they are deficient in expression of GSTs with affinity activity toward AFB1 [2], [15], [16]. Wild turkeys have been shown to be relatively AFB1-resistant [17], [32], and the fact that livers from wild turkeys, unlike their closely-related domestic counterparts, possess functional AFBO-trapping GSTs, supports the view that GSTs are critical to AFB1 susceptibility and resistance in animals. In this study, six alpha-class GST subunits from AFB1-resistant turkeys were cloned and expressed in E. coli in order to explore potential sequence differences that might affect catalytic activity of these proteins toward GST prototype substrates and toward enzymatically generated AFBO.",
+      "textSha256": "f1774ae953b268a2b37ccde1fadd97614f1137ac85d4b80261f920e0516a1269",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:f1d47455583777ce0b83ae40874d7f5abb0dec51f209d4e24d7f7ddb46fd3952",
+      "text": "One goal of this research was to determine the extent to which wild and heritage turkeys might contain potentially useful GST alleles not found in domestic birds. As a result of the difficulties in improving AFB1 resistance in domestic turkey by traditional selection, the achievement of such improvement is one of the most important applications of genome research [34], [50]. We are currently investigating the transcriptome of birds following AFB1 exposure and further examining the interactions of the proteins of alpha-class and other GSTs.",
+      "textSha256": "f1d47455583777ce0b83ae40874d7f5abb0dec51f209d4e24d7f7ddb46fd3952",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0060662:fa514c79b74fa80aeed141e884306d1d4d13d6fe408f9fd149b2be6bf0f3213d",
+      "text": "GenBank accession numbers of GSTA proteins (A1.1, A1.2, A1.3, A2, A3, A4) were assigned as follows: Eastern Wild (AET31416, AET31413, AET31410, AET31407, AET31404, AET31401), Rio Grande Wild (AET31417, AET31414, AET31411, AET31408, AET31405, AET31402), Royal Palm (AET31418, AET31415, AET31412, AET31409, AET31406, AET31403). Putative amino acid sequences of all GSTAs were aligned using ClustalW 2.0.12 (http://www.ebi.ac.uk/Tools/clustalw2/). Predictive secondary structures in wild and heritage turkey were compared with alpha-class GSTs of domestic turkey [20], [21] using PSIPRED Protein Structure Prediction Server software program (http://bioinf.cs.ucl.ac.uk/psipred/).",
+      "textSha256": "fa514c79b74fa80aeed141e884306d1d4d13d6fe408f9fd149b2be6bf0f3213d",
+      "section": "Secondary Structures of Alpha-class GSTs",
+      "source": {
+        "pmcid": "PMC3628786",
+        "doi": "10.1371/journal.pone.0060662",
+        "url": "https://doi.org/10.1371/journal.pone.0060662",
+        "title": "Alpha-Class Glutathione S-Transferases in Wild Turkeys (Meleagris gallopavo): Characterization and Role in Resistance to the Carcinogenic Mycotoxin Aflatoxin B1",
+        "authors": [
+          "Ji Eun Kim",
+          "Brett R. Bunderson",
+          "Amanda Croasdell",
+          "Kent M. Reed",
+          "Roger A. Coulombe"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c12414f7554c683b3574554fce6359b814ed8aaf91ef3bef9eaad77e1cb94122",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3628786&retmode=xml",
+        "retrievalSha256": "a7f6ef1f10288d8f9699058832a7d80c855d769d0b087610ad43b924dcf3bf06"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

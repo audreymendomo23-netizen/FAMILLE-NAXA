@@ -1,0 +1,1163 @@
+{
+  "source": {
+    "pmcid": "PMC10294801",
+    "doi": "10.3390/ani13121988",
+    "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+    "authors": [
+      "Rodolphe Robcis",
+      "Ahmed Ferchiou",
+      "Mehdi Berrada",
+      "Didier Raboisson"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+    "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+    "reportSha256": "59443cc0fa16e6af707cd7cf6eac0d19a487971bc524e070d21811d957df6e1c",
+    "run": "48735744459",
+    "sha": "e23cea374c9370c3c78ecd1957672c74d5d266cc",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3390/ani13121988:049662ccc8b07265a00d042d38d9f11d8533d1e9509372c1406f9443c51fa3df",
+      "text": "From the 25 subsequent levels of constraints (5 AllLameTime * 5 MLD), the two best GMs for each of them were selected. Two levels were considered to keep variability within the results of the combination of scenarios. An econometric model was applied to quantify the association between the time spent for FB application and the GM and to calculate the corresponding marginal economic gain of time spent. The raw distribution of data describes a sum of quadratic and linear terms [52] and the general form of our production function is:(5)Y=a+bX−cX2",
+      "textSha256": "049662ccc8b07265a00d042d38d9f11d8533d1e9509372c1406f9443c51fa3df",
+      "section": "2.4. Optimization under Constraints and Econometrics",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:077974b608f54451d787971ad4de1cebafa3b703b2020f1c62bbe1c93999ca88",
+      "text": "The simple quadratic equation with a minus sign before c denotes a decrease in marginal returns. The optimum can be obtained by deriving the production function and resolving Equation (6):(6)0=b−c2X* where X* is the solution, thus the optimum value. Substituting the optimal value of X in Equation (5) leads to Equation (7):(7)Y=a+bX*−cX*2",
+      "textSha256": "077974b608f54451d787971ad4de1cebafa3b703b2020f1c62bbe1c93999ca88",
+      "section": "2.4. Optimization under Constraints and Econometrics",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:0b7a62e411abc841752d1755aec3a98b17abfe05533eff5ea1650a1a9728f7c0",
+      "text": "We also quantify the marginal gain of time spent for FB application (Figure 5). We chose to calculate marginal gain for its ability to display where to prioritize efforts. First, we show that FB application and preventive trimming act in synergy, and that combining these two practices is economically justified. Indeed, on the one hand, trimming contributes to good preventive management of foot diseases [64], especially the non-infectious ones such as sole ulcer and white line disease [48] and concomitantly lead to the identification of DD lesions and to subsequent treatment at the cow level. On the other hand, footbath application is the conventional collective treatment for DD, which is the most important infectious foot diseases in dairy herds [38]. As a result, the synergy is two-fold as it allows for a combination of individual and collective treatments, and it also includes both infectious and non-infectious diseases in the general lameness management.",
+      "textSha256": "0b7a62e411abc841752d1755aec3a98b17abfe05533eff5ea1650a1a9728f7c0",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:20166c10510710d7f109d3ace8d6e5d29a7b4a9293f4fc0308210adf6fb737f9",
+      "text": "The marginal gain of time devoted to FB application (Figure 5) represents the value in euro of one extra hour spent on FB application. It is obtained by calculating the derivative function of the corresponding quadratic function for each combination of scenarios. The marginal gain is higher in the case of SCRAP≤8 (daily scraping frequency ≤8 times) compared to SCRAP>8 (daily scraping frequency >8 times) (from 5% to 21.9%), higher in the case of TRIM (preventive trimming) compared to NOTRIM (no preventive trimming) (from 7.4% to 48.4%), and higher in the case of TEXTURED (textured floor) compared to CONCRETE (concrete floor) (from 18.6% to 55.8%).",
+      "textSha256": "20166c10510710d7f109d3ace8d6e5d29a7b4a9293f4fc0308210adf6fb737f9",
+      "section": "3. Results",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:20e0c72e060d68e10b3008c7e64c6477f131fad670f35544ace0a2886c592ef9",
+      "text": "The optimization under the two constraints is schematically represented in Figure 2. The intersection between the two groups ([a ≤ AllLameTime ≤ b] and [c ≤ MLD ≤ d]) gave the group in which all the GM favorably responded to the two constraints ([a ≤ Time ≤ b] ∩ [c ≤ MLD ≤ d]), where a, b, c, and d are applied thresholds, see above. Then, among these GM, the two maximum values (max1(GM) and max2(GM)) were elected according to Formulas (3) and (4):(3)max1(GM),∀GM∈[a≤Time≤b]∩[c≤MLD≤d],GM≤max1(GM) (4)max2(GM),∀GM∈[a≤Time≤b]∩[c≤MLD≤d]\\{max1(GM)},GM≤max2(GM)≤max1(GM)}",
+      "textSha256": "20e0c72e060d68e10b3008c7e64c6477f131fad670f35544ace0a2886c592ef9",
+      "section": "2.4. Optimization under Constraints and Econometrics",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:295b44996b70927246a3b057a1f86e130b051b1eef7ef85b19bdee177a16c85c",
+      "text": "d-level actions include increasing scraping frequency to improve hygiene and to control infectious foot diseases such as interdigital dermatitis and digital dermatitis (DD), and applying a footbath (FB) to treat DD [21,22,23]. Mid-term actions notably include systematic preventive trimming for cows at dry-off concomitantly to curative trimming chutes for lame cows. Long-term actions are about housing design, especially the comfort of cubicles and the nature of the floor that influences pressures applied on the claws [24,25]. All these measures are costly and time-consuming for farmers [26]. In this context, decision making should account for multiple factors, time being very often a limiting factor. Time devoted to lameness management can be divided into two main categories, i.e., time spent for detection of lame cows and time spent for treatment. Lameness detection is most often performed by visual inspection of cows. The five-scale lameness score classification is a useful tool for evaluating the degree of lameness in cows [27]. This classification is based on observations of the posture and position of the limbs, and it requires both observation time as well as experience and so",
+      "textSha256": "295b44996b70927246a3b057a1f86e130b051b1eef7ef85b19bdee177a16c85c",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:359ce2f701d057e5f2c8e6efbed93d1330aeaeb42ed8d6caf7fcb05d494480d1",
+      "text": "The break-even point XBEP, obtained for an hourly marginal gain equal to the employee’s gross hourly income, is then calculated according to Equation (8):(8)b−2cXBEP=11.27",
+      "textSha256": "359ce2f701d057e5f2c8e6efbed93d1330aeaeb42ed8d6caf7fcb05d494480d1",
+      "section": "2.4. Optimization under Constraints and Econometrics",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:3a2e097fc981f84b4572771fd67faf67ab2033fe75089406096a3d76090ee139",
+      "text": "terdigital phlegmon, oxytetracycline spray, or collective FB for DD, depending on the herd-level DD prevalence [37]) to cure them were applied leading to healing with a given probability. The appropriate treatments were applied either by a veterinarian, a trimmer, or by the farmer himself. The choice of the person applying the treatment was governed by in-field-based probabilities in this model. As long as lame cows were not detected and subsequently treated, they remained lame and negative effects were still applied.",
+      "textSha256": "3a2e097fc981f84b4572771fd67faf67ab2033fe75089406096a3d76090ee139",
+      "section": "2.1. Dairy Health Simulator",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:40dcafb851ffafe281225471ed48fe077df1b0d720951d835b76e860208ea15f",
+      "text": "The Tornado diagram describing GM (highest at top) for 24 combinations of FB and LD (Figure 3), in the context where the panel of obtained GM is the greatest (i.e., where risk factors are effectively managed, including concrete floor, high daily scraping frequency, and existence of preventive trimming), shows that the seven best GMs are associated with low levels of lameness detection (i.e., LD_1 and LD_2,) and that the GM increases with an increase in FB (from FB_7 to FB_0).",
+      "textSha256": "40dcafb851ffafe281225471ed48fe077df1b0d720951d835b76e860208ea15f",
+      "section": "3. Results",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:40e4ab5bffff1f1a34eec4c9af9447ce8a8f025f4942723b7249f295c7a2b820",
+      "text": "There are some limitations to the present study. Other etiologies of lameness, such as interdigital hyperplasia or painful lesions regarding proximal limb regions, may be included in the model. The chronic lameness cases discussed above should also be included in the model, both in the treatment decision strategies and in the culling strategies. Future investigations should, therefore, be carried out in order to have a model that is even more representative of field conditions.",
+      "textSha256": "40e4ab5bffff1f1a34eec4c9af9447ce8a8f025f4942723b7249f295c7a2b820",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:442a7747baae106882a574a06b19db1fac447284245834f93bf38f038e4cb6ee",
+      "text": "AllLameTime included time spent in detecting lame cows for each different lameness detection rate LD_i (1 ≤ i ≤ 11) (DetectTime), time dedicated for curative trimming (TrimTime), time devoted to antibiotic injection (ATBTime), time dedicated to topical treatment (TopicTime), and time devoted to FB application for each DD prevalence threshold FB_j (0 ≤ j ≤ 9) from which the FB is applied (FBTime) (Equation (2)):(2)AllLameTime=DetectTime+TrimTime+ATBTime+TopicTime+FBTime",
+      "textSha256": "442a7747baae106882a574a06b19db1fac447284245834f93bf38f038e4cb6ee",
+      "section": "2.2. Outcomes and Metrics",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:4d206f599fbd06854677954e3fc4ccd69e1641974d2442b300dadcf1c8613767",
+      "text": "cally dedicated to this task, which is not always respected in practice and additionally with poorer results [59].",
+      "textSha256": "4d206f599fbd06854677954e3fc4ccd69e1641974d2442b300dadcf1c8613767",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:4de31637aec2225dda0ec0c330d538d5a557c8ae8c6318416f96a6445a21e75f",
+      "text": "The results show that the outcome AllLameTime is highly sensitive to the constraint DetectTime (change of color with a row for lameness detection), whatever the level of MLD. On the contrary, the threshold for FB application is not identified as a key parameter influencing AllLameTime, for the best class of MLD (between 4 and 8 weeks) because classes for time spent for FB application are always 1 or 2. On the contrary, AllLameTime is sensitive to the threshold for FB application (change of class in a given column), especially for the MLD class between 8 and 11 weeks, where FB application classes range from 2 to 9. To sum up, an interaction-like behavior is described for the variable threshold for FB application with the variables MLD and AllLameTime.",
+      "textSha256": "4de31637aec2225dda0ec0c330d538d5a557c8ae8c6318416f96a6445a21e75f",
+      "section": "3. Results",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:52e5f9bf2884ed018282600fa093c46a9a7ddf044d6c75e02025bc89d62ad7e1",
+      "text": "DHS© (Dairy Health Simulator©) is a bioeconomic model aimed at supporting decision making for farmers in French dairy herds [40]. The model consists of a biological simulation model coupled with an economic optimization model. The biological model is defined on a cow-week basis and on the weekly probabilities for all cow events, including milk production, reproduction, and diseases. It aims to achieve a long-term dynamic representation of a dairy herd of 100 cows. In brief, from birth to death, each animal is characterized weekly by their physiological and production status (e.g., male calf, female calf, pregnant, in-milk cow, and dry cow).",
+      "textSha256": "52e5f9bf2884ed018282600fa093c46a9a7ddf044d6c75e02025bc89d62ad7e1",
+      "section": "2.1. Dairy Health Simulator",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:5b5b951d75f003f20f4a89a70c0307c72e400ddf713d181ab4f8a077d730cfa2",
+      "text": "Regardless of the farm context, spending time to detect lame cows and to treat them is crucial, and there is a need to consider both measures in dairy herds. Digital dermatitis plays a major role in total lameness cases, with a high correlation among herd-level DD prevalence, lameness prevalence, and MLD [29]. The incidence rate of lesion development has been reported to be four lesions per 100 cow foot-months on average [53]. Treponema spp. have been implicated as the causative agents in DD due to their identification in DD lesions [54]. However, the in-field diagnosis has mainly been based on the visual inspection of the feet during trimming sessions [55]. This inspection method has been adopted as a gold standard method by many researchers [56,57]. Management of DD requires implementation of collective FBs at the herd level [22,23]. However, lameness detection and FB application are time-consuming measures, in the context where time is already a scarce resource for the farmer. As a result, the time spent should be effectively allocated to obtain the best profitability as possible.",
+      "textSha256": "5b5b951d75f003f20f4a89a70c0307c72e400ddf713d181ab4f8a077d730cfa2",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:62f2f94a961474dae5e37e08e36499ee501cb1695d61ea1c24378d8575979c51",
+      "text": "tegies to improve herd-level animal welfare and to reduce economic losses to the farmer [61].",
+      "textSha256": "62f2f94a961474dae5e37e08e36499ee501cb1695d61ea1c24378d8575979c51",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:6eb66aaffb3615b33665d062e3094980ad728ae55f61477370367ef56812406e",
+      "text": "In the context of digital dermatitis management, this study demonstrates the economic benefit of allocating time to footbath application to maintain both good welfare level and gross margin, and time devoted to observation can be reduced in such a perspective. The optimized gross margin is reached for the overall time spent on footbath application ranging from 17.8 to 22.3 h/month, allowing a certain hiring policy, with an upper limit ranging from 16.1 to 19.8 h per month, and optimizing both benefits and farmer-related time allocation. The combination of footbath application and preventive trimming is economically relevant.",
+      "textSha256": "6eb66aaffb3615b33665d062e3094980ad728ae55f61477370367ef56812406e",
+      "section": "5. Conclusions",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:712b97b01bd84b6fb2e6e59e1e682530e055475517ef2268c452723280d78640",
+      "text": "The key variables used in the present study are evidenced based, and the final choices of variables to be included in the study were based on the literature and author’s experience. Previous studies have highlighted that preventive trimming is beneficial and have shown that routine trimming reduced lameness cases by 25–34%, especially non-infectious foot diseases [45,50]. However, because of a lack of confidence regarding the benefits, only 12.9% of farms have adopted preventive trimming [18]. It is critical to bring economic arguments to veterinarians to convince farmers to adopt best management practices.",
+      "textSha256": "712b97b01bd84b6fb2e6e59e1e682530e055475517ef2268c452723280d78640",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:76497f19e27dbb3fba9eb4390ee33636aa0231b702f8a8364e3b7e4212970c40",
+      "text": "First, the optimal time to spend on FB application ranged from 17.8 to 22.3 h per month, which represented between 12.8% and 15.9% of the total monthly working time of a full-time employee (based on a working week duration of 35 h). In other words, the optimal time devoted to FB application could be achieved by a half-time worker working approximately one week per month.",
+      "textSha256": "76497f19e27dbb3fba9eb4390ee33636aa0231b702f8a8364e3b7e4212970c40",
+      "section": "3. Results",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:80351acc3263c869b05bc816072fb4c3df2eefdbcb4fb62c8e9de3c005920c7d",
+      "text": "Time dedicated to lameness management (AllLameTime) was classified into five classes, mimicking five different scenarios corresponding to farmers’ commitments. Each month, farmers could spend less than 7 h (poor implication), between 7 and 14 h (low implication), between 14 and 21 h (moderate implication), between 21 and 28 h (good implication), and between 28 and 35 h (excellent implication) for lameness management. Based on the range highlighted in a previous study and discussed above [29], five classes of MLD were generated, representing five different levels of lameness-related cow welfare as follows: between 4 and 8 weeks (excellent level of cow welfare), between 8 and 11 weeks (good level of cow welfare), between 11 and 14 weeks (moderate level of cow welfare), between 14 and 17 weeks (low level of cow welfare), and between 17 and 20 weeks (poor level of cow welfare).",
+      "textSha256": "80351acc3263c869b05bc816072fb4c3df2eefdbcb4fb62c8e9de3c005920c7d",
+      "section": "2.2. Outcomes and Metrics",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:81a62c4e4800174de09c41878ac70622892569189e761622478d92508bf90fb1",
+      "text": "A better understanding of substitutions for these actions devoted to lameness management in order to increase financial performances of farms while improving animal welfare and limiting extra labor is of interest to the dairy industry. The objective of the present study is to determine the most effective time to be allocated for DD management and to quantify the marginal gain for extra time devoted to DD management in dairy herds.",
+      "textSha256": "81a62c4e4800174de09c41878ac70622892569189e761622478d92508bf90fb1",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:8e36e98e9a5c04d5cc0a936c8156d6f99ce791da64ed0a7d720727f06d5ed3ca",
+      "text": "The inclusion of a hiring strategy was also explored. Assuming the quadratic function governing the evolution of the marginal gain as a function of the time spent on FB application (see above), the break-even point of employment for a farm worker was calculated by comparing it to the marginal hourly gain obtained in each scenario and based on a gross hourly income of 11.27 euros (French Agricultural Chamber basis).",
+      "textSha256": "8e36e98e9a5c04d5cc0a936c8156d6f99ce791da64ed0a7d720727f06d5ed3ca",
+      "section": "2.4. Optimization under Constraints and Econometrics",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:90dad3aee0610ae651b71b699269b1e250e6e45b6816ade47f50b464131a59bc",
+      "text": "Whatever the combination of scenarios, hiring an employee is an effective option for the farmer, both to keep benefits in time devoted to FB application and to gain time which should be allocated to other crucial tasks such as heat detection, feeding plans, or housing management. The calculated break-even points will be helpful for farmers in order to achieve the best herd management as possible, integrating both profitability and time allocation.",
+      "textSha256": "90dad3aee0610ae651b71b699269b1e250e6e45b6816ade47f50b464131a59bc",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:90de20217a25401667c76e0edfb289c1ae90bec3097217da443e74cd44a5995f",
+      "text": "More desirable scenario. Lower levels of welfare (i.e., MLD > 11 weeks, half-right side of Table 4) are observed in the context where scenarios of flooring, trimming, and hygiene are variable (red/green), whereas MLD ≤ 11 weeks is almost always associated with the most acceptable scenarios CONCRETE, TRIM, and SCRAP>8 (green). Most of the change in MLD is linked to lameness detection and FB application scenarios. Scenarios associated with “good practices” in FB application (i.e., low numbers of classes) are observed in classes of low MLD, and vice versa. Scenarios associated with “good practices” in lameness detection (i.e., high numbers of classes) are also observed in classes of low MLD, and vice versa.",
+      "textSha256": "90de20217a25401667c76e0edfb289c1ae90bec3097217da443e74cd44a5995f",
+      "section": "3. Results",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:93111ab88c8001106bfeb8f6cba7d828a667d76b85baf77464c8d7e5a0f7061c",
+      "text": "The econometric analysis of the relationship between the time spent for FB application in the context of DD management and GM for the eight combinations of scenarios (CONCRETE_TRIM_SCRAP>8, CONCRETE_TRIM_SCRAP≤8, CONCRETE_NOTRIM_SCRAP>8, CONCRETE_NOTRIM_SCRAP≤8, TEXTURED_TRIM_SCRAP>8, TEXTURED_TRIM_SCRAP≤8, TEXTURED_NOTRIM_SCRAP>8 and TEXTURED_NOTRIM_SCRAP≤8) (Figure 4) strongly follows a second-degree polynomial (r-squared ranging from 0.74 to 0.84). Depending on the combination, the optimized GM is reached for overall time spent for FB application ranging from 17.8 to 22.3 h/month (Table 5). The highest values of GM correspond to a zero marginal gain, as illustrated in Figure 5 and Table 5 (see below). Whatever the combination of scenarios observed, the optimum is observed on the right of the graph, showing the high economic interest of spending time on FB application to manage DD.",
+      "textSha256": "93111ab88c8001106bfeb8f6cba7d828a667d76b85baf77464c8d7e5a0f7061c",
+      "section": "3. Results",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:9eee27080f236f5716b31feb3a1c10be652c33a5eda4e2745c0402f4e9e7bcd5",
+      "text": "For the 25 different combinations of constraints (AllLameTime and MLD), the best and second-best results of scenarios are presented in Table 4. For instance, for the lowest classes of MLD and AllLameTime (upper left part of the table), the two optimal scenarios are “CONCRETE_TRIM_SCRAP>8_LD_2_FB_0” and “CONCRETE_TRIM_SCRAP>8_LD_2_FB_1”, corresponding to the scenarios in which the floor is concrete, preventive trimming is performed, daily scraping frequency is above eight times, lameness detection is 80% lower than the standard implemented one [28], and the DD prevalence for which a collective FB is applied is 0% or 5%. The color code helps to classify the scenarios from the less acceptable (red) to the most acceptable (green), and helps to make the interpretation easier.",
+      "textSha256": "9eee27080f236f5716b31feb3a1c10be652c33a5eda4e2745c0402f4e9e7bcd5",
+      "section": "3. Results",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:9ef87a6bf5932df6c99c6a8f3fbe188d2f72ac768eedfb42b991ab65b8b28559",
+      "text": "A simulated stabilized 100 in-milk cow herd was used as a unique starting base for all scenarios for a 728-week simulation with 100 iterations each. The last 520 weeks were included in the results analysis to obtain stable results. The results of the preliminary study showed a mean lameness prevalence of 55%. Relative contributions of DD, interdigital dermatitis, interdigital phlegmon, sole ulcer, and white line disease were 36%, 28%, 4%, 19%, and 13%, respectively. The mean herd-level prevalence of DD was 28% [29].",
+      "textSha256": "9ef87a6bf5932df6c99c6a8f3fbe188d2f72ac768eedfb42b991ab65b8b28559",
+      "section": "2.1. Dairy Health Simulator",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:a8a11acc039c8ed07c2c851a7699dd83da6cb3483c0a9b9cce1d0f8f363cff4c",
+      "text": "The optimal time of use of the FB as well as the marginal gain in time spent for FB application was determined based on a farmer exclusively working on his own. The possibility of hiring an employee was also studied to determine the possible profitability of such an investment.",
+      "textSha256": "a8a11acc039c8ed07c2c851a7699dd83da6cb3483c0a9b9cce1d0f8f363cff4c",
+      "section": "3. Results",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:ae94c8a83ce2a67051480b604e5b917cdaa36f87f1bc06e7af647d35332cb3cf",
+      "text": "The medium lameness duration (MLD) [29] represents the mean period during which one given cow remains lame, i.e., the number of weeks during which one cow exhibits a lameness score greater than or equal to 3. This parameter is expressed in weeks and ranges from 4.6 to 20 weeks, depending on the different in-farm situations [29].",
+      "textSha256": "ae94c8a83ce2a67051480b604e5b917cdaa36f87f1bc06e7af647d35332cb3cf",
+      "section": "2.2. Outcomes and Metrics",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:b3f219a4bdd8355d59f98bb8cf050f3b8cad45b354134c6b6b6fadae3775c347",
+      "text": "A specific module (DHS_Lame), which had been previously described in the literature, was built to accurately simulate the occurrence and consequences of 5 claw disorders, i.e., sole ulcer, white line disease, interdigital phlegmon, interdigital dermatitis, and DD [29]. M-stage dynamics were also implemented [41,42] in order to accurately simulate DD occurrence (Figure 1). Existing interactions between foot diseases were included [42], as well as interactions with other diseases such as mastitis and subclinical ketosis [43]. Each claw etiology is specifically responsible for subsequent milk yield losses [34], and each claw disorder generates a certain degree of lameness quantified by a 5-scale lameness score classification [27]. Each level of lameness score is responsible for reproductive disorders such as increased luteal phase duration [44] and a lack of heat expression [29]. The farmer-level ability to detect lame cows depends on the lameness score [28] and was implemented in the model. Once cows were detected as lame, appropriate treatments (claw trimming, including foot block application for white line disease, sole ulcer and interdigital dermatitis, systemic antibiotics for in",
+      "textSha256": "b3f219a4bdd8355d59f98bb8cf050f3b8cad45b354134c6b6b6fadae3775c347",
+      "section": "2.1. Dairy Health Simulator",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:c0ed0cad9b5649ee42aad7166c6b6760fffba60c6740d801bea2423770b1b664",
+      "text": "Lame cows can also be automatically detected thanks to image-processing techniques, kinetic or kinematic processes, often with poor specificity for early detections [34]. Infrared thermography is a technique for detecting lame cows by identifying foot-located inflammatory processes through the assessment of surface thermal responses under various conditions [35]. However, this new and non-invasive technique also lacks specificity in identifying lame cows [36]. Time spent for treatment includes time spent for trimming chutes, antibiotic administration, and collective FB application to specifically treat active lesions of DD, which is recommended when the prevalence of DD exceeds 20% [37]. Between 0 and 96.7% of dairy herds are challenged by DD occurrence worldwide [38], and the majority of time spent for treatment is widely devoted to FB application [18]. Footbath application is, therefore, one critical point in the time spent for treatment of lame cows. As a result, early detection of lame cows as well as subsequent, prompt, and appropriate treatment are critical points to minimize losses and to improve animal welfare. Inspections and the time for treatment are both considered to b",
+      "textSha256": "c0ed0cad9b5649ee42aad7166c6b6760fffba60c6740d801bea2423770b1b664",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:c41317f8042a41ce7473d56411eaef40e462d07906d5c3cee7a9025ef4cdce85",
+      "text": "The milk workshop’s gross margin (GM) was calculated as the difference between gross sales and workshop’s operational costs (Equation (1)):(1)GMs=(MilkRs+MeatRs+AnimRs)−(FeedEs+ReproEs+VetEs+TrimEs+TreatEs+StrawEs) where MilkRS, MeatRS, and AnimRS are revenues from milk, meat production, and sold animals (including claves and pregnant heifers), respectively, and FeedES, ReproES, VetES, TrimES, TreatES, and StrawES are expenses from feeding cost, reproduction cost, veterinary cost, treatment cost, trimmer cost, and strawing cost, respectively.",
+      "textSha256": "c41317f8042a41ce7473d56411eaef40e462d07906d5c3cee7a9025ef4cdce85",
+      "section": "2.2. Outcomes and Metrics",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:d30cea6e9b9ff6f52ab3a2c6e6252edff2b40c0c81e4d130c6a27a4ee906b919",
+      "text": "The present results confirm that the overall time spent for lameness management (AllLameTime) is highly sensitive to the constraint time spent for lameness detection (DetectTime). Lameness detection has already been identified as a time-consuming task [18,39,58] and lameness detection through lameness 5-scale scoring has low sensitivity, leading to low economic value attached by farmers to their application [59]. Acute cases of lameness induce major inflammatory processes explaining severe pain, such as increased levels of haptoglobin and proinflammatory cytokines [60]. If lameness is not detected early, acute inflammatory processes turn into chronic stages and have systemic repercussions with hormonal dysfunction leading to reproductive disorders [60]. Moreover, the effectiveness of any type of treatment is significantly reduced in the case of chronic cases [61]. As a result, acute cases of lameness turn into chronic stages and lead to negative consequences on reproductive performance (e.g., an increase in metritis prevalence [62] and an increase in luteal phase duration [44]). As with the management of chronic mastitis, chronic cases of lameness should be included in culling stra",
+      "textSha256": "d30cea6e9b9ff6f52ab3a2c6e6252edff2b40c0c81e4d130c6a27a4ee906b919",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:d8333faae132c15761649a1e39e2c52fd9f4dadd6e367a790baf759692d66619",
+      "text": "The break-even point was calculated for all the combinations of scenarios. The results are presented in Table 6. Depending on the combinations of scenarios, the break-even point ranged from 16.1 and 19.8 h per month (corresponding to the combinations of scenarios TEXTURED_NOTRIM_SCRAP>8 and CONCRETE_TRIM_SCRAP≤8, respectively). In other words, this break-even point is the maximum amount of time that an employee can be hired per month in order to keep the profitability of spending time of FB application.",
+      "textSha256": "d8333faae132c15761649a1e39e2c52fd9f4dadd6e367a790baf759692d66619",
+      "section": "3. Results",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:dcfb6ce6974ce1b21f28e79f39d2567a8d86ea57eaa0b0d8ea9e9b14942b36e7",
+      "text": "me technical knowledge to rightly classify the cows. Lameness detection consequently depends on the degree of lameness [28], farmers’ skills, and time allocated to this task. The combination of these three aspects generates different levels of expertise in the detection of lame cows, which has already been investigated in a previous study [29]. On dairy farms, lameness is often underestimated [18,30,31] because of a lack of consistent knowledge on the subject, especially about the different degrees of lameness and the ability to detect all of them, particularly the most discrete cases [4,27,30,31]. Underestimation ranges from 17% to 30% [32,33] and induces negative outcomes for farmers. A previous study showed that one extra week spent in a lame state for one cow cost 12.1 euros [29].",
+      "textSha256": "dcfb6ce6974ce1b21f28e79f39d2567a8d86ea57eaa0b0d8ea9e9b14942b36e7",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:dd0713e77039780e93a5598946a404e7e9988a810ece5a540514aaf4617317b3",
+      "text": "The dynamics among the foot diseases were simulated stochastically and holistically leading to a panel of lameness prevalence as a result of different combinations of scenarios: flooring (concrete (CONCRETE) vs. textured (TEXTURED)), scraping frequency (≤8 times per day (SCRAP ≤ 8) vs. >8 times per day (SCRAP > 8)), and existence of preventive trimming (yes (TRIM) vs. no (NOTRIM)) (Table 1). Moreover, a standard level of lameness detection corresponding to 30 min spent per day was simulated (LD_6) by referring to the literature [28]. Ten other levels of detections (5 below and 5 above) were simulated, from no detection of lame cows at all (LD_1) to detection two times better than a standard farmer (LD_11) (Table 2). The prevalence of DD that led to footbath application was 20% [37] in the base scenario (FB_4) and simulations included steps of 5% of the threshold, from footbath systematically used to whatever the DD prevalence (FB_0) to footbath never applied (FB_9) (Table 3).",
+      "textSha256": "dd0713e77039780e93a5598946a404e7e9988a810ece5a540514aaf4617317b3",
+      "section": "2.3. Management Scenarios",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:de688def040f62bfbb5c907a6dfdd8f6d21df3257b0795d232e457f1524064cc",
+      "text": "These different sets of scenarios and their combinations brought a wide range of prevalence for lameness and DD.",
+      "textSha256": "de688def040f62bfbb5c907a6dfdd8f6d21df3257b0795d232e457f1524064cc",
+      "section": "2.3. Management Scenarios",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:e795dab7658c3b182f360dfa724cdaca3f00f988e57cae4b7ad612429bc639cc",
+      "text": "Spending less time on lameness detection but more time on footbath application can result in the following: (i) reducing overall time for lameness management (AllLameTime), (ii) maintaining good welfare level (MLD), and (iii) obtaining the highest margin in the set of combinations of scenarios (Figure 5). The easiness of FB application, without negative side effects, combined with economic benefits demonstrates that FB application is a highly profitable practice. The therapeutic and preventive efficacies of FB in DD cases have been widely discussed in the literature. The choice of the active principle in the FB preparation is also a point of discussion. A meta-analysis showed that a 5% CuSO4-based FB used at least four times a week was the only significantly effective protocol for the curative treatment of DD [22]. Preventive efficacy was not proven, and therefore, it was not included in the calibration. Applying a FB is an easy routine with a systematic protocol to follow, and should be promoted for both the farmers’ and the cows’ welfare. Spending time on detection of lame cows requires more skills to determine cows’ lame status and behaviors. It also requires a time slot specifi",
+      "textSha256": "e795dab7658c3b182f360dfa724cdaca3f00f988e57cae4b7ad612429bc639cc",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:ee74aac9db634d393659a18c09ce9124e9ab8da5d3322df4a14aa46f63736dbb",
+      "text": "However, in practice, the separation of tasks is not so obvious, and the allocation of time is not performed in a strict mechanical way. In general, lameness detection is performed through the observation of cows for parameters related to reproduction (e.g., heat detection) or any other animal health issues. Here, we have a spillover effect, known as the health impacts and costs that extend beyond a health intervention or program’s targeted recipient to unintentionally impact other recipients either in a positive or negative way [63]. This aspect inevitably induces a bias in the allocation of a farmer’s time and it is a limitation of the present study.",
+      "textSha256": "ee74aac9db634d393659a18c09ce9124e9ab8da5d3322df4a14aa46f63736dbb",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:ee7de681ff5984c9e0a48562208fef76bcbaba62f3d45bba5f2c5792d85ab57f",
+      "text": "The econometric approach shows that the optimized GM is reached for overall time spent on FB application ranging from 17.8 to 22.3 h/month for the present 100-cow simulated dairy herd, depending on the scenarios (Figure 5 and Table 5). To the best of our knowledge, this is the first study to investigate the relationship between time allocation for FB application and producers’ profits. Previous studies have proposed standardized protocols based on prevalence thresholds to manage digital dermatitis [23,37].",
+      "textSha256": "ee7de681ff5984c9e0a48562208fef76bcbaba62f3d45bba5f2c5792d85ab57f",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:efe42a790533c2290fdb074e09914ea0b61187ce4d2143193567624e851c8589",
+      "text": "Foot diseases are one of the most important concerns in dairy herds [1,2,3]; studies in the literature describes a wide range of prevalence, from 5% to 55% [4,5,6,7,8]. Foot diseases lead to deterioration in cow welfare, reduced feed intake, severe pain, arched back, as well as abnormal posture and walking [9,10]. Foot diseases also cause major economic losses, through treatments, reduced milk production, discarded milk due to antimicrobial use, deteriorated reproductive performance, early culling, and interactions with other diseases such as subclinical ketosis and mastitis [11,12,13]. The estimations, available in the literature, of the costs associated with lameness, including all types of etiologies, range between 43 and 1040 euros/case/year [2,5,11,13,14,15,16]. Although from 27% to 38% of farmers only consider foot diseases as moderate or large problems in herds [17,18], lameness management is one of the most important challenges for farmers [17,19]. Management of lameness relies on different procedures at the cow level, such as trimming or use of non-steroidal anti-inflammatory and antimicrobial drugs [20], which require observational time to detect lame cows. Short-term her",
+      "textSha256": "efe42a790533c2290fdb074e09914ea0b61187ce4d2143193567624e851c8589",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ani13121988:f718dedbab2cf440976700b62fa85f2a823eaf66d97e2f60889dd27cffb659fe",
+      "text": "Second, we show that the marginal gain of time spent on FB application is more important when the floor is textured, although textured floors increased the relative risk for claw disease. This can be interpreted as a substitution effect altogether acting as a compensation. Third, the marginal gain of time spent on FB application is more important in the case of limited hygiene (SCRAP≤8). A lack of hygiene is known to be a critical point in foot disease occurrence, especially in the case of digital dermatitis [47,65]. This suggests that FB application may have a substitution effect on those deteriorated scenarios. Even though FB has a better marginal gain in the case of limited hygiene, our results do not suggest that limited hygiene should be promoted, since the highest GM is systematically observed in the scenario with SCRAP>8 (Table 4).",
+      "textSha256": "f718dedbab2cf440976700b62fa85f2a823eaf66d97e2f60889dd27cffb659fe",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC10294801",
+        "doi": "10.3390/ani13121988",
+        "url": "https://doi.org/10.3390/ani13121988",
+        "title": "Management of Digital Dermatitis in Dairy Herds: Optimization and Time Allocation",
+        "authors": [
+          "Rodolphe Robcis",
+          "Ahmed Ferchiou",
+          "Mehdi Berrada",
+          "Didier Raboisson"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10294801/fullTextXML",
+        "retrievalSha256": "369c88a1cc0c1036a6e9d4fad99038ac02f86242125d59c821ae7843a08385b9"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

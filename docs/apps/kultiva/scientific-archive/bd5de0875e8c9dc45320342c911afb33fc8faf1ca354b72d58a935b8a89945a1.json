@@ -1,0 +1,1458 @@
+{
+  "source": {
+    "pmcid": "PMC13822496",
+    "doi": "10.1128/spectrum.02130-26",
+    "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+    "authors": [
+      "Xiu-Lan Zhao",
+      "Qi Zhang",
+      "Pei-Wu Li",
+      "Chao-Xi Luo"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+    "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+    "reportSha256": "877639feb499daac491f1f9f408ecd90c534c9590ba40e12dab166347ba29bd5",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.1128/spectrum.02130-26:00118e711d57364b298c5aceeff827d6a1cdd8ea6b8eea5a11c3e822df71f2d1",
+      "text": "The prepared transformation fragments (total concentration of >5 ng) were combined with 200 µL of ice-cold STC buffer in a 10 mL centrifuge tube and mixed gently by pipetting. Then, 100 µL of freshly prepared protoplasts (1 × 10⁶ cells/mL) were added and mixed thoroughly. The mixture was kept on ice for 30 min. Subsequently, 200, 400, and 800 µL of PEG buffer (prepared by weighing 50 g of polyethylene glycol [PEG 4000], adding 1 mL of 1 M Tris-HCl solution [pH 7.5] and 1 mL of 1 M CaCl2 solution, heating and stirring to dissolve, making up the volume to 100 mL with ddH2O, and sterilizing at 121°C for 20 min) were added sequentially, followed by gentle inversion to mix. After addition, the mixture was incubated on ice for 20 min. Finally, 1 mL of pre-cooled STC buffer was added, and the mixture was kept on ice for an additional 10 min. When screening for ΔpyrG positive transforments, the entire transformation mixture was added to approximately 40°C regeneration medium with uridine (1 g/L), uracil (1 g/L), and 5-FOA (2 mg/mL), 2 µg/mL of carbendazim was added when screening for β-tubulin E198A, mixed by gentle swirling, and poured into plates. While performing pyrG complementation, n",
+      "textSha256": "00118e711d57364b298c5aceeff827d6a1cdd8ea6b8eea5a11c3e822df71f2d1",
+      "section": "Protoplast preparation and genetic transformation",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:0169095d5633e7a1ae26e47b8b97db515e5d51109e918221f542408895091867",
+      "text": "sdD knockout, and overexpression mutants, no additional agents need to be added to the regeneration medium. The plates were inverted and incubated in the dark at 30°C for 36 h. Single colonies were picked, and mycelial tips were transferred to PDA plates. After 3 days of cultivation, genomic DNA was extracted for subsequent verification.",
+      "textSha256": "0169095d5633e7a1ae26e47b8b97db515e5d51109e918221f542408895091867",
+      "section": "Protoplast preparation and genetic transformation",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:01c11adf87022698b6314cbf47a81b1623fbfd98020ac6621f09a6810571b871",
+      "text": "At present, polyethylene glycol (PEG)-mediated protoplast genetic transformation, electroporation transformation, restriction enzyme-mediated integration (REMI), shock-wave-mediated transformation (SWMT), biolistic transformation, and Agrobacterium tumefaciens-mediated transformation (ATMT) are commonly used genetic transformation methods for filamentous fungi (1–5). Due to the convenience of the PEG-mediated method, it has been widely used in the study of gene functions in various filamentous fungi, such as Trichoderma reesei (6), Alternaria oxytropis (7), Clonostachys rosea (8), Colletotrichum falcatum (9), and Aspergillus nidulans (10).",
+      "textSha256": "01c11adf87022698b6314cbf47a81b1623fbfd98020ac6621f09a6810571b871",
+      "section": "INTRODUCTION",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:05ce181213fcd347327ee3b2b5d724c1785c85e2eff44bb843041f423f06031d",
+      "text": "To investigate the role of nsdD under less favorable nutrient conditions, phenotypic analysis was performed on the nsdD mutant strains cultured on WKM medium. The results showed that, compared with A. flavus-SD, the radial growth diameters of the ΔnsdD and ΔnsdD::C strains were significantly reduced, while OE nsdD did not exhibit statistically significant differences compared to A. flavus-SD (Fig. 6A and B). Regarding sclerotium formation, a striking phenotypic dichotomy was observed among the strains. The ΔnsdD exhibited a complete loss of sclerotia, while the OE nsdD strain produced abundant sclerotia, showing a significant increase of approximately 56.2% in quantity compared to the WT. Meanwhile, the ability of the ΔnsdD::C to form sclerotia had returned to the level of the wild type (Fig. 6C). These results indicate that nsdD acts as a positive regulator of sclerotia formation in A. flavus under WKM conditions.",
+      "textSha256": "05ce181213fcd347327ee3b2b5d724c1785c85e2eff44bb843041f423f06031d",
+      "section": "The influence of nsdD on sclerotia formation",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:094be09d746f7ce0e723bd1770fa0250abedf12146e65708647cdb6f688ee74b",
+      "text": "All A. flavus wild-type strains used in this study are listed in Table S1. These strains were isolated from peanuts or the rhizosphere soil of peanuts in the peanut-producing areas in China. The mutant strains constructed in this study are listed in Table 1. The A. flavus SDJY 104-1 (abbreviated as A. flavus-SD) served as the wild-type control and parental strain. Strains were routinely activated and assayed for growth and spore production on potato dextrose agar (PDA; 200 g/L potato, 20 g/L glucose, and 15 g/L agar). AFB1 production was induced in yeast extract-sucrose (YES) medium (20 g/L yeast extract, 150 g/L sucrose, 1 g/L MgSO4·7H2O, and 15 g/L agar). Sclerotia formation was assessed on WKM medium (Coolaber, Beijing). For transcriptomic analysis, mycelial pellets were cultured in liquid Sabouraud medium (Hopebio, Qingdao) and collected for RNA extraction. Potato dextrose broth (PDB; 200 g/L potato and 20 g/L glucose) was used to culture mycelial pellets with shaking and for transformation. Protoplast regeneration during transformation was carried out on regeneration medium (342 g/L sucrose, 1 g/L casein hydrolysate, 1 g/L yeast extract, and 15 g/L agar). Positive transformant",
+      "textSha256": "094be09d746f7ce0e723bd1770fa0250abedf12146e65708647cdb6f688ee74b",
+      "section": "Strains and culture media",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:0d7bfdd3b1bb21e3c07e2527073e4e1a34301ecabcc7f3fa0a696dbf19269070",
+      "text": "We successfully employed the pyrG gene, utilizing 5-FOA counter-selection, and engineered a mutant β-tubulin (E198A) conferring carbendazim resistance. The validation of the ΔpyrG and β-tubulin E198A strains confirmed the precision of our approach. Complete knockout of pyrG rendered the strain auxotrophic yet resistant to 5-FOA, while the β-tubulin E198A mutation conferred a 500-fold increase in fungicide resistance without compromising fitness. Crucially, both tool strains exhibited no significant alterations in growth rate, sporulation, or secondary metabolism compared to the WT. This is a significant improvement over previous systems that often suffer from unintended pleiotropic effects due to marker integration or mutagenesis (34). By constructing these dual toolkits, we provide a flexible platform where pyrG serves for initial knockout/overexpression, and β-tubulin E198A facilitates subsequent complementation or double-knockout experiments, thereby streamlining the functional genomics pipeline for this economically vital pathogen. Although the β-tubulin E198A point mutation that can lead to resistance to carbendazim has been verified in various fungi, this is the first time to",
+      "textSha256": "0d7bfdd3b1bb21e3c07e2527073e4e1a34301ecabcc7f3fa0a696dbf19269070",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:1511b8a91f894b91db77e6808f7593fc0d8aaf0e39bc3e0ea93f9d0b06b73015",
+      "text": "53 × g for 10 min, and the whitish pellet was gently washed with 2 mL of STC buffer (1.2 M D-sorbitol, 10 mM Tris-HCl [pH 7.5], 50 mM CaCl₂) by tilting the tube. After discarding the STC, the pellet was resuspended in an appropriate volume of STC buffer, and the protoplast concentration was adjusted to 1 × 10⁶ cells/mL for subsequent use.",
+      "textSha256": "1511b8a91f894b91db77e6808f7593fc0d8aaf0e39bc3e0ea93f9d0b06b73015",
+      "section": "Protoplast preparation and genetic transformation",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:16b40aa9d16bcaf1c4d7bd88020ecaeab4ffafea8b1de0281ff7fb99979c632b",
+      "text": "PDA media with different concentration gradients of 5-FOA (0, 0.4, 0.8, 1.2, 1.6, and 2.0 mg/mL) and carbendazim (0, 0.4, 0.8, 1.2, 1.6, and 2.0 µg/mL) were prepared and inoculated with 1 µL of spore suspension. The plates were inverted and incubated in the dark at 30°C for 7 days, and then the colony diameter was measured and colony morphology was photographed.",
+      "textSha256": "16b40aa9d16bcaf1c4d7bd88020ecaeab4ffafea8b1de0281ff7fb99979c632b",
+      "section": "Determination of the minimum inhibitory concentrations of 5-FOA and carbendazim",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:1d4be567ba1b41b5c27d8981b838589c44534cf8a79bc768d06a5227fe61a347",
+      "text": "The nsdD knockout strain was verified by PCR amplification of the pyrG, nsdD gene, up (5′ upstream homologous fragment + 5′ portion of pyrG) and down (3′ portion of pyrG + 3′ downstream homologous fragment) fragments. The nsdD overexpression strain was verified by amplifying fragment 1 (pyrG + TrpC promoter + nsdD), fragment 2 (TrpC promoter + nsdD), up (5′ upstream homologous fragment + 5′ portion of pyrG), and down (3′ portion of pyrG + TrpC promoter + flag + nsdD + 3′ downstream homologous fragment). The expression of the target gene nsdD was evaluated with RT-qPCR to detect whether the nsdD gene knockout, complementation, and overexpression were successful. PCR amplification and RT-qPCR were combined to verify whether the mutant strain of the nsdD gene has been successfully constructed.",
+      "textSha256": "1d4be567ba1b41b5c27d8981b838589c44534cf8a79bc768d06a5227fe61a347",
+      "section": "Verification of mutant strains",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:1d8c919ec9cd207eb73a9eb6555fe8b39af03466f7f69f21a6ffee9cf10c37ea",
+      "text": "f pyrG + TrpC promoter + nsdD + downstream fragment, 3,467 bp) indicate that the overexpression of nsdD was successful (Fig. 3C).",
+      "textSha256": "1d8c919ec9cd207eb73a9eb6555fe8b39af03466f7f69f21a6ffee9cf10c37ea",
+      "section": "Identification of nsdD mutant strains",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:1f242c8b1f59663a688b6962498d32b4ba10a8da4f858b3b85067a63c4551953",
+      "text": "lectable markers was equally pivotal; A. flavus is notoriously recalcitrant to standard antibiotics like hygromycin, necessitating alternative selection strategies.",
+      "textSha256": "1f242c8b1f59663a688b6962498d32b4ba10a8da4f858b3b85067a63c4551953",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:267421e73519a36f217593fdf1d0cf7615d1897d213af210541f6ac641cd2e6b",
+      "text": "Phenotypic characterization of the nsdD mutant strains was also performed on YES medium. The results showed that compared with A. flavus-SD, the colony diameter of the ΔnsdD was severely compromised, while the colony diameter of the OE nsdD showed no significant differences from the WT (Fig. 5A and B). For ΔnsdD::C, it significantly restored growth compared with ΔnsdD, but it was still not at the wild-type level (Fig. 5A and B). Regarding the AFB1 production capacity, the ΔnsdD was completely abolished in AFB1 production, while the ΔnsdD::C restored the ability significantly compared to ΔnsdD, indicating that nsdD is indispensable for aflatoxin biosynthesis. It should be noted that the OE nsdD exhibited a dramatic reduction in AFB1 production, with levels decreased by approximately 82.3% compared with the wild type (Fig. 5C). These findings demonstrate that nsdD serves as a critical regulator of aflatoxin biosynthesis in A. flavus, as insufficient or excessive expression of nsdD adversely affects aflatoxin biosynthesis.",
+      "textSha256": "267421e73519a36f217593fdf1d0cf7615d1897d213af210541f6ac641cd2e6b",
+      "section": "The influence of nsdD on AFB1 production",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:270b91fde109daf56dcd58aa88014d836e1ac2fe3a6d51490ff4dad84ec43a05",
+      "text": "Phenotypic assays were conducted on the ΔpyrG and the β-tubulin E198A strains. The results revealed that there were no significant differences between ΔpyrG, β-tubulin E198A, and A. flavus-SD in terms of growth rate, spore production, AFB1 production, and sclerotia formation on PDA, YES, and WKM, respectively (Fig. 2). The only difference was that compared with A. flavus-SD, ΔpyrG had sparse mycelium growing on the surface of the infected peanuts and significantly reduced spore production (Fig. 2). Thus, ΔpyrG can be used as a knockout and overexpression tool strain, while β-tubulin E198A can be used as a complementation and double knockout tool strain for subsequent studies.",
+      "textSha256": "270b91fde109daf56dcd58aa88014d836e1ac2fe3a6d51490ff4dad84ec43a05",
+      "section": "Morphological characteristics of ΔpyrG and β-tubulin E198A mutant strains",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:2824deef5f1bc00d10d8acb586ea4bc1782f8ca2bec311447c061f0f61f60e84",
+      "text": "The nsdD gene of A. flavus encodes a global GATA-type transcription factor (26). Its main function is to act as a crucial molecular switch, coordinating the regulation of the asexual development of the fungus, such as spore production and sclerotium formation, and secondary metabolism, particularly aflatoxin biosynthesis (27). Although the regulatory roles of nsdD have been documented in several Aspergillus species, it serves as an ideal reporter gene in this study due to its distinct phenotypic outputs upon genetic alteration. Therefore, as a proof-of-concept and to demonstrate the versatility of our newly established system, nsdD was selected for knockout, complementation, and overexpression to verify the feasibility and efficiency of the genetic transformation platform.",
+      "textSha256": "2824deef5f1bc00d10d8acb586ea4bc1782f8ca2bec311447c061f0f61f60e84",
+      "section": "INTRODUCTION",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:2a0eab6d205c5054b28e429e0a06e92d468770583142fe403d912bee86a2b136",
+      "text": "AFB₁ content was quantified by high-performance liquid chromatography with fluorescence detection (HPLC-FLD, Shimadzu, Japan). Chromatographic separation was performed on a C₁₈ column (4.6 mm × 150 mm, 5 µm) maintained at 35°C. The mobile phase consisted of methanol and ddH₂O (45:55, vol/vol) delivered at a flow rate of 0.800 mL/min. Post-column photochemical derivatization was carried out at 254 nm. Detection was achieved with a fluorescence detector set at excitation/emission wavelengths of 360 and 440 nm, respectively. The injection volume was 10 µL (32).",
+      "textSha256": "2a0eab6d205c5054b28e429e0a06e92d468770583142fe403d912bee86a2b136",
+      "section": "AFB₁ extraction and HPLC-FLD analysis",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:32014e4fdc6305a887ee4a09eb054d3e1106abefa5975f32abc62f5f16b70e9c",
+      "text": "Through PCR amplification, pyrG could not be amplified in ΔpyrG, and the full-length fragment was smaller than that of A. flavus-SD (Fig. 1A). This indicates that pyrG has been completely knocked out. In contrast, pyrG of ΔpyrG::pyrG::eGFP could be amplified, and the full-length fragment was longer than that of A. flavus-SD due to the addition of the eGFP fragment (Fig. 1A). This indicates that pyrG has been successfully complemented. At the same time, RT-qPCR only detected a very low expression level of pyrG in ΔpyrG, while the expression level of pyrG in ΔpyrG::pyrG::eGFP showed a significant increase compared with that in ΔpyrG, indicating that the pyrG knockout and complementation were successful (Fig. 1B). The ΔpyrG strain acquired 5-FOA resistance and could grow on the medium containing uridine (1 g/L), uracil (1 g/L), and 2 mg/mL 5-FOA. However, like WT, ΔpyrG::pyrG::eGFP did not have resistance to 5-FOA (Fig. 1C).",
+      "textSha256": "32014e4fdc6305a887ee4a09eb054d3e1106abefa5975f32abc62f5f16b70e9c",
+      "section": "Verification of ΔpyrG and β-tubulin E198A mutant strains",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:3914c8b9f291e4d195ad4be3f5e8c8c57488a38f6d676e3e8adffc1144237d2e",
+      "text": "Verification of the tool strain ΔpyrG was conducted by amplifying the pyrG and the full fragment (5′ upstream homologous fragment + pyrG + 3′ downstream homologous fragment) to verify whether the pyrG fragment had been successfully knocked out. Simultaneously, whether the ΔpyrG tool strain has acquired 5-FOA resistance was determined. The expression of the target gene pyrG was evaluated using RT-qPCR to verify whether the gene knockout and complementation had succeeded.",
+      "textSha256": "3914c8b9f291e4d195ad4be3f5e8c8c57488a38f6d676e3e8adffc1144237d2e",
+      "section": "Verification of mutant strains",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:3972beb1ded974bbc8b54edb8b430e947718e82ce0a7fba676e595bbdb03317c",
+      "text": "Primers were designed using Primer3Plus (https://www.primer3plus.com/) based on the target sequences (Tables S2 and S3) and were synthesized by Wuhan Tianyi Huayu Biotechnology Co., Ltd. (28). The DNA extraction was conducted using a rapid DNA extraction method (29). For the construction of ΔpyrG strains, as shown in Fig. S1A, the homologous upstream and downstream fragments of pyrG were amplified from the wild-type strain and fused by double-joint PCR. Using the PCR product from the previous step as the template, the transformation fragment 1 (upstream homologous fragment + 5′ portion of downstream homologous fragment) and fragment 2 (3′ portion of upstream homologous fragment + downstream homologous fragment) were amplified. These two fragments were used to replace the pyrG gene in the WT strain, thereby knocking out pyrG (Fig. S1A). Positive transformants of ΔpyrG were selected on regeneration medium with uridine (1 g/L), uracil (1 g/L), and 5-FOA (2.0 mg/mL) (30).",
+      "textSha256": "3972beb1ded974bbc8b54edb8b430e947718e82ce0a7fba676e595bbdb03317c",
+      "section": "Principle of constructing tool strains and mutant strains",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:39fd128989e8ebf02b0973b2726122d08b4284e4e839963339430885d9545d23",
+      "text": "Agrobacterium, with the β-tubulin gene as the selection marker (25). In this study, it was found that only the β-tubulin E198A mutation could confer carbendazim resistance to A. flavus.",
+      "textSha256": "39fd128989e8ebf02b0973b2726122d08b4284e4e839963339430885d9545d23",
+      "section": "INTRODUCTION",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:3bfbe452b431c1731e56bdff606df3dea22bf0741b980ff03730ba3de043557c",
+      "text": "Carbendazim belongs to the methyl benzimidazole carbamate (MBC) fungicides. MBCs are potent inhibitors of tubulin polymerization and exert their antifungal activities by targeting the β-tubulin subunit of microtubules, which results in the arrest of microtubule formation and a failure in cell division, subsequently leading to cell death (21). It has excellent control efficacy against diseases caused by fungi belonging to the phyla Ascomycota and Basidiomycota and some members of the order Eurotiales (22, 23). Mutations at different bases of this gene or different mutations at the same base can cause the pathogenic fungi to develop varying degrees of drug resistance. A relatively common phenomenon is that the 167th, 198th, and 200th amino acids of β-tubulin undergo changes (21). A point mutation (GAG→GCG, E198A) at codon 198 of β2-tubulin in a wild-type Fusarium asiaticum strain was introduced by site-directed mutagenesis followed by a split marker strategy. The site-directed mutants were verified and exhibited a high level of resistance to carbendazim (24). Wang et al. (25) successfully established an efficient genetic transformation system for Penicillium purpurogenum mediated by ",
+      "textSha256": "3bfbe452b431c1731e56bdff606df3dea22bf0741b980ff03730ba3de043557c",
+      "section": "INTRODUCTION",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:40f6dbd69cd34503598a41e015a20551ca60d8f1a2649dd7d276d6c780ec6437",
+      "text": "To verify the expression of nsdD at the transcriptional level in the mutant strains, the expression levels of nsdD in the knockout strain ΔnsdD, the complemented strain ΔnsdD::C, and the overexpression strain OE nsdD were detected by RT-qPCR. The results showed that the relative expression level of nsdD in ΔnsdD was extremely low, while it was recovered to the wild-type level in ΔnsdD::C and was upregulated by two times in OE nsdD (Fig. 3D).",
+      "textSha256": "40f6dbd69cd34503598a41e015a20551ca60d8f1a2649dd7d276d6c780ec6437",
+      "section": "Identification of nsdD mutant strains",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:61e59d1cd5d485ae6a4d24e7d3dd43381de85b954894fd7c5b87ec7c0a62919a",
+      "text": "AFB₁ was extracted using a methanol-based protocol. An agar plug (1 cm × 1 cm) containing mycelia was excised from the YES culture, transferred to a 1.5 mL tube with small steel beads, and homogenized for 3 min. Then, 1 mL of methanol was added, and the mixture was extracted overnight at room temperature. After centrifugation at 13,800 × g for 10 min, the supernatant was filtered through a 0.22 µm membrane and diluted 10-fold prior to analysis.",
+      "textSha256": "61e59d1cd5d485ae6a4d24e7d3dd43381de85b954894fd7c5b87ec7c0a62919a",
+      "section": "AFB₁ extraction and HPLC-FLD analysis",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:640d0b8d3f4b8081932caf2cd15477d27805ccfac7f3637549cc9cfdb0743010",
+      "text": "For Aspergillus flavus, since different strains have varying sensitivities to different antibiotics, different selectable markers can be chosen to construct the genetic transformation system. He et al. (11) first used patulin as a selectable marker to obtain transformants with stable and heritable expression of the ble gene (11). Han et al. (3) established a reliable and effective transformation protocol for A. flavus NRRL 3357 using Agrobacterium-mediated transformation (3). Jiang et al. (4) utilized the pyridoxine sulfoxide resistance gene (ptrA) as a selectable marker to establish a genetic transformation system for A. flavus LD-F (4). This strain was insensitive to hygromycin B (Hyg), neomycin (G418), and pyrimidine sulfanilamide (PT), so ptrA was selected as the selectable marker. Tao et al. (12) conducted a targeted integration of exogenous DNA into the sdh2R genotype (His 249 Leu) with resistance to carboxybenzothiazole compounds, showing the efficiency of positive transformants as high as 96% (12). Although several transformation methods have been reported for A. flavus, most rely on heterologous antibiotic-resistance markers. These systems are suboptimal when applied to ou",
+      "textSha256": "640d0b8d3f4b8081932caf2cd15477d27805ccfac7f3637549cc9cfdb0743010",
+      "section": "INTRODUCTION",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:6d13c56b6cbdf993dcf593ef814ce102d037f7c095edd60c8c500ca9afd59285",
+      "text": "e, the uracil biosynthesis pathway is highly conserved, and similar biochemical reactions exist in filamentous fungi, making it a commonly used selectable marker in the process of multiple gene knockout in filamentous fungi, such as Aspergillus niger (17), Pleurotus ostreatus (18), Aspergillus oryzae (19), and Penicillium rubens (20).",
+      "textSha256": "6d13c56b6cbdf993dcf593ef814ce102d037f7c095edd60c8c500ca9afd59285",
+      "section": "INTRODUCTION",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:6fcad7eb8e680e8539874b944c3177e84a432b99c9ca08c21056070a86826d84",
+      "text": "To demonstrate the role of nsdD in A. flavus, phenotypic characteristics of the nsdD mutant strains were investigated on PDA medium. The results showed that the mycelial growth of the knockout strain ΔnsdD was markedly reduced compared with that of A. flavus-SD, while the complemented strain ΔnsdD::C recovered to a certain degree compared with ΔnsdD, and the overexpressed strain OE nsdD did not show significant differences with A. flavus-SD (Fig. 4A and B). Regarding asexual reproduction, the spore production of ΔnsdD was significantly lower than that of the WT. In contrast, the spore production of ΔnsdD::C and OE nsdD did not show significant differences from that of the WT (Fig. 4A and C). Observation via scanning electron microscopy further indicated that the number of conidia produced on conidiophores in the ΔnsdD mutant strain was significantly lower than that in A. flavus-SD (Fig. 4D). These findings suggest that nsdD is essential for normal hyphal growth and conidiation in A. flavus.",
+      "textSha256": "6fcad7eb8e680e8539874b944c3177e84a432b99c9ca08c21056070a86826d84",
+      "section": "nsdD affects the sporulation of the A. flavus",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:779a303905e627803e2f86ccf750a32b8cbac7a3134c41de5f8b4f5bd42dd481",
+      "text": " construct the genetic transformation system of A. flavus.",
+      "textSha256": "779a303905e627803e2f86ccf750a32b8cbac7a3134c41de5f8b4f5bd42dd481",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:8577586960634100297ae48ba0c42956c0e9a4bb0624f19f5e24529131a20825",
+      "text": "Strains were cultured in liquid Sabouraud medium at 28°C with shaking at 200 r/min for 4 days. Mycelial pellets were collected by filtration, and total RNA was extracted using the RNAprep Pure Plant Total RNA Extraction Kit (Tiangen, China). cDNA was synthesized from 1 µg of total RNA using the Easy Script One-Step gDNA Removal and cDNA Synthesis SuperMix (TransGen, China). Quantitative PCR was performed on a QuantStudio 7 Flex Real-Time PCR System (Thermo Fisher) with 2× Sybr Green qPCR Mix (Lox ROX) according to the manufacturer’s instructions. Each sample was run in triplicate, and the average threshold cycle (Ct) was used for relative quantification with the 2−ΔΔCt method (31). Primers are listed in Tables S2 and S3.",
+      "textSha256": "8577586960634100297ae48ba0c42956c0e9a4bb0624f19f5e24529131a20825",
+      "section": "RNA extraction, reverse transcription, and RT-qPCR",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:872fafc5f8d25f4a8147f58eea70b6cfbf9f2b26655ac44ee03ca8de44256425",
+      "text": "In conclusion, the establishment of this genetic transformation system resolves long-standing technical challenges in A. flavus research. Although the functional analysis of nsdD yielded interesting observations regarding developmental and metabolic trade-offs, the principal contribution of this manuscript is the robust, biosafety-compliant transformation platform itself. This system provides a valuable resource for the fungal research community and lays a foundation for identifying novel targets to disrupt fungal persistence and mycotoxin production in agricultural settings. Future studies can leverage this toolkit for high-throughput functional genomics, multiple gene editing, and the dissection of complex regulatory networks in wild-type A. flavus strains.",
+      "textSha256": "872fafc5f8d25f4a8147f58eea70b6cfbf9f2b26655ac44ee03ca8de44256425",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:87adcddb4b3770df96368b5b940975bf58f24db0d0647a8439c49a622bf6926b",
+      "text": "A spore suspension of A. flavus-SD (ΔpyrG or ΔnsdD) was inoculated into PDB (supplemented with 1 µg/mL uridine and 1 µg/mL uracil for ΔpyrG; no supplements were added for ΔnsdD). The culture was incubated overnight at 37°C in a constant-temperature shaker (ZWY-2102C, Shanghai Zhicheng Analytical Instrument Manufacturing Co., Ltd.) with shaking at 200 r/min. Mycelial pellets were collected by filtration through four layers of lint-free paper, washed three times with ddH₂O, and transferred into an enzyme lysis solution (200 mg lysing enzymes, 1.4 g NaCl, 1 mol/L CaCl2 8 µL, 10 mmol/L NaH2PO4 [pH = 5.8], 50 mg Driselase, 20 µL β-glucuronidase [85,000 µg/mL]; ddH2O was added to a final volume of 20 mL, and the solution was then filtered through a 0.22 µm filter membrane to eliminate bacteria). After incubation at 30°C with shaking at 100 r/min for 4 h, protoplast formation was monitored every 30 min from 2 h onward using an optical microscope (ECLIPSE E100, Nikon Corporation). The lysate was filtered through four layers of filter paper into a 50 mL centrifuge tube and centrifuged at 4°C in a low-speed centrifuge (H1850R, Hunan Xiangyi Laboratory Instrument Development Co., Ltd.) at 2,6",
+      "textSha256": "87adcddb4b3770df96368b5b940975bf58f24db0d0647a8439c49a622bf6926b",
+      "section": "Protoplast preparation and genetic transformation",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:9067e9a563fac066f84828f7b90e42fc8c53e5946a0ff01b2bf360654fc0465f",
+      "text": "All of the data are expressed as means ± standard errors (SE). Significance analysis of gene expression and biological phenotypes among the wild-type strains and mutants was analyzed by one-way analysis of variance (ANOVA) with Tukey’s test in GraphPad Prism 10.6 software. Letters over the error bars indicate significant differences at the P = 0.05 level.",
+      "textSha256": "9067e9a563fac066f84828f7b90e42fc8c53e5946a0ff01b2bf360654fc0465f",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:912e2e60f41b3f705345c8f64538b4c7eb6deffc3cd73587da9a101f3e3f92e9",
+      "text": "In 1979, Botstein and Struhl utilized DNA recombination technology to first obtain the ura3 gene encoding lactoside-5′-phosphate dehydrogenase from Saccharomyces cerevisiae and used it as a selectable marker to construct a yeast transformation system (13, 14). The orotidine 5′-phosphate decarboxylase (ODCase) encoded by the pyrG gene can catalyze the synthesis of the toxic compound 5-fluorouracil monophosphate from 5-fluoroorotic acid (5-FOA), which prevents the wild-type strain from completing the synthesis of uracil in a medium containing 5-FOA, and inhibits its growth (15). However, in uracil auxotrophic strains lacking orotate phosphoribosyltransferase or orotidine monophosphate decarboxylase in the de novo synthesis pathway of uracil nucleotides, the toxic substance 5-fluorouracil monophosphate cannot be generated from 5-FOA, thus conferring resistance to 5-FOA (16). Pyrimidine nucleotide nutrition can be supplemented via the salvage pathway by adding uracil to the culture medium, whereas 5-FOA inhibits the growth of the wild-type strain. Therefore, the addition of 5-FOA to a medium containing uracil can be used for the reverse screening of uracil auxotrophic mutants. Meanwhil",
+      "textSha256": "912e2e60f41b3f705345c8f64538b4c7eb6deffc3cd73587da9a101f3e3f92e9",
+      "section": "INTRODUCTION",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:916b5bad722ce31ea229c0ebf6c852a3e20b65214366522bce5abae02941c95a",
+      "text": "The verification of the β-tubulin E198A mutant strains was performed through PCR amplification and sequencing of the amplified fragments. Results showed that the 198th codon in β-tubulin was successfully mutated from GAG to GCG, which led to the substitution of glutamic acid with alanine (Fig. 1D). The β-tubulin E198A strain developed resistance to carbendazim. It was able to grow on medium containing 1000 µg/mL carbendazim, and its resistance to carbendazim increased by 500 times (Fig. 1E).",
+      "textSha256": "916b5bad722ce31ea229c0ebf6c852a3e20b65214366522bce5abae02941c95a",
+      "section": "Verification of ΔpyrG and β-tubulin E198A mutant strains",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:92b2eb8b5fbc22b1d994d7c1c37bac0d2dbb187a7c3114e8d09ab1c981a52514",
+      "text": "A 1 μL aliquot of the spore suspension (1 × 107 cells/mL) was inoculated onto the center of PDA, YES, and WKM agar plates. All plates were incubated in the dark. On PDA plates, cultures were grown at 30°C for 7 days. Colony diameters were measured after 5 days. After 7 days, spores were collected in 0.01% Tween, and the optical density at 600 nm (OD₆₀₀) was measured with a spectrophotometer (V-1100D, Shanghai Meipudai Instrument Co., Ltd.). The spore concentration was calculated based on a standard curve (y = 19.819x − 1.4285, R² = 0.9981) established previously. For AFB1 production, cultures on YES plates were incubated at 28°C for 7 days. The colony diameter was recorded after 5 days, and AFB₁ was extracted and quantified at 7 days. For sclerotia formation, cultures on WKM plates were incubated at 37°C. Colony diameter was measured after 5 days, and the number of sclerotia was counted after 10 days (30).",
+      "textSha256": "92b2eb8b5fbc22b1d994d7c1c37bac0d2dbb187a7c3114e8d09ab1c981a52514",
+      "section": "Strain cultivation and phenotypic analysis",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:9fb519a90aff6e941bd7925fbc367b534ab5e565fb02abd7d1362da079d5a79a",
+      "text": "s of ΔpyrG strains were selected on regeneration medium with uridine (1 g/L), uracil (1 g/L), and 5-FOA (2.0 mg/mL). All the culture media were sterilized in a high-temperature and high-pressure autoclave (GR60SA, Zealway [Xiamen] Instrument Co., Ltd.) for 20 min (121°C, 0.10 MPa).",
+      "textSha256": "9fb519a90aff6e941bd7925fbc367b534ab5e565fb02abd7d1362da079d5a79a",
+      "section": "Strains and culture media",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:a5f8b62bc5e234249b89503a3254d0ad4c9c149db617c869de5b9fea16a4b3f6",
+      "text": "Both ΔnsdD and OE nsdD strains showed significantly attenuated ability to colonize peanut seeds and produce spores post-infection, albeit through different mechanisms. Although ΔnsdD likely fails to cause disease due to structural defects and the absence of aflatoxin production, the reduced virulence of OE nsdD, despite producing more sclerotia, suggests that excessive investment in survival structures may compromise the fungal ability to actively infect the host. The subcellular localization of the NsdD protein provided the final piece of the puzzle. The co-localization of the NsdD-eGFP fusion with DAPI-stained nuclei confirms its identity as a nuclear-localized transcription factor. This localization is consistent with its proposed function as a global regulator that binds to promoter regions of target genes to orchestrate developmental programs. The ability to visualize this protein in live cells using our complementation strain validates the system’s capability for advanced cellular biology applications.",
+      "textSha256": "a5f8b62bc5e234249b89503a3254d0ad4c9c149db617c869de5b9fea16a4b3f6",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:ae6716d055f0f4e658d610ca677ee3b227b67be25e992cf470c4c07feb3b87b4",
+      "text": "To demonstrate the practical utility and flexibility of this system, we applied it to manipulate the global regulator nsdD. Molecular verification via PCR and RT-qPCR confirmed the precise editing capabilities of our system, achieving complete knockout in ΔnsdD and successful complementation in ΔnsdD::C. While the phenotypic consequences of nsdD perturbation, including altered growth, sclerotia formation, and aflatoxin production, were consistent with its known roles in other Aspergillus, the key achievement here was the successful execution of sequential knockout, complementation, and overexpression using the dual-marker toolkit. Phenotypic characterization revealed that nsdD acts as a central modulator of morphogenesis and secondary metabolism (27). The ΔnsdD mutant exhibited a drastic reduction in growth and a complete loss of both AFB1 production and sclerotia formation, aligning with studies in A. nidulans and A. fumigatus, where nsdD governs sexual development (35, 36). Conversely, overexpression of nsdD resulted in enhanced growth and a significant increase in sclerotia formation, yet paradoxically suppressed AFB1 production by over 82%. These results not only validate the s",
+      "textSha256": "ae6716d055f0f4e658d610ca677ee3b227b67be25e992cf470c4c07feb3b87b4",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:b5c06973ab9894caf97b4f9cb1b5e5f1087f947cb6a5ffadd59af297f5d6877e",
+      "text": "This study established a genetic transformation system to overcome the persistent technical barriers in A. flavus genetic manipulation using the pyrG and β-tubulin genes. The primary novelty of this work lies in the development of a fully endogenous, marker-recyclable transformation platform for a non-model, toxigenic wild isolate, rather than in the functional characterization of any single gene. In contrast to conventional approaches that accumulate heterologous antibiotic cassettes, the present system demonstrates that a fully endogenous, marker-recyclable transformation platform can be established even in a non-model, toxigenic wild isolate, thereby reducing biosafety concerns while expanding the capacity for iterative genome editing. A critical determinant of success in fungal genetic engineering lies in the selection of an appropriate parental strain and effective selective markers (34). Our initial screening of 90 wild-type isolates identified A. flavus-SD as the optimal parent due to its robust and stable phenotypic traits, specifically high aflatoxin (AFB1) productivity and consistent sclerotia formation, which are often lost in laboratory-adapted strains. The choice of se",
+      "textSha256": "b5c06973ab9894caf97b4f9cb1b5e5f1087f947cb6a5ffadd59af297f5d6877e",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "yield": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:bb1227009ebc0ea1ac813e83e82d4dacec0d5735671eec451e5030fffb2b4e23",
+      "text": "In order to obtain a suitable WT strain of A. flavus with high toxin production and the ability to form sclerotia, 90 A. flavus WT strains from peanuts were activated from the laboratory strain collection. After the initial screening, 36 strains were selected for the determination of aflatoxin production and sclerotium formation. As a result, strains LNZW-1, SDJY 104-1, and LNFX 45-3 could produce high levels of aflatoxin, but LNZW-1 did not form sclerotia, and the sclerotia of LNFX 45-3 were unevenly distributed. Therefore, the strain SDJY 104-1, abbreviated as A. flavus-SD, was selected as the parental strain to construct the tool strain (Table S4; Fig. S3).",
+      "textSha256": "bb1227009ebc0ea1ac813e83e82d4dacec0d5735671eec451e5030fffb2b4e23",
+      "section": "Selection of parental strains",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:bc1120b514db87be1c9a78370b82717280ee2e868727a7590048836505c1baac",
+      "text": "The nsdD complementation strain was constructed using the β-tubulin E198A mutation as a selectable marker (Fig. S2B). First, the upstream homologous fragment and the full-length nsdD sequence (amplified from the WT strain) were fused with eGFP, the β-tubulin E198A cassette (amplified from A. flavus with the β-tubulin E198A mutation), and the downstream homologous fragment containing pyrG (amplified from the knockout mutant). To avoid difficulties in amplifying excessively long fragments, the fusion was designed in two segments, one consisting of the upstream homologous fragment together with nsdD + eGFP + β-tubulin E198A and the other comprising β-tubulin E198A + pyrG + downstream nsdD homologous fragment. These were then used as templates to generate two final transformation fragments, fragment 1 (upstream homologous fragment + nsdD + eGFP + 5′ portion of β-tubulin E198A cassette) and fragment 2 (3′ portion of β-tubulin E198A cassette + pyrG + downstream nsdD homologous fragment). The two fragments were co-transformed into the knockout strain ΔnsdD::pyrG, leading to the targeted integration of the nsdD-eGFP fusion at the native locus via homologous recombination (Fig. S2B). Positi",
+      "textSha256": "bc1120b514db87be1c9a78370b82717280ee2e868727a7590048836505c1baac",
+      "section": "Principle of constructing tool strains and mutant strains",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:cb62354adf74e89caa106355faac4a140beac058ab886ff1527945f6bfa60f87",
+      "text": "To clarify the subcellular localization of the NsdD protein, a translational fusion construct expressing the NsdD-eGFP fusion protein under its native promoter was generated. Under bright-field microscopy, the cellular morphology, including hyphal branches and septa, was clearly resolved. The eGFP fluorescence signal (green) was predominantly observed as distinct punctate or linear patterns distributed along the hyphae. To identify the precise cellular compartment, the mycelium was co-stained with DAPI, a fluorescent dye that specifically labels cell nuclei (blue). The merged images (Merge) revealed a high degree of colocalization between the NsdD-eGFP green fluorescence and the blue nuclear signal (Fig. 8). These findings indicate that the NsdD protein is localized to the nucleus of A. flavus cells.",
+      "textSha256": "cb62354adf74e89caa106355faac4a140beac058ab886ff1527945f6bfa60f87",
+      "section": "NsdD subcellular localization",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:cf8dcfe82726191eea82a0a2d9f26e347eb0b244903a4998b83899490cbebb86",
+      "text": "ve transformants ΔnsdD::C were selected on regeneration medium containing 2 µg/mL carbendazim.",
+      "textSha256": "cf8dcfe82726191eea82a0a2d9f26e347eb0b244903a4998b83899490cbebb86",
+      "section": "Principle of constructing tool strains and mutant strains",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:d1e919669dfc706424ad59965e75610fc7d5def50bc3770002e4049f1d1a407e",
+      "text": "Using pyrG and β-tubulin as transformation selectable markers, the minimum inhibitory concentrations of 5-FOA and carbendazim on A. flavus-SD were determined. The results showed that the minimum inhibitory concentration of 5-FOA on A. flavus-SD was 2.0 mg/mL (Fig. S4A), and the minimum inhibitory concentration of carbendazim on A. flavus-SD was 2.0 µg/mL (Fig. S4B).",
+      "textSha256": "d1e919669dfc706424ad59965e75610fc7d5def50bc3770002e4049f1d1a407e",
+      "section": "Genetic transformation selectable marker",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:d2b88b82d878028ecb32a871df5e4032627669659f5899b2761f99005a2d0a9e",
+      "text": "For light microscopy, a 2 mm cork borer was used to excise agar plugs from the periphery of 7-day-old PDA colonies. Hyphae and conidiophores were observed and imaged under a microscope (ECLIPSE E100, Nikon Corporation). For nuclear staining, 20 µL of PDA medium was spotted onto a glass slide, inoculated with 1 µL of spore suspension, and placed in a moist chamber at 37°C for 36 h. Hyphae were stained with 10 µg/mL DAPI (4′,6-diamidino-2-phenylindole) working solution in the dark for 20 min, rinsed several times with PBS, and mounted under a coverslip (33). Images were captured immediately using a fluorescence microscope (Ni-U, Nikon Corporation) with excitation at 361–389 nm and emission at 430–490 nm.",
+      "textSha256": "d2b88b82d878028ecb32a871df5e4032627669659f5899b2761f99005a2d0a9e",
+      "section": "Hyphal observation",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:d6e89d2e366567bc1175b62f64b04da394624a92c1617abb476baecce582152b",
+      "text": "r wild-type (WT) strains due to poor marker compatibility, limited reuse capacity, and increasing biosafety constraints on releasing or even handling strains carrying unnecessary drug-resistance cassettes.",
+      "textSha256": "d6e89d2e366567bc1175b62f64b04da394624a92c1617abb476baecce582152b",
+      "section": "INTRODUCTION",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:d9b06aa00d6c1bb69a372b86fb7348c046d34a4f47a56e42881a28b920cf858d",
+      "text": "To evaluate the impact of nsdD on the pathogenicity of A. flavus towards peanut seeds, we assessed the spore production of mutant strains after seed infection. Quantitative analysis of spore production demonstrated that the spore production of ΔnsdD and OE nsdD decreased significantly after infecting peanuts, by 60.32% and 52.67%, respectively (Fig. 7A and B). However, compared with the WT, the spore production of ΔnsdD::C after infecting peanuts increased significantly (Fig. 7A and B). These findings suggest that nsdD functions as a regulator of spore production during the late stage of infection on peanut seeds.",
+      "textSha256": "d9b06aa00d6c1bb69a372b86fb7348c046d34a4f47a56e42881a28b920cf858d",
+      "section": "The influence of nsdD on the infection of peanuts and the spore production ability after infection",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:df0401df1a1868b2ae547a127bd47c4a367c69c9613536282f5c207af73b7eaa",
+      "text": "Multiple wild-type strains of A. flavus in the strain library were activated using PDA, and then each strain was separately transferred to YES and WKM plates. The AFB1 production and the number of sclerotia produced by these strains were measured. The strains with high aflatoxin production and a large number of sclerotia were selected as the parental strains, and the gene-knockout tools were constructed.",
+      "textSha256": "df0401df1a1868b2ae547a127bd47c4a367c69c9613536282f5c207af73b7eaa",
+      "section": "Selection of parental strains",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:e3c0af46d191b3017f42a8aac7789c4712eabccf087830988dd2705e1ea6f9dd",
+      "text": "Combining the PCR verification with RT-qPCR detection of nsdD expression levels, it was confirmed that the nsdD gene was successfully knocked out in ΔnsdD, successfully complemented in ΔnsdD::C, and overexpressed in OE nsdD. All the above experimental results demonstrate that the genetic transformation system for A. flavus established in this study is feasible and can be used for the functional validation of candidate genes.",
+      "textSha256": "e3c0af46d191b3017f42a8aac7789c4712eabccf087830988dd2705e1ea6f9dd",
+      "section": "Identification of nsdD mutant strains",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:eba0a2a8c7b6541b8b0025dafaad564903a9e73f42b55b730bd10399401b65db",
+      "text": "The nsdD overexpression strain was generated in the ΔpyrG background (Fig. S2C). First, the upstream and downstream homologous fragments of the pyrG locus, the pyrG selectable marker, the TrpC promoter, the nsdD coding sequence, and the TrpC terminator were amplified. Then, these fragments were assembled into a single linear DNA construct by double-joint PCR. To facilitate transformation, the assembled product was used as a template to amplify two overlapping fragments, fragment 1 (upstream homologous fragment of pyrG + 5′ portion of pyrG) and fragment 2 (3′ portion of pyrG + TrpC-promoter + nsdD + TrpC-terminator + downstream homologous fragment of pyrG). These two fragments were co-transformed into the ΔpyrG strain, leading to the integration of the nsdD overexpression cassette, driven by the constitutive TrpC promoter, at the pyrG locus (Fig. S2C). Positive transformants of OE nsdD were selected on regeneration medium.",
+      "textSha256": "eba0a2a8c7b6541b8b0025dafaad564903a9e73f42b55b730bd10399401b65db",
+      "section": "Principle of constructing tool strains and mutant strains",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:eee29f551edfeb4cb1bbe1d3f98949412f5bda317c4679ebdf6495c12d985de9",
+      "text": "The following experiments were conducted to verify the system’s capacity for multigene manipulation, using nsdD as a model target. The nsdD knockout transformants were verified by amplifying pyrG, nsdD, and the upstream and downstream fragments of the nsdD gene. In A. flavus-SD, the upstream and downstream fragments could not be amplified, while in ΔnsdD, nsdD could not be amplified, but the upstream and downstream fragments could be amplified (Fig. 3A). This indicated that nsdD was completely knocked out. In the nsdD complementation transformants, the amplified fragment 1 (nsdD + eGFP, 2,328 bp), fragment 2 (nsdD + eGFP + β-tubulin E198A, 5,060 bp), the upstream fragment (upstream fragment + nsdD + eGFP + 5′ portion of β-tubulin E198A, 5,483 bp), the downstream fragment (3′ portion of β-tubulin E198A + pyrG + downstream fragment, 4,725 bp), indicating that the complementation of nsdD was successful (Fig. 3B). In the nsdD overexpression transformants, the amplified fragment 1 (pyrG + TrpC promoter + flag + nsdD, 2,789 bp), fragment 2 (TrpC promoter + flag + nsdD, 2,014 bp), the up fragment (upstream fragment + 5′ portion of pyrG, 1,517 bp), and the downstream fragment (3′ portion o",
+      "textSha256": "eee29f551edfeb4cb1bbe1d3f98949412f5bda317c4679ebdf6495c12d985de9",
+      "section": "Identification of nsdD mutant strains",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:f5284f2a23e19049ba8476ec6840d188bc4e4c4bc427029b5b4d2b45fba67f4c",
+      "text": "ystem’s efficacy but also provide additional insights into the complex trade-off between survival structure formation and toxin biosynthesis in A. flavus.",
+      "textSha256": "f5284f2a23e19049ba8476ec6840d188bc4e4c4bc427029b5b4d2b45fba67f4c",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:f7f42c42cba68f341cf0eabb5c50d1c490297d499a0fb55de052da7c9f615cb1",
+      "text": "Verification of the tool strain β-tubulin E198A was conducted by designing primers for amplifying the fragment that contains the 198th mutation site. Then, the fragment was amplified and sent to Wuhan Tianyi Huayu Gene Technology Co., Ltd. for sequencing to detect whether the mutation at the site was successful. Meanwhile, whether the β-tubulin E198A tool strains have developed resistance to carbendazim and can grow on a PDA medium containing 2 µg/mL or higher concentrations of carbendazim was determined.",
+      "textSha256": "f7f42c42cba68f341cf0eabb5c50d1c490297d499a0fb55de052da7c9f615cb1",
+      "section": "Verification of mutant strains",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:f8a979eb1cf293891920cb01f4e67d91a0553fae423a3a58dbd6286016bbd402",
+      "text": "For the construction of β-tubulin E198A point mutation strains, the mutation was introduced at the 198th codon of β-tubulin at the primer junction, that is, GAG (glutamic acid, E) was mutated to GCG (alanine, A). The partial sequences of β-tubulin containing the E198A mutation site were amplified as transformation fragments. These fragments were used to replace the full-length β-tubulin fragment in A. flavus-SD, thereby constructing the β-tubulin E198A point mutation strain (Fig. S1B). After transformation, positive transformants with the β-tubulin E198A point mutation were screened on regeneration medium amended with carbendazim at 2.0 µg/mL.",
+      "textSha256": "f8a979eb1cf293891920cb01f4e67d91a0553fae423a3a58dbd6286016bbd402",
+      "section": "Principle of constructing tool strains and mutant strains",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1128/spectrum.02130-26:f9a50f5ae481edcfa3986320c428acdc6d954d0eb747a015cdd998cbcd822f17",
+      "text": "For knockout of the nsdD gene (Fig. S2A), the upstream and downstream homologous fragments of the nsdD gene, along with the full-length pyrG selectable marker, were amplified. Then, the upstream homologous fragment, the pyrG full-length, and the downstream homologous fragment were fused into a single fragment through double-joint PCR. This fused product was then used as a template to generate two overlapping transformation fragments: fragment 1 (upstream homologous fragment + 5′ portion of pyrG) and fragment 2 (3′ portion of pyrG + downstream homologous fragment). These two fragments were co-transformed into the ΔpyrG tool strain, where homologous recombination resulted in the replacement of nsdD with the pyrG cassette, thereby generating the knockout mutant (Fig. S2A). Following transformation, positive transformants ΔnsdD::pyrG were selected on regeneration medium (30).",
+      "textSha256": "f9a50f5ae481edcfa3986320c428acdc6d954d0eb747a015cdd998cbcd822f17",
+      "section": "Principle of constructing tool strains and mutant strains",
+      "source": {
+        "pmcid": "PMC13822496",
+        "doi": "10.1128/spectrum.02130-26",
+        "url": "https://doi.org/10.1128/spectrum.02130-26",
+        "title": "A dual endogenous selectable marker system for Aspergillus flavus and its application in characterizing nsdD function in development and aflatoxin biosynthesis",
+        "authors": [
+          "Xiu-Lan Zhao",
+          "Qi Zhang",
+          "Pei-Wu Li",
+          "Chao-Xi Luo"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822496/fullTextXML",
+        "retrievalSha256": "1484d0caf407cc008c798b2b6f57bbd71b74a439c7a98ef04dc0d37d4c7a6b9c"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

@@ -1,0 +1,1219 @@
+{
+  "source": {
+    "pmcid": "PMC7754142",
+    "doi": "10.1111/tbed.13587",
+    "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+    "authors": [
+      "Michel Mainack Dione",
+      "Ian Dohoo",
+      "Nicholas Ndiwa",
+      "Jane Poole",
+      "Emily Ouma",
+      "Winfred Christine Amia",
+      "Barbara Wieland"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+    "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+    "reportSha256": "3817b134d261f47de15864985453c02e072d7cf1d390bc160e0d01788abbbe96",
+    "run": "48735744459",
+    "sha": "e23cea374c9370c3c78ecd1957672c74d5d266cc",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.1111/tbed.13587:0b29b931b66561c49137fa164cf73ac9ba7e2cad0e0cb3eb95d963186fac7958",
+      "text": " disposal of dead pigs. Various tools/ aids were used to relay the messages including photographs (of diseased pigs), posters, film clips and drawings. Farmers who faced ASF outbreaks could share their experiences with others to stimulate discussions among participants who then reflected on the strength and weaknesses of the biosecurity measures they had applied to control the disease. At the end of the fourth session, farmers were asked to evaluate the training in relation to its relevance to their expectations. They were also asked to provide recommendations for sustainable control of ASF and other pig diseases in their communities. Refresher training sessions were carried out 3 months after the first training with farmers who participated in the baseline KAP survey only. During the refresher training, farmers received a one‐pager poster with illustrations of key facts on ASF and biosecurity measures in their local languages.",
+      "textSha256": "0b29b931b66561c49137fa164cf73ac9ba7e2cad0e0cb3eb95d963186fac7958",
+      "section": "Participatory training",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:0dd7e824e7ff804f87b2e9f3f2e47e8136889a251e327758d4ad6a8ade29d222",
+      "text": "In the overall context of the smallholder livestock systems, where farmers are faced with a variety of challenges, adoption and behavioural change regarding biosecurity are multifaceted and need to be addressed using an integrated package considering farmers perception of disease risk, their motivations and abilities to make informed decisions based on what they consider as a priority in relation to the pig business. Kabuuka et al. (2014) suggested that training for small‐scale and emerging pig farmers in Uganda should involve multidimensional and multidisciplinary approaches to reduce human‐related risky behaviour driving infection. Therefore, implementation of biosecurity could benefit from a one health approach by looking at biosecurity measures in a more holistic way, which would probably make training more attractive to farmers since it will also be tackling issues that directly affect farmer's own health. Results of this study pointed towards potential important factors that should be further considered when implementing biosecurity training.",
+      "textSha256": "0dd7e824e7ff804f87b2e9f3f2e47e8136889a251e327758d4ad6a8ade29d222",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:119974512b4579e18a251e51fded6eb14d659af8f4c5cd4975f2aa43a5cd06e2",
+      "text": "2014), there were statistically significant associations between the producers’ socio‐economic characteristics and some of the biosecurity practices. As supported by Ouma et al. (2018) in our study area, we think that greater importance should be given to financial support to farmers through market‐based model, as well as exploration of cheaper options to available biosecurity measures that lower financial cost barrier practices. For instance, the use of disinfectants made using locally available ingredients may be an economical alternative to commercial products.",
+      "textSha256": "119974512b4579e18a251e51fded6eb14d659af8f4c5cd4975f2aa43a5cd06e2",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:1508433a7114caf3be734b2ad68073df58bcf7e90859d5d1a8cb762719f023cb",
+      "text": "A second KAP survey was carried out at 12 months (May 2016) on the same farmers in both the treatment and control groups, and a third KAP survey was carried out at 28 months (September 2017) involving farmers who belonged to the treatment group only. At the end of the study and for ethical reasons, all farmers from the control group were trained using the same biosecurity training material that was used for the treatment group.",
+      "textSha256": "1508433a7114caf3be734b2ad68073df58bcf7e90859d5d1a8cb762719f023cb",
+      "section": "Endline KAP survey on biosecurity after 12 and 28 months",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:16408419c6fc7ec22e42903f930244e37c092b5beed4cedba054beb8fb350f52",
+      "text": "ernmental organizations and private veterinarians on topics such as pig feeding, health and farm management (ILRI, 2013). However, most of the training is sporadic, one‐off and mapped to specific development projects, with no formal evaluation of its impacts on the pig farms locally and nationally. Our study proved that training can significantly improve farmer's knowledge of biosecurity. However, different explanatory factors seem to be influencing different biosecurity items. This shows the high variability of the smallholder pig production systems, and the complexity of biosecurity, which make it difficult to grasp the key factors that influence biosecurity practices. It was shown in our study that experience in the pig business and group membership have positive influence on adoption of good biosecurity practices by farmers. In fact, in the study areas, pig farmers were encouraged to form groups to apply collective marketing and get access to training. In Nigeria, it was also shown that farmer's group have a high impact in adoption of technological innovations (Kolade & Harpham, 2014). Therefore, farmer groups should be supported and could constitute an entry point for biosecur",
+      "textSha256": "16408419c6fc7ec22e42903f930244e37c092b5beed4cedba054beb8fb350f52",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:1745f7ba189231bd9b7b0369605bbcd90a4711114e3eb2b25fd0c9d113732fc4",
+      "text": "ems) and the latent variable of interest, in this case knowledge of farmers on ASF. IRT models are used to summarize responses to a group of questions into an overall estimate of the factor of interest (e.g. knowledge of ASF). A fundamental assumption of IRT is that there is a unidimensional latent variable representing that factor of interest. This was evaluated by applying factor analysis to the set of questions and deleting items which did not load primarily on the first factor. Subsequently, a two‐parameter logistic (2PL) IRT model was fit to the retained items (questions) and items with very low discriminatory power were removed. The remaining items (n = 8) were used to create item characteristic curves (ICC) and item information functions. In the 2PL, the respondent's choice of the correct or wrong answer is dependent on the respondent's ability (knowledge) level, the item difficulty and its discrimination. Item discrimination is the degree to which an item differentiates individuals with high knowledge level from individuals with low knowledge level; while item's difficulty reflects the knowledge, level required for a respondent to have a 50% chance of answering the question",
+      "textSha256": "1745f7ba189231bd9b7b0369605bbcd90a4711114e3eb2b25fd0c9d113732fc4",
+      "section": "Biosecurity knowledge",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:1e938636fb9aa742308eb260c69f5af7e4606d7c4394d6f541d5a4ac8308ae54",
+      "text": "Focus discussions were carried out as learning process at the end of the intervention. It was a short discussion with few farmers to collect feedback on what farmers considered as challenges in the implementation of what they have learnt from the training. The same people who implemented the training were used to lead the discussion with farmers in local languages under the supervision of the researchers. Four FGDs made of men and women with an average of eight participants per group were carried out in each district. Participants were selected because they were actively involved in the training and they were willing to share their experience. The notes taken during the discussion were combined, summarized and then presented in the tables under some specific themes that were defined by the authors.",
+      "textSha256": "1e938636fb9aa742308eb260c69f5af7e4606d7c4394d6f541d5a4ac8308ae54",
+      "section": "Focus group discussion",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:1ff3dccb28811fbf221b14441602e2ac4f6a335c39552fc4041ce10a9eecd222",
+      "text": "The target population consisted of pig keepers at the time of the study. We assumed that 35% of farmers had adequate knowledge at the start based on expert opinion. We expected to increase knowledge to 65% of farmers after training. An intracluster correlation coefficient (ICC) of 0.38 was used for the sample size calculation. The ICC was set high because interaction and exchange of farmers in our study area were high. The required sample size was 27 pig‐keeping households per village with 80% power at 5% level of significance. Finally, we increased the number of households per villages to 30 to account for possible farmer's non‐compliance. In total, we included 480 households in the treatment group and 480 households in the control group. The level of randomization was the village, but the outcome of measurement was the individual farmer. The training was applied at the village level, meaning all pig keepers in selected villages in the treatment group were invited for the training in biosecurity. All pig‐keeping households in the selected villages were registered. In each village, 30 farmers who consented to participate in the study were randomly selected for the KAP assessments a",
+      "textSha256": "1ff3dccb28811fbf221b14441602e2ac4f6a335c39552fc4041ce10a9eecd222",
+      "section": "Sample size calculation, participant selection and randomization",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:2b9880b98dee80c31eb9ce0faa0c8f22d1a37d52ebd6af35ad7537d1389a1ffd",
+      "text": "A total of 830 pig‐keeping households participated in the pre‐ and post‐training surveys, 405 from the control group (49%) and 425 in the treatment group (51%). Seventy‐five farmers in the treatment group and 55 farmers in the control group were not reachable during the surveys. Although most of the sampled households (76%) were male‐headed, 58% of the respondents were female (Table S2).",
+      "textSha256": "2b9880b98dee80c31eb9ce0faa0c8f22d1a37d52ebd6af35ad7537d1389a1ffd",
+      "section": "Demographic characteristics of the participants",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:3b451595bfe42804d5d438c36811d5210389a68dd277a8d6ecafb906651dc5e6",
+      "text": "A study information sheet describing the aim of the project was explained to all participants before the study either in English or in local languages. Farmers who were willing to participate in the study were asked to sign a consent form. Farmers in the control groups were trained and received awareness information on ASF control and biosecurity at the end of the intervention. This study was approved by the Uganda National Committee for Scientific Technology with approval reference number A508 and by the Institutional Ethical Review Committee of College of Veterinary Medicine, Animal Resources and Biosecurity of Makerere University Uganda with approval reference SBLS.MD.2015.",
+      "textSha256": "3b451595bfe42804d5d438c36811d5210389a68dd277a8d6ecafb906651dc5e6",
+      "section": "Ethical consideration",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:4a69e197bdbb8d3ef64ac9781e3439d0fde5b2bd6b663da94623b4a4645f8e5b",
+      "text": "Limitations of this study include possible spillover of information given that it was impossible to control information sharing among farmers between villages. All interviewers were sourced from the district veterinary office; hence, they are very socially close to the farmers. Therefore, bias associated with the nature of interviewers must also be considered. On some occasions, some farmers might have gaven misleading responses to hide their true perceptions. Pig‐keeping households were identified through a census by the District Veterinary Office, hence there is a risk of not having an exhaustive list of farmers.",
+      "textSha256": "4a69e197bdbb8d3ef64ac9781e3439d0fde5b2bd6b663da94623b4a4645f8e5b",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:4c47a0406a8205c65ddfc94611f7df50d8e08ce52139dcc8217011a1ccab1d9a",
+      "text": " so they are generally welcome without restriction. In Uganda, women perform most of the pig management activities; hence, they play a critical role in pig husbandry and biosecurity (Dione, Ochago, et al., 2016; Dione, Ouma, et al., 2016; Ouma, Ochago, Dione, Birungi, & Lule, 2016). Therefore, there is need to consolidate biosecurity training and deliberately target them. According to Young, Suon, Andrews, Henry, and Windsor (2013), behaviour change towards adopting improved biosecurity is likely to have positive benefits and impacts on the smallholder livelihood and greater public good. However, positively influencing the development of the smallholder farming system through ‘uptake and adoption’ of sustainable interventions or ‘change’ is a major challenge, particularly with respect to improving the management of disease risks (Young et al., 2015). Keys actions for behavioural change include better coordination between stakeholders to encourage a shared biosecurity understanding and improve awareness of the importance of biosecurity practices within the broader animal health system (Hernandez‐Jover, Higgins, Bryant, Rast, & McShane, 2016). Profitability remains the principal driv",
+      "textSha256": "4c47a0406a8205c65ddfc94611f7df50d8e08ce52139dcc8217011a1ccab1d9a",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:52a01402bc720af9df31937a158d220f792cf51ce11f99b2cc6df161bfd8b428",
+      "text": "African swine fever (ASF) is a highly contagious viral disease which affects domestic pigs and wild boars. It can cause 100% mortality when introduced into a naïve pig herd. The disease is endemic in Uganda (Atuhaire et al., 2013) and causes high socio‐economic losses to pig farmers, especially smallholders (Chenais et al., 2017). In addition, the national disease surveillance and reporting systems are weak in developing countries, leading to under‐reporting of ASF outbreaks (Dione et al., 2014, 2015).There is currently no effective treatment or vaccine available, and therefore, implementation of strict farm biosecurity measures is the main tool for prevention and control of ASF. Our study was informed by previous research where participatory approaches through focus group discussions and key informant interviews were used to assess the constraints and opportunities for farmers and other actors along the smallholder pig value chains (Ouma et al., 2015). Research focused on pig health constraints (Dione et al., 2014) and biosecurity along the pig value chains (Dione, Ochago, Ouma, Lule, & Birungi, 2016; Dione, Ouma, Opio, Kawuma, & Pezo, 2016). According to the pig farmers, the lack",
+      "textSha256": "52a01402bc720af9df31937a158d220f792cf51ce11f99b2cc6df161bfd8b428",
+      "section": "INTRODUCTION",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:562a528d53c5af119d1a5b4a97107f48cfad09db3dd0e6549dbb9339b0441544",
+      "text": "Variables that offered little or no differentiation or did not contribute to the underlying latent variable (f45, f47, f49, f52, f55 and f58) were not included in the IRT model. Question f59 had a negative discrimination and was therefore excluded as the probability of getting a correct answer decreased as respondent knowledge increased. Item f54 was the easiest for farmers to answer because it had the lowest difficulty coefficient of −2.42 and so only required a respondent with a relatively low level of knowledge trait to have a 50% chance of giving the correct the response (Table 1). Item f57 had the highest difficulty coefficient of −0.38 indicating that it was the most difficult of the included questions to answer correctly. However, all questions in the IRT model had difficulty coefficients < 0 indicating that they were generally easy and there were no questions which would separate respondents with average versus very high levels of knowledge. Item f56 had the highest discrimination coefficient of 1.99 indicating that it did a good job of differentiating between individuals with moderate‐to‐high knowledge and those with low knowledge.",
+      "textSha256": "562a528d53c5af119d1a5b4a97107f48cfad09db3dd0e6549dbb9339b0441544",
+      "section": "Impact of training on farmer's knowledge",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:5ac8bdc84a34411fb87f43656fb50480391a16bb8c02a646f6f982dbd62f147b",
+      "text": "During the FGDs, reasons for low adoption of biosecurity practices were discussed. High financial cost of practices and community stigmatization were among the major issues highlighted (Table 5).",
+      "textSha256": "5ac8bdc84a34411fb87f43656fb50480391a16bb8c02a646f6f982dbd62f147b",
+      "section": "Perception of farmers about implementation of biosecurity measures",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:6f5f9a9ac9c5a69a0423a1906815da86e7896d9106af42b78be3d3e4f30988e3",
+      "text": "Implementation of biosecurity is key to successful pig production in an ASF‐endemic environment (Fasina, Lazarus, Spencer, Makinde, & Bastos, 2012). However, knowledge of biosecurity's key principles is fundamental if farmers want to substantially change their perception of disease risks and consequently increase their level of awareness of the importance of biosecurity measures. Several studies recommend training of pig farmers on strict biosecurity measures as a means of mitigating ASF in Uganda (Dione et al., 2014, 2015; Kabuuka et al., 2014). Increased understanding of pig production and specifically biosecurity and disease control practices was also considered by Vietnamese pig farmers as important to improve productivity (Barot, 2017). Past studies pointed out the lack of knowledge of Ugandan pig farmers as a key challenge to pig management including diseases (Dione, Ochago, et al., 2016; Dione, Ouma, et al., 2016; Dione et al., 2014; Ouma et al., 2015). This is what prompted our research which aims at evaluating the effect of training farmers on best practices of biosecurity. In Uganda, training has been offered to pig farmers by local government extension personnel, non‐gov",
+      "textSha256": "6f5f9a9ac9c5a69a0423a1906815da86e7896d9106af42b78be3d3e4f30988e3",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:77c15581cea44470e9e0aff32dc1f03a911ddd57d00a70031d97c3677d7d078f",
+      "text": "Live pig traders and pork butchers were pointed out as a major risk for the spread of ASF between farms in Uganda (Dione, Ochago, et al., 2016; Dione, Ouma, et al., 2016). Our study found that farmer's attitude towards restriction of trader and veterinarian's movements to the farm during disease ASF outbreaks did not significantly change after the training. This could be related to the stigma associated with restricting movement that farmers said was a key issue in their communities. However, women were less likely to allow veterinarians without protective clothing into their farms, but more likely to allow other type of visitors such as neighbours and traders to enter they farms. This could be explained by the fact that the contact between married women in the absence of their husband and educated men (as it is the case with the veterinarians) is not acceptable in this society. Another explanation could be that in male‐headed households, women usually do not hold the money to pay to the veterinarians. If men are the ones who pay bills, so in their absence, women cannot take a decision to engage veterinarians. But when it comes to selling their animals, traders are the only option,",
+      "textSha256": "77c15581cea44470e9e0aff32dc1f03a911ddd57d00a70031d97c3677d7d078f",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:77c36b10d790dc30473cc661cbf944acdd63e358a208c167e637fe93ce69d6d5",
+      "text": "Field note takers captured group discussions in the local languages and then translated them into English in the form of a report. Analysis of data involved process tracking, extraction and linking information on the key aspects of the study to pre‐identified themes. A list on factors affecting implementation of biosecurity measures and related explanations was established.",
+      "textSha256": "77c36b10d790dc30473cc661cbf944acdd63e358a208c167e637fe93ce69d6d5",
+      "section": "Focus group discussion",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:82d6c3a237ed413319a30bdba6f22a456c71d8fb0bbdcd0c01be2ff9108839d4",
+      "text": " (item) correctly. The individual respondent's overall knowledge (latent trait – designated theta) was estimated using an empirical Bayes estimator. Change in knowledge (after training – before training), as measured by theta, was analysed using a mixed‐effects linear model. Village was included as a random effect, while district and gender were included as fixed effects (potential confounders). Treatment group (trained versus control) was included as a fixed effect as was the before training knowledge latent variable (theta).",
+      "textSha256": "82d6c3a237ed413319a30bdba6f22a456c71d8fb0bbdcd0c01be2ff9108839d4",
+      "section": "Biosecurity knowledge",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:837f39723e1a7aa073696354f78ef17dc83d0320a03e410d796bcd40bbc4ef35",
+      "text": "Items (f66, f68, f72, f74, f76 and f77) were analysed. From Table S5, the distribution patterns for practice are similar for both the control and trained groups, reflecting lack of change after training.",
+      "textSha256": "837f39723e1a7aa073696354f78ef17dc83d0320a03e410d796bcd40bbc4ef35",
+      "section": "Impact of training and factors that influence biosecurity practices",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:8b5f84ccfc972de86470f507bd0867b25cbfc8d95326a0b6aab21051ef693d6b",
+      "text": "ity trainings. However, limited change of farmers in attitude and practices towards biosecurity after several months of follow‐up was noticed. Our finding supports the conclusion of a study in Northern Uganda by Chenais et al. (2015) that lack of knowledge may not be the major driver of the continuous circulation of ASF virus in this setting, since farmers showed willingness to learn and capacity to internalize knowledge. Several studies in livestock systems have reported a range of factors that limit adoption of biosecurity measures by farmers in different livestock production contexts. These include limited available resources and access to knowledge, local context, nature of the target disease, sociocultural and religious practices (Gunn, Heffernan, Hall, McLeod, & Hovi, 2008; Sayers et al., 2013; Toma, Stott, Heffernan, Ringrose, & Gunn, 2013; Young et al., 2015). In a specific smallholder pig sector such as Nigeria, according to Fasina et al. (2012) additional workforce, costs and complexities of applications, availability of funds, laws, and regulations affecting the producers’ decision about a new biosecurity plans are key inhibitors of adoption. According to Can and Altuğ (",
+      "textSha256": "8b5f84ccfc972de86470f507bd0867b25cbfc8d95326a0b6aab21051ef693d6b",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:8c8c9627f94adc1a5ecb2adb4744be89ee2b52cffcb7c38ea37c66c963d99b84",
+      "text": " of knowledge about best practices in biosecurity was a major challenge to the control of ASF and other pig diseases in Uganda. They thus recommended actions such as farmer trainings and experiential learning as an avenue to minimize the knowledge gaps. Adoption of biosecurity measures requires that farmers have knowledge of a range of infectious diseases and have the capacity to adopt biosecurity protocols, so they can easily apply them whenever necessary. Knowledge on biosecurity is a key driver in influencing behaviour (Cui & Liu, 2016; Young, Evans‐Kocinski, Bush, & Windsor, 2015). Recent studies in the smallholder pig systems in Uganda revealed that lack of knowledge of farmers on biosecurity, coupled with adoption of high‐risk practices and non‐compliance with regulations, has contributed to the persistence of ASF (Dione et al., 2015; Nantima et al., 2016). Hence, to reduce the burden of ASF in Uganda, farmer's capacity to apply biosecurity measures needs to be enhanced. We hypothesize that farmers would adopt and implement biosecurity protocols, if they have a sound understanding of the transmission patterns of ASF and if they know best practices in biosecurity and understan",
+      "textSha256": "8c8c9627f94adc1a5ecb2adb4744be89ee2b52cffcb7c38ea37c66c963d99b84",
+      "section": "INTRODUCTION",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:8f0f926e98bcb422a00a474c5fc19ffcb7bac819ba932cec97d0cdc0ba22ee4d",
+      "text": "The data collected were entered into a CSPro database with inbuilt data validation features and then exported to STATA 15 for data management and analysis. Collected data on biosecurity knowledge and attitude using a five‐point Likert scale were recoded such that the correct or desirable responses (when the answers were in agreement with the protocol's recommendation) received a higher score up to five (5), while the least desired or wrong responses (when the answers were not in agreement with the protocol's recommendation) were recoded as one (1). The assessment of the responses was carried out by a team of veterinarians and epidemiologists who are well knowledgeable about biosecurity practices. The five‐point Likert scale for biosecurity knowledge was then converted into binary format by recoding 1 and 2 into zero (0) indicating wrong response, while 4 and 5 were recoded as one (1) indicating correct response. Scores of 3 were ignored because it was assumed to indicate neutral/undecided/not sure. The binary responses were then included in an item response theory (IRT) model which has procedures for analysing and obtaining information about the respondents, the questions asked (it",
+      "textSha256": "8f0f926e98bcb422a00a474c5fc19ffcb7bac819ba932cec97d0cdc0ba22ee4d",
+      "section": "Biosecurity knowledge",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:8fc5681e280ba15e11083af3d5d0379f3580af361fc9aa77b2c3390614d79cf7",
+      "text": "Gender, production domain and education were important factors that influenced farmer's attitudes towards denying traders access to their farms during ASF outbreaks. Female household heads were less likely to deny traders access to their farms than their male counterparts. Farmers from Masaka in both urban and rural areas were more likely to deny traders access to their farms than those in Lira.",
+      "textSha256": "8fc5681e280ba15e11083af3d5d0379f3580af361fc9aa77b2c3390614d79cf7",
+      "section": "Deny traders access into their farm if there is an ASF outbreak",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:97da441857eadd4c188f42bf7211ce296be90fc3d45b931a516b0fdcac9ab307",
+      "text": "Training on biosecurity had a positive influence on home slaughter. Location (Masaka urban) and education (informal education) had a positive influence on isolation of newly acquired pigs. Location (Masaka rural) and not belonging to a farmers group had negative influence in use of disinfectant, while location (Lira urban) and informal education positively influenced use of disinfectants. Processing of swill prior feeding to pigs was negatively influenced by location (rural) and positively influenced by experience in the pig business. Women farmers were more likely to deny entry to visitors other than the family members on the farms, while location (Masaka urban and rural) and experience in pig business have a positive influence on restriction of farm visits by traders (Table 4).",
+      "textSha256": "97da441857eadd4c188f42bf7211ce296be90fc3d45b931a516b0fdcac9ab307",
+      "section": "Impact of training and factors that influence biosecurity practices",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:99f378ac572ead240df8db50c9cb57c721048a89e8665174cde1d5d395825b19",
+      "text": "In general, veterinarians in the study region did not practise biosecurity measures before/after visiting pig farms. Despite this, over 84% of the respondents said that they would not stop veterinarians from entering their farms if there was an outbreak of ASF (f61) indicating an inadequate concern about veterinarian's personal biosecurity routine. Item f60 (stopping traders entering) had the highest proportion of respondents with positive attitude (70%) followed by f63 (not selling pigs during an outbreak) (52%) (Table S4).",
+      "textSha256": "99f378ac572ead240df8db50c9cb57c721048a89e8665174cde1d5d395825b19",
+      "section": "Impact of training and factors that influence farmer's attitude towards pigs and people's movements during ASF outbreaks",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:a7841a8b8afe80cfa6d10d53cbca1cc5d3370adb1289cc8b233c72865ce5cc98",
+      "text": "Similar to knowledge and attitude, biosecurity practice question responses were categorized into desirable and non‐desirable practices. The good/recommended practices were assigned a value of one (1) and the bad practices assigned a value of zero (0). IRT was considered not applicable for the biosecurity practice questions because these were direct questions not measuring any underlying variable and therefore each question was analysed separately. Random‐effects logistic regression (with village as a random effect and district and treatment forced in as fixed effects) was used to evaluate the effects of key factors on adoption of biosecurity practices.",
+      "textSha256": "a7841a8b8afe80cfa6d10d53cbca1cc5d3370adb1289cc8b233c72865ce5cc98",
+      "section": "Biosecurity practice",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:aa1bd65fe6612aa7e040fcca7388a89f91d4cc1399b8d8851b54bee2d781e435",
+      "text": "Production domain, education and belonging to farmer groups were important factors that influenced farmer's attitudes towards allowing veterinarians to access their farms during ASF outbreaks. Farmers in urban areas reported that they were likely to allow veterinarians to access their farms during outbreaks compared to farmers in rural Lira. Farmers who belong to groups were more likely to allow veterinarians into their farms compared to those who are not members of farmer groups.",
+      "textSha256": "aa1bd65fe6612aa7e040fcca7388a89f91d4cc1399b8d8851b54bee2d781e435",
+      "section": "Allow veterinary officers access into their farm if there is an ASF outbreak",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:b1181ed10632e5519d4e312102ee82cd25a06799be7cb5c6f6aa1abc12dd9508",
+      "text": "The KAP questionnaire was a mixture of closed and Likert scale‐type questions on biosecurity (Table S1). The survey was carried out in April 2015. Enumerators were selected from the district extension personnel and were trained on the survey tools which they administered to farmers in local languages. They interviewed farmers at their homes after booking for an appointment facilitated by the area veterinarian. In order to minimize the risk of contaminating farms due to their movements, the enumerators observed strict biosecurity measures during their visits to homes. They were provided with disposable laboratory coats, gumboots and disinfectants to be used from farm to farm. Self‐reporting was verified by observation of the farm by the interviewer whenever possible. To better explain the Likert scale‐type questions to farmers, visual illustrations were created on the floor using pieces of manila papers for responses to be written in local languages.",
+      "textSha256": "b1181ed10632e5519d4e312102ee82cd25a06799be7cb5c6f6aa1abc12dd9508",
+      "section": "Baseline KAP survey on biosecurity by farmers",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:b4ce9be79fbfc2af155e8c374ca4c348c19d04e1438907fb6a7dafbb79ded358",
+      "text": "The variance component for village showed that there was some variation in response between the (randomly) selected villages and some clustering effect of respondents in the same village (ICC = 0.1), although it was small compared to the residual respondent‐to‐respondent variation (Table 2). District was a significant fixed effect (p < .001). Respondents initial starting level of knowledge also significantly, but negatively, influenced their change in knowledge (p < .001). There was significant effect of biosecurity training after 12 months (treatment), p = .038. Change in knowledge measured by the IRT latent variable showed a non‐significant average decrease of 0.09 (CI = −0.035, 0.213) in the control group, while the treatment group showed an average gain of 0.29 (CI = 0.167, 0.413). Production domain (peri‐urban/urban) and group membership positively influenced knowledge gain (both p‐values < .001).",
+      "textSha256": "b4ce9be79fbfc2af155e8c374ca4c348c19d04e1438907fb6a7dafbb79ded358",
+      "section": "Knowledge gain by farmers following training",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:bc52d66798ead13928057f3d3d956fe59701872756a4319d25866903878fa9a2",
+      "text": "d the promising effects of the approaches suggested. The challenge is to identify the best procedures to increase this understanding. Participatory training is an interactive learning process enabling individuals and communities to develop skills, knowledge and attitudes, and to share lessons learnt (Wilde & Vainio‐Mattila, 1995). During participatory training, participants are encouraged to explore and discover for themselves. Knowledge obtained this way is more easily internalized and put into practice (Komáromi, Kiss, & Pálinkás, 2010). It is centred on the farmers and developed according to their needs. Farmers understand the importance of the problem in relation to their activity and to what extend it can affect their livelihood if not addressed. They feel ownership of the whole process, in this way; they are participating in solving their own problems (Wilde & Vainio‐Mattila, 1995). This study investigated the effect of participatory training of smallholder pig farmers on KAP of good biosecurity practices and the readiness of farmers to implement these practices to reduce productive losses due to ASF.",
+      "textSha256": "bc52d66798ead13928057f3d3d956fe59701872756a4319d25866903878fa9a2",
+      "section": "INTRODUCTION",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:be0d738089748724b280decd2a9aa2623b7534edaaf29dccd4f98bb2f0f40fdb",
+      "text": "Analysis of attitude variables was carried out one at a time because it was not possible to identify a single underlying trait that was being captured by the attitude variables. Random‐effects logistic regression (with village as a random effect and district and treatment forced in as fixed effects) was used to assess factors that influenced farmer's attitude towards allowing traders and veterinarians to enter their farms during outbreaks and decision to sell the pigs during outbreaks.",
+      "textSha256": "be0d738089748724b280decd2a9aa2623b7534edaaf29dccd4f98bb2f0f40fdb",
+      "section": "Biosecurity attitude",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:cfccb2ac333849fa058f2ff73eb38773c7b4a1ef24fb6e5d4643a0145ac23455",
+      "text": "er for involvement in pig rearing; hence, the understanding of this factor and its use in the introduction and maintenance of principles of biosecurity at farm level becomes important for controlling ASF in small‐ to medium‐scale piggeries and farming communities (Fasina et al., 2012). In the Uganda pig systems, numerous other factors that negatively affect pig performance, especially lack of good quality feeds and limited access to market (ILRI, 2013), should be tackled at the same time as ASF.",
+      "textSha256": "cfccb2ac333849fa058f2ff73eb38773c7b4a1ef24fb6e5d4643a0145ac23455",
+      "section": "DISCUSSION",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:d2b116c00ae69beba3a8e9f08c284d0ab873a2a4368b465f8e03296ac8f5cae1",
+      "text": "Participatory training improved knowledge of biosecurity. However, limited adoption of biosecurity practices and change in attitude of farmers towards implementation of biosecurity were noticed. Gender, production domain, group membership and education were important factors that influenced knowledge gain, attitude and practices of farmers towards biosecurity. This paper provides empirical evidence on the impact of training intervention on biosecurity practices for disease prevention or control. In addition, it breaks down the components of the biosecurity practices and documents the specific challenges to its uptake by the farmers. It therefore relaxes the assumption of knowledge constraint as a barrier to uptake. The results clearly show that knowledge is not the binding constraint to uptake of the biosecurity interventions.",
+      "textSha256": "d2b116c00ae69beba3a8e9f08c284d0ab873a2a4368b465f8e03296ac8f5cae1",
+      "section": "CONCLUSION",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:d3c82ba6603ab78ecda27fd6a025806e121d907ec14a9198023bddb2f5ae6681",
+      "text": "Education of the farmer and years of experience in pig production were the only important factors that influenced farmer's decision to sell the pigs when there was an outbreak of ASF in farms. Many educated farmers with more years of experience did not sell their pigs when there is an outbreak of ASF in their farms.",
+      "textSha256": "d3c82ba6603ab78ecda27fd6a025806e121d907ec14a9198023bddb2f5ae6681",
+      "section": "Sale of pigs during ASF outbreak",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:d3e039b01560a9e99d1f31ae9d70eef2a75083576b3100afb64258a377381b60",
+      "text": "The average age for respondents in both the treatment and control groups was 47 years with standard deviation of 14. On average, participants in the treatment group reported that they had been in the pig business for six years, while those in the control group have been in the business for four years. Crop and pig farming were the main sources of income for households in both groups (Figure 2).",
+      "textSha256": "d3e039b01560a9e99d1f31ae9d70eef2a75083576b3100afb64258a377381b60",
+      "section": "Demographic characteristics of the participants",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:deb3ccfe25d608217f9e821b35a087f1241b5302c289fee04472945e0ed4470c",
+      "text": "The study was carried out in Masaka and Lira districts of Uganda. Masaka is located in the central region and has the highest pig population density in the country (>50 heads/km2) (UBOS, 2009), while Lira is located in the northern part of the country with a lower pig population density (Figure 1). These districts were part of the ‘Smallholder Pig Value Chains Development Project’ (SPVCD) in Uganda which is a research for development programme running since 2011 to improve pig production in the country (Ouma & Kawuma, 2014). In each district, villages with high pig population density were identified during a census. Areas with the highest ASF outbreaks, based on records from respective district veterinary offices, were considered as a proxy for high pig population density. The top 16 villages of each district were then selected and enrolled in the study, making 32 villages in total. Villages were randomly and equally allocated to treatment and control groups.",
+      "textSha256": "deb3ccfe25d608217f9e821b35a087f1241b5302c289fee04472945e0ed4470c",
+      "section": "Site selection",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:e4e0a4c3ad0419121921d2d51be8c593b293c525c07f4a2a6ff29257b1637696",
+      "text": "Eighty‐eight per cent (88%) respondents wrongly said that processing meat from dead pigs with ASF is not safe for human consumption (f59) and 65% said that their pigs can get sick when veterinarians without protective biosecurity measures get close to the pigs (f49) implying that these items were the most difficult for farmers to answer correctly. All other questions including all the questions included in the IRT model were correctly answered by more than half of the respondents (Table S3).",
+      "textSha256": "e4e0a4c3ad0419121921d2d51be8c593b293c525c07f4a2a6ff29257b1637696",
+      "section": "Impact of training on farmer's knowledge",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:e6999d53a0f525113e1c1202f64c493a800ba6ee18da842852cd97179e705a39",
+      "text": "The authors declare that there are no conflicts of interest.",
+      "textSha256": "e6999d53a0f525113e1c1202f64c493a800ba6ee18da842852cd97179e705a39",
+      "section": "CONFLICT OF INTEREST",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:e799fb7ffe275fd13099254975d66338cdac597aca5e71114a4b1f86dc7b28ee",
+      "text": "by the project team on how to administer the training. Farmers were split into groups of 20 to 30 people per training session which lasted about four hours. A coffee break and lunch breaks were organized for all participants. Each group was led by a facilitator and a note‐taker who recorded key issues that were discussed during the sessions. The training approach followed Dione et al. (2018) procedures. It was focused on ASF and application of biosecurity. The course was made of five sessions: ASF causes, symptoms and transmission (one hr); biosecurity measures at farm level (one hour); proper control of pig movements and reporting (30 min); on‐farm practical demonstration of biosecurity measures (one hr); and training evaluation (30 min). Since the target of the training was to improve farmer's knowledge of biosecurity, we focused more on knowledge and skill‐based lessons. Several delivery methods were used during the training including plenary, brainstorming, small group discussion, story storytelling awareness and practical demonstration of cleaning and disinfecting a pigsty, construction of a footbath, hand washing and disinfection, use of protective wears, swill processing and",
+      "textSha256": "e799fb7ffe275fd13099254975d66338cdac597aca5e71114a4b1f86dc7b28ee",
+      "section": "Participatory training",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:fc771e48c7838e5317e76f37c23ecc0d18bfaa291372db478d96adb395eca156",
+      "text": "Following training of farmers on biosecurity, there was no significant change on farmer's attitude towards restriction of farm visits by veterinarians and live pig traders and sale of pigs during outbreaks (Table 3).",
+      "textSha256": "fc771e48c7838e5317e76f37c23ecc0d18bfaa291372db478d96adb395eca156",
+      "section": "Impact of training and factors that influence farmer's attitude towards pigs and people's movements during ASF outbreaks",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/tbed.13587:ff7a8c15af34e8d4fe870077b5f5765cedff20b6f09841f055a16f69348d3b0d",
+      "text": "Prior to the study, a training manual was developed by the project team (Nantima, Dione, Brandes‐van Dorresteijn, Kawuma, & Smith, 2015). The content of the training was focused on transmission and spread of ASF as well as measures for its control and prevention. Emphasis was put on key biosecurity measures that could make a difference in the control of ASF such as pig confinement, farm visit restriction, management of sick animals, disposal of dead animals, processing of swill, disinfection and outbreak reporting. Another manual was developed on the delivery of the content of the course (Dione, Ochago, Lule, & Mayega, 2018). Finally, a one‐page poster with illustration of key messages on ASF and biosecurity was developed and translated into local languages for distribution to farmers (Kramer, Dione, & Wieland, 2015). The manual's content and the training approach were, respectively, validated and tested with farmers and district veterinary extension personnel. The training of farmers was administered by extension staff from respective district veterinary offices to all consenting pig farmers in the villages that belonged to the treatment group. The extension officers were trained ",
+      "textSha256": "ff7a8c15af34e8d4fe870077b5f5765cedff20b6f09841f055a16f69348d3b0d",
+      "section": "Participatory training",
+      "source": {
+        "pmcid": "PMC7754142",
+        "doi": "10.1111/tbed.13587",
+        "url": "https://doi.org/10.1111/tbed.13587",
+        "title": "Impact of participatory training of smallholder pig farmers on knowledge, attitudes and practices regarding biosecurity for the control of African swine fever in Uganda",
+        "authors": [
+          "Michel Mainack Dione",
+          "Ian Dohoo",
+          "Nicholas Ndiwa",
+          "Jane Poole",
+          "Emily Ouma",
+          "Winfred Christine Amia",
+          "Barbara Wieland"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c2b0de6f24deac7233df25bef2a8dceb150d4a73d789dd81be15184a5867357",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7754142&retmode=xml",
+        "retrievalSha256": "ed46c6d031e3a5e1e9b76469b257e30b3cd321332505a77b1e76572b60a4c1a9"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

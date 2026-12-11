@@ -1,0 +1,1569 @@
+{
+  "source": {
+    "pmcid": "PMC12057855",
+    "doi": "10.1371/journal.pone.0322846",
+    "url": "https://doi.org/10.1371/journal.pone.0322846",
+    "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+    "authors": [
+      "Jieru Zhao",
+      "Bingjian Cui",
+      "Juan Wang",
+      "Qibiao Han",
+      "Chao Hu",
+      "Rui Li",
+      "Chuncheng Liu"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+    "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0322846:02463a3942949d2f37f575952b81fdc58b4391bc81a39e8e4841838dc425dd5c",
+      "text": "This is mainly because brackish water has a higher salt content than reclaimed water. Still, the overall salt concentration is diluted after mixing, and the total ion concentration is reduced. At the same time, the EC is positively correlated with the ion concentration in water, so the electrical conductivity value is reduced. In cycling irrigation, the sequence of reclaimed water-brackish water cannot wash away these salts in time. With the increase of irrigation times, the salts gradually accumulate in the soil [78], so the ionic concentration in the soil solution increases and the EC value rises. Mixed irrigation may trigger ion exchange or chemical reactions in which other ions on the colloidal surface of the soil interact with K+ and Cl⁻, absorbing part of K+, and Cl⁻ and leading to a reduction in the concentration of K+, and Cl⁻ in soil solutions. In cycling irrigation, the alternating dry and wet changes in soil moisture after each irrigation promote the weathering and dissolution of potassium-containing minerals in the soil, and release more K+ into the soil solution [79]. Mixed irrigation may change the wettability of the soil particle surface, reducing soil repulsion and ",
+      "textSha256": "02463a3942949d2f37f575952b81fdc58b4391bc81a39e8e4841838dc425dd5c",
+      "section": "Effects of exogenous silicon on plant development and antioxidant indices under CI",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:02a7c2a3c2edf2cac818684c4d38739992305aae9588fe1a07a7509d5883a65e",
+      "text": "Agriculture has increasingly shifted toward unconventional water sources, such as reclaimed water (RW) and brackish water (BW). BW irrigation has become a strategy to sustain agricultural development, particularly in arid regions. Rational utilization of BW can effectively expand irrigation water resources [5], alleviate shortages of freshwater resources [6], and stimulate crop growth [7]. However, brackish water contains large amounts of Na+ and Cl-, that can increase soil bulk density [8], reduce soil porosity [9], hinder soil permeability [10], decrease permeability [11], reduce soil organic matter content [12], and cause soil water repellency [13], and the soil structure is further damaged. The soil salinization caused by irrigation has led to the degradation of agricultural areas. Currently, there are two common utilization methods, mixed irrigation and cycling irrigation together with fresh water. However, freshwater resources are greatly short in areas where brackish water is used. Therefore, these methods are often not easy to implement, and new approaches must be explored to utilize brackish water. RW is available in large quantities and maintains stable water quality, mak",
+      "textSha256": "02a7c2a3c2edf2cac818684c4d38739992305aae9588fe1a07a7509d5883a65e",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:06de687b006ae02b3eaf35a6a8ff9b6694dbd302509b1f19e7be0d861ad20f5c",
+      "text": "According to the analysis of ANOVA, CS, SFSF, and their interaction all had significant effects on ESP and SAR (P < 0.05). The soil ESP and SAR ranged from 8.16% to 13.47% and 2.97 to 4.40 (mmol/L)1/2, respectively, which were far below the threshold (15% and 13 mM1/2), posing no risk of soil salinization. Under the “reclaimed-brackish water” cycling irrigation, both the ESP and SAR in the silicon fertilizer-treated pots were significantly lower than those without silicon fertilizer, with decreases of 18.98%-27.58% and 22.41%-28.31%, respectively. Under the RW-RW-BW cycling irrigation, the ESP and SAR in the treatment of 2 d spraying frequency were lower compared to no silicon fertilizer treatment, which decreased by 3.09% and 2.30%, respectively. Both the soil ESP and SAR exhibited similar tendencies, namely, they both decreased first and then increased with the increasing spraying frequency, and both reached their lowest values when the silicon fertilizer spraying frequency was 2 days.",
+      "textSha256": "06de687b006ae02b3eaf35a6a8ff9b6694dbd302509b1f19e7be0d861ad20f5c",
+      "section": "Potential for secondary soil salinization.",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:06f07f77678d3933ea44765290aacfe31ea63ff10a76e5d23e7b62495e43fce0",
+      "text": "The results of this study demonstrate that the EC in Si-fertilizer treatment was significantly greater compared to no Si-fertilizer treatment under “reclaimed-brackish water” cycling irrigation; however, under “reclaimed-reclaimed-brackish water” cycling irrigation, the soil EC at spraying frequency for 4 days was notably reduced compared to scenarios without silicon fertilizer application. This observation could be attributed to the progressive reduction in soil salinity as the proportion of reclaimed water under cycling irrigation increases. This finding aligns with existing research indicating that an increase in the use of reclaimed water leads to a decrease in EC [49]. In addition, the primary conclusion drawn from the data is that the pH values in all treatments ranged from 7.95 to 8.10, which remained comfortably below 8.5 and no threat of alkalinity; moreover, the soil ESP and SAR varied between 8.16% ~ 13.47% and 2.97 ~ 4.40 mM1/2, respectively, and were well below the threshold range (15% and 13 mM1/2), indicating no risk of soil salinization. Ci [50] found that adding exogenous mineral silicon had negligible influences on the rhizosphere soil moisture content. Similar re",
+      "textSha256": "06f07f77678d3933ea44765290aacfe31ea63ff10a76e5d23e7b62495e43fce0",
+      "section": "How silicon supplementation influences soil properties under CI with BW and RW",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:07884fcb470eeda5120df37c29efa0e2588c93f751b878a8d80675bd25751557",
+      "text": "As shown in Table 4, the AKP/ALP activity in the treatment with a 2-day spraying frequency was greater than that in the treatment without silicon fertilizer under different cycling irrigation modes, although their difference did not reach statistical significance. The S-SC activity exhibited no significant differences between the treatments with and without spraying silicon fertilizer, regardless of the irrigation mode. No statistically significant difference was observed in S-UE activity between the treatment with a 4-day spraying frequency and the treatment without spraying, while the S-UE activity in the 2-day spraying frequency treatment was significantly lower than that in the treatment without spraying.",
+      "textSha256": "07884fcb470eeda5120df37c29efa0e2588c93f751b878a8d80675bd25751557",
+      "section": "Soil enzyme activity.",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:0c94c0ee234fb116993d1487fb2a224a1df1f890f4325d360821e3b8a36d9b7d",
+      "text": "Under “reclaimed-brackish water” cycling irrigation, the CAT and SOD activities in silicon fertilizer treatments rose with the increasing spraying frequency, which became statistically significant at 4 days of spraying frequency. Under RW-RW-BW cycling irrigation, both CAT and SOD activities initially rose and then decreased with the increasing spraying frequency, reaching the highest value at 2 days of silicon fertilizer spraying frequency. Similarly, POD activity followed a pattern of initial increase followed by a decrease, with the maximum value observed at two days of spraying frequency, which was significantly higher than the untreated control. Therefore, an appropriate increase in silicon fertilizer had an overall effect on leaf enzyme activity.",
+      "textSha256": "0c94c0ee234fb116993d1487fb2a224a1df1f890f4325d360821e3b8a36d9b7d",
+      "section": "Indices of crop physiology and biochemistry.",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:14a0350cf199cfc45f5eb6f12195e895a88a510e7766fd2d90c10d96b0ca0769",
+      "text": " rising percentage of reclaimed water usage and the steady decline in soil salinity [56], although the difference was not statistically significant. HCO3- is the main ion that causes alkali stress in saline-alkali soil [57]. Our findings suggest that a steady decline in the soil HCO3- concentration following the application of silicon fertilizer. According to the precipitation theory [58], an elevation in soil Ca2+ level triggers the production of additional CaCO3, consequently reducing the HCO3- content, which is the opposite of the change in the total salt content.",
+      "textSha256": "14a0350cf199cfc45f5eb6f12195e895a88a510e7766fd2d90c10d96b0ca0769",
+      "section": "How silicon supplementation influences soil properties under CI with BW and RW",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:1f4a124c8cc3aca37830b8d11c1bf37ea1a181215c7bbf18ed04b488dd0de5ee",
+      "text": "sults were obtained in our experiment; that is, the difference in soil moisture content was not significant with the extension of the silicon fertilizer spraying frequency under cycling irrigation. Likewise, in this experimental study, no substantial difference in soil moisture content was observed when the frequency of silicon fertilizer application was varied under a cycling irrigation regime.",
+      "textSha256": "1f4a124c8cc3aca37830b8d11c1bf37ea1a181215c7bbf18ed04b488dd0de5ee",
+      "section": "How silicon supplementation influences soil properties under CI with BW and RW",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:26e100f21c67a7fc95e1bbd09e5f0d0e4e6c2dda294508ae393ee7504274bbcb",
+      "text": "The changes in soil water-soluble ions contents after harvest under different spraying frequencies of silicon fertilizer and cycling irrigation modes are shown in Fig 1.",
+      "textSha256": "26e100f21c67a7fc95e1bbd09e5f0d0e4e6c2dda294508ae393ee7504274bbcb",
+      "section": "Physical-chemical characteristics of soil.",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:2f2f58bfb96370b863adcfe274a3c5b9893d04f3e21855d8115d1b6f98a9acdc",
+      "text": "The experiment was conducted in a sunlight greenhouse (day/night temperature,32 °C/20 °C; relative humidity, 50–60%) of the Agriculture Water and Soil Environmental Field Science Research Station of Xinxiang City of Chinese Academy of Agricultural Sciences, which is an institutional research facility owned and operated by Chinese Academy of Agricultural Sciences, and no external permits were required for access. The tested soil was collected from nearby farmland, air-dried, ground, and sieved through a 2-mm mesh for subsequent use. The soil had a bulk density of 1.40 g·cm-3, a field capacity of 17.27% by mass, an electrical conductivity of 264 μS·cm-1 in a 1:5 soil–water extract, and a soil organic matter of 2.31%. The soil texture is a loam (international system) due to 20.90% in clay, 44.62% in silt, and 34.48% in sand by a BT-9300HT laser particle size analyzer.",
+      "textSha256": "2f2f58bfb96370b863adcfe274a3c5b9893d04f3e21855d8115d1b6f98a9acdc",
+      "section": "Test materials",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:3a99070d72dfe587f0ddb5a231e48f87faf82f03508ead372e797407b78bb04b",
+      "text": "allowing water droplets to penetrate the soil surface more easily. At the same time, the change of the chemical composition of the mixed water may change the dispersion or agglomeration of soil particles, forming a pore structure that is more conducive to water infiltration, thus shortening the WDPT. Cycling irrigation leads to large fluctuations in soil water content and salt content, which may make the dispersion and agglomeration of soil particles unstable, forming some pore structures that are not conducive to water infiltration. At the same time, the accumulation of salt may increase the repulsion of the soil, making it difficult for water droplets to penetrate the soil surface [78], increasing WDPT, etc.",
+      "textSha256": "3a99070d72dfe587f0ddb5a231e48f87faf82f03508ead372e797407b78bb04b",
+      "section": "Effects of exogenous silicon on plant development and antioxidant indices under CI",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:3c4a91106720fcc14bf8b24ad7f1de5da31351fc1ed5063044a6451375d15486",
+      "text": "In this experimental study, it was observed that the CAT and SOD activities of the leaves treated with silicon fertilizer increased as the frequency of silicon fertilizer application progressed under “reclaimed-brackish water” cycling irrigation, while the CAT and SOD activities reached the highest when spraying frequency was 2 days under “reclaimed-reclaimed-brackish water” cycling irrigation. POD activity reached the highest at 2 days of spraying frequency under different cycling irrigation modes. Similarly, Dar et al. [70] discovered that treating buckwheat plants with exogenous silicon significantly regulated physiological and antioxidant reactions, overcame drug damage, and provided beneficial effects. Ahmed et al. [68] reported that silicon treatment led to the upregulation of the antioxidant enzymes, such as SOD, POD and CAT. Iqbal et al. [71] observed that silicon fertilizer significantly increased photosynthesis, leaf greenness, antioxidant enzyme activity, and carbohydrate metabolism in citrus plants. Chanthini et al. [72] found that applying exogenous silicon benefited salt-stressed plants by enhancing the activities of antioxidant enzymes in tomato plants. An appropriat",
+      "textSha256": "3c4a91106720fcc14bf8b24ad7f1de5da31351fc1ed5063044a6451375d15486",
+      "section": "Effects of exogenous silicon on plant development and antioxidant indices under CI",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:40f2903af7eb471541bf20d7fc29a6f97d72f322b3bed167143dd743b7cf124f",
+      "text": "Previous research has shown that silicon enhances the accumulation of potassium (K+) while simultaneously reducing sodium (Na+) levels within plants [51–53]. The results of this study demonstrate that, compared with no silicon fertilizer use, the soil K+ content was the highest under the silicon fertilizer spraying frequency for 4 days, and the soil Na+ content was the lowest under the silicon fertilizer spraying frequency for 2 days. Therefore, it was speculated that silicon could alleviate the ion imbalance caused by salt stress by adjusting the absorption, transport, and distribution of Na+. However, whether the sodium ions contained in silicon fertilizer have a regulatory effect on irrigation water still needs to be verified. After applying the silicon fertilizer, the soil Cl- content first decreased and then increased under “reclaimed-brackish water” cycling irrigation, and the lowest was observed at the 2-day spraying frequency, aligning with prior findings [54,55]. Under “reclaimed-reclaimed-brackish water” cycling irrigation, the Cl- content exhibited a trend of increasing-decreasing, and the lowest was found at 4 days of spraying frequency, which could be attributed to the",
+      "textSha256": "40f2903af7eb471541bf20d7fc29a6f97d72f322b3bed167143dd743b7cf124f",
+      "section": "How silicon supplementation influences soil properties under CI with BW and RW",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:4d6505ddd99331defaccc502d6b683525339269e6290e7ae5afeecff86cf2a13",
+      "text": "improve plant tolerance to salinity stress [31]. Si is a vital nutrient for promoting plant growth, and development, and supporting various metabolic processes [32]. Numerous studies on the alleviating influences of exogenous silicon on plants under salt stress have primarily focused on growth, physiological, and biochemical responses. Silicon can enhance plant salt tolerance by regulating hormone expression and hormone-responsive genes [33,34] and mitigate salt-induced osmotic stress by modulating the biosynthesis and metabolism of aquaporins and osmoregulatory compounds. Exogenous silicon can effectively alleviate the related damage to photosynthetic pigments and photosynthetic capacity under salt stress, and it also reduces the damage to reactive oxygen species production and accumulation, to ensure normal plant growth [35,36].",
+      "textSha256": "4d6505ddd99331defaccc502d6b683525339269e6290e7ae5afeecff86cf2a13",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:519bdccf870d1c0e4c2485f7e12121ee51521d8b031a36fe13514c1dbf49eb6b",
+      "text": "r unit area, the number of grains per panicle, the seed setting rate, and ultimately, the total yield.",
+      "textSha256": "519bdccf870d1c0e4c2485f7e12121ee51521d8b031a36fe13514c1dbf49eb6b",
+      "section": "Effects of exogenous silicon on plant development and antioxidant indices under CI",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:5ae201dc4fb9918d695d578d718155d8736099f15782d1e05079772769fc4659",
+      "text": "Fig 7 showed the changes in MDA and soluble protein contents in different silicon fertilizer treatments under cycling irrigation. Under “reclaimed-brackish water” cycling irrigation, the MDA content of leaves treated with silicon fertilizer gradually decreased as the frequency of silicon fertilizer application increased, and the difference reached a significant level at 4 days of spraying frequency. In the case of RW-RW-BW cycling irrigation, the MDA content of leaves initially rose before declining as the application frequency prolonged, reaching the highest value in the spraying frequency of 2 days.",
+      "textSha256": "5ae201dc4fb9918d695d578d718155d8736099f15782d1e05079772769fc4659",
+      "section": "Indices of crop physiology and biochemistry.",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:623c363207bea9b928ad7d7217e2a6ef794df206d98e3ed53be699cbf6d7a7ec",
+      "text": "ing it extensively utilized across various sectors globally, including industry, agriculture, municipalities, and landscaping [14–17]. The use of reclaimed water from treated urban domestic sewage for irrigation poses significantly lower pollution risks compared to irrigation with untreated wastewater. Additionally, reclaimed water is enriched in essential nutrients, which can help the growth of plants [18], enhance water sustainability, and improve resource efficiency [19], particularly in agriculture and industry. However, it has potential health risks due to contaminants, varying public acceptance, and the need for significant infrastructure investment [20]. Irrigation combined with reclaimed water and brackish water can help mitigate the adverse impacts of salt on crop growth, facilitate soil carbon accumulation [21], maintain nutrients in soil [22], and increase the concentration of exchangeable Ca2+ in soil [23]. While the combination of brackish and reclaimed water offers many benefits, it also introduces certain challenges. Since brackish water contains salts, long-term use carries the potential risk of secondary soil salinization, which may impact crop growth and yield. Co",
+      "textSha256": "623c363207bea9b928ad7d7217e2a6ef794df206d98e3ed53be699cbf6d7a7ec",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:63ba6a178f39365f00fb31fb7e5cd24bcd1621678a3418254517eecb7030d51d",
+      "text": "As shown in Table 3, the results of ANOVA indicated that CS, SFSF, and their interaction all had great significant effects on EC (P < 0.01). Under cycling irrigation with BW and RW, no significant difference in soil moisture was observed among treatments as SFSF was extended. In addition, when the silicon fertilizer spraying frequency was constant, soil moisture exhibited a decreasing trend as the cycling irrigation time of reclaimed water increased, and no notable difference occurred between treatments when the spraying frequency was 2 days. The results of ANOVA showed that CS had a great significant effect on soil moisture content (P < 0.01), while the SFSF and their interaction had no significant effects. The EC in all the soils treated with alternative irrigation varied between 692.67 and 789 μS·cm-1. The EC in the treatments with silicon fertilizer significantly increased by 5.13%-5.53% compared with the treatments without silicon fertilizer under the “reclaimed-brackish water” cycling irrigation. The EC in the treatments with silicon fertilizer decreased significantly by 1.38% compared with the no-spraying silicon fertilizer treatment under the “reclaimed-reclaimed-brackish w",
+      "textSha256": "63ba6a178f39365f00fb31fb7e5cd24bcd1621678a3418254517eecb7030d51d",
+      "section": "Physical-chemical characteristics of soil.",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:63ce63acc5fd20a6f360a4803184ff97cfde126691abea1a4700883c52896d88",
+      "text": "In this experiment, two factors were established: cycling irrigation sequence (CS) and silicon fertilizer spraying frequency (SFSF). The cycling irrigation sequence included two levels: reclaimed-brackish water, and reclaimed-reclaimed-brackish water. The spraying frequency of foliar silicon fertilizer was set at two levels—application every 2 days and every 4 days, with a control group that received no silicon fertilizer. The concentration of silicon fertilizer (sodium metasilicate) was maintained at 150 mg·L-1 according to the existing research result [42]. A total of six treatments were applied, each with three replicates, as detailed in Table 1. The quality of the different water sources is presented in Table 2. Reclaimed water (RW) used in this study was obtained from the Luotuowan Domestic Sewage Treatment Plant in Xinxiang City, Henan Province. This water had undergone A2/O treatment and complied with the “Water Quality Standard for Farmland Irrigation” (GB5084–2021). The BW was prepared by blending sea salt into the freshwater according to the research results of Zhang et al. [43].",
+      "textSha256": "63ce63acc5fd20a6f360a4803184ff97cfde126691abea1a4700883c52896d88",
+      "section": "Experimental design",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:681f737bd91e730db68e43202864b0ba859f580023a9bae32371f3a1c7720f40",
+      "text": "However, this study is limited to a single crop cycle, and the results may not fully reflect the long-term effects of Si fertilization under reclaimed-brackish water irrigation. To validate these findings, long-term multi-crop-cycle experiments are essential to assess the sustained effects of Si fertilization under recycled irrigation systems. Future studies should also explore the optimal Si application rates and frequencies for different crops and soil types, as well as investigate the mechanisms underlying Si’s role in improving soil structure and crop resilience under saline conditions. Addressing these gaps will provide a more comprehensive understanding of Si’s potential in sustainable agricultural practices.",
+      "textSha256": "681f737bd91e730db68e43202864b0ba859f580023a9bae32371f3a1c7720f40",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:6d57a8cd7fa9c81b7ba2984bb6e17a23f2c87dedccd981d1b7c2f6d4b9fe01ea",
+      "text": "Yan et al. [74] demonstrated that silicon alleviated the excessive accumulation of malondialdehyde in rice plants caused by salt stress and boosted their soluble protein levels. Moukhtari et al. [75] reported that silicon eases oxidative stress in alfalfa exposed to salt stress by decreasing hydrogen peroxide and malondialdehyde concentrations and simultaneously enhancing proline accumulation. Mousavi et al. [76] showed that leaf spraying of silicon increased the levels of soluble protein and the activities of SOD, POD, and CAT, alleviating the detrimental impacts of salt-alkali stress on the physiological properties of cucumber plants. Similarly, the results of this study demonstrate that the MDA content of leaves gradually decreased with the extension of spraying frequency; Specifically, the soluble protein content in leaves subjected to a spraying interval of 4 days was marginally higher compared to the control without silicon fertilizer under “reclaimed-brackish water” cycling irrigation. Furthermore, the leaves treated with silicon fertilizer exhibited a higher soluble protein content than those without silicon treatment. under the “reclaimed-reclaimed-brackish water” cycling ",
+      "textSha256": "6d57a8cd7fa9c81b7ba2984bb6e17a23f2c87dedccd981d1b7c2f6d4b9fe01ea",
+      "section": "Effects of exogenous silicon on plant development and antioxidant indices under CI",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:6ede20c4348a38b283d98dea00a5c117b96141378039a4815b3db86be5e95f84",
+      "text": "Abd-El-Aty et al. [65] found that the use of exogenous silicon fertilizer led to an increase in the levels of chlorophyll a, chlorophyll b, and carotenoids. Similarly, Rahmawati and Yasvi [66] observed a significant rise in chlorophyll a and b contents, as well as total chlorophyll, upon the application of silicon. Chen and Kattab [67] also reported an enhancement in seed yield and chlorophyll content resulting from the application of silicon fertilizer. Ahmed et al. [68] showed that silicon application enhanced the growth of rice plants and increased the levels of chlorophyll a and chlorophyll b, suggesting an improvement in photosynthetic efficiency. Our findings suggest that the changes in chlorophyll a, chlorophyll b, and total chlorophyll contents were the same, and they all decreased first and then increased as the frequency of silicon fertilizer spraying was prolonged; the highest was reached at 4-day spraying frequency. It can be concluded that silicon fertilizer may promote photosynthesis by increasing leaf area and chlorophyll content to promote photophosphorylation [69].",
+      "textSha256": "6ede20c4348a38b283d98dea00a5c117b96141378039a4815b3db86be5e95f84",
+      "section": "Effects of exogenous silicon on plant development and antioxidant indices under CI",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:7799e0181aaa22624d3a8a1d15e670a28c49cd828b6bcbe9385cd7db9e9c45c1",
+      "text": "Under different cycling irrigation modes, there was no significant difference in the soluble protein content of leaves between those that received silicon fertilizer treatments and those that did not. In particular, leaves treated with silicon fertilizer every four days had a slightly higher soluble protein content than that of leaves not subjected to silicon fertilizer under “reclaimed-brackish water” cycling irrigation. Leaves that received silicon fertilizer exhibited a greater soluble protein content than those that did not under “reclaimed-reclaimed-brackish water” cycling irrigation. These findings indicate that the silicon fertilizer applied can lead to an increase in leaf-soluble protein content to a certain extent.",
+      "textSha256": "7799e0181aaa22624d3a8a1d15e670a28c49cd828b6bcbe9385cd7db9e9c45c1",
+      "section": "Indices of crop physiology and biochemistry.",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:78457f861d020faf50cdea0d7a01c802e1be60efe03d729ca7d461275dd24d9d",
+      "text": "Fig 2 illustrates the variations in SOM and WDPT. The results of ANOVA showed that CS, SFSF, and their interaction had significant effects (P < 0.01) on WDPT. As depicted, the application of silicon fertilizer under the RW-BW cycling irrigation increased the SOM content, although the differences among treatments were not statistically significant. Under the RW-RW-BW cycling irrigation, however, SOM content decreased, with no significant difference observed between RRB0 and RRB2 treatments. Furthermore, all treatments recorded WDPT values well below 5 seconds, indicating the absence of soil water repellency.",
+      "textSha256": "78457f861d020faf50cdea0d7a01c802e1be60efe03d729ca7d461275dd24d9d",
+      "section": "Physical-chemical characteristics of soil.",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:7ea3f68bd4a86712765d3b66f1ad270573035ddcad81ec47e7d4235797543408",
+      "text": "Water is a fundamental resource for human survival and various economic activities [1]. Enhancing the efficient use of water in agriculture and boosting water use efficiency is the research focus for developing efficient and green agriculture in various countries [2]. With the rapid economic development, the shortage of quality water has gradually become a major factor restricting the development of Chinese agriculture [3]. Therefore, the development and use of non-traditional water sources are highly important for alleviating agricultural water resource problems. According to the China Water Resources Bulletin from 2010 to 2022, the proportion of the total water supply from unconventional sources in China increased from 0.7% to 2.9%. Reusing water and enhancing water use efficiency can significantly relieve water deficits [4].",
+      "textSha256": "7ea3f68bd4a86712765d3b66f1ad270573035ddcad81ec47e7d4235797543408",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:80137b15932754a0a26c02d7038ad004c3fb4e52596c5904a3037f3a47cd5b89",
+      "text": "Fig 5 illustrated the fluctuations in chlorophyll a, b, and total chlorophyll content in leaves subjected to various treatment conditions. The results of ANOVA indicated that CS and the interaction had significant effects on chlorophyll a, chlorophyll b, and total chlorophyll content in leaves (P < 0.05), while SFSF had no significant effects on them. As depicted, the trends of chlorophyll a, chlorophyll b, and total chlorophyll content were consistent. These chlorophyll contents first decreased and then increased with the increasing silicon fertilizer spraying frequency under “reclaimed-brackish water” cycling irrigation, and the highest levels were reached at the spraying frequency of 4 days. In contrast, all three chlorophyll concentrations steadily decreased with the increasing spraying frequency under RW-RW-BW cycling irrigation.",
+      "textSha256": "80137b15932754a0a26c02d7038ad004c3fb4e52596c5904a3037f3a47cd5b89",
+      "section": "Indices of crop physiology and biochemistry.",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:80a374e34aa5fac9294f94489261bad1f238629e974bf6d7b7aad51203e37ca3",
+      "text": "As shown in Fig 3, all treatments had a pH between 7.95 and 8.10, which was below the threshold of 8.5, suggesting no threat of alkaline conditions in the soil. The pH levels were notably lower in the silicon-fertilized treatments compared to the untreated ones when the RW-BW cycling irrigation method was employed. However, under “reclaimed-reclaimed-brackish water” cycling irrigation, the pH of the treatments with silicon fertilizer and those without did not significantly change, and the pH was slightly lower with a 2-day silicon fertilizer spraying frequency. In contrast, under the RW-RW-BW cycling irrigation, the pH difference between treatments with and without silicon fertilizer was insignificant, with a slight decrease observed at the 2-day spraying frequency with silicon fertilizer.",
+      "textSha256": "80a374e34aa5fac9294f94489261bad1f238629e974bf6d7b7aad51203e37ca3",
+      "section": "Potential for secondary soil salinization.",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:8594b7f2c1297099516e8945a3d4af220b4fb8ecd4d7af9a81016026e3a24050",
+      "text": "Two-way ANOVA was conducted by SPSS 25.0 software (IBM Crop., Armonk, NY, USA), and pairwise comparisons of the samples were carried out with the LSD test at 0.05 level. Origin 8.0 (OriginLab Corporation, Northampton, MA, USA, 2007) was utilized to draw figures.",
+      "textSha256": "8594b7f2c1297099516e8945a3d4af220b4fb8ecd4d7af9a81016026e3a24050",
+      "section": "Data analysis",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:966f302e97f03aeb4c8a26031892467cd509966cf9262e653e7733f4bdccd9dc",
+      "text": "Based on a one-crop-cycle pot experiment, applying silicon (Si) fertilizer under cycling irrigation systems can positively influence soil properties and crop performance. Key findings indicate that Si fertilization effectively reduces soil sodium (Na⁺) and chloride (Cl⁻) concentrations, enhances the potassium-to-sodium (K/Na) ratio, and lowers the exchangeable sodium percentage (ESP) and sodium adsorption ratio (SAR), thereby reducing the risk of soil salinization. Optimal results were achieved with a spraying frequency of 2 days under “reclaimed-brackish water” cycling irrigation, which minimized ESP and SAR values, and led to a slight improvement in AWF.",
+      "textSha256": "966f302e97f03aeb4c8a26031892467cd509966cf9262e653e7733f4bdccd9dc",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:9ad0b7acf7e42175c11d3c22a92b5e024b762188c3e09444483e58a8e8e625ba",
+      "text": "The results of ANOVA indicated that both AS and SFSF had significant effects on leaf silicon content (P < 0.05), but their interaction had no significant effect on leaf silicon content. Compared to the absence of silicon fertilizer, the total silicon content in leaf treated by Si-fertilizer significantly increased and reached the highest at 2 days of spraying frequency under “reclaimed-brackish water” cycling irrigation. Under “reclaimed-reclaimed-brackish water” cycling irrigation, the total silicon content in leaf treated progressively rose with an increase in spraying frequency. The silicon-fertilizer-treated leaves had a significantly higher silicon content than those untreated with silicon fertilizer. Meanwhile, through comparative analysis, it was found that the leaf silicon content under the “reclaimed-reclaimed-brackish water” cycling irrigation was significantly higher than that under the “reclaimed-brackish water” cycling irrigation. Suitable leaf surface application of silicon fertilizer enhances the total silicon content in plants, and irrigation further significantly increases leaf silicon content.",
+      "textSha256": "9ad0b7acf7e42175c11d3c22a92b5e024b762188c3e09444483e58a8e8e625ba",
+      "section": "Dispersion of silicon within plant-soil ecosystems under CI",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:a080790eda19fae98899e8f0bb06fca647f9371f2c4f341bf01cb7d05f7c111c",
+      "text": "nsequently, appropriate agronomic measures are essential to mitigate this risk when using brackish and reclaimed water as cycling irrigation sources.",
+      "textSha256": "a080790eda19fae98899e8f0bb06fca647f9371f2c4f341bf01cb7d05f7c111c",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:a9e6ed117e79d9a359867b3cccc24f33d465db826165a777984612155c6cad1b",
+      "text": "ater” cycling irrigation. Furthermore, the EC decreased significantly with increasing irrigation times of reclaimed water when the silicon fertilizer spraying frequency was constant.",
+      "textSha256": "a9e6ed117e79d9a359867b3cccc24f33d465db826165a777984612155c6cad1b",
+      "section": "Physical-chemical characteristics of soil.",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:abc7ff911638b03db4fc211bad8f9eaa4c32d4860b4c8584b62a3ff5ad5ce975",
+      "text": "Under “reclaimed-brackish water” cycling irrigation, the soil potassium-to-sodium (K/Na) ratio in pots treated with silicon fertilizer was slightly higher than those without silicon fertilizer, though the difference was not statistically significant. However, the soil K/Na in silicon fertilizer treatments decreased compared with no silicon fertilizer treatment under “reclaimed-reclaimed-brackish water” cycling irrigation, and the difference did not reach a significant level when the spraying frequency was 2 days. A higher K/Na ratio suggests better soil health and plant resilience, as potassium is essential for plant growth while sodium can be toxic. An appropriate increase in silicon fertilizer had a positive effect on the soil K/Na ratio under the “reclaimed-brackish water” cycling irrigation. Under the RW-RW-BW cycling irrigation, however, the soil K/Na ratio in silicon-fertilized treatments decreased compared to untreated pots, with the difference remaining insignificant when the silicon fertilizer was applied every two days. These findings suggest that an appropriate application of silicon fertilizer can beneficially influence the soil K/Na ratio under the “reclaimed-brackish ",
+      "textSha256": "abc7ff911638b03db4fc211bad8f9eaa4c32d4860b4c8584b62a3ff5ad5ce975",
+      "section": "Potential for secondary soil salinization.",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:adba2187dcc5436e3d8ed9e6ded857ee6386a1dc433ae064227dbc04f5514bae",
+      "text": "Table 4 shows the changes in alkaline phosphatase (AKP/ALP), soil sucrase (S-SC), and soil urease (S-UE) activities under different treatments. Based on the results from ANOVA, CS had no significant effects on AKP/ALP activity, S-SC activity, or S-UE activity. SFST had no significant effects on AKP/ALP activity and S-SC activity, while it had a significant effect on S-UE activity (P < 0.01), and their interaction had no significant effects on S-SC activity and S-UE activity, while it had a significant effect on AKP/ALP activity(P < 0.05).",
+      "textSha256": "adba2187dcc5436e3d8ed9e6ded857ee6386a1dc433ae064227dbc04f5514bae",
+      "section": "Soil enzyme activity.",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:b1b225a7da210e0af11e871bbb95e7fcd055466391654b6fce2e10f8a65eff44",
+      "text": "As illustrated in Fig 1, according to the results of ANOVA, CS had no significant effects on K+, HCO3-, and SO42- contents, while it had significant effects on other water-soluble ions (P < 0.05). SFSF had no significant effects on Cl-, SO42- content, while it had significant effects on other water-soluble ions (P < 0.05). Furthermore, their interaction had no significant effects on HCO3- content, while it had significant effects on other water-soluble ions (P < 0.05).",
+      "textSha256": "b1b225a7da210e0af11e871bbb95e7fcd055466391654b6fce2e10f8a65eff44",
+      "section": "Physical-chemical characteristics of soil.",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:b622aae45f89d04d4685141b3e3a102d5eeede2e6791991c6210ba500ddb3b5a",
+      "text": "Fig 8 illustrates the alterations in total silicon content in soil and leaves across. In comparison to the control group without silicon fertilization, the soil’s total silicon content was augmented by 5.64%-5.87% and 8.39%-13.68%, respectively under different cycling irrigation modes. However, these increases were statistically insignificant. Additionally, applying silicon fertilizer via leaf spraying did not considerably impact the soil’s total silicon content.",
+      "textSha256": "b622aae45f89d04d4685141b3e3a102d5eeede2e6791991c6210ba500ddb3b5a",
+      "section": "Dispersion of silicon within plant-soil ecosystems under CI",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:b6755602cffdfafb6b27608f084893271225baa4f0496c532ec4443024e60129",
+      "text": "The pots used in the experiment had a top diameter of 250 mm, a bottom diameter of 145 mm, and a height of 190 mm. Each pot contained 7 kilograms of soil and was laid out randomly. The “Pak choi”, often called Shanghai Green, was selected as the experimental plant, and the seeds were sown evenly on June 9, 2021. A 7 g dose of compound fertilizer (with an N-P2O5-K2O ratio of 15-15-15) was applied as base fertilizer to each pot according to the local recommendations. On June 21, the plants reached the two-leaf, one-heart stage, each pot was thinned to five plants, and the experiment officially commenced. Watering was provided in 300 mL increments whenever soil moisture, monitored using a portable soil moisture meter, dropped below 75% of field capacity. Throughout the trial, management practices (such as irrigation amount, irrigation method, agronomic measures, etc.) were maintained consistently.",
+      "textSha256": "b6755602cffdfafb6b27608f084893271225baa4f0496c532ec4443024e60129",
+      "section": "Test materials",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:b78af8c78d38092db8e9d05e31b539c140ea51fb48624fa38fcc8875bd1e4fc0",
+      "text": "The fluctuations in leaf antioxidant enzyme activities (SOD, POD, and CAT) under different treatments are shown in Fig 6. The results of ANOVA indicated that CS, SFSF, and their interaction all had significant effects (P < 0.05) on CAT activity, while these factors had no significant effects on POD activity. CS and the interaction had significant affection SOD activity (P < 0.05).",
+      "textSha256": "b78af8c78d38092db8e9d05e31b539c140ea51fb48624fa38fcc8875bd1e4fc0",
+      "section": "Indices of crop physiology and biochemistry.",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:bbe5bf077684c4d1cdf9360141ae0ce9f92b2b7e565c84da9f696471688c080b",
+      "text": "At present, research on RW-BW mixed irrigation is mainly focused on soil water repellency [37], soil enzyme activity [38], soil characteristics [39], crop physiological characteristics [40], etc. Cycling irrigation (CI) [41] is one of the most effective methods for utilizing BW. However, studies examining the impacts of silicon fertilizer on soil and crops are still limited under cycling irrigation with brackish-reclaimed water. The use of exogenous silicon has been previously neglected. Thus, this study aimed to investigate the impact of exogenous silicon on soil properties and the growth of Pak choi when irrigated with cycling brackish and reclaimed water. It provides new methods to enhance agricultural productivity, promotes the development of eco-agriculture, and lays the groundwork for future research, advancing the integration of soil science and plant physiology.",
+      "textSha256": "bbe5bf077684c4d1cdf9360141ae0ce9f92b2b7e565c84da9f696471688c080b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:beca7b61e156c509771af6f4494057105a94b1a2109b022da939fb0ed2b3e3a7",
+      "text": "Investigations have indicated that adding exogenous silicon is beneficial to plant growth under saline-alkali stress [59]. This research revealed that under “reclaimed-reclaimed-brackish water” cycling irrigation, the AFW slightly increased and reached the highest at 2 days of spraying frequency; under “reclaimed-brackish water” cycling irrigation, both the UFW and the UDW increased and reached the highest levels at 4 days of spraying frequency, which aligned with the relevant research outcomes of subsequent researchers [60–64]. Pati et al. [60] found that applying exogenous silicon could improve the crop yield of rice. Das et al. [61] found that applying exogenous silicon enhanced the organic acid level and enzyme activity in two varieties of rice plants, and improved their tolerance to salt stress. Kun [62] found that the incorporation of exogenous silicon in a culture solution could improve the drought resistance of tomato plants. Jam et al. [63] found that exogenous silicon application could improve the salt tolerance of safflower to some extent. Li et al. [64] showed that an appropriate amount of silicon fertilizer was conducive to improving the effective number of panicles pe",
+      "textSha256": "beca7b61e156c509771af6f4494057105a94b1a2109b022da939fb0ed2b3e3a7",
+      "section": "Effects of exogenous silicon on plant development and antioxidant indices under CI",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "drought": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:c0e7eb45816f8f0bc52ae8bf1bc2374c5a6ddf5dee42b8d98fac23db0f6f3622",
+      "text": "The changes in biomass of the aboveground and underground parts of Pak choi during different treatments are shown in Fig 4. The results of ANOVA showed that both CS and the interaction had no significant effects on ADW, while SFSF had a significant impact on ADW (P < 0.05). As depicted, the application of silicon fertilizer led to a decrease in both AFW and ADW compared to scenarios without silicon fertilizer. This reduction was statistically significant at a spraying frequency of every 4 days under the “reclaimed-brackish water” cycling irrigation. Interestingly, under “reclaimed-reclaimed-brackish water” alternate irrigation, there were no substantial differences observed in AFW and ADW between treatments with and without silicon fertilizer application; however, it is worth noting that the AFW exhibited a slight increase at a spraying frequency of every 2 days compared to the no-spray treatment. These findings underscore the importance of optimal silicon fertilizer usage, which has a potential to enhance Pak choi yield, as evidenced by the increase in AFW under appropriate application conditions.",
+      "textSha256": "c0e7eb45816f8f0bc52ae8bf1bc2374c5a6ddf5dee42b8d98fac23db0f6f3622",
+      "section": "Biomass.",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:cc6468482c8b3b06b7895ba46b77a745212110f81ba561d5b15f6b417ff65a15",
+      "text": "The changes in the soil moisture and EC after harvest in all treatments are shown in Table 3.",
+      "textSha256": "cc6468482c8b3b06b7895ba46b77a745212110f81ba561d5b15f6b417ff65a15",
+      "section": "Physical-chemical characteristics of soil.",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:dea0fcecbc3fb9424a96e67d5d461ebf9ebb058943c1f5f3610fd54d3e8c7090",
+      "text": "Pak choi (Brassica rapa L.), a cruciferous vegetable with high nutritional value and a short growth cycle, is widely cultivated due to its significant economic and market importance. Its extensive production supports farmer livelihoods, stabilizes vegetable supply, and meets consumer demand. Given these attributes, Pak choi was selected as the experimental material in this study to investigate the regulatory effects of silicon on soil and crop performance under reclaimed-brackish water cycling irrigation, aiming to provide a theoretical basis and technical reference for the sustainable use of unconventional water resources and stable crop production. Silicon fertilizer has received extensive attention as a substance with the function of salt stress regulation. Silicon (Si) occurs naturally in air, water, and soil [24–26] and is the second most prevalent element in the lithosphere, accounting for 26.3% of the total mineral content [27]. Rational utilization of Si-fertilizer has been shown to significantly enhance the photosynthetic performance of crops [28], promote the growth and symbiosis of beneficial microorganisms [29], promote the development of crop stems and roots [30], and ",
+      "textSha256": "dea0fcecbc3fb9424a96e67d5d461ebf9ebb058943c1f5f3610fd54d3e8c7090",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:e1e4cfc4d70ebdf87b9870993ce137c968115c3bb92273e46a63b16b28a917ad",
+      "text": "e use of silicon fertilizer had an overall impact on leaf enzyme activity. It can be concluded that the application of silicon fertilizer changed plant morphology and increased the activity of several key antioxidant enzymes (e.g., SOD) [73].",
+      "textSha256": "e1e4cfc4d70ebdf87b9870993ce137c968115c3bb92273e46a63b16b28a917ad",
+      "section": "Effects of exogenous silicon on plant development and antioxidant indices under CI",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:e6f267d8f7dbe8c8087a6a14c25f69cdeaf96d0b9e0b722acbeab831167a1779",
+      "text": "However, contrary to the findings of the previous paper [77] that had a similar experimental setup to this one, mixed solution of RW-BW in the previous paper vs alternating RW-BW irrigation combined with the same silicon fertilizer spray frequencies, but the results of the two papers showed different trends, such as EC, K, Cl, WDPT, pH, AFW, etc.",
+      "textSha256": "e6f267d8f7dbe8c8087a6a14c25f69cdeaf96d0b9e0b722acbeab831167a1779",
+      "section": "Effects of exogenous silicon on plant development and antioxidant indices under CI",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:ee08feeda7b76bdb0a670dfb3203af285d0c03646aded5d34e91cdecdee64c67",
+      "text": "The changes in the soil secondary salinization indices (pH, exchangeable K/Na, SAR, and ESP) under different cycling irrigation modes coupled with different silicon fertilizer application frequencies are shown in Fig 3.",
+      "textSha256": "ee08feeda7b76bdb0a670dfb3203af285d0c03646aded5d34e91cdecdee64c67",
+      "section": "Potential for secondary soil salinization.",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:f30375f1344499f1647d7e33c4b3f173c217001f15d0c58e5cd60307ed41cb51",
+      "text": "Furthermore, the leaf samples were digested with a mixture of HNO3 and HClO4, and the SiO2 extracted from the digestate was then calcined at 800°C. The silicon concentration in the leaves was subsequently quantified using the mass method [48].",
+      "textSha256": "f30375f1344499f1647d7e33c4b3f173c217001f15d0c58e5cd60307ed41cb51",
+      "section": "Determination index and method",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0322846:f503a96565cb0f57be99510c9383df071b85a61a96dfaa56b15b8417c27e8bde",
+      "text": "The results of ANOVA indicated that CS had no significant effect on UFW, while SFSF and the interaction had a significant effect on UFW (P < 0.05). The application of silicon fertilizers led to increased UFW and UDW compared to untreated controls. The greatest improvements were observed with a 4-day spraying frequency under the “reclaimed-brackish water” cycling irrigation. However, the UFW and UDW were generally highest with a 2-day spraying frequency under “reclaimed-reclaimed-brackish water” cycling irrigation. These findings underscore the role of precise silicon fertilizer management in enhancing the biomass of underground plant parts.",
+      "textSha256": "f503a96565cb0f57be99510c9383df071b85a61a96dfaa56b15b8417c27e8bde",
+      "section": "Biomass.",
+      "source": {
+        "pmcid": "PMC12057855",
+        "doi": "10.1371/journal.pone.0322846",
+        "url": "https://doi.org/10.1371/journal.pone.0322846",
+        "title": "Contribution of silicon fertilizer to soil and growth of Pak choi under reclaimed and brackish water cycling irrigation",
+        "authors": [
+          "Jieru Zhao",
+          "Bingjian Cui",
+          "Juan Wang",
+          "Qibiao Han",
+          "Chao Hu",
+          "Rui Li",
+          "Chuncheng Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "90039a43c22b85972749d2162ab133de5f17b2ec55e0994a874f1a77b4316476",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12057855&retmode=xml",
+        "retrievalSha256": "d04a6060bfd2c2739a9c34648b45d630c7a0ca9c8b07423f02a7cff996efd68d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

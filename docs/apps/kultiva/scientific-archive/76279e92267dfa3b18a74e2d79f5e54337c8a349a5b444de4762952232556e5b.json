@@ -1,0 +1,1861 @@
+{
+  "source": {
+    "pmcid": "PMC12855492",
+    "doi": "10.3389/fpls.2025.1681605",
+    "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+    "authors": [
+      "Sanjay K. Katiyar",
+      "Lekha T. Pazhamala",
+      "Reshmi Rani Das",
+      "Lennin Musundire",
+      "Atugonza Bilaro",
+      "Theodore T. Kessy",
+      "Maxwell Darko Asante",
+      "Ram Baran Yadaw",
+      "Girish Chandel",
+      "Abhinav Sao",
+      "Amrit Prasad Poudel",
+      "Kirpal Agyemang Ofosu"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+    "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+    "reportSha256": "ae1f1411d0e3f363debb5d65ac9e7723c6d704a8a3f7069640c951ea3352aba3",
+    "run": "48735744459",
+    "sha": "e23cea374c9370c3c78ecd1957672c74d5d266cc",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fpls.2025.1681605:03e7bc52672ee38704c9e7e6c760fe1bf85148732e22588cf854e3ea0f85c540",
+      "text": "UGCF-Rice Module 4 consolidates the complete operational costs, including item costs, labour costs and fixed costs, providing a detailed inventory of consumables, stationary, supplies, equipment, labour, and service costs (Supplementary Table S4). The costs of all items such as fuel, electricity, seed packets, field labels, agrochemicals (fertilizers, herbicides, pesticides, etc.) that are consumed during the crop season, as well as all field supplies, and one-time costs such as seed shipping courier charges to multiple sites for testing, service costs for genotyping or quality trait assessment, are categorized as input costs. Capital/Fixed costs, on the other hand, refer to items that can be used for more than one season across several components and product profiles, such as vehicles, equipment, tools, machines, and infrastructure (e.g. cold rooms, crossing chambers, and storage rooms). Fixed costs also include the salaries of permanent staff such as breeders or scientists, which are difficult to assign to a particular component and are therefore shared across components and product profiles. This comprehensive cost structure ensures that breeding programs can accurately estimate",
+      "textSha256": "03e7bc52672ee38704c9e7e6c760fe1bf85148732e22588cf854e3ea0f85c540",
+      "section": "UGCF-rice module 4: capital investments and input costs across the breeding pipelines",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:04e847b11f597c702b6dd7eaed3dcbebd7486f15d442dd8396db5cb27b3334b3",
+      "text": "Conducting a strategic cost analysis of rice breeding in Global South is vital for optimizing investments, improving efficiency, and catalysing engagement from donors and the private sector. Cost insights expose operational bottlenecks, guide technology prioritization, and enable regional benchmarking to fast-track varietal turnover and amplify genetic gains. Comparative analyses highlight how infrastructure, labour, technology, and policy environments shape breeding outcomes, revealing capacity gaps and informing context-specific, cost-effective strategies. Broader costing efforts also shed light on key economic drivers of the rice trade, offering actionable intelligence to advance Africa’s pursuit of rice self-sufficiency.",
+      "textSha256": "04e847b11f597c702b6dd7eaed3dcbebd7486f15d442dd8396db5cb27b3334b3",
+      "section": "Strategic cost analysis as a catalyst for investment and genetic improvement",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:059a92cea481b45c39111a8504836392e06374e3a0f67c8e56cf2508ce196b9b",
+      "text": "Measuring and enhancing breeding pipeline efficiency is vital for maximizing the impact of NARES rice programs. Efficiency defines how effectively time, resources, and technologies are translated into improved varieties with measurable genetic gains. It encompasses speed, accuracy, and success across the entire pipeline, starting from crossing to variety release and adoption. Our study demonstrated that strategic, cost-efficient modernization, through shorter cycle durations, lower costs per fixed line, and exponential increases in throughput, significantly boost pipeline performance. These improvements also increase the flexibility of optimizing components of the breeder’s equation, accelerating varietal turnover, annual genetic gain, and the delivery of climate-resilient rice varieties at scale. Marker-assisted selection and genomic selection in combination with predictive breeding require greater initial investments but accelerate breeding cycles and improve selection intensity and selection accuracy, lowering the long-term cost per unit of genetic gain (Nguyen et al., 2023; Juma et al., 2021; Atlin et al., 2017; Cobb et al., 2019). Ultimately, strategies balancing upfront inves",
+      "textSha256": "059a92cea481b45c39111a8504836392e06374e3a0f67c8e56cf2508ce196b9b",
+      "section": "Modernizing NARES breeding pipelines for greater efficiency and impact",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:09c695330bb2a07058a6fda72fb50a6e5cca33ebfbea42fc7efa78e71b616897",
+      "text": "The UGCF-Rice is composed of user-friendly, customizable Excel-based templates that facilitate detailed data capture across all stages of the breeding pipeline. UGCF-Rice Module 1–2 records the detailed processes involved in germplasm development and the testing and trial phases. UGCF-Rice Module 3 itemizes breeding operations and activities by stage, and UGCF-Rice Module 4 catalogues all required inputs, their unit costs, and quantities (Figure 1A). UGCF-Rice Module 1 to 4 (Supplementary Tables S1-S4) collectively form an all-inclusive data capture system that enables rice breeding programs to systematically document stage-specific operational and financial components across the breeding pipeline. These inputs are then integrated into the University of Queensland Breeding Program Costing Tool (UQ-BPCT; https://aussorgm.org.au/downloads/breeding-costing-tool/), where each activity and input are aligned with corresponding costing modules (Figure 1B).",
+      "textSha256": "09c695330bb2a07058a6fda72fb50a6e5cca33ebfbea42fc7efa78e71b616897",
+      "section": "Systematic data capture using UGCF-Rice",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:0b8e742e4b430ee2d66788a18b5ff598c7e797ae00a09543987d656aa9dc8a44",
+      "text": "We mapped the broad structures of four representative lowland irrigated rice breeding pipelines from leading NARES programs, including the TARI (Tanzania Agricultural Research Institute, Tanzania) and CRI (CSIR-Crops Research Institute, Ghana) in Sub-Saharan Africa and IGKV (Indira Gandhi Krishi Vishwavidyalaya, India) and the NRRP (National Rice Research Program, Nepal) in South Asia. These pipelines were strategically selected from an initial pool of twelve documented pipelines to reflect the structural and operational diversity of regional breeding programs. This analysis establishes a strong foundation for cross-program benchmarking, strategic resource allocation, and informed investment planning.",
+      "textSha256": "0b8e742e4b430ee2d66788a18b5ff598c7e797ae00a09543987d656aa9dc8a44",
+      "section": "Comparative mapping of NARES rice breeding pipelines in South Asia and Sub-Saharan Africa",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:0cc917172fbce94ed2a8adf1e7adff9ddc9faf49442b5a6749f76fc95d295245",
+      "text": "Our analysis shows that pipeline costs vary widely across NARES programs within and between countries, shaped by differences in breeding strategy, breeding scheme optimization, infrastructure, technology access, labour costs, program scale, and agroecological conditions. Reliance on external services, access to genotyping, and participation in regional networks also influence cost structures. Understanding these contextual drivers is essential for equitable investment, effective resource planning, and regional benchmarking. For public-sector breeding programs, optimizing breeding schemes should be a top priority to conserve resources, increase precision, and accelerate varietal development.",
+      "textSha256": "0cc917172fbce94ed2a8adf1e7adff9ddc9faf49442b5a6749f76fc95d295245",
+      "section": "Optimized breeding schemes maximize resource efficiency",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:143561f02bfe4f968eee3e0a136f146736607b6ad6a08600aaf80458861fad0f",
+      "text": "A detailed cost analysis revealed significant reductions in expenditure and exceptional gains in efficiency through the adoption of modernized breeding pipelines. The conventional pedigree-based approach incurred USD 7,621.20 to produce just 48 fixed lines from 30 crosses, averaging a mere 1.6 lines per cross. In sharp contrast, pipelines integrating SSD with field-RGA and field-nursery significantly reduced germplasm development costs to USD 3,088.06 and USD 3,940.32, respectively, while delivering 12,285 and 17,490 fixed lines from only 15 crosses, translating to 819 and 1,166 lines per cross. These results highlight the transformative potential of speed breeding technologies in maximizing throughput, minimizing costs, and dramatically improving resource-use efficiency (Supplementary Table S17). The analysis revealed a profound disparity in costs per fixed line, with modern SSD-based pipelines vastly outperforming the conventional approach. SSD integrated with field-RGA, and field-nursery delivered fixed lines at just USD 0.251 and USD 0.225, respectively, compared with an exorbitant USD 158.70 per line under the traditional pedigree-based method, underscoring the cost efficiency",
+      "textSha256": "143561f02bfe4f968eee3e0a136f146736607b6ad6a08600aaf80458861fad0f",
+      "section": "Driving cost and efficiency gains through modernized rice breeding pipelines",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:1a70b62a618814fede63304ca6eccc492223b88dc2e47ff3d49fe800b6082822",
+      "text": "Most NARES rice breeding programs in South Asia and Sub-Saharan Africa still depend on conventional pedigree methods, which are characterized by long breeding cycles, low-cost efficiency, and high labour intensity. The IGKV pipeline comprises 13 components, spanning a 10-year breeding and 13-year product cycle (Figure 2A; Supplementary Tables S5, S6). The NRRP, which is the most complex, includes 15 components with line fixation up to F7, requires 12 years for breeding and 15 years for product delivery (Figure 2B; Supplementary Tables S7, S8). The TARI and CRI pipelines each involve 14 components (Figures 2C, D; Supplementary Tables S9–S12) but differ in duration; the TARI completes breeding cycle in 9 years and product development in 11, while the CRI takes 11 and 14 years, respectively. None of these pipelines are modernized or strategically optimized to increase cost efficiency or accelerate genetic gains.",
+      "textSha256": "1a70b62a618814fede63304ca6eccc492223b88dc2e47ff3d49fe800b6082822",
+      "section": "Comparative mapping of NARES rice breeding pipelines in South Asia and Sub-Saharan Africa",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:1f59c0179ea919005cac68baa796c15d6a60e2e70d372e96ee2dc35ae130a2b9",
+      "text": " and compare cost drivers, assess cost efficiency, and identify opportunities for optimization.",
+      "textSha256": "1f59c0179ea919005cac68baa796c15d6a60e2e70d372e96ee2dc35ae130a2b9",
+      "section": "UGCF-rice module 4: capital investments and input costs across the breeding pipelines",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:21d821d1912b209707c38aa4fed7ef67ea9297ded026f1012d8e3057e9a8e4c6",
+      "text": "the findings support evidence-based adoption of cost-effective technologies, operational prioritization, mechanization, automation, and optimization opportunities to improve breeding efficiency. For policymakers and donors, it offers a strong foundation for high-impact, performance-based investments and in establishing strategic alliances such as Strategic Breeding Innovation Centres (SBICs) to transform NARES for global impact. Although the analysis may slightly underestimate costs due to institutional and national program variability, UGCF-Rice establishes the first harmonized model for global cost benchmarking; advancing policy relevance, strategic investment, and operational excellence in rice breeding.",
+      "textSha256": "21d821d1912b209707c38aa4fed7ef67ea9297ded026f1012d8e3057e9a8e4c6",
+      "section": "A global framework enabling strategic investment and impact in rice breeding",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:22ef8aab41de0ee5c4bf3d98e6ce23e889b94888ade21203f7ee1b17116edcad",
+      "text": "This study introduces the Unified Global Costing Framework for Rice Breeding (UGCF-Rice), a globally scalable model that fills critical gaps in previous benchmarking efforts, which were often fragmented, localized, and non-comparable due to the lack of a standardized framework. UGCF-Rice in combination with UQ-BPCT enables comprehensive and comparable costing analyses across diverse breeding programs, revealing pronounced cost disparities driven by agroecological diversity, operational scale, and technological maturity across Global South. These insights provide a strong evidence base to guide strategic investments, optimize resource use, shape policies that enhance efficiency, modernization, and long-term sustainability of rice breeding systems worldwide. By establishing clear cost baselines and identifying efficiency gaps, UGCF-Rice equips decision-makers with actionable intelligence to align funding priorities and design sustainable financing strategies that strengthen modernization and resilience. Integrating cost analysis within genetic gain frameworks advances system-level optimization, linking economic efficiency with genetic performance. For breeders and research managers, ",
+      "textSha256": "22ef8aab41de0ee5c4bf3d98e6ce23e889b94888ade21203f7ee1b17116edcad",
+      "section": "A global framework enabling strategic investment and impact in rice breeding",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:23c684e93e8becaf18da1c13ba3b4f45b40ab7ed63b433f888e0fdadd1826dca",
+      "text": " as the critical gateway for varietal release. Similarly, Ghana’s National Variety Release and Registration Committee (NVRRC) oversees the evaluation, release, and registration of new varieties, ensuring delivery of regionally adapted, high-performing cultivars. These evaluation systems integrate scientific rigor, regulatory oversight, and stakeholder participation to ensure that released varieties are high yielding, resilient, and well suited to local agro-ecologies.",
+      "textSha256": "23c684e93e8becaf18da1c13ba3b4f45b40ab7ed63b433f888e0fdadd1826dca",
+      "section": "Comparative mapping of NARES rice breeding pipelines in South Asia and Sub-Saharan Africa",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:278567720490597d8075330643c7d016ccc35f15113c7ed2f5df5cf5fc2b1a29",
+      "text": "Parental selection and crossing (P&C) constituted a strategic entry point in the breeding continuum, accounting for 7-11% of total pipeline expenditures, with an average of 8.5% (Figure 3D). This stage integrated hybridization activities, fixed infrastructure, and labour costs. In India and Nepal, traditional crossing blocks were extensive, comprising 300–700 parental lines, including landraces, gene bank accessions, and trait-specific donors, serving multiple breeding pipelines simultaneously. In contrast, breeding programs in Tanzania and Ghana operated more streamlined crossing systems, deploying tailored parent sets aligned with the specific objectives of each pipeline. Early generation advancement (line fixation) represented a major cost-intensive phase, absorbing 22-31% of the total pipeline costs, averaging approximately 27.05%. This stage encompassed advancement from the F1 to the F6/F7 generations via pedigree or bulk selection strategies defined by national program priorities. Traditionally, many NARES rice breeding programs followed a single-generation-per-year advancement model, with costs driven predominantly by intensive nursery management and labour-intensive operati",
+      "textSha256": "278567720490597d8075330643c7d016ccc35f15113c7ed2f5df5cf5fc2b1a29",
+      "section": "Stage-specific cost profiling of rice breeding pipelines",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:2a0243fb1420f2d72af042ba31626bdd9fc96c4a58eaef44f8cd6240f42dba49",
+      "text": "tment with faster, more accurate selection achieve better cost efficiency in terms of genetic gain. The cost per improved rice variety released is a key metric, helping programs evaluate resource use, support strategic planning, and quantify the return on breeding investments.",
+      "textSha256": "2a0243fb1420f2d72af042ba31626bdd9fc96c4a58eaef44f8cd6240f42dba49",
+      "section": "Modernizing NARES breeding pipelines for greater efficiency and impact",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:39badfa0b990517f858f346bac7e6f9146788a35c1327cc4963a93f1c008d394",
+      "text": "Breeding pipelines cost is shaped by program scale, technology use, and location, typically covering crossing, nursery operations, early-generation screening, line fixation, multilocation trials, genotyping, phenotyping, data systems, personnel, infrastructure, and product release. Each stage involves both operational (labour, inputs, services) and capital (infrastructure, equipment, overhead) costs. Accurate, stagewise cost tracking is critical for effective budgeting, efficiency gains, and strategic resource allocation across the breeding pipeline.",
+      "textSha256": "39badfa0b990517f858f346bac7e6f9146788a35c1327cc4963a93f1c008d394",
+      "section": "Strategic cost analysis as a catalyst for investment and genetic improvement",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:40495af22268d295cc58059a8d7c72a3e236ebf8dbdbb8d953e2284e37ed23f1",
+      "text": "To elucidate the underlying cost drivers, we conducted a detailed breakdown of total expenditures into fixed and variable components; the latter include three principal categories, namely, input, defined-term labour, and casual labour cost. The analysis also considered the effects of the breeding program scale, infrastructure capacity, and access to institutional support services on overall expenditure patterns under fixed costs.",
+      "textSha256": "40495af22268d295cc58059a8d7c72a3e236ebf8dbdbb8d953e2284e37ed23f1",
+      "section": "Optimizing fixed and variable cost dynamics in rice breeding",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:4dc63df36985e97a50d4d0979df9d796ce3cf07a1418eeb6dc0f79d3b63be361",
+      "text": "Structured costing of rice breeding pipelines is fundamental for optimizing resources, guiding strategic investments, and improving operational efficiency in modern, data-driven breeding systems. To address this need, we developed a Unified Global Costing Framework for Rice Breeding (UGCF-Rice), a comprehensive model that captures both direct and indirect costs across all stages of the breeding pipeline, including personnel, field and laboratory operations, genotyping, phenotyping, equipment, infrastructure, and key inputs. Integrated with the UQ-BPCT, the UGCF-Rice enables systematic cost analysis to identify major cost drivers, uncover inefficiencies, and highlight opportunities to improve breeding efficiency, scalability, and impact. The framework was applied to assess the cost structures of four NARES rice breeding pipelines: two in Sub-Saharan Africa (Tanzania and Ghana) and two in South Asia (India and Nepal) and to benchmark efficiencies across conventional and modernized breeding systems. This system-level analysis establishes a strong evidence base to drive cost-efficient innovation, optimize breeding operations, and guide high-impact, performance-driven investments and st",
+      "textSha256": "4dc63df36985e97a50d4d0979df9d796ce3cf07a1418eeb6dc0f79d3b63be361",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:4e9a36ff430a6a83691bf588d2af9887ec9eb0721f6a290496822356efda750a",
+      "text": "The global rice food system stands at a critical crossroads, facing escalating food and nutrition insecurity. Meeting future demand will require an additional 75 million tons of rice by 2050, even as per capita land availability is projected to decline by 25% (Kruseman et al., 2020; CGIAR, 2024; Pede et al., 2024). Current genetic gains remain insufficient to meet this growing demand, further constrained by diminishing returns on R&D investments. Positioning rice at the core of sustainable agriculture, CGIAR is driving a global transformation toward climate-smart innovation, harnessing technology to accelerate varietal development (CGIAR, 2024).",
+      "textSha256": "4e9a36ff430a6a83691bf588d2af9887ec9eb0721f6a290496822356efda750a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:524bd6884e2b3e6f505106943ea3070eea7c837ebb74cb01bce793c5df70f84b",
+      "text": " of field- based speed breeding platforms (Supplementary Table S17). Modernized breeding pipelines also delivered a step-change in spatial efficiency, generating hundreds of fixed lines per cross and drastically reducing land requirements. The conventional pedigree-based approach consumed 6,290.28 sq. m to produce just 1.2 fixed lines per cross, whereas SSD + field-RGA and SSD + field-nursery required only 303 sq. m and 3,908.70 sq. m, respectively, translating to ~20-fold and ~1.6-fold reductions in land use, with several-fold increases in throughput. These findings highlight the superior scalability and land-use optimization of accelerated rice breeding systems.",
+      "textSha256": "524bd6884e2b3e6f505106943ea3070eea7c837ebb74cb01bce793c5df70f84b",
+      "section": "Driving cost and efficiency gains through modernized rice breeding pipelines",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:550531ca17e6c8c3db848f6844e021f71fa500e34c640b35ba35087c21d45a51",
+      "text": " that integrate genomics, precision phenotyping, AI, and predictive analytics. Grounded in quantitative genetics and genomic selection, this transformation must be supported by robust training and comprehensive system upgrades. (iii) Refocus breeding programs on impact, efficiency, and ROI: Shift the focus beyond varietal development to prioritize accelerated genetic gain per dollar and per year, emphasizing time-to-market, cost-efficiency, and broad adoption by end users. (iv) Embed business-oriented models in public breeding programs: Redesign NARES breeding programs with a business mindset, emphasizing strategic planning, product portfolio optimization, resource prioritization, and measurable impact metrics.",
+      "textSha256": "550531ca17e6c8c3db848f6844e021f71fa500e34c640b35ba35087c21d45a51",
+      "section": "Strategic pathways to strengthen NARES rice breeding programs globally",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:5917dabb8a20a85144f5947b7fe1064e247dc443865ab9c43725006d40362259",
+      "text": "NARES breeding pipelines are sustained through blended financing, national grants, donor funding (e.g. the CGIAR, BMGF), private investment, and public-private partnerships. Each source carries trade-offs: government funding may be erratic; donor grants are often short-term and administratively demanding; private investment tends to focus on high-return traits; and partnerships require alignment among diverse actors. Strategic integration of these streams is essential to ensure financial resilience and sustained innovation in breeding programs (Das et al., 2025). Sustaining rice breeding performance requires a strategic balance between capital and operational costs. Overinvesting in infrastructure without matching operational support leads to underutilization, whereas excessive operational spending without core assets limits efficiency. Aligning both cost streams with breeding goals, technologies, and timelines is essential to maximize impact and resource use.",
+      "textSha256": "5917dabb8a20a85144f5947b7fe1064e247dc443865ab9c43725006d40362259",
+      "section": "Strategic cost analysis as a catalyst for investment and genetic improvement",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:59f4c018fc5697bd0846074cb4f72064122ea7ce5d0d8abc82a399fb5d6f1154",
+      "text": "ons, including flowering-stage observations, preharvest evaluations, harvesting, postharvest assessments, and seed processing (Supplementary Tables S13–S16).",
+      "textSha256": "59f4c018fc5697bd0846074cb4f72064122ea7ce5d0d8abc82a399fb5d6f1154",
+      "section": "Stage-specific cost profiling of rice breeding pipelines",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:5f6f22feb19581cf89bb17e59bdf4a6d0700e96cc4a6f58b1885b518868a54e4",
+      "text": "Optimizing rice breeding pipelines is critical for improving efficiency, reducing costs, and accelerating genetic gain. Key strategies include genomic selection, speed breeding, and data-driven decision tools to refine population size, selection intensity, and cycle duration (Katiyar et al., 2025). Owing to decreasing genotyping costs and the availability of advanced digital tools, selection accuracy and efficiency are rapidly improving. Linking cost per line or cycle to genetic gain enables smarter, outcome-driven investments.",
+      "textSha256": "5f6f22feb19581cf89bb17e59bdf4a6d0700e96cc4a6f58b1885b518868a54e4",
+      "section": "Optimized breeding schemes maximize resource efficiency",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:632272c1de018dfc39a31431e985fd4695ea39f9ad1ac4c54ea8bfd4e9376fbf",
+      "text": "Cost analysis of rice breeding pipelines is essential to ensure every research dollar accelerates genetic gains and delivers climate-resilient varieties, especially in an era of shrinking R&D budgets and escalating global food insecurity. This study introduces the first Unified Global Costing Framework for Rice Breeding (UGCF-Rice) to benchmark rice breeding costs, showcases its global scalability through case studies in India, Nepal, Ghana, and Tanzania, and establishes a data-driven foundation for modernizing breeding systems. Using the UGCF-Rice in combination with UQ-BPCT, it identified key cost drivers, efficiency gaps, and strategic opportunities for optimization. The framework generates robust, comparable cost metrics to guide resource allocation, investment prioritization, and cross-program benchmarking. Integrating speed breeding technologies with single-seed descent (SSD) proved transformative, reducing cycle time by up to 2.3-fold, increasing throughput 17–24 times, and lowering land use 1.6–20 times without additional cost. These results demonstrate that breeding modernization is essential to enhancing cost-efficiency, maximizing return on investment, and accelerating g",
+      "textSha256": "632272c1de018dfc39a31431e985fd4695ea39f9ad1ac4c54ea8bfd4e9376fbf",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:64b78abebb33806f286123b33573e8b750b9546362833ba2b038eb0085b1e6a5",
+      "text": "Each pipeline was meticulously deconstructed into discrete operational components, covering all major and minor breeding activities starting from parental selection, crossing, early and advanced generation selection, multi- environment trials up to product advancement. For each activity, the framework mandates detailed documentation of the required inputs, input quantities and unit costs. These were recorded using standardized UGCF-Rice Module 1 to 4 (Supplementary Tables S1-S4), ensuring consistency and comparability across breeding programs. An illustrative overview of this Unified Global Costing Framework for Rice Breeding (UGCF-Rice) is provided in Figure 1.",
+      "textSha256": "64b78abebb33806f286123b33573e8b750b9546362833ba2b038eb0085b1e6a5",
+      "section": "Establishing a unified global costing framework to drive efficiency in rice breeding",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:84f82285579f88919e88530d0b632fb658455a09606f0dcb86f4b4aca4d93bb6",
+      "text": "Rice breeding innovations, such as speed breeding, smart breeding, digitization, genotyping, precision phenotyping, and AI-powered genomic selection, enable shorter breeding cycles and faster delivery of climate-resilient, nutrient-rich cultivars (Atlin et al., 2017; Katiyar et al., 2025; O’Connor et al., 2013; Heffner et al., 2010; Ahmed et al., 2022; Alemu et al., 2024; Seck et al., 2024). Breeding Modernization (BM) represents a systemwide transformation anchored in breeding and operational excellence, is essential for transforming rice breeding programs globally. It replaces traditional, labour-intensive practices with data-driven, technology-enabled strategies that optimize the breeder’s equation by enhancing selection intensity, accuracy, and genetic variance while accelerating cycle time (Nguyen et al., 2023; Juma et al., 2021; Atlin et al., 2017; Cobb et al., 2019; Katiyar et al., 2023; Katiyar et al., 2025; CGIAR Excellence in Breeding, 2023; CGIAR Initiative on Accelerated Breeding, 2023; CGIAR Excellence in Breeding, 2022; International Rice Research Institute, 2022). In recent years, IRRI’s global rice breeding modernization efforts have demonstrated measurable genetic ",
+      "textSha256": "84f82285579f88919e88530d0b632fb658455a09606f0dcb86f4b4aca4d93bb6",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:858bf82b34405961add9d29d9ef51da43c144a5c17090cc3ac6cb778ee64aa11",
+      "text": "UGCF-Rice Module 2 is structured to capture the critical parameters associated with the testing and trialing phases. It records trial stages, the number of test entries and checks, the experimental design, replications, the number and location of trial sites, plot dimensions, and the total number of plots. It also includes statistical and analytical metrics such as the standard error of difference (SED), coefficient of variation (CV), critical difference (CD), analysis of variance (ANOVA), and heritability estimates. Furthermore, this template accommodates phenotypic and genotypic screening data for evaluation under specific traits or stress conditions, ensuring that trial performance and genetic gain assessments are effectively integrated into the standardized costing framework (Supplementary Table S2).",
+      "textSha256": "858bf82b34405961add9d29d9ef51da43c144a5c17090cc3ac6cb778ee64aa11",
+      "section": "UGCF-rice module 2: testing and trialing phase",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:8d0a6abb916cfbc445f3c62089b5f58f62d0ce5941f26609637e91c30eb18ae4",
+      "text": "IGKV in India traditionally relies on conventional pedigree-based breeding pipelines marked by long cycle durations (10–12 years), high resource demands, and low efficiency, averaging only 1.6 fixed lines per cross. A narrow base of fixed lines entering yield trials severely limits selection intensity and hinders genetic gain. This study presents compelling evidence that even incremental modernization through speed breeding using single-seed descent (SSD) combined with field-RGA (F-RGA) and field-nursery (F-N) platforms can dramatically improve the efficiency, scalability, and cost-effectiveness of NARES programs. These field-based, infrastructure-neutral methods leverage dense transplanting under natural conditions to reduce space and inputs, accelerate line fixation, and deliver significant time and resource savings. The true transformative impact of breeding modernization lies in its capacity to exponentially amplify output while simultaneously driving down costs and land use, delivering unparalleled gains in efficiency and scalability.",
+      "textSha256": "8d0a6abb916cfbc445f3c62089b5f58f62d0ce5941f26609637e91c30eb18ae4",
+      "section": "Modernizing NARES breeding pipelines for greater efficiency and impact",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:8f95d33b9e1afe54e3bbbc5faec632a530204d6d64da5fdf04ec1fdef499f092",
+      "text": "Stagewise dissection of total breeding pipeline expenditures revealed consistent patterns across institutions in South Asia (SA) and Sub-Saharan Africa (SSA), shaped predominantly by regional variations in pipeline design, operational intensity, and breeding methodologies. The pipeline was structurally segmented into four key functional stages: (i) parental selection and crossing (P&C), (ii) early-generation advancement and germplasm development (F1-F6), (iii) on-station yield evaluations from preliminary to advanced stages, and (iv) multi environment testing (MET).",
+      "textSha256": "8f95d33b9e1afe54e3bbbc5faec632a530204d6d64da5fdf04ec1fdef499f092",
+      "section": "Stage-specific cost profiling of rice breeding pipelines",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:90a7b71a6263a8bbfc8ab7362ca66a6ae03614aa4545d69de13f3ea507921375",
+      "text": "Transforming rice breeding in South Asia and Sub-Saharan Africa requires empowering NARES with global science, access to cutting-edge innovative technologies, accelerated breeding modernization frameworks, and best-in-class practices (Katiyar et al., 2025). This empowerment must be built on institutionalized initiatives, transparent costing systems, sustainable resource allocation, and large-scale capacity building. Such a foundation is vital to position NARES as strategic, high-impact partners within the global CGIAR–NARES breeding networks, driving national, regional, and global food and nutrition security. To achieve these goals, the following strategic actions are recommended to strengthen the capacity, efficiency, and impact of NARES rice breeding programs globally: (i) Institutionalize rigorous, science-driven breeding pipelines: Develop and implement well-documented, data-informed breeding pipelines, validated through peer review and adaptive feedback, to ensure transparency, scalability, and sustained genetic gain over time. (ii) Modernize legacy practices through systemic innovation: Transition from outdated, static processes to dynamic, technology-enabled breeding systems",
+      "textSha256": "90a7b71a6263a8bbfc8ab7362ca66a6ae03614aa4545d69de13f3ea507921375",
+      "section": "Strategic pathways to strengthen NARES rice breeding programs globally",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:91c3a52d8320082a3bd1598c89dd26519e8628fa69294a884c14d139762afef8",
+      "text": "Building on these insights, the proposed ‘Cost-efficient Rice Breeding and Innovation Model’ provides a strategic pathway to transform NARES breeding programs into agile, data-driven, and performance-oriented systems through Strategic Breeding Innovation Centres (SBICs). By institutionalizing cost transparency and efficiency-based planning, this model empowers NARES to achieve faster varietal turnover, strengthen food systems, and amplify global breeding impact, positioning the Global South as a driving force for future-ready, sustainable rice innovation.",
+      "textSha256": "91c3a52d8320082a3bd1598c89dd26519e8628fa69294a884c14d139762afef8",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:9a5c9ab777f85def227cfe9d3544739590dc49cdcc1124abeb894cf77c91cd42",
+      "text": "UGCF-Rice Module 1 was specifically designed and developed to capture all critical parameters related to germplasm development, spanning the entire early-stage breeding process, from parental selection through to the fixation of lines in F5/F6/F7 (Supplementary Table S1). Each of these stages is a component of the pipeline and is costed separately as an individual project, referred to as a ‘project component’ in the costing tool. This exhaustive template ensures that key operational details, including season, planting method, population size, spatial layout, selection criteria, and advancement rates at each stage of the breeding program are systematically documented. The parameters recorded include the number of entries, population size, plot dimensions, plant-to-plant and row-to-row spacing, row length, number of plants per row, number of rows per entry/population, total rows, total land area required, selection percentage, number of lines advanced to the next generation, and harvest method. This level of granularity enables accurate estimation of ‘experimental dimensions’ that support the calculation of resource requirements and facilitate standardization across breeding programs",
+      "textSha256": "9a5c9ab777f85def227cfe9d3544739590dc49cdcc1124abeb894cf77c91cd42",
+      "section": "UGCF-rice module 1: germplasm development phase",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:9bce1e09cb2894fea50a8f1b5f6b3c75dfaba24c255f488484536d61793e3dc9",
+      "text": "fer a powerful pathway to fast-track genetic gains, optimize resources, and provide all NARES programs with equitable access to innovation, enabling them to deliver high-performing, climate-resilient nutrient-rich rice varieties at a faster pace.",
+      "textSha256": "9bce1e09cb2894fea50a8f1b5f6b3c75dfaba24c255f488484536d61793e3dc9",
+      "section": "Establishing strategic breeding innovation centres- driving NARES transformation toward SDG 2",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:a1f164b7a8e05cffd2cdb6e148424950a9e85647532ee362210600bb5092b363",
+      "text": "We analysed the cost efficiencies of three rice breeding pipelines with increasing levels of modernization: (i) conventional pedigree-based breeding, (ii) single-seed descent integrated with field-RGA (SSD+FRGA), and (iii) SSD integrated with field-nursery (SSD+FN) methods (Katiyar et al., 2025). This comparative assessment demonstrated the strategic cost and efficiency gains achieved through the integration of speed breeding technologies within rice pipeline architectures (Figure 4). The analysis encompassed the full germplasm development spectrum, from parental selection and crossing through to the development of fixed lines ready for performance evaluation.",
+      "textSha256": "a1f164b7a8e05cffd2cdb6e148424950a9e85647532ee362210600bb5092b363",
+      "section": "Driving cost and efficiency gains through modernized rice breeding pipelines",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:b364e1a2e6a906e72a32ebd1bf8317ad62dba483347ed33b60c445db37655284",
+      "text": "UGCF-Rice Module 3 captures the full spectrum of breeding operations at each stage, from parental selection to elite line advancement, by detailing both primary activities and their corresponding sub activities (Supplementary Table S3). It differentiates shared operations across germplasm development and testing and trialing (e.g. land preparation, seed preparation, nursery raising, and transplanting) and breaks these down into granular tasks such as field cleaning, ploughing (preseason, nursery bed, or transplanting), rotavating, and land levelling. For each operation, the template records the number of labourers required to perform an activity (e.g. crossing or hybridization, preharvest observation, postharvest observation or seed processing), frequency (e.g. number of times a particular activity/sub activity is performed such as irrigation, manual weeding, etc.), duration (hours per day), and scale (per unit area), thus allowing breeders to precisely quantify operational demands and benchmark them across locations or seasons.",
+      "textSha256": "b364e1a2e6a906e72a32ebd1bf8317ad62dba483347ed33b60c445db37655284",
+      "section": "UGCF-rice module 3: breeding operations and activities across the pipeline stages",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "irrigation": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:b946d3cd698d4ce29a8caeb41906c465986dd98d169d54a2b53a402021c1ed51",
+      "text": "Strategic cost analysis across four representative rice breeding pipelines in South Asia and Sub-Saharan Africa reveals that germplasm development, including crossing, early-generation advancement, and line fixation, accounts for a substantial 28% to 39% of total pipeline expenditures, underscoring its role as a critical resource-intensive phase within the breeding continuum. In contrast, the testing and trialing phases, including Stage 1 trials, preliminary yield trials, trials in multiple locations, on-farm evaluations, Distinctiveness, Uniformity, and Stability (DUS) assessments, and national performance trials, dominated overall costs, consuming 61% to 72% of total resources (Figure 3A). This high investment reflects the operational complexity, logistical intensity, and stringent monitoring required to generate high-quality, decision-grade data across spatially diverse and ecologically variable target populations of environments (TPEs).",
+      "textSha256": "b946d3cd698d4ce29a8caeb41906c465986dd98d169d54a2b53a402021c1ed51",
+      "section": "Cost benchmarking of NARES rice breeding pipelines in South Asia and Sub-Saharan Africa",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:bb8fa3792e1abaf81ea23343915d691bad279a9aa5bf3cc38fd276407bde249b",
+      "text": "ling cross-institutional and regional benchmarking; (4) revealing key cost drivers, efficiency gaps, and opportunities through comparisons across ecologies, institutions, and countries; (5) guiding strategic reforms to modernize rice breeding programs; and (6) providing robust, evidence-based data to support sustainable investments and policy development.",
+      "textSha256": "bb8fa3792e1abaf81ea23343915d691bad279a9aa5bf3cc38fd276407bde249b",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:bc668811837cff7d47e580c4b039fe38aeb46408ef86cb57a9e8e490e777041a",
+      "text": "A clear understanding of the operational design and cost structure of conventional NARES rice breeding pipelines are critical for driving modernization and guiding strategic investment. Our analysis revealed significant variation in pipeline architecture, breeding strategy implementation, alignment with genetic gain principles, and overall cost efficiency. By systematically documenting breeding operations, timelines, scales, and institutional contexts, we established a definitive cost benchmark. Notably, the germplasm development phase exhibited widespread inefficiencies, such as redundant generation advancement (e.g. extended F6/F7 stages), oversized and poorly prioritized crossing blocks, and suboptimal advancement schemes misaligned with modern breeding principles. Cost disparities were further amplified by differences in trialing scale, stage number, and spatial distribution (e.g. on-station vs. on-farm, single vs. multi-environment trials). Streamlining pipeline design to eliminate redundancies and concentrate resources on stages directly influencing genetic gain and varietal replacement is essential. Strategic breeding scheme optimization, which is grounded in modern breeding",
+      "textSha256": "bc668811837cff7d47e580c4b039fe38aeb46408ef86cb57a9e8e490e777041a",
+      "section": "Decoding rice breeding costs in South Asia and Sub-Saharan Africa",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:bc8a1bd58ccd2b12dc298e7b9b391d224228b5c0a0d89c28d4e24647985d678d",
+      "text": "Fixed costs constituted 17-34% of total expenditures (avg. 22%), whereas variable costs dominated at 66-83% (avg. 78%), reflecting the operationally intensive nature of NARES rice breeding programs (Figure 3B). Among the variable costs, field input expenses, such as labels, bags, and charges for multilocation trials (NPT, DUS, OFT, seed shipment, and outsourced quality assessments), constituted the largest component, averaging 67.8%, especially in Sub-Saharan Africa. Labour costs followed, typically accounting for 20-64% of the total cost. In the NRRP (Nepal), TARI (Tanzania), and CRI (Ghana), input costs make up 75–80% of variable expenses. In contrast, India showed a labour-dominated structure, with labour comprising 64% and inputs comprising 36% of the variable costs (Figure 3C). These trends highlight the need for region-specific cost optimization, aligned with local labour dynamics, input costs, and mechanization levels, to sustain genetic gains and breeding efficiency.",
+      "textSha256": "bc8a1bd58ccd2b12dc298e7b9b391d224228b5c0a0d89c28d4e24647985d678d",
+      "section": "Optimizing fixed and variable cost dynamics in rice breeding",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:c92d7afe246c08da181854dd902d488f3b67739c1793205897c84f1ee071678a",
+      "text": "Data represent actual expenditures incurred by each National Agricultural Research and Extension System (NARES) during the main crop season of the 2024 fiscal year. Costs were originally recorded in local currencies and converted to USD using exchange rates as of 27 May 2025 (1 USD = INR 85.3; 1 USD = NPR136.53; 1 USD = TZS 2698.5; 1 USD = GHS 10.43). The study was designed to capture costs within short and overlapping periods across study sites in the same year, rather than over extended periods, to minimize inflationary effects and ensure a consistent baseline for cross-program benchmarking on a globally comparable scale. The UGCF-Rice framework provides a robust foundation for harmonized cost capture, strategic investment decisions, and continuous optimization. However, the estimates did not account for institutional overheads and cross-functional cost variations, potentially resulting in a modest underestimation of the total program costs.",
+      "textSha256": "c92d7afe246c08da181854dd902d488f3b67739c1793205897c84f1ee071678a",
+      "section": "Systematic data capture using UGCF-Rice",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:c9758e48bcc565f1e3e8e39cafbf9b4d0d9342de98f72c62088cf2686b8989f2",
+      "text": "gains (Cobb et al., 2019; Bhosale et al., 2025; Brzozowski et al., 2022; Seck et al., 2024). In contrast, many public-sector NARES breeding programs in Sub-Saharan Africa and South Asia still rely on conventional methods, constrained by limited funding, outdated infrastructure, and fragmented systems. This highlights the urgent need for strategic investment and efficient resource use to modernize NARES breeding pipelines to unlock their full potential. Under global modernization efforts such as the CGIAR Accelerated Breeding Initiative (ABI), systematic costing has emerged as a key driver of efficiency, sustainability, and impact across different crop breeding networks. It enables identification of major cost drivers, estimation of return on investment (ROI), and strategic donor engagement. However, despite its growing importance, the absence of a standardized framework limits consistent data collection, cross-program benchmarking, and identification of efficiency gaps and optimization opportunities.",
+      "textSha256": "c9758e48bcc565f1e3e8e39cafbf9b4d0d9342de98f72c62088cf2686b8989f2",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:cd5a056ef9b255c588a932b191a4c666d3ec1c7ec55ad8175ff5bc27c0e32591",
+      "text": "Accelerating the genetic improvement of rice is essential for ensuring global food security under rising demand. While breeding programs have delivered measurable gains, the pace of progress remains insufficient. Breeding efficiency is typically assessed by the rate of genetic gain per unit time, or the number of varieties released; however, this metric overlooks key constraints, namely, limited time and resources that breeders routinely face. The reported genetic gain for rice yield averages only 0.92%, indicating the scope of acceleration (Seck et al., 2023; Rutkoski and Sparks, 2019a; Rutkoski, 2019b; Li et al., 2018; Bin Rahman and Zhang, 2023). Although many studies report positive trends, they seldom incorporate cost analysis, an omission that limits actionable insights. Embedding cost considerations is vital for evaluating program efficiency and for quantifying the ROI in breeding modernization (Barros et al., 2018; Morais Junior et al., 2017; Atlin and Econopouly, 2022; Katiyar et al., 2025).",
+      "textSha256": "cd5a056ef9b255c588a932b191a4c666d3ec1c7ec55ad8175ff5bc27c0e32591",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:d9d3a55385a20943af7beb4a66064b7706794d6669aaa7d54734230a3c22135e",
+      "text": "Preliminary and advanced on-station performance evaluations, typically comprising one- or two-stage annual trials at a single location, revealed variation in trial size and the number of entries assessed. This stage accounted for an average of 6.05% of total pipeline costs, with country-specific allocations: India (6%), Nepal (7.9%), Tanzania (9.4%), and Ghana (2.3%). The key cost drivers included labour, irrigation, and field maintenance, whereas operational efficiency and trial design significantly influenced overall expenditures.",
+      "textSha256": "d9d3a55385a20943af7beb4a66064b7706794d6669aaa7d54734230a3c22135e",
+      "section": "Stage-specific cost profiling of rice breeding pipelines",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:db48da972518fd50d142de8ecd7e345b988e4db948853974386cf62bb934df26",
+      "text": "To enable comprehensive and comparative costing of rice breeding pipelines across countries and regions, we developed the Unified Global Costing Framework (UGCF-Rice) - the first standardized and scalable model for mapping and costing rice breeding programs globally. This framework provides a reproducible and transparent basis for cross-program cost analysis and benchmarking across diverse breeding systems and operational contexts. The framework provides a robust platform for detailed financial analysis and benchmarking, employing a structured, stepwise methodology that begins with defining the breeding program context and systematically mapping the entire breeding scheme, from germplasm development through testing and evaluation to varietal release.",
+      "textSha256": "db48da972518fd50d142de8ecd7e345b988e4db948853974386cf62bb934df26",
+      "section": "Establishing a unified global costing framework to drive efficiency in rice breeding",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:df8567d79cfd1bc2464a8942446b324bcbbde7bdada8ef1285221ce4a58a4d97",
+      "text": "A comparative cost analysis across four national rice breeding programs revealed substantial variability in total pipeline expenditures, ranging from USD 26,781 in Ghana to USD 39,221.60 in Nepal, with an average of USD 31,317.90. Nepal’s breeding program incurred the highest pipeline investment, followed by Tanzania (USD 31,695.50), India (USD 27,573.60), and Ghana (Figure 3A). These cost differentials underscore the influence of divergent breeding strategies, institutional capacities, programmatic scales, and underlying cost architectures. The cost estimates reflect only the direct and operational expenditures incurred during the execution of breeding pipeline activities, excluding institutional overheads, administrative charges, technological investments, and other cross-cutting expenses that would significantly increase total costs. To ensure precision and practical relevance for breeders, the input requirements were standardized for a 4,000 square-metre (sq. m) area (equivalent to one acre) and subsequently scaled to per- sq. m costs. Fuel expenses related to outstation travel for monitoring multilocation trials, along with land lease costs, were equitably apportioned across a",
+      "textSha256": "df8567d79cfd1bc2464a8942446b324bcbbde7bdada8ef1285221ce4a58a4d97",
+      "section": "Cost benchmarking of NARES rice breeding pipelines in South Asia and Sub-Saharan Africa",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:e1f1e380c2e9807560804fe1f0f721f50868d2fec5410e2572380c225ed03eff",
+      "text": "This study presents a rigorous cost assessment of conventional rice breeding pipelines in Sub-Saharan Africa and South Asia, which are anchored in four representative NARES breeding programs from Tanzania, Ghana, India, and Nepal. We also quantified the cost-efficiency gains of partially modernized rice breeding pipelines integrating single-seed descent (SSD) with field-RGA and field-nursery (speed breeding technologies). Leveraging the UGCF-Rice, we enabled rigorous cross-program comparisons across diverse institutional and agroecological contexts to identify key cost drivers, reveal inefficiencies, and highlight opportunities for strategic optimization through consistent data capture and robust economic analysis. The framework also facilitates “what-if” simulations to project cost benefits from modifying specific pipeline components without requiring real-world implementation. UGCF- Rice serves multiple strategic functions: (1) enhancing cost transparency through detailed economic profiling of global and national rice breeding pipelines; (2) generating stagewise cost estimates to inform evidence-based investments that improve efficiency, sustainability, and genetic gain; (3) enab",
+      "textSha256": "e1f1e380c2e9807560804fe1f0f721f50868d2fec5410e2572380c225ed03eff",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:e54963b298e9f30f306d675cb806cf11569d61ce4e4e698e06dec19231cf0d57",
+      "text": "A Unified Global Costing Framework (UGCF-Rice) was developed to standardize and strengthen the financial assessment of rice breeding pipelines globally. This modular framework comprises four key components designed to capture precise data across all stages of the breeding process, from germplasm development through testing, trialing, and varietal release. Data are systematically recorded using intuitive Excel-based templates, described in detail in the following sections.",
+      "textSha256": "e54963b298e9f30f306d675cb806cf11569d61ce4e4e698e06dec19231cf0d57",
+      "section": "A unified global costing framework for rice breeding",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:e6ddad9742bdb3845efba3d7c0df3daee393e8655a82fc7d313b34527d271907",
+      "text": "ll relevant trialing stages, such as AYT, MLT1, and MLT2, to enable accurate cost allocation throughout the pipeline.",
+      "textSha256": "e6ddad9742bdb3845efba3d7c0df3daee393e8655a82fc7d313b34527d271907",
+      "section": "Cost benchmarking of NARES rice breeding pipelines in South Asia and Sub-Saharan Africa",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:e7fe8f6fdea39341e2fd1a06c0da6082d493a73a1bd23b0d1185684672133ce9",
+      "text": "In India, the All India Coordinated Rice Improvement Project (AICRIP) has implemented a robust, tiered evaluation framework beginning with Initial Varietal Trials (IVT), advancing through Advanced Varietal Trials (AVT-1 and AVT-2), and encompassing extensive multilocation, multiyear assessments for yield potential, stress resilience, and grain quality. Nepal’s NRRP, under the Nepal Agricultural Research Council (NARC), follows a comparable stage-gate evaluation protocol, comprising Coordinated Varietal Trials (CVT1 and CVT2), Coordinated Farmers’ Field Trials (CFFT1 and CFFT2), and Final Advanced Trials (FATs), with strong emphasis on participatory validation under real-world farming conditions to enhance relevance and adoption. In Sub-Saharan Africa, the Tanzania Agricultural Research Institute (TARI) conducts a rigorous multitiered evaluation process, initiating with Advanced Yield Trials (AYT) and progressing through multilocation trials (MLT-1 and MLT-2) to evaluate yield performance, stress tolerance, and grain quality. The final stage of the National Performance Trials (NPT) is independently conducted by the Tanzania Official Seed Certification Institute (TOSCI), which serves",
+      "textSha256": "e7fe8f6fdea39341e2fd1a06c0da6082d493a73a1bd23b0d1185684672133ce9",
+      "section": "Comparative mapping of NARES rice breeding pipelines in South Asia and Sub-Saharan Africa",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:f3c3395a04d2d76f8aff4cbb652a7cb68c72033c0611f50b4021f0a432f961dd",
+      "text": " theory and cost-benefit analysis, is key to maximizing the return on investment.",
+      "textSha256": "f3c3395a04d2d76f8aff4cbb652a7cb68c72033c0611f50b4021f0a432f961dd",
+      "section": "Decoding rice breeding costs in South Asia and Sub-Saharan Africa",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:fab49151df52b53c08213e4015ab289bfd5027dc125e7db55879261d3110875a",
+      "text": "In contrast, Multi-environment Trial (MET) emerged as the most resource-intensive phase, accounting for 45–51% of total breeding pipeline costs, with an average of 47.7% across programs. The scale and complexity of MET vary across countries, shaped by differences in the number of test locations, trial sizes, and experimental designs. The current analysis included the following MET stages: India (SPVT and SUVT), Nepal (CVT1, CVT2, CFFT1, and CFFT2), Tanzania (AYT, MLT1, and MLT2), and Ghana (AYT, MLT1, MLT2, and OFT). Significant investment in MET, ranging from 45 to 51% (49% in India, 51% in Nepal, 45% in Tanzania, and 46% in Ghana), underscores its pivotal role in capturing genotype-by-environment (G×E) interactions to inform varietal selection and advancement. South Asian programs, particularly in India and Nepal, leveraged robust target populations of environments (TPEs) and established partnerships with regional testing networks. In contrast, Ghana and Tanzania faced infrastructural constraints in MET implementation, potentially limiting the representativeness of their TPEs and weakening the precision of selection decisions.",
+      "textSha256": "fab49151df52b53c08213e4015ab289bfd5027dc125e7db55879261d3110875a",
+      "section": "Stage-specific cost profiling of rice breeding pipelines",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2025.1681605:ff08619e2e978b9ab8b57c6700c2d28c0accc488f5f587829ff4a28d760d4487",
+      "text": "Given that not all NARES rice breeding programs can be modernized simultaneously due to limitations in infrastructure, technology access, skilled human resources, market intelligence, quantitative genetics expertise, digital tools, financial capacity, and the required scale of capacity building, there is an urgent need for a pragmatic and scalable solution. With the 2030 SDG 2 deadline approaching fast, we propose an integrated, “Cost-efficient rice breeding and innovation model to empower NARES for global impact” (Figure 5). This model envisions establishing centralized ‘Strategic Breeding Innovation Centres (SBICs)’, which would be equipped with cutting-edge technologies and expertise, for driving market-informed breeding strategies. The centres would lead quantitative genetic (QG)-based population improvement and facilitate speed/accelerated breeding, marker assisted selection (MAS), genomic selection, predictive breeding, and pipeline optimization. A curated set of elite breeding lines would then be distributed to national programs across countries and target population of environments (TPEs) for rigorous multi-environment testing, selection, and release. This approach would of",
+      "textSha256": "ff08619e2e978b9ab8b57c6700c2d28c0accc488f5f587829ff4a28d760d4487",
+      "section": "Establishing strategic breeding innovation centres- driving NARES transformation toward SDG 2",
+      "source": {
+        "pmcid": "PMC12855492",
+        "doi": "10.3389/fpls.2025.1681605",
+        "url": "https://doi.org/10.3389/fpls.2025.1681605",
+        "title": "A unified global costing framework catalyzes strategic investment in rice breeding",
+        "authors": [
+          "Sanjay K. Katiyar",
+          "Lekha T. Pazhamala",
+          "Reshmi Rani Das",
+          "Lennin Musundire",
+          "Atugonza Bilaro",
+          "Theodore T. Kessy",
+          "Maxwell Darko Asante",
+          "Ram Baran Yadaw",
+          "Girish Chandel",
+          "Abhinav Sao",
+          "Amrit Prasad Poudel",
+          "Kirpal Agyemang Ofosu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d283f5243640900946b98fb428f8f6989a4da5c8ddb64d4d22a99f4a2cf72757",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855492&retmode=xml",
+        "retrievalSha256": "7ea68b929f22c9aaec718ef4fa8b9f4edabd9dd9aa9de98f6406d578af747841"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

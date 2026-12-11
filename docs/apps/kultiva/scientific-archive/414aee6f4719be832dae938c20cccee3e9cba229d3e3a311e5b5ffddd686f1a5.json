@@ -1,0 +1,1729 @@
+{
+  "source": {
+    "pmcid": "PMC13110935",
+    "doi": "10.3389/fpls.2026.1773620",
+    "url": "https://doi.org/10.3389/fpls.2026.1773620",
+    "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+    "authors": [
+      "Komivi Dossa",
+      "Erick Malédon",
+      "Christophe Perrot",
+      "Elie Nudol",
+      "Lévy Laurent",
+      "Marie-Claire Gravillon",
+      "Sandrine Adypain",
+      "Olivier Hubert",
+      "Hanâ Chaïr"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+    "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fpls.2026.1773620:0007064319a635f32c3be6708f27ef52b915b2a9ba5a607bf3cddb4f81783076",
+      "text": "In the 2022–2023 season, ten genotypes (CIRAD153, CIRAD170, CIRAD139, CIRAD175, CIRAD130, CIRAD138, CIRAD163, CIRAD173, and the two checks CIRAD133 and CIRAD120) were evaluated. From September 1st to October 28th, 2022, plants were subjected to seven different treatments. These included foliar applications of gibberellic acid (GA; 200 mg/L), 6-benzylaminopurine (BAP; 400 mg/L), silver thiosulfate (STS; 1 mM), and spermidine (Spd; 1.45 mg/L). This experiment also included a short photoperiod (SP) treatment, LP treatment, and a control (CK) where plants were sprayed with demineralized water containing a surfactant (Table 2).",
+      "textSha256": "0007064319a635f32c3be6708f27ef52b915b2a9ba5a607bf3cddb4f81783076",
+      "section": "Flowering induction treatments",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:0099ccbe5f8f052e82e87dd8a01f8715cb9c3cd908165a9207fb96aebc826715",
+      "text": "). In potato, which is a long-day plant, the use of extended photoperiod (16–18 hours of light per day) has proven effective in inducing flowering and promoting synchrony among genotypes (Lozoya-Saldana and Miranda-Velázquez, 1987). Kaur et al. (2014) demonstrated that photoperiod extension, when combined with the application of GA and cytokinins, induced flowering in more than 75% of non-flowering genotypes under controlled conditions (Kaur et al., 2014). Similarly, the application of STS, an ethylene inhibitor, under long-day conditions increased floral bud development in several elite cultivars (Almekinders and Struik, 1996). More recently, methods combining pruning, GA3 spray, and photoperiod extension were reported to enhance both flowering intensity and reproductive success in diverse potato and cassava lines (Osnato et al., 2022; Kittipadukal et al., 2012; Baguma et al., 2023). These findings support the idea that exogenous hormonal treatments and light regime modulation can bypass physiological flowering constraints and promote reproductive development in clonally propagated crops. These approaches provide a valuable framework for similar efforts in Greater yam.",
+      "textSha256": "0099ccbe5f8f052e82e87dd8a01f8715cb9c3cd908165a9207fb96aebc826715",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:009c792471268f20423ed67cd3edf02f98fab21a855619bd304d3923bc545eec",
+      "text": "lata is a short-day plant. Yet, even under identical environmental conditions, considerable intra-varietal variation in flowering behavior has been observed, implying that other factors such as genetic background, soil conditions, and possibly associated microbiomes may modulate floral induction and fertility as reported in other crops (Hill and Li, 2016; Gen-Jiménez et al., 2023; Lee et al., 2024; Maple et al., 2024; Xiong et al., 2021).",
+      "textSha256": "009c792471268f20423ed67cd3edf02f98fab21a855619bd304d3923bc545eec",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:09d4ed85c81a9a18c59fef30b6ac69210c4ad1a35a3f18bcf6fe5d98080c0d9a",
+      "text": "The significant trade-offs observed, such as reduced yield under LP and altered tuber quality with hormonal application, highlight the need for targeted application. For instance, LP would be used in dedicated crossing blocks, not for general production. Hormones like STS could be explored not for flowering, but as an agronomic treatment to specifically enhance tuber starch quality for industrial applications.",
+      "textSha256": "09d4ed85c81a9a18c59fef30b6ac69210c4ad1a35a3f18bcf6fe5d98080c0d9a",
+      "section": "Breeding implications and future directions",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:0c228610125ee4cc78c873f4f98deb27ad55f4d86821f13f0d5e94cdb262fbf7",
+      "text": "Plants were monitored daily to record the date of first flowering. Flowering intensity and synchrony (observational traits) within and between genotypes were recorded. Flowering intensity was assessed using a semi-quantitative ordinal scale (1 = low; 2 = high) based on the visual evaluation of the abundance of inflorescences per plant within each experimental unit. Observations were conducted across treatments by the same observer to ensure consistency in scoring. The genotype CIRAD121, known for its high flowering intensity, was used as a reference control to facilitate comparisons among treatments and genotypes.",
+      "textSha256": "0c228610125ee4cc78c873f4f98deb27ad55f4d86821f13f0d5e94cdb262fbf7",
+      "section": "Flowering and fertility assessment",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:0e51686e3c8170eb3f3d7ab0df9c9f19fa647a42b2f46732b7f5b9a5b83ae217",
+      "text": "Because the experimental design differed between the two seasons (genotypes evaluated, hormonal treatments, hormone concentrations, and timing of SP application), statistical analyses were conducted independently for each season. In addition, flowering induction treatments (photoperiod modulation and phytohormone applications) were applied independently and not in combination, therefore, statistical analyses were conducted separately for each treatment. For each treatment, the effects on flowering induction, yield, and quality traits were assessed using linear mixed models, with treatment considered as a fixed factor. Genotype and replicate were included as random factors to account for genetic variability and field replication. When significant effects were detected, post hoc pairwise comparisons were performed using Tukey’s HSD test. Statistical significance was assessed at p< 0.05. All analyses were conducted in R version 4.4.2 (R Core Team).",
+      "textSha256": "0e51686e3c8170eb3f3d7ab0df9c9f19fa647a42b2f46732b7f5b9a5b83ae217",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:143cd4feba868d659dc288498d5c0b3e8d67c2d61796f1d275edda49fae9f5c8",
+      "text": "The most intriguing hormonal results relate to tuber quality, revealing a deep connection between stress/developmental hormones and carbohydrate metabolism. The high increase in tuber amylose content following STS application is particularly noteworthy. STS is an ethylene inhibitor. Ethylene is typically associated with ripening and senescence, processes that involve starch breakdown (Maltsev, 2021). By inhibiting ethylene perception, STS may have shifted tuber metabolism away from maturation processes and towards the synthesis of highly ordered, amylose starch. This finding partially aligns with Mondo et al (Mondo et al., 2023), who found STS enhanced floral output in D. rotundata and also affected tuber dry matter, suggesting a pleiotropic role for ethylene signaling in yam. Our data extends this, showing a direct link to starch quality. Nonetheless, the stronger effects observed in the second season may partly reflect the higher STS concentration used, which could have enhanced the inhibition of ethylene signaling.",
+      "textSha256": "143cd4feba868d659dc288498d5c0b3e8d67c2d61796f1d275edda49fae9f5c8",
+      "section": "Hormonal applications modulate physiology but cannot bypass the photoperiodic gate",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:14c264119393805f3c3b8e25e061d88a2229db49122536fcd32fb033fb1fed12",
+      "text": "Tuber quality parameters were also significantly and differentially affected by photoperiod modulation (Figure 4). The most striking effect was observed in tuber amylose content, where a clear and statistically significant gradient emerged: SP-treated tubers contained the highest amylose levels (mean ≈ 25%), followed by LP-treated tubers (mean ≈ 18%), while CK tubers had the significantly lowest levels (mean ≈ 13%). In contrast, tuber dry matter was highest in CK plants (mean ≈ 32%) and was significantly reduced under the SP condition (mean ≈ 28%). Soluble solids content (°Brix) was also significantly higher in tubers from both the SP and LP treatments compared to those from the CK group.",
+      "textSha256": "14c264119393805f3c3b8e25e061d88a2229db49122536fcd32fb033fb1fed12",
+      "section": "Flowering induction in 2023–2024",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:175eb4999ac8de6fa1a014fc561029dc79835095f034b74df6bf3f2933aa7183",
+      "text": "LP: Daylength was extended using six LED RGB projectors (COLIBRI IP66) per replicate, each with a power rating of 50 W and a light intensity of 6000 lumens. The projectors emitted red light with a peak wavelength of 630–640 nm (Supplementary Figure S2). Lights were automatically switched on at 5:00 p.m. and off at 6:00 a.m. daily. In the 2023–2024 season, the LP treatment period was extended (August 2nd to November 6th, 2023) to further study its effect on flowering delay.",
+      "textSha256": "175eb4999ac8de6fa1a014fc561029dc79835095f034b74df6bf3f2933aa7183",
+      "section": "Photoperiod modulation",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:198aef369ad622e96cb42522684abb9c645710d93453f453cb6100d3ec468fe7",
+      "text": "The main finding of this work is the confirmation of D. alata as a strong short-day response species (SDP), where the photoperiodic pathway appears to be a master regulator of the floral transition. The success of the SP treatment (75% induction rate) in genotypes that hardly flower for years in our germplasm collections is a key finding. This aligns with observations in other yam species like D. rotundata and historical suggestions that yam flowering coincides with decreasing day length after the summer solstice (Shiwachi et al., 2005; Ile et al., 2007). The mechanism likely involves the canonical SDP pathway, where short days permit the accumulation of the florigen signal, Florigen T (FT) protein, in the leaves, which is then transported to the shoot apical meristem to initiate flowering (Tsuji et al., 2011, 2013). Our earlier application of SP in the second year was more successful, suggesting a developmental “competence” window where the plant must be receptive to the photoperiodic signal before the onset of natural senescence cues (Serrano-Bueno et al., 2021).",
+      "textSha256": "198aef369ad622e96cb42522684abb9c645710d93453f453cb6100d3ec468fe7",
+      "section": "Photoperiod is the primary gateway to flowering in D. alata",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:1ace40156adef5f5fe7cf3b955f8be0cb5662572c6f487e31c32ca61df445605",
+      "text": "In contrast, several hormones profoundly altered tuber quality parameters in the 2023–2024 season (Figures 6C–E). STS application caused a highly significant increase in tuber amylose content, reaching a mean of approximately 32%, which was substantially higher than all other treatments. Conversely, both jasmonate treatments significantly reduced starch quality; JA, in particular, resulted in the lowest amylose content (mean ≈ 8%), a nearly four-fold reduction compared to the STS treatment. Furthermore, JA had additional negative impacts on quality, leading to the significantly lowest tuber dry matter content and the lowest soluble solids content (°Brix) among all treatments. Ethrel application was notable for producing tubers with a significantly higher dry matter content than those from the JA treatment.",
+      "textSha256": "1ace40156adef5f5fe7cf3b955f8be0cb5662572c6f487e31c32ca61df445605",
+      "section": "Impact of hormonal applications on D. alata traits",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:1ca11f79f5e50ca18542ed6c058775e8e7414be5ff2f1fc72ec1e8e1cdf08fdd",
+      "text": "All hormonal solutions were freshly prepared on the day of application, and Tween-20 (0.1% v/v) was added as a surfactant to ensure adhesion and coverage. Treatments were applied as a foliar spray every Monday, Wednesday, and Friday between 8:00 and 10:00 a.m. Approximately 10 mL of solution was sprayed per plant, ensuring the entire plant, with an emphasis on leaves and vines, was thoroughly covered.",
+      "textSha256": "1ca11f79f5e50ca18542ed6c058775e8e7414be5ff2f1fc72ec1e8e1cdf08fdd",
+      "section": "Phytohormone application",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:1cbe0523220c4c63c1d7f46dcd3f777e67f2c894ea951269c962dbbcfa7448e2",
+      "text": "Whether our findings are applicable to other yam species such as D. rotundata or across different yam-growing environments remains to be validated through further multi-location experiments. Genotype × environment interactions may influence the effectiveness of the protocol, and therefore broader validation will be necessary before large-scale adoption in breeding programs. Moreover, we did not achieve flower induction in all tested D. alata genotypes, indicating that additional factors beyond photoperiod and the hormones tested in this study contribute to flowering regulation. Although many other plant growth regulators exist, empirically screening all possible hormonal treatments and their combinations would require extremely large and complex experimental designs. This challenge is amplified by the short flowering window in yam (~2 months) and its long growth cycle (~9 months), making flowering‐induction trials time-consuming and labor-intensive. Finally, while this was beyond the scope of the present study, future work should explore whether non-flowering genotypes might confer yield or other agronomic advantages relative to those that flower regularly.",
+      "textSha256": "1cbe0523220c4c63c1d7f46dcd3f777e67f2c894ea951269c962dbbcfa7448e2",
+      "section": "Breeding implications and future directions",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:21883cb2d0f4224e5da1583995beff7264fcbb9d70e913f3d65e6cdb0a6184d9",
+      "text": "In contrast, the long photoperiod (LP) treatment inhibited or delayed flowering across all genotypes (Figure 2A). Neither of the positive control genotypes flowered under LP. However, they initiated flowering synchronously one week after the end of the LP treatment, reinforcing the hypothesis that D. alata is a short-day species. Notably, CIRAD120, which typically flowers in early October, and CIRAD133, which flowers in late October, both flowered within a similar timeframe following LP cessation. These observations suggest that LP may offer a tool to synchronize flowering. The eight test genotypes did not flower after the end of LP.",
+      "textSha256": "21883cb2d0f4224e5da1583995beff7264fcbb9d70e913f3d65e6cdb0a6184d9",
+      "section": "Flowering induction in 2022–2023",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:273b66d5f47b0b87c3ff52bd6e014bed4c2aab84d5f51d3b8f61b84911493659",
+      "text": "Seed tubers (approx. 100 g) were planted on May 10th, 2022, for the first season and May 21st, 2023, for the second. Prior to planting, tubers were disinfected by immersion for 30 seconds in a solution containing 10 L of water, 0.5 L of black soap, and 0.5 L of alcohol. Tubers were harvested at full plant senescence, which occurred in February of the following year for each season. After harvest, tubers were cured and stored at 27 °C.",
+      "textSha256": "273b66d5f47b0b87c3ff52bd6e014bed4c2aab84d5f51d3b8f61b84911493659",
+      "section": "Plant materials and experimental site",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:32376d5d4068343de65d4499e014bb9a40158f422d4c5d1179fb035d099834d9",
+      "text": "An apparent paradox observed in our results was the increase in amylose content under SP conditions despite a reduction in tuber dry matter. This pattern likely reflects a shift in starch composition rather than a reduction in carbon allocation to tubers. While SP treatment promoted higher tuber yield, the biochemical pathways regulating starch biosynthesis may have altered the relative proportions of starch polymers. In particular, changes in the activity of enzymes involved in starch biosynthesis, such as granule-bound starch synthase responsible for amylose synthesis, may increase the amylose fraction independently of total starch accumulation (Zhang et al., 2021).",
+      "textSha256": "32376d5d4068343de65d4499e014bb9a40158f422d4c5d1179fb035d099834d9",
+      "section": "Photoperiod is the primary gateway to flowering in D. alata",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:3de61b9ef93669859aec68fb394d770c1c1e8154dd68cc9ef6f347eb900c74b2",
+      "text": "This study provides evidence that flowering in greater yam, a critical yet challenging trait for genetic improvement, is highly influenced by photoperiod. We show that a short-photoperiod (SP) treatment can reliably induce fertile flowers in previously irregular or non-flowering genotypes, while a long-photoperiod (LP) treatment inhibits flowering but serves as a novel tool for synchronization. Furthermore, while exogenous hormonal applications failed to initiate flowering, they significantly modulated tuber quality, revealing complex physiological crosstalk between reproductive signaling and storage organ metabolism. Because the experimental design evolved between seasons, including differences in genotypes and treatment protocols, cross-season comparisons should be interpreted cautiously and are presented as descriptive trends rather than formal statistical tests.",
+      "textSha256": "3de61b9ef93669859aec68fb394d770c1c1e8154dd68cc9ef6f347eb900c74b2",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:40d20379ec42b3e1e1b5918ee2750b0b535779bb7d7e9e8b79bc4a96a8fb5dc1",
+      "text": "This prioritization of vegetative growth under LP came at a direct cost to tuber production. The LP treatment resulted in the lowest mean tuber yield per plant (mean ≈ 900 g), which was significantly lower than the yield from SP-treated plants (mean ≈ 1,400 g). SP not only induced flowering but also promoted the highest tuber yield. Despite these large differences in biomass, the total number of tubers produced per plant was statistically similar across all photoperiod treatments.",
+      "textSha256": "40d20379ec42b3e1e1b5918ee2750b0b535779bb7d7e9e8b79bc4a96a8fb5dc1",
+      "section": "Flowering induction in 2023–2024",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:445f2aa350a716abe42ee5d48996f61e709bd930e0ffea55f434aa256223c744",
+      "text": "The final amylose content was expressed as a percentage of the dry flour weight (g/100g).",
+      "textSha256": "445f2aa350a716abe42ee5d48996f61e709bd930e0ffea55f434aa256223c744",
+      "section": "Amylose content determination",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:45294ed7663147a291f64a814e51c0d58ad1bbe9b38226f8d2a08131afbc4339",
+      "text": "In most vegetatively propagated crops, flowering is not directly linked to economic yield, which has led to inadvertent selection against flowering ability during centuries of domestication (Denham et al., 2020). This phenomenon is particularly evident in yams, where a substantial proportion of genotypes in germplasm collections either do not flower or flower irregularly (Mondo et al., 2020). Moreover, the dioecious nature of yams, requiring the co-occurrence of compatible male and female genotypes, adds further complexity to hybrid development Cormier et al. (2021). Even when flowering occurs, it is often sparse and asynchronous (Mondo et al., 2020), impeding controlled crossing and limiting the size and diversity of breeding populations. As a result, a large portion of the genetic diversity along with potentially valuable alleles associated with advantageous traits such as short growth cycle, disease resistance, and high tuber yield and quality remains inaccessible and unexploited in breeding programs (Asiedu and Sartie, 2010). Also, a strong male-biased sex ratio in yam germplasm severely limits controlled crossing. Understanding the physiological and molecular determinants of f",
+      "textSha256": "45294ed7663147a291f64a814e51c0d58ad1bbe9b38226f8d2a08131afbc4339",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:47e586b62865b581888f2b268a657ae7c0e20765c501cd6859a48ba77d69b1a8",
+      "text": "Leaf traits, including chlorophyll content, leaf area and leaf dry matter content, were measured (quantitative traits) during the vegetative growth phase on twelve randomly selected mature leaves, with six leaves from each replicate. Chlorophyll content was estimated non-destructively using a SPAD meter, following the protocol described in Dossa et al. (2025b). Leaf area was determined from scanned images using a custom R script, as detailed at https://github.com/samdossa/yam_leaf_trait_analysis. Leaf dry matter content was determined by oven-drying fresh leaves at 55 °C for 72 h until constant weight was reached. At harvest, tuber yield components were measured for each plant (n=30), including the number of tubers and the total tuber weight per genotype.",
+      "textSha256": "47e586b62865b581888f2b268a657ae7c0e20765c501cd6859a48ba77d69b1a8",
+      "section": "Agronomic, morphological and tuber yield traits",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:5184fd93d3af4ede184a487cb6a49ddffc7be8aecaf8a3a2e9e47ee73fd7391c",
+      "text": "Flowering synchrony was evaluated in the LP treatment by recording the date of first flowering for the two reference genotypes at the end of the treatment. Synchrony was determined by comparing the distribution of flowering onset dates among genotypes. In the control treatment (CK), the two reference genotypes displayed distinct flowering onset dates. Therefore, in the LP treatment, if flowering onset occurred within a narrow time window, the genotypes were considered to exhibit flowering synchrony. For genotypes that successfully flowered under SP treatment, fertility was assessed. Male fertility was evaluated through pollen viability tests using Alexander’s staining solution on 10 flowers. Male plants were considered fertile when the majority of pollen grains (>70%) per slide stained purple/red, indicating viable pollen. Female fertility was evaluated through controlled hand pollinations. For each genotype, 50 pollination attempts were conducted. Successful fertilization was assessed by observing fruit set and subsequent seed formation following pollination.",
+      "textSha256": "5184fd93d3af4ede184a487cb6a49ddffc7be8aecaf8a3a2e9e47ee73fd7391c",
+      "section": "Flowering and fertility assessment",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:57aca81ba5d2d5080ece4c7dfb662897ee67848013c024896413958915124a84",
+      "text": "Interestingly, the positive controls CIRAD120 and CIRAD133 flowered earlier under SP, with flowering occurring 7 and 16 days earlier, respectively, compared to CK.",
+      "textSha256": "57aca81ba5d2d5080ece4c7dfb662897ee67848013c024896413958915124a84",
+      "section": "Flowering induction in 2022–2023",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:57d395239c834e4c1c9c952f1d69877b7afe6c1fce9201750f05369e13643ebe",
+      "text": "SP: A short-day condition was created by covering plants with an opaque black tarp daily from 3:00 p.m. to 7:00 a.m (Supplementary Figure S3). In the 2023–2024 season, the SP treatment was initiated earlier in the plant cycle (August 2nd to September 4th, 2023) to test if application prior to the natural flowering window was more effective.",
+      "textSha256": "57d395239c834e4c1c9c952f1d69877b7afe6c1fce9201750f05369e13643ebe",
+      "section": "Photoperiod modulation",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:593bd4a962dee001b04847a06ba26217d5197805b774f234ecc8c2c1520b63bc",
+      "text": "Tuber samples were collected at harvest from the ten evaluated genotypes in each treatment. For each genotype, five tubers were randomly selected to assess quality parameters. Tuber dry matter content was determined by oven-drying a subsample of fresh tuber at 70 °C for 72 h until constant weight was reached. Soluble solids content and amylose content were also measured. For each tuber, measurements were performed with 10 technical replicates.",
+      "textSha256": "593bd4a962dee001b04847a06ba26217d5197805b774f234ecc8c2c1520b63bc",
+      "section": "Tuber quality analysis",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:66b4b2249fb6a34fa04e2e9459b56832df68a76e4db605299d1930eab0c178c5",
+      "text": "Thirteen greater yam genotypes (Dioscorea alata L.) from the Biological Resource Center of Tropical Plant (INRAE) and CIRAD yam collections (Cormier et al., 2021) were used in this study (Table 1). These included three genotypes with a history of regular flowering (CIRAD121, CIRAD133, CIRAD120), which served as positive controls, and ten genotypes with irregular or no flowering history, which were the subjects of the induction treatments.",
+      "textSha256": "66b4b2249fb6a34fa04e2e9459b56832df68a76e4db605299d1930eab0c178c5",
+      "section": "Plant materials and experimental site",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:69ee6e58d47b6217788fd1bb5856e12204dba5c4e7093fcb483f80f75dff193e",
+      "text": "In yam so far, mainly D. rotundata has received much attention on this topic. Denadi et al. (2024) reported that jasmonic acid and methyl jasmonate applications increased flower intensity and shifted the sex ratio towards femaleness in monoecious plants (Denadi et al., 2024). Mondo et al. (2023) demonstrated that STS not only enhanced floral output but also increased the proportion of female flowers, with additional effects on tuber dry matter content, suggesting pleiotropic or linked physiological responses (Mondo et al., 2023). However, none of these interventions has succeeded in inducing flowering in strictly non-flowering genotypes. In D. alata, the effects of photoperiod and exogenous hormones on flowering remain poorly understood (Cormier et al., 2021). The species appears to respond to decreasing day length, as flowering typically occurs several weeks after the summer solstice in most growing regions. In Guadeloupe, for example, planting typically takes place in April–May to coincide with the onset of the rainy season, while flowering peaks in September–October, following a natural decline in day length after July–August (Figure 1A). This seasonal pattern suggests that D. a",
+      "textSha256": "69ee6e58d47b6217788fd1bb5856e12204dba5c4e7093fcb483f80f75dff193e",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:6a61dc2be6e263af935f7e77870d5cdc36823844c4f977be70fcc0d591e48b7b",
+      "text": "The field was prepared by creating ridges (50 m long and 2 m apart), which were covered with paper mulch to suppress weed growth. Plants were spaced 30 cm apart within ridges, with genotypes separated by 1 m. The plot was managed under drip irrigation.",
+      "textSha256": "6a61dc2be6e263af935f7e77870d5cdc36823844c4f977be70fcc0d591e48b7b",
+      "section": "Plant materials and experimental site",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:7d0356c208ffb2319a5e95f8cb6394030d0ac585681ce84d4f51365f154a3ab6",
+      "text": "No flowering was recorded under LP. Nonetheless, synchronized flowering occurred in the positive controls, with CIRAD120 and CIRAD121 initiating flowering 11 and 13 days, respectively, after LP termination. Data from the 2023–2024 season revealed that photoperiod modulation fundamentally altered plant resource allocation, creating a distinct trade-off between vegetative and storage organ development (Figure 4).",
+      "textSha256": "7d0356c208ffb2319a5e95f8cb6394030d0ac585681ce84d4f51365f154a3ab6",
+      "section": "Flowering induction in 2023–2024",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:874c9aac6ab52b9073dc03ccbdcd1cf456bbdce658d69e39fd322c14a474f5e1",
+      "text": "yam breeding programs (Zoundjihekpon et al., 1997).",
+      "textSha256": "874c9aac6ab52b9073dc03ccbdcd1cf456bbdce658d69e39fd322c14a474f5e1",
+      "section": "Photoperiod is the primary gateway to flowering in D. alata",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:87e66890d1448b60f5f8ef13ca58201cde856b157729b536d6fad3aefb0ff1fc",
+      "text": "This study may provide yam breeders with two immediately applicable tools: 1) SP treatment for inducing flowering in recalcitrant germplasm, and 2) LP treatment for synchronizing flowering among diverse parental lines. The confirmed fertility of the induced flowers means that the vast, untapped genetic diversity locked within non-flowering accessions can be accessed for hybridization. This will open the door to breeding for key traits like disease resistance (Asiedu et al., 2003), improved environmental resilience and yield (Darkwa et al., 2020), and better quality (Dossa et al., 2025a, 2024), which may be present in non-flowering landraces.",
+      "textSha256": "87e66890d1448b60f5f8ef13ca58201cde856b157729b536d6fad3aefb0ff1fc",
+      "section": "Breeding implications and future directions",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:8b6f9463310c05999bc508ace88c46f8a92ed6234fcabf45dc8c8b770870f36a",
+      "text": "lowering in yam is therefore essential, not only to elucidate its complex reproductive biology, but also to enable the induction of flowering in non-flowering genotypes, thereby unlocking the full potential of yam breeding programs.",
+      "textSha256": "8b6f9463310c05999bc508ace88c46f8a92ed6234fcabf45dc8c8b770870f36a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:8e0bf7c8327e854c30393f9c6ba3a1fd7ebd7b36cae2761d0516b95b9e1d3680",
+      "text": "In stark contrast to the potent effect of photoperiod, none of the tested phytohormones induced flowering in non-flowering genotypes. This suggests that, under the conditions tested, exogenous hormonal applications alone were insufficient to induce flowering in non-flowering genotypes, a key difference from other species. For instance, in D. rotundata, combinations of cytokinins (BAP) and gibberellin antagonists have successfully induced flowering (Denadi et al., 2024), while in potato, GA is routinely used to promote flowering (Ghiyal et al., 2025). Our results show that in D. alata, these hormones play modulating, rather than inductive roles. The strong inhibitory effect of BAP, which blocked flowering even in flowering control plants, points to a potential antagonistic relationship between high cytokinin levels and floral initiation in yam, contrasting with its role in other species.",
+      "textSha256": "8e0bf7c8327e854c30393f9c6ba3a1fd7ebd7b36cae2761d0516b95b9e1d3680",
+      "section": "Hormonal applications modulate physiology but cannot bypass the photoperiodic gate",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:97721cbf84e1c2ce43ed2c3f4d93d743b8f99c8ee24dc328f2ca1234f31fbccb",
+      "text": "Vegetative performance was also markedly affected by LP. Plants grown under LP exhibited increased aerial biomass, with vigorous growth, larger leaves (Figure 2B), and delayed senescence lasting until late November (Figure 2C). However, this vigorous vegetative growth came at a cost: tuber yield was significantly reduced under LP, whereas SP-treated plants yielded the highest tuber biomass (Figure 3A). The number of tubers per plant, however, was not significantly affected by photoperiod treatments (Figure 3B).",
+      "textSha256": "97721cbf84e1c2ce43ed2c3f4d93d743b8f99c8ee24dc328f2ca1234f31fbccb",
+      "section": "Flowering induction in 2022–2023",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:98c5436f2da97b48b925c4fecebe35656587e5815b3eb0b883bcd3ce2ed4412a",
+      "text": "The study was conducted over two consecutive agronomic seasons (2022–2023 and2023–2024) at the CIRAD Roujol experimental station in Guadeloupe (16°10′ 56″ N, 61° 35’ 24” W; 10 m above sea level). The soil at the site is of the alluvial type, with detailed characteristics provided in Supplementary Table 1. Weather parameters during the experimental periods are presented in Supplementary Figure S1.",
+      "textSha256": "98c5436f2da97b48b925c4fecebe35656587e5815b3eb0b883bcd3ce2ed4412a",
+      "section": "Plant materials and experimental site",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:9f6a3a30f27e7ec0f02af044b6f8feeeef0be7312076756f74e1aa4bcd5f0b87",
+      "text": "Conversely, the complete inhibition of flowering by the LP treatment provides a proof of this photoperiodic control. In SDPs, prolonged exposure to light, especially red light as used in our experiment, may maintain phytochrome in its active Pfr form. This active state is known to suppress the expression of florigen promoters, effectively blocking the floral transition and maintaining the plant in a vegetative state (Osnato et al., 2022; Takagi et al., 2023). The enhanced vegetative growth, including larger leaves and delayed senescence under LP, is a classic manifestation of this resource allocation away from reproduction (Antonietta et al., 2024). This phenomenon, while detrimental to tuber yield, may offer a practical application. The synchronized flowering observed in control varieties upon cessation of the LP treatment is a key finding for yam. By holding diverse genotypes in a vegetative “holding pattern,” LP treatment can erase natural differences in flowering time, allowing for synchronized floral initiation upon return to a neutral or short-day length. This may provide a valuable tool to overcome the asynchronous flowering that has long plagued controlled hybridization in ",
+      "textSha256": "9f6a3a30f27e7ec0f02af044b6f8feeeef0be7312076756f74e1aa4bcd5f0b87",
+      "section": "Photoperiod is the primary gateway to flowering in D. alata",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:aa87619d25c41291027742a2cbd93b98a503ac782aa442cb42df24a9b450d732",
+      "text": "Amylose content was determined using a spectrophotometric method. For each sample, 100 mg of freeze-dried yam powder was weighed into a 15 mL Falcon tube. While vortexing, 1 mL of ethanol was added, followed by 9 mL of 1 M NaOH. The tubes were sealed and placed on a rotary shaker at 20 rpm for overnight extraction. The following day, the entire content of each tube was quantitatively transferred to a 100 mL volumetric flask and brought to volume with distilled water. The final extracts were stored at 4 °C until analysis. In a 15 mL Falcon tube, 500 µL of the sample extract was added to 5 mL of distilled water. Then, 100 µL of glacial acetic acid was added, and the solution was homogenized by vortexing. Finally, 200 µL of iodine stock solution (containing 2% KI and 0.2% I2) and 4.2 mL of distilled water were added, and the mixture was homogenized again. Ten minutes after the final addition of water, 200 µL of each solution was transferred to a 96-well microplate. Absorbance was measured at 545 nm and 620 nm using a Tecan Infinite 200Pro plate reader (Tecan, Männedorf, Switzerland) controlled by i-control software (v1.10.4.0).",
+      "textSha256": "aa87619d25c41291027742a2cbd93b98a503ac782aa442cb42df24a9b450d732",
+      "section": "Amylose content determination",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:b08b137ccb4d6f450e84c19cb5b02c41a20ba8ef4d424181aafdfd480e383ff5",
+      "text": "For the 2023–2024 season, the experimental design was adjusted based on the first year’s observations. Ten genotypes were tested, including a revised set of test genotypes (CIRAD153, CIRAD139, CIRAD140, CIRAD170, CIRAD138, CIRAD163, CIRAD130, CIRAD154) and two positive checks (CIRAD121, and CIRAD120). During the same application window from September 1st to October 28th, 2023, the hormonal applications were updated to include gibberellic acid (GA; 200 mg/L), a higher concentration of silver thiosulfate (STS; 50 mM), ethephon (Ethrel; 400 µL/L), methyl jasmonate (MEJA; 1 mM), jasmonic acid (JA; 1 mM), and indole-3-acetic acid (IAA; 1 mM). The SP, LP, and CK treatments were maintained as in the previous season (Table 2). In the 2022–2023 season, STS was applied at 1 mM as an exploratory concentration. Because limited physiological responses were observed, the concentration was increased to a high concentration (50 mM) in the following season (2023–2024) in order to test whether a stronger inhibition of ethylene perception could influence flowering or tuber traits.",
+      "textSha256": "b08b137ccb4d6f450e84c19cb5b02c41a20ba8ef4d424181aafdfd480e383ff5",
+      "section": "Flowering induction treatments",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:b1fb6767a39c5c6c80daaa31b4ab92c2f1a36c156439ccba32f356d7447eac37",
+      "text": "To 100 mg of freeze-dried yam powder in an Eppendorf tube, 500 µL of distilled water was added. The mixture was homogenized by vortexing and then centrifuged at 9,500 RPM for 10 minutes at 20 °C (SIGMA 3-81KS centrifuge). The soluble solids content (°Brix) of the supernatant was measured using a HANNA HI96811 digital refractometer. The final value was corrected by multiplying the measured °Brix by the dilution factor.",
+      "textSha256": "b1fb6767a39c5c6c80daaa31b4ab92c2f1a36c156439ccba32f356d7447eac37",
+      "section": "Soluble solids content (°Brix)",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:b83e7b7aed33143ba0623b55fb563307795d70d81f03ca2d8948c13029d5d5c8",
+      "text": "In the 2022–2023 experiment, flower induction was successfully achieved in 50% of the eight tested genotypes (number of plant n = 30) under the short photoperiod (SP) treatment (Figure 2A). Specifically, CIRAD153 (male), CIRAD139 (male), CIRAD130 (male), and CIRAD138 (female) produced flowers. In contrast, the three short-cycle genotypes CIRAD170, CIRAD173, and CIRAD175 did not flower under any treatment (Figure 2A). These genotypes entered senescence in October–November, suggesting that treatment application was initiated too late in the cycle to induce flowering.",
+      "textSha256": "b83e7b7aed33143ba0623b55fb563307795d70d81f03ca2d8948c13029d5d5c8",
+      "section": "Flowering induction in 2022–2023",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:bcee7c5d1dc19436dd7886b96f0dfac54cd73ca4578e299cca717fd6a88a63f9",
+      "text": "In the following season (2023–2024), the flowering induction rate was 75% under SP for the eight tested genotypes (number of plant n = 30). Flowering was observed in six genotypes: CIRAD153 (male), CIRAD139 (male), CIRAD130 (male), CIRAD140 (female), CIRAD138 (female), and CIRAD154 (female). Two factors may explain this observation: (1) the use of predominantly long-cycle genotypes, and (2) the earlier application of SP treatments, prior to the onset of the natural flowering window.",
+      "textSha256": "bcee7c5d1dc19436dd7886b96f0dfac54cd73ca4578e299cca717fd6a88a63f9",
+      "section": "Flowering induction in 2023–2024",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:c1a18dff087087b272f789a172f00646eba3316f215823e055d6f4dcf2d7e371",
+      "text": "Across both experimental seasons, the two positive control genotypes consistently flowered under the control (CK) treatment, whereas none of the eight test genotypes, initiated flowering in the absence of specific interventions.",
+      "textSha256": "c1a18dff087087b272f789a172f00646eba3316f215823e055d6f4dcf2d7e371",
+      "section": "Impact of photoperiod modulation on Dioscorea alata traits",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:c5254836fe6e587b3bc62aaaa6bea061876b04e6e2ebf3b34cf7b13ab269a1c2",
+      "text": "Amylose content was calculated based on standard curves prepared for pure amylose and amylopectin (0–1000 µg/mL in 0.09 M NaOH). The concentrations of amylose ([AS]) and amylopectin ([AP]) in the extract were determined by solving the system of two linear equations derived from the Beer-Lambert law, using blank-corrected absorbance values (A) and the slopes of the standard curves (α):",
+      "textSha256": "c5254836fe6e587b3bc62aaaa6bea061876b04e6e2ebf3b34cf7b13ab269a1c2",
+      "section": "Amylose content determination",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:c945c5dd35aac8895f3415a25705b1817ede21aa40325a2b8217e52f6325b2f0",
+      "text": "The experiment was conducted as a series of independent trials (Figure 1B, Table 2). Two photoperiod treatments (short photoperiod, SP; long photoperiod, LP) and hormonal treatments were applied separately. For each treatment, 10 yam genotypes were evaluated, with 30 plants per genotype arranged in 2 replicates of 15 plants. Plots receiving different treatments were spatially separated (3 m, and 5 m for the long photoperiod treatment) to prevent interference, particularly light contamination.",
+      "textSha256": "c945c5dd35aac8895f3415a25705b1817ede21aa40325a2b8217e52f6325b2f0",
+      "section": "Plant materials and experimental site",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:d198e9641c0ca57517e9bfd1806dfb849833c60353c28bd4b08a8a7bf85496ba",
+      "text": "Given the critical need to overcome reproductive barriers in yam breeding, the objective of this study was to investigate the effects of photoperiod modulation and exogenous hormonal applications on flowering behavior in D. alata. Specifically, we aimed to evaluate the influence of these treatments on flower initiation, flowering intensity, sex expression, and synchrony. In addition, we assessed the impact of these interventions on agronomic and morphological traits and tuber quality parameters to determine potential trade-offs or synergies. This work contributes to the growing body of knowledge on yam reproductive biology and provides practical tools for accelerating hybridization and selection in breeding programs.",
+      "textSha256": "d198e9641c0ca57517e9bfd1806dfb849833c60353c28bd4b08a8a7bf85496ba",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:d2b4c2beb69d15c318da8dafbfaffe0107d7c98b430490fce6a1f95f66a5dfe2",
+      "text": "Plants grown under the LP treatment were characterized by enhanced vegetative vigor. They exhibited a significantly larger mean leaf area (mean ≈ 14,000 mm²) compared to the control plants (mean ≈ 9,000 mm²). However, significant reductions in both chlorophyll content (SPAD) and leaf dry matter content were observed when compared to plants in the SP treatment (Figure 4).",
+      "textSha256": "d2b4c2beb69d15c318da8dafbfaffe0107d7c98b430490fce6a1f95f66a5dfe2",
+      "section": "Flowering induction in 2023–2024",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:d98211ffcb7d6c0e982e134ea7b73267e34d3144754e194585e0e2b343dc8fc8",
+      "text": "Conversely, the application of jasmonates (JA/MEJA), known defense-related hormones (Koo, 2018), significantly suppressed amylose content. This suggests an antagonistic relationship between stress signaling and high-quality starch synthesis. It is plausible that activating defense pathways with JA diverts carbohydrate resources away from storage polymer synthesis and towards the production of defense compounds, as seen in other plant systems (Zhao et al., 2022; Cui et al., 2024; Zhang et al., 2021). Altogether, these results open new avenues for biotechnological or agronomic improvement for D. alata tuber quality.",
+      "textSha256": "d98211ffcb7d6c0e982e134ea7b73267e34d3144754e194585e0e2b343dc8fc8",
+      "section": "Hormonal applications modulate physiology but cannot bypass the photoperiodic gate",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:db5acfcc2895d1ddd68f679eeed7f00cac12665e5d15277a444d97b671ab6b72",
+      "text": "Crucially, the flowers induced by the SP treatment were confirmed to be reproductively viable. Pollen viability was confirmed through staining, which showed >70% of pollen grains well-formed, colored pollen grains from induced male flowers like ‘Florido’ (Supplementary Figure S4A). Furthermore, successful hand-pollinations were conducted between newly flowering genotypes. These crosses, such as ‘74F’ × ‘Florido’ and ‘Boutou’ × ‘BELEP’, resulted in the development of healthy fruits (40% and 72% successful crosses rate, respectively), confirming female fertility and the potential for generating novel hybrid progeny (Supplementary Figures S4B, C).",
+      "textSha256": "db5acfcc2895d1ddd68f679eeed7f00cac12665e5d15277a444d97b671ab6b72",
+      "section": "Flowering induction in 2023–2024",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:e4ee6277c737c2083870a531d46bbbff80d11cc7bb5d7c4b4d280a88247b673d",
+      "text": "Several hormonal treatments induced distinct, non-flowering morphological changes. Application of 6-benzylaminopurine (BAP) had a strong phytotoxic and inhibitory effect, causing severe leaf crinkling, marginal necrosis, and ultimately blocking flowering even in the positive control genotypes (Supplementary Figure S4). In contrast, Gibberellic acid (GA) treatment did not inhibit flowering but altered floral architecture, causing significant elongation and curvature of pedicels compared to the untreated controls (Supplementary Figure S5). Jasmonate applications (JA/MEJA) were noted to increase flowering intensity in controls, while Ethrel promoted aerial bulbil formation.",
+      "textSha256": "e4ee6277c737c2083870a531d46bbbff80d11cc7bb5d7c4b4d280a88247b673d",
+      "section": "Impact of hormonal applications on D. alata traits",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:e54c68764acd417e9111c3d490ce04e916447f274d018e54cda852347438f86d",
+      "text": "Future research should focus on elucidating the molecular basis of these responses. Transcriptomic analysis of yam leaves under SP and LP treatments could identify key regulatory genes, such as D. alata orthologs of FT and CONSTANS (Asiedu et al., 2003). Understanding the molecular crosstalk between ethylene/jasmonate signaling and starch biosynthesis pathways in tubers could lead to novel strategies for improving yam quality. Finally, combining photoperiod and hormonal treatments (e.g., SP induction followed by a late-season STS spray) may offer a synergistic approach to simultaneously manage reproduction and optimize tuber quality.",
+      "textSha256": "e54c68764acd417e9111c3d490ce04e916447f274d018e54cda852347438f86d",
+      "section": "Breeding implications and future directions",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:e5a26ea802dc49bfe3feba7e883f38a7d6cd305c42514cefb5f0800697263bd2",
+      "text": "Recent advances in related crops such as cassava have demonstrated the effectiveness of agronomic and physiological interventions in enhancing flowering (Santos et al., 2023; Rodrmguez et al., 2023). Studies have shown that photoperiod extension (Pineda et al., 2020), pruning, and exogenous application of phytohormones such as silver thiosulfate (STS), gibberellic acid (GA), 6-benzylaminopurine (BAP), and ethylene inhibitors can significantly improve flower induction, floral intensity, and sex ratio (Pineda et al., 2020; Hyde and Setter, 2022; Hyde et al., 2024). Similar techniques for overcoming flowering recalcitrance have been successfully explored in other vegetatively propagated root and tuber crops, notably in sweet potato and potato (Almekinders and Wiersema, 1991; Afolabi et al., 2014). In sweet potato, several studies have demonstrated that exogenous application of synthetic auxins such as 2,4-dichlorophenoxyacetic acid (2,4-D) can induce flowering in otherwise non-flowering genotypes (Mutasa et al., 2013). For instance, treatment with 40 ppm 2,4-D significantly increased flower initiation and development, even under suboptimal photoperiod conditions (Watanabe et al., 2016",
+      "textSha256": "e5a26ea802dc49bfe3feba7e883f38a7d6cd305c42514cefb5f0800697263bd2",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:e9979f1a5b591695a878cbda1bc3ea8c49464db9c2b3ecc94f3787cd758a1895",
+      "text": "Treatments were applied during the natural flowering window for D. alata in Guadeloupe and were selected based on previous literature in yam and other crops (Table 3).",
+      "textSha256": "e9979f1a5b591695a878cbda1bc3ea8c49464db9c2b3ecc94f3787cd758a1895",
+      "section": "Flowering induction treatments",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:f486a9b3c8a67e36b4acb52feb61eebfc44ed24fa189070670e9ea308251621b",
+      "text": "In the 2022–2023 season, foliar application of BAP, GA, Spermidine, or Silver Thiosulfate (STS) had no significant effect on either tuber yield per plant or the number of tubers per plant when compared to the control group (Figure 5). Similarly, in the 2023–2024 season, none of the tested phytohormones (MEJA, JA, Ethrel, I3A, STS) significantly influenced final tuber yield or tuber number relative to the control (Figures 6A, B).",
+      "textSha256": "f486a9b3c8a67e36b4acb52feb61eebfc44ed24fa189070670e9ea308251621b",
+      "section": "Impact of hormonal applications on D. alata traits",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:f7faddd45f0638e4087f992a0dae08a62042d93a8889af07cf09462d6462add1",
+      "text": "While hormonal applications failed to induce flowering in non-flowering genotypes, they had significant and often specific effects on plant morphology, tuber yield, and particularly on tuber quality parameters.",
+      "textSha256": "f7faddd45f0638e4087f992a0dae08a62042d93a8889af07cf09462d6462add1",
+      "section": "Impact of hormonal applications on D. alata traits",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1773620:fa53f990f7eba43bd19615014de5c46605336e451db31e3064928574cadcaabb",
+      "text": "Yams (Dioscorea spp.) are staple tuber crops that play a vital role in food security, nutrition, and income generation in tropical and subtropical regions (Asiedu and Sartie, 2010). Among cultivated species, Dioscorea alata L. (greater yam) stands out for its broad adaptability and high yield potential (Cormier et al., 2021; Wu et al., 2019). However, unlike cereals and fruit crops, yams are predominantly vegetatively propagated (Mondo et al., 2020), and their reproductive biology has long been neglected in breeding efforts. This has significantly hindered genetic gains and the development of improved varieties tailored to specific agroecological conditions and user preferences (Dossa et al., 2026).",
+      "textSha256": "fa53f990f7eba43bd19615014de5c46605336e451db31e3064928574cadcaabb",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13110935",
+        "doi": "10.3389/fpls.2026.1773620",
+        "url": "https://doi.org/10.3389/fpls.2026.1773620",
+        "title": "Photoperiod modulation and hormonal application influence flowering, agronomic, morphological and tuber quality traits in greater yam (Dioscorea alata L.)",
+        "authors": [
+          "Komivi Dossa",
+          "Erick Malédon",
+          "Christophe Perrot",
+          "Elie Nudol",
+          "Lévy Laurent",
+          "Marie-Claire Gravillon",
+          "Sandrine Adypain",
+          "Olivier Hubert",
+          "Hanâ Chaïr"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "71bfe900907fed3e9c4555c1b011ccd820b0c1a9bdaf5ec54b2be3339ae89661",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13110935&retmode=xml",
+        "retrievalSha256": "32414573a0f826d1703f98444368f9a9eb28ba8b25300803adb9ed6aea74c977"
+      },
+      "conceptVector": {
+        "tropical": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

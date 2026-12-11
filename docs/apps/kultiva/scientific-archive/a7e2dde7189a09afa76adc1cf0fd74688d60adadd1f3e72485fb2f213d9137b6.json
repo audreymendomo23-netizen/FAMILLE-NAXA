@@ -1,0 +1,1828 @@
+{
+  "source": {
+    "pmcid": "PMC13823823",
+    "doi": "10.1007/s10646-026-03196-4",
+    "url": "https://doi.org/10.1007/s10646-026-03196-4",
+    "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+    "authors": [
+      "Maira R Lima",
+      "Iara C. Souza",
+      "Anieli C. Maraschi",
+      "Julieta Griboff",
+      "Magdalena V. Monferrán",
+      "Daniel A. Wunderlin",
+      "Silvia T. Matsumoto",
+      "Marisa N. Fernandes"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+    "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+  },
+  "fragments": [
+    {
+      "id": "10.1007/s10646-026-03196-4:07903420da9c548d3913380e1e76cef314b26f082825760af439b03e90d127a8",
+      "text": "Considering sampling site as the grouping factor across the two sampling campaigns, PCA accounted for 46.8% of total variance (Dim1: 30.3%; Dim2: 16.5%) and revealed separation among sites (Fig. 5). Alegre is clustered distinctly from the other sites being associated with by Mn, Ba, Rb, La, Fe, Sn, Cu, Al and Ce, GST and DNA damage. Maembá (M1 and M2) and Carapebus were distributed in an overlapping region without clear separation among them. The vectors of metals and biomarkers were oriented towards this shared region, indicating that these variables contribute jointly to the distribution of these groups. Linear discriminate analysis (LDA) reinforces that the metals and the biomarkers evaluated together were adequate to separate Alegre aquaculture, and each lagoon (Fig. 5B). In the space defined by the first two axes, Alegre appeared clearly isolated from the others; the two sampling stations (M1 and M2) in Maembá clustered in relative proximity without overlapping. Carapebus occupied a separate position in the Y axis, although it shows proximity with Maembá in the X axis.",
+      "textSha256": "07903420da9c548d3913380e1e76cef314b26f082825760af439b03e90d127a8",
+      "section": "Integrative and multivariate analyses",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:09c8db3d0b23af6e3cca38def9dfd7a938a83e026fb3f88b21c22785d2a044d9",
+      "text": "ctivity (µmol CDNB mg protein− 1 min− 1) was assayed using 1-chloro-2,4-dinitrobenzene (CDNB) as a substrate, following the method of Keen et al. (1976). The conjugation of CDNB with GSH was monitored at 340 nm. GSH content (nmol GSH mg protein− 1) was determined according to Ellman (1959) by measuring the formation of a yellow-colored product resulting from the reaction of free thiol groups with DTNB. The absorbance was read at 412 nm, and concentrations were calculated from a calibration curve with GSH standards. MT concentration (µg mg protein− 1) was quantified using the thiol-binding reagent 5,5′-dithiobis-(2-nitrobenzoic acid) (DTNB), following the procedure of Viarengo et al. (1997). Absorbance of the thiolate-DTNB complex was measured at 412 nm, and MT concentration was estimated using a standard curve of reduced glutathione.",
+      "textSha256": "09c8db3d0b23af6e3cca38def9dfd7a938a83e026fb3f88b21c22785d2a044d9",
+      "section": "Liver biochemical analysis",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:10a29b1638f3bb7bbe5312ce7870cdd5a5f6215c27d9405d19dcf320dd68b511",
+      "text": "Interannual comparisons revealed significant temporal differences within lagoons. Compared with 2021, the activity of GST and GSH and, the content of TBARS, PC and DNA-SB in the liver of fish from Alegre were lower in 2022, while those from Maembá-M1 exhibited lower CAT activity and DNA-SB levels in 2022, and in Maembá-M2, only CAT activity was lower. In fish from Carapebus, the liver SOD, CAT, GPx activities and MT content were higher, and GSH level was significantly lower in 2022.",
+      "textSha256": "10a29b1638f3bb7bbe5312ce7870cdd5a5f6215c27d9405d19dcf320dd68b511",
+      "section": "Biochemical biomarkers in the liver",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:1310468d26766a73aa3558bf2d7d20f3a6c6cc0903b8f40fb6bc31713e7dc27b",
+      "text": "Moreover, other classes of contaminants, including pesticides, pharmaceuticals, hydrocarbons, PCBs, and other organic pollutants, were not quantified in the present study. Their potential contribution to oxidative and histopathological responses cannot be excluded. Accordingly, the associations between hepatic metal/loid concentrations and biological responses should be interpreted as evidence of associations with metal exposure rather than definitive evidence of metal-induced toxicity.",
+      "textSha256": "1310468d26766a73aa3558bf2d7d20f3a6c6cc0903b8f40fb6bc31713e7dc27b",
+      "section": "Antioxidant and oxidative damage biomarkers",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:15742ac4b3226327c54ce98ed2c0fefd91bbf434c4c78e316632d3dcd1a1649d",
+      "text": "ter (APM), being characterized by organic loading and diffuse atmospheric contamination from urban traffic and iron pelletizing and steel alloys industrial production.",
+      "textSha256": "15742ac4b3226327c54ce98ed2c0fefd91bbf434c4c78e316632d3dcd1a1649d",
+      "section": "Study areas and fish sampling",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:1a44968f82ba2ec4ff301f4700a152c6d5b0ba803f89e8b35a904204d918a937",
+      "text": "Histopathological analysis of the liver parenchyma of O. niloticus collected in all sites revealed the occurrence of multiple hepatic alterations (Fig. 2) having differences in both lesion types and frequency among sites (Table S1) resulting in different HLI (Fig. 3). The most frequent alterations in the liver were structural with loss of hepatic cords, hepatocyte nuclear alterations, cytoplasmic inclusions, vacuolization and degeneration. Focal parenchymal necrotic areas were mainly in fish from the lagoons, with the highest number seen in fish from Maembá, followed by those from Carapebus. Intracellular vacuolization was observed in fish from all sites and were the highest lesion scores overall. Intracellular inclusions were present at all sites and lipid was recorded at low frequency. Vascular alterations were characterized by sinusoid dilatation mainly in fish from the lagoons, blood congestion had a very low frequency and hemorrhages were rare, occurring mainly in the liver of fish from Maembá M2. Vascular alterations were characterized by sinusoid dilatation mainly in fish from de lagoons, blood congestion had very low frequency and hemorrhages was rare occurring mainly in th",
+      "textSha256": "1a44968f82ba2ec4ff301f4700a152c6d5b0ba803f89e8b35a904204d918a937",
+      "section": "Histopathology in the liver",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:1fde9aaf6d254968fbf8426832721a75384838ab300def83783829987f24d467",
+      "text": "The integrated assessment of hepatic metal/loid accumulation and biological responses in O. niloticus revealed distinct patterns among aquatic systems subjected to different geogenic and anthropogenic pressures. Metal/loid concentrations and several biochemical biomarkers varied between 2021 and 2022, demonstrating that temporal variability is an important component of field-based contamination assessment. In contrast, the relative stability of HLI between years suggests that biochemical and histopathological endpoints may reflect responses occurring at different biological and temporal scales. Despite this interannual variability, the integrated analyses identified site-associated patterns, with Alegre characterized by a stronger geogenic signature, Maembá by higher hepatic burdens of several metal/loids associated with industrial and atmospheric inputs, and Carapebus by an integrated biological response under sewage-related and atmospheric pressures. Overall, the findings demonstrate that contamination scenarios in natural systems cannot be interpreted solely from individual metal concentrations and highlight the value of integrating contaminant profiles with multiple biological ",
+      "textSha256": "1fde9aaf6d254968fbf8426832721a75384838ab300def83783829987f24d467",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:24b419c8997977a74d1f31b5f5881816dd54ae9f326293280fe2d042617f6dc3",
+      "text": "Lipid peroxidation was measured using the thiobarbituric acid reactive substances (TBARS), expressed as malondialdehyde (MDA) equivalents (µmol MDA mg protein⁻¹), according to Camejo et al. (1998). Protein carbonyls (PC) levels (nmol mg protein− 1) were assessed by derivatization of carbonyl groups with 2,4-dinitrophenylhydrazine (DNPH), following the Reznick and Packer (1994) method. The formation of dinitrophenylhydrazone adducts was measured at 370 nm and the concentration was normalized to protein content. DNA strand breaks (DNA-SB, µg DNA mg protein⁻¹) were assessed using the DNA precipitation assay described by Olive (1988). Following precipitation and centrifugation, DNA in the supernatant was quantified using Hoechst 33,258 dye solution and measured at excitation/emission wavelengths of 360/460 nm. DNA concentration was determined from a calibration curve prepared with salmon sperm DNA, including a reagent blank. Samples and standards were analyzed in duplicate. As this is a quantitative fluorometric assay, no visual scoring criteria were applied. The method estimates DNA strand integrity but does not distinguish specific lesion types or their molecular origin.",
+      "textSha256": "24b419c8997977a74d1f31b5f5881816dd54ae9f326293280fe2d042617f6dc3",
+      "section": "Liver biochemical analysis",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:2ab69a441fd3833d9d2eb13b1a64c5d5c725458aa7671dbbd9bccd1496527cd9",
+      "text": "Total protein (mg protein mL− 1) was determined by the Bradford method (Bradford 1976) using bovine serum albumin as standard and absorbance measured at 595 nm. SOD activity (U SOD mg protein− 1) was measured according to described by Flohé and Ötting (1984), based on the inhibition of cytochrome C reduction by superoxide radicals generated in the reaction medium and monitored spectrophotometrically for 3 min, at 550 nm. One SOD unit was defined as the amount of enzyme required to inhibit 50% of the reduction rate. CAT activity (µmol H2O2 mg protein− 1 min− 1) was determined following Beutler (1984) by measuring the rate of hydrogen peroxide (H₂O₂) decomposition at 240 nm. GPx activity (µmol NADPH mg protein− 1 min− 1) was quantified according to Nakamura et al. (1974) by the oxidation of reduced nicotinamide adenine dinucleotide phosphate (NADPH) at 340 nm in the presence of glutathione reductase and reduced glutathione (GSH). The rate of NADPH consumption was proportional to GPx activity. GR activity (µmol mg protein− 1 min− 1) was measured according to Mavis and Stellwagen (1968) by monitoring the reduction of oxidized glutathione (GSSG) in the presence of NADPH at 340 nm. GST a",
+      "textSha256": "2ab69a441fd3833d9d2eb13b1a64c5d5c725458aa7671dbbd9bccd1496527cd9",
+      "section": "Liver biochemical analysis",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:31ea9172c7d0f2c4dac74beb1c5cebe3449dcd517e731d2ef63dd361dc669c7a",
+      "text": "and LDA), to avoid noise and improve the robustness of multivariate interpretations. For PCA and LDA, sampling site was used as the grouping factor, integrating observations from both sampling years to characterize the overall multivariate profile associated with each contamination scenario across the study period; temporal differences were evaluated separately in the univariate analyses. To investigate which environmental compartment was more closely associated with hepatic metal/loid accumulation, canonical correlation analysis (CCA) was performed between paired multielement profiles of water and liver and between those of sediment and liver. Metal/loid concentrations in water and sediment were obtained during the same sampling campaigns and at the same sampling sites as the fish analyzed in the present study and have been previously reported by Lima et al. (2026). Only elements quantified in both the respective environmental matrix and liver were considered. Concentration data were log10-transformed and standardized prior to analysis. Because of the high dimensionality and collinearity of the multielement datasets, principal component analysis (PCA) was applied prior to CCA, ret",
+      "textSha256": "31ea9172c7d0f2c4dac74beb1c5cebe3449dcd517e731d2ef63dd361dc669c7a",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:33a68caa1ed79b2594c90d8bdc95a8121c708508a83e0a1f6bcc1f75db6c7419",
+      "text": "Trace metals are one of the most persistent contaminants in aquatic ecosystems, particularly in regions having industrial and urban activities. Unlike organic pollutants, metals do not degrade over time and accumulate in water, sediment and biota causing harmful effects even at low concentrations (Ali et al. 2019). In tropical ecosystems, environmental dynamics such as high temperatures, seasonal rainfall and hydrological fluctuations influence metal mobility and bioavailability, intensifying their impact on aquatic communities (Hauser-Davis and Wosnick 2022; Piwowarska et al. 2024).",
+      "textSha256": "33a68caa1ed79b2594c90d8bdc95a8121c708508a83e0a1f6bcc1f75db6c7419",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:351c000250c73cf9ba52e6220bddc599112a1e1202796b1a74b605c0f0579e0a",
+      "text": "Regarding oxidative damage, the absence of significant differences in TBARS and PC among sites may reflect antioxidant compensation under chronic exposure but should not be interpreted as evidence of complete protection against oxidative stress. Alternatively, these endpoints may be less responsive to spatial differences under chronic, multiple-stressor exposure, as oxidative damage biomarkers display non-linear and time-dependent responses that reflect the dynamic balance between ROS generation, antioxidant defenses, tissue turnover, and repair mechanisms rather than immediate exposure intensity (Lushchak 2011). In this context, antioxidant enzymes and thiol-based defenses (e.g., SOD, CAT, GPx, GSH and MT) may be recruited as early compensatory mechanisms to maintain redox homeostasis, thereby limiting the net accumulation of oxidative products under chronic, mixed-stressor scenarios. TBARS and PC may increase depending on stress duration and tissue kinetics, and do not necessarily track enzymatic responses in a linear way (Lushchak 2011). Therefore, the oxidative stress in these sites evidenced antioxidant modulation together with genotoxicity and histopathology, rather than only",
+      "textSha256": "351c000250c73cf9ba52e6220bddc599112a1e1202796b1a74b605c0f0579e0a",
+      "section": "Antioxidant and oxidative damage biomarkers",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:3726d0d66aa98f5614767234469adfe4be69399363f648ae33199db3c612e3f2",
+      "text": "Multivariate analyses supported these findings. PCA and LDA clearly separated Alegre from the lagoons, reinforcing the distinction among sites characterized by different contamination scenarios and metal input profiles. While PCA highlighted the overall structure of environmental variability, LDA proved to be the most suitable approach for discriminating among areas, indicating that liver bioaccumulation patterns play a key role in spatial differentiation. In Alegre, PCA indicated that trace elements are primarily associated with geogenic sources, reflecting the natural lithological control over their distribution, as widely described in environmental geochemistry (Reimann and Caritat 2005). This region is characterized by naturally metal-enriched soils derived from its geological background, which explains the baseline concentrations observed. However, this geogenic signal may be further influenced by local extraction of ornamental rocks such as granite and marble, which enhance the dispersion of mineral particulate matter (Alloway 2013). Thus, the separation observed for Alegre reflects the combined influence of natural geological enrichment and additional inputs related to rock ",
+      "textSha256": "3726d0d66aa98f5614767234469adfe4be69399363f648ae33199db3c612e3f2",
+      "section": "Integrative and multivariate analyses",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:37fffa7b2e34445f0128c811e81bfedc27bc2141aa1dcbab6ee2ef5fc4349d62",
+      "text": "endpoints while considering temporal and environmental variability in aquatic biomonitoring.",
+      "textSha256": "37fffa7b2e34445f0128c811e81bfedc27bc2141aa1dcbab6ee2ef5fc4349d62",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:3e2c6a0fa0fa8faa3761e3b6174963fadbcf72a81254ea2d3535f19fe1100cee",
+      "text": "A further biological limitation is that sex and reproductive stage were not systematically determined in the sampled fish and therefore could not be included as biological factors in the statistical analyses. Sex-related physiological differences and reproductive status may influence hepatic metabolism and biomarker responses in fish, potentially contributing to interindividual variability (Guillante et al. 2023). Therefore, their potential influence on the responses in the present study cannot be excluded. Future biomonitoring studies should incorporate sex and reproductive stage as biological covariates when evaluating hepatic responses.",
+      "textSha256": "3e2c6a0fa0fa8faa3761e3b6174963fadbcf72a81254ea2d3535f19fe1100cee",
+      "section": "Integrative and multivariate analyses",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:460192db16b0bad348a989d977d8e9925008094e777603f6cf8588f5b535b011",
+      "text": "Liver histopathology was performed on 5 random fields of 5 non-continuous sections/sample/fish. Images were captured with a video camera in a light microscope (BX51, Olympus, Denmark) and processed using the Olympus DP2-B5W software.",
+      "textSha256": "460192db16b0bad348a989d977d8e9925008094e777603f6cf8588f5b535b011",
+      "section": "Liver histopathological analysis",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:49257d9539afda24440c69d7739d3084c1cf0999d7fc7226027fe826d72b5993",
+      "text": "A central challenge in ecotoxicology is to distinguish between different sources of metal contamination affecting aquatic environments. Lagoons and rivers may simultaneously receive untreated or treated effluents, atmospheric matter deposition from industrial activities, and inputs of geogenic origin (Shi et al. 2024). Different sources may show chemical fingerprints inducing distinct physiological and morphological responses in organisms and, even at similar total metal levels, the biological consequences may vary (Carvalho et al. 2012).",
+      "textSha256": "49257d9539afda24440c69d7739d3084c1cf0999d7fc7226027fe826d72b5993",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:4981dac5e07b15d3f3a9c8c4c6338db2a5ebc6c097556b60c9031c7ca6c7d327",
+      "text": "Adult Oreochromis niloticus [n = 15 per site/year; body mass (mean ± SEM) = 139.2 ± 18.4 g; total length = 18.4 ± 2.0 cm] were collected in Alegre (20°45’33” S 41°27’13” W) Maembá Lagoon (two sampling stations: M1–20°46 07\"S 40°34’ 39\"W and M2–20°45’26\"S 40°34’19\"W) and Carapebus Lagoon (20°13’41” S 40°12’46” W). Body mass and total length collected and tabulated by sampling site and year are given in Table S2. Fish were anesthetized with benzocaine (0.01%) and euthanized by spinal transection. The liver was removed, and subsamples were taken for biochemical analysis and immediately frozen in liquid nitrogen and thereafter, stored at − 80 °C. Subsamples for metal/loid analysis were stored at − 20 °C and those for histopathological analysis were immediately fixed in 2.5% glutaraldehyde in 0.1 M phosphate buffer (pH 7.3). Fish sampling was authorized by the Brazilian environmental agency (ICMBio, License nº 77932-5), and the animal procedures were approved by the Ethics Committee for Animal Use of the Federal University of São Carlos (CEUA nº 8972160123).",
+      "textSha256": "4981dac5e07b15d3f3a9c8c4c6338db2a5ebc6c097556b60c9031c7ca6c7d327",
+      "section": "Study areas and fish sampling",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:4ed1ac01e1caa900d9df3cb7900f0cd60f1ca09f5bc51c1975bbac407e63292a",
+      "text": " oxidative biomarkers. The high DNA-SB observed in Alegre suggested genotoxic stress despite the comparatively lower overall biomarker response in fish from this site. The rare earth elements (REEs) La and Ce in the elemental profile in the liver may have some toxicological relevance. REEs can bioaccumulate in aquatic organisms and interfere with cellular homeostasis, induce alterations in antioxidant defenses and oxidative damage (Banaee et al. 2024). However, the present results do not demonstrate a direct causal relationship between hepatic La or Ce concentrations and DNA-SB; no significant correlation between these REEs and DNA-SB was detected. La and Ce may be considered potential contributors within the local metal/loid mixture rather than direct causative agents of the DNA damage. Metals may interact synergistically or antagonistically by competing for binding sites, modifying redox balance or altering detoxification mechanisms (Nalivaikienė et al. 2024; Kou et al. 2024).",
+      "textSha256": "4ed1ac01e1caa900d9df3cb7900f0cd60f1ca09f5bc51c1975bbac407e63292a",
+      "section": "Antioxidant and oxidative damage biomarkers",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:4f5a8077b33bdd2222ea8e45a55a8d15ec84c372649d26c4d00488db62edcaf1",
+      "text": "The IBR revealed stronger biomarker responses in Carapebus and Maembá sites, indicating a greater integrated biological response under the environmental conditions of these sites. This pattern is coherent with exposure to complex mixtures of contaminants or multiple sources of environmental stress (El-Agri et al. 2022; Tenji et al. 2025). The higher IBR in Carapebus compared with Maembá, despite the higher hepatic concentrations of several metals in the latter site, indicated that the magnitude of the integrated biological response was not directly proportional to metal burden alone. Carapebus is exposed to domestic sewage-derived organic loading together with metal/loid and atmospheric particulate inputs, and the combined effects of these stressors may have elicited broader biological responses (Backhaus and Faust 2012; Nys et al. 2017; Crèmazy et al. 2018). Thus, the higher IBR may reflect the integrated effects of a complex contaminant mixture rather than the toxicity of individual metals or their total concentrations. However, as organic contaminants were not quantified, synergistic or antagonistic interactions between organic pollutants and metals cannot be demonstrated from t",
+      "textSha256": "4f5a8077b33bdd2222ea8e45a55a8d15ec84c372649d26c4d00488db62edcaf1",
+      "section": "Integrative and multivariate analyses",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:53059ee0ed5af4272a2b0c8b15d8bf6068268bc4c17467be0dbcc452a205e6e3",
+      "text": "The histopathological differences in the liver of O. niloticus among sites corroborate the hypothesis that similar contaminants of different sources induce different responses depending on interactions among contaminants and organisms associated with environmental characteristics (Lima et al. 2026). The HLI of liver from O. niloticus collected in Alegre was associated with local mineralogy. Studies have demonstrated that mineral dust having trace elements, even of geogenic origin, induce hepatic alterations in fish (Puntoriero et al. 2018). Hepatic bioaccumulation of potentially toxic elements in wild fish may result in pathophysiological risks if at elevated concentrations (Ramos-Miras et al. 2019).",
+      "textSha256": "53059ee0ed5af4272a2b0c8b15d8bf6068268bc4c17467be0dbcc452a205e6e3",
+      "section": "Histopathological changes",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:576a6e020caf90d369d9ecea96ea5d96f2697f58620011556b52a9ec38bb70e5",
+      "text": "Fixed liver samples were individually dehydrated using a crescent graded ethanol series, embedded in Historesin (Leica, Germany), sectioned at 3 μm and stained with toluidine blue and basic fuchsin. Histological alterations were assessed according to scoring considering the frequency and severity of lesions (L). The lesion frequency was classified as 0 (no lesion, 0–10%), 1 (rarely, 10–25%), 2 (moderate, 25–50%), 3 (frequent, 50–75%), and 4 (highly frequent, 75–100%). The severity of lesion (importance factor – IF) was classified as I (reversible lesion, low pathological importance), II (reversible lesion after stressor removal, moderate pathological importance), and III (irreversible lesion, high pathological importance). For each alteration, a lesion index (LI) was calculated as LI = L frequency × IF. The organ histopathological lesion index (HLI) representing the overall pathological status of the liver was calculated as HLI = ∑LI.",
+      "textSha256": "576a6e020caf90d369d9ecea96ea5d96f2697f58620011556b52a9ec38bb70e5",
+      "section": "Liver histopathological analysis",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:586fb3ab43f60bc29a6b649b42fb32fa3f9f8b76a2f98157a2bcc6dd73cad811",
+      "text": "The association between environmental and hepatic metal/loid profiles does not imply an exclusive origin for individual elements. Metals such as Cu, Zn, Pb, and Cr may derive from multiple natural and anthropogenic sources, and their occurrence alone cannot unequivocally discriminate among geogenic, industrial, sewage, or other anthropogenic inputs. The source-related patterns observed among the studied aquatic systems should be understood in conjunction with the previously characterized environmental conditions and multielement profiles of each area (Lima et al. 2026), rather than as source attribution based on individual metals.",
+      "textSha256": "586fb3ab43f60bc29a6b649b42fb32fa3f9f8b76a2f98157a2bcc6dd73cad811",
+      "section": "Metal/loid concentration in the liver",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:6132efc868d135247f0c1abf7d83d337d299b15a62a52763de3b88708e3ed8c4",
+      "text": "The IBR radar plots revealed distinct biochemical biomarkers and histopathological profiles in the liver of fish from Alegre aquaculture and the lagoons (Fig. 4A). Polygon areas indicate biological responses to contamination as follow: Carapebus (1.31) > Maembá (M2) (1.15) > Maembá (M1) (0.83) > Alegre (0.33). The higher IBR in Carapebus was mainly associated with antioxidant responses, particularly CAT, GR and GSH, together with HLI. In Maembá, the IBR profile was characterized mainly by CAT at M1 and by GPx, MT and HLI at M2. Conversely, Alegre showed the lowest overall IBR, characterized primarily by GST and DNA-SB rather than broad activation of antioxidant defenses. Spearman’s correlation (rs > 0.5; p < 0.05) indicated significant relationships between metal concentration and biochemical and histopathological biomarkers in the liver of tilapia and are shown in Fig. 4B. Among them, correlations (rs > 0.50) were between GSH with V (positive) and Ba (negative); HLI with Se, Mo and W (positive) and Ce (negative) and DNA integrity with Ag (negative).",
+      "textSha256": "6132efc868d135247f0c1abf7d83d337d299b15a62a52763de3b88708e3ed8c4",
+      "section": "Integrative and multivariate analyses",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:6c5fae26d57e7378a054cc039479f12f7f018b7bd62434a22df10b4fe1422b85",
+      "text": " system, feed and other aquaculture inputs may represent additional sources of metal exposure. As these inputs were not chemically characterized in the present study, their potential contribution to hepatic metal accumulation and modulation of antioxidant responses cannot be excluded.",
+      "textSha256": "6c5fae26d57e7378a054cc039479f12f7f018b7bd62434a22df10b4fe1422b85",
+      "section": "Metal/loid concentration in the liver",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:6de23a04a87066d6ab6c12c542e95f3f5f0c729cd3cdd7144ed2e495f45de8a2",
+      "text": "aining components that collectively explained at least 90% of the total variance. The resulting component scores were subsequently used in the canonical correlation analysis. All analyses were carried out using RStudio, InfoStat, and SigmaPlot software.",
+      "textSha256": "6de23a04a87066d6ab6c12c542e95f3f5f0c729cd3cdd7144ed2e495f45de8a2",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:6f53133751f11fdc14262fb9e6fabc9c24353dc113ca73e75d74158f43658939",
+      "text": "Considering this complexity, the present study investigates hepatic biomarkers in fish inhabiting tropical aquatic systems influenced by geogenic inputs and metallurgical activities. We hypothesize that fish exposed to different contamination sources will exhibit distinct biochemical and histopathological biomarker responses. We aim to discriminate between contamination sources and contribute to the development of more refined approaches for monitoring environmental quality in aquatic systems. Although oxidative stress and histopathological biomarkers are widely applied in aquatic biomonitoring, most field studies still struggle to translate these endpoints into source-resolving diagnostic tools under real multi-stressor conditions. Nile tilapia, Oreochromis niloticus, was selected as model species due to its wide distribution in tropical freshwater environments and ecological and economic relevance (Vajargah 2021).",
+      "textSha256": "6f53133751f11fdc14262fb9e6fabc9c24353dc113ca73e75d74158f43658939",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:7237511f3ae9715d18ab11443625e5176f98c5d03bede4fdf2098e158a499e62",
+      "text": "In this context, oxidative stress and histopathological biomarkers in fish have proven to be valuable tools. Oxidative stress evidenced by endpoints such as lipid peroxidation, protein oxidation and alterations in DNA bases reflect cellular damage due to imbalance between reactive oxygen species (ROS) production and antioxidant defenses being sensitive indicators of earlier stress (El-Agri et al. 2022). Histopathological biomarkers provide complementary information by revealing structural and functional alterations at the tissue level, revealing structural damage associated with contaminant exposure (Bernet et al. 1999; Fernandes and Moron 2020).",
+      "textSha256": "7237511f3ae9715d18ab11443625e5176f98c5d03bede4fdf2098e158a499e62",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:863543b0474bc8b019ef5445ad3225b27198b34028ff413ef66e6b5d701de443",
+      "text": "From an ecological perspective, the hepatic biomarker responses of O. niloticus indicate sublethal contamination that signal adverse effects under chronic exposure (Bernet et al. 1999; El-Agri et al. 2022). However, extrapolation from individual-level biomarkers to long-term population effects requires caution, as demographic endpoints such as growth, reproduction, recruitment, and survival were not assessed in the present study. Likewise, although O. niloticus is widely consumed, the present hepatic metal concentrations cannot be directly translated into human dietary risk because edible muscle tissue was not analyzed and no human health risk assessment was performed. Metal accumulation can differ substantially among tissues, reinforcing the need for specific assessment of edible tissues when considering dietary exposure (Ramos-Miras et al. 2019) and evaluate implications for human consumption.",
+      "textSha256": "863543b0474bc8b019ef5445ad3225b27198b34028ff413ef66e6b5d701de443",
+      "section": "Integrative and multivariate analyses",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:886dad6d6d3da1d8fdb7c43932cadfb639e64700f6f5cb4add9c01aa08a8ccfd",
+      "text": "The significant interannual variation in both hepatic metal/loid concentrations and biomarker responses was attributed to regional rainfall conditions differing markedly between 2021 and 2022 (255 mm in 2021 and 52 mm in 2022; Observa VIX 2026). This interannual hydrological variability influence metal mobility and bioavailability in aquatic systems (Hauser-Davis and Wosnick 2022; Piwowarska et al. 2024). Nevertheless, as temporal variations in effluent discharge and urban inputs were not quantified, their contribution to the observed interannual differences cannot be determined and as sampling was restricted to transitional rain-dry season, the results may not represent conditions occurring during other seasons. Contrasting rainy and dry seasons alter freshwater inputs, salinity, metal mobility, and bioavailability, potentially resulting in different exposure conditions and biological responses (Hauser-Davis and Wosnick 2022; Piwowarska et al. 2024).",
+      "textSha256": "886dad6d6d3da1d8fdb7c43932cadfb639e64700f6f5cb4add9c01aa08a8ccfd",
+      "section": "Metal/loid concentration in the liver",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:8c33d3a075d7c9efb5203081a1ac886244cfed76d3c8c8d7c88c26bb1f7ddb31",
+      "text": "The concentration of metal/loids in the liver of O. niloticus reflects distinct environmental pressures and pollution sources in each site. The predominant elements Ba, Mn, Rb, La, and Ce, in Alegre aquaculture, are related to natural geogenic background and activities associated with ornamental stone extraction. Soil composition and geological processes influence the chemistry of local waters and sediments (Cunha 2018). Superimposed on the natural background, the cutting of ornamental rocks, an activity of economic relevance in the Espírito Santo state with 90% of Brazil’s marble and granite production, releases fine particles containing metal/loids in air (Cavallo and Dino 2022; Souza et al. 2021) highlighting the atmospheric pathway as a source of metal/loid transfer (Jiang et al. 2024). Deposited in aquatic systems, they can be absorbed and accumulated in aquatic biota (Carvalho et al. 2025). Therefore, Alegre was not interpreted as an uncontaminated baseline, but rather as a distinct exposure scenario in which natural geogenic enrichment co-occurs with anthropogenic inputs associated with ornamental stone extraction. Additionally, because Alegre is a semi-intensive aquaculture",
+      "textSha256": "8c33d3a075d7c9efb5203081a1ac886244cfed76d3c8c8d7c88c26bb1f7ddb31",
+      "section": "Metal/loid concentration in the liver",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:914fb562692968735f8af93802620c521d75c0ad9232f45a4626668286cba341",
+      "text": "and time-dependent way (Jiang et al. 2014). The high GR activity in the liver of fish from Carapebus suggests a demand for GSH regeneration during detoxification processes, mainly in the presence of Pb and Hg. Both metals have been linked to alterations in the glutathione-reduction system and GSH/GSSG homeostasis (Grotto et al. 2010). In general, the changes in the antioxidant defense between years reflect physiological modulation of this system to adapt to contamination levels (Lushchak 2011) and corroborate with the hypothesis that distinct contamination profiles can converge to activate similar elements of the antioxidant system in aquatic organisms. MT levels highlight the sustained metal pressure in these sites; MT is linked to the sequestration, regulation and detoxification of some metals (Viarengo et al. 1997).",
+      "textSha256": "914fb562692968735f8af93802620c521d75c0ad9232f45a4626668286cba341",
+      "section": "Antioxidant and oxidative damage biomarkers",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:9260c9daf9dcf1670bba2c470ab34d52a0929dc2859c5e19e1cd633e3f1cbcb8",
+      "text": "The correlations of HLI with the emerging elements Mo, W and Se suggest the involvement of them in tissue alterations. MoS₂ induces vacuolization, tissue disorganization, and apoptosis in zebrafish liver (Yu et al. 2018); tungsten-based nanomaterials (WS₂) promote hepatic histopathological alterations and redox imbalance (Liu et al. 2023) and although Se is in the nutritional range, it has been associated with focal necrosis, hemorrhage, interstitial edema, and oxidative stress in fish livers (Lin et al. 2024). Such responses were also reported with metal-induced hepatic alterations described in fish, including cellular degeneration and inflammatory processes associated with oxidative imbalance (Bernet et al. 1999). Lastly, the negative correlation between DNA integrity and Ag is consistent with studies reporting genotoxic effects of silver exposure in fish (Bacchetta et al. 2017).",
+      "textSha256": "9260c9daf9dcf1670bba2c470ab34d52a0929dc2859c5e19e1cd633e3f1cbcb8",
+      "section": "Integrative and multivariate analyses",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:932cd401bdb1ebae711447a90b23ebb1cd5fec6bb6fe0b0329b85616931c1039",
+      "text": "exploitation activities. In contrast, in the coastal lagoons Maembá and Carapebus, both affected by metallurgical activity, PCA did not show a clear separation between sites, suggesting a more homogeneous contamination pattern dominated by anthropogenic inputs rather than lithological control. The overlap among lagoon samples suggests that, despite differences in contamination sources, these environments may share similar oxidative stress responses linked to metal exposure. Similar patterns have been reported in multibiomarker studies, where PCA and IBR analyses revealed partial overlaps among sites exposed to contaminant mixtures (Ballesteros et al. 2017; El-Agri et al. 2022).",
+      "textSha256": "932cd401bdb1ebae711447a90b23ebb1cd5fec6bb6fe0b0329b85616931c1039",
+      "section": "Integrative and multivariate analyses",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:9c6e5d6b5a7eeb71d6653aff8949c04dbb9d8e508dd7768f74cab98c82f25622",
+      "text": "The metal/loids quantified in the liver of O. niloticus from Alegre, Maembá (M1 and M2 stations), and Carapebus, in 2021 and 2022, are shown in Table 1. Twenty-three elements were quantified in the liver from those 27 analyzed; their concentration varied among sites and years. Among the elements, Fe (483–630 µg g⁻¹) was the highest concentrations followed by Al (9 to 743 µg g⁻¹), Cu (6–283 µg g⁻¹) and Zn (40–79 µg g⁻¹). Barium, Ce, Mn, Mo, Rb, Se, Sn and Sr concentrations were lower than 50 µg g⁻¹, and As, Ba, Cd, La, Ni, W were lower than 1 µg g⁻¹. Bismuth, Nb, Y, Zr and Hg were not detected/quantified in the liver. In general, the liver of fish collected in Maembá exhibited the highest concentrations of most metal/loids compared to those of fish from Alegre aquaculture and Carapebus Lagoon. The concentrations of metal/loids in the liver of fish showed higher values in 2022 than in 2021.",
+      "textSha256": "9c6e5d6b5a7eeb71d6653aff8949c04dbb9d8e508dd7768f74cab98c82f25622",
+      "section": "Metal/loid concentration in the liver",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:9c916bae51d89d3f5d45ca583e07cf5ab3bd42a4d44ebeef8ee57974b0aac6e3",
+      "text": "The partial overlap between Maembá and Carapebus in the PCA suggested a convergence of hepatic responses to different, but partially comparable multi-contaminant exposure scenarios. Although industrial effluents predominate in Maembá and domestic sewage is an important pressure in Carapebus, both systems are also influenced by atmospheric particulate inputs and exposure to metals such as Cu, Zn, Pb, and Cr. These distinct anthropogenic pressures may activate common detoxification pathway and tissue-level response resulting in partial convergence in the multivariate space. Nevertheless, the discrimination achieved by the LDA indicates that the integrated metal and biomarker profiles retained site-specific information.",
+      "textSha256": "9c916bae51d89d3f5d45ca583e07cf5ab3bd42a4d44ebeef8ee57974b0aac6e3",
+      "section": "Integrative and multivariate analyses",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:9e79acc953675c1977fe8b8d400778a617c782b32a118d8f0ddea8a6773ca1bc",
+      "text": "Liver samples were individually lyophilized until they reached a constant mass, powdered using a mortar cleaned with HNO₃, and digested following Chappaz et al. (2012): 0.1 g liver was digested with sub-boiling grade 3 mL HNO₃ (67.3%), 0.75 mL HCl (37.3%), and 0.25 mL H₂O₂ (30%). Samples were heated at 60 °C under atmospheric pressure for 30 min, followed by 24 h, at 100 °C. Thereafter, the samples were filtered through 0.45 μm nitrocellulose membranes (HAWG04756, Millipore) and stored at 4 °C, until analysis.",
+      "textSha256": "9e79acc953675c1977fe8b8d400778a617c782b32a118d8f0ddea8a6773ca1bc",
+      "section": "Liver metal/loid analysis",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:9f5bfe5a8e15b6b826357a24fcbcd7c80c9133e56a9ba5dbaab904afb54d025a",
+      "text": "In Maembá, the highest diversity and concentrations of metal/loids, particularly Fe, Al, Cu, Zn, Ni, Cr, Cd and Pb, was consistent with the overlapping influence of treated industrial effluents and atmospheric particle deposition. Industrial effluents, even after treatment, may retain bioavailable metals and the atmospheric deposition is widely recognized as an important pathway for metal/loid contamination into aquatic ecosystems (Sanz et al. 2021). In the Carapebus Lagoon, the metal profile was consistent with the combined influence of domestic sewage inputs and the atmospheric particulate matter from urban and industrial activities. The most frequent elements (Zn, Cu, Pb, and Cr) are associated with sewage effluents and particles originating from combustion and industrial processes (Beraldi et al. 2019; Agoro et al. 2020; McKenzie et al. 2024). The presence of Pb and Zn at considerable concentrations aligns with urban discharges in heavily anthropized environments (Agoro et al. 2020; McKenzie et al. 2024). These factors suggest that local sewage pressures and regional atmospheric inputs may act synergistically to increase metal/loid availability to aquatic biota and the liver, a",
+      "textSha256": "9f5bfe5a8e15b6b826357a24fcbcd7c80c9133e56a9ba5dbaab904afb54d025a",
+      "section": "Metal/loid concentration in the liver",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:a045d983236aa0504efbf0d8c588b2f0a0f2d762aee6d840bed32bc231c5facc",
+      "text": "Although the multivariate analyses discriminated against the different exposure scenarios among the studied site, they do not indicate which environmental compartment is more closely associated with the hepatic metal/loid profile. Canonical correlation analysis performed considering paired multielement profiles of water–liver and sediment–liver showed strong canonical correlations for both environmental compartments, with higher canonical correlation for water–liver (Rc = 0.923) than for sediment–liver (Rc = 0.871).",
+      "textSha256": "a045d983236aa0504efbf0d8c588b2f0a0f2d762aee6d840bed32bc231c5facc",
+      "section": "Integrative and multivariate analyses",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:a2aba2690ae4915811f0a311959cfdd2f5504511f181299921ac6663efb4dfd3",
+      "text": "An additional limitation is the environmental heterogeneity among the aquatic systems evaluated. Differences in physicochemical conditions, such as pH, conductivity, salinity, temperature, dissolved oxygen, and other water-quality characteristics influence metal bioavailability and biological responses (Hauser-Davis and Wosnick 2022; Piwowarska et al. 2024). Therefore, although the integrated analyses revealed site-specific associations between metal/loid profiles and biomarkers, these relationships cannot be attributed exclusively to differences in contamination sources. These biological responses should be interpreted within the broader environmental context of each aquatic system.",
+      "textSha256": "a2aba2690ae4915811f0a311959cfdd2f5504511f181299921ac6663efb4dfd3",
+      "section": "Integrative and multivariate analyses",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:a9253209ec730a7ed9e3695ab6ddd5966df5412beb919731c3e6f552c0b2a605",
+      "text": "Below is the link to the electronic supplementary material.",
+      "textSha256": "a9253209ec730a7ed9e3695ab6ddd5966df5412beb919731c3e6f552c0b2a605",
+      "section": "Supplementary information",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:aa068979c305d4717e486859e9953a03c9b03edda930736aa817fb7e20b888e2",
+      "text": "Liver samples were homogenized using an ultrasonic homogenizer (Eco-Sonics QR500, Brazil), centrifuged at 10,000×g (10 min, 4 °C), and the supernatant was used for protein and enzyme assays. The buffers used for liver tissue homogenization were according to biomarker to be analyzed: 0.1 M phosphate buffer (pH 7.6) for SOD, CAT, GPx, glutathione reductase (GR) and glutathione-S-transferase (GST); 0.1 M Tris-HCl (pH 7.5) for glutathione (GSH); 20 mM Tris-HCl in 0.5 mM sucrose and β-mercaptoethanol for MT; thiobarbituric acid reactive substances (TBARS); 50 mM phosphate buffer + 1 mM EDTA (pH 7.4) for protein carbonyls (PC) and 100 mM phosphate buffer (pH 7.6) for DNA strand break (DNA-SB). Biochemical analyses were conducted in a microplate reader (SpectraMax M5 Multi-Mode, Molecular Devices, USA), except SOD and GPx analyses, which were measured in the spectrophotometer mode of SpectraMax M5 Multi-Mode due to the requirements of their respective assays.",
+      "textSha256": "aa068979c305d4717e486859e9953a03c9b03edda930736aa817fb7e20b888e2",
+      "section": "Liver biochemical analysis",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:afc278ce569b3a39ee6f25c368f59be6883ceebac52c529cb2d263e978d59faf",
+      "text": "Overall, the integrative and multivariate analyses identified site-associated patterns in metal/loid accumulation and biomarker responses, while also revealing partial convergence among systems subjected to different anthropogenic pressures. These findings support the use of multi-biomarker approaches for assessing environmental contamination in aquatic systems, while emphasizing that temporal, environmental, and biological variability should be considered when interpreting field-based responses.",
+      "textSha256": "afc278ce569b3a39ee6f25c368f59be6883ceebac52c529cb2d263e978d59faf",
+      "section": "Integrative and multivariate analyses",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:b053f8c72d6db66b133b9aa2297f528f106bfdcff810d8c24ecfdaa9d9ef4bc5",
+      "text": "he present data. Environmental physicochemical conditions may also have contributed to site-specific biomarker profiles. Physicochemical variables measured during the same sampling campaigns showed distinct environmental conditions among the studied systems (Lima et al. 2026). Carapebus, which exhibited the highest IBR, was characterized by markedly higher conductivity and salinity than Alegre and Maembá, whereas Maembá, particularly M2, showed higher pH values. Dissolved oxygen also varied among sites and between years, while temperature varied within a relatively narrow range among sites. These differences may modulate metal speciation, mobility and bioavailability and, consequently, influence the biological responses elicited by metal/loid exposure. Thus, the biomarker alterations and resulting IBR profiles likely reflect the combined influence of metal/loid exposure and site-specific physicochemical conditions rather than metal concentrations alone. Spearman’s rank correlations added mechanistic insights by highlighting multiple associations between metals and biomarkers. The GSH relationships are consistent with the role of this molecule in redox balance under metal exposure. ",
+      "textSha256": "b053f8c72d6db66b133b9aa2297f528f106bfdcff810d8c24ecfdaa9d9ef4bc5",
+      "section": "Integrative and multivariate analyses",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:b21ed21bda2991d0eb8142ed99ac382c76d7aca494c10b7d6960e4be08cab704",
+      "text": "The liver is particularly suitable for these assessments because of its role in xenobiotic metabolism, detoxification, and metal storage, which make it highly responsive to chemical disturbances (Gabriel et al. 2020; Popovic et al. 2023). Antioxidants, enzymes such as superoxide dismutase (SOD), catalase (CAT), and glutathione peroxidase (GPx) represent the primary enzymatic defense system against oxidative radicals (Lushchak 2011). Antioxidants together with metallothionein (MT), a metal-binding protein, have important roles in metal homeostasis and detoxification (Viarengo et al. 1997). Hepatic lesions are evidence of impaired organ function and represent later-stages of biochemical stress (Popović et al. 2023). The integration of biochemical and histological approaches offers a more comprehensive perspective, linking early molecular disturbances with functional impairment at the tissue level (El-Agri et al. 2022; Freitas et al. 2024).",
+      "textSha256": "b21ed21bda2991d0eb8142ed99ac382c76d7aca494c10b7d6960e4be08cab704",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:b47abc643e0615702b9934f87d2ecd5d3a19dea550fddef909b9aa4461b87d61",
+      "text": "Metal/loid concentrations were quantified using Inductively Coupled Plasma Quadrupole Mass Spectrometry (ICP-Q-MS, Agilent 7500cx, USA) equipped with an ASX-100 autosampler (CETAC Technologies, NE, USA). Samples (1 mL digested solution) were diluted in 9 mL ultrapure acidified water (2% HNO₃). A total of 27 elements were analyzed: aluminum (Al), titanium (Ti), vanadium (V), chromium (Cr), Mn, Fe, nickel (Ni), Cu, Zn, arsenic (As), selenium (Se), rubidium (Rb), strontium (Sr), yttrium (Y), zirconium (Zr), niobium, molybdenum (Mo), silver (Ag), Cd, tin (Sn), barium (Ba), lanthanum (La), cerium (Ce), tungsten (W), Hg (mercury), Pb (lead) and bismuth (Bi). All measurements were conducted in triplicate according to USEPA Method 200.8 (USEPA 1994). Quality assurance and control were performed using certified reference material (CRM) specific to fish (MR-Agro E3002a) with recovery values of 94.6 ± 9.4%.",
+      "textSha256": "b47abc643e0615702b9934f87d2ecd5d3a19dea550fddef909b9aa4461b87d61",
+      "section": "Liver metal/loid analysis",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:b65edfca770bacb628ffdc5d24173d6a45b5953cef89adb036e5cfe624e29340",
+      "text": " key organ for metal/loid storage and detoxification, often accumulates higher levels than other fish tissues (Huang et al. 2022).",
+      "textSha256": "b65edfca770bacb628ffdc5d24173d6a45b5953cef89adb036e5cfe624e29340",
+      "section": "Metal/loid concentration in the liver",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:be2546bfcb2b395fcc613988bde6e7ffbfb863866deea13f83ef7137f0f340f2",
+      "text": "All data were evaluated for normality (Shapiro–Wilk test) and homogeneity of variances (Levene test). Parametric datasets were analyzed using two-way ANOVA, followed by Tukey’s post hoc test (p = 0.05) and nonparametric datasets were analyzed applying the Kruskal-Wallis test and Dunn’s post hoc test (p = 0.05). Body mass and total length were compared among sampling sites separately for each sampling year using the Kruskal-Wallis test followed by Dunn’s post hoc test with Holm correction for multiple comparisons (p < 0.05). The Integrated Biomarker Response (IBR) was calculated to joint biological responses and the relationships between metal concentrations and biomarkers in liver were assessed using Spearman’s rank correlation analysis; only significant relationships (p < 0.05) were considered. The Principal Component Analysis (PCA) was applied to describe patterns of variation among sites and to assess the clustering of samples based on metal profiles and biomarkers and the Linear Discriminant Analysis (LDA) was applied to highlight separation patterns among sites. Only biomarkers that showed significant differences among groups were included in the integrated analyses (IBR, PCA ",
+      "textSha256": "be2546bfcb2b395fcc613988bde6e7ffbfb863866deea13f83ef7137f0f340f2",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:cbb2dc64ca256d3e8c143da7cbf89da0e2a59404a9d0cf86f946dd8e946fee68",
+      "text": "Contamination in natural environments is rarely related to a single compound. Different metals often co-occur and interact with each other or other pollutants, generating combined effects that are not predictable from studies of isolated elements (Backhaus and Faust 2012; Nys et al. 2017). These interactions may potentiate or attenuate toxicity, in which two sites with comparable total pollutant concentrations produce different biological outcomes depending on their chemical composition (Crèmazy et al. 2018). Such complexity highlights the importance of studying biological responses in resident organisms, which integrate the effects of multiple stressors and provide ecological evidence of contamination (Backhaus and Faust 2012; Nys et al. 2017).",
+      "textSha256": "cbb2dc64ca256d3e8c143da7cbf89da0e2a59404a9d0cf86f946dd8e946fee68",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:d0f950ae4cd54fa51c27c1449bb5294b93fa7acf7ff6b04231d5c90bca527d60",
+      "text": "The liver antioxidant defense system over the two-year study showed that its activity depends on environment conditions and the specific contaminants present in each site. The GST activity and GSH depletion in fish from Alegre indicate an adjustment of detoxification mechanism involved in conjugation of toxic reactive metabolites generated by different metals. Trace metals are known to induce GST activity as part of the antioxidant and detoxification response in fish (Atli and Canli 2010). CAT activity in Maembá M1 and SOD and GPx in Maembá M2 suggest activation of the antioxidant defense system in response to the concentrations of Fe, Cu, Ni, and Cr. These redox-active transition metals promote ROS generation via Fenton and Haber–Weiss reactions (Stohs and Bagchi 1995). This profile reinforces findings reporting the induction of SOD, CAT, and GPx in fish as an early response to metal-induced oxidative stress (Atli and Canli 2010; Kanak et al. 2014). For Cu, in particular, there is consistent evidence of CAT and GPx stimulation and upregulation of gene transcription following acute aquatic exposure, while chronic exposures often modulate the antioxidant balance in a concentration- ",
+      "textSha256": "d0f950ae4cd54fa51c27c1449bb5294b93fa7acf7ff6b04231d5c90bca527d60",
+      "section": "Antioxidant and oxidative damage biomarkers",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:d289153d263f21dc6e52f322f7994eb37e49ab73db99f0c339d62477ede4244c",
+      "text": "In general, the liver was not a homogenous tissue; normal parenchyma is interlaced with regions exhibiting hepatocyte alterations, inclusions and lipid drops. Loss of architectural cord-like, cytoplasmic vacuolization, sinusoidal dilatation/congestion, and necrosis have been reported in fish exposed to metal/loid contaminated habitats (van Dyk et al. 2007; Marchand et al. 2009). Among them, cellular and nuclear hypertrophy have been associated with increased metabolic activity which may involve defense and repair processes while cytoplasmic vacuolization, degeneration and necrosis may indicate lesions associated with oxidative stress or direct action of metal/loids on the cells which may affect liver function (Hall et al. 2012).",
+      "textSha256": "d289153d263f21dc6e52f322f7994eb37e49ab73db99f0c339d62477ede4244c",
+      "section": "Histopathological changes",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:d52f58c21ac66735eae3f7247e1d0da9a756b54f88150dbbbddf56e81010e822",
+      "text": "The higher HLI in the liver of fish from Maembá (M1 and M2) in both years, 2021 and 2022, were consistent with the impact of industrial effluents inputs and metal-rich atmospheric particulate deposition. Carapebus had lower liver lesions than fish from Maembá, but they were characterized by sinusoid dilatation and focal necrosis which aligns with the contribution of domestic effluents, a complex mixture of organic matter and contaminants including metal/loids and, urban and industrial activity by inducing ROS and hepatocellular damage in fish (Popović et al. 2023; Javed et al. 2017).",
+      "textSha256": "d52f58c21ac66735eae3f7247e1d0da9a756b54f88150dbbbddf56e81010e822",
+      "section": "Histopathological changes",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:e3ad4ffb54bd17a854fc794818b70b6258a685c7f9ef4c0217972d4fcd3107b6",
+      "text": "Although metal/loid concentrations and several biochemical biomarkers varied between 2021 and 2022, HLI remained relatively stable within each site across the two sampling years. This apparent decoupling may reflect differences in the temporal dynamics of these endpoints. Biochemical biomarkers can respond relatively rapidly to changes in exposure and physiological status, whereas histopathological alterations may integrate longer-term or cumulative tissue responses and may persist beyond short-term fluctuations in contaminant availability. Therefore, the absence of significant interannual variation in HLI does not necessarily imply the absence of temporal changes in exposure but rather suggests that biochemical and histological endpoints may respond at different biological and temporal scales (Bernet et al. 1999; El-Agri et al. 2022; Popović et al. 2023).",
+      "textSha256": "e3ad4ffb54bd17a854fc794818b70b6258a685c7f9ef4c0217972d4fcd3107b6",
+      "section": "Histopathological changes",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:eb838fd3a0778815342e8e7b9eb964028e5cbebced1494e6a05e17c634221109",
+      "text": "Experimental studies indicate that V interferes in the cellular redox status (GSH-GSSG) and promotes oxidative stress in fish (Meina et al. 2020). The positive correlations between V and GSH reflect an adjustment of antioxidant response, in which increased ROS production stimulates GSH synthesis as a compensatory mechanism (Lushchak 2011). In contrast, the negative correlation between Ba and GSH suggests a possible depletion of glutathione reserves, likely associated with their consumption during detoxification processes and oxidative stress conditions, as reported for metal-exposed fish (Monteiro et al. 2005).",
+      "textSha256": "eb838fd3a0778815342e8e7b9eb964028e5cbebced1494e6a05e17c634221109",
+      "section": "Integrative and multivariate analyses",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:ebbcad04ee53a7982a558d1eb16ba7e22e34a96e1ce0dd2863fe5179df555fad",
+      "text": "This study was conducted in three aquatic systems located in the state of Espírito Santo, southeastern Brazil (Fig. 1). The sampling took place in March 2021 and 2022, in the municipalities of Vitória, Anchieta, and Alegre, which were selected due to their distinct contamination scenarios and documented sources of metal input (IEMA 2021; Cunha 2018). March was selected because it marks the end of summer and the transition from the rainfall to dry season, allowing the assessment of environmental conditions associated with changes in freshwater inputs, hydrological conditions, and, in coastal systems, salinity. Alegre is a semi-intensive aquaculture system within a geologically enriched zone with natural metal inputs derived from local lithology and influenced by atmospheric particulate matter from nearby stone-processing extraction. Maembá Lagoon receives industrial treated effluents from iron transport, via pipeline, and iron pelletizing processes from holding reservoirs and is exposed to atmospheric particulates associated with iron pelletizing activity. Carapebus Lagoon is primarily affected by treated and untreated domestic sewage and receives input from airborne particulate mat",
+      "textSha256": "ebbcad04ee53a7982a558d1eb16ba7e22e34a96e1ce0dd2863fe5179df555fad",
+      "section": "Study areas and fish sampling",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:f8af047f2759e4d54aedcff891a000f30e7f8a4fb2796b04952e6221f0fa9730",
+      "text": "The antioxidants enzymatic (SOD, CAT, GPx and GR) and non-enzymatic (GSH and MT), enzyme of biotransformation (GST) and biomarkers of oxidative stress (LPO, PC and DNA-SB) varied in the liver of O. niloticus exhibiting significant differences among sites and years (Table 2). In 2021, the liver of fish from Alegre showed higher GST activity and lower GSH content; those from Maembá (M1) showed higher CAT and lower GST activity while those from Maembá (M2) presented higher GPx activity and MT levels. In Carapebus, the activity of CAT was higher as well as the GSH level in liver of O. niloticus while exhibiting lower SOD, CAT and GPx activities. In 2022, the differences of the antioxidant system among the liver of fish from the lagoons decreased, and only those from Carapebus showed higher CAT activities. Regarding oxidative damage, no significant differences of TBARS and PC contents were found among sites in either sampling year. However, DNA-SB was higher in fish from Alegre compared to the other lagoons.",
+      "textSha256": "f8af047f2759e4d54aedcff891a000f30e7f8a4fb2796b04952e6221f0fa9730",
+      "section": "Biochemical biomarkers in the liver",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:ff3631675313b4c8c4b554066792779392a26f749e3e03b8af38c9ed7b4c7c55",
+      "text": "The CCA further demonstrated a close relationship between environmental compartments (water and sediment) and hepatic metal/loid profiles. The metal/loid profile accumulated in the liver reflects stronger association with water than sediment, although sediment has high potential relevance as Nile tilapia forage this compartment for feeding. However, hepatic metal/loid concentrations should not be interpreted as a direct measure of metal/loid bioavailability at the sampling time as integrated exposure and accumulation over time may occur. Canonical associations support a relationship between environmental exposure and hepatic accumulation, but a contribution from previous exposure cannot be excluded.",
+      "textSha256": "ff3631675313b4c8c4b554066792779392a26f749e3e03b8af38c9ed7b4c7c55",
+      "section": "Metal/loid concentration in the liver",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s10646-026-03196-4:ffe01d029676b3ccfec6ba3483e2e2039788d6447163b0d8bc0212788b4201c1",
+      "text": "e liver of fish from Maembá M2. Most frequent alterations in the liver of fish were classified as FI 1 in all sites (Table S1). The HLI varied among sites indicating higher overall lesion in Maembá 1 and 2, followed by Carapebus. HLI did not change significantly in fish from each site in both consecutive years (Fig. 3).",
+      "textSha256": "ffe01d029676b3ccfec6ba3483e2e2039788d6447163b0d8bc0212788b4201c1",
+      "section": "Histopathology in the liver",
+      "source": {
+        "pmcid": "PMC13823823",
+        "doi": "10.1007/s10646-026-03196-4",
+        "url": "https://doi.org/10.1007/s10646-026-03196-4",
+        "title": "Tracing geogenic, industrial and sewage metals in lagoons using hepatic biomarker responses in Nile tilapia, Oreochromis niloticus",
+        "authors": [
+          "Maira R Lima",
+          "Iara C. Souza",
+          "Anieli C. Maraschi",
+          "Julieta Griboff",
+          "Magdalena V. Monferrán",
+          "Daniel A. Wunderlin",
+          "Silvia T. Matsumoto",
+          "Marisa N. Fernandes"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "9c8f7767dc6a1bae11426267006f2106fb81aba89cc7a5d11aa2fa34323178ff",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823823&retmode=xml",
+        "retrievalSha256": "3685a2cce2756f0c0c000614c544475fac48f6013e828b9a961183609555b1df"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

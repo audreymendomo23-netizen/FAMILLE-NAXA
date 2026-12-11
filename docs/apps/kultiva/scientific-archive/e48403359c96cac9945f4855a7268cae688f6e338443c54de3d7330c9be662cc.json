@@ -1,0 +1,1319 @@
+{
+  "source": {
+    "pmcid": "PMC13848716",
+    "doi": "10.1002/ece3.74830",
+    "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+    "authors": [
+      "Li Wang",
+      "Fangyuan Xiong",
+      "Miao Li",
+      "Zechen E",
+      "Yueyue Lin",
+      "Zhi Zhang",
+      "Feipeng Wang"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+    "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+    "reportSha256": "51ab7008166c3f65467676b8f88532afa5a8055defa864b79cfc9035433eca6d",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.1002/ece3.74830:008c0b162228ecea4f1a91d7750ace049cc08eccf6f170faa33a964f8bf7d6f3",
+      "text": "er network size, higher modularity, and longer average path length in natural waters suggest a more compartmentalized association pattern with stronger niche separation and weaker overall compactness. Similar patterns have been reported in freshwater lakes and river networks, where hydrological structure, seasonal turnover, and environmental heterogeneity shape bacterioplankton associations and promote network differentiation (Widder et al. 2014; Eiler et al. 2012; Kara et al. 2013; Zhou et al. 2021). By contrast, the higher average degree and clustering coefficient in aquaculture waters indicate denser local connectivity and tighter neighborhood structure, which is consistent with a more homogeneous and repeatedly disturbed habitat in which frequent mixing may increase encounter frequency among taxa while reducing ecological partitioning. This interpretation is also compatible with recent evidence that hydrodynamic forcing and trophic change can reshape bacterioplankton network complexity and stability in lake ecosystems (Zhang et al. 2021; Shen et al. 2024).",
+      "textSha256": "008c0b162228ecea4f1a91d7750ace049cc08eccf6f170faa33a964f8bf7d6f3",
+      "section": "Bacterial Co‐Occurrence Networks in Aquaculture and Natural Water Bodies",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:037aba14019b0c8492f778012b1a9acbed9e433e230e681b2babdd03629bbca3",
+      "text": "In natural waters, stochastic processes also contributed substantially to bacterial community assembly, although their relative importance appeared to be more context dependent than in aquaculture water (Figure 3). Similar patterns have been reported in the Han River and Lake Weishan, where spatial factors explained more variation than measured environmental variables at seasonal scales, or where bacterioplankton assembly remained primarily stochastic despite significant associations with temperature, dissolved oxygen, and conductivity (Sun et al. 2021; Wang et al. 2025). The lower migration rate observed here for natural water suggests weaker dispersal connectivity than in aquaculture water, which is consistent with the greater habitat heterogeneity, longer effective dispersal distances, and stronger hydrological compartmentalization that characterize natural aquatic systems. This interpretation is further supported by evidence from floodplain river systems showing that environmental heterogeneity is a major regulator of bacterioplankton metacommunity assembly (Huber et al. 2020). By contrast, deterministic processes tend to become more important when environmental filtering inten",
+      "textSha256": "037aba14019b0c8492f778012b1a9acbed9e433e230e681b2babdd03629bbca3",
+      "section": "Bacterial Assembly Mechanisms in Aquaculture and Natural Water Bodies",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:058e4caed2bab5788ac4235db0b2ec77292a4248206954f8fe70ac8112c660a5",
+      "text": "In addition, the present study revealed a higher relative abundance of putatively pathogenic bacterial taxa in aquaculture waters. However, this result should be interpreted with caution, as taxonomic assignments based on 16S rRNA gene sequencing may have limited resolution at the species and strain levels, and pathogenicity can vary considerably among closely related members of the same taxonomic group (Hassler et al. 2022). Taken together, these dominant bacterial groups likely supported organic matter turnover, methane oxidation, nutrient regeneration, and pollutant transformation in both aquatic habitats, while the pronounced divergence in diversity and community composition between natural and aquaculture waters indicates strong habitat‐specific structuring of bacterial community function.",
+      "textSha256": "058e4caed2bab5788ac4235db0b2ec77292a4248206954f8fe70ac8112c660a5",
+      "section": "Alpha and Beta Diversity of Bacterial Communities in Aquaculture and Natural Water Bodies",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:26cded41ae25ce78b811b17a482a75c34c2cf1eb1512ba542ce51dff6ac35a64",
+      "text": " Notably, Gammaproteobacteria, Alphaproteobacteria, and Bacteroidia were among the most OTU rich classes in both habitat types, suggesting a broadly shared taxonomic backbone of bacterial diversity. However, the consistently higher OTU richness observed in natural waters indicates that these environments supported a broader bacterial species pool than aquaculture systems.",
+      "textSha256": "26cded41ae25ce78b811b17a482a75c34c2cf1eb1512ba542ce51dff6ac35a64",
+      "section": "Comparative Analysis of Bacterial Diversity in Aquaculture and Natural Aquatic Environments",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:2d1f14dfd04b63193201fba4745f97b5ea083ad5b20a50b5eecd355637744fbc",
+      "text": "The results of the NCM indicated that stochastic processes were the primary drivers of bacterial community assembly in both aquaculture and natural waters (Figure 3). In aquaculture waters, the neutral model explained 86.11% of the variation in OTU occurrence frequency, with an estimated migration rate of 0.3995 (Figure 3A). In natural waters, the model also showed a strong fit, accounting for 79.70% of the variation, although the estimated migration rate was lower at 0.1889 (Figure 3B). These results indicate that bacterial community assembly in both habitat types was governed predominantly by stochastic processes, while the stronger model fit and higher migration rate observed in aquaculture waters suggest a greater influence of neutral dynamics in managed systems. The distribution of OTUs relative to model expectations further supported this pattern. Most OTUs in both habitats fell within the 95% confidence interval of the neutral model prediction, indicating that their occurrence frequencies were largely consistent with neutral expectations. In aquaculture waters, 4.42% of OTUs occurred more frequently than predicted and 2.49% occurred less frequently than predicted. In natural",
+      "textSha256": "2d1f14dfd04b63193201fba4745f97b5ea083ad5b20a50b5eecd355637744fbc",
+      "section": "Community Assembly Mechanisms",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:31e87cc4a4c849e4a8d36cd6e077373d7bf16099ef60136fc6f8ee9a4fb25ff9",
+      "text": "Bacterial communities in both habitats were dominated by positive correlations. In microbial association networks, positive links may reflect shared environmental preferences, metabolic complementarity, or facilitative associations, whereas negative links are more often associated with competition, predation, or contrasting niche preferences (Faust and Raes 2012; Chow et al. 2014). A predominance of positive associations has likewise been observed in several freshwater bacterioplankton networks, suggesting that shared habitat preferences and potential cooperative processes are common features of aquatic microbial assemblages (Eiler et al. 2012; Peter et al. 2018). Keystone taxa are widely considered to have disproportionate importance for community organization and ecosystem functioning (Banerjee et al. 2018). In our study, natural waters harbored substantially more keystone taxa (n = 42) than aquaculture waters (n = 12) (Figure 5). In natural waters, these taxa were mainly affiliated with Gammaproteobacteria, Alphaproteobacteria, and Bacteroidia, whereas in aquaculture waters they were mainly assigned to Bacteroidia and Alphaproteobacteria. Although co‐occurrence networks do not d",
+      "textSha256": "31e87cc4a4c849e4a8d36cd6e077373d7bf16099ef60136fc6f8ee9a4fb25ff9",
+      "section": "Bacterial Co‐Occurrence Networks in Aquaculture and Natural Water Bodies",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:46523190613766cba48d6775bced7e3370be1e28810b2f7bad45deb4383d9ca5",
+      "text": "e genes, suggesting that aquaculture related microbial shifts may also increase health related risks (Foysal et al. 2024). By contrast, natural freshwater systems are more strongly shaped by hydrological dynamics and environmental filtering. In the Maozhou River and the Qingliu River, bacterial communities were dominated by Proteobacteria, Actinobacteria, and Bacteroidetes, while community turnover and predicted ecological functions were closely associated with pH, dissolved oxygen, nutrients, heavy metals, and sewage inputs (Ouyang et al. 2020; Zhang et al. 2020). Together, these studies show that integrated analyses of bacterial composition and ecological function provide a robust basis for distinguishing aquaculture waters from natural freshwater systems.",
+      "textSha256": "46523190613766cba48d6775bced7e3370be1e28810b2f7bad45deb4383d9ca5",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:577d1431f7c10dd58e3d2685395b4ff5e4c8c1ec9f39c9782780e38938889b6c",
+      "text": "To characterize potential ecological associations among bacterial taxa, association networks were constructed separately for aquaculture and natural waters. Clear differences in network topology were observed between the two habitat types (Figure 4; Table 1). In aquaculture waters, the bacterial network comprised 389 nodes and 2710 edges, with a modularity of 0.445, an average clustering coefficient of 0.465, an average path length of 3.323, and an average degree of 13.933. Positive associations predominated, accounting for 65.17% of all links, whereas negative associations accounted for 34.83%. Based on Zi and Pi topological role classification, 12 potential keystone taxa were identified, including 5 connectors and 7 module hubs (Figure 5). In natural waters, the bacterial network contained 663 nodes and 4101 edges and exhibited a higher modularity value of 0.487. The average clustering coefficient, average path length, and average degree were 0.345, 3.900, and 12.371, respectively. Positive associations also dominated this network, accounting for 69.51% of all links. Topological role analysis further revealed a substantially larger set of potential keystone taxa in natural waters",
+      "textSha256": "577d1431f7c10dd58e3d2685395b4ff5e4c8c1ec9f39c9782780e38938889b6c",
+      "section": "Co‐Occurrence Networks of Bacterial Communities",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:5e09139bb33b8241f1b9041e25bf02575fc6b21a7c66723dec1638361ca0b2cd",
+      "text": "During field sampling, water samples from natural habitats were collected at a depth of 0.5 m using a 5 L acrylic water sampler, which was rinsed three times with in situ river water before sampling to minimize potential contamination. Water samples from aquaculture ponds were collected in the same manner from the middle water layer at a depth of 0.6 m, with the sampler likewise rinsed three times with pond water prior to collection. Each water sample was first passed through a 20 μm bolting cloth to remove large particles and debris, and the filtrate was subsequently filtered through 0.2 μm pore size polycarbonate membranes (142 mm diameter, Millipore, USA) using a peristaltic pump. It should be noted that this pre‐filtration step facilitated subsequent membrane filtration and DNA extraction but also excluded bacteria associated with particles and biological material larger than 20 μm. The membranes were then immediately stored at −80°C until further analysis.",
+      "textSha256": "5e09139bb33b8241f1b9041e25bf02575fc6b21a7c66723dec1638361ca0b2cd",
+      "section": "Collection of Bacterial Community Samples From Aquaculture and Natural Aquatic Environments",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:61f3e87571b6912e30ce623f69785196dd905b3a533cc8c7a4e685317de53ad1",
+      "text": "emonstrate direct biotic interactions, the larger number of keystone taxa in natural waters suggests that network organization involved a broader set of highly connected or module bridging taxa. This pattern indicates a more complex network structure in natural waters and is broadly consistent with observations from Lake Donghu, where networks with greater complexity and more keystone taxa were associated with higher stability (Liu et al. 2022). However, given the static nature of the present network analysis, these topological patterns should not be interpreted as direct evidence of ecological stability, resistance, or resilience. Overall, the results indicate that bacterial communities in natural waters exhibited a more complex and differentiated network organization than those in aquaculture waters.",
+      "textSha256": "61f3e87571b6912e30ce623f69785196dd905b3a533cc8c7a4e685317de53ad1",
+      "section": "Bacterial Co‐Occurrence Networks in Aquaculture and Natural Water Bodies",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:647f3710920d15fcee8e3f7560d6f17fa07aab75fa3bf9697ce5cd6d65f12f44",
+      "text": ", including 25 connectors, 16 module hubs, and 1 network hub. These results suggest that a broader range of taxa contributed to maintaining network organization in natural waters than in aquaculture waters.",
+      "textSha256": "647f3710920d15fcee8e3f7560d6f17fa07aab75fa3bf9697ce5cd6d65f12f44",
+      "section": "Co‐Occurrence Networks of Bacterial Communities",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:739e3184902113a511b7019c651658cb49b7c91cd6b5fc4f98feb3750c0d4ae8",
+      "text": " waters, the corresponding proportions were 4.36% and 2.30%, respectively. Taxa that deviated from the model prediction may have been shaped by additional ecological processes, including environmental selection or dispersal limitation. Nevertheless, the overall strong fit of the neutral model demonstrates that stochasticity played a central role in structuring bacterial communities across both aquatic environments.",
+      "textSha256": "739e3184902113a511b7019c651658cb49b7c91cd6b5fc4f98feb3750c0d4ae8",
+      "section": "Community Assembly Mechanisms",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:77e481f761b79d2992e618382271ec19f261717f17faf64dd81473e4c284ffb5",
+      "text": "The natural water samples in this study were collected from the Qianjiang River and the Nanmu River in Guiping City, Guangxi, China, where Ptychidio jordani and Acrossocheilus longipinnis occur naturally. The aquaculture water samples were collected from indoor culture ponds at the Engineering Research Center of Hongshui River Rare Fish Conservation in Guigang, Guangxi, China, where the same fish species are maintained in a conservation‐oriented culture system for captive rearing and artificial propagation. These sites were selected to provide a biologically relevant comparison between the natural habitats of the focal fish species and the managed aquatic environment in which they are maintained under captive conditions. The use of the same focal fish species in both settings also helps reduce variation associated with differences in fish identity, allowing the comparison to focus more directly on differences in microbial communities associated with natural and managed aquatic environments. Based on Illumina high‐throughput sequencing and bioinformatic analyses, this study aimed to: (1) characterize bacterial diversity and dominant taxa in natural and aquaculture waters in Guangxi;",
+      "textSha256": "77e481f761b79d2992e618382271ec19f261717f17faf64dd81473e4c284ffb5",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:7a4a6ebfee67dca35dce1e8710b4f717be713889b9b85a4fbda36bd42ad19cfd",
+      "text": "The class level taxonomic composition further revealed clear differences between aquaculture and natural waters (Figure 2D,E). In aquaculture waters, the bacterial community was dominated by Alphaproteobacteria, Actinobacteria, Gammaproteobacteria, and Cyanobacteriia. The relative abundance of these classes ranged from 14.93% to 43.71%, 5.26% to 26.05%, 6.51% to 27.18%, and 3.59% to 19.81%, respectively (Figure 2D). In natural waters, Alphaproteobacteria, Actinobacteria, Gammaproteobacteria, and Acidimicrobiia were the predominant classes, with relative abundances ranging from 21.01% to 51.11%, 6.94% to 20.03%, 15.29% to 43.08%, and 4.73% to 11.03%, respectively (Figure 2E). Despite habitat specific differences in community structure, Alphaproteobacteria, Actinobacteria, and Gammaproteobacteria were consistently dominant in both aquaculture and natural waters, indicating that these bacterial groups formed the core of the microbial assemblages across the two habitat types. In contrast, Cyanobacteriia were more prominent in aquaculture waters, whereas Acidimicrobiia were more characteristic of natural waters, highlighting clear shifts in dominant taxa between managed and natural aqua",
+      "textSha256": "7a4a6ebfee67dca35dce1e8710b4f717be713889b9b85a4fbda36bd42ad19cfd",
+      "section": "Dominant Bacterial Taxa in Aquaculture and Natural Water Bodies",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:8aa41f5697ef6c9f07d77de6b087f74c6c2a3aa606f88c95044e4ca6e2eeb66a",
+      "text": "Bacterial co‐occurrence networks in aquaculture and natural aquatic habitats were inferred separately using the SparCC algorithm (Friedman and Alm 2012) implemented in the SpiecEasi package in R (v4.0.5). To focus on ecologically meaningful associations, only correlations with an absolute coefficient greater than 0.75 and a significance level below 0.01 were retained (Cai et al. 2022). Network topological characteristics, including modularity, average clustering coefficient, average degree, and average path length, were calculated using the igraph package in R, and network visualization was performed in Gephi. Potential keystone taxa were identified on the basis of within‐module connectivity (Zi) and among‐module connectivity (Pi). Following the criteria of Olesen et al. (2007), nodes were assigned to four topological categories: peripherals (Zi < 2.5 and Pi < 0.6), connectors (Zi < 2.5 and Pi > 0.6), module hubs (Zi > 2.5 and Pi < 0.6), and network hubs (Zi > 2.5 and Pi > 0.6). Connectors, module hubs, and network hubs were considered potential keystone taxa because of their disproportionate contribution to network organization (Banerjee et al. 2018).",
+      "textSha256": "8aa41f5697ef6c9f07d77de6b087f74c6c2a3aa606f88c95044e4ca6e2eeb66a",
+      "section": "Bacterial Co‐Occurrence Network Construction",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:980baa20c3b44847cd1ee2fd3ea3e8ef123bf2c03023c2b3c349e2b546904409",
+      "text": "2013; Zhou and Ning 2017). The neutral community model (NCM) provides a quantitative framework for estimating the contribution of stochasticity to community assembly, whereas co‐occurrence network analysis offers complementary insight into interactions within microbial communities and the topological importance of individual taxa (Sloan et al. 2006). Integrating these two approaches therefore allows a more comprehensive evaluation of how microbial communities are structured and maintained. For example, in a shallow freshwater lake, ecological aquaculture and ecological restoration zones exhibited lower bacterioplankton diversity and weaker plankton network connectivity than the control zone (Xu et al. 2022). Similarly, a long‐term study of a natural freshwater lake showed that greater microbial network complexity and a higher number of keystone taxa were associated with increased community stability (Liu et al. 2022).",
+      "textSha256": "980baa20c3b44847cd1ee2fd3ea3e8ef123bf2c03023c2b3c349e2b546904409",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:9dba2373014281dc14c2564f63e10409a659ab8419da4c1e000f059bac94f29f",
+      "text": "The Shannon and Chao1 indices were calculated using the vegan package in R to characterize bacterial alpha diversity. Differences in these indices between aquaculture and natural aquatic habitats were evaluated using two‐sided Wilcoxon rank sum tests. Violin plots were used to visualize the distribution of alpha diversity across habitat types. Differences in community composition between habitats were examined by unconstrained principal coordinate analysis (PCoA), and statistical significance was evaluated using permutational multivariate analysis of variance (PERMANOVA). Before PERMANOVA, the assumptions of normality and homogeneity of variance were tested with the Shapiro–Wilk and Bartlett's tests, respectively. Bray–Curtis distance matrices were then used to determine whether bacterial community structure differed significantly among samples. In addition, the NCM was applied to evaluate the contribution of stochastic processes to bacterial community assembly in aquaculture and natural aquatic habitats.",
+      "textSha256": "9dba2373014281dc14c2564f63e10409a659ab8419da4c1e000f059bac94f29f",
+      "section": "Statistical Analysis",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:ac5f63a9e72bd4fe0e843302c68d3ada5f3610fd5cd0f42c178ae9ffa9312273",
+      "text": "Bacteroidia showed relatively high diversity in both habitats but remained comparatively low in sequence abundance, with relative abundances ranging from 6.64% to 13.43% in aquaculture water and from 2.13% to 9.34% in natural water. This pattern is broadly consistent with the ecology of many Bacteroidota lineages, which specialize in the degradation of high molecular weight organic matter rather than persistent numerical dominance in the water column (Newton et al. 2011; Fernández‐Gómez et al. 2013). In the present study, Bacteroidia were dominated by Dinghuibacter and Ferruginibacter. Direct evidence for Dinghuibacter is still limited, but available work links this genus to coupled nitrogen transformation and dissolved organic matter metabolism in aquatic sediment systems, supporting a role in organic matter processing under redox dynamic conditions (Wang et al. 2022). Ferruginibacter has been associated with the degradation of complex organic polymers, including extracellular polymeric substances, and has also been linked to biofilm associated processes in treatment systems (Hu et al. 2023). In contrast to Bacteroidia, Actinobacteria showed lower diversity but higher abundance, w",
+      "textSha256": "ac5f63a9e72bd4fe0e843302c68d3ada5f3610fd5cd0f42c178ae9ffa9312273",
+      "section": "Alpha and Beta Diversity of Bacterial Communities in Aquaculture and Natural Water Bodies",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:acab16a0261cec8d5cf9401610b89c96d972806cd55ac04f681d4ffe6c211644",
+      "text": "Alphaproteobacteria are widely associated with diverse ecological processes in aquatic environments, including carbon cycling, one‐carbon metabolism, and interactions with other organisms (Simon et al. 2017). In this study, Alphaproteobacteria were represented mainly by members of the Hyphomicrobiales lineage and the genera Methylocystis, Cypionkella, and Sphingobium. Members of Hyphomicrobiales include taxa with reported methylotrophic and denitrification‐associated metabolisms in aquatic and engineered environments (Rissanen et al. 2017). Methylocystis contains several well‐characterized Type II methanotrophs, and recent studies have also reported ecological associations between aerobic methanotrophy and denitrification in environments saturated with water (Niu et al. 2024). Similarly, Sphingobium includes taxa capable of degrading aromatic compounds and other xenobiotics (Zhao et al. 2017). Overall, these taxonomic patterns suggest potential ecological associations that require further validation through functional genomic, transcriptomic, or targeted biochemical approaches.",
+      "textSha256": "acab16a0261cec8d5cf9401610b89c96d972806cd55ac04f681d4ffe6c211644",
+      "section": "Alpha and Beta Diversity of Bacterial Communities in Aquaculture and Natural Water Bodies",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:b57b1b3b98e677c5862f6ee01bc79b216f6a530a40b13f4d0e6ac12da83859ad",
+      "text": "High throughput sequencing identified a total of 6828 bacterial OTUs across aquaculture and natural aquatic environments. Overall, natural waters harbored greater bacterial richness than aquaculture waters. The number of bacterial OTUs detected in individual natural water samples ranged from 1039 to 2020, whereas aquaculture water samples contained between 1070 and 1416 OTUs (Figure 2A,B). Consistent with this pattern, both Shannon diversity and Chao1 richness were significantly higher in natural waters than in aquaculture waters (Shannon, p = 0.0013; Chao1, p = 0.0043; Figure 2F), indicating that natural aquatic habitats supported more diverse bacterial communities. At the class level, bacterial taxonomic richness in aquaculture waters was primarily contributed by Gammaproteobacteria, Alphaproteobacteria, Bacteroidia, and Cyanobacteriia, with OTU numbers ranging from 232 to 309, 207 to 286, 105 to 198, and 48 to 78, respectively (Figure 2A). In natural waters, the most taxonomically diverse classes were Gammaproteobacteria, Alphaproteobacteria, Bacteroidia, and Actinobacteria, with OTU numbers ranging from 279 to 515, 200 to 298, 81 to 256, and 72 to 102, respectively (Figure 2B).",
+      "textSha256": "b57b1b3b98e677c5862f6ee01bc79b216f6a530a40b13f4d0e6ac12da83859ad",
+      "section": "Comparative Analysis of Bacterial Diversity in Aquaculture and Natural Aquatic Environments",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:b7553a6982368f312ee13e48559d2e47e811a50ff98ea7d878abc93e0a024d09",
+      "text": "Microbial community assembly is governed by the joint effects of deterministic selection and stochastic processes. In the present study, stochastic processes dominated bacterial assembly in both aquaculture and natural waters (Figure 3). In aquaculture water, a similar pattern has been observed in managed aquatic systems, including aquaculture wastewater treatment systems and aquaculture influenced lake waters, where aquaculture reduced the relative importance of deterministic assembly in planktonic bacterial communities (Chen et al. 2024; Qin et al. 2022). Because aquaculture ponds are generally shallow, highly mixed, and subject to recurrent disturbance from aeration, feeding, water exchange, and animal activity, dispersal and ecological drift are likely to outweigh the influence of persistent environmental sorting. This interpretation is consistent with experimental evidence showing that immigration can homogenize bacterial communities even at relatively low rates (Fodelianakis et al. 2019). In contrast, stronger nutrient enrichment may increase the role of deterministic selection, as reflected by the greater contribution of deterministic processes under eutrophic conditions in ",
+      "textSha256": "b7553a6982368f312ee13e48559d2e47e811a50ff98ea7d878abc93e0a024d09",
+      "section": "Bacterial Assembly Mechanisms in Aquaculture and Natural Water Bodies",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:bfea726515a7337e14268427e012130a04ce27356345fe96ee2475ca2aaaeffb",
+      "text": "Raw sequencing reads were first assigned to individual samples according to their unique barcodes and primer sequences. After adapter trimming, paired‐end reads were merged using FLASH (Magoč and Salzberg 2011). The merged reads were then subjected to quality filtering in QIIME v1.9.1, and chimeric sequences were identified and removed using VSEARCH with the uchime_ref algorithm and a score threshold of 0.28. High‐quality sequences were clustered into operational taxonomic units (OTUs) at a 97% sequence similarity cutoff using UPARSE (v7.0.1001), and the most abundant sequence within each OTU was selected as the representative sequence. Taxonomic assignment of representative sequences was performed against the SILVA 138 SSU rRNA database using the Mothur classifier with a confidence threshold ranging from 0.8 to 1.0. Prior to downstream analyses, singleton OTUs, OTUs detected in only one sample, and non‐bacterial OTUs were removed. To account for differences in sequencing depth among samples, the OTU table was rarefied to 51,663 sequences per sample, corresponding to the minimum sequencing depth obtained across all samples.",
+      "textSha256": "bfea726515a7337e14268427e012130a04ce27356345fe96ee2475ca2aaaeffb",
+      "section": "Bioinformatics Processing",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:c25aecf9050a34def0626f1701eb12bb60a65ca7178714d4a4d5d73768acc8ae",
+      "text": "nd seasonal biogeochemical processes rather than sustained nutrient loading from aquaculture activities, and therefore often exhibit lower nutrient concentrations and more stable stoichiometric patterns over time (Elser et al. 2022). In this context, direct comparison between aquaculture waters and natural waters provides a valuable ecological framework for clarifying how aquaculture reshapes water quality and ecosystem processes, thereby deepening our understanding of human induced impacts on aquatic ecosystems and informing the development of more sustainable aquaculture management strategies.",
+      "textSha256": "c25aecf9050a34def0626f1701eb12bb60a65ca7178714d4a4d5d73768acc8ae",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:c2c23c269fc7a413cf684c2b422597c31408a318343c0b4f690892057409737b",
+      "text": "Natural water samples were collected from nine sites in the Qianjiang River and Nanmu River in Guiping City, Guangxi, China, during the wet season in July 2025. The sampling sites were selected to represent typical habitats of P. jordani and A. longipinnis (Figure 1). Aquaculture water samples were collected from 12 indoor culture tanks at the Engineering Research Center of Hongshui River Rare Fish Conservation, where adult P. jordani and A. longipinnis were maintained for conservation breeding. Each elliptical tank had a major diameter of 17.6 m, a minor diameter of 11.6 m, and a height of 2.4 m. The tanks were supplied with locally sourced natural water under continuous water renewal. Fish were maintained under a 16 h light and 8 h dark photoperiod at 24°C ± 2°C and fed a commercial formulated diet twice daily at a total daily ration equivalent to 2% of body mass.",
+      "textSha256": "c2c23c269fc7a413cf684c2b422597c31408a318343c0b4f690892057409737b",
+      "section": "Collection of Bacterial Community Samples From Aquaculture and Natural Aquatic Environments",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:caecac0f2a88632e9d0ea86b5762c70192b13ffdbcab9bec0340c651473b2c4a",
+      "text": "ith mean relative abundances of 13.67% in aquaculture water and 12.87% in natural water. This pattern agrees with the established importance of freshwater Actinobacteria as abundant bacterioplankton involved in carbon and nutrient cycling (Ghylin et al. 2014). In this study, Actinobacteria were dominated by Sporichthyaceae. Direct ecological evidence for Sporichthyaceae in aquatic systems remains limited.",
+      "textSha256": "caecac0f2a88632e9d0ea86b5762c70192b13ffdbcab9bec0340c651473b2c4a",
+      "section": "Alpha and Beta Diversity of Bacterial Communities in Aquaculture and Natural Water Bodies",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:cd35c223bb8c5dc03158d70cd1f9496dcdc4b1eca9f37a6ce2c9de57938771d3",
+      "text": "tropical coastal reservoirs (Zhang et al. 2021). Accordingly, the predominance of stochastic processes and the higher migration rate in aquaculture water most likely reflect strong dispersal connectivity, recurrent disturbance, and relatively weak spatially structured environmental filtering.",
+      "textSha256": "cd35c223bb8c5dc03158d70cd1f9496dcdc4b1eca9f37a6ce2c9de57938771d3",
+      "section": "Bacterial Assembly Mechanisms in Aquaculture and Natural Water Bodies",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:cf8dc2fe8dd29982f626775b252a5bcf06233e184d2ac56ee438fbbd3704be62",
+      "text": "Co‐occurrence network analysis provides a useful framework for describing potential microbial associations and for capturing aspects of community organization that are not evident from richness or taxonomic composition alone (Faust and Raes 2012; Röttjers and Faust 2018). In the present study, the bacterial co‐occurrence networks differed markedly between aquaculture and natural waters (Figure 4; Table 1). Natural waters supported a larger network with more nodes and edges and exhibited higher modularity and a longer average path length, whereas aquaculture waters showed a higher average degree and average clustering coefficient (Table 1). Nodes and edges represent taxa and their significant associations, respectively. Average degree reflects the mean number of connections per taxon; the clustering coefficient describes the tendency of neighboring taxa to form locally cohesive groups, average path length indicates the average number of steps connecting two taxa and thus the global compactness of the network, and modularity measures the extent to which the network is partitioned into relatively discrete modules (Faust and Raes 2012; Röttjers and Faust 2018). Taken together, the larg",
+      "textSha256": "cf8dc2fe8dd29982f626775b252a5bcf06233e184d2ac56ee438fbbd3704be62",
+      "section": "Bacterial Co‐Occurrence Networks in Aquaculture and Natural Water Bodies",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:d0bd46cbe4ac012f7106cae30f4019f4d236389877af2b0e3858d556eccda527",
+      "text": " (2) compare the community assembly mechanisms governing bacterial communities between the two habitat types; and (3) evaluate differences in bacterial co‐occurrence network structure and keystone taxa. By comparing natural habitats with conservation‐oriented aquaculture systems supporting the same fish species, this study seeks to clarify how managed culture conditions are associated with changes in bacterial community structure, assembly processes, and network organization. These findings may provide a microbial ecological basis for improving water quality management and microbial monitoring in freshwater aquaculture, while also informing the management of captive conservation systems for rare and endemic fishes.",
+      "textSha256": "d0bd46cbe4ac012f7106cae30f4019f4d236389877af2b0e3858d556eccda527",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:d0ed7b8fe84f32bfaca5e38f3071a3ea400bfbf880c104639ee643737ef20c75",
+      "text": "Microbial communities are not assemblages of isolated taxa but complex networks of coexisting organisms, and understanding the mechanisms that sustain such coexistence remains a central challenge in microbial ecology (Faust and Raes 2012). Co‐occurrence network analysis has therefore become a useful tool for identifying nonrandom associations among microorganisms and for inferring patterns of community organization, including shared habitat preferences, ecological differentiation, and potential functional guilds. Within these networks, positive and negative associations may suggest cooperative or competitive relationships, although such patterns should be interpreted with caution because correlation does not necessarily indicate direct interaction (Berry and Widder 2014). From the perspective of community assembly, microbial distributions are generally shaped by the combined influence of deterministic and stochastic processes. Deterministic processes arise from environmental filtering and biotic interactions, such as competition, predation, and symbiosis, whereas stochastic processes reflect ecological drift, dispersal, random birth and death events, and immigration (Stegen et al. ",
+      "textSha256": "d0ed7b8fe84f32bfaca5e38f3071a3ea400bfbf880c104639ee643737ef20c75",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:d5530be0cf00291311f5ae533f3a0f6a3ae8cee6319889b60f8b909f227eac50",
+      "text": "sifies. In tropical coastal reservoirs, eutrophication increased the contribution of deterministic assembly, whereas in a subtropical estuary deterministic control was strengthened under lower soluble reactive phosphorus and stronger microbial interactions (Zhang et al. 2021; Lin et al. 2024). Taken together, these observations indicate that the lower migration rate and the reduced influence of stochastic processes in our study most likely arise from greater habitat heterogeneity and stronger dispersal limitation.",
+      "textSha256": "d5530be0cf00291311f5ae533f3a0f6a3ae8cee6319889b60f8b909f227eac50",
+      "section": "Bacterial Assembly Mechanisms in Aquaculture and Natural Water Bodies",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:d6ac850911081fc82f31a79f762acad9627c1a8b4bcb33c2cb2f7aadbf379456",
+      "text": "Natural waters exhibited higher richness and Shannon diversity than aquaculture waters, and the clear separation between the two habitat types further indicated pronounced ecological divergence in their bacterial communities (Figure 2). Nevertheless, Gammaproteobacteria and Alphaproteobacteria remained the most diverse and abundant classes in both habitats, highlighting the persistent importance of core proteobacterial lineages in structuring aquatic bacterial communities. This pattern is consistent with the central role of aquatic bacteria in biogeochemical cycling and water quality regulation, especially in the turnover of dissolved organic matter and inorganic nutrients (Newton et al. 2011; Simon et al. 2017; Zhou et al. 2020).",
+      "textSha256": "d6ac850911081fc82f31a79f762acad9627c1a8b4bcb33c2cb2f7aadbf379456",
+      "section": "Alpha and Beta Diversity of Bacterial Communities in Aquaculture and Natural Water Bodies",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "text": "The authors declare no conflicts of interest.",
+      "textSha256": "d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "section": "Conflicts of Interest",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:d8a3a1d6a855f7001b9c1e4ee5c134991d82dfe72bae5d3e70debbd8b8f27e37",
+      "text": "Aquaculture has evolved from a supplementary source of seafood into a major pillar of the global aquatic food system, and farmed fish now provide an increasingly important source of high quality protein and other essential nutrients for human populations, with profound implications for food security and public health (Boyd et al. 2022; Golden et al. 2021). However, the rapid expansion of intensive and high density aquaculture can exert considerable pressure on aquatic ecosystems. Increased resource inputs and waste generation may alter receiving environments and compromise the long term sustainability of aquaculture systems. Understanding these ecological consequences is therefore essential for evaluating the environmental implications of aquaculture intensification and supporting more sustainable production practices. The nutrient enriched and frequently disturbed conditions may also facilitate the persistence and spread of opportunistic pathogens and antibiotic resistance genes, posing growing threats to fish health and ecosystem stability (Liu et al. 2024; Cai et al. 2024). In contrast, natural water bodies are generally governed by hydrological connectivity, watershed inputs, a",
+      "textSha256": "d8a3a1d6a855f7001b9c1e4ee5c134991d82dfe72bae5d3e70debbd8b8f27e37",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:da95f8175fa5cfe2dbab2f6efdaa3a2504ccb2c94ec24d2207bc31e7fa646e8b",
+      "text": "tic environments. These differences in taxonomic composition were further supported by beta diversity analysis. PCoA showed a clear separation between aquaculture and natural water samples, mainly along PCoA1, which explained 51.3% of the total variation, while PCoA2 explained an additional 17.71% (Figure 2C). Together, the first two axes accounted for 69.01% of the overall community variation. The separation between the two habitat types was statistically significant according to PERMANOVA analysis (R2 = 0.4932, p = 0.001). PERMDISP indicated no significant difference in multivariate dispersion between the two habitat types (F = 0.0492, p = 0.823), suggesting that the significant PERMANOVA result was not attributable to unequal within‐group dispersion. Collectively, these findings indicate a marked habitat‐associated differentiation in bacterial community structure. In addition, several taxa enriched in aquaculture waters belonged to bacterial groups containing members previously reported as pathogenic or opportunistic pathogens.",
+      "textSha256": "da95f8175fa5cfe2dbab2f6efdaa3a2504ccb2c94ec24d2207bc31e7fa646e8b",
+      "section": "Dominant Bacterial Taxa in Aquaculture and Natural Water Bodies",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:dc349c5ebd9c8a5962c0004767618c652c6a944626c505abd41d594ab43caffb",
+      "text": "Microbial communities are sensitive indicators of freshwater environmental change because their metabolic activity is rapid and their composition responds quickly to variation in nutrient availability, oxygen conditions, and organic matter inputs. In freshwater aquaculture systems, bacterial communities are commonly dominated by Proteobacteria together with Bacteroidota, Actinobacteriota, Chloroflexi, Desulfobacterota, or Firmicutes, although the relative contribution of these groups varies with farming mode, culture history, and pollution intensity. Direct comparison of water column bacterial communities in intensive freshwater fishponds and a connected reservoir without active fish stocking showed that Actinobacteria, Alphaproteobacteria, Bacteroidia, and Gammaproteobacteria were dominant across both environments, whereas overall bacterial community composition differed significantly among water bodies, with additional differences in cyanobacterial assemblages (Marmen et al. 2021). Similarly, in urban freshwater aquaculture ponds in Bangladesh, Proteobacteria remained dominant, but urban ponds contained more opportunistic pathogens and higher abundances of antimicrobial resistanc",
+      "textSha256": "dc349c5ebd9c8a5962c0004767618c652c6a944626c505abd41d594ab43caffb",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:e288531ce1090214bd1b08915229c7e728371c4aa9c06bb893366707c7249e38",
+      "text": "mer pair 341F (5′‐CCTACGGGNGGCWGCAG‐3′) and 805R (5′‐GACTACHVGGGTATCTAATCC‐3′) (Wang et al. 2024). Each PCR was carried out in a 25 μL reaction containing 12.5 μL of 2 × Taq PCR Master Mix (Takara, China), no less than 1 μg of template DNA, 1 μL of each primer at a final concentration of 0.1 μmol/L, and nuclease‐free ddH2O to the final volume. The thermal cycling program consisted of an initial denaturation at 95°C for 2 min, followed by 25 cycles of 95°C for 30 s, 55°C for 30 s, and 72°C for 30 s, with a final extension at 72°C for 5 min. All samples were amplified in technical duplicate, and the replicate PCR products from each sample were pooled, purified with AMPure XP beads (Beckman Coulter, USA), and quantified. Purified amplicons were then combined in equimolar concentrations for library construction and sequenced by Majorbio (Shanghai, China) on the Illumina MiSeq platform (Illumina, USA). The sequence data generated in this study have been deposited in the NCBI Sequence Read Archive under accession number PRJNA1473133.",
+      "textSha256": "e288531ce1090214bd1b08915229c7e728371c4aa9c06bb893366707c7249e38",
+      "section": "DNA Extraction, PCR Amplification, and Illumina High‐Throughput Sequencing",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:e387a50a09a509728d461ec3b83ce1ae03b05a9baa6609873cf15edb0f6f03b4",
+      "text": "Direct comparison of the two networks indicated that natural waters supported a more complex and more strongly compartmentalized bacterial association structure, as evidenced by the larger network size and higher modularity. In contrast, the aquaculture network displayed a higher average clustering coefficient and average degree, together with a shorter average path length, indicating denser local connectivity and a more compact architecture.",
+      "textSha256": "e387a50a09a509728d461ec3b83ce1ae03b05a9baa6609873cf15edb0f6f03b4",
+      "section": "Co‐Occurrence Networks of Bacterial Communities",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:ed0c52d3a45d5fe44a95614d29dfacbf9f108be5e195d4d97acb74746f28017b",
+      "text": "This work was supported by Operating funds of Hongshui River Rare Fish conservation Center, Natural Science Foundation of Fujian Province of China (2026J0011498), Minjiang University Talent Introduction Fund (MJY22005) and Marine Ecological Protection and Restoration Project (FJSHYZB‐2023‐259 and FJSHYZB‐2024‐143).",
+      "textSha256": "ed0c52d3a45d5fe44a95614d29dfacbf9f108be5e195d4d97acb74746f28017b",
+      "section": "Funding",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:efd498af0279e1dc335e5a5336711f3a4cc3a2c063dcb653016175504a6d5a11",
+      "text": "re studies to better understand the factors shaping microbial communities in aquaculture systems.",
+      "textSha256": "efd498af0279e1dc335e5a5336711f3a4cc3a2c063dcb653016175504a6d5a11",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:f2066d16560687b5f5b6c565ab0d219bef738d61426467198b950524c52345c4",
+      "text": "Li Wang: writing – original draft (equal). Fangyuan Xiong: writing – review and editing (supporting). Miao Li: investigation (equal), methodology (lead). Zechen E: formal analysis (equal), resources (lead). Yueyue Lin: investigation (equal). Zhi Zhang: funding acquisition (lead), writing – review and editing (equal). Feipeng Wang: writing – original draft (equal).",
+      "textSha256": "f2066d16560687b5f5b6c565ab0d219bef738d61426467198b950524c52345c4",
+      "section": "Author Contributions",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:f482e6461cfedef7058caa212c80008c64b820378f363a5b5cca714ecd947943",
+      "text": "This study revealed marked differences in the diversity, composition, network structure, and assembly of freshwater bacterial communities between the natural and aquaculture environments examined. Compared with natural waters, aquaculture waters exhibited lower bacterial richness and diversity, a distinct community composition characterized by a higher relative abundance of putatively pathogenic bacterial taxa inferred from taxonomic affiliation, and a simplified co‐occurrence network with reduced structural differentiation and fewer keystone taxa. Stochastic processes dominated bacterial community assembly in both environments. These findings indicate pronounced habitat‐associated differences in bacterial community characteristics between the natural and aquaculture environments examined. However, the observed patterns should not be interpreted as being driven exclusively by aquaculture, as bacterial communities may also respond to a range of environmental and ecological factors. Overall, this study provides insights into bacterial community patterns across natural and managed freshwater environments and underscores the importance of incorporating environmental variables into futu",
+      "textSha256": "f482e6461cfedef7058caa212c80008c64b820378f363a5b5cca714ecd947943",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:f62187cdfbf07ae276bb0c468bf842ba008b6dfd22230369453851f5ce869f6a",
+      "text": "Gammaproteobacteria are metabolically versatile organisms that can mediate the transformation of methylated compounds, sulfur intermediates, and other reduced organic substrates in aquatic systems (Zhou et al. 2020). In the present study, this class was dominated by Limnohabitans, Acidovorax, Pseudoxanthomonas, and Acinetobacter. Limnohabitans is among the recurrent and abundant bacterial genera in inland waters, and cultured representatives exhibit considerable metabolic flexibility, including photoheterotrophic lifestyles in some lineages (Salcher et al. 2025; Piwosz et al. 2022). Members of Acidovorax have been reported to participate in denitrification and in nitrogen transformations associated with metal redox processes (Fei et al. 2024). Pseudoxanthomonas includes taxa associated with xenobiotic degradation and denitrification (Meng et al. 2015), whereas some Acinetobacter lineages have been implicated in phosphorus removal and nutrient transformation in engineered aquatic systems (Yan et al. 2024). These previously reported traits provide ecological context for the occurrence of these genera in the present communities.",
+      "textSha256": "f62187cdfbf07ae276bb0c468bf842ba008b6dfd22230369453851f5ce869f6a",
+      "section": "Alpha and Beta Diversity of Bacterial Communities in Aquaculture and Natural Water Bodies",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74830:fa5f3e3cf54378639586840b3aa8dcc26dd63a48ad013401b9104d88c8715d1e",
+      "text": "Prior to DNA extraction, each filter membrane was aseptically cut into small fragments compatible with the lysis tubes of the PowerWater DNA Isolation Kit. Membrane fragments from each sample were processed separately, with instruments decontaminated between samples to minimize cross‐contamination. Genomic DNA was extracted from the filter membranes using the PowerWater DNA Isolation Kit (Qiagen), with selected extraction steps optimized to improve DNA quality. A slightly increased volume of Solution PW1 was used during bead beating to ensure sufficient wetting of the fragmented membranes. After bead beating, brief centrifugation at a relatively low speed was performed to sediment filter fragments and particulate debris before supernatant recovery. DNA was subsequently eluted with sterile nuclease‐free ddH2O, with an extended incubation on the membrane of the spin column before the final centrifugation. DNA concentration and purity were measured with a NanoDrop 2000 microvolume spectrophotometer (Thermo Scientific, USA), and DNA integrity was further assessed by 1% agarose gel electrophoresis. The V3–V4 hypervariable region of the bacterial 16S rDNA gene was amplified using the pri",
+      "textSha256": "fa5f3e3cf54378639586840b3aa8dcc26dd63a48ad013401b9104d88c8715d1e",
+      "section": "DNA Extraction, PCR Amplification, and Illumina High‐Throughput Sequencing",
+      "source": {
+        "pmcid": "PMC13848716",
+        "doi": "10.1002/ece3.74830",
+        "url": "https://doi.org/10.1002/ece3.74830",
+        "title": "Comparative Analysis of Bacterial Community Structure and Assembly Mechanisms in Aquaculture and Natural Waters",
+        "authors": [
+          "Li Wang",
+          "Fangyuan Xiong",
+          "Miao Li",
+          "Zechen E",
+          "Yueyue Lin",
+          "Zhi Zhang",
+          "Feipeng Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e1c3a4477f137ba1d00cbc3f7befd8490a1ef79b05d837b5e68e01b971748994",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848716&retmode=xml",
+        "retrievalSha256": "eb98c44392edb69d6ef3f64e88b1cb9ce61ea3239241e05b756be5ab0eee4da3"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

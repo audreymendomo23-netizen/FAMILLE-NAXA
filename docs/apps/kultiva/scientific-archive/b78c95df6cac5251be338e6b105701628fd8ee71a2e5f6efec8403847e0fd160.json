@@ -1,0 +1,2307 @@
+{
+  "source": {
+    "pmcid": "PMC7775399",
+    "doi": "10.3389/fpls.2020.590889",
+    "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+    "authors": [
+      "Latifa M. Mrisho",
+      "Neema A. Mbilinyi",
+      "Mathias Ndalahwa",
+      "Amanda M. Ramcharan",
+      "Annalyse K. Kehs",
+      "Peter C. McCloskey",
+      "Harun Murithi",
+      "David P. Hughes",
+      "James P. Legg"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+    "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+    "reportSha256": "323b4c2781bc681f54b4e8b680dd171678727491636cbf6c866a858e4ecf0470",
+    "run": "48728382378",
+    "sha": "c7a15d304031e4aa682889a9158c08d823d41c34",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fpls.2020.590889:015c0986c2e2cea9387b4725372a310d4796cb8eb910095ec27877fd3c4d9be6",
+      "text": "Most of the misdiagnoses due to symptoms of co-infection were obtained from leaves that had symptoms of both, CBSD and CGM-damage (Supplementary Material E), and most of these were identified by researchers and agricultural extension officers to have either CBSD or CGM only. However, the number of images with symptoms of co-infection were few hence more images are required for a proper analysis.",
+      "textSha256": "015c0986c2e2cea9387b4725372a310d4796cb8eb910095ec27877fd3c4d9be6",
+      "section": "Ability of PlantVillage Nuru, Agricultural Extension Agents and Farmers to Diagnose Symptoms of CMD, CBSD, and CGM on Cassava Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:0458f6a2178919d5138b44ffdad90803939d8d698ed3e30934cfbf77cedf057f",
+      "text": "The present study has shown that PlantVillage Nuru can be as effective as experts in identifying the symptoms of the viral diseases of cassava (CMD and CBSD) and CGM-damage. PlantVillage Nuru gave a high level of symptom recognition accuracy, which was better than that achieved by agricultural extension officers and farmers, suggesting that it can be used for increasing their diagnostic capacity for the viral diseases of cassava as well as CGM. Since the disease diagnostic models in PlantVillage Nuru are continuously being improved and more knowledge is added as it becomes available, the app provides agricultural extension officers and farmers with an ever-improving direct link to experts and expert knowledge. These features give PlantVillage Nuru and mobile-based apps that can effectively diagnose symptoms of disease and pest damage the ability to revolutionize disease and pest management in agriculture.",
+      "textSha256": "0458f6a2178919d5138b44ffdad90803939d8d698ed3e30934cfbf77cedf057f",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:05fd38122391f8b80ec1d7b7814e8974fb8f884a151b0e45a5477cadc852e8c1",
+      "text": "Comparison of the molecular and visual diagnoses showed that the experts in cassava pests and diseases could determine the presence or absence of either CMD and CBSD in a plant with a high degree of accuracy (95% for CMD and 81% for CBSD), when only one condition is considered (Table 1). The majority of the cases where the experts failed to identify symptoms of diseases were due to the presence of CBSD-causing viruses that produced few or no symptoms, a condition known as latent infection.",
+      "textSha256": "05fd38122391f8b80ec1d7b7814e8974fb8f884a151b0e45a5477cadc852e8c1",
+      "section": "Accuracy of Cassava Experts in Diagnosing Symptoms of CMD and CBSD",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:0a94086d89dbae1fffcf03da4c38b6987b8268f3044717675a29023be7e6ace7",
+      "text": "The CaSRAT was used to determine the ability of individuals and groups to accurately diagnose foliar symptoms. The researchers trained on cassava pests and diseases were able to identify symptoms of CMD, CBSD, and CGM-damage with higher accuracy than untrained researchers, agricultural extension officers and farmers (Figure 3). The mean accuracy score of symptom recognition by trained researchers (86%) was about four times higher than that of untrained researchers (21%) (Welch two-sample t-test p = 4.30E−11), almost twice as high as that of trained agricultural extension officers (49%) (Tukey HSD p < 0.001) and three times higher than that of trained farmers (23%) (Tukey HSD p < 0.001). However, there were small differences between the mean accuracy scores of trained and untrained agricultural extension officers (49 and 32%, respectively, Tukey HSD p < 0.05) and trained and untrained farmers (23 and 12%, respectively, Tukey HSD p > 0.5).",
+      "textSha256": "0a94086d89dbae1fffcf03da4c38b6987b8268f3044717675a29023be7e6ace7",
+      "section": "Ability of PlantVillage Nuru, Agricultural Extension Agents and Farmers to Diagnose Symptoms of CMD, CBSD, and CGM on Cassava Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:0ae1cbd1715a90810ad3f37fb2d295bd306eee6f920bf81fd2f7b6b88482f08d",
+      "text": "Boxplots, single factor ANOVA and Tukey HDS statistics were used to evaluate and compare the accuracy scores obtained from the researchers, agricultural extension agents and farmers. The statistical analyses were done using R Studio Version 1.1.456 (RStudio Inc.). The script used for the statistical analysis is found in Supplementary Material D.",
+      "textSha256": "0ae1cbd1715a90810ad3f37fb2d295bd306eee6f920bf81fd2f7b6b88482f08d",
+      "section": "Statistical Analysis",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:0dfa5989df5a474261aced8efabb2694031b76bea470b6af08120e05b3b279e6",
+      "text": "The use of two leaves (one upper and one lower) improved PlantVillage Nuru’s diagnostic capability for CMD and CGM-damage to a similar accuracy to that of the cassava experts, however, this was not the case for CBSD which required six leaves to approach the expert’s accuracy (accuracy score > 74%). Hence the use of six leaves was adopted as the means for diagnosis of the whole plant as it provided PlantVillage Nuru with a better chance of identifying disease symptoms and therefore improved its performance, even when the severity of the symptoms varied. The use of six leaves mimics the approach that a researcher would take in the field, in which both upper and lower parts of the plants would be inspected in order to confirm the presence of CMD, CBSD or CGM symptoms (Hillocks and Thresh, 2000; Sseruwagi et al., 2004).",
+      "textSha256": "0dfa5989df5a474261aced8efabb2694031b76bea470b6af08120e05b3b279e6",
+      "section": "Comparison of the Ability of PlantVillage Nuru and Cassava Experts in Diagnosing Symptoms of the Viral Diseases of Cassava Based on Examination of One or More Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:147b03e5f55b36de22c4ddb87890f44a6cb3cf5a0103f6dc859ff73a6bfb68bf",
+      "text": "The mobile-based technologies available for diagnosis of plant diseases are relatively new and have not been around long enough to evaluate their effectiveness in enabling farmers to improve their disease diagnosis capability. The present study evaluates the effectiveness of PlantVillage Nuru for in-field diagnosis of the viral diseases of cassava and compares its accuracy to that of researchers, agricultural extension officers and farmers. Although the primary role of PlantVillage Nuru is for rapid pest/disease diagnosis rather than training, the teaching capability was also evaluated to provide information about the potential of the app to be used as a tool for transferring knowledge on pest and disease management from researchers to agricultural extension officers and farmers.",
+      "textSha256": "147b03e5f55b36de22c4ddb87890f44a6cb3cf5a0103f6dc859ff73a6bfb68bf",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:1720c4a03310de90386cc8217186ea9afafca5f8779bdbbf86b854482c3ebd00",
+      "text": "When PlantVillage Nuru was used to identify the symptoms of CMD, CBSD, and CGM-damage (using single leaves), it was partially accurate for CMD (58% accuracy score) and CGM (56% accuracy score), but mostly inaccurate for CBSD (21% accuracy score). This highlights the fact that single-leaf diagnoses using a smartphone app such as PlantVillage Nuru are unreliable, partly due to the difference in the severity of the symptoms PlantVillage Nuru can recognize, but also resulting from the uneven distribution of symptoms within cassava plants, particularly for CBSD (Nichols, 1950).",
+      "textSha256": "1720c4a03310de90386cc8217186ea9afafca5f8779bdbbf86b854482c3ebd00",
+      "section": "Comparison of the Ability of PlantVillage Nuru and Cassava Experts in Diagnosing Symptoms of the Viral Diseases of Cassava Based on Examination of One or More Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:21cbd9bcd95985b436434d91da6fdd88936524c34564d6eda20c104ea69e8c29",
+      "text": "Nucleic acid of the virus that causes CMD in the coastal region (East African cassava mosaic virus – EACMV) was amplified using the primer pair EAB555F and EAB555R, designed to amplify a 560 bp DNA fragment as described by Ndunguru et al. (2005). About 20 ng of total nucleic acid was added to the PCR master mix containing One Taq 2x Master mix with standard buffer (M0482S, New England Biolabs) and 200 nM each of the forward and reverse primers. A negative control (no-template) and positive controls (samples obtained from symptomatic plants maintained in the screen house that had previously been tested and shown to have the virus of interest) were also included in the analysis.",
+      "textSha256": "21cbd9bcd95985b436434d91da6fdd88936524c34564d6eda20c104ea69e8c29",
+      "section": "PCR Amplification of Viruses That Cause CMD",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:274b0c7322b295560918b1d45a848ea5440bd62bc12522333fc6d782503fbfa4",
+      "text": "and sugarcane (Abrahams et al., 2017). These diseases and pests pose a great challenge to food production since cassava and maize are two of the major staple food crops in Africa, South America, and Asia (Pariona, 2019). Moreover, cassava is also used as a source of food for animals and as a raw material for the production of starch (Hillocks et al., 2002). Africa is the largest producer of cassava in the world, accounting for more than 50% of global production (FAOSTAT, 2018), hence management of CMD and CBSD is crucial for the survival of the crop.",
+      "textSha256": "274b0c7322b295560918b1d45a848ea5440bd62bc12522333fc6d782503fbfa4",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:2943a682adf8bcd395d818d00807b2d22a76b2acfae5ecb03884bc2ac73df4a3",
+      "text": "Detection of the viruses that cause CBSD (Cassava brown streak virus and Ugandan cassava brown streak virus) was done by real-time RT-PCR (qPCR) using TaqMan chemistry and primers described by Adams et al. (2012). Four microlitres of the template nucleic acid was added into the PCR reaction mixtures containing 1x PCR buffer, 5.5 mM MgCl2, 0.5 mM dNTPs, 300 nM primer, 100 nM probe, 30 nM Rox reference dye, 0.625 Units of Taq DNA polymerase and 0.4 Units of M-MLV- reverse transcriptase into a 25 μL reaction. The Taq DNA polymerase and reverse transcriptase were obtained from Life Technologies (California, United States) while all the reagents in the PCR master mix were obtained from IDT (Iowa, United States). An internal control (Cytochrome oxidase 1), a negative control (no-template), and positive controls (samples obtained from symptomatic plants maintained in screen houses that had previously been tested and shown to have the virus of interest) were also included in the analysis.",
+      "textSha256": "2943a682adf8bcd395d818d00807b2d22a76b2acfae5ecb03884bc2ac73df4a3",
+      "section": "PCR Amplification of Viruses That Cause CBSD",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:2e25330e5d3b46dc3843651a0b86ba79a8fc1e6fb2cf591d99d42771984e7a01",
+      "text": "The cassava symptom recognition assessment tool (CaSRAT) was developed at IITA based on a scoring matrix for assessing the condition of 170 images that were randomly selected from a local cassava farm in Mkuranga region. These images include cassava leaves that were symptomatic for CMD (30 images), CBSD (69 images), CGM (51 images), and co-infection (8 images) as well as images with symptoms of other conditions (such as mineral deficiency–8 images) and images that could not be properly diagnosed (4 images). The 170 images were reviewed by 10 cassava experts at IITA-Tanzania, with more than 3 years’ experience of working on cassava pests and diseases, and the group made consensus diagnoses for each of the images. These consensus identifications were then used for the image set as a baseline against which to judge the performance of test groups. During the assessment with CaSRAT, the images were presented to individuals being tested using a projector at an interval of 15 s per image and each individual filled in a scoring sheet (Supplementary Material C) with pre-coded scores (i.e., “1” for CMD, “2” for CBSD etc.) indicating the symptoms observed on the cassava leaf images. The score",
+      "textSha256": "2e25330e5d3b46dc3843651a0b86ba79a8fc1e6fb2cf591d99d42771984e7a01",
+      "section": "Development of the Cassava Symptom Recognition Assessment Tool for Validation of the Cassava Model, on PlantVillage Nuru",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:2e6f49346da1f52225b19c1ac20a774a2f6ae411931c4411ed8a18a276cacb07",
+      "text": "PlantVillage Nuru works by performing real-time analysis of the image displayed on the screen when using the app. The user is directed to point the phone’s camera onto a leaf that does not look healthy and ensure that the image is in focus prior to analysis. Once the image is in focus the user can start the analysis and the app will display boxes indicating the condition it has identified on individual leaflets. Once the user has finished inspecting the whole plant the app provides the user with an overall diagnosis of the condition of the plant followed by advice on management of the disease or pest it has detected. Both the disease diagnosis and advice capabilities of PlantVillage Nuru are available while offline, enabling users to get results even when in remote areas with no network services. PlantVillage Nuru is programmed in multiple languages including English and Swahili; Swahili is widely spoken throughout East Africa as well as in parts of central Africa. On-going efforts are being made to provide access in other languages through a crowd-sourcing translation tool, and a voice command functionality is being integrated into the app to give access to users who are not able ",
+      "textSha256": "2e6f49346da1f52225b19c1ac20a774a2f6ae411931c4411ed8a18a276cacb07",
+      "section": "PlantVillage Nuru–Cassava Model",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:2f0940769db868fd7c4c453b1ca6c6802b41c361a8091bb171595c5be69da0d0",
+      "text": "We compared the diagnostic capability of PlantVillage Nuru (for CMD, CBSD and CGM-damage) to that of its intended users—agricultural extension officers and farmers—to assess the potential beneficial effects of PlantVillage Nuru for these groups. PlantVillage Nuru had the same overall accuracy for identifying symptoms of CMD, CBSD, and CGM-damage as trained agricultural extension officers, who could identify disease symptoms better than untrained researchers, untrained agricultural extension officers and trained or untrained farmers.",
+      "textSha256": "2f0940769db868fd7c4c453b1ca6c6802b41c361a8091bb171595c5be69da0d0",
+      "section": "Comparison of the Ability of PlantVillage Nuru, Agricultural Extension Agents and Farmers to Correctly Diagnose Symptoms of CMD, CBSD, and CGM on Cassava Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:3779710f11a4ea1b2d92a71996c29bbd27a23aeb627ed0cc81ea4287115de7ee",
+      "text": "Both CMD and CBSD are controlled through the development and deployment of resistant varieties, as well as through the application of phytosanitary measures, including the removal of infected plants during early growth stages and the selection of healthy stems for use as planting material (Dixon et al., 2003; Thresh and Cooter, 2005; Legg et al., 2015; Kawuki et al., 2016). Effective diagnostic methods are vital if these measures are to be successfully implemented. Laboratory methods can be used to test for the presence of the viruses that cause CMD and CBSD (Hong et al., 1993; Monger et al., 2001), however these tests cannot be used at community level, and hence symptom recognition continues to be the most common way of diagnosing CMD, CBSD and CGM-damage (Sseruwagi et al., 2004). Although visual assessment of symptoms is a valuable first-line diagnostic approach for each of these major diseases/pests of cassava, it has not been widely nor effectively applied. Ineffectiveness of the visual assessment of CMD and CBSD is due to the weakly resourced nature of extension systems in most African countries which hinders knowledge transfer from researchers (via extension officers) to farm",
+      "textSha256": "3779710f11a4ea1b2d92a71996c29bbd27a23aeb627ed0cc81ea4287115de7ee",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:3d6ed5305cfccd9a8c6b807cde724d3f4fb6be8ad2dcae49060ca5bc3f6660bc",
+      "text": "PlantVillage Nuru was evaluated by comparing its capability to diagnose cassava diseases to that of expert researchers, other researchers, agricultural extension officers and farmers. This required experts to be highly skilled in determining the presence of cassava diseases based on foliar symptoms. The capability of expert researchers (cassava experts from IITA, Dar es Salaam, Tanzania) to identify foliar symptoms of cassava diseases was therefore determined at the outset.",
+      "textSha256": "3d6ed5305cfccd9a8c6b807cde724d3f4fb6be8ad2dcae49060ca5bc3f6660bc",
+      "section": "PlantVillage Nuru–Cassava Model",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:53d5f628ac0a3aaac86066696f8cefaa08e01624d7c6f1c1547ac51c4906df5c",
+      "text": "en using multiple leaves, indicated that the app might be able fill the knowledge gap between researchers and agricultural extension officers as well as farmers. Digital tools such as PlantVillage Nuru offer great potential for extending the reach and improving the efficiency of agricultural knowledge transfer systems in sub-Saharan Africa, as telecommunications networks continue their rapid expansion through the continent.",
+      "textSha256": "53d5f628ac0a3aaac86066696f8cefaa08e01624d7c6f1c1547ac51c4906df5c",
+      "section": "Comparison of the Ability of PlantVillage Nuru, Agricultural Extension Agents and Farmers to Correctly Diagnose Symptoms of CMD, CBSD, and CGM on Cassava Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:55a6a6a3a8a6384004930681808879b53a3097af113819ddf2195497d95b65f6",
+      "text": "Information and Communication Technology (ICT) platforms in the form of the internet, call-centers and SMS have been adopted to disseminate agricultural information to farmers in several regions including Latin America, Asia, and Africa (Qiang et al., 2012; Tsan et al., 2019). These technologies have shown promising results in reducing the knowledge gap between experts and farmers by enabling transfer of information about basic skills, new technologies and production techniques (Furuholt and Matotay, 2011; Qiang et al., 2012; Misaki et al., 2018).",
+      "textSha256": "55a6a6a3a8a6384004930681808879b53a3097af113819ddf2195497d95b65f6",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:58bec3c24eb03200e0056f7750b56c4a4481b1959fafd57d52ef80915d56ee6b",
+      "text": "We demonstrated that training alone delivered significant improvements in accuracy of disease diagnosis for extension officers but not farmers, indicating that the applied training method might not have been suitable for farmers. Hence further investigations are recommended to determine the most suitable methods for training farmers and how to evaluate the effectiveness of such trainings. Training with PlantVillage Nuru resulted in a slight improvement in the symptom recognition capacity of both agricultural extension officers and farmers, suggesting that a longer period of time might be required to observe more substantial changes in the symptom recognition capacity of its users.",
+      "textSha256": "58bec3c24eb03200e0056f7750b56c4a4481b1959fafd57d52ef80915d56ee6b",
+      "section": "Evaluation of the Teaching Capability of PlantVillage Nuru",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:64f5bf76e0a18d6e83fbb77d2deeee9248b776d76cb7195b0ddaf3a3c09a2a6e",
+      "text": "The ability of PlantVillage Nuru to accurately identify symptoms of CMD, CBSD, and CGM-damage, and therefore diagnose the presence of these diseases/conditions, was examined using 90 cassava leaves (from 15 cassava plants) that were either asymptomatic or symptomatic for CMD, CBSD, and CGM-damage. Importantly, although plants were classified by experts as affected by CMD, CBSD, or CGM, not all inspected leaves of those plants expressed symptoms of those diseases/pests. PlantVillage Nuru could identify asymptomatic leaves with an accuracy above 90%, which is higher than the accuracy for symptomatic leaves (21–59%); it could also identify symptoms of CGM-damage (40–56%) and CMD (52–59%) better than CBSD (21% accuracy) (Table 2). Furthermore, PlantVillage Nuru’s accuracy for identification of CBSD symptoms (21%) was significantly lower than that of CMD (59%) and CGM (56%).",
+      "textSha256": "64f5bf76e0a18d6e83fbb77d2deeee9248b776d76cb7195b0ddaf3a3c09a2a6e",
+      "section": "Ability of PlantVillage Nuru and Cassava Experts to Diagnose Symptoms of the Viral Diseases of Cassava Based on the Examination of Single Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:6ac3ceb215796e32b37774900e9151aedcbcfec7412ec2c291069a9f949f6636",
+      "text": "To evaluate PlantVillage Nuru using CaSRAT, the app was pointed at a laptop screen showing the CaSRAT images at 15 s intervals. Diagnoses provided by PlantVillage Nuru were used to fill in the CaSRAT scoring sheet for determining the app’s accuracy score by comparing its diagnoses with the consensus diagnoses of the experts. Evaluation of PlantVillage Nuru by CaSRAT was done using four different phones (Huawei P10, Samsung Galaxy 4, Tecno Camon CM and Infinix Hot 5) to determine if there was variation in Nuru’s accuracy based on the type of phone used. Additionally, the CaSRAT assessment was conducted twice in order to evaluate potential improvements over time, firstly using PlantVillage Nuru V1.05 (released in March 2018) and secondly with PlantVillage Nuru V2.6.0-39 (released in June 2020).",
+      "textSha256": "6ac3ceb215796e32b37774900e9151aedcbcfec7412ec2c291069a9f949f6636",
+      "section": "Comparison of the Diagnostic Capabilities of Researchers, Extension Officers, Farmers, and PlantVillage Nuru by Using CaSRAT",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:6d0aa2e36d42a2bc62930d0892493d3c57f015637072bd8cf53409ef88245362",
+      "text": "The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.",
+      "textSha256": "6d0aa2e36d42a2bc62930d0892493d3c57f015637072bd8cf53409ef88245362",
+      "section": "Conflict of Interest",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:6da7288c0883375d29e5bf72edce644446482198178292ab50927be1eb8e5a4b",
+      "text": "The value of making diagnoses using more than one leaf was determined and the degree to which results from experts and PlantVillage Nuru matched for upper leaves was assessed by comparing results first for leaf 1 (top upper leaf), then for leaves 1 and 2 (two upper leaves), then for leaves 1, 2, and 3 (three upper leaves). The same process was repeated for lower leaves where the one-leaf comparison was done using the first of the lower leaves, the two-leaf comparison using two lower leaves, and the three-leaf comparison using three lower leaves. Finally, for each of the three conditions (CMD, CBSD, and CGM), percentage matches between expert and PlantVillage Nuru were calculated when using between one and six leaves. The one-leaf comparison used the top upper leaf only. Subsequent comparisons used the following sets of leaves: two-leaf comparison (one upper leaf and one lower leaf); three-leaf comparison (two upper leaves and one lower leaf); four-leaf comparison (two upper and two lower leaves), five-leaf comparison (three upper and two lower leaves), and six-leaf comparison (three upper and three lower leaves). Results for all of the conditions were then combined to give an overa",
+      "textSha256": "6da7288c0883375d29e5bf72edce644446482198178292ab50927be1eb8e5a4b",
+      "section": "Evaluation of In-Field Accuracy of PlantVillage Nuru for Diagnosing the Viral Diseases of Cassava Based on Foliar Symptoms",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:7037cc947cc2913aca843360df5db6f3a7d1575f06647d7e8b853b7c4465aca5",
+      "text": "The ability of cassava experts to accurately identify the symptoms of CMD, CBSD and CGM damage, based on symptoms observed from the leaves, was assessed by comparing visual and molecular diagnosis (through conventional PCR or qPCR amplification of the disease-causing viruses). Two cassava experts, each with at least 3 years of work experience on cassava virus diseases, visually diagnosed 75 cassava plants of five different varieties by assessing the presence or absence of symptoms of CMD and CBSD. The experts randomly selected two leaves (one from the top and the other from the bottom part of each cassava plant) and scored the leaves based on the observed condition. The inspected leaves were sampled and used to test for the presence of the disease-causing virus by molecular diagnosis. The accuracy of expert diagnosis was determined by calculating the proportion of plants for which the symptom diagnoses of experts matched those of the virus test results.",
+      "textSha256": "7037cc947cc2913aca843360df5db6f3a7d1575f06647d7e8b853b7c4465aca5",
+      "section": "Determination of the Capability of Cassava Experts to Diagnose Cassava Diseases Based on Foliar Symptoms",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:70642fe0bb217bbb0b8ea13e204050ab3bf5e637e3c24bcd275193b6ab474cb5",
+      "text": "The assessment tool (CaSRAT) was also used to evaluate the teaching capability of Nuru by determining the ability of agricultural extension officers and farmers trained on cassava pests and diseases to correctly identify symptoms of diseases after using PlantVillage Nuru for about two weeks. There was a significant increase in the ability of the extension agents to identify symptoms of CMD, CBSD, and CGM after the training as evidenced by the increase in their mean accuracy score from 34.9 ± 10.9 to 49.9 ± 13.5% (Tukey HSD p < 0.005) (Figure 4). However, this was not the case for the farmers where there was only a marginal change in their accuracy score after training, from 29.9 ± 9.7 to 31.2 ± 10.2% (Tukey HSD p > 0.5). There was no significant difference in the mean accuracy scores of the agricultural extension officers before and after using PlantVillage Nuru, from 49.9 ± 13.5 to 50.5 ± 14.5% (Tukey HSD p > 0.5). However, the range of the accuracy scores obtained after training and Nuru usage (46–60%) was slightly narrower than that obtained from agricultural extension officers who had only received training without using Nuru (38–61%) (Figure 5).",
+      "textSha256": "70642fe0bb217bbb0b8ea13e204050ab3bf5e637e3c24bcd275193b6ab474cb5",
+      "section": "The Teaching Capability of Nuru",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:73b65e9faeac92ccf7aff9239c34b7330bd8cf277162d37b127a6d3d3433a316",
+      "text": "PlantVillage Nuru was created from a deep learning object detection model that can determine the presence of diseases and pests in plants based on foliar symptoms (Ramcharan et al., 2017, 2019). The model was trained using 2,756 images of cassava leaves with symptoms of cassava pests and diseases, including CBSD, CMD, brown leaf spot (BLS), cassava green mite (CGM), red mite (RM) as well as asymptomatic leaves. Currently Nuru is trained to identify the presence of the most important pest/disease constraints of cassava. These include the viral diseases of cassava (CMD and CBSD) and the damage caused by CGM (sample images are illustrated in Supplementary Material A). In addition, Nuru has been trained to detect damage caused by fall armyworm (FAW), and new extensions will provide identification for maize lethal necrosis disease and early and late blight in potato. All of these will be delivered through one integrated objected detection model that works offline. Together, CMD and CBSD are arguably the greatest causes of economic losses in cassava production in Africa (Legg et al., 2011), while FAW has been reported to cause damage in several major crops including maize, sorghum, rice ",
+      "textSha256": "73b65e9faeac92ccf7aff9239c34b7330bd8cf277162d37b127a6d3d3433a316",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "maize": 1,
+        "rice": 1,
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:7cafaaa4e54eaa62d61bfa0a4eca31ceb25e9baf0a8e406197c75588d30eebbd",
+      "text": "All of the pest and disease conditions of cassava (especially CMD, CBSD, and CGM) have patterns of symptom expression that vary greatly within plants, from plant to plant, and between varieties and they are affected also by virus strain variation, weather conditions and other environmental factors (Hahn et al., 1980; Thresh et al., 1994; Owor et al., 2004a, b; Mohammed et al., 2012). A plant with a recent vector-borne infection of CMD only expresses symptoms in upper leaves (Sseruwagi et al., 2004) and CGM damage is always most prominent on upper leaves (Onzo et al., 2005) while CBSD symptoms are usually present on leaves toward the bottom of the plant (Nichols, 1950). By definition, asymptomatic plants are uniformly symptom-free, which explains the much higher level of accuracy (90%) achieved by PlantVillage Nuru in identifying this condition from a single leaf. These factors highlight the importance of applying multi-leaf assessments when using PlantVillage Nuru. The same principle would also apply to any other app attempting to deliver phone-based diagnoses of cassava diseases and pest damage.",
+      "textSha256": "7cafaaa4e54eaa62d61bfa0a4eca31ceb25e9baf0a8e406197c75588d30eebbd",
+      "section": "Comparison of the Ability of PlantVillage Nuru and Cassava Experts in Diagnosing Symptoms of the Viral Diseases of Cassava Based on Examination of One or More Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:8043e688a8d6669237ac7bf95ff7ece6c43ea4e39ca3e1b0b0ba0032d14e32f8",
+      "text": "The large difference in the symptom identification ability of the trained researchers compared to untrained researchers highlights the difficulty of diagnosing symptoms of CMD, CBSD, and CGM-damage such that only well-trained individuals can do so effectively. By contrast, the difference between the symptom recognition accuracy scores of the trained farmers and agricultural extension officers suggested that the vertical transfer of knowledge from researchers to extension agents is currently inefficient. In order to address this problem, a rigorous training programme might be needed to improve the ability of the agricultural extension agent and farmers to identify and differentiate symptoms of the diseases and conditions that they encounter, and efforts should be made to improve the efficiency with which agricultural extension information flows down to farmers. In order to achieve this, it will also be necessary to tackle the resource constraints which are common features of agricultural knowledge transfer systems in sub-Saharan Africa (Azumah et al., 2018). The ability of PlantVillage Nuru to diagnose disease symptoms with a similar level of accuracy to that achieved by experts, wh",
+      "textSha256": "8043e688a8d6669237ac7bf95ff7ece6c43ea4e39ca3e1b0b0ba0032d14e32f8",
+      "section": "Comparison of the Ability of PlantVillage Nuru, Agricultural Extension Agents and Farmers to Correctly Diagnose Symptoms of CMD, CBSD, and CGM on Cassava Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:841798ac323339152de37328f18f954562ddce0ff8cbf2449422396297eb49f3",
+      "text": "The ability of the experts to diagnose CBSD and CGM-damage on-screen (Table 2), using the images obtained from the 300 leaves (of 50 plants: 15 CMD, 15 CBSD, 15 CGM, 5 asymptomatic), was less than for the in-field analysis of the 50 whole plants. Although humans correctly identified CMD symptoms from 100% of the images obtained from plants tagged in the field as affected by CMD and 97% of images were correctly identified as asymptomatic, levels of image recognition were lower for CBSD (74%) and CGM (76%). The reason for this is that several of the leaves from plants tagged as affected by CBSD or CGM did not express symptoms of these conditions. CBSD-infected plants typically express weak symptoms or no symptoms at all on upper leaves whilst CGM symptoms are only prominent on upper leaves. For this reason, the use of multiple leaves for diagnosis of the whole plant was hypothesized as a means to improve the diagnostic accuracy of PlantVillage Nuru since cassava experts usually inspect the whole plant instead of a few leaves.",
+      "textSha256": "841798ac323339152de37328f18f954562ddce0ff8cbf2449422396297eb49f3",
+      "section": "Ability of PlantVillage Nuru and Cassava Experts to Diagnose Symptoms of the Viral Diseases of Cassava Based on the Examination of Single Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:8738916b03ec9b96d49c90f45f2af2265052b667cb22a78592c0b0c230686737",
+      "text": "The steady increase in the world population and changes in climate are adding pressure to agriculture as the need to produce more food intensifies, and pests and diseases exacerbate these threats to food production. Enhancing the management of emerging pests and diseases along with the production of climate-resilient and disease-resistant crops are some of the efforts that are being put in place to prevent the risk of hunger (Fao et al., 2018). Tools and technologies that can be used for early detection and diagnosis of crop diseases and pests are being encouraged to facilitate their management.",
+      "textSha256": "8738916b03ec9b96d49c90f45f2af2265052b667cb22a78592c0b0c230686737",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:880d55fe9a3a42016b62bc0d4e1f1c0e7d1ba4d9ade91e9b9d0799e36882cfad",
+      "text": "Nuru was able to identify disease symptoms with 54% accuracy when tested on the 170 images used with the CaSRAT, using the same phone that was used for the in-field assessment. However, Nuru’s accuracy for symptom identification was lower (30–41%) for the other three phones assessed using the cassava model V1.05 (Nuru, 2018) (Table 4). Although the average accuracy score of Nuru, 2018 with four phones (40 ± 10%) was slightly lower than that of trained agricultural extension officers (49%) (Tukey HSD p > 0.5), its score in 2020 (65 ± 3%) was significantly higher (Tukey HSD p < 0.05). The accuracy of the cassava model V.2.6 in Nuru, 2020 was higher for all four different phones that were evaluated (62–68% overall accuracy score) suggesting that PlantVillage Nuru’s improvements also enabled the app to perform better in different phones.",
+      "textSha256": "880d55fe9a3a42016b62bc0d4e1f1c0e7d1ba4d9ade91e9b9d0799e36882cfad",
+      "section": "Ability of PlantVillage Nuru, Agricultural Extension Agents and Farmers to Diagnose Symptoms of CMD, CBSD, and CGM on Cassava Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:94d32078da2d6d1c2ceed2aab05255da298d30061d483ede67ad138f5b2c1bf0",
+      "text": "s filled in by the individuals being assessed were then compared to the expert score and the accuracy for symptom recognition for each individual was then calculated as a percentage of leaves that were correctly scored. Detailed information on how the symptom recognition assessment tool was developed can be found in Supplementary Material D.",
+      "textSha256": "94d32078da2d6d1c2ceed2aab05255da298d30061d483ede67ad138f5b2c1bf0",
+      "section": "Development of the Cassava Symptom Recognition Assessment Tool for Validation of the Cassava Model, on PlantVillage Nuru",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:9590892f9bcfd2b6e77d91195dd264f495c9ea6c4f359e8e02124617d8762218",
+      "text": "The training potential of PlantVillage Nuru is based on its ability to show users the symptoms of the diseases/conditions present in the leaves as it is being used (as illustrated in the Supplementary Videos for Healthy-diagnosis, CMD-diagnosis, CBSD-diagnosis, and CGM-diagnosis). This helps users to become familiar with the characteristic symptoms of each of the disease/pest damage types, which over time should enable them to recognize each of these conditions without the aid of PlantVillage Nuru. This learning function is reinforced by PlantVillage Nuru’s library containing images of disease symptoms that the user can access and learn from, in the absence of a mobile network. Furthermore, if the user has access to a mobile network, PlantVillage Nuru can connect the users to researcher experts who can assist in diagnosis of the condition of the plant, through a platform where the user is able to ask questions and share images of their plants (as seen at https://plantvillage.psu.edu/posts). Furthermore, PlantVillage Nuru can link users with the PlantVillage database where users can get information on agricultural practices, diseases, and pests as well as their management techniques",
+      "textSha256": "9590892f9bcfd2b6e77d91195dd264f495c9ea6c4f359e8e02124617d8762218",
+      "section": "Evaluation of the Teaching Capability of PlantVillage Nuru",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:9858d476ee1aea07919d300d9ed66b1161664f2d79201a34e6478d0c8c19ce2b",
+      "text": "Standard protocols for laboratory detection of CMD-causing viruses (Abarshi et al., 2012) and CBSD-causing viruses (Adams et al., 2012) were used. These involved extraction of nucleic acid from the investigated cassava leaves and PCR amplification of the viruses that cause CMD and CBSD. Two leaves, one from the top and the other from the bottom of the cassava plants were sampled from the 75 cassava plants that were investigated. Symptomatic leaflets were labeled, and the leaves were dried prior to analysis.",
+      "textSha256": "9858d476ee1aea07919d300d9ed66b1161664f2d79201a34e6478d0c8c19ce2b",
+      "section": "Molecular Identification of the Viruses That Cause CMD and CBSD From Cassava Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:9a523110ff02f105899bfd4c1d8a8fa6bacec893922ff3fa32bcad26b70ddd75",
+      "text": "The diagnostic models used to develop Nuru are publicly available for independent validation, which allows their reliability to be assessed in diverse geographic regions where different varieties of the investigated plants are grown. This may enable modification of the disease diagnostic models to improve performance based on the condition and variety of the host plant as well as identification of conditions that may need to be included in the training datasets. “Open science” models from other sectors, like genome biology and genetic diseases, have led to rapid advances in the application of machine learning approaches to the development of diagnostics.",
+      "textSha256": "9a523110ff02f105899bfd4c1d8a8fa6bacec893922ff3fa32bcad26b70ddd75",
+      "section": "Improvements Made on PlantVillage Nuru",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:9ad4cacd4ce668f916a8216c1ce9b5dec711435437f4a633dba7b2bd080afc40",
+      "text": "In-field and on-screen symptom recognition accuracy of PlantVillage Nuru were compared to determine if there was a difference in the performance when assessing leaves “on-screen” or “in-field.” To do this, pictures were taken of each of the 300 leaves used for the in-field assessment described above (90 leaves from CMD-affected plants, 90 from CBSD-infected plants, 90 from plants with CGM-damage and 30 leaves that were asymptomatic). PlantVillage Nuru was then used to diagnose these pictures on a laptop screen and the accuracy of PlantVillage Nuru in diagnosing each of the four conditions in-field and on-screen was determined by comparing the diagnoses of the AI system with those of the experts.",
+      "textSha256": "9ad4cacd4ce668f916a8216c1ce9b5dec711435437f4a633dba7b2bd080afc40",
+      "section": "Evaluation of In-Field Accuracy of PlantVillage Nuru for Diagnosing the Viral Diseases of Cassava Based on Foliar Symptoms",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:9caa66579fc5db2278b2d0ea265c6f13b53562c8910825d4bd9db0164ab3c006",
+      "text": "ers, thereby depriving them of relevant information required for accurate diagnosis and management of diseases and pests (Daniel et al., 2013). Mobile-based apps like PlantVillage Nuru have an important potential role to play within extension systems by serving as diagnosis and training tools for extension officers and farmers. In view of the rapid penetration of mobile phone technology in developing countries (GSMA, 2019), such tools will become accessible to the majority of farmers in the near future, which means that their reach will greatly exceed that of existing extension systems.",
+      "textSha256": "9caa66579fc5db2278b2d0ea265c6f13b53562c8910825d4bd9db0164ab3c006",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:a04d28585b1c3e0400ab7dd202fbbb5a61932866ebd8d3ec6d4ad81b490739c7",
+      "text": "Cassava experts were able to achieve a high level of accuracy in correctly identifying the disease affecting cassava plants (CMD or CBSD) using visual-based symptom recognition on leaves which were confirmed to be healthy or contain the disease-causing viruses by molecular diagnostic methods. This may represent the first time that such a visual inspection vs. molecular diagnostics comparison has been made for CMD, and it confirms the otherwise widely held view that CMD is relatively easy to identify based on visual symptom assessments (Abarshi et al., 2012). The small number of false negatives associated with CMD infection, identified in the present study, were thought to be due to latent infection that had not resulted in disease symptom expression.",
+      "textSha256": "a04d28585b1c3e0400ab7dd202fbbb5a61932866ebd8d3ec6d4ad81b490739c7",
+      "section": "Accuracy of Cassava Experts in Diagnosing Symptoms of CMD and CBSD",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:a1af41993db415fff2f61a77e0d7fa428ad01691d821ca2d2a43a8bb9694b2c1",
+      "text": "Additional symptom types that have been proposed for inclusion within the cassava PlantVillage Nuru model include nutrient-deficiency and fungal infection (Howeler, 2002; Hillocks et al., 2002), although these are currently of much lower importance in sub-Saharan Africa than the cassava viruses and CGM. However, the accuracy of the model might be reduced by increasing the number of different conditions with similar symptoms. Therefore other tools which could provide complementary simple, cheap and rapid means for in-field diagnosis of plant diseases (such as pathogen-based biosensors) could be used to enhance the capability of PlantVillage Nuru. Pathogen-based biosensors use the pathogen’s antibodies or nucleic acid for diagnosis (Khater et al., 2017) and hence could act as a confirmatory test for cases where disease symptoms cannot be determined or if there is latent infection. Since pathogen-based biosensors have not yet been developed for in-field diagnosis of the viral diseases of cassava, symptom recognition and lab-based assays will continue to remain the main methods for diagnosis of CMD and CBSD in the immediate future. Therefore, Nuru has an important role to play in build",
+      "textSha256": "a1af41993db415fff2f61a77e0d7fa428ad01691d821ca2d2a43a8bb9694b2c1",
+      "section": "Improvements Made on PlantVillage Nuru",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:a401844a10ea54af76549c33753cbe9854fa3314eebe79498586ce0dada60052",
+      "text": "Ethical review and approval was not required for the study on human participants in accordance with the local legislation and institutional requirements. The patients/participants provided their written informed consent to participate in this study.",
+      "textSha256": "a401844a10ea54af76549c33753cbe9854fa3314eebe79498586ce0dada60052",
+      "section": "Ethics Statement",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:a6cb2754c64dfa784cf0a8738cb9273166a86aacb8728795fd76686aa243db90",
+      "text": "The majority of images that were misdiagnosed by farmers, trained and untrained, had symptoms of CBSD and CGM-damage; these accounted for 37–42% of all misdiagnoses (Supplementary Material E1). The untrained farmers misdiagnosed leaves with CBSD symptoms as healthy, i.e., asymptomatic (24% of all misdiagnoses), and CGM-damage as CBSD and healthy (14% of all misdiagnoses for each condition). On the other hand, trained farmers most commonly confused symptoms of CBSD with those of CGM-damage (12% of all misdiagnoses) and symptoms of CGM-damage with those of CBSD (20% of all misdiagnoses).",
+      "textSha256": "a6cb2754c64dfa784cf0a8738cb9273166a86aacb8728795fd76686aa243db90",
+      "section": "Ability of PlantVillage Nuru, Agricultural Extension Agents and Farmers to Diagnose Symptoms of CMD, CBSD, and CGM on Cassava Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:a7d2f906249e506241436356c21d9ef5dcf9b2efc3c70526a66891fc20417798",
+      "text": "r inputs required for effective pest and disease management.",
+      "textSha256": "a7d2f906249e506241436356c21d9ef5dcf9b2efc3c70526a66891fc20417798",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:aaf495a50c675065458aa91f0857b319262bb6d7716d84c0b3378d215c68d045",
+      "text": "Untrained researchers also confused symptoms of CBSD (41% of misdiagnoses) and CGM-damage (39%) more than CMD, while the majority of the misdiagnoses obtained from trained researchers were due to CGM-damage and co-infection (34 and 37% of all misdiagnoses; Supplementary Material E3). The untrained researchers seemed to have confused symptoms of CBSD with those of CMD (11% of all misdiagnoses), CGM-damage (10% of all misdiagnoses) as well as healthy (7% of all misdiagnoses) and other conditions (14% of all misdiagnoses). On the other hand, trained researchers confused symptoms of CGM-damage with those of CMD and CBSD (12% of all misdiagnoses for each condition).",
+      "textSha256": "aaf495a50c675065458aa91f0857b319262bb6d7716d84c0b3378d215c68d045",
+      "section": "Ability of PlantVillage Nuru, Agricultural Extension Agents and Farmers to Diagnose Symptoms of CMD, CBSD, and CGM on Cassava Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:b3a12898438a093ceb4d5f5e65129200b0e6de532dcc03c4f5c1815a967c8b0e",
+      "text": "However, the overall high level of accuracy in the visual assessment of CMD and CBSD infection achieved by the experts provided a strong basis both for the previous development of the PlantVillage Nuru app (Ramcharan et al., 2019), as well as the use of expert diagnoses as a benchmark for comparison of diagnoses made by other groups as well as the PlantVillage Nuru app itself.",
+      "textSha256": "b3a12898438a093ceb4d5f5e65129200b0e6de532dcc03c4f5c1815a967c8b0e",
+      "section": "Accuracy of Cassava Experts in Diagnosing Symptoms of CMD and CBSD",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:b7fb64d0abfeac0f3965ec2c2a436354e5f5731cf0309f59accbdd68d8da1b73",
+      "text": "The raw data supporting the conclusions of this article will be made available by the authors, without undue reservation, to any qualified researcher.",
+      "textSha256": "b7fb64d0abfeac0f3965ec2c2a436354e5f5731cf0309f59accbdd68d8da1b73",
+      "section": "Data Availability Statement",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:b8ccdd0eae323adde8de913b00ccfab01076a34a08672fdb6cc1248b37697676",
+      "text": "ll matching percentage value between expert and PlantVillage Nuru when using different numbers of leaves for diagnosis. Examples of the leaves that were used for investigating the use of multiple leaves for the diagnosis of the whole plant are illustrated in Supplementary Material B.",
+      "textSha256": "b8ccdd0eae323adde8de913b00ccfab01076a34a08672fdb6cc1248b37697676",
+      "section": "Evaluation of In-Field Accuracy of PlantVillage Nuru for Diagnosing the Viral Diseases of Cassava Based on Foliar Symptoms",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:ba1c404e647a07d6c8ad7b2741954607e69a74529b1d6a15a5fb4fce7f213bca",
+      "text": "Similarly, the majority of misdiagnoses by agricultural extension officers, trained and untrained, were also due to symptoms of CBSD (30%) and CGM-damage (45%) (Supplementary Material E2). Untrained agricultural extension officers confused symptoms of CBSD with those of CMD (22% of all misdiagnoses) and symptoms of CGM-damage with those of CBSD (23% of all misdiagnoses). Trained agricultural officers also confused symptoms of CGM-damage with those of CBSD (28% of all misdiagnoses), however, they seemed to be less clear with symptoms of CBSD as they misdiagnosed some of the leaves with CBSD symptoms as CMD-infected (11% of all misdiagnoses) and CGM-damage (10% of all misdiagnoses).",
+      "textSha256": "ba1c404e647a07d6c8ad7b2741954607e69a74529b1d6a15a5fb4fce7f213bca",
+      "section": "Ability of PlantVillage Nuru, Agricultural Extension Agents and Farmers to Diagnose Symptoms of CMD, CBSD, and CGM on Cassava Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:bcff29d04f33b42968f3f0607768b7ffe4c6877b1dea5f091788a5fd9be55fff",
+      "text": "The location of leaves had an impact on PlantVillage Nuru’s accuracy for identifying symptoms of CGM-damage and CBSD but not CMD. CGM-damage was more accurately identified using upper leaves while CBSD symptoms were more accurately identified using lower leaves. However, the use of six leaves (3-upper and 3-lower) provided the highest likelihood of diagnosis of all conditions, at which the diagnosis of CMD, CBSD and CGM-damage were diagnosed with 93, 73 and 93% accuracy (Figure 1). For this reason, the use of three upper and three lower leaves was the recommended number of leaves suggested for improving the accuracy of the cassava model in Nuru. This is the model that is now implemented in the currently available PlantVillage Nuru app in the Android PlayStore.",
+      "textSha256": "bcff29d04f33b42968f3f0607768b7ffe4c6877b1dea5f091788a5fd9be55fff",
+      "section": "Ability of PlantVillage Nuru and Cassava Experts to Diagnose Symptoms of the Viral Diseases of Cassava Based on the Examination of Single Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:be412fe12bd078aabba217c50f6123be0de138d6c37667db540d4edb3c73eb7a",
+      "text": "PCR amplification was done using a Veriti thermocycler (Applied Biosystems) with the following cycling conditions: initial DNA denaturation at 94°C for 2 min, followed by 30 cycles of denaturation (at 94°C for 30 s), annealing (at 55°C for 30 s) and extension (at 68°C 40 s), then a final extension at 68°C for 10 min. The PCR products were analyzed by gel electrophoresis using 1% (w/v) agarose gels and 1X TAE buffer. The DNA products were stained with GelRed nucleic acid stain (Biotium, California, United States) and the gels were viewed and photographed using the Syngene GBox system (Syngene, Cambridge, United Kingdom). Samples containing DNA bands of about 560 bp were considered as EACMV positive results.",
+      "textSha256": "be412fe12bd078aabba217c50f6123be0de138d6c37667db540d4edb3c73eb7a",
+      "section": "PCR Amplification of Viruses That Cause CMD",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:be795df7626b2673a49c9be4f5d95912977e49d20bdbcf61412990de7db92dab",
+      "text": "Developing ICT tools that are capable of identifying crop disease and pest damage poses a greater challenge due to the variability of symptoms. However, several novel techniques for disease and pest identification that use image recognition systems have been developed (Barbedo, 2014; Tuhaise et al., 2014; Pethybridge and Nelson, 2015; Prasad et al., 2016; Qin et al., 2016; Sladojevic et al., 2016; Fuentes et al., 2017; Johannes et al., 2017; Ramcharan et al., 2017). The image recognition system developed by Tuhaise et al. (2014) is one of the first systems developed for cassava. It estimates disease severity by evaluating the percentage of root necrosis attributed to cassava brown streak disease (CBSD). Even though this method is effective and might be useful for research purposes it is not practical for farmers as it requires plants to be uprooted.",
+      "textSha256": "be795df7626b2673a49c9be4f5d95912977e49d20bdbcf61412990de7db92dab",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:cbbcc0b30b03c63afb06d97d9ca5ac2acc0433cf6c64927522727091dbdda8ed",
+      "text": "Most of the image recognition systems developed for diagnosis of plant diseases provide remote, indirect detection where images of diseased plants are uploaded and analyzed prior to sending feedback to the users. Such technologies are useful to researchers but may be less effective for agricultural extension officers and farmers in areas with limited phone networks. PlantVillage Nuru and Leaf Doctor are currently the only publicly available mobile-based applications that can be used for in-field diagnosis of plant diseases (Pethybridge and Nelson, 2015; Ramcharan et al., 2017, 2019). Both applications can be downloaded, free of charge, from the Apple Store and Android PlayStore. However, PlantVillage Nuru is more geared to application in Africa where Android has a very large market share (>85%; StatCounter Global Stats, 2020). PlantVillage Nuru also provides real-time diagnosis and management advice in the absence of a mobile network, making it ideal for use in remote areas.",
+      "textSha256": "cbbcc0b30b03c63afb06d97d9ca5ac2acc0433cf6c64927522727091dbdda8ed",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:cc8df83b8ab29e46bfcbfe3cbb584326c13284c40cc77fc2e98353370f284b3a",
+      "text": "The extension officers in this group also seemed to confuse symptoms of CBSD with those of CMD (14–19% of all misdiagnoses) and CGM-damage (19–27% of all misdiagnoses) as well as symptoms of CGM-damage with those of CMD (8–12% of all misdiagnoses) and CBSD (16– 20% of all misdiagnoses) (Supplementary Material E5). The percent of images that were misdiagnoses did not differ much after training and the use of PlantVillage Nuru for two weeks.",
+      "textSha256": "cc8df83b8ab29e46bfcbfe3cbb584326c13284c40cc77fc2e98353370f284b3a",
+      "section": "The Teaching Capability of Nuru",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:d07a0a970ecdf097df67f003943bae5fd94f1f955af982d29f6e343cef00d83e",
+      "text": "pended in 100 μL Tris-EDTA buffer (1x). The quantity and quality of the nucleic acid extracts were determined by spectrometry at 260 nm.",
+      "textSha256": "d07a0a970ecdf097df67f003943bae5fd94f1f955af982d29f6e343cef00d83e",
+      "section": "Extraction of Nucleic Acid From Investigated Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:d2cbe9f2bc391e97f106e623917193d406e360dc356e9526880a5b5c9cf2ae2a",
+      "text": "The rapid penetration of affordable smartphone technology throughout rural Africa will certainly ensure that the platform for widespread access to such apps will be in place within the near future. Raising awareness amongst farming communities about the availability and utility of apps such as PlantVillage Nuru is an important next step in promoting this process and will require determined and innovative efforts from stakeholders in agricultural development supported by teams of IT specialists. Crucially, however, the success of these endeavours will ultimately depend on farmers’ access to affordable control measures. Although some of this, such as advice on cultural control techniques, can be delivered through apps, elements such as the provision of high-quality seed/planting material of pest/disease resistant varieties will require investment in more traditional on-the-ground extension approaches. As governments increasingly seek to promote the application of ICT solutions to agricultural development in Africa, strong parallel efforts will be required to strengthen variety development, deployment and dissemination systems as well as sustainable approaches for the delivery of othe",
+      "textSha256": "d2cbe9f2bc391e97f106e623917193d406e360dc356e9526880a5b5c9cf2ae2a",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:d7acd7dda253b4a97498fccac58d2d43e950ca6ac1ffd4e97b23d430206f820f",
+      "text": "Development of smartphone-based technologies for diagnosis of disease and pest damage on plants requires input from experts who understand the phenotypes of the diseases and pests. Therefore, it is important to evaluate the expertise of these experts to ensure that the information used to develop such technologies is as accurate as possible. Quantifying the knowledge of the experts also provides a baseline that can be used to evaluate the effectiveness of the developed technologies. The present study examined the expertise of the experts who generated datasets used for the development of an object-detection model for cassava disease diagnosis based on foliar symptoms, known as PlantVillage Nuru. The symptom recognition capability of PlantVillage Nuru was compared to that of the experts and its intended users so as to determine the effectiveness of the app. Since PlantVillage Nuru was developed as a diagnosis and training tool, its capacity to train users was also evaluated to determine if the app can be used to train its users to recognize the symptoms of diseases and pests affecting their plants and hence improve their diagnosis capability.",
+      "textSha256": "d7acd7dda253b4a97498fccac58d2d43e950ca6ac1ffd4e97b23d430206f820f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:db8ff34a645f29fd7b4e037bedc16722989581fd809a23b44ebc279191b7d917",
+      "text": "The cassava model of PlantVillage Nuru was developed using deep convolutional neural network (CNN) algorithms trained to identify symptoms of CMD and CBSD as well as damage caused by CGM on cassava leaf images (Ramcharan et al., 2017). A total of 2,756 images of asymptomatic and symptomatic cassava leaves from different varieties of cassava plants grown at field sites in coastal Tanzania (Chambezi, Bagamoyo) were selected and annotated by cassava disease experts at the International Institute of Tropical Agriculture (IITA) (Ramcharan et al., 2017). The annotated images were for training the cassava diagnostic model and these included images with symptoms of CBSD (398 images), CMD (388 images), BLS (386 images), CGM (309 images), and RM (415 images) as well as images of asymptomatic leaves (860 images) (Ramcharan et al., 2017). The model was subsequently deployed as a mobile app (PlantVillage Nuru) in Android smartphones and then tested in fields to account for environmental factors and hence determine the best conditions that will enable the model to perform with high accuracy (Ramcharan et al., 2019).",
+      "textSha256": "db8ff34a645f29fd7b4e037bedc16722989581fd809a23b44ebc279191b7d917",
+      "section": "PlantVillage Nuru–Cassava Model",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:e01fe8d5db57f5102ce6202b1d1cdef6fd2e1a557de7df52f25d5dba8c37abb2",
+      "text": "The distinction of sampled plants into those with “mild,” “intermediate,” and “unclear” symptoms gave rise to large differences in the accuracy of single leaf diagnoses by PlantVillage Nuru. The accuracy for diagnosis of intermediate symptoms of CMD and CGM-damage was about 20% higher than that of unclear symptoms and the overall diagnosis accuracy. The diagnostic capacity of Nuru for leaves with mild symptoms was low for all the three conditions (CMD, CBSD, and CGM-damage), probably because images selected for training the app were mostly of leaves with clear symptoms. The overall lower accuracy in identifying CBSD symptoms has been reported previously for PlantVillage Nuru (Ramcharan et al., 2019), and it is a widely published fact that CBSD symptoms are cryptic, seasonally variable and can be difficult to identify, even for experienced researchers (Nichols, 1950; Hillocks and Thresh, 2000).",
+      "textSha256": "e01fe8d5db57f5102ce6202b1d1cdef6fd2e1a557de7df52f25d5dba8c37abb2",
+      "section": "Comparison of the Ability of PlantVillage Nuru and Cassava Experts in Diagnosing Symptoms of the Viral Diseases of Cassava Based on Examination of One or More Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:e25e132fbf0b611e07d466b1e69b2c575147f0f9ec0d3b2c8a7b22b03f05b8a4",
+      "text": "For all disease/pest damage conditions, mild symptoms were correctly identified by PlantVillage Nuru with much lower accuracy (13–37%) than intermediate symptoms (27–83%), whilst symptoms that were considered to be unclear were identified with moderate accuracy (23–63%) (Table 3). Examples of leaf images showing intermediate, mild and unclear symptoms are illustrated in Supplementary Material A. Plants with “intermediate” symptoms had more distinctive and uniformly distributed patterns of disease expression than those with mild symptoms, where symptoms were less prominent on a smaller proportion of leaves. Plants with “unclear” symptoms had symptoms that could be confused with other diseases or conditions, such as mineral deficiency, or brown leaf spot.",
+      "textSha256": "e25e132fbf0b611e07d466b1e69b2c575147f0f9ec0d3b2c8a7b22b03f05b8a4",
+      "section": "Ability of PlantVillage Nuru and Cassava Experts to Diagnose Symptoms of the Viral Diseases of Cassava Based on the Examination of Single Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:e370ee34ab76fe5c444c7f0ba2af4418734afb3a3d5ab44931d09424c99ba657",
+      "text": "CBSD is known to have more cryptic symptoms than CMD (Nichols, 1950) and more frequent latent infection (Adams et al., 2012). Furthermore, the expression of foliar symptoms in CBSD-infected plants has been reported to vary between leaves on the plants, cassava variety, growing conditions (temperature, rainfall, and altitude), age of the plant and the virus isolate involved in causing the disease symptoms (Hillocks and Jennings, 2003; Mohammed et al., 2012; Shirima et al., 2019, 2020). It is therefore unsurprising that there was a lower level of congruence between symptom vs. virus testing identifications for CBSD than was observed for CMD.",
+      "textSha256": "e370ee34ab76fe5c444c7f0ba2af4418734afb3a3d5ab44931d09424c99ba657",
+      "section": "Accuracy of Cassava Experts in Diagnosing Symptoms of CMD and CBSD",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:e4ba38ecf0fc0348ab7864a7a0308db41df1e7d69cd1fe17e426d3cc0a7df38e",
+      "text": "The teaching capability of PlantVillage Nuru was evaluated by determining the ability of agricultural extension agents to identify symptoms of cassava diseases prior to and after using the app. CaSRAT was used to determine the disease diagnosis ability of 30 agricultural extension agents and 50 farmers from Busia County (western Kenya) prior to the introduction and use of PlantVillage Nuru. After the assessment, all the agricultural extension officers and farmers were trained on diseases and pests of cassava and then introduced to the app. Afterwards, both the agricultural extension agents and farmers were divided into two groups, half of whom were given phones with access to PlantVillage Nuru and requested to inspect and collect data from 100 healthy and diseased cassava plants using app, within two weeks. The other half were not given access to PlantVillage Nuru nor asked to collect data from cassava plants. After the two weeks, the symptom recognition ability of extension agents and farmers, with and without PlantVillage Nuru, was assessed using CaSRAT and their symptom recognition accuracy scores were compared.",
+      "textSha256": "e4ba38ecf0fc0348ab7864a7a0308db41df1e7d69cd1fe17e426d3cc0a7df38e",
+      "section": "Evaluating the Teaching Capability of the Cassava Model in PlantVillage Nuru",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:e56d9af448038eff01b77ed090d0fdc808ca7ae6b7dd67fbc689ec0bc488f495",
+      "text": "The amplification reactions were done using a Stratagene MX3000P qPCR machine (Agilent Technologies, New Jersey, United States) with the following thermo-cycling conditions: 30 min incubation at 48° for reverse transcription, initial denaturation of the cDNA at 95°C for 10 min, 40 cycles of denaturation at 95°C for 15 s and annealing and extension at 60°C for 1 min. Fluorescence data were collected during the 60°C step using Stratagene MxPro Real-time qPCR software version 4 (Agilent Technologies, New Jersey, United States). Based on the amplification curves, samples with cycle threshold (Ct) values below 36 were considered as positive results.",
+      "textSha256": "e56d9af448038eff01b77ed090d0fdc808ca7ae6b7dd67fbc689ec0bc488f495",
+      "section": "PCR Amplification of Viruses That Cause CBSD",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:eaf5d7867452aa51258ebbdc68fe7b013eb8c01c61ca764a4f21ccbaab704265",
+      "text": "When the number of leaves examined by PlantVillage Nuru was increased, the diagnosis capacity for all three conditions (CMD, CBSD, and CGM) improved greatly (Figure 1). The use of two leaves per plant improved PlantVillage Nuru’s diagnosis capacity for CMD from 53 to 93% for upper leaves and from 73 to 93% for lower leaves, CGM-damage from 67 to 93% for upper leaves and from 47 to 53% for lower leaves, while at least three leaves were required to achieve a similar level of improvement for diagnosis of CBSD (from 0 to 27% for upper leaves and 33 to 53% for lower leaves) (Figure 2).",
+      "textSha256": "eaf5d7867452aa51258ebbdc68fe7b013eb8c01c61ca764a4f21ccbaab704265",
+      "section": "Ability of PlantVillage Nuru and Cassava Experts to Diagnose Symptoms of the Viral Diseases of Cassava Based on the Examination of Single Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:ec0c197038727dd9f1d40bc6839650caa62eafca7d85f1706115edb677190ae9",
+      "text": "The ability of PlantVillage Nuru to identify symptoms of CMD, CBSD, and CGM damage was tested in the field (using a Huawei P10 smartphone) by selecting 15 plants for each condition, as identified by experts, and five asymptomatic plants, making a total of 50 plants. Of the 15 plants with each disease/pest condition, five plants had intermediate symptoms of the condition, five plants had mild symptoms of the condition and five plants had unclear symptoms of the condition. This last group comprised plants in which symptoms were not typical of symptoms for that condition. Plants in each of these groups were selected by two researchers with at least three years of experience on cassava pests and diseases. For each of the sampled plants, six leaves were assessed, three from the top and three from the bottom part of the plant. During diagnosis with PlantVillage Nuru, the app was pointed at the leaves for a period of 10 s and the symptoms that were detected were identified by boxes that popped up on the diagnosis screen. The degree of congruence between PlantVillage Nuru’s diagnoses and those of the experts, for each of the symptom categories, was determined by calculating the percentage ",
+      "textSha256": "ec0c197038727dd9f1d40bc6839650caa62eafca7d85f1706115edb677190ae9",
+      "section": "Evaluation of In-Field Accuracy of PlantVillage Nuru for Diagnosing the Viral Diseases of Cassava Based on Foliar Symptoms",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:ed1a97f47ecd1bafe1705618fea4c9ee8e40e847087904667b2119f99a82e08b",
+      "text": "ing disease diagnostic capacity of agricultural extension officers and farmers.",
+      "textSha256": "ed1a97f47ecd1bafe1705618fea4c9ee8e40e847087904667b2119f99a82e08b",
+      "section": "Improvements Made on PlantVillage Nuru",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:ee412cb0ce70e3a32663dcdfc5422578e2e07ee8b87cc5960d2b63dba7e1026e",
+      "text": "The model that we tested here has already been updated and continuous improvements are being made as more data become available, so the diagnosis capacity of PlantVillage Nuru is expected to increase over time. Improvements in smartphone technology will also contribute to better performance of the app, since newer smartphone models tend to have better cameras which enhance sensitivity and accuracy of PlantVillage Nuru.",
+      "textSha256": "ee412cb0ce70e3a32663dcdfc5422578e2e07ee8b87cc5960d2b63dba7e1026e",
+      "section": "Improvements Made on PlantVillage Nuru",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:f155a6fd39c60bd169538122184be246dd771588ee1215cac7ff30c405a59bbd",
+      "text": "o score the images based on the symptom/condition that they observed. Average scores were obtained for each set.",
+      "textSha256": "f155a6fd39c60bd169538122184be246dd771588ee1215cac7ff30c405a59bbd",
+      "section": "Comparison of the Diagnostic Capabilities of Researchers, Extension Officers, Farmers, and PlantVillage Nuru by Using CaSRAT",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:f7afda04f389967a3acc33cabccb88a950f0e089e64abbda9765cd1342167e65",
+      "text": "LM, NM, MN, AR, AK, HM, PM, and JL collected the data. LM and JL prepared the manuscript. JL and DH supervised the projects. All authors contributed to the article and approved the submitted version.",
+      "textSha256": "f7afda04f389967a3acc33cabccb88a950f0e089e64abbda9765cd1342167e65",
+      "section": "Author Contributions",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:f7fcb86efd21d633c3a7c6e906177b641618cc53388afc16fc6b66e1c9cf0d1f",
+      "text": "Prior the PCR amplification the cassava leaves were dried, ground and total nucleic acid was extracted using a cetyl trimethyl ammonium bromide (CTAB) extraction procedure. Briefly, 1 mL of CTAB buffer (containing 2.0% w/v CTAB, 2.0% PVP, 25 mM EDTA, 2.0 M NaCl, 100 mM Tris HCL pH 8.0, and 0.2% β-mercaptoethanol which was added immediately before extraction) was added to the dried cassava leaves. The leaves were then ground and incubated at 65°C for 15 min to lyse the cells to facilitate the separation of polysaccharides and polyphenols from the cellular material. An equal amount of chloroform:isoamyl alcohol (24:1) was added to the cell lysate to separate the nucleic acids from the cell lysate, the nucleic acid was precipitated from the solution by adding 0.6x volume of cold isopropanol prior to incubation at −20°C for 30 min followed by centrifugation at 13,000 rpm and 4°C for 10 min. The supernatant was discarded and the nucleic acid pellet was washed twice by adding 700 μL of 70% ethanol followed by vortexing and incubating at −20°C prior to centrifugation at 13,000 rpm for 5 min. Afterwards, the ethanol solution was removed, the nucleic acid pellet was air-dried and then resus",
+      "textSha256": "f7fcb86efd21d633c3a7c6e906177b641618cc53388afc16fc6b66e1c9cf0d1f",
+      "section": "Extraction of Nucleic Acid From Investigated Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:f8e1f18922f87024b9d60f02c6737925d4080782a60b12dab41631394da48f22",
+      "text": "The diagnostic capabilities of 60 people in three major categories (researchers, extension agents and farmers) were compared. For each major category, there were 10 who had been trained on cassava pests and diseases and 10 who had not. Both sets of researchers were from IITA-Tanzania, whilst the sets of extension officers and farmers (both trained and untrained) were from Mkuranga District, south of Dar es Salaam, Tanzania. The farmers evaluated in this study were all cassava growers and they were from one of the main cassava growing regions in Tanzania. The trained farmers were selected from farmers that had been involved in a study between 2014 and 2016 investigating the effectiveness of community phytosanitation in reducing the effects of cassava diseases (Legg et al., 2017). This group had received training on each of the major pests and diseases of cassava. The untrained farmers were selected from farmers that had not participated in the phytosanitation study. All farmers selected had been growing cassava for at least 5 years. During the assessments of accuracy in symptom recognition for the various groups tested, each individual was shown the CaSRAT images and was requested t",
+      "textSha256": "f8e1f18922f87024b9d60f02c6737925d4080782a60b12dab41631394da48f22",
+      "section": "Comparison of the Diagnostic Capabilities of Researchers, Extension Officers, Farmers, and PlantVillage Nuru by Using CaSRAT",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:fa1602b4dee026e57b9c2d679aa135c956745ab41c8308d4bc10e572af3edb5c",
+      "text": "The on-screen accuracy of PlantVillage Nuru for identifying symptoms of CMD, CBSD, and CGM-damage as well as asymptomatic leaves was similar to the in-field accuracy (Table 2). PlantVillage Nuru’s accuracy for identifying symptoms of CMD and CGM-damage in-field (59 and 56%, respectively) was slightly higher for than that obtained from on-screen diagnosis in CaSRAT (52 and 40%, respectively) while accuracy for identifying CBSD symptoms was the same in both cases (21%). On the other hand, the on-screen accuracy of PlantVillage Nuru for identification of asymptomatic leaves (97%) was slightly higher than that of in-field diagnosis (90%). Overall, accuracy scores for PlantVillage Nuru “in-field” and “on-screen” were very similar (Table 2), which demonstrates the validity of using CaSRAT to compare the “on-screen” accuracy of PlantVillage Nuru with that of humans.",
+      "textSha256": "fa1602b4dee026e57b9c2d679aa135c956745ab41c8308d4bc10e572af3edb5c",
+      "section": "Ability of PlantVillage Nuru and Cassava Experts to Diagnose Symptoms of the Viral Diseases of Cassava Based on the Examination of Single Leaves",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2020.590889:fef5ae968dd455daf0587ec6b3bfcd1deb4352b25dac764c45b729ad94a33e0d",
+      "text": "Hence, with time, PlantVillage Nuru can provide a quick, cost-effective and easily accessible means for disseminating knowledge and ensuring continuous training of agricultural extension agents and farmers, thereby improving their skills in pest/disease identification and management. On-going work in western Kenya indicates that Nuru is improving disease diagnosis skills of cassava farmers suggesting that efforts to scale out the use of Nuru across the cassava-growing regions of Africa will improve farmers’ recognition and knowledge of cassava diseases/pests, which will contribute to improved disease/pest control and greater productivity.",
+      "textSha256": "fef5ae968dd455daf0587ec6b3bfcd1deb4352b25dac764c45b729ad94a33e0d",
+      "section": "Evaluation of the Teaching Capability of PlantVillage Nuru",
+      "source": {
+        "pmcid": "PMC7775399",
+        "doi": "10.3389/fpls.2020.590889",
+        "url": "https://doi.org/10.3389/fpls.2020.590889",
+        "title": "Accuracy of a Smartphone-Based Object Detection Model, PlantVillage Nuru, in Identifying the Foliar Symptoms of the Viral Diseases of Cassava–CMD and CBSD",
+        "authors": [
+          "Latifa M. Mrisho",
+          "Neema A. Mbilinyi",
+          "Mathias Ndalahwa",
+          "Amanda M. Ramcharan",
+          "Annalyse K. Kehs",
+          "Peter C. McCloskey",
+          "Harun Murithi",
+          "David P. Hughes",
+          "James P. Legg"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7775399/fullTextXML",
+        "retrievalSha256": "b834295a5818e5210aca2ea6bc30494bbf94fb79d6538b8a5338c1c24c0f9738"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

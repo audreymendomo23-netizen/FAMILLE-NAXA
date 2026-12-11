@@ -1,0 +1,1730 @@
+{
+  "source": {
+    "pmcid": "PMC11729969",
+    "doi": "10.1371/journal.pone.0316457",
+    "url": "https://doi.org/10.1371/journal.pone.0316457",
+    "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+    "authors": [
+      "William Stafstrom",
+      "Francis Ngure",
+      "John Mshanga",
+      "Henry Wells",
+      "Rebecca J. Nelson",
+      "John Mischler"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+    "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0316457:0172c68c1db82087d32f65c46a466de178c8b79464faf4eacf4ed29d84a809fb",
+      "text": "This study aimed to serve as an example for how future monitoring efforts can better understand mycotoxin risk in smallholder agricultural contexts. We validated the importance of key elements of such a mycotoxin monitoring network: sampling at local nodes of maize processing, contextualizing the system with local feedback, capturing high resolution environmental variation, and using portable low-cost spectral sensors of grain quality. This work underscored the importance of using multiple indicators of mycotoxin risk in resource-limited and decentralized food systems. Scaling mycotoxin monitoring within smallholder settings is critical to predicting mycotoxin hotspots and ensuring a rapid response to a potential mycotoxicosis outbreak. It can also help to identify persistent factors that drive mycotoxin exposure and use them as a platform for sustainable mitigation efforts. This study demonstrated that integrating information on diverse risk factors bolstered mycotoxin modeling and improved understanding of mycotoxin dynamics.",
+      "textSha256": "0172c68c1db82087d32f65c46a466de178c8b79464faf4eacf4ed29d84a809fb",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:04c2ed5465991127e152de3e817afa90da48f9731f107e1858cc698ef10d4ef7",
+      "text": "Mixed linear models were used to model aflatoxins and fumonisins. First, a mixed linear model was built using the first five NIR PCs, the first three NDVI PCs, the first five soil PCs as fixed effects and mill village as a random effect. Before constructing linear mixed models, the mean at each of the 88 grain mills was calculated for all attributes of the 306 samples, and these values were used for the response and predictor variables.",
+      "textSha256": "04c2ed5465991127e152de3e817afa90da48f9731f107e1858cc698ef10d4ef7",
+      "section": "2019 mycotoxin models",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:04e121f6ceab26b2f81d0f9f66ae94fec766333f37e4459b61c2e5aba76b692e",
+      "text": "All food surveys occurred in Kongwa District, Tanzania, which has an area of 4,041 square kilometers and a semi-arid agro-pastoral farming system. Among the district’s 309,973 residents, many are smallholder farmers who grow maize as a staple crop in a high temperature and low rainfall (average of 700 mm of rainfall per year) environment [64]. The main crops by cultivated area are maize, millet, sunflower, groundnuts, cassava, and sorghum [64]. This district was also the site of a randomized control trial for testing the effect of aflatoxin exposure on childhood stunting [65].",
+      "textSha256": "04e121f6ceab26b2f81d0f9f66ae94fec766333f37e4459b61c2e5aba76b692e",
+      "section": "Study site",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:0bbdbb7f4d5859cee8be87166d84740058e6f3fa4470ee1c60d8c0463edf6b08",
+      "text": "Respondents processed their maize using different methods: 1) milling whole grain (dona), 2) dehulling and milling (sembe), and 3) dehulling, soaking in water for at least one night, and then milling (kiwerege). These processing choices were influenced by a variety of factors including food security, labor required, food quality, and personal preference. For instance, some would opt to go to certain mills based on their preference for how much bran and germ would be removed in the dehulling process.",
+      "textSha256": "0bbdbb7f4d5859cee8be87166d84740058e6f3fa4470ee1c60d8c0463edf6b08",
+      "section": "Kongwa District survey insights",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:0d584299f0b6fc373dda8d1d36a246bfede691bf69ea820de250913bf745248a",
+      "text": "In resource-limited contexts, regulatory enforcement of mycotoxins is generally weak. The lack of effective regulation in many mycotoxin-prone environments means that chronic and episodic exposure to high levels of mycotoxins causes severe public health consequences. Liver cancer is associated with chronic aflatoxin consumption, in utero aflatoxin exposure increases rates of growth faltering, childhood stunting is associated with the presence fumonisin and aflatoxin in baby foods, and outbreaks of acute aflatoxicosis in Kenya and Tanzania have resulted in hundreds of deaths [5–12]. Frequently, one of the primary sources of mycotoxin-contaminated food is maize.",
+      "textSha256": "0d584299f0b6fc373dda8d1d36a246bfede691bf69ea820de250913bf745248a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:0e665d9ddb44a00cfa285b15fd5fe1b0c2a393d1d30042d6257bdb32ad38e402",
+      "text": "In 2019, millsheds were calculated for individual samples by converting reported farm-to-mill walking times into estimated distances from the grain mill. To find estimated distances the reported time was divided by a 3 km/hour walking speed. Further restrictions were a 0.5 km minimum and 10 km maximum on walking distances. Any unreported distances were assigned the mean walking distance. These distances were used to create a distance buffer radius from the grain mill for extracting and averaging soil and NDVI values for each sample (S2 Table).",
+      "textSha256": "0e665d9ddb44a00cfa285b15fd5fe1b0c2a393d1d30042d6257bdb32ad38e402",
+      "section": "Geospatial datasets acquisition and processing",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:1b3ddadef6403ea3dd21933aaac8cd38d5e58cbd654ceb61fe1b0a849bcb3242",
+      "text": "Maize was planted as early as the beginning of October 2018, but most farmers planted in December 2018 or January 2019. Farmers explained that their planting decisions were guided by local rainfall patterns and their individual risk tolerance. Planting immediately after the initial rains in early December was described as a higher risk decision, while those with moderate risk tolerance planted in late December, and the most risk averse waited until January to plant after rains had definitively established. Season length (harvest dekad-planting dekad) had a median of 14 dekads (~140 days), but maize was in the field for as little as 8 dekads and as long 22 dekads. These season lengths can be explained in part by farmers allowing their maize to dry in the field and harvesting portions of their field as needed.",
+      "textSha256": "1b3ddadef6403ea3dd21933aaac8cd38d5e58cbd654ceb61fe1b0a849bcb3242",
+      "section": "Kongwa District survey insights",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:20436266244c73ec8cc7277744dbc04724a13432a4bcca1498a955937a51485b",
+      "text": "Farmers used very few inputs. Most seed had been saved from the previous year, fertilizer use was rare, and there were no reports of irrigation. In terms of pre-harvest conditions, nearly all farmers reported that their maize experienced drought-like conditions, especially in the middle of the season (February-March). Though there is commonly a short break in rains in January or February, the intensity and duration were described as more severe than normal in the 2018–2019 growing season. Most farmers allowed their maize to mature and dry in the field before harvesting, and they reported that this matured and dried maize was rained on. Farmers grew their maize in diverse cropping systems with two to six other crops intercropped with their maize. Leguminous and oil crops were the most common classes of crops, with the cash crop sunflower being the most common choice for intercropping.",
+      "textSha256": "20436266244c73ec8cc7277744dbc04724a13432a4bcca1498a955937a51485b",
+      "section": "Kongwa District survey insights",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "irrigation": 1,
+        "drought": 1,
+        "fertilizer": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:2467f37afb5f43be197c652e510baec98246152725f321a8d153932be26bcab7",
+      "text": "Cost-effective and portable spectral devices, like the SCiO used in this study, have been tested for a variety of agricultural applications such as cultivar identification, cassava starch phenotyping, and quantifying milk nutrients [79–81]. We further demonstrated the utility of a relatively low-cost NIR spectrometer by using spectral information to both classify different maize flour types and model a portion of variation in maize aflatoxins and fumonisins. NIR signatures capture a wealth of information on the biochemical composition of maize grain, and they could help to model mycotoxins by indirectly accounting for associated risk factors (flour type, variety, soil quality). Future work could substantially improve on these efforts with improved spectrometers and larger sample sizes, and improved spectral detection of mycotoxins should be prioritized to expand mycotoxin monitoring, ideally validated by gold-standard quantification methods.",
+      "textSha256": "2467f37afb5f43be197c652e510baec98246152725f321a8d153932be26bcab7",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "maize": 1,
+        "soil": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:32445b9a30b4577c46507423154542695c714d8ea849fd83db1c3d43cee50f79",
+      "text": "Environmental datasets with high spatial and temporal resolution are increasingly useful for agricultural applications due to improved satellite imagery (e.g., Sentinel-2), more powerful statistical modeling techniques (e.g., machine learning methods), and collaborative efforts to generate agriculturally-relevant metrics (e.g., Famine Early Warning Systems Network (FEWSNET)) [40–43]. Such datasets enable enhanced monitoring of pre-harvest mycotoxin risk factors in rural settings. Combined with georeferenced mycotoxin data, they are vital to developing statistical models that can predict the distribution of mycotoxins across a landscape. For example, in Georgia, USA, weather station data was combined with soil drainage, normalized difference vegetation index (NDVI), and thermal infrared data to model historical aflatoxin contamination in maize [44]. In SSA, NDVI imagery predicted groundnut aflatoxins in Mali, while in Kenya, a combination of NDVI, rainfall, and soil data enabled modeling of maize aflatoxins [45, 46].",
+      "textSha256": "32445b9a30b4577c46507423154542695c714d8ea849fd83db1c3d43cee50f79",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:3cc7e8b1a38d87d2788f532352428235f26ff387f3949fba093b9b2e792ec0a9",
+      "text": "In 2015, milled maize samples collected from grain mills and household stores had a geometric mean (95% CI) of 11.6 μg/kg (9.1–14.7 μg/kg) for maize aflatoxins, and 0.094 mg/kg (0.071–0.12 mg/kg) for maize fumonisins. Maize mycotoxin contamination was more severe in 2019 than in 2015, with a geometric mean (95% CI) of 29.9 μg/kg (25.0–35.7 μg/kg) for total aflatoxins and 0.80 mg/kg (0.70–0.99 mg/kg) for total fumonisins (Fig 5). In relation to the East African Community’s standards for maize flour, a substantial percentage of 2015 (47.7%) and 2019 (78.4%) samples exceeded the 10 ppb (μg/kg) maximum level for total aflatoxins. For total fumonisins, the 2 ppm (mg/kg) maximum limit was not exceeded by any samples in 2015, but it was exceeded by 18.6% of 2019 samples [77].",
+      "textSha256": "3cc7e8b1a38d87d2788f532352428235f26ff387f3949fba093b9b2e792ec0a9",
+      "section": "Mycotoxins and surveyed risk factors",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:47747ae5f6c6562f9051d9d0e0188724ba32bf4aabbaa4bc99f94f8c32772133",
+      "text": "Cornell University’s Institutional Review Board provided the ethical approval for farmer questionnaires (Protocol ID# 1809008284). As documented in the approval’s standard operating procedure for this study, individual farmer interviews were conducted in Swahili. Research team members read a script to potential participants explaining the purpose of the study and the criteria for participant inclusion, and, if they qualified, their consent for a sample and a brief interview was politely solicited. Oral informed consent was documented by the lead member of the research team on the data form and witnessed by the second member of the team. No identifying information was recorded, and data were analyzed anonymously. Administrative permission to visit local grain mills was received from the Kongwa District Executive Director.",
+      "textSha256": "47747ae5f6c6562f9051d9d0e0188724ba32bf4aabbaa4bc99f94f8c32772133",
+      "section": "Ethical considerations",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:4bee95908788c9be8ef3e59dc0e0a2ca0b30c713fc1eb41ea5114b917dcd8ef3",
+      "text": "One-way analysis of variance (ANOVA) was used to test the effect of maize flour type on transformed aflatoxin or fumonisin levels within each year. If significant, post-hoc pairwise t-tests between each group were performed and the Holms method was used to adjust for multiple comparisons.",
+      "textSha256": "4bee95908788c9be8ef3e59dc0e0a2ca0b30c713fc1eb41ea5114b917dcd8ef3",
+      "section": "2019 mycotoxin models",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:51232082a3823539500da405c4db3148eaea3a0c716a5944449f983eee11fd54",
+      "text": "To ensure that non-farmland signals (e.g. those from inhabited areas, rangeland, bodies of water, brush or forest, etc.) were not included in the analysis, cropland was classified using representative wet season imagery. For each year-dataset combination, non-cropland pixels were masked and excluded from further analyses.",
+      "textSha256": "51232082a3823539500da405c4db3148eaea3a0c716a5944449f983eee11fd54",
+      "section": "Geospatial datasets acquisition and processing",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:512ed0918d8c82b9a95a5d222a19d1f9a2deb06804ce9a417933a0879039994f",
+      "text": "Ensuring safe and secure food systems is a global priority, and mycotoxin contamination is a significant obstacle to this goal. Mycotoxins are secondary metabolites produced by fungal plant pathogens that are toxic to humans and livestock. The negative effects caused by trace amounts of mycotoxins in staple foods are a significant challenge to food security, causing economic losses and burdens on public health [1, 2]. Globally, mycotoxins exceed regulatory limits in an estimated 25% of foods [3]. High-income countries employ resource-intensive regulatory structures and repurpose or eliminate foods exceeding established mycotoxin standards. These systems are largely effective but incur significant economic costs; in the United States of America, crop losses and mitigation efforts cost the economy an estimated $1.5 billion annually [4].",
+      "textSha256": "512ed0918d8c82b9a95a5d222a19d1f9a2deb06804ce9a417933a0879039994f",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:516d72274391de03deeae7674bad31f9f79ae7099b2fa03014fbe1506e986845",
+      "text": " duplicate samples within plates were held to a 10% CV threshold. Total aflatoxin and fumonisin values were positively skewed, and a log10-transformation was applied to each prior to inclusion in statistical models (S1 and S2 Tables).",
+      "textSha256": "516d72274391de03deeae7674bad31f9f79ae7099b2fa03014fbe1506e986845",
+      "section": "Mycotoxin assays",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:54f6997b4131a66bca40c7f770e5176b38435f91bcd74de39f54451ce2d9ff63",
+      "text": "A total of 128 maize samples were collected during this food survey. Total aflatoxins and fumonisins from milled samples were quantified in the field using their respective Neogen Reveal Q+ lateral flow strips. For whole kernel samples, milling and quantification were performed within one week of collection at Nelson Mandela African Institute of Science and Technology (NM-AIST) in Arusha, Tanzania. For aflatoxin and fumonisin extractions, a random 10 g sub-sample of milled maize was placed in 50 ml of 65% ethanol, vortexed for three minutes, and filtered with Whatman #1 filter paper. Then, extracted fumonisins and aflatoxins were assayed according to Neogen kit protocols. Aflatoxins or fumonisins were quantified from their lateral flow strips using the Lab-on-Mobile-Device platform (Mobile Assay Inc.) [66]. Samples that exceeded the Neogen Reveal Q+ limits of detection (2 μg/kg for aflatoxin, and 300 μg/kg for fumonisin) were serially diluted and retested.",
+      "textSha256": "54f6997b4131a66bca40c7f770e5176b38435f91bcd74de39f54451ce2d9ff63",
+      "section": "Mycotoxin assays",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:5d62dcb7d977e7c005df1395baaeee4adffe315fafe4cded33d7cae4d80b0ec5",
+      "text": "Our findings regarding maize processing in Kongwa District highlighted the interconnected tensions among food safety, food security, domestic labor, and cultural preferences. In Tanzania, dehulled maize flours (sembe or kiwerege) are often preferred as they produce whiter and softer ugali compared to whole grain flour (dona) [58]. Dehulled flours also take more time and labor, especially in the production of the highly valued kiwerege, which requires soaking dehulled maize in water for 1–6 days prior to milling [58]. From food security and nutritional perspectives, the dehulling process removes a significant fraction of edible maize (5–25% for sembe and 30–40% for kiwerege), and these dehulled flours are more carbohydrate-dense since they lack the nutrient-rich germ and bran [14]. Our findings indicated a preference for dehulled maize flours in Kongwa District, and confirmed the mycotoxin-reduction effect of dehulling, particularly for fumonisins [56, 58]. Processing techniques like dehulling should be accounted for, not only when monitoring maize mycotoxins, but also when considering them as part of mitigation efforts, as there are accompanying implications on food quality, food s",
+      "textSha256": "5d62dcb7d977e7c005df1395baaeee4adffe315fafe4cded33d7cae4d80b0ec5",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:690e6457d86c89c46d20c8b012ec7ccbfbd1a092bf4cf2250a198862fd46b435",
+      "text": "Soil plays a vital role in supporting plant health and can serve as a buffer against potential stressors. Whereas a pre-harvest factor like NDVI varies within seasons and across years, available soil data were static relative to time. Assessment of a soil factor that has been negatively associated with mycotoxin contamination, soil organic carbon (SOC), showed that millsheds’ values did not differ significantly across years (Fig 3).",
+      "textSha256": "690e6457d86c89c46d20c8b012ec7ccbfbd1a092bf4cf2250a198862fd46b435",
+      "section": "Kongwa District environmental insights",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:6ebe2619c00cf7391f3a4c5795d4cb3dedfd8a25b41cab6eb9a6266783720759",
+      "text": "Linear regression models from the 2015 survey offered key insights into the drivers of maize aflatoxin and fumonisin contamination. In modeling all samples, certain effects were shared between aflatoxin and fumonisin models; purchased maize increased aflatoxins and fumonisins, while kiwerege flour had a negative effect on both, and sembe flour was negatively associated only with fumonisins (Tables 2 and 3).",
+      "textSha256": "6ebe2619c00cf7391f3a4c5795d4cb3dedfd8a25b41cab6eb9a6266783720759",
+      "section": "Modeling maize aflatoxins and fumonisins",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:753612f1ad5076927155badbccb8a5681dcbc4565e1f97980df008ce17390cf9",
+      "text": "As in the 2015 survey, the 2019 models showed the influence of pre-harvest environmental factors on maize aflatoxin and fumonisin levels. NDVI covariates were more influential in 2019 models, perhaps because there was more variation in NDVI during this growing season. Furthermore, the 2019 models demonstrated the utility of including proximate sensing predictors, in the form of NIR reflectance measures, in complementing pre-harvest environmental factors.",
+      "textSha256": "753612f1ad5076927155badbccb8a5681dcbc4565e1f97980df008ce17390cf9",
+      "section": "Modeling maize aflatoxins and fumonisins",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:76d7c73e67588dc48b8ba9570ddddc50d73756db7b98a10a2fe67f68c61c0ad3",
+      "text": "Data processing and statistical analysis were conducted in R version 4.3.1 [68]. For NIR data, the prospectR package was used to pre-process NIR wavelengths [69]. For environmental data processing, the raster package was used [70]. For linear mixed models, the lme4 package was used to construct the models, the lmerTest package was used to identify significant covariates, and the MuMin package was used to calculate conditional and marginal coefficients of determination [71–73]. Random forest modeling and variable importance calculations were performed using the randomForest package in R [74]. Elevation data for each location were acquired using the elevatr package in R [67]. Data were visualized using the ggplot2 and ggpubr R packages [75, 76].",
+      "textSha256": "76d7c73e67588dc48b8ba9570ddddc50d73756db7b98a10a2fe67f68c61c0ad3",
+      "section": "Software and data analysis",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:7e9b25c9958ff69263ebae11e3c4d898e4eef897933f18c6a37fc89f4817bc5f",
+      "text": "Respondents were interviewed about the growing conditions of their maize, their agronomic decisions, and their storage and processing choices, and their responses were recorded in the ODK collect app (S1 Appendix, Get ODK Inc.). Following the interview, the customer’s milled maize was sampled (approximately 300 g), and customers were compensated for their time and maize sample with 2,000 Tanzanian shillings (~US$1). In total, surveyors visited 90 grain mills in 38 villages and conducted 342 surveys, collecting the corresponding number of maize samples.",
+      "textSha256": "7e9b25c9958ff69263ebae11e3c4d898e4eef897933f18c6a37fc89f4817bc5f",
+      "section": "Sampling and questionnaires",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:815c1f5ce1e0aa70b9958b9672fb84e03463b44d849469b7bf76e5ca695ada2f",
+      "text": "and dry areas of SSA where both A. flavus and F. verticillioides thrive and produce aflatoxins and fumonisins, respectively [22, 23].",
+      "textSha256": "815c1f5ce1e0aa70b9958b9672fb84e03463b44d849469b7bf76e5ca695ada2f",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:854b77df574b09c528b63116556ce2038c7a8d3ebe1f9232c4b307f24fc174d8",
+      "text": "Before mycotoxin extraction, a random subsample of each milled maize sample was scanned three times with a SCiO mini NIR (near-infrared) spectrometer (Consumer Physics). This spectrometer measured reflectance from 740–1070 nm at 1 nm intervals, but because of noise at either end of this spectrum, the range was trimmed to 766–1044 nm. For each sample, the mean reflectance of the three replicate measurements was calculated (S2 Table). To account for light scattering and variability in sensor-sample distance, pre-processing techniques were applied to the mean reflectance values. First, the wavelengths were smoothed using a Savitzky-Golay transformation (differentiation order = 1, polynomial order = 1, window size = 13), and then these transformed wavelengths were normalized using a standard normal variate transformation. A principal components analysis (PCA) was performed on these 279 pre-processed wavelengths.",
+      "textSha256": "854b77df574b09c528b63116556ce2038c7a8d3ebe1f9232c4b307f24fc174d8",
+      "section": "NIR analysis",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:878670564e350faf4baad1d9d5f87cad1a44ff9941d0087ae1ea1a91b5e9e98f",
+      "text": "We defined a millshed as the catchment area that was likely to contain farms whose harvests were brought to a given mill. These millsheds were used to capture local environmental variation from high resolution datasets. For the 2015 dataset, NDVI and soil values were extracted from a 5 km radius buffer surrounding each georeferenced mill and averaged (S1 Table). Household samples were assigned the value of their nearest millshed.",
+      "textSha256": "878670564e350faf4baad1d9d5f87cad1a44ff9941d0087ae1ea1a91b5e9e98f",
+      "section": "Geospatial datasets acquisition and processing",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:88590c40a728db6436fca47a7de0fb03d978dd0b736fc411083a4fb76e18bbb0",
+      "text": "We documented higher levels of maize aflatoxin and fumonisin contamination in the 2019 survey, and pre-harvest abiotic stress likely influenced this outcome. The plant health of millsheds in the 2018–2019 growing season, as measured by dekadal NDVI, was reduced compared to both the 2014–2015 season and to the historical norm. These reductions were especially prominent during key flowering, grain fill, and maturity periods. This reinforces the evidence that maize under abiotic stress during these critical periods is more susceptible to aflatoxin and fumonisin contamination [38, 39]. In 2019, farmer questionnaires also provided insights on environmental drivers of mycotoxin accumulation, as the majority reported that their matured maize was rained upon. Late season rains have been implicated as a pre-harvest risk factor for aflatoxins, as they promote A. flavus growth on already infected ears [38].",
+      "textSha256": "88590c40a728db6436fca47a7de0fb03d978dd0b736fc411083a4fb76e18bbb0",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:8a3479cd227d61fa83ad5e919f410b95270a51b68e1db9789ec5a32c68309b97",
+      "text": "The elevation of each household or grain mill’s coordinates was acquired from AWS terrain tiles [67]. Environmental datasets were identified based on several criteria including: high spatial resolution (<1 km2), previously identified as a pre-harvest risk factor for aflatoxin or fumonisin contamination, and, when applicable, high temporal resolution (≤1 dekad or 10 days). Two datasets that satisfied these criteria had 250 m2 spatial resolution: 1) dekadal temporally-smoothed NDVI from FEWSNET, and 2) soil attributes at depth intervals in SoilGrids250m [41, 42]. Based on reported planting and harvest dates in 2019, the maize growing season was defined as spanning December dekad 1 to May dekad 3. For the 2014–2015 and 2018–2019 growing seasons, NDVI values were acquired from the USGS FEWSNET data portal for these 18 dekads.",
+      "textSha256": "8a3479cd227d61fa83ad5e919f410b95270a51b68e1db9789ec5a32c68309b97",
+      "section": "Geospatial datasets acquisition and processing",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:8cebf3113c173607211b4f1e0c2ad0522e5e05435feae380dfc9d093b1c5b87e",
+      "text": "To further contextualize mycotoxin risk factors in Kongwa District, we characterized the environmental conditions under which the maize was likely grown. Sampling occurred across the entirety of Kongwa District where the elevation of surveyed grain mills had a mean and median of 1,214 and 1,224 masl and a minimum and maximum of 904 and 1,492 masl (Fig 1).",
+      "textSha256": "8cebf3113c173607211b4f1e0c2ad0522e5e05435feae380dfc9d093b1c5b87e",
+      "section": "Kongwa District environmental insights",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:8e636a4bd35511129b38e508cac490a132f873d0f7c278e8474c3876e511c45f",
+      "text": "Ideally, mycotoxin monitoring could rapidly and efficiently identify hotspots and inform intervention efforts on how to respond in the most effective and appropriate manner; doing so would entail integrating community-level insights with centralized resources and capabilities in an appropriately flexible fashion [88]. Recent efforts to monitor other agricultural challenges in low-resource areas have deployed mobile apps that enable farmers to supply information and receive customized advice. PlantVillage’s Nuru app uses farmer-supplied images to identify the pests and diseases affecting their crops (e.g., viral diseases of cassava, fall armyworm, locusts), and the same images help improve prediction models based on remote-sensing environmental data [89]. Other lessons can be learned from plant disease surveillance efforts, such as MARPLE, which uses field-based genomics to rapidly identify fungal pathogen strains [90]. Mycotoxin monitoring schemes are difficult to implement due to the cost and infrastructure requirements for mycotoxin detection, but the frameworks and principles applied in Nuru and MARPLE could substantially inform these efforts.",
+      "textSha256": "8e636a4bd35511129b38e508cac490a132f873d0f7c278e8474c3876e511c45f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "maize": 1,
+        "disease": 1,
+        "pest": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:8f8cf643a92f100a0ef2359eda3db9daaa78ee3ae9891b84164af162fb429187",
+      "text": "The aflatoxin model with only homegrown samples compared favorably to the aflatoxin model of only purchased samples, which was not significant. Also, the homegrown-only aflatoxin model explained more variation and identified more significant covariates than the full model: dehulled-soaked (kiwerege) flour, Soil PC1, and Soil PC2 (Table 2). This suggested that focusing only on homegrown maize could better model aflatoxins and identify more environmental risk factors.",
+      "textSha256": "8f8cf643a92f100a0ef2359eda3db9daaa78ee3ae9891b84164af162fb429187",
+      "section": "Modeling maize aflatoxins and fumonisins",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:957b1f50a2704f252b054c480bf475b444503398385a1411a5f36192bb367fd9",
+      "text": "A PCA was performed on each year-dataset combination; in total, four separate PCAs were run on the extracted and buffer-averaged values from the 2015 and 2019 NDVI and soil datasets. The number of PCs in models was determined by including those that explained up to 90% of cumulative variation for a given dataset.",
+      "textSha256": "957b1f50a2704f252b054c480bf475b444503398385a1411a5f36192bb367fd9",
+      "section": "Geospatial datasets acquisition and processing",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:9cf9be3254e05c9ba9075da8f3c74014fcdc9d9b89aeba690644e789bd94d074",
+      "text": "Maize is a key staple crop across many parts of sub-Saharan Africa (SSA) such as Tanzania, where it accounts for approximately forty percent of daily calories [13]. In Tanzania, milled maize is typically consumed as ugali, a stiff porridge, or it is combined with other milled grains and groundnuts to create a composite flour, lishe, that is used to make uji, a thinner porridge prepared primarily for children [14]. Consumption of ugali and uji exposes children and adults to numerous mycotoxins [15, 16]. Numerous mycotoxin-producing fungi infect and contaminate maize grain including, aflatoxin-producing Aspergillus flavus and A. parasiticus, fumonisin-producing Fusarium verticillioides and F. proliferatum, and deoxynivalenol-producing F. graminearum [17, 18]. Naturally occurring aflatoxins are classified as a Group 1 human carcinogen, and the most prevalent and toxic form of fumonisin, Fumonisin B1, is a Group 2B possible human carcinogen [19]. Maize is more susceptible to aflatoxin and fumonisin contamination than small grains like sorghums and millets [20, 21]. Mycotoxigenic fungi are adapted to different environments, but co-occurrence is frequently observed, particularly in warm ",
+      "textSha256": "9cf9be3254e05c9ba9075da8f3c74014fcdc9d9b89aeba690644e789bd94d074",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:a22c7d87a3e6e4951be24429099296514187edd1216beebebe38f9b371877af2",
+      "text": "Using NIR measurements of maize flour samples, random forest classification was able to classify flour type with an out-of-bag error rate of 10.3%. For the different flour types, error rates were 12.0% for dona, 7.8% for sembe, and 31.3% for kiwerege, though low accuracy for kiwerege identification was likely influenced by its small number of samples (n = 16). Measuring percent increase MSE showed that 773 and 805 nm were the most important NIR wavelengths for flour type identification (Fig 4).",
+      "textSha256": "a22c7d87a3e6e4951be24429099296514187edd1216beebebe38f9b371877af2",
+      "section": "Kongwa District NIR insights",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:a450b1522904a74ea949e3feb481be1bd5b03cf3708534159f6301ff8104610f",
+      "text": "Smallholder maize systems in SSA are complex and diverse in terms of crop genetics, soil conditions, management techniques, processing decisions, and post-harvest handling. Many of these factors influence mycotoxin contamination, and some of them are managed or influenced by actions of farmers and others. Locally sourced information on risk factors and behaviors specific to a farm or community can improve mycotoxin modeling that relies on environmental datasets, and can also help inform better mycotoxin management, including responses to outbreaks. Data on key variables may be ascertained with direct input from the farmers or communities themselves [51]. Indeed, farmer-reported data (variety, fertilizer use, planting, and harvest dates) was key to modeling maize fumonisins in northern Italy [52].",
+      "textSha256": "a450b1522904a74ea949e3feb481be1bd5b03cf3708534159f6301ff8104610f",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "fertilizer": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:a49500fc3a7b67aa099e4f9150b8dd5cb052467e4a4e8b68e23f07731b040bf7",
+      "text": "While most prior mycotoxin modeling studies have relied on environmental covariates [46, 63], we hypothesized that a more holistic approach that integrates information on local indicators of mycotoxin risk could be more effective at identifying at-risk areas and guiding mitigation efforts (e.g. breeding resistant varieties, implementing grain sorting practices, improved post-harvest storage methods). This study used a household and grain mill mycotoxin survey in central Tanzania as a platform to test a feasible and multifaceted approach for modeling maize aflatoxins and fumonisins in a smallholder farming system. This approach was based on sampling at local nodes of maize processing, monitoring high-resolution environmental risk factors, surveying farmers’ pre- and post-harvest practices, and using a low-cost spectral device to analyze grain. This effort could provide a framework for mycotoxin monitoring within a low-resource setting, and, ultimately, inform and support mycotoxin mitigation efforts.",
+      "textSha256": "a49500fc3a7b67aa099e4f9150b8dd5cb052467e4a4e8b68e23f07731b040bf7",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:a4c716b3c4bb9673c4f44ba4d3fab001dd0a5c3c77b94d68a2550a7301f83c22",
+      "text": "NDVI values extracted from millshed buffers illustrated the dynamics of vegetation growth across the maize growing seasons. For instance, maximum mean millshed NDVI values were observed during the final two dekads of March, which roughly indicates the flowering time of maize, as this demarcates a transition between maize’s vegetative and reproductive growth phases (Fig 2). Comparing the two seasons, NDVI values diverged halfway through the growing season; 2015 NDVI values were higher than those in 2019 from the end of February to mid-May. The 2019 NDVI values were consistent with farmers’ characterization of the middle of the growing season as having little to no rainfall; following this period (February to March 2018), there was a flattening of NDVI, which suggested that plant health was negatively affected by the reported lack of rain. Relative to the norm (median NDVI between 2003–2017), both seasons had depressed NDVI from the middle to end of the growing season (March-May), and this plant health deficit was particularly pronounced in the 2018–2019 growing season. This indicated that maize crops were stressed during the maize flowering and grain fill periods.",
+      "textSha256": "a4c716b3c4bb9673c4f44ba4d3fab001dd0a5c3c77b94d68a2550a7301f83c22",
+      "section": "Kongwa District environmental insights",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:aa4e39fe196a3b530b1ec6cde8ea842b26bb8d53f695a302f9da06b18a4cb67b",
+      "text": "In SSA, information provided by farmers and consumers about production, storage, and processing could also prove useful in modeling mycotoxins. For instance, the application of nitrogen fertilizer reduced maize aflatoxins in Kenyan research trials, suggesting the need to obtain information from farmers about their input use [53]. The post-harvest practice of sorting out moldy, fragmented, or discolored kernels reduces maize fumonisins [22, 54, 55]. In maize processing, dehulling maize grain reduces fumonisin levels, as F. verticillioides growth is mostly restricted to the outer layers of the grain (the aleurone and pericarp), which are removed during this process [56, 57]. In Tanzania, maize is typically processed as either dona flour (whole-grain) or sembe flour (dehulled), and in certain regions it is also common to make kiwerege flour (soaking dehulled maize in water before milling) [14, 58]. Information about crop management, storage and processing are thus important for assessing mycotoxin risk.",
+      "textSha256": "aa4e39fe196a3b530b1ec6cde8ea842b26bb8d53f695a302f9da06b18a4cb67b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1,
+        "fertilizer": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:b192a2bf94f1c6189039020dc28e972af1ca1061eb3329aa535e0931ac340bc2",
+      "text": "Milled maize samples were transported to the NM-AIST in Arusha, Tanzania. Samples that were improperly labelled (n = 36) were discarded. Mycotoxin extraction and quantification were conducted on 306 samples according to protocols for total aflatoxins and total fumonisins ELISA kits (Helica Biosystems Inc.).",
+      "textSha256": "b192a2bf94f1c6189039020dc28e972af1ca1061eb3329aa535e0931ac340bc2",
+      "section": "Mycotoxin assays",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:b4857d562935233711fa7c6d4c30a97b749db9677010fa7d28925fa915292d01",
+      "text": "The NIR data were also used to test whether it could identify different flour types. A random forest classification model (number of trees = 500, variables sampled at each split = 16) was built using all 279 transformed wavelengths as predictors and the three maize types (dona, sembe, and kiwerege) as response variables. The importance of each wavelength was calculated as the percent increase in mean square error (MSE) for permuted out-of-bag data.",
+      "textSha256": "b4857d562935233711fa7c6d4c30a97b749db9677010fa7d28925fa915292d01",
+      "section": "NIR analysis",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:b5a3489ef6b52c6a13d2ad9c05804891b47a1b2b1b64385ab39b706bd1888c6a",
+      "text": "In each of these cases, the timing of key indicators of plant stress was also a critical factor, as pre-harvest fungal infection and mycotoxin accumulation are most likely to occur during the flowering and grain fill growth periods [47, 48]. Defining these critical periods helps to improve prediction models of maize aflatoxins in inoculated field trials [36, 49, 50]. Although monitoring the dynamics of pre-harvest environmental factors can be effective and scalable, it cannot account for all drivers of mycotoxin contamination of food, both because mycotoxins can accumulate post-harvest and because many factors are determined at the farm or household scale.",
+      "textSha256": "b5a3489ef6b52c6a13d2ad9c05804891b47a1b2b1b64385ab39b706bd1888c6a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:b62368d6bfd08dbbda9233ff3fe1881f999833ad5b157e2a18f567af91c679de",
+      "text": "To assess the influence of survey and environmental factors on maize mycotoxins from the initial 2015 survey, multiple linear regression models were constructed using these potential mycotoxin risk factors as covariates. The response for each model was log10-transformed aflatoxin or log10-transformed fumonisin values, and the covariates included flour type, source (homegrown vs. purchased), household elevation, the first five principal components of all eleven of soilGrids250m attributes, and the first three principal components of the entire growing season’s dekadal NDVI values. Then, to test whether environmental factors were more effective at modeling mycotoxins in homegrown maize compared to purchased maize, the same models (with the exception of “source”) were constructed using only homegrown or only purchased samples.",
+      "textSha256": "b62368d6bfd08dbbda9233ff3fe1881f999833ad5b157e2a18f567af91c679de",
+      "section": "2015 mycotoxin models",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:ca78e66db6c9f887c2681dfc5ddb3cab2a1b9a32bdd8c28190a5c8d314c21ade",
+      "text": "Developing powerful empirical mycotoxin models depends on acquiring a large amount of high-quality mycotoxin data. Mycotoxin assays (e.g. lateral flow devices, enzyme-linked immunosorbent assays (ELISA), etc.) are necessary for any monitoring effort, but their cost and infrastructure requirements often preclude their implementation in low-resource settings [59]. Spectral assays show promise for being an affordable and portable option, particularly in the rural SSA context [60–62]. Although there are tradeoffs in accuracy and a subset of the samples must be tested with validated assays for model training, the ability to use a spectral-based assay to cheaply estimate mycotoxin levels in numerous samples in the field could bolster landscape-wide mycotoxin prediction.",
+      "textSha256": "ca78e66db6c9f887c2681dfc5ddb3cab2a1b9a32bdd8c28190a5c8d314c21ade",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:d422ce50eaf1c8970aab3dc4e0ce974064f9549b860a51c4c81bf5b5819de329",
+      "text": "Many preliminary indicators suggested that the residents of Kongwa District would be at high risk of mycotoxin exposure. In 2019, we characterized the local context with a farmer questionnaire, both to better understand mycotoxin risk factors and to better envisage management options. In 2015, the food survey accounted only for whether the maize was homegrown (59.8%) or purchased (40.2%) and the type of maize flour (dona = 37.6%, sembe = 53.0%, kiwerege = 9.4%). The 2019 food survey only sampled homegrown maize and used a more extensive questionnaire to gain insights into pre-harvest factors, agronomic decisions, post-harvest handling, and processing decisions (Table 1). Kongwa residents produce maize for either subsistence use and/or to sell at the market. Self-provisioned maize was commonly processed at grain mills that were located within walking distance of their farms (mean = 77.0 minutes and median = 60.0 minutes).",
+      "textSha256": "d422ce50eaf1c8970aab3dc4e0ce974064f9549b860a51c4c81bf5b5819de329",
+      "section": "Kongwa District survey insights",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:d4ac392f3a48afc039ded20a52748ad3098d826fae59748c96f10da9a724ab2c",
+      "text": "Homegrown maize has been cited as a prominent source of aflatoxins during notable aflatoxicosis outbreaks in eastern Kenya and in central Tanzania, close to where this survey occurred [11, 82, 83]. Although homegrown maize from the eastern Kenya hotspot had higher in aflatoxins than purchased maize, this study and others have documented the opposite, which suggests that this phenomenon is context-dependent [53, 83]. This is supported by observations in Kenya that maize farmers are more likely to sell lower quality grain with higher aflatoxin concentrations to markets and retain higher quality grain for home consumption [84]. Ultimately, the level of toxicity is likely to depend on a complex interaction of factors such as the source of the purchased maize, the toxicity of local fungal strains, the season during which samples are collected, and the storage quality and duration, among others [82, 85–87].",
+      "textSha256": "d4ac392f3a48afc039ded20a52748ad3098d826fae59748c96f10da9a724ab2c",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:d834df80c0a62839f41f642d7bc3fdd43c3aa6b0e37774bc63f0758178e5336d",
+      "text": "For each comminuted sample, random subsamples of 9 g and 17 g were measured in separate 50 ml Falcon tubes for aflatoxin and fumonisin extractions, respectively. For aflatoxin extraction, 45 ml of 70% methanol was added, and for fumonisin extraction, 34 ml of 90% methanol was added. Samples were agitated on a shaker for 30 minutes, centrifuged at 10,000 rpm for two minutes, filtered through Whatman #1 filter paper, and 2 ml subsamples of the extracts were stored at 4°C in 2 ml Eppendorf tubes. Following sample extraction, ELISAs for total aflatoxin and total fumonisins were performed according to Helica protocols for each toxin. A BioTek Synergy 2 plate reader with Gen5 software was used to measure the optical density (OD, absorbance at 450 nm) of each well (BioTek Instruments Inc.). A standard curve was fitted to the standards’ OD values, and total aflatoxin or total fumonisin concentrations for each sample were interpolated. If a sample exceeded the ELISA limit of detection (20 μg/kg for aflatoxin and 6 mg/kg for fumonisin), it was diluted and rerun on a new plate. A common sample was assayed on each plate and the between-plate coefficient of variation (CV) threshold was 15%, and",
+      "textSha256": "d834df80c0a62839f41f642d7bc3fdd43c3aa6b0e37774bc63f0758178e5336d",
+      "section": "Mycotoxin assays",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:e147ca1532aa0a0e68d336df65a2352b5ecfe7aadd72407c30deeaaadab9bbbf",
+      "text": "When fumonisin data was divided into purchased and homegrown subsets, the homegrown model was significant (p-value = 0.027, but had no significant covariates, while the purchased model was not significant (p = 0.24) (Table 3). Together, the 2015 linear regression models showed that both survey and environmental factors explained variation in maize aflatoxins and fumonisins.",
+      "textSha256": "e147ca1532aa0a0e68d336df65a2352b5ecfe7aadd72407c30deeaaadab9bbbf",
+      "section": "Modeling maize aflatoxins and fumonisins",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:e1604f8bb07588f6fd01fa1b759ca0ac72df1caa218053213948fe64acdb93fb",
+      "text": "Maize is processed in SSA at a range of scales, from large-scale industrialized operations to small rural local mills [24]. Across most of SSA, mycotoxin regulations are largely unenforced, especially in rural subsistence contexts [25]. Smallholder farms are important maize producers in SSA, and these farms can be subsistence-only operations or, more commonly, they also interact with markets as buyers and/or sellers [26]. Smallholder farm systems are typically low-input and rainfed, which makes them more vulnerable to abiotic stressors like water and nutrient deficiencies [27]. With climate change, extreme weather events like drought are predicted (and observed) to be increasingly common in SSA and are projected to reduce maize yields and increase the risk of mycotoxin contamination [28–31].",
+      "textSha256": "e1604f8bb07588f6fd01fa1b759ca0ac72df1caa218053213948fe64acdb93fb",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "drought": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:ec04247a38d1c291ae10d20491722b6eca5d01c71807b10839510e0a8ee33356",
+      "text": "The first food survey was conducted from November 10–20, 2015 in 19 villages across Kongwa District. Village leaders led the survey team to households and grain mills where samples of locally processed maize flour samples were obtained. In households where maize flour samples were not available a random sample of whole kernel maize was drawn from pantry stores. Latitude and longitude coordinates of grain mills were acquired in the WGS84 reference coordinate system by using the ODK Collect app, and households were assigned the coordinates of their local grain mill (Get ODK Inc.). Information was collected on the type of maize flour and the source of the maize (homegrown or purchased).",
+      "textSha256": "ec04247a38d1c291ae10d20491722b6eca5d01c71807b10839510e0a8ee33356",
+      "section": "Sampling",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:ee0357bf8d30f763cb492b5cbd49489dc722f4868c521a368e1951d5a251b0ac",
+      "text": "For the 2019 food survey, at least three villages were visited within each ward in Kongwa District. At grain mills, participants were recruited, and interviews were conducted from May 17, 2019 to June 6, 2019. Prior to visiting grain mills, local village leadership was consulted, and they introduced the survey team to the grain mill proprietor. At each grain mill, ODK Collect was used to acquire latitude-longitude coordinates (WGS 84 datum), and then convenience sampling was conducted with the aim of interviewing 3–10 patrons per mill (Get ODK Inc.). Grain mill patrons were informed of the survey’s aims and, if eligible, a brief interview and to a sample of their processed maize meal. The following criteria were applied to identify survey participants: 1) the patron was 18 years of age or older, 2) the maize originated from their local farm, 3) the patron had knowledge on how the maize was grown and how it was handled post-harvest, and 4) the maize was harvested from the current growing season.",
+      "textSha256": "ee0357bf8d30f763cb492b5cbd49489dc722f4868c521a368e1951d5a251b0ac",
+      "section": "Sampling and questionnaires",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:f6f3a51ca698bfae1e3a6dfbe0cff8f3fe7758c2d9c1ff07a7924ee39f2ec8e9",
+      "text": "Understanding where, when, and to what extent mycotoxin contamination affects local communities is a necessary first step toward implementing scalable mitigation efforts. Over the course of two food surveys, we documented significant maize aflatoxin and fumonisin contamination within a Tanzania smallholder farming system. We sought to emulate the structure of a potential mycotoxin monitoring system by modeling these mycotoxins as a function of survey data, spectral grain analysis (NIR), and environmental factors.",
+      "textSha256": "f6f3a51ca698bfae1e3a6dfbe0cff8f3fe7758c2d9c1ff07a7924ee39f2ec8e9",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:f8546b9251902a4081567c5053cfe924c1de80ade4f71ec9fab90d9a57a34d2c",
+      "text": "Nearly three times as many samples were used in the 2019 survey, and they were collected only at grain mills. Due to study design changes (e.g. a larger dataset with increased sampling per grain mill), the 2019 survey was better suited to the nested structure of a linear mixed model in which village was used as a random effect. The 2019 linear mixed model explained over a third of variation in aflatoxins, and it identified NIR PC1 and NDVI PC3 as significant covariates (Table 4). For maize fumonisins, a similar proportion of variation was explained using the same predictors, however, different significant covariates were identified (NIR PC3, NDVI PC1, NDVI PC2) (Table 4). In both models, a small amount of variation was explained by the random effects (mill village), suggesting that some local variation contributing to mycotoxin contamination was not captured by NIR, NDVI, or soil factors.",
+      "textSha256": "f8546b9251902a4081567c5053cfe924c1de80ade4f71ec9fab90d9a57a34d2c",
+      "section": "Modeling maize aflatoxins and fumonisins",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:f91c05cc4bf19129936bc24432a62bb0ebef4be61759c6b86bc80f1647e3728e",
+      "text": "Environmental and cultural factors intersect to make maize consumers in smallholder systems especially vulnerable to mycotoxin exposure [32]. Extreme hot and dry weather during the growing season stresses developing maize plants, making them more susceptible to infection by mycotoxigenic fungi, and thus at increased risk of mycotoxin contamination [33, 34]. Hotter weather provides the optimal growth temperatures for these A. flavus (32°C) and F. verticillioides (30°C) [35–37]. Also, hot and dry weather during flowering and grain fill periods of maize development facilitates opportunistic A. flavus infection and is associated with increased aflatoxin contamination, while warm and wet conditions later in the season provide an ideal environment for established fungal pathogens to grow [38]. Warmer temperatures during flowering were also associated with increased fumonisin contamination in maize [39]. Developing the capacity to predict mycotoxin accumulation in these production systems requires integrating knowledge of geospatial mycotoxin dynamics with local information on diverse mycotoxin risk factors.",
+      "textSha256": "f91c05cc4bf19129936bc24432a62bb0ebef4be61759c6b86bc80f1647e3728e",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:fd8da31ae1ccfc540ed53c019289f79ff21f706aadb4efc9d8c2ee5fde4b0b87",
+      "text": "The questionnaires were intended to interrogate various potential risk factors of mycotoxin contamination, and some survey responses were significantly associated with aflatoxin or fumonisin contamination. Flour type was associated with fumonisins in both 2015 and 2019; dehulled flours (sembe and kiwerege) had lower concentrations than whole grain flours (dona). This same reduction from dona to sembe was also observed for aflatoxin, but only among 2015 samples (Fig 6).",
+      "textSha256": "fd8da31ae1ccfc540ed53c019289f79ff21f706aadb4efc9d8c2ee5fde4b0b87",
+      "section": "Mycotoxins and surveyed risk factors",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:fe0070a3c755e896bf493bc4596a54e6abe6d556699410dc750788f09191d910",
+      "text": "Following harvesting and drying, maize was typically stored in polypropylene bags, though some maize was brought directly to the mill for processing. The vast majority of those interviewed winnowed and hand-sorted their maize prior to milling, but we observed that the intensity of hand-sorting varied (e.g. from quickly removing a few rocks and cobs to painstakingly removing all abnormal kernels).",
+      "textSha256": "fe0070a3c755e896bf493bc4596a54e6abe6d556699410dc750788f09191d910",
+      "section": "Kongwa District survey insights",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0316457:ffb38e4d09a02eaf82fca57db0539413eece25da9b80267ffd7b8fc4661bc280",
+      "text": "Prior efforts to model mycotoxins with environmental data in SSA have sampled across agroecological zones and wide ranges of pre-harvest risk factors like soil quality, NDVI, rainfall, and temperature [46, 63, 78]. By contrast, this study entailed denser sampling within a semi-arid smallholder system. Even within a relatively narrow range of environmental variation, soil and NDVI factors explained variation in maize aflatoxins and fumonisins. Further, models for aflatoxins and fumonisins identified different significant environmental factors, which underscores the theory that although they frequently co-occur, pre-harvest aflatoxin and fumonisin contamination is differentially affected by the environment [21, 78]. In the future, the use of environmental data could be bolstered by higher temporal resolution datasets, mycotoxin-specific risk factors (e.g. drought stress index), and more precise knowledge of key events like planting date, flowering date, and harvest date.",
+      "textSha256": "ffb38e4d09a02eaf82fca57db0539413eece25da9b80267ffd7b8fc4661bc280",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC11729969",
+        "doi": "10.1371/journal.pone.0316457",
+        "url": "https://doi.org/10.1371/journal.pone.0316457",
+        "title": "Modeling maize aflatoxins and fumonisins in a Tanzanian smallholder system: Accounting for diverse risk factors improves mycotoxin models",
+        "authors": [
+          "William Stafstrom",
+          "Francis Ngure",
+          "John Mshanga",
+          "Henry Wells",
+          "Rebecca J. Nelson",
+          "John Mischler"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "f72361f3ae4b8aed5a9c13c49befc436e71c4be7969cc7efadfd1306850b5429",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11729969&retmode=xml",
+        "retrievalSha256": "3a87ac3521ad50290d0fb7f13a8acecb1f9614ecc9a2c8b3ce99582d9e4dd031"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "drought": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

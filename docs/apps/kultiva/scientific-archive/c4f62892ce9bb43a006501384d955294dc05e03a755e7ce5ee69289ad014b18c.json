@@ -1,0 +1,539 @@
+{
+  "source": {
+    "pmcid": "PMC4405571",
+    "doi": "10.1371/journal.pone.0124267",
+    "url": "https://doi.org/10.1371/journal.pone.0124267",
+    "title": "Quality of Antimicrobial Products Used in Striped Catfish (Pangasianodon hypophthalmus) Aquaculture in Vietnam",
+    "authors": [
+      "Tran Minh Phu",
+      "Nguyen Thanh Phuong",
+      "Marie-Louise Scippo",
+      "Anders Dalsgaard"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "8c0e739487c38c7cc8a370941bb9ca49290d17a1445b982a0f40bbd82a97ae12",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4405571&retmode=xml",
+    "retrievalSha256": "86d467e7a3a45afaff9a1d708038e85c2b06b9a789b30f406056bb1054c19576"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0124267:11b1dc09f153e0e3d6c7ff7db2e6555502a4285a9bb8268fcb2e76e1e8e633f8",
+      "text": "Standards (purity >98%) of sulfadiazine, sulfamethazine, sulfamethoxazole, sulfapyridine, sulfamerazine, sulfachloropyridazine, sulfadimethoxine, sulfadoxine, sulfachinoxaline, sulfathiazole, sulfamethizole, trimethoprim, florfenicol, doxycycline, amoxicillin, cefalexin, penicillin V, sarafloxacin d8 and ciprofloxacin were purchased (Dr. Ehrenstorfer, Augsburg, Germany) and stored at 4°C. HPLC water, acetonitrile, formic acid 98%, ammonium formate (Merck, Darmstadt, Germany) and acetic acid 100% were obtained from J.T.Baker, Mallinckrodt Inc, MO, USA. All antimicrobial stock solutions (1000 μg/mL) were prepared in methanol excepted AMX and LEX (1000 μg/mL) which were prepared in methanol and water (1:1). Stock solutions were then diluted up to 1 μg/mL for standard curve preparation.",
+      "textSha256": "11b1dc09f153e0e3d6c7ff7db2e6555502a4285a9bb8268fcb2e76e1e8e633f8",
+      "section": "Materials and reagents",
+      "source": {
+        "pmcid": "PMC4405571",
+        "doi": "10.1371/journal.pone.0124267",
+        "url": "https://doi.org/10.1371/journal.pone.0124267",
+        "title": "Quality of Antimicrobial Products Used in Striped Catfish (Pangasianodon hypophthalmus) Aquaculture in Vietnam",
+        "authors": [
+          "Tran Minh Phu",
+          "Nguyen Thanh Phuong",
+          "Marie-Louise Scippo",
+          "Anders Dalsgaard"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8c0e739487c38c7cc8a370941bb9ca49290d17a1445b982a0f40bbd82a97ae12",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4405571&retmode=xml",
+        "retrievalSha256": "86d467e7a3a45afaff9a1d708038e85c2b06b9a789b30f406056bb1054c19576"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124267:2807b366862bb6b2861a230ec4b1870ba328c82b0a1c22a1beaabe4f2164fd43",
+      "text": "Striped catfish (Pangasianodon hypophthalmus) aquaculture in Mekong Delta, Vietnam produced 1.2 million tons in 2013, but disease outbreaks, mainly Bacillary Necrosis of Pangasius (BNP) and Motile Aeromonad Septicaemia (MAS), causes mortalities up to 60% [1, 2]. Farmers prepare their own medicated feed to treat these bacterial diseases as commercial medicated feed is not available and vaccines not widely used [2]. In 2011, it was estimated that 106 tons of antimicrobials were used in striped catfish aquaculture representing 20 antimicrobials, mainly β-lactams, phenicols, quinolones and sulfonamides [2, 3]. Inferior quality of antimicrobial products may lead farmers to provide medications at sub-therapeutic dosage and subsequent to treatment failure and development of antimicrobial resistance [4]. In contrast to antimicrobial products used for treatment of humans, little documentation is available about the quality of antimicrobial products used in aquaculture. This study therefore aimed to determine the quality of common antimicrobial products used by Vietnamese striped catfish farmers.",
+      "textSha256": "2807b366862bb6b2861a230ec4b1870ba328c82b0a1c22a1beaabe4f2164fd43",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC4405571",
+        "doi": "10.1371/journal.pone.0124267",
+        "url": "https://doi.org/10.1371/journal.pone.0124267",
+        "title": "Quality of Antimicrobial Products Used in Striped Catfish (Pangasianodon hypophthalmus) Aquaculture in Vietnam",
+        "authors": [
+          "Tran Minh Phu",
+          "Nguyen Thanh Phuong",
+          "Marie-Louise Scippo",
+          "Anders Dalsgaard"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8c0e739487c38c7cc8a370941bb9ca49290d17a1445b982a0f40bbd82a97ae12",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4405571&retmode=xml",
+        "retrievalSha256": "86d467e7a3a45afaff9a1d708038e85c2b06b9a789b30f406056bb1054c19576"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124267:2ce670c5c41598504b37dc6196c2e5a0c041e940306b8db638072754add9daa2",
+      "text": "All labels stated that the product should be used to treat bacterial diseases while five products were also marketed for prophylactic use. The calculation of therapeutic dosage was declared to be based on fish biomass (5/21 products), amount of feed used (3/21 products) or both means of calculation (13/21 products). Correct dosage should be calculated based on the antimicrobial concentration in the prepared medicated feed together with the amount of feed consumed by a particular fish biomass. Recommended doses on labels varies highly between products, e.g. for doxycycline the dose calculated based on fish biomass was 2.50 to 6.67 and 5 to 40 mg/kg fish (in mixture and single antimicrobial products, respectively), while when calculated based on amount of feed used, the dose ranges from 50 to 200 and 75 to 667 mg/kg feed (in mixture and single antimicrobial products, respectively) (Table 2). Only the dose for florfenicol to treat E. ictaluri infections (5 and 10 mg/kg body weight declared in single antimicrobial products and 5, 10 and 13 mg/kg body weight declared in mixture antimicrobial products) was in agreement with recommended dosage for treatment of channel catfish [18, 19]. As",
+      "textSha256": "2ce670c5c41598504b37dc6196c2e5a0c041e940306b8db638072754add9daa2",
+      "section": "Results and Discussion",
+      "source": {
+        "pmcid": "PMC4405571",
+        "doi": "10.1371/journal.pone.0124267",
+        "url": "https://doi.org/10.1371/journal.pone.0124267",
+        "title": "Quality of Antimicrobial Products Used in Striped Catfish (Pangasianodon hypophthalmus) Aquaculture in Vietnam",
+        "authors": [
+          "Tran Minh Phu",
+          "Nguyen Thanh Phuong",
+          "Marie-Louise Scippo",
+          "Anders Dalsgaard"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8c0e739487c38c7cc8a370941bb9ca49290d17a1445b982a0f40bbd82a97ae12",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4405571&retmode=xml",
+        "retrievalSha256": "86d467e7a3a45afaff9a1d708038e85c2b06b9a789b30f406056bb1054c19576"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124267:3837e2746e903efdc9a53b09518c157997adde629d00c1265f96c9018fa5d791",
+      "text": " manufactured medicated feed is not available, farmers prepare their own medicated feed which will further add to variations in concentrations of antimicrobials [20]. All product labels described how to dissolve the antimicrobial in water and subsequent mixing of antimicrobial solution with pelleted feed. It should however, be noted that some of the tested antimicrobials are only slightly soluble in water, e.g. trimethoprim and sulfamethoxazole. Labels on 18/21 products provided information about withdrawal time (15 to 30 days) despite that limited information is available about the pharmacokinetics of different antimicrobials used in striped catfish culture and consequently correct therapeutic dosage and withdrawal time have not been established for most approved antimicrobials, e.g. florfenicol, sulfonamides and tetracyclines.",
+      "textSha256": "3837e2746e903efdc9a53b09518c157997adde629d00c1265f96c9018fa5d791",
+      "section": "Results and Discussion",
+      "source": {
+        "pmcid": "PMC4405571",
+        "doi": "10.1371/journal.pone.0124267",
+        "url": "https://doi.org/10.1371/journal.pone.0124267",
+        "title": "Quality of Antimicrobial Products Used in Striped Catfish (Pangasianodon hypophthalmus) Aquaculture in Vietnam",
+        "authors": [
+          "Tran Minh Phu",
+          "Nguyen Thanh Phuong",
+          "Marie-Louise Scippo",
+          "Anders Dalsgaard"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8c0e739487c38c7cc8a370941bb9ca49290d17a1445b982a0f40bbd82a97ae12",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4405571&retmode=xml",
+        "retrievalSha256": "86d467e7a3a45afaff9a1d708038e85c2b06b9a789b30f406056bb1054c19576"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124267:408cf13be66fa73cd3b164cbfffcec445c50b9db8eb2ded2181f429b5dabc444",
+      "text": "All antimicrobial products analyzed were registered and approved by the Vietnamese authorities [21]. The total number of registered products for use in Vietnamese aquaculture was 2913 in 2012, including 813 so-called veterinary drugs [3]. Clearly the approval of such a high number of products demand many resources and is costly. We do not know if the inferior product quality documented may be due to inadequate testing during product approval or maybe more likely if antimicrobial composition and concentration may have been changed after product approval.",
+      "textSha256": "408cf13be66fa73cd3b164cbfffcec445c50b9db8eb2ded2181f429b5dabc444",
+      "section": "Results and Discussion",
+      "source": {
+        "pmcid": "PMC4405571",
+        "doi": "10.1371/journal.pone.0124267",
+        "url": "https://doi.org/10.1371/journal.pone.0124267",
+        "title": "Quality of Antimicrobial Products Used in Striped Catfish (Pangasianodon hypophthalmus) Aquaculture in Vietnam",
+        "authors": [
+          "Tran Minh Phu",
+          "Nguyen Thanh Phuong",
+          "Marie-Louise Scippo",
+          "Anders Dalsgaard"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8c0e739487c38c7cc8a370941bb9ca49290d17a1445b982a0f40bbd82a97ae12",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4405571&retmode=xml",
+        "retrievalSha256": "86d467e7a3a45afaff9a1d708038e85c2b06b9a789b30f406056bb1054c19576"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124267:5192e5ee2e2e563d890572d38c7c6e6d7272a47cb21d6b2c89be012d5dd0340c",
+      "text": "In conclusion, our study documents an urgent need to strengthen approval procedures and in particular regularly to monitor the quality of antimicrobials used in Vietnamese aquaculture. The implementation of international aquaculture certification schemes which demands recording of antimicrobials used at a farm may found the basis for a national database on antimicrobial use in Vietnamese catfish culture.",
+      "textSha256": "5192e5ee2e2e563d890572d38c7c6e6d7272a47cb21d6b2c89be012d5dd0340c",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC4405571",
+        "doi": "10.1371/journal.pone.0124267",
+        "url": "https://doi.org/10.1371/journal.pone.0124267",
+        "title": "Quality of Antimicrobial Products Used in Striped Catfish (Pangasianodon hypophthalmus) Aquaculture in Vietnam",
+        "authors": [
+          "Tran Minh Phu",
+          "Nguyen Thanh Phuong",
+          "Marie-Louise Scippo",
+          "Anders Dalsgaard"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8c0e739487c38c7cc8a370941bb9ca49290d17a1445b982a0f40bbd82a97ae12",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4405571&retmode=xml",
+        "retrievalSha256": "86d467e7a3a45afaff9a1d708038e85c2b06b9a789b30f406056bb1054c19576"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124267:71f5b3c8ca2d9d4f0f0c9c7ec192e58d05f1808649285100cfd727968b7299c6",
+      "text": "A total of 4/11 products with a single antimicrobial declared (company I, FFC 10%; company II, FFC 5%; company III, FFC 5% and DOX 20%) and 2/10 products containing a mixture of two declared antimicrobials (companies II and V, SMX 20% + TMP 4%) contained active substances within ±10% of the concentration declared on the product label which is the level of variation accepted by the Vietnamese authorities (Table 2) [11]. Products from company VI (FFC 20% + AMX 5%) and company VII (AMX 12% + CIP 10%) did not contain any of the declared antimicrobials. Products from company IV (SDZ 33% + TMP 6.7%) and company VI (FFC 40% + LEX 35%) contained only one of the declared active substances at less than 50% of the declared concentrations (Table 2). Further analysis of a product from company IV (SDZ 33% + TMP 6.7%) revealed SMZ instead of SDZ and AMX instead of LEX in a product from company VI (FFC 40% + LEX 35%). Furthermore, the product (FFC 20% + AMX 5%) from company VI contained LEX instead of AMX. Eight of 21 products contained between 3.00–60.7% lower antimicrobial concentrations than declared. The product from company III contained 284% of declared FFC concentration (Table 2). Comparing",
+      "textSha256": "71f5b3c8ca2d9d4f0f0c9c7ec192e58d05f1808649285100cfd727968b7299c6",
+      "section": "Results and Discussion",
+      "source": {
+        "pmcid": "PMC4405571",
+        "doi": "10.1371/journal.pone.0124267",
+        "url": "https://doi.org/10.1371/journal.pone.0124267",
+        "title": "Quality of Antimicrobial Products Used in Striped Catfish (Pangasianodon hypophthalmus) Aquaculture in Vietnam",
+        "authors": [
+          "Tran Minh Phu",
+          "Nguyen Thanh Phuong",
+          "Marie-Louise Scippo",
+          "Anders Dalsgaard"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8c0e739487c38c7cc8a370941bb9ca49290d17a1445b982a0f40bbd82a97ae12",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4405571&retmode=xml",
+        "retrievalSha256": "86d467e7a3a45afaff9a1d708038e85c2b06b9a789b30f406056bb1054c19576"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124267:7bf24937b557e3697397517caa23ddcb4ed5b4c72250f11e9f5a0aca66c82e49",
+      "text": "For analysis of LEX and AMX, the column was an ACQUITY UPLC BEH C18 (1.7 μm, 2.1mm x 50 mm, Waters, MA, USA). Column temperature was maintained at 40°C. A gradient program was established to control the mobile phases A (acetonitrile: methalnol, 1: 1 and 0.1% formic acid) and B (0.1%, v: v, formic acid in water). Initial gradient conditions were set to 10% A and held for 1 min before incorporating a linear gradient increasing to 85% A at 1.5 min and hold it for 1.5 min. At 3.2 min, the gradient was programmed to initial conditions to re-equilibrate for 3 min before a new sample injection. The flow rate was 0.3 mL/min and the injection volume was 10 μL in full loop injection mode.",
+      "textSha256": "7bf24937b557e3697397517caa23ddcb4ed5b4c72250f11e9f5a0aca66c82e49",
+      "section": "Determination of sulfonamides, trimethoprim, ciprofloxacin, cefalexin and amoxicillin by UPLC-MS/MS",
+      "source": {
+        "pmcid": "PMC4405571",
+        "doi": "10.1371/journal.pone.0124267",
+        "url": "https://doi.org/10.1371/journal.pone.0124267",
+        "title": "Quality of Antimicrobial Products Used in Striped Catfish (Pangasianodon hypophthalmus) Aquaculture in Vietnam",
+        "authors": [
+          "Tran Minh Phu",
+          "Nguyen Thanh Phuong",
+          "Marie-Louise Scippo",
+          "Anders Dalsgaard"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8c0e739487c38c7cc8a370941bb9ca49290d17a1445b982a0f40bbd82a97ae12",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4405571&retmode=xml",
+        "retrievalSha256": "86d467e7a3a45afaff9a1d708038e85c2b06b9a789b30f406056bb1054c19576"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124267:7f5c764aea49d35afee7d9db43eedb3fd086c2bb24ce84e868e2a0aa7fa15ad4",
+      "text": "Each antimicrobial product was prepared by diluting 1 g in 100 mL appropriate solvent, which was then diluted by adding HPLC mobile phase solution specific for each class of antimicrobial. For analysis of sulfonamides and TMP, samples were spiked with sulfapyridine as internal standard (IS), at a concentration of 100 ng/mL. Penicillin V (200 ng/mL spiked concentration) was used as IS for analysis of AMX and LEX. Sarafloxacin-d8 (100 ng/mL) was used as IS for CIP analysis. Samples were filtered through a 0.22 μm nylon membrane filter (Advantec MFS, CA, USA). The filtrate was then injected into the HPLC-UV system (Water Alliance 2690, USA) for FFC and DOX analysis and into a UPLC-MS/MS system (Waters ACQUITY, Milford, MA, USA) for analysis of the other antimicrobials.",
+      "textSha256": "7f5c764aea49d35afee7d9db43eedb3fd086c2bb24ce84e868e2a0aa7fa15ad4",
+      "section": "Sample preparation",
+      "source": {
+        "pmcid": "PMC4405571",
+        "doi": "10.1371/journal.pone.0124267",
+        "url": "https://doi.org/10.1371/journal.pone.0124267",
+        "title": "Quality of Antimicrobial Products Used in Striped Catfish (Pangasianodon hypophthalmus) Aquaculture in Vietnam",
+        "authors": [
+          "Tran Minh Phu",
+          "Nguyen Thanh Phuong",
+          "Marie-Louise Scippo",
+          "Anders Dalsgaard"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8c0e739487c38c7cc8a370941bb9ca49290d17a1445b982a0f40bbd82a97ae12",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4405571&retmode=xml",
+        "retrievalSha256": "86d467e7a3a45afaff9a1d708038e85c2b06b9a789b30f406056bb1054c19576"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124267:7fb081e9a45ae086c62362ee059479dadc5bf6ffedd296c5d49ab3663194bb06",
+      "text": "The information provided on products labels were evaluated with regards to information about prophylactic use, diseases to be treated, therapeutic dosage, means of calculating the dose, how to prepare medicated feed and withdrawal time.",
+      "textSha256": "7fb081e9a45ae086c62362ee059479dadc5bf6ffedd296c5d49ab3663194bb06",
+      "section": "Product label information",
+      "source": {
+        "pmcid": "PMC4405571",
+        "doi": "10.1371/journal.pone.0124267",
+        "url": "https://doi.org/10.1371/journal.pone.0124267",
+        "title": "Quality of Antimicrobial Products Used in Striped Catfish (Pangasianodon hypophthalmus) Aquaculture in Vietnam",
+        "authors": [
+          "Tran Minh Phu",
+          "Nguyen Thanh Phuong",
+          "Marie-Louise Scippo",
+          "Anders Dalsgaard"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8c0e739487c38c7cc8a370941bb9ca49290d17a1445b982a0f40bbd82a97ae12",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4405571&retmode=xml",
+        "retrievalSha256": "86d467e7a3a45afaff9a1d708038e85c2b06b9a789b30f406056bb1054c19576"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124267:80cf52acbc77c43cddfea286fe17a6c6731cb6cfac79f58a73f9f44281fbdea4",
+      "text": "min, the gradient was programmed to initial conditions to re-equilibrate for 2 min before a new sample injection. The flow rate was 0.25 mL/min and the injection volume was 10 μL in full loop injection mode.",
+      "textSha256": "80cf52acbc77c43cddfea286fe17a6c6731cb6cfac79f58a73f9f44281fbdea4",
+      "section": "Determination of sulfonamides, trimethoprim, ciprofloxacin, cefalexin and amoxicillin by UPLC-MS/MS",
+      "source": {
+        "pmcid": "PMC4405571",
+        "doi": "10.1371/journal.pone.0124267",
+        "url": "https://doi.org/10.1371/journal.pone.0124267",
+        "title": "Quality of Antimicrobial Products Used in Striped Catfish (Pangasianodon hypophthalmus) Aquaculture in Vietnam",
+        "authors": [
+          "Tran Minh Phu",
+          "Nguyen Thanh Phuong",
+          "Marie-Louise Scippo",
+          "Anders Dalsgaard"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8c0e739487c38c7cc8a370941bb9ca49290d17a1445b982a0f40bbd82a97ae12",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4405571&retmode=xml",
+        "retrievalSha256": "86d467e7a3a45afaff9a1d708038e85c2b06b9a789b30f406056bb1054c19576"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124267:82c32727f0fc646ff20617988a72dc5fabc16f91d8a5cbd1448e8ab60570e7bf",
+      "text": "Analysis of FFC and DOX was done using an HPLC system (Water Alliance 2690, USA) connected to a UV detector set at 224 nm for FFC and 375 nm for DOX. Compound separation was done using Symmetry C18 column 5μm, 4.6 mm x150 mm (Waters, MA, USA), kept at 40°C in isocratic mode using a flow rate of 1mL/min. Six points calibration curves were used, without internal standard. Chemstation B.04.02 software was used to control the instruments as well as for data acquisition and processing for automatic quantification.",
+      "textSha256": "82c32727f0fc646ff20617988a72dc5fabc16f91d8a5cbd1448e8ab60570e7bf",
+      "section": "Determination of florfenicol and doxycycline by HPLC-UV",
+      "source": {
+        "pmcid": "PMC4405571",
+        "doi": "10.1371/journal.pone.0124267",
+        "url": "https://doi.org/10.1371/journal.pone.0124267",
+        "title": "Quality of Antimicrobial Products Used in Striped Catfish (Pangasianodon hypophthalmus) Aquaculture in Vietnam",
+        "authors": [
+          "Tran Minh Phu",
+          "Nguyen Thanh Phuong",
+          "Marie-Louise Scippo",
+          "Anders Dalsgaard"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8c0e739487c38c7cc8a370941bb9ca49290d17a1445b982a0f40bbd82a97ae12",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4405571&retmode=xml",
+        "retrievalSha256": "86d467e7a3a45afaff9a1d708038e85c2b06b9a789b30f406056bb1054c19576"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124267:8ee7fc9b25887c589a394e1a014ea2520feeace7cae5d5574a184ec1f664cdba",
+      "text": "Twenty one antimicrobial products marketed by ten Vietnamese companies were obtained during visits to nine so-called chemical shops located in three major catfish producing provinces in the Mekong Delta, Vietnam. All products were produced in Vietnam. Information about the products is presented in Table 1. Two different batches of 11 products were obtained for comparison analysis. The selected products represented the most commonly used antimicrobials by the catfish farmers and included 11 products with a single antimicrobial (amoxicillin, doxycycline or florfenicol) and 10 products with a mixture of two antimicrobials (Table 1). Seventeen antimicrobial products were in powder form and the remaining in liquid form. All products had an expiry date up to two years and antimicrobial content analysis was done at least one year before expiry date. Samples were stored at ambient temperature, e.g. like in the chemical shops, until laboratory analysis.",
+      "textSha256": "8ee7fc9b25887c589a394e1a014ea2520feeace7cae5d5574a184ec1f664cdba",
+      "section": "Collection of antimicrobial products",
+      "source": {
+        "pmcid": "PMC4405571",
+        "doi": "10.1371/journal.pone.0124267",
+        "url": "https://doi.org/10.1371/journal.pone.0124267",
+        "title": "Quality of Antimicrobial Products Used in Striped Catfish (Pangasianodon hypophthalmus) Aquaculture in Vietnam",
+        "authors": [
+          "Tran Minh Phu",
+          "Nguyen Thanh Phuong",
+          "Marie-Louise Scippo",
+          "Anders Dalsgaard"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8c0e739487c38c7cc8a370941bb9ca49290d17a1445b982a0f40bbd82a97ae12",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4405571&retmode=xml",
+        "retrievalSha256": "86d467e7a3a45afaff9a1d708038e85c2b06b9a789b30f406056bb1054c19576"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124267:9489ca9d5c53f8987270ccfb1980a34c417a7d916c190099a6c9696a899920be",
+      "text": " two batches, analysis of eleven products revealed that only one product (FFC 5%) from company III contained concentrations of the active compound that varied with less than 10% between batches (Table 2) [11].",
+      "textSha256": "9489ca9d5c53f8987270ccfb1980a34c417a7d916c190099a6c9696a899920be",
+      "section": "Results and Discussion",
+      "source": {
+        "pmcid": "PMC4405571",
+        "doi": "10.1371/journal.pone.0124267",
+        "url": "https://doi.org/10.1371/journal.pone.0124267",
+        "title": "Quality of Antimicrobial Products Used in Striped Catfish (Pangasianodon hypophthalmus) Aquaculture in Vietnam",
+        "authors": [
+          "Tran Minh Phu",
+          "Nguyen Thanh Phuong",
+          "Marie-Louise Scippo",
+          "Anders Dalsgaard"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8c0e739487c38c7cc8a370941bb9ca49290d17a1445b982a0f40bbd82a97ae12",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4405571&retmode=xml",
+        "retrievalSha256": "86d467e7a3a45afaff9a1d708038e85c2b06b9a789b30f406056bb1054c19576"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124267:95d3033d2eb35a429f35d9f23ac5f54e767fa103253bbcc019bb890e9de0a8f7",
+      "text": "Detection and quantification were done by a Xevo TQ triple quadrupole mass spectrometry combined with electrospray ionization (ESI) probe operated in the positive ion mode (Waters, MA, USA). The mass spectrometry parameters were optimal for all mentioned compounds including capillary voltage, ion source temperature, and desolvation gas flow rate (data not shown). Detection of the compounds was carried out in multiple reactions monitoring mode. Argon was used as the collision gas. Each compound was detected following two specific fragmentations per compound. Compound mass, fragments and collision energy was optimized (data not shown). The MassLynx 4.1 (TargetLynx quantification) software was used to control the instruments as well as for data acquisition and processing for automatic quantification.",
+      "textSha256": "95d3033d2eb35a429f35d9f23ac5f54e767fa103253bbcc019bb890e9de0a8f7",
+      "section": "Determination of sulfonamides, trimethoprim, ciprofloxacin, cefalexin and amoxicillin by UPLC-MS/MS",
+      "source": {
+        "pmcid": "PMC4405571",
+        "doi": "10.1371/journal.pone.0124267",
+        "url": "https://doi.org/10.1371/journal.pone.0124267",
+        "title": "Quality of Antimicrobial Products Used in Striped Catfish (Pangasianodon hypophthalmus) Aquaculture in Vietnam",
+        "authors": [
+          "Tran Minh Phu",
+          "Nguyen Thanh Phuong",
+          "Marie-Louise Scippo",
+          "Anders Dalsgaard"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8c0e739487c38c7cc8a370941bb9ca49290d17a1445b982a0f40bbd82a97ae12",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4405571&retmode=xml",
+        "retrievalSha256": "86d467e7a3a45afaff9a1d708038e85c2b06b9a789b30f406056bb1054c19576"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124267:9a890088718e719abc3895e2e67fb8caf6fca41666dd24dd065a290474cd2ff7",
+      "text": "The Waters ACQUITY UPLC system (Waters, Milford, MA, USA) was used for sulfonamides, trimethoprim (TMP), ciprofloxacin (CIP), cefalexin (LEX) and amoxicillin (AMX) analysis. For sulfonamides, TMP and CIP, separation of compounds was performed on a 3×100 mm column packed with 1.7 μm particles (ACQUITY UPLC BEH C18 column, Waters, USA) in combination with the same guard column (Waters, USA), both maintained at 40°C. For sulfonamides and TMP, a gradient program was established to control the mobile phases A (100% acetonitrile) and B (1%, v: v, formic acid in water). Initial gradient conditions were set to 20% A and held for 1 min before incorporating a linear gradient increasing to 60% A at 4 min. At 4.2 min, the gradient was programmed to initial conditions to re-equilibrate for 3 min before a new sample injection. The flow rate was 0.3 mL/min and the injection volume was 10 μL in full loop injection mode. For analysis of CIP, a gradient program was established to control the mobile phases A (acetonitrile) and B (2mM ammonium formate, pH 3). Initial gradient condition was set to 10% A and hold for 1 min before increasing to 30% A at 2 min, 40% A at 2.5 min and 60% A at 3 min. At 3.2 ",
+      "textSha256": "9a890088718e719abc3895e2e67fb8caf6fca41666dd24dd065a290474cd2ff7",
+      "section": "Determination of sulfonamides, trimethoprim, ciprofloxacin, cefalexin and amoxicillin by UPLC-MS/MS",
+      "source": {
+        "pmcid": "PMC4405571",
+        "doi": "10.1371/journal.pone.0124267",
+        "url": "https://doi.org/10.1371/journal.pone.0124267",
+        "title": "Quality of Antimicrobial Products Used in Striped Catfish (Pangasianodon hypophthalmus) Aquaculture in Vietnam",
+        "authors": [
+          "Tran Minh Phu",
+          "Nguyen Thanh Phuong",
+          "Marie-Louise Scippo",
+          "Anders Dalsgaard"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8c0e739487c38c7cc8a370941bb9ca49290d17a1445b982a0f40bbd82a97ae12",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4405571&retmode=xml",
+        "retrievalSha256": "86d467e7a3a45afaff9a1d708038e85c2b06b9a789b30f406056bb1054c19576"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124267:a4e677ba810a0a25e3d14f337ad9097c9855ad7cefc69585cab2d636a84dcd6f",
+      "text": "Compared to human antimicrobial products in particular those marketed in developing countries [12–14], there seems to be few if any studies on quality of antimicrobial products used in aquaculture. Inferior quality of antimicrobial products will lead farmers to provide medications at sub-therapeutic dosage and subsequent to treatment failure, excess fish mortality and economic loses. Further, sub-therapeutic doses of antimicrobials is the most important factor selecting for antimicrobial resistance both among bacterial pathogens associated with specific diseases and the normal bacterial microflora, e.g. in aquaculture environments [15, 16]. Studies conducted between 2008 and 2012, showed increasing levels of antimicrobial resistance among Edwardsiella ictaluri and Aeromonas hydrophila isolated from striped catfish in Mekong Delta with both pathogens now being resistant to nearly all approved antimicrobials for use in Vietnamese aquaculture [4, 17]. Several product labels stated that the antimicrobials could be used for prophylactic treatment which will further add to the selection of antimicrobial resistance.",
+      "textSha256": "a4e677ba810a0a25e3d14f337ad9097c9855ad7cefc69585cab2d636a84dcd6f",
+      "section": "Results and Discussion",
+      "source": {
+        "pmcid": "PMC4405571",
+        "doi": "10.1371/journal.pone.0124267",
+        "url": "https://doi.org/10.1371/journal.pone.0124267",
+        "title": "Quality of Antimicrobial Products Used in Striped Catfish (Pangasianodon hypophthalmus) Aquaculture in Vietnam",
+        "authors": [
+          "Tran Minh Phu",
+          "Nguyen Thanh Phuong",
+          "Marie-Louise Scippo",
+          "Anders Dalsgaard"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8c0e739487c38c7cc8a370941bb9ca49290d17a1445b982a0f40bbd82a97ae12",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4405571&retmode=xml",
+        "retrievalSha256": "86d467e7a3a45afaff9a1d708038e85c2b06b9a789b30f406056bb1054c19576"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124267:af269d9ceb3312c8f5d48a14cb9438c30c3e60eaf1c2173549fffc82fbf752b2",
+      "text": "The concentrations of antimicrobial were determined using calibration curves made with solutions at six concentration levels, spiked with their respective IS (see above). All calibration curves were prepared on the same days samples were analyzed.",
+      "textSha256": "af269d9ceb3312c8f5d48a14cb9438c30c3e60eaf1c2173549fffc82fbf752b2",
+      "section": "Determination of sulfonamides, trimethoprim, ciprofloxacin, cefalexin and amoxicillin by UPLC-MS/MS",
+      "source": {
+        "pmcid": "PMC4405571",
+        "doi": "10.1371/journal.pone.0124267",
+        "url": "https://doi.org/10.1371/journal.pone.0124267",
+        "title": "Quality of Antimicrobial Products Used in Striped Catfish (Pangasianodon hypophthalmus) Aquaculture in Vietnam",
+        "authors": [
+          "Tran Minh Phu",
+          "Nguyen Thanh Phuong",
+          "Marie-Louise Scippo",
+          "Anders Dalsgaard"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8c0e739487c38c7cc8a370941bb9ca49290d17a1445b982a0f40bbd82a97ae12",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4405571&retmode=xml",
+        "retrievalSha256": "86d467e7a3a45afaff9a1d708038e85c2b06b9a789b30f406056bb1054c19576"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0124267:b872b3e292ed824037aa6753e6d193408810a96b202db0f03b20c4f0ba0739d1",
+      "text": "Coded samples without product labels were analyzed at the National Agro-Forestry Fisheries Quality Assurance Department (NAFIQAD) laboratory in Can Tho, Vietnam which is ISO/IEC 17025 accredited [5]. Solutions of antimicrobial products were analyzed using chromatographic separation conditions and detection parameters as described previously [6–10]. Ultra High Performance Liquid Chromatography Mass Spectrometry (UPLC-MS/MS) was used for sulfamethoxazole (SMX); sulfadiazine (SDZ); sulfamethazine (SMZ) and trimethoprim (TMP) [6]; amoxicillin (AMX) and cefalexin (LEX) [7]; and ciprofloxacin (CIP) [8] whereas concentrations of florfenicol (FFC) [9] and doxycycline (DOX) [10] products were analyzed by High Performance Liquid Chromatography with UV detection (HPLC-UV). Each sample was analyzed in duplicate. The variation between compound concentrations of duplicate sample analysis was less than 5%. The matrix effect observed showed that there was no matrix effect when the antimicrobial products were analyzed. Analytical results were presented as the percentage (%) of active antimicrobial compound concentration as compared with the concentration declared on product label.",
+      "textSha256": "b872b3e292ed824037aa6753e6d193408810a96b202db0f03b20c4f0ba0739d1",
+      "section": "Antimicrobial analysis",
+      "source": {
+        "pmcid": "PMC4405571",
+        "doi": "10.1371/journal.pone.0124267",
+        "url": "https://doi.org/10.1371/journal.pone.0124267",
+        "title": "Quality of Antimicrobial Products Used in Striped Catfish (Pangasianodon hypophthalmus) Aquaculture in Vietnam",
+        "authors": [
+          "Tran Minh Phu",
+          "Nguyen Thanh Phuong",
+          "Marie-Louise Scippo",
+          "Anders Dalsgaard"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8c0e739487c38c7cc8a370941bb9ca49290d17a1445b982a0f40bbd82a97ae12",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4405571&retmode=xml",
+        "retrievalSha256": "86d467e7a3a45afaff9a1d708038e85c2b06b9a789b30f406056bb1054c19576"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

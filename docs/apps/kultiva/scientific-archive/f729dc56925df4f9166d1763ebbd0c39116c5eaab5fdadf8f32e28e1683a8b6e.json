@@ -1,0 +1,1383 @@
+{
+  "source": {
+    "pmcid": "PMC13844675",
+    "doi": "10.3389/fpls.2026.1997476",
+    "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+    "authors": [
+      "Sanket Shinde",
+      "Lise Pingault",
+      "Scott E. Sattler",
+      "Joe Louis"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+    "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+    "reportSha256": "a8a2e3b4f64660ca5486f030c52909e11f3c5d9a3aba17bd55a099303ae497aa",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fpls.2026.1997476:08537dd08b0107e28605e39a2e75f17e41713990eeefabeab26da1a8ae23824e",
+      "text": "Despite its resilience, sorghum production is significantly threatened by insect pests. The fall armyworm (FAW), Spodoptera frugiperda, is a highly destructive, polyphagous pest that inflicts severe damage on sorghum and numerous other crops (Montezano et al., 2018). In sub-Saharan Africa alone, FAW is responsible for an estimated $13 billion in annual losses (Overton et al., 2021). During severe outbreaks, FAW can consume nearly all above-ground plant parts, leading to devastating yield losses of 50–80% (Sisay et al., 2019). The reliance on synthetic insecticides for FAW control offers only short-term relief while posing environmental risks and accelerating the evolution of insecticide resistance (Matova et al., 2020; Kenis, 2023). Therefore, developing effective and sustainable management strategies, particularly through host-plant resistance, is paramount.",
+      "textSha256": "08537dd08b0107e28605e39a2e75f17e41713990eeefabeab26da1a8ae23824e",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:08671cf7e68c2ec87ee0c3d4a3bcb141841f14dda483ee6e3aeb51496406ac20",
+      "text": "By using fine brush, each plant was infested with a single third instar FAW larva for early time points and neonate for late timepoint transcriptomic studies. Different larval instars were selected based on the duration of infestation and feeding intensity. Third-instar larvae were used for early time points to facilitate rapid feeding and elicit plant responses within short exposure periods. In contrast, neonates were used for the prolonged infestation period (10 dpi) to minimize excessive defoliation and ensure sufficient leaf tissue remained available for RNA extraction. This approach enabled the investigation of early and prolonged transcriptional responses to FAW herbivory in two- to three-week-old sorghum plants. Plants that were uninfested with FAW were used as the control plants. Tissue sampling (~100 mg) was performed at early time points (0, 1, 6, 24, and 48 hours post-infestation [hpi]) and one late time point (10 days post-infestation [dpi]), with corresponding uninfested controls. For each time point, leaf tissues from three plants were pooled to create a single biological replicate, with three replicates processed for each time point per sorghum genotype. Leaf samples",
+      "textSha256": "08671cf7e68c2ec87ee0c3d4a3bcb141841f14dda483ee6e3aeb51496406ac20",
+      "section": "Sample collection for transcriptomics studies",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:0b0ba2f00a85f5ca251f508262c5044895a020e126aced962f72fc19aa506350",
+      "text": "Collectively, our findings reveal distinct temporal patterns of defense-associated transcriptional regulation in two sorghum genotypes exhibiting contrasting susceptibility to FAW. The differential expression of genes associated with flavonoid biosynthesis, JA signaling, MAPK-associated signaling, and oxidative stress responses suggest that these pathways may participate in the broader transcriptional response to herbivory. The observed flavonoid accumulation in SC1345 further supports the relevance of flavonoid-associated metabolism. Although these pathways may interact during plant defense, their functional relationships and individual contributions to resistance remain to be established. The candidate genes and co-expression modules identified in this study provide a foundation for future investigations of the molecular processes associated with sorghum responses to FAW. Some limitations should be considered when interpreting these findings. Differences in transcript abundance between the genotypes may reflect constitutive genetic background variation as well as herbivory-associated transcriptional responses. Although comparisons between infested and uninfested plants within eac",
+      "textSha256": "0b0ba2f00a85f5ca251f508262c5044895a020e126aced962f72fc19aa506350",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:1068d360f247f884b7812472063d863f0e104806a2c23595b240c9067cda5949",
+      "text": "at negatively impacts caterpillar growth and survival (Kundu et al., 2025). This result supports our RNA-seq findings, where genes associated with the JA pathway were significantly upregulated in the FAW- resistant genotype compared to susceptible genotype following FAW feeding and resistant line accumulated elevated levels of flavonoids. Helicoverpa armigera larvae showed reduced mass when exposed to MeJA-treated groundnut leaves (War et al., 2014), with similar results observed in other studies on sorghum defenses against stem borers (Hussain et al., 2014). This indicates that JA effectively enhances the plant’s resistance to herbivory, making it less favorable for insect growth. Although further physiological and functional analyses would be necessary to determine whether these expression differences contribute to the contrasting FAW resistance phenotypes.",
+      "textSha256": "1068d360f247f884b7812472063d863f0e104806a2c23595b240c9067cda5949",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:10dd127336d6b858dee7a3b5d95a6cddf0146ba133dcb9dec7d26acbd55d6817",
+      "text": "Plants have evolved sophisticated defense mechanisms to counter herbivory. Understanding these mechanisms is essential for developing durable pest management solutions (Prasanna et al., 2022; Stout et al., 2024). Upon herbivore attack, plants initiate a multi-layered defense response involving rapid molecular signaling and extensive transcriptional reprogramming, which culminates in the production of defensive compounds (Erb and Reymond, 2019; Shinde et al., 2026). These strategies encompass both constitutive and inducible defenses, where metabolic pathways are reconfigured to synthesize specialized metabolites and reinforce physical barriers (Wari et al., 2022). Herbivore feeding triggers a rapid influx of calcium ions, which act as second messengers to activate downstream signaling cascades, including mitogen-activated protein kinase (MAPK) pathways that amplify defense signals (Sözen et al., 2020; Parmagnani and Maffei, 2022). MAPK activation leads to the transcription of defense-related genes, which encode proteins involved in both direct and indirect defenses (Hettenhausen et al., 2014).",
+      "textSha256": "10dd127336d6b858dee7a3b5d95a6cddf0146ba133dcb9dec7d26acbd55d6817",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:1371d0ca1080d0267d3599d1f94281d7b5c29925e4f017b9c2084fbdb00d67d0",
+      "text": "ly at 48 hpi (685 versus 210; Figure 3B). These findings highlight genotype- and time-associated differences in transcriptional responses to FAW infestation, including differences in the distribution of upregulated and downregulated genes.",
+      "textSha256": "1371d0ca1080d0267d3599d1f94281d7b5c29925e4f017b9c2084fbdb00d67d0",
+      "section": "SC1345 and RTx430 exhibit distinct temporal transcriptional responses",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:188b8bf1b10e609e78fe121662a11792e1faf528f39f750432fe33f2fad0f084",
+      "text": "Differentially expressed genes (DEGs) were identified independently for each genotype and sampling time point by comparing FAW-infested plants with their corresponding uninfested controls (Supplementary Figure 1). Both genotypes exhibited extensive transcriptional responses to FAW infestation, with upregulated DEGs generally outnumbering downregulated DEGs across sampling time points. In RTx430, the greatest number of DEGs was observed at 48 hpi (2,003), whereas SC1345 exhibited the highest number of upregulated DEGs (1,689) at the same time point. Overall, the number and direction of DEGs varied across genotypes and sampling times, indicating distinct patterns of transcriptional regulation following FAW herbivory. UpSet plots were used to examine the overlap and distribution of DEGs across genotypes and sampling time points (Figure 3). SC1345 exhibited a slightly higher number of uniquely upregulated DEGs across the sampling times (906) compared with RTx430 (854), with the largest difference observed at 10 dpi (439 in SC1345 versus 254 in RTx430; Figure 3A). In contrast, RTx430 exhibited a greater number of uniquely downregulated DEGs (1,094) compared with SC1345 (554), particular",
+      "textSha256": "188b8bf1b10e609e78fe121662a11792e1faf528f39f750432fe33f2fad0f084",
+      "section": "SC1345 and RTx430 exhibit distinct temporal transcriptional responses",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:23509e978b47709371d8a19b4efa3a9505837f3b0db23df31ffd3d2c24e61fd6",
+      "text": "Statistical analyses were performed using JMP and R software using ‘agricolae’ and ‘stats’ package. To evaluate the differential responses of sorghum genotypes upon FAW infestation, one-way analysis of variances (ANOVA) was used. For all experiments, pairwise comparisons between treatments were performed by comparing the means using Tukey’s honestly significant difference tests (P < 0.05).",
+      "textSha256": "23509e978b47709371d8a19b4efa3a9505837f3b0db23df31ffd3d2c24e61fd6",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:24f97b68f3825e0278d70b77dafbc2725e7be00a8e634f2aa2d6db84b942fd2e",
+      "text": "Raw reads quality check has been performed with FASTQC (Andrews, 2010) and reads trimming was done using Trimmomatic v0.39 (Bolger et al., 2014) using the following parameters: LEADING:20 TRAILING:20 SLIDINGWINDOW: 4:20 MINLEN:120. The trimmed reads were mapped on the sorghum reference genome RTx430 v2.1 (https://data.jgi.doe.gov/refine-ownload/phytozome?q=sorghum+rtx430&expanded=Phytozome-552) using TOPHAT v2.1.1 (Kim and Salzberg, 2011). Mapping parameters included 0 splicing mismatches (-m 0) and 0 mismatch (-N 0) for the RTx430 samples, and 1 mismatch (-N 1) for the SC1345 samples. The transcripts reconstruction was performed using Cufflinks v2.2.1 and the differential expressed gene analysis was performed with Cuffdiff 2.2.1 for each sorghum genotype independently. The genes were considered significantly differentially expressed with the following parameters: q-values < 0.05 and fold-change |log2(FPKMinfested/FPKMcontrol| ≥ log2(2) for each infested time point and the related control (Schurch et al., 2016). The upset plot for differentially expressed genes (DEGs) was created using the UpSetR (Lex and Gehlenborg, 2014) for early and late timepoints of FAW infestation individual",
+      "textSha256": "24f97b68f3825e0278d70b77dafbc2725e7be00a8e634f2aa2d6db84b942fd2e",
+      "section": "RNA-seq data analysis",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:25588bf88e7af3b9a3041650b00db4d29d3211a5f18b8c60759cbf49fbec7834",
+      "text": "To explore the molecular basis of this resistance, we performed RNA-seq on both genotypes at multiple time points following FAW infestation. Principal component analysis (PCA) revealed that PC1 accounted for 35.4% of the total transcriptional variation and primarily separated samples according to sorghum genotype (Figure 2). This separation is consistent with the distinct genetic backgrounds of RTx430 and SC1345 and likely reflects, at least in part, constitutive differences in gene expression between the two genotypes. PC2 explained an additional 15.8% of the variation, with sample distribution reflecting differences associated with FAW infestation and sampling time points with infested samples at both early (1, 6, 24, and 48 hpi) and late (10 dpi) time points clustering away from their respective uninfested controls (0 hours-uninfested [hui]). Additionally, the 10 dpi samples form distinct clusters in both the genotypes compared to their control treatments (10 days-uninfested [dui]). Together, PC1 and PC2 explained 51.2% of the total transcriptional variation. These findings indicate that genotype represents a major source of transcriptional variation, while infestation-associate",
+      "textSha256": "25588bf88e7af3b9a3041650b00db4d29d3211a5f18b8c60759cbf49fbec7834",
+      "section": "Global transcriptional profiles diverge between genotypes and over time",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:27997f91613e3e9c4bdf0cd1e6995ede73cc22134f97aed05c001871f66e037c",
+      "text": "iated processes in sorghum responses to herbivory.",
+      "textSha256": "27997f91613e3e9c4bdf0cd1e6995ede73cc22134f97aed05c001871f66e037c",
+      "section": "Oxidative stress-associated genes exhibit distinct expression patterns",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:27aeef7511cf8a08323861dc9d4909b1a82c9e3158f590005112d19eba828324",
+      "text": "Several studies have documented the response of different host plants to FAW feeding and explored the host transcriptomic response upon insect infestation. In switchgrass-FAW system (Palmer et al., 2019), the transcriptomic analysis indicated that the Kanlow cultivar exhibited a more pronounced and diverse set of DEGs in response to FAW, suggesting a more robust defense mechanism compared to the Summer line. Similarly, FAW herbivory on rice triggered the upregulation of several genes involved in defense pathways compared to control plants (Palmer et al., 2019; Zhang et al., 2024). In our study, the differences in the number and temporal distribution of differentially expressed genes between SC1345 and RTx430 suggest distinct transcriptional responses to FAW herbivory (Supplementary Figure 1). Although SC1345 exhibited increased expression of several defense-associated genes, the number of upregulated genes alone does not necessarily reflect the effectiveness of plant defense. Rather, the timing, magnitude, and biological functions of the transcriptional responses may be important in determining how each genotype responds to herbivore infestation. The reduced FAW larval growth obser",
+      "textSha256": "27aeef7511cf8a08323861dc9d4909b1a82c9e3158f590005112d19eba828324",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:292323a2707877be8867719d23bfbd2046ac8435c41af39525ad4bfa6e0dd7b0",
+      "text": "WGCNA was performed on DEGs across multiple time points in FAW-infested sorghum genotypes. A total of 20 modules (M) of co-expressed genes were identified, labeled M1 through M20, each representing a distinct pattern of gene expression (Figure 4). The number of genes in each module varied, with M7 (n=1,252) being the largest module and M1 (n=42) the smallest. Several modules exhibited unique gene expression patterns that distinguished FAW-resistant and susceptible sorghum genotype. For example, M3 (n=588) showed elevated expression in the FAW-resistant sorghum line SC1345 at all time points, while M2 (n=770) displayed a similar pattern in the susceptible RTx430 line. In M16 (n=77), gene expression in SC1345 increased at all time points following FAW infestation compared to the control. In contrast, RTx430 showed consistently low expression levels. M5 (n=1,361) was notable for the upregulation of genes in both SC1345 and RTx430 lines after FAW infestation at both early and late time points with no distinct differences. M4 (n=388) exhibited an exactly similar pattern of gene expression among both lines after FAW infestation. M17 (n=411) showed increased gene expression following FAW ",
+      "textSha256": "292323a2707877be8867719d23bfbd2046ac8435c41af39525ad4bfa6e0dd7b0",
+      "section": "Weighted gene co-expression network analysis identifies modules related to FAW-sorghum interaction",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:369a79c7e1982bde5d2a699d8ee6b168e267c6a1f7b1f2816f521610cfc1b32e",
+      "text": "Leaf tissue was ground using a 2010 Geno/Grinder (SPEX SamplePrep) for 40 seconds in the presence of liquid nitrogen to prevent tissue thawing. Total RNA was isolated with the Zymo Research RNA Clean & Concentrator kit (Zymo Research, Irvine, CA, USA) according to the manufacturer’s instructions. RNA concentration was quantified using a Nanodrop 2000c Spectrophotometer (Thermo Scientific, Waltham, MA, USA). Two micrograms of RNA from each time point were sent to Novogene for stranded mRNA-seq library construction and subsequent sequencing on the Illumina platform. Raw reads are available on the SRA Bioproject PRJNA1516884.",
+      "textSha256": "369a79c7e1982bde5d2a699d8ee6b168e267c6a1f7b1f2816f521610cfc1b32e",
+      "section": "RNA extraction and RNA-seq library construction",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:3867246a5043cf434b2681704589a9a26ec04a5a4a87df87310a2d3d4739ac3b",
+      "text": "To confirm the differential resistance of the sorghum genotypes, we performed insect bioassays. After 10 days of feeding, FAW larvae reared on the susceptible RTx430 genotype were significantly heavier than those on the resistant SC1345 genotype (P < 0.05; Figure 1A). This growth suppression was corroborated by visual assessments of plant damage; RTx430 plants exhibited extensive leaf tissue loss, whereas SC1345 plants displayed only minimal feeding damage (Figure 1B). These results confirm the contrasting susceptibility of SC1345 and RTx430 to FAW herbivory, providing a basis for investigating transcriptional responses associated with their differential resistance phenotypes.",
+      "textSha256": "3867246a5043cf434b2681704589a9a26ec04a5a4a87df87310a2d3d4739ac3b",
+      "section": "Resistant genotype SC1345 suppresses FAW growth and sustains less damage",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:3dc8f188aeb6149a904e1103649681f918c07c99c73f0d0d628e953b1970ff0c",
+      "text": "h genotype help characterize responses to FAW feeding, they do not establish that the observed differences between genotypes are directly responsible for their contrasting resistance phenotypes. Second, third-instar FAW larvae were used for early transcriptomic sampling, whereas neonates were used for the prolonged infestation treatment. These differences in larval developmental stage, feeding intensity, and duration of exposure may influence plant transcriptional responses and limit direct comparisons between early and late sampling points. Therefore, the identified genes and co-expression modules should be regarded as candidates associated with FAW responses rather than functionally validated determinants of resistance. Future studies using additional sorghum genotypes, genetically controlled populations, independent expression validation, and functional analyses will be important for determining the contributions of these pathways to FAW resistance.",
+      "textSha256": "3dc8f188aeb6149a904e1103649681f918c07c99c73f0d0d628e953b1970ff0c",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:441fdf232e51d5a0aed3cbdb55436280611e15c8f50ba193034eb09cb125d968",
+      "text": ", 2022). Peroxidases help to strengthen plant cell walls by cross-linking cell wall components, while GSTs detoxify reactive intermediates, protecting plant tissues from oxidative damage (Bela et al., 2022).",
+      "textSha256": "441fdf232e51d5a0aed3cbdb55436280611e15c8f50ba193034eb09cb125d968",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:4813ec417536cdf4cbb9b23c53eb8dbe27deb6a89e620ab9231fdd1a60936fcf",
+      "text": "tion was observed through 24 hpi (Figure 8B). Collectively, these expression patterns indicate differential regulation of MAPK-associated signaling components between SC1345 and RTx430 following FAW infestation. FAW infestation induced temporal transcriptional changes in genes associated with phytohormone signaling and carbohydrate metabolism in both SC1345 and RTx430 (Supplementary Figure 2). Hormone signaling-related genes, including JAZ, JAR1, NPR1, TGA, SAUR, and IAA, showed variable expression across early and late time points (Supplementary Figure 2A). Similarly, genes involved in sucrose and carbohydrate metabolism, including SUS, SPS, STS, BAM, and glucan metabolism-related genes, exhibited temporal changes in both genotypes (Supplementary Figure 2B). These results indicate that FAW infestation is associated with dynamic transcriptional responses in hormone signaling and carbohydrate metabolism in both sorghum genotypes.",
+      "textSha256": "4813ec417536cdf4cbb9b23c53eb8dbe27deb6a89e620ab9231fdd1a60936fcf",
+      "section": "Genes associated with JA biosynthesis and MAPK signaling exhibit differential expression",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:48aec7d8c677a490f7baad3f7ef7f1b920464a622811a891f88838c526cc0303",
+      "text": "d and temporal differences are also evident within each genotype.",
+      "textSha256": "48aec7d8c677a490f7baad3f7ef7f1b920464a622811a891f88838c526cc0303",
+      "section": "Global transcriptional profiles diverge between genotypes and over time",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:48cd394fab6451b29ab18f6165d6874e7a6ba4ab879b019ab738cd12f4fe9a2c",
+      "text": "ved on SC1345, together with its distinct expression patterns, suggests a potential association between the regulation of defense-related pathways and the contrasting resistance phenotypes of these sorghum genotypes. Sorghum transcriptomic studies revealed a rapid activation of defense mechanisms against aphids in the FAW-resistant genotype, characterized by upregulation of genes related to phytohormone signaling (JA, SA), secondary metabolites, and cell wall fortification, contrasting with the delayed and weaker responses in susceptible genotypes (Puri et al., 2023; Shrestha et al., 2024b).",
+      "textSha256": "48cd394fab6451b29ab18f6165d6874e7a6ba4ab879b019ab738cd12f4fe9a2c",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:5609c826bcc705167ac62eae73ba18c28690f79f9157e4b6e2eb051e97aadf59",
+      "text": "Our findings further support the critical role of flavonoid biosynthesis in sorghum’s defense against FAW. The transcriptomic study revealed that Chalcone Synthase and Flavanone 3-dioxygenase genes, both key components of the flavonoid biosynthesis pathway, were upregulated in rice in response to FAW feeding (Zhang et al., 2024). Additionally, we have recently shown that the overexpression of the sorghum Brown midrib 12 (Bmr12) gene, which encodes for caffeic acid O-methyltransferase (COMT) enzyme, resulted in a significant increase in the expression of flavonoid pathway genes following FAW infestation, suggesting its role in enhancing plant defense through flavonoid accumulation (Kundu et al., 2025). Recently, we also showed that the application of FAW oral secretions as well as frass significantly upregulated genes involved in the flavonoid biosynthesis pathway and increased total flavonoid levels in RTx430 sorghum plants (Shinde et al., 2024, 2025). This response was associated with reduced FAW growth, suggesting that flavonoid-based resistance in sorghum effectively hinders FAW development. The transcriptomic analysis in Shrestha et al. (2024a) revealed that resistant sorghum g",
+      "textSha256": "5609c826bcc705167ac62eae73ba18c28690f79f9157e4b6e2eb051e97aadf59",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:63542a5b049d20d74c401cfe9d3bc757d3ef3f9e06cac78574c8b153a497b62c",
+      "text": "Peroxidase-related genes were differentially expressed and upregulated, as identified in the GO analysis upon FAW infestation. Among the thirty total peroxidases genes that were differentially expressed, eight genes (SbiRTx430.01G082100 at 1 and 6 hpi; SbiRTx430.01G242200 at 6, 24 and 48 hpi; SbiRTx430.01G468100 at 6, 24 and 48 hpi; SbiRTx430.03G150100 at 1, 6 and 24 hpi; SbiRTx430.05G009400 and SbiRTx430.07G014900 at 48 hpi; SbiRTx430.10G247200, SbiRTx430.10G261100 and SbiRTx430.10G261300 at 1 and 6 hpi) showed significant upregulation in the early time points in the resistant line (Figure 7B). At 10 dpi, three of the peroxidase genes (SbiRTx430.01G468100, SbiRTx430.07G014900, SbiRTx430.08G070300) were upregulated only in SC1345 genotype. On the other hand, one peroxidase gene (SbiRTx430.10G123200) was upregulated in the susceptible line and not in the resistant line (Supplementary Tables 1, 2). The preferential upregulation of these putative peroxidase-encoding genes in SC1345 suggests differences in oxidative stress-associated transcriptional responses to FAW infestation between the two sorghum genotypes. These expression patterns may indicate the involvement of peroxidase-assoc",
+      "textSha256": "63542a5b049d20d74c401cfe9d3bc757d3ef3f9e06cac78574c8b153a497b62c",
+      "section": "Oxidative stress-associated genes exhibit distinct expression patterns",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:640f81fe9d577f1dc882d61349b4d50b147479988de57b52a208e2972c057573",
+      "text": "feeding at both early and late time points with a maximum increase at 24 h in RTx430, whereas the expression pattern in SC1345 was downregulated regardless of treatment. M6 (n=371) and M18 (n=272) demonstrated downregulation in expression patterns of genes after FAW herbivory in both the lines. Notably, M19 (n=58), displayed late upregulation across both lines. M9 (n=423), and M12 (n=102) showed a unique expression pattern, with most genes being upregulated across SC1345 line after FAW infestation at all time points compared with RTx430 (Figure 4). Overall, the WGCNA identified gene modules that displayed distinct temporal and genotype-specific expression patterns, identifying candidate gene modules associated with FAW responses.",
+      "textSha256": "640f81fe9d577f1dc882d61349b4d50b147479988de57b52a208e2972c057573",
+      "section": "Weighted gene co-expression network analysis identifies modules related to FAW-sorghum interaction",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:65dfa5146b082043c61807e24fb400a7f3bf873a12c511073267ce3f074618cd",
+      "text": "ly. Throughout this study, the term DEGs refers to genes exhibiting statistically significant differences in transcripts abundance between experimental conditions. Weighted co-expression network analysis (WGCNA) was performed using R package (Langfelder and Horvath, 2008) to construct co-expression modules and identify sets of DEGs showing similar expression patterns across sorghum genotypes and time points.",
+      "textSha256": "65dfa5146b082043c61807e24fb400a7f3bf873a12c511073267ce3f074618cd",
+      "section": "RNA-seq data analysis",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:6ec331ce6b38ff671b7ebcfb8750e69a5aa8b4dcda948cf1f09b22c964f1eaa7",
+      "text": " were harvested into 2 ml vials containing stainless steel beads, immediately flash-frozen in liquid nitrogen, and stored at -80 °C until further processing.",
+      "textSha256": "6ec331ce6b38ff671b7ebcfb8750e69a5aa8b4dcda948cf1f09b22c964f1eaa7",
+      "section": "Sample collection for transcriptomics studies",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:717f209809186a9e6e81bf8ed48631e3edff0c9e31b43abd472ad5abc7735237",
+      "text": "This complex defense response is governed by transcriptional reprogramming, mediated by transcription factors like MYC2, WRKY, and ERF, which are often downstream targets of MAPK signaling (Hettenhausen et al., 2014; Wari et al., 2022). In recent years, transcriptomics has emerged as a powerful tool for dissecting these genome-wide changes in gene expression. Previous studies have demonstrated the involvement of phenylpropanoid metabolism, flavonoid biosynthesis, and phytohormone signaling in sorghum defense against FAW (Grover et al., 2022; Shinde et al., 2024; Kundu et al., 2025). Our previous work identified SC1345 as exhibiting enhanced resistance to FAW compared with RTx430 (Grover et al., 2022). However, the temporal dynamics of herbivory-associated transcriptional responses across genetically distinct sorghum genotypes with contrasting resistance phenotypes remain incompletely characterized. In the present study, we investigated transcriptional responses to FAW infestation at multiple early (1, 6, 24, and 48 hpi) and prolonged (10 dpi) time points in SC1345 and RTx430. We hypothesized that SC1345 and RTx430 would exhibit distinct temporal patterns of defense-associated gene ",
+      "textSha256": "717f209809186a9e6e81bf8ed48631e3edff0c9e31b43abd472ad5abc7735237",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:73d9bd9453834a9b5a1639e923dc22ef903a73fd097b721ee4b37c29c632fdf6",
+      "text": "To assess the resistance of sorghum genotypes against FAW, a single neonate FAW larva was placed at the whorl region of each plant and were covered with tubular plastic cages (4 cm in diameter and 46 cm in height) with vents covered by organdy fabric to confine the larvae escape. The plants were arranged randomly in plastic racks to ensure unbiased treatment. Larval weight was measured 10 days post-infestation (dpi) to evaluate the response of different sorghum genotypes.",
+      "textSha256": "73d9bd9453834a9b5a1639e923dc22ef903a73fd097b721ee4b37c29c632fdf6",
+      "section": "Insect bioassay",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:8da3de621d1a317a93baa42c518ffd6cdd229a12ed59194eb67c8dbd7815a2f6",
+      "text": "In addition to flavonoid biosynthesis, the temporal expression patterns of genes associated with other defense-related pathways suggest variation in the transcriptional responses of SC1345 during early and prolonged FAW infestation. Several genes involved in jasmonate metabolism, MAPK-associated signaling, and oxidative stress responses, including OPR, WRKY33, GST, and peroxidase-encoding genes, showed upregulation during early infestation (1–48 hpi). In contrast, a subset of GST and peroxidase-encoding genes exhibited increased expression at 10 dpi, indicating that different members of these gene families may respond at different stages of infestation. These observations suggest that the transcriptional response to FAW herbivory involves temporally variable regulation of signaling-associated and metabolic pathways rather than a uniform induction of defense-related genes throughout infestation.",
+      "textSha256": "8da3de621d1a317a93baa42c518ffd6cdd229a12ed59194eb67c8dbd7815a2f6",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:928b98a5a7d327d9d0325de6f9befa583f1f61efe3f12a8377f592da23fd19bb",
+      "text": "Plant secondary metabolites are critical components of plant defense against herbivores, accumulating in higher levels when the plant is under attack (War et al., 2020; Liu et al., 2025). These compounds often function as toxins, deterrents, or signaling molecules that enhance resistance. In our study, we found out that the flavonoid biosynthesis pathway was enriched in the resistant line after FAW infestation. Flavonoids are important secondary metabolites that contribute to plant defense by acting as antioxidants, UV protectants, and herbivore deterrents. In the FAW-resistant line SC1345, we observed a significant upregulation of five chalcone synthase (CHS) genes (Figure 6A). At early time points, the expression of four CHS genes (SbiRTx430.05G151100, SbiRTx430.05G151200, SbiRTx430.05G151700, SbiRTx430.05G151900) was strongly elevated in SC1345 plants, while in the susceptible line RTx430weakly expressed. Two CHS genes (SbiRTx430.05G151200, SbiRTx430.05G151700) were significantly upregulated at 10 dpi in the SC1345 line, which was not observed in RTx430 plants. Other genes from this pathway such as Dihydroflavonol 4-Reductase (DFR; SbiRTx430.04G044500), and Flavonoid 3-O-Rhamnos",
+      "textSha256": "928b98a5a7d327d9d0325de6f9befa583f1f61efe3f12a8377f592da23fd19bb",
+      "section": "Flavonoid biosynthesis is strongly and sustainably upregulated in SC1345",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:94a6b0d1008c38369752b6dc5568f4f9f676ec80a1dc36d68914d8007d499639",
+      "text": "Phytohormones, particularly jasmonic acid (JA), are central regulators of defense against chewing insects like FAW (Al-Zahrani et al., 2020; Kanwal et al., 2024). JA is synthesized rapidly upon wounding and orchestrates the expression of genes encoding defensive proteins and secondary metabolites (Kundu et al., 2025; Romero-Hernandez and Martinez, 2022). At the biochemical level, the phenylpropanoid pathway is activated to produce a diverse array of phenolic compounds, including flavonoids and lignin (Chatterjee et al., 2022; Singh and Kariyat, 2020; Liu et al., 2025). Flavonoids function as potent antioxidants and direct-acting toxins that inhibit herbivore growth, while lignin fortifies cell walls to create a physical barrier against feeding (Kariyat et al., 2019; Kundu et al., 2025). Herbivory also induces an oxidative burst, leading to the accumulation of reactive oxygen species (ROS). While ROS function as signaling molecules, their overaccumulation can cause cellular damage. Plants, therefore, employ antioxidant enzymes, such as peroxidases and glutathione S-transferases (GSTs), to maintain redox homeostasis and mitigate oxidative stress (Gullner et al., 2018; Kloth and Dicke",
+      "textSha256": "94a6b0d1008c38369752b6dc5568f4f9f676ec80a1dc36d68914d8007d499639",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:961f4eda3bd673b4a1c3761cea9a33180ad28a8d1dec435d74480207dc3fd856",
+      "text": " (SbiRTx430.10G089200) was upregulated in FAW-resistant genotype at 1 and 6 hpi compared to the susceptible genotype.",
+      "textSha256": "961f4eda3bd673b4a1c3761cea9a33180ad28a8d1dec435d74480207dc3fd856",
+      "section": "Genes associated with JA biosynthesis and MAPK signaling exhibit differential expression",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:96bd7f47ae91765668a2f26fdd879d346b77b884649b0cc2cce9ab10c36ebfb9",
+      "text": "humidity. Plants were regularly watered and fertigated once a week (20:10:20 N:P:K formulation). Sorghum plants at the 3-leaf stage (two to three-week old plants; Puri et al., 2023) were used for all the experiments. FAW larvae were obtained from Benzon Research Inc. (Carlisle, PA) and reared on artificial diet in a growth chamber with 16-h-light/8-h-dark photoperiod, 26 °C, and 50-60% relative humidity.",
+      "textSha256": "96bd7f47ae91765668a2f26fdd879d346b77b884649b0cc2cce9ab10c36ebfb9",
+      "section": "Plant and insect materials",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:a2612e6ba1d3285cb58b398c0653231203fd3b2ec723fc7f911b099db840ce73",
+      "text": "Two genetically distinct sorghum genotypes exhibiting contrasting responses to FAW herbivory were selected for this study: RTx430 (FAW-susceptible) and SC1345 (FAW-resistant). RTx430 (USDA accession PI 655996) is an elite grain sorghum inbred line developed by the Texas A&M breeding program and widely used as a pollinator parent in sorghum breeding (Miller, 1984). SC1345 (USDA accession PI 597980) is a converted landrace originating from Mali, represents a genetically diverse sorghum accession. Both genotypes are founders of the sorghum nested association mapping (NAM) population, in which RTx430 serves as the common parent and SC1345 as one of the diverse founder parents (Bouchet et al., 2017). Importantly, RTx430 and SC1345 are genetically distinct inbred lines and are not near-isogenic lines. The seeds were grown and propagated at the University of Nebraska-Lincoln (UNL) greenhouse facilities. Seeds were sown in cone-tainers (3.8 cm x 21.0 cm) (Hummert International, Earth City, MO) filled with commercial potting mix (PRO-MIX BX BIO FUNGICIDE + MYCORRHIZAE, Premier Tech Horticulture Ltd., Canada) in a greenhouse with a 16-h-light/8-h-dark photoperiod, 25 °C, and 50-60% relative ",
+      "textSha256": "a2612e6ba1d3285cb58b398c0653231203fd3b2ec723fc7f911b099db840ce73",
+      "section": "Plant and insect materials",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:a5aa86323c8f8105295cbcd224cd603588ca093d0d7696816cbe306d0f1ada3e",
+      "text": "In our study, we observed a notable upregulation of GST genes and the GO enrichment analysis showed GST-associated function among the enriched categories. Among the 34 GST genes that were differentially expressed, seven genes (SbiRTx430.01G123400, SbiRTx430.01G335700, SbiRTx430.01G336200, SbiRTx430.03G448800, SbiRTx430.03G459000, SbiRTx430.03G459100, SbiRTx430.03G459200) showed significant upregulation in early time points with 48 hpi being the most upregulated in the FAW-resistant line (Figure 7A). At 10 dpi, two GSTs (SbiRTx430.01G334800, SbiRTx430.08G085000) were upregulated only in SC1345 plants. On the other hand, one GST (SbiRTx430.09G034300) was upregulated in the susceptible line, but not in the FAW-resistant line. Two GSTs (SbiRTx430.01G012400, SbiRTx430.03G201600) showed a similar trend in late time point after FAW feeding in RTx430 compared to SC1345 plants.",
+      "textSha256": "a5aa86323c8f8105295cbcd224cd603588ca093d0d7696816cbe306d0f1ada3e",
+      "section": "Oxidative stress-associated genes exhibit distinct expression patterns",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:a7f6448bf834087a3d426d6e9c462407ea3a9f31582e8847cba988297e3b0a33",
+      "text": "JA is a crucial phytohormone involved in the regulation of plant defense mechanisms against biotic stressors, particularly insect herbivores (Shivaji et al., 2010; Wang et al., 2021; Ghorbel et al., 2021). JA activates the expression of various defense-related genes, leading to the synthesis of protective compounds such as proteinase inhibitors, secondary metabolites, and other defensive proteins (Chuang et al., 2014). JA treatment has been shown to increase the activity of detoxifying enzymes, such as GSTs and carboxylesterases (Kanwal et al., 2024). Similarly, the FAW-resistant maize inbred Mp708 exhibited higher basal JA levels and induced H2O2 accumulation, which further strengthened its defense against FAW (Shivaji et al., 2010). FAW larvae feeding on JA-treated maize exhibited reduced weight and survival rates (Kanwal et al., 2024). Zhang et al. (2024) recently demonstrated that the key genes involved in JA signaling highlight their roles in defense metabolism after 1 and 12 h of FAW infestation in rice. Moreover, Bmr12-overexpressing (OE) sorghum plants displayed elevated levels of JA after FAW infestation, potentially leading to the activation of flavonoid-based defenses th",
+      "textSha256": "a7f6448bf834087a3d426d6e9c462407ea3a9f31582e8847cba988297e3b0a33",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:af583ca9b0de9b95647596967e24a42a1aefa559dc2912c722f83a5fbd2b1826",
+      "text": "Sorghum (Sorghum bicolor), a versatile and multipurpose crop of the Poaceae family, is renowned for its diverse applications and economic value. Global sorghum production reached 57 million tons in 2022, with the United States as the second-largest producer (FAOSTAT, 2022). Valued for its exceptional tolerance to drought and heat, sorghum is a cornerstone of agriculture in low-input environments (Hossain et al., 2022). It serves as a major source of food, feed, fodder, and biofuel, and is also utilized in industrial applications, including ethanol production and pharmaceuticals (Aruna and Visarada, 2019). While sorghum grain is a critical substitute for maize in animal feed in the Americas, it remains a vital staple food in Asia and Africa, particularly for populations seeking a carbohydrate-rich, gluten-free diet (Krishna and Rakshit, 2016).",
+      "textSha256": "af583ca9b0de9b95647596967e24a42a1aefa559dc2912c722f83a5fbd2b1826",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "drought": 1,
+        "pest": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:b1d14d5775b81d1a0203034474fc6bce7100b194525d4059d4cfcaec5172b70b",
+      "text": "To complement the transcriptomic analysis, total flavonoid content was quantified in SC1345 and RTx430 sorghum genotypes under control and FAW-infested conditions. Following 10 days of FAW infestation, total flavonoid levels were significantly higher in SC1345 than in RTx430 (Figure 6B). These biochemical observations are consistent with the expression patterns of flavonoid biosynthesis-associated genes identified through RNA-seq analysis and suggest a potential association between flavonoid accumulation and the contrasting FAW resistance phenotypes of the two sorghum genotypes.",
+      "textSha256": "b1d14d5775b81d1a0203034474fc6bce7100b194525d4059d4cfcaec5172b70b",
+      "section": "Flavonoid biosynthesis is strongly and sustainably upregulated in SC1345",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:b2d1ecd8964665774ec295149b8f678017a4e5f0245a223a30a6557a2a0fbdf0",
+      "text": "A Gene Ontology (GO) analysis was performed using the PlantRegMap tools (Tian et al., 2020, http://plantregmap.gao-lab.org/), employing Sorghum bicolor as the reference genome. A significant threshold of p-value ≤ 0.05 was applied to identify overrepresented GO terms in the DEGs, both upregulated and downregulated. The GO terms that were significantly enriched based on the p-value were visualized using bar plots. For the gene annotation and pathway analysis, protein sequences corresponding to the DEGs were retrieved by aligning them to the S. bicolor genome v3.1.1. These protein sequences were then subjected to BlastKOALA database of Kyoto Encyclopedia of Genes and Genomes (KEGG) database. Pathways were prioritized based on GO enrichment analysis in both resistant and susceptible genotypes. Heatmaps were generated using the gplots package with the heatmap.2 function in R.",
+      "textSha256": "b2d1ecd8964665774ec295149b8f678017a4e5f0245a223a30a6557a2a0fbdf0",
+      "section": "Gene ontology and KEGG analysis",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:b3eb13749b08f41a118aec8573634f9ad9f9af4c7568ea772160f782b6e18b52",
+      "text": "The GO enrichment analysis for M12 and M19 revealed several important processes involved in plant defense against insect herbivory. M12 was enriched for oxidation-reduction processes, hydrogen peroxide metabolism, and glutathione metabolism, highlighting the plant’s oxidative stress response mechanisms, which are critical during insect feeding. Additionally, the GO terms associated with enrichment of secondary metabolic processes, toxin metabolic processes, response to calcium ion, response to stimuli were also observed (Figure 5). M19 showed significant enrichment in processes like phenylpropanoid metabolism, oxidation-reduction processes, hydrogen peroxide metabolic processes. These findings highlight the potential role of defense-related pathways in sorghum’s resistance to FAW.",
+      "textSha256": "b3eb13749b08f41a118aec8573634f9ad9f9af4c7568ea772160f782b6e18b52",
+      "section": "Gene enrichment analysis reveals coordinated plant defense pathways during insect herbivory",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:b64905ec3a19508989799e2dbfdd5cddf31087f2f23c0e425ca66f5d93f2c4db",
+      "text": "To investigate the defense pathways associated with the DEGs, particularly their higher expression in the FAW-resistant line (SC1345), we conducted a GO enrichment analysis on four selected modules of interest. This analysis revealed diverse processes contributing to plant defense, stress response, and metabolic adjustments in response to insect herbivory (Figure 5). In M9, significant enrichment was observed in processes related to secondary metabolite biosynthesis, including the phenylpropanoid, lignin biosynthesis, isoprenoid, and flavonoid metabolic processes (Figure 5). These pathways are commonly associated with plant defense mechanisms, especially against herbivores and pathogens (Divekar et al., 2022; Upadhyay et al., 2025). In M16, GO terms related to protein catabolic processes such as protein phosphorylation, cellular biosynthetic processes regulation, SCF-dependent protein catabolism and protein ubiquitination were enriched. Processes regulating cellular biosynthetic processes and macromolecule modifications were also observed, highlighting the plant’s dynamic regulation of its biosynthetic machinery in response to external stimuli.",
+      "textSha256": "b64905ec3a19508989799e2dbfdd5cddf31087f2f23c0e425ca66f5d93f2c4db",
+      "section": "Gene enrichment analysis reveals coordinated plant defense pathways during insect herbivory",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:ca8116e0c49d35a0dd3c9752dbc7d19ecc99637054d42207fde4a5b5166e0ec9",
+      "text": "For total flavonoids quantification, each plant (two-week-old) was infested with a single FAW neonate larva. Ten days after infestation, leaf tissues around the FAW fed region were collected. Plants that were uninfested with FAW were used as the control plants. Total flavonoids were estimated using a spectrophotometer as described previously (Tetreault et al., 2021). Briefly, 100 mg of flash-frozen leaf samples were extracted in thrice the volume of chilled 80% methanol for overnight at 4 °C. To the supernatant, 10% AlCl3 was added to a final concentration of 1%, and the total amount of flavonoids was measured spectrophotometrically at 420 nm.",
+      "textSha256": "ca8116e0c49d35a0dd3c9752dbc7d19ecc99637054d42207fde4a5b5166e0ec9",
+      "section": "Quantification of total flavonoids",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:cc436897a5d944a9359fb096761dc347fb6151a0b9036e2d76fa830b707b73c5",
+      "text": "enotypes exhibited upregulation of flavonoid biosynthesis genes in response to aphid feeding. Moreover, Grover et al., 2022, showed that sorghum lines with lower flavonoids supported enhanced FAW growth compared to control plants, reinforcing the notion that flavonoids play a crucial defensive role in protecting sorghum against FAW. Interestingly, the temporal expression patterns of individual flavonoid biosynthesis-associated genes varied following FAW infestation. Four CHS genes were upregulated during early infestation in SC1345, whereas two of these genes were also upregulated at 10 dpi. These observations suggest that certain CHS family members may respond during the initial stages of herbivory, while a subset remains transcriptionally responsive during prolonged infestation.",
+      "textSha256": "cc436897a5d944a9359fb096761dc347fb6151a0b9036e2d76fa830b707b73c5",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:ddacfeb885cb0ec3ca0edb73b48024345f4ca0b8a24f87c16e9227a27b52c5f7",
+      "text": "expression following FAW infestation. By integrating time-course transcriptomic analysis, gene co-expression networks, and flavonoid quantification, this study aimed to identify candidate genes and pathways associated with sorghum responses to FAW herbivory.",
+      "textSha256": "ddacfeb885cb0ec3ca0edb73b48024345f4ca0b8a24f87c16e9227a27b52c5f7",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:dde91e668b15c3dac464eee92da3987b207a106b5f02f1e81e5664303702e790",
+      "text": "Insect herbivory imposes significant stress on plants, triggering a variety of defense mechanisms aimed at minimizing damage and deterring further attacks. Plants respond to insect stress by activating both constitutive and inducible defenses (Basu et al., 2018; Singh et al., 2021; Wari et al., 2022), and these responses are often regulated by complex signaling networks involving phytohormones, secondary metabolites production and defense compounds production, which modulates successful plant defenses against herbivores (Eisenring et al., 2018; Kerchev et al., 2012). This multifaceted defense strategy allows plants to adapt and enhance their resistance to insect herbivores. Understanding sorghum’s defense responses to FAW is crucial for developing resistant varieties. In the present study, we investigated temporal transcriptional responses to FAW infestation in two genetically distinct sorghum genotypes exhibiting contrasting resistance phenotypes. Consistent with previous findings (Grover et al., 2022), FAW larvae exhibited reduced growth on SC1345 compared with RTx430, confirming differences in susceptibility between these genotypes (Figure 1). Time-course RNA-seq analysis reveal",
+      "textSha256": "dde91e668b15c3dac464eee92da3987b207a106b5f02f1e81e5664303702e790",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:e25d59ce696998dfb6d05c4a564a80e1962fb854aec4c8266489baf047666a41",
+      "text": "yl-7-O-Glucosyltransferase (F3R7GT; SbiRTx430.03G051600), showed significant higherexpression level at both early (1, 6, 24 and 48 hpi) and later time points (10 dpi) in the resistant line compared to the susceptible. Another DFR (SbiRTx430.03G248400) gene showed induced expression only at an early time point (1 and 6 hpi) in the resistant line. Naringenin O-Methyltransferase (NOMT; SbiRTx430.07G060100) was highly expressed in resistant line upon FAW infestation at early time points, peaking its expression at 6 hpi compared to susceptible line. Following FAW herbivory, multiple ANR genes were expressed in both sorghum lines. However, one specific ANR gene (SbiRTx430.06G241200) showed consistently high expression in the resistant line across all time points, including early (1 and 48 hpi) and late (10 dpi) stages. In contrast, three other ANR genes (SbiRTx430.06G241700, SbiRTx430.06G241800, SbiRTx430.06G270700) were exclusively expressed at early time points in the resistant line but not in the susceptible line (Supplementary Tables 1, 2).",
+      "textSha256": "e25d59ce696998dfb6d05c4a564a80e1962fb854aec4c8266489baf047666a41",
+      "section": "Flavonoid biosynthesis is strongly and sustainably upregulated in SC1345",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:ecb409d6d864f936260b2fe48100f23d31039b2ea96eba8144210855bd8a45eb",
+      "text": "One crucial aspect of plant defense against insect herbivory involves the production of ROS and the activation of its detoxifying enzymes. Although ROS are often associated with cellular damage, they also play a key role as signaling molecules in plant defense (Kloth and Dicke, 2022). Herbivore attack triggers an oxidative burst, increasing ROS levels that regulate defense gene expression and promote defensive metabolite production. Antioxidant enzymes like ascorbate peroxidase and GST counteract excess ROS to prevent cell damage (Rajput et al., 2021; Kanwal et al., 2024; Shrestha et al., 2024a; Kundu et al., 2025). Enhanced expression of GST genes was observed in sorghum Bmr12-OE plants after FAW infestation (Kundu et al., 2025). The resistant maize genotype exhibited higher levels detoxifying enzymes, such as GST and S-adenosylmethionine synthetase (SAMS), following FAW infestation, which likely contributed to the retarded growth of FAW in the resistant line (Kooner, 2008). Higher levels of SAMS fuel the synthesis of ethylene and polyamines, which act as signaling molecules that prompt the plant to ramp up its chemical defenses. Furthermore, SAM is a critical methyl donor require",
+      "textSha256": "ecb409d6d864f936260b2fe48100f23d31039b2ea96eba8144210855bd8a45eb",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:ef23b87db017bb456b11e20c2eac3da37a45530a255eeb4afd3991c362dc80aa",
+      "text": "The JA pathway is a critical signaling cascade involved in plant defense, particularly against insect herbivory (Howe and Jander 2008). In our study, genes related to the JA biosynthesis pathway, including lipoxygenases (LOX1, LOX2), allene oxide synthase (AOS), and oxophytodienoate reductase (OPR), were upregulated in both the genotypes following FAW herbivory (Figure 8A). In FAW-resistant SC1345 genotype, one OPR gene (SbiRTx430.10G089200) was significantly upregulated in both early and late time points (1, 6, 24, and 48 hpi and 10 dpi), while another OPR (SbiRTx430.10G089500) showed a rapid induction at early time points in SC1345 compared to RTx430 plants. Several LOX genes were also differentially expressed following FAW infestation; however, these included both 9-LOX and 13-LOX genes, of which only the 13-LOX branch contributes directly to JA biosynthesis. Notably, the 9-LOX gene SbiRTx430.06G26500 was induced during the early response in SC1345 but was not considered a JA-biosynthetic LOX. One Jasmonic Acid O-Methyltransferase (JMT; SbiRTx430.09G001100) gene was downregulated in the FAW-resistant line and upregulated in FAW-susceptible line following FAW infestation. One AOS",
+      "textSha256": "ef23b87db017bb456b11e20c2eac3da37a45530a255eeb4afd3991c362dc80aa",
+      "section": "Genes associated with JA biosynthesis and MAPK signaling exhibit differential expression",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:f07956d6d79bceaa90139bd024d716d23805c4d135b7dc299511a497fa91974b",
+      "text": "d to synthesize toxic secondary metabolites like benzoxazinoids (e.g., DIMBOA) (Israni et al., 2020). In maize, ZmRop1, a member of the Rho-like GTPase (Rop) family, has been shown to enhance FAW resistance by inducing catalase (CAT), peroxidase (POD), and respiratory burst oxidase homolog (RBOH) expression, leading to increased ROS production, including H2O2 and O2- (Zhang et al., 2022). Palmer et al., 2019 showed that the FAW-resistant switchgrass line, Kanlow, exhibited a stronger response to FAW feeding, by increased accumulation of ROS and the upregulation of scavenger enzymes including peroxidases and GSTs. GSTs detoxify reactive metabolites by conjugating them with glutathione, aiding in their removal from plant tissues. Consistent with previous studies implicating oxidative stress-associated pathways in plant responses to insect herbivory, we observed differential expression of several GST- and peroxidase-encoding genes following FAW infestation. Selected genes exhibited increased expression in SC1345, suggesting that oxidative stress-associated transcriptional regulation may be involved in its response to herbivory.",
+      "textSha256": "f07956d6d79bceaa90139bd024d716d23805c4d135b7dc299511a497fa91974b",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:f7797f4110082c1f9d98b92c70a54552dada60f325c5d44891363a9c6da09504",
+      "text": "The mitogen-activated protein kinase (MAPK) signaling pathway plays an important role in transducing extracellular signals, including herbivore-associated cues, into downstream cellular and transcriptional responses (Hettenhausen et al., 2015). In our study, several components associated with MAPK signaling showed contrasting expression patterns between the FAW-resistant SC1345 and susceptible RTx430 genotypes following FAW infestation (Figure 8B). Components of the MAPK signaling cascade, including MKK4/5 and a MAPK (SbiRTx430.03G289500), were upregulated at early time points in SC1345. Downstream of MAPK signaling, two WRKY33 transcription factors (SbiRTx430.09G102200 and SbiRTx430.09G180700) were upregulated during the early response in SC1345, whereas they were downregulated in RTx430. In contrast, MKS1 (SbiRTx430.06G080300) was upregulated in RTx430 but downregulated in SC1345 at both early and late time points. Other signaling-associated genes, including FLS2 (SbiRTx430.06G230400), CALM (SbiRTx430.01G096500), and ATP7 (SbiRTx430.10G234000), also showed early upregulation in SC1345. CALM expression increased during the early response and peaked at 48 hpi, whereas ATP7 upregula",
+      "textSha256": "f7797f4110082c1f9d98b92c70a54552dada60f325c5d44891363a9c6da09504",
+      "section": "Genes associated with JA biosynthesis and MAPK signaling exhibit differential expression",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1997476:f994c6d6448be3771252639cc46b25d84822046b8ef355b7ff1d44159c2505e9",
+      "text": "ed distinct patterns of herbivory-associated gene expression, including genes involved in flavonoid biosynthesis, jasmonic acid-associated signaling, oxidative stress responses, and MAPK-associated signaling. These observations suggest that the regulation of multiple defense-associated pathways may be associated with the contrasting responses of SC1345 and RTx430 to FAW infestation. However, because these genotypes differ in their genetic backgrounds, the observed transcriptional variation may reflect both constitutive genotypic differences and herbivory-associated responses, rather than resistance-related mechanisms alone.",
+      "textSha256": "f994c6d6448be3771252639cc46b25d84822046b8ef355b7ff1d44159c2505e9",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13844675",
+        "doi": "10.3389/fpls.2026.1997476",
+        "url": "https://doi.org/10.3389/fpls.2026.1997476",
+        "title": "Sorghum transcriptional responses to fall armyworm herbivory",
+        "authors": [
+          "Sanket Shinde",
+          "Lise Pingault",
+          "Scott E. Sattler",
+          "Joe Louis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844675/fullTextXML",
+        "retrievalSha256": "ee8849f4e831623bc9f80e08343ce4ee280be31dd7fd85b699a3e2ec829402b1"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

@@ -1,0 +1,2520 @@
+{
+  "source": {
+    "pmcid": "PMC13847961",
+    "doi": "10.3389/fpls.2026.2023824",
+    "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+    "authors": [
+      "Danko Cvitan",
+      "Melissa Prelac",
+      "Dominik Anđelini",
+      "Zoran Užila",
+      "Marko Černe",
+      "Smiljana Goreta Ban",
+      "Nikola Major",
+      "Dean Ban",
+      "Igor Palčić"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+    "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+    "reportSha256": "4ebf28eba2b520482beaa109166ef0fddcae2fe8e2455248e00b9060af72489e",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fpls.2026.2023824:02117b2a8ca196c7b347483883bd5b24ac434f67dd37581f08db3f4172c7de0d",
+      "text": "Among such approaches, the principles of circular economy provide a framework for improving resource-use efficiency through the recovery and valorization of agricultural residues, while promoting the recirculation of carbon and nutrients within agroecosystems (Sheer et al., 2024). This approach is particularly relevant to viticulture, where vineyard pruning generates substantial quantities of lignocellulosic biomass that may otherwise be removed from the production system (Nunes et al., 2021).",
+      "textSha256": "02117b2a8ca196c7b347483883bd5b24ac434f67dd37581f08db3f4172c7de0d",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:044336db9835fbef9519846b7d2c2b38a443e11a3712c1a91d1bee80abbc6d68",
+      "text": "The lack of a detectable total-C response does not show that the added pyrogenic C was lost, nor does conversion of pruning wood to biochar by itself quantify sequestration. Detecting changes in soil C stocks at low application rates requires initial measurements and careful consideration of soil depth and bulk density, ideally using an equivalent soil mass approach. Furthermore, stability also depends on feedstock and pyrolysis conditions; even grapevine-pruning biochars differ in elemental composition and structure with rootstock source and production temperature (Anđelini et al., 2023). The present data therefore demonstrate no amendment-induced change in bulk C concentration over two years, while leaving the fate of amendment-derived C unresolved.",
+      "textSha256": "044336db9835fbef9519846b7d2c2b38a443e11a3712c1a91d1bee80abbc6d68",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:0d7cb8adc8d0e9950da9f6d6e61370da964f01969c841a3d78847d09c587108c",
+      "text": "No other soil or foliar fertilization was applied to any treatment; the five treatments constituted the sole nutrient input across the trial. The physicochemical characteristics of B, BU, R, and O used as soil amendments in the two experimental years are summarized in Table 2. Given the minimal interannual variation in the physicochemical properties of applied soil amendments, Table 2 presents the mean values calculated across the two years.",
+      "textSha256": "0d7cb8adc8d0e9950da9f6d6e61370da964f01969c841a3d78847d09c587108c",
+      "section": "Soil amendment treatments",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:0e482deaa6bb838eeb63a790318fd18b9cd9ad39990b6c2d7d122eede7d08396",
+      "text": "On 420A, O had the highest or was among the treatments with the highest flux at P3 and P38 in 2021 and at P31 and P35 in 2022. For example, at P31 in 2022 flux under O was 3.85 µmol CO2 m-² s-¹, compared with 2.22 µmol CO2 m-² s-¹ under C. On SO4, O was among the lowest treatments at P31 in both years and at P35 in 2022.",
+      "textSha256": "0e482deaa6bb838eeb63a790318fd18b9cd9ad39990b6c2d7d122eede7d08396",
+      "section": "Soil CO2 flux",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:178c2227cba97430c4df701b5e9f40298093e40abbc1ffe3427f9d27df93e049",
+      "text": "At P31, the soil under B was wetter than under any other treatment, reaching 0.085 m³ m-³ in 2021 and 0.099 m³ m-³ in 2022. Most of the lower values for this treatment were on 420A in 2021 (P3, P19 and P27) and on both rootstocks at véraison in 2022 (Table 6). In 2022, O was the treatment that most often kept the soil wettest. It was highest, or statistically equal to the highest, on both rootstocks at P3, P4 and P35 and on 420A at P27, where it held 0.138 m³ m-³ against only 0.010 m³ m-³ under C. In 2021, O was highest on SO4 at P27, and at P19 it shared the highest value with B. C was more variable; it had the lowest or among the lowest water content on both rootstocks at P31 in both years and at P4 in 2022, and on SO4 at P3 and on 420A at P27 in 2022, yet on 420A in 2021 it had the wettest soil of all treatments at P3, P19 and P27.",
+      "textSha256": "178c2227cba97430c4df701b5e9f40298093e40abbc1ffe3427f9d27df93e049",
+      "section": "Soil volumetric water content",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:17e7be170513a30acce566186fcf59523318531a7cbf248a8b194c39ec546238",
+      "text": "Leaf net CO2 assimilation ranged from 1.55 to 4.43 µmol CO2 m-² s-¹ across rootstock × treatment measurements in 2021, and 0.68 to 5.23 µmol CO2 m-² s-¹ in 2022 (Table 7).",
+      "textSha256": "17e7be170513a30acce566186fcf59523318531a7cbf248a8b194c39ec546238",
+      "section": "Leaf net CO2 assimilation",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:1b07789e804c47217d3148433e8ab33ba0713c7e59afad46d52e587ad67b5c6f",
+      "text": "The vineyard is established on Terra Rossa, a characteristic red soil of the Istrian Peninsula, which is predominantly associated with carbonate lithologies. The mineral composition and provenance of Istrian Terra Rossa reflect contributions from both locally derived and allochthonous materials, with the latter largely originating from siliciclastic sediments associated with the former exposed Adriatic shelf (Razum et al., 2023). The carbonate substrate is considered to have provided favourable conditions for the formation and preservation of Terra Rossa soils in the northern Adriatic region. The vineyard was cultivated under rainfed conditions without irrigation.",
+      "textSha256": "1b07789e804c47217d3148433e8ab33ba0713c7e59afad46d52e587ad67b5c6f",
+      "section": "Site and climate",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:1d8b7dee3fe3b84f0b1ff68d0ef357540c31f3f39f41c60fab2ecaa229b88570",
+      "text": "fects cannot be directly extrapolated to the pelleted organic fertilizer used here. Its stage-specific association with favourable soil moisture and leaf water status warrants further investigation, but the present measurements do not establish whether these responses involved changes in soil water-holding capacity or root water uptake.",
+      "textSha256": "1d8b7dee3fe3b84f0b1ff68d0ef357540c31f3f39f41c60fab2ecaa229b88570",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:20367ddd311fba53621f3125838010a85e75e5db4a1cade65b225d2e1d63c101",
+      "text": "The few significant differences were due to rootstock. In 2022, soil under 420A contained more total N (0.135 vs. 0.127%) and total C (1.05 vs. 0.94%) compared to the soil under SO4 and had a higher C:N ratio (7.79 vs. 7.39). Among the other elements, 420A plots had higher K (12.5 vs. 12.0 g kg-¹) and Mn (1.258 vs. 1.179 mg kg-¹) in 2021, whereas SO4 plots had higher S (0.445 vs. 0.406 g kg-¹), B (143 vs. 133 mg kg-¹), Na (6,069 vs. 5,922 mg kg-¹) and Pb (365 vs. 336 mg kg-¹) in 2022. None of these rootstock differences was significant in both years.",
+      "textSha256": "20367ddd311fba53621f3125838010a85e75e5db4a1cade65b225d2e1d63c101",
+      "section": "Soil chemical and physical properties",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:238e46dcfa9f556b723355795dfcccd6c831c464aa700b1e8e4d17617d539555",
+      "text": "Statistical analyses were performed using Statistica, version 12 (StatSoft Inc., Tulsa, OK, USA). All experimental data were subjected to a two-way ANOVA in a randomized complete block design, incorporating rootstock, treatment, and their interaction as fixed factors, and block as a random factor (n = 5 replicates per mean). The normality of the data was confirmed prior to analysis. Statistical significance was assessed at p < 0.05, p < 0.01, and p < 0.001. Where a significant interaction effect (rootstock × treatment) was detected, Tukey’s HSD post-hoc test was applied to evaluate the interaction rows within a single column. The resulting letter groupings compare the effects of treatments within each specific rootstock, as well as the differences between rootstocks for each respective treatment. Each response variable was analysed separately for each phenological stage and year at α = 0.05, without correction for multiple comparisons across stages, years or variables. The results therefore describe the conditions of this trial; effects that were not repeated across years or rootstocks are reported as such and interpreted with caution.",
+      "textSha256": "238e46dcfa9f556b723355795dfcccd6c831c464aa700b1e8e4d17617d539555",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:23915bbf0a51db360768ad0bd40b229a6d7b9599fc4b46fd282d70dd2ac97f23",
+      "text": "The absence of significant amendment effects on soil pH, EC, total C and N, and total elemental concentrations is consistent with the characteristics of the experimental conditions. The soil was already slightly alkaline which limited the potential for detecting an additional liming effect. The B application rate of 1.2 t ha-¹ was substantially lower than those used in several vineyard studies (Baronti et al., 2022; García-Jaramillo et al., 2021; Schmidt et al., 2014). Importantly, the rate used here was approximately equivalent to the amount of B that could be produced from the vineyard’s own pruning residues, making it representative of an on-site residue-recycling strategy rather than a deliberately high amendment input. Effects occurring locally within the amended layer or at particle surfaces may therefore have remained undetectable when assessed through bulk-soil measurements.",
+      "textSha256": "23915bbf0a51db360768ad0bd40b229a6d7b9599fc4b46fd282d70dd2ac97f23",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:24dbed7c7b75c5807cd3a588faafe16c48a39e2e78999597e4cbfb07d78efe22",
+      "text": "Soil water availability serves as a primary constraint on grapevine ecophysiological performance across Mediterranean ecosystems, where high atmospheric evaporative demand and altered precipitation dynamics accentuate vine water deficits (Funes Mesa et al., 2024). Consequently, Mediterranean viticulture is increasingly affected by climate change, with more frequent and severe drought events and pronounced interannual variability in the timing and distribution of rainfall (Gambetta et al., 2020). Mediterranean regions are projected to experience substantial increases in temperature, prolonged periods of severe drought, increased ultraviolet radiation, and a higher frequency of extreme weather (Fraga et al., 2019). Such changes are expected to increase pressure on viticultural systems, with water scarcity and greater climatic variability posing significant risks to grapevine growth, yield, and grape composition (Iqbal et al., 2025). In this context, soil management practices capable of improving soil water availability and buffering vines against drought stress, while maintaining yield and minimizing additional external inputs, are of particular interest.",
+      "textSha256": "24dbed7c7b75c5807cd3a588faafe16c48a39e2e78999597e4cbfb07d78efe22",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:2865215e4c30a5a08ff050fdfe477fee34f364f1150d520068a9f6b6f7f3b119",
+      "text": "The rootstock × treatment interaction for soil volumetric water content was significant at every stage except P4 and P35 in 2021 (Table 5). In 2021, no effect was significant at P4. At P35, where only the treatment effect was significant, soil under O held more water (0.187 m³ m-³) than soil under BU or R (0.137 and 0.144 m³ m-³).",
+      "textSha256": "2865215e4c30a5a08ff050fdfe477fee34f364f1150d520068a9f6b6f7f3b119",
+      "section": "Soil volumetric water content",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:31e658a6fea012158bfc3ded0007f984000098c58da83a47bf31e3e3754ad3e3",
+      "text": "ose is informative but not directly equivalent to the present field application.",
+      "textSha256": "31e658a6fea012158bfc3ded0007f984000098c58da83a47bf31e3e3754ad3e3",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:321d8c96979bc014f850cb254c4c5c01a998073efc6f354f1f81788383a2714e",
+      "text": "B did not shift CO2 flux in one direction. Compared to C, B flux was lower at P3 (420A), P19 (SO4), P31 (both rootstocks) and P38 (SO4) in 2021, and at P4, P19 (420A) and P35 (both rootstocks) in 2022. Flux was higher, however, at P38 on 420A in 2021 and at P3 and P27 on SO4 in 2022. The lowest value at P31 in 2021 was measured under B on SO4 (0.55 µmol CO2 m-² s-¹).",
+      "textSha256": "321d8c96979bc014f850cb254c4c5c01a998073efc6f354f1f81788383a2714e",
+      "section": "Soil CO2 flux",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:386dcff2c6f8956e77a43717a9b6e02909daa0c55f6306a616b263393371c9ee",
+      "text": "The significant rootstock × amendment interactions further demonstrate that amendment responses were not uniform between the two rootstocks and could change across phenological stages. These interactions are therefore better understood as differences in treatment response patterns between rootstock environments rather than as evidence that a given amendment was universally more effective on one rootstock compared to the other. The contrasting responses of B, BU, R, and O also indicate that the form in which vineyard biomass or organic inputs were returned to the soil influenced their effects on soil and vine functioning.",
+      "textSha256": "386dcff2c6f8956e77a43717a9b6e02909daa0c55f6306a616b263393371c9ee",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:389152dab1a0503b22d06ff9d16866add5a684f5ded1f33869798463a67a7038",
+      "text": "In 2022, the interaction was not significant at any stage, and no effect was significant at fruit set. At véraison, vines under O maintained higher assimilation (2.10 µmol CO2 m-² s-¹) than those under C and BU (1.02 and 0.94 µmol CO2 m-² s-¹). At berry ripeness, B vines assimilated 5.01 µmol CO2 m-² s-¹, more than twice the rate of C vines (1.92 µmol CO2 m-² s-¹), while the other treatments were intermediate.",
+      "textSha256": "389152dab1a0503b22d06ff9d16866add5a684f5ded1f33869798463a67a7038",
+      "section": "Leaf net CO2 assimilation",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:3be55575a6c335296e80cd8abfae67b8d49141d1209010dda4e390d6c3bfc57a",
+      "text": "ponse observed under R reflects the competition between soluble carbon stimulation and the physical constraint of high-lignin surface placement (Rodrigo et al., 2025).",
+      "textSha256": "3be55575a6c335296e80cd8abfae67b8d49141d1209010dda4e390d6c3bfc57a",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:3c46f19b79fa03fae7ad6143284e6c377cefa5a23b08cbd44024adb3210bdb05",
+      "text": "Rootstock biology further modulates these soil–plant interactions, precluding a straightforward hierarchy of rootstock responsiveness. Rootstocks inherently differ in rooting depth, fine-root allocation, xylem anatomy, hydraulic conductance, and stomatal regulation strategies (Alonso-Forn et al., 2025; Pérez-Álvarez et al., 2023). Faralli et al. (2021) reported that Pinot gris grafted onto SO4 maintained water use as soil water availability declined. In a separate pot experiment, 420A developed an extensive root system with traits that may favour drought tolerance and recovery after rewatering (Alonso-Forn et al., 2025). This behavior aligns with our findings in 2021, where SO4 experienced greater water stress than 420A during the mid-to-late season (P31 and P38), likely due to faster moisture depletion. Interestingly, a complete reversal occurred in the drier 2022 season, where 420A exhibited markedly higher stress levels from P27 through P38. This interannual variation highlights a clear difference in rootstock responses under contrasting climatic conditions. These contrasting hydraulic strategies may have affected water uptake near the sensors and water availability to the scion",
+      "textSha256": "3c46f19b79fa03fae7ad6143284e6c377cefa5a23b08cbd44024adb3210bdb05",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:4429ac38deb076fdb6c3224ce24780897bc7ac330ea1c997b0dcb29999169214",
+      "text": "Furthermore, B and BU showed different agronomic effects. Although BU increased soil CO2 flux at P31 on SO4, it did not produce the consistent yield increase compared to C observed on treatment B. Rapid nitrogen release from urea enrichment may have stimulated microbial demand or shifted carbon allocation toward vegetative sinks rather than yield formation. Fully resolving these underlying mechanisms requires continuous tracing of mineral nitrogen availability, tissue nutrient status, and carbon partitioning between canopy growth and cluster development.",
+      "textSha256": "4429ac38deb076fdb6c3224ce24780897bc7ac330ea1c997b0dcb29999169214",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:44715d6ec11d5fc463ea8deea61124f22c52cb82b8d130438040ab5ed764f5bc",
+      "text": "The yield response at the low application rate used in this trial is particularly notable given the variable responses reported in vineyard literature. High-dose applications in Tuscany (22–44 t ha-¹) produced sustained yield increases over a decade (Beatrice et al., 2024; Genesio et al., 2015), and multi-site trials in Sangiovese observed an average ~42% increase at ~10.4 t ha-¹ (Biancalani et al., 2026). Conversely, other field studies using 8 to 35 t ha-¹ reported minimal vine or yield responses despite altering soil properties (García-Jaramillo et al., 2021; Schmidt et al., 2014). These contrasting outcomes confirm that agronomic efficacy is not determined by application rate alone, but by interactions among soil conditions, biochar physical properties, application depth, rootstock selection, and seasonal weather.",
+      "textSha256": "44715d6ec11d5fc463ea8deea61124f22c52cb82b8d130438040ab5ed764f5bc",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:48b362fe728e6f22d2519328524ffcca9bf85f59a87dfcc1d6cbc338ab478c37",
+      "text": " biochar to improve vineyard soil properties and influence grapevine physiological performance, particularly through changes in soil water retention, nutrient availability, and plant responses to environmental stress (Lippi et al., 2025, 2026). Previous research indicates that the application rates of biochar incorporated into the soil exhibit high variability, ranging widely from 5 to 90 t ha-1 (Patel and Panwar, 2024).",
+      "textSha256": "48b362fe728e6f22d2519328524ffcca9bf85f59a87dfcc1d6cbc338ab478c37",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:4b937b79db7de6a288269ea00bd11eda9d77ea1fd4f7d1ef6e16a6e493929f0f",
+      "text": "Treatment B was the only amendment that consistently increased yield compared with C on both rootstocks in both growing seasons. It also increased net CO2 assimilation at fruit set in 2021 on both rootstocks and at berry ripeness in 2022 (5.01 vs. 1.92 µmol CO2 m-² s-¹), but no consistent effect was observed at other growth stages. The yield increase may be related to the higher soil water content measured in the B-treated furrows at P31. However, midday leaf water potential did not differ between B and C at this stage in both years, and soil moisture was measured at only one depth within the furrow. Other factors, such as nutrient availability and microbial activity, may also have contributed. Although BU supplied similar amounts of P, K and Ca and more N, it did not consistently increase yield, and soil nutrient concentrations remained unchanged. Further studies measuring soil moisture at different depths, root development, vine water status, leaf nutrient content and microbial activity are needed to better understand the mechanisms underlying the yield response to treatment B.",
+      "textSha256": "4b937b79db7de6a288269ea00bd11eda9d77ea1fd4f7d1ef6e16a6e493929f0f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:4ee141203c15c67a7248e4f93194396d0190770e064683f715744cbc2739d4fa",
+      "text": "Biochar produced from grapevine pruning residues and applied at 1.2 t ha-¹ yr-¹ was the only amendment that consistently increased yield per vine relative to the control on both SO4 and 420A in both growing seasons. It also increased near-surface soil water content in the amended furrow at the pea-size berry stage, although this was not reflected in midday leaf water potential. The mechanism underlying the yield response therefore remains unresolved. Other soil and plant responses varied with rootstock, phenological stage and season, while bulk soil chemistry remained unchanged. As yield components, fruit composition and root distribution were not assessed, the implications for yield formation and fruit quality remain unclear. Further studies across sites and seasons are needed to clarify the mechanisms and long-term effects of biochar application before broader recommendations can be made. Overall, these findings highlight the potential of converting vineyard pruning residues into biochar to improve productivity at an application rate aligned with on-site biomass availability, linking residue recycling with agronomic benefits in viticulture.",
+      "textSha256": "4ee141203c15c67a7248e4f93194396d0190770e064683f715744cbc2739d4fa",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:50b572058526ccbce3da777c8f7d35a537cd73b39fe0b8f3491d13763ffa2ab8",
+      "text": "Treatment effects depended on rootstock at most stages (Tables 3, 4). The rootstock × treatment interaction was significant at P3, P19, P27, P31 and P38 in 2021 and at every stage except P4 in 2022, so treatments are compared within each rootstock. No effect was significant at P4 or P35 in 2021. At P4 in 2022, where only the treatment effect was significant, flux under BU and R (0.57 and 0.42 µmol CO2 m-² s-¹) was higher than under B and O (−0.53 and −0.22 µmol CO2 m-² s-¹).",
+      "textSha256": "50b572058526ccbce3da777c8f7d35a537cd73b39fe0b8f3491d13763ffa2ab8",
+      "section": "Soil CO2 flux",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:515bbe4d0b42915522d86c31254dd09a66bab75e73ba4a12de0693c54bb10bb2",
+      "text": "In 2021, treatment effects were confined to fruit set (P27), the only stage with a significant rootstock × treatment interaction. On SO4, vines under B and R assimilated more CO2 (2.14 and 2.28 µmol CO2 m-² s-¹) than C vines (1.55 µmol CO2 m-² s-¹). The differences were larger on 420A, where B had the highest rate (3.46 µmol CO2 m-² s-¹), BU and R (2.89 and 2.75 µmol CO2 m-² s-¹) also exceeded C (2.29 µmol CO2 m-² s-¹), and O had the lowest rate (1.79 µmol CO2 m-² s-¹). Assimilation was higher on 420A than on SO4 under every treatment except O. No effect was significant at véraison, and at berry ripeness only rootstock had an effect, with higher assimilation on 420A than on SO4 (3.44 vs. 2.77 µmol CO2 m-² s-¹).",
+      "textSha256": "515bbe4d0b42915522d86c31254dd09a66bab75e73ba4a12de0693c54bb10bb2",
+      "section": "Leaf net CO2 assimilation",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:568a9ba5baba4757a630d0275b41148ee942eac63198a4168dd2234313f89172",
+      "text": "The trial was established in a 12-year-old vineyard of Malvazija istarska (clone VCR4) grafted onto SO4 and 420A rootstocks, planted at 1.0 m within-row and 2.5 m between-row spacing (4,000 vines ha-¹) and trained to a vertically shoot-positioned single-cane Guyot system. At winter pruning, each vine was pruned to one cane with eight buds and one renewal spur with two buds (10 buds per vine), so that bud load was equal across treatments and rootstocks. The two-year trial followed a randomized complete block design with two factors: rootstock (SO4, 420A) and soil amendment treatment (five treatments, described below). Each experimental unit comprised 18 vines, with five replicate blocks per rootstock × treatment combination, giving 50 experimental plots in total. SO4 and 420A were selected specifically for their contrasting vigor, and all measurements were reported separately by rootstock.",
+      "textSha256": "568a9ba5baba4757a630d0275b41148ee942eac63198a4168dd2234313f89172",
+      "section": "Plant material and experimental design",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:5701bbc64daff6fad4ffa63ac3eb31b3c43c3cd229f08474ebeba29c2be59b70",
+      "text": "t in September (179.6 mm, versus 48.9 mm in September 2021). This drier and hotter mid-season in 2022 spanned the fruit-set-to-véraison window (P27–P35).",
+      "textSha256": "5701bbc64daff6fad4ffa63ac3eb31b3c43c3cd229f08474ebeba29c2be59b70",
+      "section": "Site and climate",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:690ecf528f7f94827bd9c612f1bcf15f2eaa36f93e3c3c02f2272dff5b754c80",
+      "text": "The physical properties, determined at the end of the experiment, showed the same pattern (Supplementary Tables S5, S6). Bulk density had a significant rootstock × treatment interaction, but treatments did not differ within either rootstock. Soil under 420A was denser than soil under SO4 in the C, R and O plots (1.30–1.43 vs. 1.01–1.03 g cm-³), whereas the two rootstocks did not differ under B and BU. Microaggregates were moderately stable in all plots, with slightly higher stability under 420A (60.6–63.2%) than under SO4 (57.0–60.2%). Macroaggregate stability, which was classified without statistical testing, was slightly stable in C plots of both rootstocks, whereas the B and R plots were unstable on both. BU and O were slightly stable on 420A and unstable on SO4.",
+      "textSha256": "690ecf528f7f94827bd9c612f1bcf15f2eaa36f93e3c3c02f2272dff5b754c80",
+      "section": "Soil chemical and physical properties",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:696cb23099403417f1a1470d771b6dbd9fce1cc0e117ca5ae405a76fa07e7906",
+      "text": "Because all vines were pruned to the same bud load (10 buds per vine), differences in yield per vine must have arisen from the remaining yield components: budburst, the number of clusters per shoot, the number of berries per cluster and berry weight. The number of clusters per shoot is set by inflorescence primordia initiated in latent buds during the previous season (Vasconcelos et al., 2009). In 2021, it was therefore determined in 2020, before the amendments were first applied, so the 2021 yield increase under B most likely reflects fruit set and berry growth, and possibly budburst. This is consistent with the higher net CO2 assimilation under B at fruit set in 2021 and the higher soil water content in the B furrows at the pea-size berry stage in both years. In 2022, bud fertility was determined during the first treatment season, so effects on cluster number per shoot may also have contributed. Because shoot number, cluster number, cluster weight and berry weight were not recorded, these interpretations remain to be tested.",
+      "textSha256": "696cb23099403417f1a1470d771b6dbd9fce1cc0e117ca5ae405a76fa07e7906",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:6af9f858e26bdca810cae034da3b5c512862ca8b08323fe3710285d3f310856d",
+      "text": "Occasional negative flux estimates occurring primarily under low-flux conditions, represent near-zero surface exchange within instrument detection and model-fitting limits rather than biological atmospheric carbon uptake. On the other hand, discrete phenological snapshots cannot be directly extrapolated to derive annual carbon balances. Evaluating the net climate mitigation potential of grapevine-pruning biochar requires high-frequency continuous monitoring, source partitioning of root versus microbial respiration, inclusion of N2O and CH4 dynamics, and full life-cycle carbon accounting from feedstock pyrolysis to field persistence (Lehmann et al., 2021).",
+      "textSha256": "6af9f858e26bdca810cae034da3b5c512862ca8b08323fe3710285d3f310856d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:775f7330b9df45a7c297bdb9101b11bb7b74608080f0908236dd9938ab75febd",
+      "text": "Soil CO2 flux integrates root respiration, rhizosphere biological activity, microbial decomposition of native and added organic carbon, and physical gas transport within the soil matrix (Kuzyakov, 2006). This variability aligns with broader vineyard and agroecosystem literature, where soil CO2 flux responses to pyrogenic amendments range from transient suppression to neutral or slight stimulation depending on application rate, feedstock, soil texture, and season (Bekchanova et al., 2024; Criscuoli et al., 2024; Schneider et al., 2023).",
+      "textSha256": "775f7330b9df45a7c297bdb9101b11bb7b74608080f0908236dd9938ab75febd",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:7ac3b20d6fb3e7ec6ba49d0522777721813ea73a447d1eb59ac4e9a02ea496ea",
+      "text": "aring only under severe drought. Similarly, García-Jaramillo et al. (2021) observed elevated surface soil moisture that failed to alter vine water potential or leaf gas exchange. Conversely, detectable canopy responses often require longer timeframes such as a decade post-application (Baronti et al., 2022) or emerge predominantly as ripening stress intensifies late in the season (Biancalani et al., 2026). Across studies, canopy physiological responses to biochar appear strongly conditional on amendment–root contact, trial duration, and whether water deficit crosses critical physiological thresholds.",
+      "textSha256": "7ac3b20d6fb3e7ec6ba49d0522777721813ea73a447d1eb59ac4e9a02ea496ea",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:7fe1691176e57907973f3b411b6c3444a291552612029f6ddf34e55ba9f7dd0a",
+      "text": "The experimental vines were grafted onto the rootstocks 420A (Vitis riparia × Vitis berlandieri, Millardet and De Grasset) and SO4 (Vitis riparia × Vitis berlandieri, selection Oppenheim 4). Prior to treatment application, the soil was characterized for selected chemical properties for each rootstock. The initial chemical soil properties are summarized in Table 1. To avoid confounding factors between rootstocks and soil spatial variability, the rootstock plots were fully randomized across the experimental site.",
+      "textSha256": "7fe1691176e57907973f3b411b6c3444a291552612029f6ddf34e55ba9f7dd0a",
+      "section": "Plant material and experimental design",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:82d5e192fb4bd83083cf1cae886616139d3c305cfd3ac97778657beeea0d6b07",
+      "text": "Comparisons with vineyard studies support this interpretation, while also showing why dose cannot be considered alone. García-Jaramillo et al. (2021) incorporated 18 and 35 t ha-¹ of wood biochar into the upper 10 cm of two Oregon vineyard soils and increases were detected in soil water content, C, N and several available nutrients, but no first-season response in leaf water potential, photosynthesis or yield was reported. A single long-term Tuscan vineyard experiment, reported at different times and for different endpoints, showed that 16.5 and 33 t dry matter ha-¹ increased soil organic C and altered soil microbial properties, soil–plant water relations and fine-root dynamics approximately a decade after application (Baronti et al., 2022; Beatrice et al., 2024; Idbella et al., 2024). These reports represent a long-term dataset rather than independent field replications. At a lower nominal dose, Ceccanti et al. (2026) found no change in total organic C, dissolved organic C or total N, despite responses in enzyme activity, available nutrients and vine physiology. That study used micronized biochar delivered repeatedly by fertigation to young vines, so the approximately 0.9 t ha-¹ d",
+      "textSha256": "82d5e192fb4bd83083cf1cae886616139d3c305cfd3ac97778657beeea0d6b07",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:84c74abd84b01aa2f1aa94f73644bcf9d8a696f8c483927a77aae475a2b519a0",
+      "text": "B was associated with higher soil volumetric water content at the pea-size berry stage (P31) and produced higher yield than the corresponding C under both rootstocks in both years. In contrast, midday leaf water potential and net CO2 assimilation responded only at selected stages, while soil CO2 flux varied with phenological stage, amendment type, and rootstock. Overall, the observed soil and plant responses were not accompanied by significant treatment differences in bulk soil chemistry or in bulk density within either rootstock.",
+      "textSha256": "84c74abd84b01aa2f1aa94f73644bcf9d8a696f8c483927a77aae475a2b519a0",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:8a5de0e176a76c57e46ad603d1954708328131498d78ac927c07acc1b7059135",
+      "text": "Biochar was produced on-site from grapevine pruning residues in both years using a Kon-Tiki flame-curtain pyrolysis kiln, following the procedure described by Cornelissen et al. (2016). The pruning residues were collected during winter pruning in January 2021 and 2022, and allowed to air-dry prior to pyrolysis. Pyrolysis was conducted at approximately 400 °C measured by a NiCr -Ni thermocouple. To monitor the actual pyrolysis bed temperature rather than the flame zone, the thermocouple was positioned horizontally across the kiln, supported between the opposite upper inner walls of the cone-shaped structure and embedded within the biomass layer. The kiln was loaded by progressively adding layers of biomass. The process was initiated by igniting the biomass at the bottom of the kiln, after which thin, homogeneous layers of pruning residues were continuously added. Once ash became visible on the outer surface of the carbonizing biomass, the subsequent layer was added, allowing the pyrolysis process to proceed under a flame-curtain configuration. Each batch lasted 50 min from ignition to quenching. The bed temperature reached 400 °C after about 15 min and thereafter ranged from 404 to ",
+      "textSha256": "8a5de0e176a76c57e46ad603d1954708328131498d78ac927c07acc1b7059135",
+      "section": "Biochar production",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:93f3b5af736ecd29e89892bdad59472865bf353e42b3d2e4181f776ffeb44739",
+      "text": "Leaf net CO2 assimilation was measured with the LI-6800 portable photosynthesis system under a red-blue LED light source at a fixed photosynthetic photon flux density, on three healthy, fully expanded leaves per plot, between 09:00 and 11:00 h on clear days (Chaumont et al., 1994), at phenophases P27, P35, and P38 in both years.",
+      "textSha256": "93f3b5af736ecd29e89892bdad59472865bf353e42b3d2e4181f776ffeb44739",
+      "section": "Leaf net CO2 assimilation",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:a0776c9c3234a33f106623f7dae0d4bba44db98457b50fc2c816f1ce48fc1dce",
+      "text": "However, the magnitude and even the direction of biochar’s effects on soil water dynamics and on the physiological status of the crop are inconsistent across the literature, and much of this variability may be attributable to interactions with site conditions, amendment type, and critically for perennial, grafted crops such as grapevine, rootstock. Rootstocks differ substantially in vigor, root architecture, and drought tolerance (Fichtl et al., 2023), and it is plausible that the soil-level benefits of an amendment translate unevenly into whole-plant water status and yield depending on the rootstock onto which the scion is grafted. Accordingly, changes in soil properties induced by biochar may not translate uniformly into plant water status or productivity among rootstocks. Although our recent studies have examined biochar derived from grapevine pruning residues (Prelac et al., 2023) and its effects within grapevine systems (Palčić et al., 2025), including in relation to rootstock and biochar production characteristics (Anđelini et al., 2023), the interactions between rootstock, biochar amendment, and soil–plant carbon and water dynamics remain insufficiently resolved. In particul",
+      "textSha256": "a0776c9c3234a33f106623f7dae0d4bba44db98457b50fc2c816f1ce48fc1dce",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:a2dfcdd0acad0b0931d988a54602f07f48dc367b4238b6b436aca9085cded553",
+      "text": "The amendment R consisted of shredded pruning residues incorporated into the 0–30 cm soil layer, rather than surface mulch, which is often used. Long-term vineyard research has shown that repeated additions of crushed pruning wood can help preserve soil organic matter and soil properties (Morlat and Chaussod, 2008). However, these findings from a 28-year experiment on sandy soil do not establish an immediate benefit for vine water status under the conditions examined here. In the present study, R did not consistently improve midday leaf water potential. At P35 in 2022, leaf water potential under R was significantly more negative than under O and B, but did not differ significantly from C. The available measurements do not establish whether residue decomposition or changes in soil hydraulic properties contributed to these differences.",
+      "textSha256": "a2dfcdd0acad0b0931d988a54602f07f48dc367b4238b6b436aca9085cded553",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:a4dde5422104d9b876398ebd027c97933c2a5d609b0b68be520435626950d227",
+      "text": "R and BU each produced some extreme values. R had the driest soil on both rootstocks at P38 in 2021 (0.026 and 0.046 m³ m-³) and on 420A at P35 in 2022 (0.006 m³ m-³), but the wettest on 420A at P38 in 2022 (0.167 m³ m-³). BU had the highest volumetric water content on SO4 at P38 in 2021 (0.166 m³ m-³) and the lowest on 420A at P3 and P27 of the same year.",
+      "textSha256": "a4dde5422104d9b876398ebd027c97933c2a5d609b0b68be520435626950d227",
+      "section": "Soil volumetric water content",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:a5d8fc477ba24b3a41397f53d018213321cac54589c34f875cd26372c6c20616",
+      "text": "due to its high C:N ratio and lignocellulosic structure (Rodrigo et al., 2025), its incorporation into the 0–30 cm soil layer may have altered soil conditions and contributed to the initially elevated CO2 flux. The weaker response in the subsequent season suggests a temporal shift in soil CO2 efflux, although the underlying mechanisms cannot be determined from flux measurements alone.",
+      "textSha256": "a5d8fc477ba24b3a41397f53d018213321cac54589c34f875cd26372c6c20616",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:a77ffe0715e1772e53bd8b212300889dbb7ccad7e93b5e645e6363e9ff73c6d9",
+      "text": "The principal finding of this two-year field experiment was that vineyard-residue-based amendments produced variable and strongly stage-dependent responses across soil, plant physiological, and yield variables. Among the tested amendments, B showed the most consistent agronomic response, particularly for yield, while BU, R, and O displayed more variable responses across phenological stages, rootstocks, and years. In evaluation of the initial study hypotheses, results confirmed that amendment effects depended on the rootstock, as supported by the variable responses in soil CO2 flux and soil volumetric water content. Conversely, the hypothesis that higher soil water is directly reflected in vine water status was rejected. Although amendment B elevated soil volumetric water content at P31 on both rootstocks and in both years, midday leaf water potential remained unaffected. Finally, the hypothesis that soil and physiological effects vary between years while yield remains consistent was confirmed, though notably only for amendment B.",
+      "textSha256": "a77ffe0715e1772e53bd8b212300889dbb7ccad7e93b5e645e6363e9ff73c6d9",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:a7cf3634f7c8976cf7c3bae4811956530df535d0f33633084a6fc1b14044a666",
+      "text": "Likewise, bulk density and aggregate stability showed no clear evidence of overall changes in soil structure that could explain the observed responses. Biancalani et al. (2026) reported lower bulk density and higher soil organic C after applying approximately 10.4 t ha-¹ of biochar at three Sangiovese sites, although the effects varied among soils. At 1.2 t ha-¹ of biochar used in this study, major changes in overall soil structure may have been less likely, particularly if the biochar was unevenly distributed in the soil. The lack of significant changes in total macro- and micronutrient concentrations also suggests that increased nutrient levels in the bulk soil were unlikely to explain the yield response.",
+      "textSha256": "a7cf3634f7c8976cf7c3bae4811956530df535d0f33633084a6fc1b14044a666",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:ad2d705502907327f666d94bdc7c41276a171ba79f4cc75a4e7fe5749d85cddd",
+      "text": "Yield per vine showed a significant rootstock × treatment interaction in both years (Table 10). B was the only treatment that increased yield consistently: on both rootstocks and in both seasons, B gave a higher yield than C. On SO4, vines under B produced 2.94 kg in both years, compared with 2.46 kg (2021) and 2.51 kg (2022) under C. On 420A, B vines produced 2.52 and 2.64 kg, compared with 1.84 and 2.25 kg under C. In 2021, however, B did not differ statistically from BU on 420A (2.43 kg vine-¹).",
+      "textSha256": "ad2d705502907327f666d94bdc7c41276a171ba79f4cc75a4e7fe5749d85cddd",
+      "section": "Yield",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:ae9a9596f7b64d90c308fa6534ef9971d2542792fdaa78d62eadeed288e13e87",
+      "text": "Five soil amendment treatments were applied by hand in early spring and incorporated to 0–30 cm depth via furrows opened 50 cm from the vine trunk, then closed without horizon inversion. Furrows were 30 cm wide and 30 cm deep, opened on both sides of the row along the 18 vines per plot. The applied soil-amendments quantities were divided between both sides of the row. Specifically, the experiment was established on March 1, 2021, for the first year of the study, and on March 7, 2022, for the second year, utilizing identical application rates for each material in both growing seasons. The studied soil amendments were:",
+      "textSha256": "ae9a9596f7b64d90c308fa6534ef9971d2542792fdaa78d62eadeed288e13e87",
+      "section": "Soil amendment treatments",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:af02651c64030aa6563d881c7074a2db5835d5792bff8ea79e144ce03eb42e53",
+      "text": "In 2022, the interaction was not significant at any stage, but the ranking of the rootstocks reversed after flowering (Table 9). SO4 vines had lower water potential than 420A vines at P19 (−0.90 vs. −0.72 MPa), whereas from P27 onward 420A was consistently the more stressed rootstock, with the largest differences at véraison and berry ripeness (−1.19 vs. −1.01 MPa and −1.32 vs. −1.13 MPa). Treatment affected leaf water potential only at véraison, when vines under O and B (−0.97 and −0.98 MPa) were less stressed than vines under R (−1.23 MPa), and O vines were also less stressed than control vines (−1.18 MPa).",
+      "textSha256": "af02651c64030aa6563d881c7074a2db5835d5792bff8ea79e144ce03eb42e53",
+      "section": "Midday leaf water potential",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:af6e7d51947e11326fe4f1098cfd4cffe8d465f51e7b32f159c041e5dd4988d5",
+      "text": "The present study addresses this gap using a two-rootstock, five-treatment factorial field trial on Malvazija istarska grapevines, evaluating an on-farm system in which biochar produced by pyrolysis of the vineyard’s own annual pruning residues was applied at 1.2 t ha-1. It was hypothesized that (i) soil volumetric water content and CO2 flux would respond to amendment type, with the magnitude of these responses depending on rootstock; (ii) amendment-induced increases in soil water availability would be reflected in vine water status primarily during the period of greatest water demand, from fruit set to ripening; and (iii) treatment effects on soil and physiological variables would vary between seasons in accordance with contrasting rainfall patterns, whereas yield, as an integrative and seasonally buffered response, would exhibit greater temporal consistency.",
+      "textSha256": "af6e7d51947e11326fe4f1098cfd4cffe8d465f51e7b32f159c041e5dd4988d5",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:b13548d726eff0401cc04372d8c4eeb4721f2f6b88da80acf5ce17026d2f8f12",
+      "text": "According to Guerrero et al. (2016), vineyard pruning generates approximately 2–5 t of residue per hectare each season. Farmers typically manage these residues through two primary practices: mechanical chipping followed by soil incorporation, or open-field burning (Duca et al., 2016). Pyrolysis of these residues offers an alternative route for their valorization by converting biomass into biochar, a carbon-rich and relatively persistent material that can be returned to the soil (Gohar et al., 2025). Beyond its role in carbon retention, biochar application may modify soil physical, chemical, and biological processes, including water retention, nutrient dynamics, and microbial activity, with potential consequences for soil CO2 efflux and plant water availability (Baronti et al., 2014; Rutigliano et al., 2014). The use of grapevine-derived biochar may therefore provide an opportunity to couple residue management with changes in soil carbon and water dynamics, thereby linking circular resource use with potential climate change mitigation and adaptation benefits (Cvitan et al., 2026; Gholamahmadi et al., 2025). Recent studies have further highlighted the potential of soil amendments and",
+      "textSha256": "b13548d726eff0401cc04372d8c4eeb4721f2f6b88da80acf5ce17026d2f8f12",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:b4246466fc9cb1e00c5402acfcf73462ccfbc806373fecf02b2e5e1eeeab0528",
+      "text": "After two seasons, none of the amendments had measurably changed the bulk chemistry of the 0–30 cm layer (Supplementary Tables S1–S4). Neither the treatment effect nor the rootstock × treatment interaction was significant for soil pH, EC, total N, total C or the C:N ratio in either year, or for any of the macro- and micro-elements or heavy metals measured. Soil pH remained slightly alkaline, EC ranged from 100 to 158 µS cm-¹, and total C and N ranged from 0.91 to 1.23% and from 0.122 to 0.144%, respectively. Molybdenum and cadmium were below the limit of detection in all samples.",
+      "textSha256": "b4246466fc9cb1e00c5402acfcf73462ccfbc806373fecf02b2e5e1eeeab0528",
+      "section": "Soil chemical and physical properties",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:b7c98d5690f7b4ebfe49f2bec112dbf875da57a662eb96110eac613ae4943391",
+      "text": "Some limitations should be considered when interpreting these results. The trial was conducted at a single rainfed site on Terra Rossa soil, with one cultivar, two rootstocks, two seasons and five replicate plots per rootstock × treatment combination. Yield components and fruit composition were not recorded, although bud load was standardised at pruning, and root distribution was not assessed. Soil water content and CO2 flux were measured at a near-surface point in the amended furrow at selected phenological stages, capturing stage-specific responses rather than continuous seasonal dynamics. Stage-wise analyses were not corrected for multiple comparisons.",
+      "textSha256": "b7c98d5690f7b4ebfe49f2bec112dbf875da57a662eb96110eac613ae4943391",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:b951dbe50620e206473c85cf725a6ac1a5a9f6bce5c7d38b3c41c3e089417705",
+      "text": "ar, the extent to which biochar-mediated changes in soil water availability and carbon cycling are reflected in grapevine water status, CO2 flux, and yield under Mediterranean field conditions warrants further investigation.",
+      "textSha256": "b951dbe50620e206473c85cf725a6ac1a5a9f6bce5c7d38b3c41c3e089417705",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:ba52bde241d0bde4fada5cf54c4e0589056286ff8208700918eca7e5de412d5e",
+      "text": " low application rate used in the experiment. However, yield alone is insufficient to support a broader viticultural recommendation. Assessment of yield components, berry composition, and, where relevant, wine quality would be necessary to determine whether increased production is accompanied by changes in fruit quality.",
+      "textSha256": "ba52bde241d0bde4fada5cf54c4e0589056286ff8208700918eca7e5de412d5e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:c0f6f7f914ba1c135e085c1cb8c5a57fa1fd213817f8ec3b2fbc8a74c44cf9fd",
+      "text": "Methods used: pH was measured according to DIN ISO 10390 (2021); OM: Soil organic matter content; derived from total organic carbon (TOC) using the conversion factor OM = TOC × 1.724. TOC was determined using a TOC-L analyzer (Shimadzu, Kyoto, Japan); total nitrogen according to Kjeldahl (1883); available P and K according to Egner–Riehm double-lactate method (Egnér et al., 1938; Riehm, 1943).",
+      "textSha256": "c0f6f7f914ba1c135e085c1cb8c5a57fa1fd213817f8ec3b2fbc8a74c44cf9fd",
+      "section": "Plant material and experimental design",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:c3f60324e61f3eb437bd519019a76a97471ff6fed7c6c325949968f25051f28e",
+      "text": "The most consistent hydrological response occurred at the pea-size berry stage (P31), when B had higher soil volumetric water content compared to C on both rootstocks and in both seasons. In 2021, this response coincided with the lowest mean soil volumetric water content recorded among the measured stages (0.056 m³ m-³). The repeated response at P31 suggests a stage-dependent effect on soil moisture, but the available measurements did not identify the underlying mechanism or the moisture range in which B is most effective. While B showed its most consistent soil moisture response at P31, O ranked among the treatments with the highest soil volumetric water content at P3, P4 and P35 in 2022 on both rootstocks. At P35 in 2022, leaf water potential was significantly less negative under O than under C and R, although O did not differ significantly from B. However, O had the most negative mean midday leaf water potential at P19 and P31 in 2021, indicating that its favourable response was not consistent across stages and seasons. Potential benefits of biostimulants for nutrient uptake and abiotic-stress tolerance in grapevine have been discussed by Cataldo et al. (2022). However, these ef",
+      "textSha256": "c3f60324e61f3eb437bd519019a76a97471ff6fed7c6c325949968f25051f28e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:c799f0500de58ee1d160bf0220fff366b399332191d4381a548cb5a1d3cccf89",
+      "text": "Despite the low application rate, soil volumetric water content under B at P31 was generally higher that under C, corresponding to differences of 0.031–0.071 m³ m-³. Biochar effects on soil water retention varied with soil texture, its characteristics and experimental conditions (Razzaghi et al., 2020). Given its incorporation in furrows, B may have produced localized effects that were not representative of the entire soil profile. However, the present measurements do not establish whether the observed moisture differences resulted from altered pore connectivity, reduced evaporation, slower drainage or lower water uptake by the vines. Soil water-retention curves, matric potential measurements and continuous monitoring through rainfall–drying cycles would help distinguish these possible explanations.",
+      "textSha256": "c799f0500de58ee1d160bf0220fff366b399332191d4381a548cb5a1d3cccf89",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:ce66d4a0bbfc113e33e28bcebc42fffe82f179bdcd3354968f1feb5ece77eb51",
+      "text": "To achieve a circular economy-based agricultural model, this study investigates the application of 1.2 t ha-1 of biochar, which was produced entirely from the vineyard’s own pruning residues. Regarding economic viability, Patel and Panwar (2024) suggest that optimal biochar application rates in a circular economy should not exceed 8 t ha-1, whereas rates above 20 t ha-1 are economically unsustainable. Therefore, transforming pruning waste into biochar could support circular economy principles in agriculture and reduce the environmental footprint of viticulture.",
+      "textSha256": "ce66d4a0bbfc113e33e28bcebc42fffe82f179bdcd3354968f1feb5ece77eb51",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:cea33f2eda429573e44bbbeaa0a4e9074518cc94466d1992914923a0eae90f4a",
+      "text": "Methods used: pH was measured according to DIN ISO 10390 (2021); electrical conductivity (EC) was determined in a 1:25 (w/v) biomass-to-deionized water extract, following a modified procedure based on the International Biochar Initiative (IBI) biochar characterization method; total carbon by combustion in SSM-5000A (TOC-L analyzer, Shimadzu); nitrogen by Kjeldahl method (Kjeldahl, 1883); ash content by muffle furnace; and macro- and microelements by inductively coupled plasma optical emission spectrometry (ICP-OES) after microwave digestion (Ethos UP, Milestone Srl, Milan, Italy). *According to the manufacturer’s declaration for O, nutrient concentrations are expressed as P2O5, K2O, CaO, and MgO. The reported values were converted to elemental P, K, Ca, and Mg and expressed in g kg-1 using standard stoichiometric conversion factors.",
+      "textSha256": "cea33f2eda429573e44bbbeaa0a4e9074518cc94466d1992914923a0eae90f4a",
+      "section": "Soil amendment treatments",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:cee5d6f7ec81951ec94668940239a14ad86ac78ce2d6faa51e3f484f436b031c",
+      "text": "R was mostly active early in the season. In 2021, R gave the highest or among the highest fluxes on both rootstocks at P3 and P19, and at P27 on SO4 its flux (2.63 µmol CO2 m-² s-¹) was about twice that under C (1.28 µmol CO2 m-² s-¹). Later in the season, however, R was among the treatments with the lowest values on 420A, at P31 in both years and at P35 in 2022.",
+      "textSha256": "cee5d6f7ec81951ec94668940239a14ad86ac78ce2d6faa51e3f484f436b031c",
+      "section": "Soil CO2 flux",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:d4d359661f3c5d20c0a5aed7b9e2e71b690ceeb12f5b22ffbed539ae1a65702d",
+      "text": "d with 100 cm³ Kopecky rings and dried at 105 °C to constant mass.",
+      "textSha256": "d4d359661f3c5d20c0a5aed7b9e2e71b690ceeb12f5b22ffbed539ae1a65702d",
+      "section": "Soil sampling and analysis",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:d95ad17dabb6846cb3c73fab06ffc394dd6488ab3bfb46b7a7f51a404e473def",
+      "text": "O showed variable effects on vine performance, reducing yield relative to C on 420A in 2021 and resulting in the most negative mean midday leaf water potential at P19 and P31 in 2021, but producing significantly less negative values compared to C at P38 in 2021 and P35 in 2022. At these latter stages, O did not differ significantly from B. In contrast, B increased yield relative to C on both rootstocks in both seasons, showing a more consistent agronomic benefit. Long-term vineyard research has also reported improved soil water availability and vine water status ten years after biochar application (Baronti et al., 2022), highlighting its potential for lasting effects on soil–plant water relations.",
+      "textSha256": "d95ad17dabb6846cb3c73fab06ffc394dd6488ab3bfb46b7a7f51a404e473def",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:dd3c7f18d69574de4bc47c7eea3e91f420dda7ddcd46d43728082695f451cf26",
+      "text": "Soil volumetric water content measured at one location may not reflect the water available to roots throughout the soil profile. Previous vineyard studies have shown that biochar can alter soil water availability and fine-root traits (Baronti et al., 2022; Beatrice et al., 2024), but the benefit of additional water depends on where roots grow and how easily they can take it up. Leaf water potential also reflects water loss through transpiration, which is influenced by stomatal regulation and atmospheric demand (Gambetta et al., 2020). Delval et al. (2024) linked the onset of transpiration control to increasing resistance to water flow belowground. Together, these factors may help explain why higher soil volumetric water content under B at P31 was not accompanied by a significant improvement in midday leaf water potential. The observed decoupling between soil moisture retention and vine water status aligns with findings from both vineyard and container experiments. In potted Vitis vinifera (Pinot noir/SO4), Petrillo et al. (2020) reported an ~45% increase in plant-available water following biochar addition without altering midday leaf water potential, with assimilation benefits appe",
+      "textSha256": "dd3c7f18d69574de4bc47c7eea3e91f420dda7ddcd46d43728082695f451cf26",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:e226c55256f371c5ea76ab378e00d035239090f63efaadeda652bf68ed5825bb",
+      "text": "Rootstock-dependent differences in amendment responses (e.g., greater separation between B and BU under SO4 than under 420A) suggest that rootstock modulated amendment effects. Rootstocks inherently differ in fine-root allocation, rhizodeposition profiles, rhizosphere microbial colonization, and hydraulic behavior (Darriaut et al., 2022). These specific belowground traits modulate both the biological sources of CO2 and the soil physical environment in which carbon turnover occurs, explaining why amendment effects differed across rootstock environments.",
+      "textSha256": "e226c55256f371c5ea76ab378e00d035239090f63efaadeda652bf68ed5825bb",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:e3a5fe95529f7812192c0d7ec95d4f4a4efbbcc02389d5da8f48827357814cd5",
+      "text": "Soil samples were collected after harvest in September 2021 and 2022, from each of the 50 experimental plots (one representative sample per plot) at 0–30 cm depth using a pedological soil probe (Eijkelkamp, the Netherlands). This depth corresponded to the amendment application and incorporation layer and was selected to specifically assess treatment effects within the amended soil layer. Soil pH was determined in a 1:2.5 soil-to-water suspension according to DIN ISO 10390 (2021), while electrical conductivity (EC) was measured in a 1:5 soil-to-water extract following ISO 11265 (1994). Total nitrogen was determined using the Kjeldahl method (Kjeldahl, 1883), and total carbon was measured using a TOC-L analyzer equipped with a solid-sample module according to DIN ISO 10694 (1995). Soil macro- and micronutrient concentrations were determined by inductively coupled plasma optical emission spectrometry (ICP-OES; ICPE-9820, Shimadzu, Japan) following microwave digestion. Structural stability of soil micro- and macroaggregates was assessed according to Škorić (1982). Soil bulk density and gravimetric and volumetric soil moisture were determined using undisturbed soil core samples collecte",
+      "textSha256": "e3a5fe95529f7812192c0d7ec95d4f4a4efbbcc02389d5da8f48827357814cd5",
+      "section": "Soil sampling and analysis",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:e915852178cae13667b872e2962de223202e1c7596e0823101ea35514bcc51c1",
+      "text": "In 2021, the rootstock × treatment interaction for midday leaf water potential was significant only at flowering (P19) (Table 8). At that stage, vines under O had the most negative water potential on both rootstocks (−1.63 MPa on SO4 and −1.30 MPa on 420A), significantly below C and B; on SO4, BU vines (−1.50 MPa) did not differ from O. At P31 and P38, rootstock and treatment acted independently. SO4 vines were more stressed than 420A vines at both stages (−1.18 vs. −1.02 MPa at P31 and −1.11 vs. −0.99 MPa at P38). The O treatment moved from one extreme to the other: its vines had the most negative potential at P31 (−1.41 MPa, compared with −0.93 to −1.05 MPa under C, BU and R) but the least negative at P38 (−0.86 MPa, compared with −1.13 to −1.16 MPa). B was intermediate at both stages. Neither factor had an effect at P27 or P35.",
+      "textSha256": "e915852178cae13667b872e2962de223202e1c7596e0823101ea35514bcc51c1",
+      "section": "Midday leaf water potential",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:ea4e1abdfac44554455ff31d246b62321f4d60d7d30f6dca9a4e8b8d75b811f8",
+      "text": "Climate change is increasing the frequency and intensity of extreme weather events, including droughts, heat waves, and irregular precipitation patterns, posing significant challenges for agricultural production systems worldwide (Hannah et al., 2013; Wollburg et al., 2024). Viticulture is particularly vulnerable to these changes because grapevine growth, productivity, and fruit composition are strongly influenced by environmental conditions and soil water availability (Williamson et al., 2024). In addition to direct climatic effects, the interaction between climate change and conventional vineyard management practices may adversely affect soil functioning by altering soil physical, chemical, and biological properties (O’Brien et al., 2025). Such changes can reduce the resilience of vineyard ecosystems, increasing vine susceptibility to abiotic and biotic stresses and potentially compromising long-term productivity and grape quality (Dinis et al., 2024).",
+      "textSha256": "ea4e1abdfac44554455ff31d246b62321f4d60d7d30f6dca9a4e8b8d75b811f8",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:eb355e2eba7f519292dd45c7229beecba40b3f071c6b863c538cbb75ef52ae38",
+      "text": "Soil CO2 flux was measured using the closed chamber with the LI-6800–09 soil flux chamber coupled to the LI-6800 portable gas analyzer (LI-COR Inc., Nebraska, USA), with permanently installed collars (20 cm diameter, inserted to 8 cm depth) in each plot. Collars were installed directly over the closed amendment furrow. All measurements, including negative values, were retained in the dataset and included in the statistical analyses without prior adjustment or exclusion. Soil volumetric water content was measured with a Stevens HydraProbe based on SDI-12 dielectric measurement connected to the LI-6800–09 soil CO2 flux chamber (LI-COR Inc., Nebraska, USA), based on SDI-12 dielectric measurement. The probe rods (6 cm) were inserted vertically in the furrow position a little deeper, so readings integrate the 0–15 cm soil layer where amendments were applied. Both soil CO2 flux and soil volumetric water content were measured seven times during each growing season, at phenological stages P3 (woolly bud), P4 (bud break), P19 (flowering), P27 (fruit set), P31 (pea-size berries), P35 (véraison), and P38 (berry ripe), following the modified E-L system of Coombe (1995).",
+      "textSha256": "eb355e2eba7f519292dd45c7229beecba40b3f071c6b863c538cbb75ef52ae38",
+      "section": "Soil CO2 flux and soil volumetric water content measurements",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:ed2abdeab60a978cd8c60d49cb123173f7a28fff9ffa2f58f293d4507306ddb9",
+      "text": "426 °C. The process was then terminated by quenching the material either with water, producing biochar (B), or with a 5% urea solution, producing nitrogen-enriched biochar (BU). Following quenching and overnight water/solution contact, the water/solution was drained from the kiln, and the resulting biochars were air-dried before further application to the vineyard soil.",
+      "textSha256": "ed2abdeab60a978cd8c60d49cb123173f7a28fff9ffa2f58f293d4507306ddb9",
+      "section": "Biochar production",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:f00871cb8383664d928dd082c95a3a6561096fde9d7699eb7d5d75db7ac826c0",
+      "text": "The functional divergence between B and BU, most notably at stage P31, demonstrates that amendment composition and nutrient balance (specifically C and N availability) exert a stronger control on soil CO2 flux than soil moisture alone. At P31, CO2 flux under B was lower than under BU on SO4 in both years, whereas the two treatments did not differ on 420A. This contrast suggests that the readily available urea N in BU (about 88 kg N ha-¹) alleviated microbial N limitation, temporarily stimulating microbial respiration or changing root carbon allocation (Li et al., 2020). Conversely, the lower flux recorded under B is consistent with the recalcitrant, highly aromatic structure of pyrolyzed carbon, which resists rapid enzymatic breakdown, but the effect was not uniform across all rootstock and phenological stages. Furthermore, this trend should be interpreted with caution, as several near-zero or negative flux means were recorded under the B treatment. Given that measured low values occurred under very low-emission conditions, they may partly explain the lower flux observed under B treatment, rather than necessarily indicating a purely biological mechanism. Meanwhile, the variable res",
+      "textSha256": "f00871cb8383664d928dd082c95a3a6561096fde9d7699eb7d5d75db7ac826c0",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:f13527d569d14fdc60f2109cd0704ce3ac7a691d0cd12efcf369b65ebfe9b0ef",
+      "text": "Soil CO2 flux responses varied with amendment type, rootstock and phenological stage. B reduced flux at several stages, but this effect was not consistent across the experiment. O showed opposite responses on the two rootstocks: at P31 and P35 in 2022, flux was significantly higher than under C on 420A but lower on SO4. In 2021, O also reduced flux relative to C at P31 on SO4, whereas no significant treatment differences were detected at P35. These contrasting responses indicate that amendment composition alone cannot explain the observed flux patterns and highlight the importance of its interaction with rootstock. Unlike B, O supplies a combination of readily labile C fractions and mineralizable nutrients that directly fuel heterotrophic microbial biomass, accelerating metabolic turnover and enzymatic mineralization (Tejada et al., 2009). This rapid microbial stimulation is consistent with elevated CO2 flux under O without requiring mineral nitrogen fortification as seen in BU. In comparison, the incorporated R treatment showed the highest soil CO2 fluxes during the early stages of the first season (P3, P19, and P27 in 2021). Although raw woody biomass generally decomposes slowly ",
+      "textSha256": "f13527d569d14fdc60f2109cd0704ce3ac7a691d0cd12efcf369b65ebfe9b0ef",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:f2b91382bc2cc6341b7339ad400d6c7f3c0b1cd86b8beda95e31759b4f8de722",
+      "text": "Midday leaf water potential was measured with a pressure chamber (PMS 1000, PMS Instrument Company, USA) on three randomly selected, well-developed leaves opposite a cluster in the central canopy of each plot, between 12:00 and 14:00 h at phenophases P19, P27, P31, P35, and P38 in both studied years.",
+      "textSha256": "f2b91382bc2cc6341b7339ad400d6c7f3c0b1cd86b8beda95e31759b4f8de722",
+      "section": "Midday leaf water potential",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:f5674f4c6c15011d2c0673b0b1ba12fed60720adec488050342764d1b2ac5ed1",
+      "text": "The field experiment was conducted in the experimental vineyard of the Institute of Agriculture and Tourism in Poreč, Istria, Croatia, during the 2021 and 2022 growing seasons. The experimental site is located in the northern Adriatic Mediterranean region, characterized by warm and dry summers and relatively mild, wet winters. Monthly mean air temperature and total precipitation were recorded for the study area throughout both experimental years and are presented in Figure 1. Meteorological data were provided by an official measuring station located at the site of the vineyard managed by DHMZ (Croatian Meteorological and Hydrological Service). The 2021 and 2022 growing seasons received similar total rainfall (~407 vs. ~414 mm, respectively) but contrasted sharply in its within-season distribution. In 2021, monthly rainfall during the core vegetative and reproductive period (March–September) ranged from 17.2 mm (March) to 102.5 mm (August), without a pronounced dry spell. In 2022, by contrast, June–August rainfall was comparatively low (24.5–64.1 mm month-¹) and coincided with mean monthly temperatures 0.6–2.7 °C higher than in 2021 over the same months, before a large rainfall even",
+      "textSha256": "f5674f4c6c15011d2c0673b0b1ba12fed60720adec488050342764d1b2ac5ed1",
+      "section": "Site and climate",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:f7d7472e8826f8d2c21de95970b8345f7c9f8f413f250bdd54bb2d75cb61c963",
+      "text": ". Therefore, rootstock responses to B depended on climatic conditions and vine development, rather than one rootstock consistently performing better than the other.",
+      "textSha256": "f7d7472e8826f8d2c21de95970b8345f7c9f8f413f250bdd54bb2d75cb61c963",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:fc72ebc0645686910180dec127bc1e31bc48f5dbf8d916117144a854b6969162",
+      "text": "From a circular-economy perspective, the conversion of vineyard pruning residues into biochar offers a pathway for returning locally derived carbon to the production system while valorizing an on-farm residue stream. A simple mass balance illustrates this constraint. Pyrolysis of ~4 t ha-¹ of pruning residues (44.3% C; Table 2) at a mass yield of ~30% gives ~1.2 t ha-¹ of biochar containing ~0.93 t C ha-¹ (77.1% C), so about half of the feedstock C is retained in a more persistent form rather than being released by burning or rapid decomposition. By contrast, an application of 10 t ha-¹, at the lower end of rates used in previously cited vineyard studies, would require the pruning residues of about 8–11 ha at a mass yield of 22–30%, and therefore the collection and transport of external biomass. The C retained in the biochar does not account for emissions during pyrolysis or transport, decomposition of the labile biochar fraction, or changes in soil N2O and CH4 fluxes, and a life-cycle assessment would be required to quantify the net carbon balance. The consistent yield response observed in the present study suggests that this approach has agronomic potential even at the relatively",
+      "textSha256": "fc72ebc0645686910180dec127bc1e31bc48f5dbf8d916117144a854b6969162",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:fc968394cf98cb7e4325f4b25047882bec34cb0b7ca3a7e3e1c934e89c266853",
+      "text": "The clearest and most repeatable response was the increase in flux under BU on SO4. On this rootstock, BU produced the highest flux of all treatments at P31 in both years, 3.15 µmol CO2 m-² s-¹ in 2021 and 5.13 µmol CO2 m-² s-¹ in 2022, compared with 2.15 and 3.63 µmol CO2 m-² s-¹ under C. BU also had the highest flux on SO4 at P38 in 2021 and at P27 in 2022. On 420A, the same amendment behaved quite differently, and its effects were smaller and changed sign: flux under BU fell below C at P31 in 2021 but exceeded C at P19 and P31 in 2022.",
+      "textSha256": "fc968394cf98cb7e4325f4b25047882bec34cb0b7ca3a7e3e1c934e89c266853",
+      "section": "Soil CO2 flux",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:fe35f3189f0fcd10c857c640daad7fda46bfcf5ef79e56f36e5cd45535df909e",
+      "text": "Grapes were harvested at technological maturity for Malvazija istarska fresh wine production, as determined by the authors from regular berry sampling of the whole experimental block: harvest took place when sugar accumulation in the berries slowed and titratable acidity was still suitable for fresh wine (data not shown). Ripening was monitored at block level, and must composition was not determined per plot. At harvest, the six central vines of each replicate plot were hand-picked into crates and weighed together (six vines at each beginning and end of the plot were excluded from measurement as guard vines). Yield data were recorded per plot (n = 5 replicates per rootstock × treatment combination) and subsequently used to calculate the average yield per vine.",
+      "textSha256": "fe35f3189f0fcd10c857c640daad7fda46bfcf5ef79e56f36e5cd45535df909e",
+      "section": "Yield determination",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2023824:fe8efaf87c6aec736b94fb891215027ec2e86c93446f3042e50abb6907e73009",
+      "text": "BU performed well only in the first season. In 2021, BU yield was higher than C on both SO4 and 420A, but in 2022 it no longer differed from C on either rootstock. Neither of the non-pyrolyzed amendments had a consistent effect. R yield was lower on SO4 in 2021 but higher on 420A, and in 2022 it did not differ from C. O yield was lower on 420A in 2021 and was comparable to C in 2022. Rootstock also had a strong and consistent effect. SO4 outyielded 420A under every treatment in 2021 and under all treatments except O in 2022.",
+      "textSha256": "fe8efaf87c6aec736b94fb891215027ec2e86c93446f3042e50abb6907e73009",
+      "section": "Yield",
+      "source": {
+        "pmcid": "PMC13847961",
+        "doi": "10.3389/fpls.2026.2023824",
+        "url": "https://doi.org/10.3389/fpls.2026.2023824",
+        "title": "Effects of rootstock and biochar-based soil amendments on soil-plant carbon and water dynamics in a mediterranean vineyard",
+        "authors": [
+          "Danko Cvitan",
+          "Melissa Prelac",
+          "Dominik Anđelini",
+          "Zoran Užila",
+          "Marko Černe",
+          "Smiljana Goreta Ban",
+          "Nikola Major",
+          "Dean Ban",
+          "Igor Palčić"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13847961/fullTextXML",
+        "retrievalSha256": "6eae7053133d5a39a169342b65d02fe4945060d74ffa738ead17ca8f46cfc72d"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

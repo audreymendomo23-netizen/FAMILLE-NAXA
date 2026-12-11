@@ -1,0 +1,922 @@
+{
+  "source": {
+    "pmcid": "PMC6752787",
+    "doi": "10.1371/journal.pone.0222398",
+    "url": "https://doi.org/10.1371/journal.pone.0222398",
+    "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+    "authors": [
+      "Julie L. Elser",
+      "Amber L. Adams Progar",
+      "Karen M. M. Steensma",
+      "Tyler P. Caskin",
+      "Susan R. Kerr",
+      "Stephanie A. Shwiff"
+    ],
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+    "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0222398:0324a81daad7c532393f01e193b83c772ded2cddaacdf25dd08f2b2e1fab92f3",
+      "text": "Dairy operators provided estimates of the number of birds present on their operations per day at peak numbers in 2016 by selecting from a range of options. The majority (81%) of operators statewide reported seeing 10,000 birds or fewer on their farms per day (Fig 5). Dairy operators in the Western region were evenly split between “Under 1,000” birds and “1,000 to 10,000” birds, while Eastern operators were more likely to report “1,000 to 10,000” birds. Statewide, 51% of operators reported “1,000 to 10,000” birds on their operations per day.",
+      "textSha256": "0324a81daad7c532393f01e193b83c772ded2cddaacdf25dd08f2b2e1fab92f3",
+      "section": "Abundance",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:04c43f5d805eeb39b031d46e589d02d451f260759cad76a92fce6e0994475c4a",
+      "text": "We used the above estimates as inputs in REMI, modeled as lost dairy operator income. Regional economic modeling predicted decreased farmer income resulting from feed loss due to birds will result in a net loss of 73 jobs and $6.7 million in gross domestic product (GDP) over five years in the Western region of the state, and a net loss of 81 jobs and $5.9 million in GDP over five years in the Eastern region of the state (Table 4).",
+      "textSha256": "04c43f5d805eeb39b031d46e589d02d451f260759cad76a92fce6e0994475c4a",
+      "section": "Dairy production and costs",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:0d75a8dbd5f05b6d85b5aa30128fcac47397a232fe5323801ee1e14f726309b2",
+      "text": "A comprehensive assessment of the impacts of birds on dairies in the PNW is not currently available. This survey of dairy operators in Washington State aimed to ascertain the current extent of bird damage in that region, including pathogen presence, bird management efforts, and economic impacts. The direct costs of bird presence on dairies were calculated and applied in a regional economic model to estimate the overall economic impact of birds to the state of Washington.",
+      "textSha256": "0d75a8dbd5f05b6d85b5aa30128fcac47397a232fe5323801ee1e14f726309b2",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:1153af9593a4792e45944da104b453c63bb67b5dd83d8fa3b7c33148d2d57554",
+      "text": "Dairy operators were asked whether birds were present in the facilities where they house milk cows. They were then asked to estimate the number of birds present on their operation per day at peak numbers. Respondents were given five abundance categories to choose from: under 1,000; 1,000 to 10,000; 10,001 to 25,000; 25,001 to 50,000; and over 50,000 birds. Carlson et al.[10, 11] established that operators can reliably estimate flock sizes within similar abundance ranges. Operators were asked to identify and rank bird species observed consuming feed and, in a separate question, identify and rank the species that caused the most damage to their overall operation. Ranks were from most common/damage (1) to least common/damage (6). Pictures of six bird species commonly found on livestock facilities were provided to help respondents identify species correctly: European starling, redwing blackbird (Agelaius phoeniceus), house sparrow (Passer domesticus), rock pigeon (Columba livia), American crow (Corvus brachyrhynchos), and brown-headed cowbird (Molothrus ater). Respondents also had the option to write in and rank other species. We used a scoring system in which the species ranked first ",
+      "textSha256": "1153af9593a4792e45944da104b453c63bb67b5dd83d8fa3b7c33148d2d57554",
+      "section": "Bird abundance and species identification",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:1a77a008a70f854bb2c463b0f429b4b45e147570c8b31cdfc35334a2dac1155e",
+      "text": "Direct costs of bird presence on dairies (feed lost due to consumption and spoilage) were used to determine the broader impact of bird presence on the local economy using REMI PI+ from Regional Economic Models, Inc. Regional models can illustrate how an impact to the agricultural sector affects people not directly involved in agriculture. REMI is a computer-based simulation model of the U.S. economy that allows modeling at both the national and sub-national scales. This structural economic forecasting model uses a non-survey based input-output (I-O) table, which models linkages among industries and households of a regional economy (Fig 1). The REMI model generates forecasts detailing behavioral responses to changes in price, production, and other economic factors [14]. In other words, REMI can model impacts that changes in the agricultural sector might have on other sectors of the economy and predict changes in employment and income in those sectors. For example, a decrease in feed loss translates to increased income for dairy operators, and may result in increased spending at local restaurants and retail shops, which in turn generates jobs at those businesses. This increased incom",
+      "textSha256": "1a77a008a70f854bb2c463b0f429b4b45e147570c8b31cdfc35334a2dac1155e",
+      "section": "Dairy production and costs",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:1f20b610604311b65538f170497c477c302379dc9331fe059db921f2aa425bef",
+      "text": "Engaging the public by illustrating the community-based benefits of pest bird management, providing education regarding the problems associated with pest birds, and encouraging potential “natural” solutions such as falconry and native predator habitat enhancement, could allow for a broader understanding and acceptance of these management practices.",
+      "textSha256": "1f20b610604311b65538f170497c477c302379dc9331fe059db921f2aa425bef",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:2cda021067e333a710a275f7b005bde4d75bcfb4e7c2bb3064397690a3f5ac39",
+      "text": "by a respondent was assigned three points, second ranked two points, and third ranked one point. These points were aggregated to arrive at a single score for each species.",
+      "textSha256": "2cda021067e333a710a275f7b005bde4d75bcfb4e7c2bb3064397690a3f5ac39",
+      "section": "Bird abundance and species identification",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:32e5bc7d8647d8d523c0ac689ba09afbf2d77b6f4e2fa28ab2d8872ac75bcdd7",
+      "text": " as well as an estimate of the percentage of feed lost due to bird consumption and spoilage resulting from bird contamination. Dairy operators typically have these estimated costs readily available. Average feed cost was multiplied by the estimated percentage of feed lost due to bird presence, then divided by average herd size to determine cost of feed loss per cow (Eq 2).",
+      "textSha256": "32e5bc7d8647d8d523c0ac689ba09afbf2d77b6f4e2fa28ab2d8872ac75bcdd7",
+      "section": "Dairy production and costs",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:35fe794a981ce738f42dc5332bfdfe9f9264c575be915035c88a09fddc3a7a3a",
+      "text": "Although a few respondents noted presence of predator birds at their dairies, none indicated the use of professional bird abatement falconry or installation of nest boxes or perches to attract raptors. A growing body of literature suggests the use of predator birds may be an effective method of deterring pest birds. Falconry has been successfully used to reduce the number of pest birds in leafy greens fields [20], in blueberry fields [21], and in strawberry fields [22]; some of these studies indicate falconry may be most effective in combination with visual deterrents. Steensma et al. [19] found hawk kites to be potentially effective visual deterrents on dairies. Shave et al. [23] found installation of predator nest boxes at fruit orchards was a cost-effective method of attracting kestrels and reducing pest bird numbers. These methods could be further explored to evaluate their efficacy on dairies.",
+      "textSha256": "35fe794a981ce738f42dc5332bfdfe9f9264c575be915035c88a09fddc3a7a3a",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:451b5f3c8b3c745bfcbff450d0f8be63a69c088bd8d7506c898af69355b7e92f",
+      "text": "Due to the small sample size of this study, some research questions could not be answered. For example, many respondents did not report milk production and some of those who did reported numbers in unclear units and timeframes. As a result, we did not have enough data to examine the relationship between bird abundance or pathogen presence and milk production. However, this study provides information that allows producers to not only understand the costs and benefits of their management methods but also conveys the macroeconomic implications of reducing damage from pest birds. The direct costs of feed loss alone due to birds was $14.7 million for the state of Washington, comprising over one percent of total milk production value in the state [25]. This does not include lost revenue resulting from increased pathogen incidence or potentially increased cattle stress [26] due to pest bird presence on operations, making this a conservative estimate. With the volatility of milk prices and tight proft margins on dairies in the U.S., even a small change in the cost of production can affect an operation’s economic sustainability.",
+      "textSha256": "451b5f3c8b3c745bfcbff450d0f8be63a69c088bd8d7506c898af69355b7e92f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1,
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:4b6b20c4b6455e0dec78bfd9d82fd9693f6ac0581f851f1b027c8e15dffe54df",
+      "text": "We performed regression analyses to determine relationships between bird abundance and other factors reported in the survey. We used a linear regression to determine the relationship between bird abundance and total herd size or number of cows in production, controlling for region (Eastern WA vs Western WA) and applying interaction terms for abundance and region (Eq 1). We also analyzed the relationship between bird abundance and milk fat content. We used logistic regression to evaluate the relationship between bird abundance and self-reported presence of Johne’s disease and Salmonella. We collapsed the response categories for somatic cell count (SCC) and milk protein content into two (≤ 200,000 and > 200,000 for SCC, and ≤ 3.25% and > 3.25% for milk protein content) and performed logistic regression. Odds ratios and 95% confidence intervals were calculated for significant estimates. All regressions were performed using R, version 3.4.1 [13].",
+      "textSha256": "4b6b20c4b6455e0dec78bfd9d82fd9693f6ac0581f851f1b027c8e15dffe54df",
+      "section": "Bird abundance and species identification",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:4e5c58ba9846d2bdce9e68ba3bf30267f53e2f62edf0f0f008d9e8a01e5df498",
+      "text": "In other areas of the United States, the impact of birds on dairies has been linked to significant economic damages and disease transmission concerns [2–4]. Bird depredation of cattle feed may result in nutritional depletion of feed, which may impact milk production [5]. Depenbusch et al. [6] reported increases in daily production costs of $0.92 per animal at a Kansas feedlot due to feed consumption by starlings. A survey of commercial dairy operators in Pennsylvania, New York, and Wisconsin suggests dairies reporting 10,000 or more birds per day lost $64,000 of feed annually and were more likely to self-report Salmonella spp. and Johne’s disease [3]. However, that survey did not reveal an effect of bird presence on milk production.",
+      "textSha256": "4e5c58ba9846d2bdce9e68ba3bf30267f53e2f62edf0f0f008d9e8a01e5df498",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:53906cd8abb5bcbda3d2a6accaf1354fe3207d41a2b43509c1d3876cea778382",
+      "text": "Regression analyses revealed positive relationships between bird abundance greater than 10,000 birds and herd size (Table 2) and self-reported presence of Johne’s disease (OR = 8.334, 95% CI = 1.0343, 67.1491) and Salmonella (OR = 77.015, 95% CI = 4.1115, 1442.597). Bird abundance between 1,000 and 10,000 birds was not related to herd size or disease presence. Bird abundance was not related to milk butterfat, protein content, or SCC.",
+      "textSha256": "53906cd8abb5bcbda3d2a6accaf1354fe3207d41a2b43509c1d3876cea778382",
+      "section": "Abundance",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:5db0074b840ad7e3b227bf414c7ebdb5a043bf3bfa3ecd741e563824023c5a99",
+      "text": "Washington State was divided into two regions, Western and Eastern, excluding the Southeast region of the state (Walla Walla, Columbia, Garfield, and Asotin counties) because there are no dairies in that area (Fig 2). Regional impacts were modeled for each region.",
+      "textSha256": "5db0074b840ad7e3b227bf414c7ebdb5a043bf3bfa3ecd741e563824023c5a99",
+      "section": "Dairy production and costs",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:5f52b733782f250d7efa678159f9810d8afd0952518eab882e85734bcccde418",
+      "text": "Just over a quarter of operators reported possible or confirmed Johne’s disease (26%) or Salmonella (28%) in their herd. Six percent of operators reported only Johne’s disease, 9% reported only Salmonella, 19% reported both diseases, and 66% reported neither disease. Two thirds of positive responses for Johne’s disease and 69% of positive responses for Salmonella came from the Eastern region of the state.",
+      "textSha256": "5f52b733782f250d7efa678159f9810d8afd0952518eab882e85734bcccde418",
+      "section": "Milk production and quality",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:61b9f1f51b75ada6f1e87d0eae9d95df8f2a208cad8e3a369fad24c885d8702d",
+      "text": "A survey was implemented by Washington State University’s Pest Bird Management group at the annual Washington Dairy Conference in November 2017, following the approach of Werner et al. [12]. The Washington State University Institutional Review Board reviewed all survey materials and categorized this research as exempt. The survey targeted commercial dairy operations in Washington State and consisted of 23 questions soliciting information including dairy demographics, herd health, production, expenses, and experiences with pest birds and bird management efforts. Most questions asked dairy operators to report data and experiences from 2016. Organizers estimated just under 100 dairy farms were represented at this conference (Washington State Dairy Federation, personal comm.). Surveys were distributed from WSU’s Pest Bird Management booth throughout the conference and on all tables at lunch on the first day of the conference. Each survey included a cover letter explaining the purpose of the survey, participation was voluntary, and responses would be confidential (the survey did not ask for names or addresses of respondents).",
+      "textSha256": "61b9f1f51b75ada6f1e87d0eae9d95df8f2a208cad8e3a369fad24c885d8702d",
+      "section": "Survey instrument and implementation",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:669a74e6542f83661d8e491fbf029ad330ba87d58769bc4b3bd88c97214e9858",
+      "text": "The pest bird problem on dairies in the Pacific Northwest (PNW), especially regarding invasive European starlings (Sternus vulgaris), has been compounded with changes in land use and agricultural practices over the past several decades. In the PNW, dairies have become fewer in number but herd sizes have grown, such that the total number of dairy cows has remained relatively constant. This intensification has led to increased use of open commodity sheds with high-energy feeds such as grains and cottonseed, piled high for ease of access by loaders. Similarly, tarped, open-face bunker silos for corn silage and haylage have largely displaced enclosed, upright silos [1]. Unfortunately, these newer feed storage practices allow better access for foraging birds.",
+      "textSha256": "669a74e6542f83661d8e491fbf029ad330ba87d58769bc4b3bd88c97214e9858",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "cattle": 1,
+        "storage": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:67e9aa1dcb62c7d191d084dde3b21fcd42ff276478995d34142f4e1673aaac22",
+      "text": "In a separate question, we asked dairy operators whether they knew of the work done by USDA/APHIS/Wildlife Services to manage bird damage, and whether they had Wildlife Services manage birds on their dairy between 2014 and 2016. About one third (35%) of operators knew about Wildlife Services, and 12% reported they had Wildlife Services manage birds on their dairy sometime during that timeframe.",
+      "textSha256": "67e9aa1dcb62c7d191d084dde3b21fcd42ff276478995d34142f4e1673aaac22",
+      "section": "Bird management",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:6cc3d19f9a3aed4ea3c892dee4650fe0d6d555627898046d3fa2595821d3eb4f",
+      "text": "We asked dairy operators reporting bird damage whether feed offered to milk cows becomes contaminated with bird feces, and to estimate the percentage of feed ruined and discarded due to bird damage. We also asked operators if they have observed birds consuming feed, and if so, what percentage of total feed was consumed by birds. We combined consumption and contamination estimates to determine the total amount of feed lost due to the presence of birds. We asked respondents to rank bird abundance, feed consumption, and fecal contamination by season (quarter) from most (1) to least (4). We presented seven bird management methods to operators and asked them to identify any methods they used, their effectiveness (not, somewhat, or very), and cost of these methods.",
+      "textSha256": "6cc3d19f9a3aed4ea3c892dee4650fe0d6d555627898046d3fa2595821d3eb4f",
+      "section": "Estimating bird damage",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:6eb54e15da8a2ada9aa70c5ef2ef0cc838f570b0fc83435a1baf3cb2a2887b81",
+      "text": "e among workers then translates into further spending. Capturing these ripple effects, or multiplier effects, is vital to understanding the total impact a change in one sector has on the entire regional economy [15].",
+      "textSha256": "6eb54e15da8a2ada9aa70c5ef2ef0cc838f570b0fc83435a1baf3cb2a2887b81",
+      "section": "Dairy production and costs",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:73b8b9d62ae5b4fa58799ec5e59ee60cb4aef1964d9bf47dbf99133d2da82b09",
+      "text": "The survey solicited information on herd size, milk production, butterfat and protein content, presence of Salmonella and Johne’s disease within the herd, and feed and veterinary costs. Dairy operations test SCC, butterfat, and protein on each tankload of milk sold, and are also paid quality premiums related to these data; thus operators that completed this survey had this information readily available. Survey questions asked dairy operators whether Salmonella or Johne’s disease was detected on their dairy in 2016, eliciting a yes/no response. Dairy operators have each tankload of milk tested for overall bacteria, and also specifically test any animals with symptoms of a Salmonella infection or Johne’s disease. In particular, Johne’s disease is closely monitored on Washington dairy operations because of its severity. Therefore, information about the presence of Salmonella or Johne’s disease within a herd in 2016 was easily accessible to the dairy operators that completed the survey. We examined relationships between bird abundance and herd size, butterfat and protein content, and herd health via regression analysis. Respondents provided estimated veterinary and feed costs for 2016,",
+      "textSha256": "73b8b9d62ae5b4fa58799ec5e59ee60cb4aef1964d9bf47dbf99133d2da82b09",
+      "section": "Dairy production and costs",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:9cf35d64f7e1223c6d9d055206e9ee83633f494f907543be488f905543d89fb9",
+      "text": "Dairy operators reported losing an average of 4.4% of their feed to birds, split almost evenly between spoilage and consumption (2.64% and 2.87% respectively). The sum of spoilage and consumption estimates is greater than the average because some operators only reported one of the two estimates, so the other was assumed to be zero. Therefore, this study’s loss estimate is likely conservative. Using this estimate, we calculated feed loss of $54.55 per cow per year or $54,550 per year for a farm with 1,000 cows. In 2016, the average milk income in Washington State was $3,809.26 per cow [16, 17]. Feed loss from birds alone equates to a 1.43% decrease in revenue per cow. Using a three year average of the number of cows in each county [18], we calculated the value of feed lost to dairy operators in the Western and Eastern regions of Washington. The Western region is estimated to lose about $5.5 million per year, and the Eastern region loses about $9.2 million per year.",
+      "textSha256": "9cf35d64f7e1223c6d9d055206e9ee83633f494f907543be488f905543d89fb9",
+      "section": "Dairy production and costs",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:b9de7c59ad8aea93b56a80e5a5d76a4656f721f825c0eb5833119875f5d60711",
+      "text": "A total of 49 surveys were returned at the conference, resulting in a response rate of approximately 50%. One survey was a duplicate (two individuals had each filled out a survey for the same farm) and was thrown out. Survey responses were equally distributed between the Western and Eastern regions of WA.",
+      "textSha256": "b9de7c59ad8aea93b56a80e5a5d76a4656f721f825c0eb5833119875f5d60711",
+      "section": "Demographics of dairy operations",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:c4c4bc53e149360aca82b936f381b57178ef6b77eb3421f62ef9f41a70ef3547",
+      "text": "Throughout this survey, dairy operators in Washington State indicated bird presence on their dairies is an important health and economic concern, associating birds with increased disease presence and reporting significant feed loss. Dairy operators also suggested they lack effective options for managing birds, with the vast majority using shooting and few using other techniques. This is consistent with a pilot study on dairies in British Columbia that found birds habituated quickly to auditory deterrents such as predator call recordings and propane cannons [19].",
+      "textSha256": "c4c4bc53e149360aca82b936f381b57178ef6b77eb3421f62ef9f41a70ef3547",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:c5bb197d3c7524de0ec884ab0c9664d86bf2f0756e9304fb85d5ffd810d46ae0",
+      "text": "Survey respondents reported a mean milk butterfat content of 4.1% (range: 3.6 to 5.6%, sd = 0.44). Half of dairy operators indicated a milk protein content between 3.00 and 3.25%. No operators reported protein content greater than 4% or less than 3% (Fig 3.) Over half (54%) of respondents reported SCCs between 100,001 and 200,000 (Fig 4). No operators reported SCCs higher than 400,000.",
+      "textSha256": "c5bb197d3c7524de0ec884ab0c9664d86bf2f0756e9304fb85d5ffd810d46ae0",
+      "section": "Milk production and quality",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:d90aa7fb4566f616b89c239375771844272fccc0461b1a715d5ae7bae0989ea6",
+      "text": "Statewide, dairy operators who ranked species identified European starlings as the species most commonly observed consuming feed (85% of operators) and causing the most damage (68% of operators), followed by pigeons. Operators in the Eastern region ranked sparrows in third place, while Western operators identified crows in third place (Table 3).",
+      "textSha256": "d90aa7fb4566f616b89c239375771844272fccc0461b1a715d5ae7bae0989ea6",
+      "section": "Species identification",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:e71668d139ed5670a09fb2de93bd40a3da2f07f023196be8771a448916ee7f76",
+      "text": "Three of the four bird species most frequently implicated in causing damage are invasive species in North America (European starlings, rock pigeons, and house sparrows), and their impacts as described in this study are an example of the need for effective management of invasive species. It is possible that starlings, in particular, find a highly attractive year-round habitat in the region due to proximity of fruit crops through summer and fall, and dairy feeds in open commodity sheds, free-stall barns, and feedlot dairies year-round. Their migration and flocking patterns, and persistence in overwintering in dairy barns, are challenging for both fruit and dairy farms [24]. Likely a combination of methods will be the most effective at providing long term persistent and cost-effective management of pest birds. Exclusion netting, while expensive, has been shown to be fairly effective and when paired with the inexpensive method of installation of nest boxes and perches to attract raptors may be a viable and practical management option.",
+      "textSha256": "e71668d139ed5670a09fb2de93bd40a3da2f07f023196be8771a448916ee7f76",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:f639b8823f42f9a69a1074b15b48652f4bd8e6f2523f559fa54f62dc441fa058",
+      "text": "Most dairy operators (90%) who responded to the question about bird management efforts reported using shooting as a bird management method (Fig 6), and 88% described this method as “somewhat” effective. Respondents spent an average of $555 annually on shooting (median = $100), with several operators indicating shooting is free. Other methods used in 2016 were netting/bird proofing (18%), trapping/capture devices (13%), habitat modification (5%), and chemical toxicants (3%). No respondents reported using chemical repellants or Wildlife Services to manage birds in 2016. Three respondents (8%) wrote in presence of predator birds (hawks or falcons) on their operations and one (3%) wrote in use of predator calls.",
+      "textSha256": "f639b8823f42f9a69a1074b15b48652f4bd8e6f2523f559fa54f62dc441fa058",
+      "section": "Bird management",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:f9cd7ed3d825cf39dc9481df2d919a9329053a4b7daa4cc78468beda33ea2cf4",
+      "text": "Birds have been implicated in the transmission of pathogens due to their close contact with animals at livestock facilities. Birds may contaminate feed and water and/or transport pathogens between livestock facilities. Presence of high density bird flocks at livestock facilities creates conditions ideal for the transmission of pathogens between birds and cattle, and from birds to other birds [7]. Pigeons have been reported to acquire and recirculate pathogens including Salmonella enterica on dairies and to vector pathogens among multiple livestock facilities [8, 9]. Starlings may contribute to pathogen transmission by physically moving cattle feces, which may contain Salmonella spp., E. coli, and other pathogens, into feed and water troughs, thereby disseminating pathogens throughout livestock facilities [10]. Controlling starling presence on cattle feedlots was found to reduce S. enterica contamination in feed bunks and water troughs, although it had no effect on the prevalence of S. enterica in the cattle [11].",
+      "textSha256": "f9cd7ed3d825cf39dc9481df2d919a9329053a4b7daa4cc78468beda33ea2cf4",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0222398:fd997d38b92e8e6ce0ed9e12c5f93fe0312b95101c6b77c2de752738127db13c",
+      "text": "Respondents reported total herd size and number of cows currently in milk production. Herd size varied depending on region, with larger herds found on the Eastern side of the state (Table 1). On average, 77% of cows were currently being milked (range: 25% to 100%). The majority (87%) of dairy operations used free stall housing (N = 47). Some respondents chose more than one type of housing. Those who selected “other” and wrote in “open lot” or “dry lot” (15%) were all located in the Eastern region. Nine percent wrote in “pasture.”",
+      "textSha256": "fd997d38b92e8e6ce0ed9e12c5f93fe0312b95101c6b77c2de752738127db13c",
+      "section": "Demographics of dairy operations",
+      "source": {
+        "pmcid": "PMC6752787",
+        "doi": "10.1371/journal.pone.0222398",
+        "url": "https://doi.org/10.1371/journal.pone.0222398",
+        "title": "Economic and livestock health impacts of birds on dairies: Evidence from a survey of Washington dairy operators",
+        "authors": [
+          "Julie L. Elser",
+          "Amber L. Adams Progar",
+          "Karen M. M. Steensma",
+          "Tyler P. Caskin",
+          "Susan R. Kerr",
+          "Stephanie A. Shwiff"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "deb97ebd36f48898fd35a30a65a13030e479765de5db84a15702d3eb5296c9e7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6752787&retmode=xml",
+        "retrievalSha256": "56b8af69748271e10a5011a1c5c5fa9e285e854778ed87259ad0ac6580b6790c"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

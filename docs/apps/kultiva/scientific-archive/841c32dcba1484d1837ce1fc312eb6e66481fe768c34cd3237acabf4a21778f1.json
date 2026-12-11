@@ -1,0 +1,2510 @@
+{
+  "source": {
+    "pmcid": "PMC13848424",
+    "doi": "10.3389/fpls.2026.1995508",
+    "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+    "authors": [
+      "Xiao Li",
+      "Zheqing Yang",
+      "Yihan Li",
+      "Yang Liu",
+      "Jianzhao Duan",
+      "Haiyan Zhang",
+      "Ziheng Feng",
+      "Wei Feng"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+    "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+    "reportSha256": "645013310917a076115aad5405cc949c1d4e3dfa6a810be5ef497138c08de3e8",
+    "run": "48733385404",
+    "sha": "d745ca6426456d4c4f246eab37ed2c5dd379d831",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fpls.2026.1995508:0104d21c45fc00cf81960c61407b88720db53f41967cc664feaaedea50c101d7",
+      "text": "The imaging system employed in this study utilized a DJI M600 Pro unmanned aerial vehicle (manufactured by DJI Innovation, Shenzhen, China) as the platform. The drone was equipped with a MAPIR K6 multispectral camera, which features multi-band capture capabilities covering six spectral bands: blue (450 nm), green (550 nm), red (685 nm), red-edge (725 nm), and near-infrared (780 nm), in addition to a built-in RGB channel. With an image resolution of 4384 × 3288 pixels, the camera effectively met the research requirements for detailed image acquisition. All flight missions were conducted under ideal conditions, specifically between 10:00 and 14:00 local time, cloud-free days, to ensure consistent data quality. The flight parameters were set as follows: altitude of 70 meters above ground level, speed of 3.5 m/s, with forward and side overlap rates of 75% and 70%, respectively. The camera lens was oriented parallel to the flight direction, and images were captured at regular time intervals. For precise georeferencing, ground control points were uniformly distributed within the study area prior to each flight. Their geographic coordinates (latitude, longitude, and altitude) were accurat",
+      "textSha256": "0104d21c45fc00cf81960c61407b88720db53f41967cc664feaaedea50c101d7",
+      "section": "Multidimensional data acquisition by UAV",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:049c1ecc04be434df08a68ca3006a8025cad75457247a4dc116e4e20225e3444",
+      "text": "The growth and development of maize are influenced by multiple factors, and its growth and development status directly determines the yield level. Previous research has demonstrated that topography significantly impacts crop growth conditions, causing crops to exhibit different spectral features on different SLs and downslopes. Furthermore, this topographic effect becomes more pronounced as SL increases (Kross et al., 2015). Previous authors have suggested that the maize biomass within the study area is affected by SL and SL direction, which are crucial factors influencing the magnitude of maize biomass (Chen et al., 2022). It has also been contended that SL is the primary attribute in the study of the relationship between topography and yield. Specifically, topography is the most relevant factor for yield as it affects soil physicochemical properties, organic matter content, and soil moisture availability through erosion and sedimentation processes (Zeleke and Si, 2004).",
+      "textSha256": "049c1ecc04be434df08a68ca3006a8025cad75457247a4dc116e4e20225e3444",
+      "section": "Impact of plant distribution and topographic characteristics on maize yield",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:0a8739ca1c6a3140e5d911eb3b1de7ee8bfbeedfdfa859a81206cebdfce2d5ee",
+      "text": "Although the average grain yield per plant varied among study areas under the same plant spacing configuration, the overall ranking across different spacing types remained remarkably consistent. Specifically, yields followed a descending order: “Skip-Skip” > “Skip-Normal” > “Normal-Normal” > “Skip-Double” > “Double-Normal” > “Double-Double”. In the study area KF2, the “Double-Double” plant spacing combination type did not occur. In study areas YZ1 and FQ1, the mean grain yield per plant of “Skip-Double” spacing combinations was greater than that of “Double-Normal”, yet the variations were in line with the general trend. The largest mean grain yield per plant was 196.19 g for “Skip-Skip” plant spacing combinations in study area KF2, and the smallest mean grain yield per plant was 59.55 g for “Double-Double” plant spacing combinations in study area FQ1. The results indicate that plant distribution has an impact on the formation of maize yields.",
+      "textSha256": "0a8739ca1c6a3140e5d911eb3b1de7ee8bfbeedfdfa859a81206cebdfce2d5ee",
+      "section": "Relationship between various plant spacing types and maize grain yield per plant",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:11e0119cfd531998e6cdaf04ce3981bc28c4d6d47cd6e814a6ac65bf2b7149cb",
+      "text": "cated that prediction performance was best at the VT stage and that the VI+PS+SL fusion mode was optimal (Figure 11). However, the conclusions of this study should be limited to the sampling experimental conditions. The study involved only 6 fields, 3 sites, and 2 growing seasons, with a total of 120 samples. Modeling and validation used a random 7:3 split within fields, and the training and validation sets shared the same fields and growing seasons. Therefore, it mainly evaluated interpolation ability within the sampled fields, rather than generalization ability to independent fields, years, or regions. Although leave-one-out cross-validation improved the robustness assessment, future validation is still needed under different regions, years, and management regimes.",
+      "textSha256": "11e0119cfd531998e6cdaf04ce3981bc28c4d6d47cd6e814a6ac65bf2b7149cb",
+      "section": "Advantages and limitations",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:14332bf0c7dca5bc42788f3f4d35aaccd5f0adf26be1c9e2d1ab0223e6051871",
+      "text": "The rapid advancement of unmanned aerial vehicle (UAV) remote sensing has spurred growing interest in its agricultural applications (Feng et al., 2022a, b; Zhang et al., 2024; Yadav et al., 2024; Feng et al., 2026a). In maize production, ground-based handheld sensors become impractical during mid-to-late growth stages due to the crop’s tall stature, limiting non-destructive and efficient monitoring (Lin et al., 2024). And satellite remote sensing technology has certain advantages, but its low spatial resolution—resulting from the high altitude of platforms—often fails to provide accurate data for small-scale plots, despite being suitable for broad-area observation (Berra and Gaulton, 2021; Tran et al., 2022). In contrast, low-altitude UAVs effectively integrate the benefits of both ground-based and satellite systems, offering a balanced solution (Ge et al., 2023; Feng et al., 2024). Yang et al. (2022) reported that multi-temporal UAV data significantly improved maize yield prediction accuracy, increasing R2 by 8.1% and reducing RMSE by 27.4%. Similarly, Peng et al. (2021) developed a leaf area index (LAI) inversion model using UAV-derived VI and assimilated the results into the Sim",
+      "textSha256": "14332bf0c7dca5bc42788f3f4d35aaccd5f0adf26be1c9e2d1ab0223e6051871",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:16dcbca69fa87ce2c6a57f60eed1168f6ec810a6d9d9f4986a5196491f7c37e0",
+      "text": "Based on previous research (Nafziger et al., 1991), we classified PS into three categories: Double-type spacing (PS ≤ 16 cm), Normal-type spacing (16 cm < PS ≤ 38 cm), and Skip-type spacing (PS > 38 cm). Different PS values can affect maize yield. Per-plant grain yield generally increased with increasing PS; however, area-based yield depends jointly on per-plant yield and plant density, so excessive density may reduce area-based yield. Some researchers have also suggested that maize yield decreases when the standard deviation value of PS is greater than 6 cm (Vanderlip et al., 1988). Uniform distribution and emergence of maize plants may reduce inter-plant variability and potentially lead to an increase in grain yield (Martin et al., 2005). This also indicates that maize plants need to be evenly distributed and that PS should be within an appropriate range and not too large. However, in practice, the ideal situation for experimental design rarely occurs. There is significant variability in maize PS and an uneven distribution of maize plants due to planter sowing or other external factors. Our results show that when two maize plants are too close to each other, that is, when the PS ",
+      "textSha256": "16dcbca69fa87ce2c6a57f60eed1168f6ec810a6d9d9f4986a5196491f7c37e0",
+      "section": "Impact of plant distribution and topographic characteristics on maize yield",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:1745649ef6317ae747ea3372eebd8c7a1862ea579a078310783a0753d7d841d8",
+      "text": "Climate change-induced global warming and extreme precipitation events significantly impact crop growth, which can exacerbate food security challenges by reducing agricultural productivity (Duan et al., 2018; Guo et al., 2024). As one of the world’s three major crops, its stable and high-yielding characteristics are increasingly crucial for meeting the global population’s demand for food (Huang et al., 2019). Traditionally, methods for estimating maize yield have typically relied on post-season sampling, which is labor-intensive, time-consuming, and non-predictive (Zhang et al., 2020). Furthermore, manual yield prediction in the field is arduous and often depends on extrapolating historical data (Blackmore, 2000), leading to frequent inaccuracies. In this context, remote sensing technology offers a viable alternative by enabling non-destructive, real-time monitoring of crop phenology (Guo et al., 2018; Feng et al., 2025a). In particular, unmanned aerial vehicles (UAVs) present an efficient and promising solution to overcome the limitations of conventional methods.",
+      "textSha256": "1745649ef6317ae747ea3372eebd8c7a1862ea579a078310783a0753d7d841d8",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:1a3e79397124864ab8e078fcac753f03f248402f5783adbe162e9ec069e759b6",
+      "text": "ntal area at depths of 0–20 cm and 20–40 cm to encompass the primary root zone of the plants. Soil water content was determined using the conventional oven-drying method, calculated from the mass difference before and after drying. Meanwhile, soil nitrate nitrogen concentration was analyzed by spectrophotometry, based on the absorbance characteristics of nitrate nitrogen after reaction with specific reagents.",
+      "textSha256": "1a3e79397124864ab8e078fcac753f03f248402f5783adbe162e9ec069e759b6",
+      "section": "Ground-based data acquisition",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:1c7eeb8dc2c5326fd97383750566095b5f18af52e271dd13a29e7514b4a47f6b",
+      "text": "The development of robust UAV-based maize yield prediction models currently faces three key research gaps. First, the specific effects of and mechanistic response to PS and SL on yield formation remain unclear. Second, a methodological framework for effectively integrating these and other factors into a unified prediction model is needed. Third, the generalizability and accuracy of such models across diverse geographic regions and field conditions require rigorous validation. To address these gaps, this study collected digital, multispectral, and LiDAR imagery alongside measured yield data from six maize fields across three distinct locations during the 2022 and 2023 growing seasons. The specific research objectives were: (1) To quantify the influence of PS and SL on final yield and establish their functional relationships with yield, thereby enhancing the agronomic mechanistic basis for yield prediction; (2) To evaluate and compare the feasibility of multi-factor data fusion combined with machine learning techniques for improving prediction accuracy; (3) To assess the model’s effectiveness and robustness for yield prediction across three critical phenological stages and six indepe",
+      "textSha256": "1c7eeb8dc2c5326fd97383750566095b5f18af52e271dd13a29e7514b4a47f6b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:22144b01c074dd7ff2cd934848ca5513e65ebb16e30c0cce0530229f1d5c769b",
+      "text": "In this study, maize yield prediction models constructed using four different ML algorithms, namely BPNN, PLSR, RF, and SVM, were compared. The accuracy of the constructed models varied significantly among these different algorithms. The models constructed using the PLSR algorithm were the least effective. The PLSR algorithm is characterized by the fact that even when the independent variables have severe multicollinearity, its results in estimating maize biomass and yield are not outstanding. This is probably because it has high data requirements, demanding that the data satisfy a certain linear and normal relationship (Wan et al., 2022).",
+      "textSha256": "22144b01c074dd7ff2cd934848ca5513e65ebb16e30c0cce0530229f1d5c769b",
+      "section": "Application of diverse ML in the construction of maize yield prediction models",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:24355e360d7fbe32518c9af7049ce3be71068a544f822408a3387936d105cf0d",
+      "text": "Based on multispectral imagery acquired from an unmanned aerial vehicle (UAV) during the V6, VT, and R4 stages, VI was extracted for each experimental plot. The correlation coefficients between these VIs and maize yield are summarized in Table 2. Among them, the NGBDI showed no significant correlation with yield at either the VT or R4 stage, with correlation coefficients of –0.099 and –0.097, respectively. In contrast, the correlation coefficients between the other 15 VI and yield during the three phenological stages were significantly correlated. At the V6 stage, the VI that exhibited the strongest correlation with yield was NDVI (r = 0.732). During the VT stage, the index with the strongest correlation with yield was WDRVI (r = 0.696). At the R4 stage, RERVI had the strongest correlation with yield (r = 0.789). Overall, among the three phenological periods, the VI during the R4 stage had the strongest correlation with yield. Although all VI except NGBDI were significantly correlated with yield at all stages, some of these indices had relatively small correlation coefficients with yield. For subsequent modelling, 10 VI with correlation coefficients greater than 0.5 with respect to",
+      "textSha256": "24355e360d7fbe32518c9af7049ce3be71068a544f822408a3387936d105cf0d",
+      "section": "Correlation analysis of the VI and maize yield, and VI-driven OLS maize yield prediction models",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:245d2f4582d08bb80eafa6e25dde02a28a69a53cfe8fbbc4a8af470e31363d2a",
+      "text": "ely measured using a Chisungyo SE geodetic-grade GNSS receiver. Additionally, for radiometric calibration, four reflectance calibration targets with reflectance values of 5%, 20%, 40%, and 70% were deployed in a flat, open area near the fields.",
+      "textSha256": "245d2f4582d08bb80eafa6e25dde02a28a69a53cfe8fbbc4a8af470e31363d2a",
+      "section": "Multidimensional data acquisition by UAV",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:2d708452a27a5227fbd91e3222d7126aac5c74b83d0b02fdb1c2b26aeb0c229c",
+      "text": "For each phenological stage (V6, VT, R4), a dedicated yield prediction model was developed. A single-factor model using VI-ML served as the baseline. Subsequently, two-factor models were constructed by incorporating PS and SL factors respectively (VI+PS-ML, VI+SL-ML), followed by a three-factor combined model (VI+PS+SL-ML). Each factor combination was applied to four machine learning algorithms, resulting in a total of 48 unique models (3 phenological stages × 4 factor combinations × 4 ML algorithms) for systematic comparison. To quantify the robustness, an additional one-out-of-n cross-validation was conducted on all 120 plots based on the RF model, and the results were reported separately for V6, VT, and R4.",
+      "textSha256": "2d708452a27a5227fbd91e3222d7126aac5c74b83d0b02fdb1c2b26aeb0c229c",
+      "section": "Multifactor data fusion strategy",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:300d1354d10908118f6d736b72e39952f9200a3f2dcf271d2eee51795fb0a84c",
+      "text": "Validation results (Figure 10) further confirmed the superiority of the VI+PS+SL fusion strategy, which consistently outperformed models based on fewer input types across all stages. All the different models achieved the best maize yield prediction results (average R2 = 0.83, average RMSE = 956.57 kg/hm2) during the VT stage. It is evident that PLSR was the least effective in this maize yield prediction task and could be considered inadequate (mean R2 = 0.74, mean RMSE = 1040.74 kg/hm2). In contrast, the RF model was fully capable of handling this job and achieved the best results in predicting maize yield (mean R2 = 0.84, RMSE = 1009.06 kg/hm2). Particularly during the VT stage, the highest average R2 and RMSE accuracies of 0.88 and 952.22 kg/hm2 respectively were achieved. In summary, the ML model constructed with VI, PS, and SL as input features can accurately predict maize yield at different experimental sites. Additionally, the predictive ability of the model was further enhanced with an increase in input factors.",
+      "textSha256": "300d1354d10908118f6d736b72e39952f9200a3f2dcf271d2eee51795fb0a84c",
+      "section": "Effect of introducing PS and plant SL factor (SL) on maize yield prediction models",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:367af64d5677d7905777e783d222a292b3ba4ae6f3f765b737ee0cc0d9764644",
+      "text": "Regarding the effect of PS on maize yield per unit area, the overall situation of plant spacing within the unit area should be considered. Previous studies have shown that for spatial uniformity in maize, the most commonly used parameters include the average value of PS (AVG) and standard deviation (SD) (Lauer and Rankin, 2004). However, it has also been suggested that maize is more affected by plant emergence variation than by PS variation, and that variation in plant emergence reduces yield (Liu et al., 2004). We believe this may be due to the possibility that PS variation is compensated by plant-out variation. For example, double PS may exist because two seeds were dropped at the same place during sowing, which produced PS variation while adding a plant that may compensate for the effect of PS variation, but the strength of the compensation cannot be determined. To quantify the effect of PS on maize yield, our calculation of PS incorporated both spacing configuration and plant population density. This study provides both a theoretical basis for precision management in farmers’ field operations and a biological rationale for remote sensing-based yield inversion.",
+      "textSha256": "367af64d5677d7905777e783d222a292b3ba4ae6f3f765b737ee0cc0d9764644",
+      "section": "Impact of plant distribution and topographic characteristics on maize yield",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:38b4380995b173a1bbc45b7c296c3a4058f1f8f2bad5788b482de411cfd02e28",
+      "text": "SL and elevation data were derived from the digital elevation model (DEM) using the Spatial Analyst toolbox in ArcMap. The study areas and experimental points were accurately geolocated by incorporating GPS-recorded coordinates. Shapefile boundaries were created for each test point to extract corresponding elevation and SL values.",
+      "textSha256": "38b4380995b173a1bbc45b7c296c3a4058f1f8f2bad5788b482de411cfd02e28",
+      "section": "PS and SL factor extraction",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:3971203da94af4ea09e28a2801580d531ab23e37e64c91bc053d3455fe4fbcbf",
+      "text": " introduced some randomness. Therefore, this study further used leave-one-out cross-validation to verify the effectiveness of factor fusion and phenological stages (Figure 11). In the future, nested cross-validation, grouped cross-validation, or independent test sets should be used to reduce model selection bias.",
+      "textSha256": "3971203da94af4ea09e28a2801580d531ab23e37e64c91bc053d3455fe4fbcbf",
+      "section": "Advantages and limitations",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:3a1248d825d4ea54e6215dce80e437f140692b90853d90965aab9cfb0b6f640d",
+      "text": "CV is the coefficient of variation of plant spacing within each experimental unit, reflecting the degree of spacing uniformity. A higher CV indicates greater irregularity in plant spacing. PC represents the deviation in plant count, calculated as the absolute difference between the actual number of plants and the expected number under the most frequent plant spacing, divided by the expected number. A higher PC value signifies greater variability in plant population.",
+      "textSha256": "3a1248d825d4ea54e6215dce80e437f140692b90853d90965aab9cfb0b6f640d",
+      "section": "PS and SL factor extraction",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:3c4728d9dfe9ab1b4e03b585d926304a43c7a8b143156424fe41a2eaad06d814",
+      "text": "growth in maize. From 10 days before to 25–30 days after tasseling, the dry matter accumulation and fertilizer uptake of maize are at their fastest and most abundant rates. The growth characteristics during the VT to R1 stage directly reflect the dry matter accumulation in the crop’s yield organs, so the yield estimation model has the highest accuracy during this single reproductive stage between these two stages. At R4, several VIs showed their strongest univariate correlations with yield (Table 2), but the VI-only ML models did not achieve their highest predictive accuracy at this stage. This indicates that univariate correlation does not equal multivariable predictive skill. At R4, senescence, canopy saturation and reduced spectral dynamic range may limit additional predictive information, whereas VT captures the transition to reproductive growth and dry-matter allocation. These results expand the applicability of yield prediction models in different cropping scenarios and can serve as a reference for yield estimation of other crops similar to maize.",
+      "textSha256": "3c4728d9dfe9ab1b4e03b585d926304a43c7a8b143156424fe41a2eaad06d814",
+      "section": "Impact of VI, plant spacing and SL on maize yield prediction",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:433516ef4ed9c9c9bc226681a4dfdf51c621df36259a37b522fc8451f8ecd86a",
+      "text": "ple Algorithm for Yield estimate (SAFY) model, demonstrating the strong potential of combining UAV data with crop models to monitor yields and support farm management. Furthermore, Bai et al. (2023) constructed a high-throughput phenotyping platform based on UAVs that accurately estimated maize leaf age, providing robust technical support for field-based phenological observation. In summary, UAV remote sensing holds substantial promise for inferring physiological and biochemical traits and predicting yield in maize cultivation.",
+      "textSha256": "433516ef4ed9c9c9bc226681a4dfdf51c621df36259a37b522fc8451f8ecd86a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:46e84f5e851353f01c18b56ba5af5cf38dd2fdb35d453b74c17e6f321e93d2a1",
+      "text": "Incorporating both PS and SL alongside VI substantially improves the accuracy of maize yield estimation models. Model performance varied considerably across growth stages, reflecting phenological differences in spectral reflectance and canopy structure. At the V6 stage, maize is in vegetative development, and growth characteristics at this point do not yet adequately capture the accumulation of organic matter in reproductive organs during later stages. Consequently, yield prediction accuracy was relatively low. Nevertheless, the inclusion of PS and SL notably enhanced model performance even at this early stage. Similarly, the VT stage represents the transition from vegetative to reproductive growth; while morphological changes become more pronounced, canopy signals still only partially reflect post-silking biomass allocation, leading to moderate model accuracy. These findings underscore that integrating PS and SL can partially compensate for spectral limitations inherent to specific phenological phases. Nevertheless, introducing PS and SL into the model can effectively enhance the estimation effect. The VT stage is crucial as it represents the shift from vegetative to reproductive ",
+      "textSha256": "46e84f5e851353f01c18b56ba5af5cf38dd2fdb35d453b74c17e6f321e93d2a1",
+      "section": "Impact of VI, plant spacing and SL on maize yield prediction",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:480f5ff53e9574d3ce7f0421a371f5491a22336dfb54f3da7493802eeba97e02",
+      "text": "In order to reflect and quantify the PS within each test point, the PS was proposed. The relationship between PS and the total maize grain weight at the test points is depicted in Figure 6a. The correlation between PS and the total maize grain weight varied among the different study areas. The study area with the strongest correlation was KF1 (r = 0.54), while the study area with the weakest correlation was YZ2 (r = 0.16). Overall, there was a positive correlation between PS and the grain yield at the test points (r = 0.58).",
+      "textSha256": "480f5ff53e9574d3ce7f0421a371f5491a22336dfb54f3da7493802eeba97e02",
+      "section": "Response of PS and SL to maize grain yield",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:5425d1e4be546bd85aa44332c57c6f2b690e4a5310de4911fd474e37789a34e2",
+      "text": "In actual farmland production, factors such as sowing practices, soil conditions, and environmental influences lead to considerable variation in plant spacing. As illustrated in Figure 3a, sowing depths at sites YZ1 and YZ2 were relatively consistent, ranging primarily between 2.5 and 3.5 cm, while those at FQ1 and FQ2 were also similar, mostly concentrated between 5.5 and 7 cm. Figure 3b further reveals a discernible relationship between sowing depth and plant height. Excessively shallow sowing can result in reduced plant height during the seedling stage, impede normal emergence, and contribute to uneven plant distribution. These effects of sowing depth on maize emergence and spatial arrangement are reflected in variations in plant spacing.",
+      "textSha256": "5425d1e4be546bd85aa44332c57c6f2b690e4a5310de4911fd474e37789a34e2",
+      "section": "PS and SL factor extraction",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:54b0f569c572a1e8d4cb0da00306b37cf46c4fb5d676d7007e67cd867a7821ca",
+      "text": " rng(1) in MATLAB R2023a to ensure reproducibility.",
+      "textSha256": "54b0f569c572a1e8d4cb0da00306b37cf46c4fb5d676d7007e67cd867a7821ca",
+      "section": "Machine learning",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:55bda075fc92a2a181ee620f656ef93778ac55cd2b79cbd2afa48183a3fe094e",
+      "text": "The SVM algorithm demonstrated strong performance in yield estimation, and its accuracy improved substantially following the inclusion of plant spacing and SL variables. The SVM algorithm can use the kernel function to linearly separate highly nonlinear data, achieving an optimal balance between model complexity and learning ability (Wan et al., 2022). The BPNN algorithm performs relatively well in constructing the yield estimation model. However, related studies have also indicated that although it has good performance in constructing the biomass and yield estimation model, it has certain drawbacks. The BPNN algorithm employs gradient steepest descent, which can converge to local minima rather than the global optimum. It also exhibits inherent limitations in balancing predictive accuracy with generalization capability, making it particularly susceptible to overfitting (Karystinos and Pados, 2000; Liu et al., 2021; Pokhariyal et al., 2023). Among the three machine learning algorithms considered, RF demonstrates the greatest potential for biomass and yield estimation, whether applied to single-factor or multi-factor fusion modeling. As a nonlinear statistical ensemble method, RF eff",
+      "textSha256": "55bda075fc92a2a181ee620f656ef93778ac55cd2b79cbd2afa48183a3fe094e",
+      "section": "Application of diverse ML in the construction of maize yield prediction models",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:5a9524ff74e78a26d1734335d5cd4904cd0d85a114d5dcd970208e4a826dcef9",
+      "text": " fields and two years were sampled, transferability to independent regions, years, and management systems remains to be further evaluated. Future work should include field-level and year-level external validation before broad spatial generalization is claimed.",
+      "textSha256": "5a9524ff74e78a26d1734335d5cd4904cd0d85a114d5dcd970208e4a826dcef9",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:5b17e6b53a0665c5d76634acf03321496ff6e15a8c0518b1ba0c7ab42ddc0dc0",
+      "text": "To illustrate this spatial heterogeneity, three representative study blocks—KF2-5, YZ1-1, and FQ1-3—from the KF, YZ, and FQ sites, respectively, were selected. Orthorectified UAV images acquired during the V3 and V6 growth stages were aligned with corresponding images of maize cob layouts, as shown in Figure 3c. The red rectangles highlight non-uniform plant spacing, where certain plants were either too closely or too widely spaced. The cob layout image further visually emphasizes how plant spacing and positioning influence cob size (The reconstructed ear-layout photographs were used only for visual validation of spatial distribution and were not used as model predictors.).",
+      "textSha256": "5b17e6b53a0665c5d76634acf03321496ff6e15a8c0518b1ba0c7ab42ddc0dc0",
+      "section": "PS and SL factor extraction",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:5c3287c2ddf9e7c2b7b3bc9d22bd671fc8441241ff796ba74e0887ced31f1c40",
+      "text": "During the LiDAR data processing phase, the original point cloud data acquired from the study area prior to sowing was processed using DJI Terra software, developed by DJI Innovation in Shenzhen, China. The raw data was uniformly converted into the LAS format, establishing a foundation for subsequent point cloud analysis, terrain modeling, and correlation studies with the maize growth environment. The data were then processed in LiDAR360 software, undergoing steps including denoising, filtering, point cloud classification, segmentation, and redundancy removal. Subsequently, the cleaned point cloud data was imported into ENVI LiDAR software, developed by Harris Geospatial Solutions in the United States, to generate digital surface models (DSM), digital elevation models (DEM), and produce true-scale topographic maps of the study area.",
+      "textSha256": "5c3287c2ddf9e7c2b7b3bc9d22bd671fc8441241ff796ba74e0887ced31f1c40",
+      "section": "UAV image preprocessing",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:5c3e49ff406e42f243bc47c8eb9b9a71476b568525f59d064e1959d9c62bbec6",
+      "text": "Table 3 presents the R2 and RMSE performance of the VI-driven ML-based models for yield prediction. Generally, these models exhibited significant differences in yield prediction accuracy during the modelling process. Model accuracy initially improved and then declined as the phenological stage advanced. The best overall predictive performance was achieved at the VT stage, with an average R2 of 0.72 and RMSE of 1153.93 kg/hm2. Among the four machine learning methods evaluated, the random forest (RF)-based yield prediction model consistently outperformed BPNN, PLSR, and SVM, attaining an average R2 of 0.75 and RMSE of 1110.76 kg/hm2 across phenological stages. In contrast, PLSR exhibited the poorest performance among all models. BPNN demonstrated a significant variation in performance during different phenological stages. Compared with the V6 stage, its R2 improved by 9% and its RMSE decreased by 203 kg/hm2 during the VT stage. The performance of SVM ranked in the middle among different models. Among the three phenological stages, the RF model delivered the best yield prediction performance at VT, achieving an R2 of 0.79 and an RMSE of 1105.81 kg/hm2.",
+      "textSha256": "5c3e49ff406e42f243bc47c8eb9b9a71476b568525f59d064e1959d9c62bbec6",
+      "section": "Maize yield prediction model based on VI-driven ML",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:5ce899b79453a4ac5ce4470fc56488b858bf06fb68f3fe74588a1a2fef7452a6",
+      "text": "OLS models were established for the 10 screened VI and yields. The coefficients of determination between the model outputs and the measured results are depicted in Figure 7. Under the V6 stage, the R2 values of the OLS models ranged from 0.37 to 0.54. Among the OLS models evaluated, the NDVI-OLS achieved the highest overall R2 of 0.54. During the VT stage, model R2 values ranged from 0.31 to 0.48, with the WDRVI-OLS performing best (R2 = 0.48). At the R4 stage, R2 values ranged from 0.49 to 0.62, and the RERVI-OLS model yielded the strongest performance, attaining an R2 of 0.62. Overall, among the three phenological stages, the OLS model constructed for the R4 stage had the optimal performance (with a mean R2 of 0.56), while the model constructed for the VT stage was the least effective (with a mean R2 of 0.41).",
+      "textSha256": "5ce899b79453a4ac5ce4470fc56488b858bf06fb68f3fe74588a1a2fef7452a6",
+      "section": "Correlation analysis of the VI and maize yield, and VI-driven OLS maize yield prediction models",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:5f0ac536706717bd3bb2036353593d8db204bc981e79f84656ec9b03e43952de",
+      "text": "From the perspective of agronomic and topographic mechanisms, the relationships between PS and SL and yield were mainly statistical associations rather than strict causal effects. Slope may affect soil moisture, nitrogen, and nutrient redistribution, and PS may affect per-plant competition and population structure, but these factors may also covary with field location, soil texture, variety, sowing date, density, fertilization, irrigation, and meteorological conditions. Therefore, the predictive importance of PS and SL for yield should not be directly interpreted as causal effects. PS comprehensively reflects plant spacing uniformity and plant number deviation; a higher PS means a more reasonable plant spacing and plant number configuration, and is therefore more conducive to increasing yield per unit area. However, the relationship between per-plant yield and PS is not simply linear, and a positive correlation between PS and per-plant yield cannot be simply understood as meaning that increasing plant spacing will necessarily increase yield.",
+      "textSha256": "5f0ac536706717bd3bb2036353593d8db204bc981e79f84656ec9b03e43952de",
+      "section": "Advantages and limitations",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:60b0744ce822bdfd5b13f5d55604fccd6676aa6b9df1677070ec652fcbea873e",
+      "text": "To accurately reconstruct the spatial positions of maize ears within each sampling block, a standardized relocation procedure was implemented: First, a clean 6 m × 5 m black cloth was spread on the ground, and four parallel tape measures, each extended to 5 meters in length, were placed to simulate the four experimental rows. Then, based on their original field coordinates, pre-labeled and sun-dried maize ears were precisely positioned along the tape measures on the black cloth. Finally, a DJI Mavic 2 Pro drone was operated to take vertical photographs from a height of 7 meters above the setup, thereby accurately recording the spatial distribution of all maize ears within each sampling block.",
+      "textSha256": "60b0744ce822bdfd5b13f5d55604fccd6676aa6b9df1677070ec652fcbea873e",
+      "section": "Multidimensional data acquisition by UAV",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:65d1b4450c92f04524187068768f2b39d8066919c84c3a427f41c2fd2e7fbebc",
+      "text": "This study incorporated UAV multispectral VI, PS, and SL into a unified maize yield prediction framework, and systematically compared the predictive performance of single-factor, two-factor, and three-factor fusion strategies at three phenological stages: V6, VT, and R4. Compared with traditional remote sensing yield estimation models that rely solely on VIs, this framework simultaneously considers canopy spectral information, crop spatial distribution, and topographic conditions, which helps alleviate problems such as canopy saturation of a single VI in the middle and late maize stages and the decoupling of spectral information from grain yield. The introduction of PS and SL supplements the spectral model with agronomic and topographic information, enabling the model to capture, beyond canopy growth status, the potential effects of plant spacing uniformity and terrain redistribution processes on yield formation. The RF model generally performed best across different factor combinations and phenological stages, indicating that machine learning has good robustness when handling multi-source, nonlinear, and collinear predictors. The leave-one-out cross-validation results further indi",
+      "textSha256": "65d1b4450c92f04524187068768f2b39d8066919c84c3a427f41c2fd2e7fbebc",
+      "section": "Advantages and limitations",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:6856fbbe28df8aa853f4332d82867357dbe0a43e7740d037c018a5d1075fe9f0",
+      "text": "At the V3, V6, and VT growth stages, plant spacing and positional data were systematically collected by extending a tape measure along each experimental row and recording the location of every maize plant. To enable individual plant identification without interfering with normal growth, a visible marker was attached to the base of each stem, and each plant was numbered to ensure full traceability throughout subsequent observations and yield measurements. The distance between adjacent plants was measured to determine precise plant spacing. For the evaluation of sowing depth and seedling height, representative seedlings were carefully uprooted, and a tape measure was used to determine both above-ground height and sowing depth. During harvest, all ears in each experimental plot were picked according to pre-labeled tags and transported to the laboratory for fresh weight measurement. The ears were then air-dried naturally on an outdoor drying area, after which they were threshed, and the ear weight along with kernel dry weight were recorded for final yield calculation. Furthermore, during three critical maize growth stages (V6, VT, and R4), soil samples were collected from each experime",
+      "textSha256": "6856fbbe28df8aa853f4332d82867357dbe0a43e7740d037c018a5d1075fe9f0",
+      "section": "Ground-based data acquisition",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:6abd52fc29142a4b85b303ae2b115bbc1d32a8b38a495dcddc6b01215504fe1b",
+      "text": "ectively mitigates the risk of overfitting. Additionally, it provides variable importance scores, enabling assessment of each predictor’s contribution and facilitating the removal of redundant variables (Guo et al., 2021a; Feng et al., 2023).",
+      "textSha256": "6abd52fc29142a4b85b303ae2b115bbc1d32a8b38a495dcddc6b01215504fe1b",
+      "section": "Application of diverse ML in the construction of maize yield prediction models",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:6b70a3a26981ccabf3f760ea10b050c252700a0cd7d7be5db790543e9d7a736c",
+      "text": "This study demonstrates that incorporating PS and SL together with VI enables accurate maize yield estimation across phenological stages. Among the yield predictions during various phenological stages, the model combining VI and PS was most effective in predicting the yield during the VT stage, yet there was no significant improvement in yield prediction during the V6 stage. The possible reason is that during the V6 stage, the coverage of maize plants is low. When the canopy structure is insufficiently stable, the spectral information might not effectively represent the crop’s growth. Moreover, the pure vegetation spectrum is less susceptible to interference from plant distribution, so the impact of PS on the model is weak. Compared to the early stage, maize has a large vegetation cover during the middle and late stages of growth and development, with no significant bare soil. However, each maize plant only produces 1–2 cobs. Unlike other crops such as wheat, a stronger vegetation cover in maize does not increase the number of plants to enhance yield. Consequently, introducing PS is an effective way to reduce the influence of saturated vegetation cover and ensure that plant spacing",
+      "textSha256": "6b70a3a26981ccabf3f760ea10b050c252700a0cd7d7be5db790543e9d7a736c",
+      "section": "Impact of VI, plant spacing and SL on maize yield prediction",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:6be652d5e6b0cd85e0c237623e9e5921c44daa4ecb8b0ce49507afbdfd764132",
+      "text": "Correlation analyses among SL grade (SL), soil moisture (SM, 0–20 cm; SM2, 20–40 cm), soil nitrate nitrogen (SNN, 0–20 cm; SNN2, 20–40 cm), and maize grain yield (GY) are shown in Figure 6b. Across the three phenological stages, SNN, SNN2, SM, and SM2 were generally negatively correlated with SL—except at VT, where SNN and SL showed a weak positive correlation (r = 0.18). This suggests that flatter terrain (lower SL) enhances the field’s capacity to retain water and nitrogen. In contrast, all four soil variables exhibited significant positive correlations with GY throughout the same stages, indicating that improved soil moisture and nitrogen conditions were associated with higher maize yield. Meanwhile, SL was strongly negatively correlated with GY (r = –0.75). Collectively, these results identify SL as a key topographic factor influencing soil water and nitrogen distribution, thereby indirectly shaping maize grain yield formation in the study area.",
+      "textSha256": "6be652d5e6b0cd85e0c237623e9e5921c44daa4ecb8b0ce49507afbdfd764132",
+      "section": "Response of PS and SL to maize grain yield",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:6f2f62129ee5db8bc25d78dfbad3380f1f3e3e8a25d7e9b924733aac2aa5b881",
+      "text": "All experimental fields were managed by local farmers using conventional practices, including tillage, irrigation, fertilization, and pest control, closely aligning with actual production conditions. In each of the six fields, five sampling areas were established, each containing four maize rows. Each row was treated as an independent row-level experimental plot, yielding 20 plots per field and 120 plots across the six fields. Each row-level plot was defined as an independent small matrix, and the VI, PS, and SL were extracted independently from this matrix. Specifically, VI was averaged within the corresponding multispectral image extent of the plot; PS was calculated independently from the spacing data of all plants within the row; and SL was extracted independently from the corresponding DEM small matrix of the plot. Each plot therefore had its own independently derived VI, PS, and SL values and served as the basic unit for both yield prediction and yield measurement.",
+      "textSha256": "6f2f62129ee5db8bc25d78dfbad3380f1f3e3e8a25d7e9b924733aac2aa5b881",
+      "section": "Maize experimental area",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "irrigation": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:6fdfa611b51e868a6ee088c08d068287881aba109bc0512c83469e637b52d2e7",
+      "text": "This study integrated the distribution of plant spacing and the grain weight per plant within the study area. Plant spacing less than or equal to 16 cm was designated as “Double”, spacing greater than 38 cm was defined as “Skip”, and spacing ranging from 16–38 cm was classified as “Normal”. Frequently, there are multiple combinations of spacing types between a single maize plant and its two neighboring maize plants. Hence, the plant spacing types were combined as “Normal-Normal”, “Double-Normal”, “Skip-Normal”, “Skip-Double”, “Skip-Skip”, and “Double-Double”, thus forming a total of six different plant spacing combination types as illustrated in Figure 5b. Under different plant spacing combination types, the maize plants in the middle were analyzed for the grain weight per plant to obtain the number of maize plants under this plant spacing combination type, the mean value of the grain weight per plant, and the standard deviation of the individual grain weight as shown in Figure 5c.",
+      "textSha256": "6fdfa611b51e868a6ee088c08d068287881aba109bc0512c83469e637b52d2e7",
+      "section": "Relationship between various plant spacing types and maize grain yield per plant",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:70631ebf41622aee82a0328a36b6a70434bf4456e4fcb8953c09f646879af7c8",
+      "text": "Model performance was evaluated using the coefficient of determination (R2; Equation 2) and root mean square error (RMSE; Equation 3). All modeling analyses were implemented in MATLAB R2023a (The MathWorks Inc., Natick, MA, United States).",
+      "textSha256": "70631ebf41622aee82a0328a36b6a70434bf4456e4fcb8953c09f646879af7c8",
+      "section": "Accuracy evaluation",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:712ad97c8a65a2cc639d267a786294e310ee8ba40bfc0728c0363101c62711da",
+      "text": "Figure 8 illustrates the results of model validation for different phenological stages. There are significant differences in model accuracy among different phenological stages. The VT stage proved to be the optimal growth period for grain yield prediction, where the four machine learning models achieved an average R2 of 0.72 and RMSE of 1159.49 kg/hm2. Among the models, random forest (RF) consistently outperformed the others, yielding an average R2 of 0.72 and RMSE of 1183.62 kg/hm2 across the phenological stages evaluated. It is followed by the BPNN, SVM, and PLSR. Moreover, the best-performing RF model achieves the highest accuracy (R2 = 0.77, RMSE = 1181.18 kg/hm2) during the VT stage. In conclusion, the VI-driven RF-based model can be effective for maize yield prediction after undergoing training and evaluation with the validation set during the VT stage.",
+      "textSha256": "712ad97c8a65a2cc639d267a786294e310ee8ba40bfc0728c0363101c62711da",
+      "section": "Maize yield prediction model based on VI-driven ML",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:717608256d20f9d47d05ecdc7f179999b3f874e6d377b2fbf20a54298fb5cd59",
+      "text": "The multispectral images were initially subjected to geometric and radiometric corrections. These preprocessed images were then imported into Pix4Dmapper software (Pix4D, Lausanne, Switzerland) along with the ground control point coordinates. Through processes including feature matching, image alignment, and dense point cloud reconstruction, a georeferenced multiband orthomosaic was generated. Subsequent radiometric calibration was performed in ArcGIS 10.8 (Esri, Redlands, USA), where digital number (DN) values were extracted from radiometric calibration targets within the orthomosaic. A linear regression model was established based on known reflectance values, enabling the conversion of all image DN values into surface reflectance values in the range of 0–1.",
+      "textSha256": "717608256d20f9d47d05ecdc7f179999b3f874e6d377b2fbf20a54298fb5cd59",
+      "section": "UAV image preprocessing",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:72ae66dc9cf7cedeebf3e54c4091ef779bbbec97347e4b16437c3cfdfd6c4f88",
+      "text": "d prediction models that account for regional differences, planting configurations, topographic conditions, and management practices.",
+      "textSha256": "72ae66dc9cf7cedeebf3e54c4091ef779bbbec97347e4b16437c3cfdfd6c4f88",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:75911f207692f88ae05f81012e4cfb1d74a8026e89896c6c37f793eeba356e94",
+      "text": "As a nonlinear methodology, machine learning (ML) has been extensively applied in remote sensing detection. It offers greater flexibility and superior nonlinear mapping capabilities compared to traditional linear models like ordinary least squares (Kenny et al., 2024; Khan et al., 2024; Feng et al., 2025b). Random Forests have been employed with multi-temporal UAV data to estimate phenolic compounds in slash pine canopies (Song et al., 2024), while Maimaitijiang et al. (2020) integrated machine and deep learning with UAV-acquired multimodal data to predict soybean yield. Bian et al. (2022) utilized multi-spectral VI obtained by drones and machine learning to construct a highly accurate model (with R2 = 0.87) for predicting wheat yield. However, the generalizability of such models is often constrained by variations in crop types, cultivation practices, geographic locations, growing seasons, and sensor specifications across studies. These factors obscure the precise mapping relationship between phenotypic/environmental predictors and final yield, thereby limiting the transferability of models to new regions. Therefore, further research is warranted to develop robust, multifactor yiel",
+      "textSha256": "75911f207692f88ae05f81012e4cfb1d74a8026e89896c6c37f793eeba356e94",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:77c6cf44b3517a51605fd56d62f76a9cf098143d229fb42c9e6d41f526e5ee06",
+      "text": "g uniformity on final yield. Consequently, uneven plant distribution is a key driver of spatial yield variability and a major constraint to maximizing maize production. Despite these insights, no evaluated their performance within multi-factor yield prediction models.",
+      "textSha256": "77c6cf44b3517a51605fd56d62f76a9cf098143d229fb42c9e6d41f526e5ee06",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:7a756c3b9ad092a3741980894dfcf03a5ea6c0ac7cdfa9ad715bb4f230d05cee",
+      "text": "The VI+SL-driven ML models exhibited greater improvement compared to the VI-driven models (Table 3). Among different ML models, RF had the most significant improvement, with the average R2 and RMSE of the validation set being 0.78 and 1034.15 kg/hm2 respectively for different phenological stages. Especially during the VT stage, the accuracy R2 of the model modelling set was as high as 0.81 and the RMSE was 953.48 kg/hm2, while the accuracy R2 and RMSE of the validation set were 0.8 and 1144.17 kg/hm2 respectively (Figure 9b). For the validation set, the average R2 and RMSE of all models during different phenological stages were 0.76 and 1075.37 kg/hm2 respectively (Figure 9b). Compared to the VI-only ML models, incorporating SL alongside VIs improved R2by 4%, 7%, and 7% at the V6, VT, and R4 stages, respectively—gains substantially exceeding those achieved with VI+PS models. The VI+SL-driven SVM model also demonstrated marked improvement, with an average R2increase of 7% across all phenological stages and the largest enhancement observed at R4.",
+      "textSha256": "7a756c3b9ad092a3741980894dfcf03a5ea6c0ac7cdfa9ad715bb4f230d05cee",
+      "section": "Effect of introducing PS and plant SL factor (SL) on maize yield prediction models",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:7e9c571ea26d89cf857ff2b0a4d45f1cfff21da7ec2167301a4bc98ea5288a52",
+      "text": ". Phenological features have also been incorporated to enhance inversion accuracy (Bolton and Friedl, 2013; Li et al., 2022). Collectively, these approaches suggest that multi-factor modeling frameworks offer greater potential for estimating maize yield than those relying solely on VI.",
+      "textSha256": "7e9c571ea26d89cf857ff2b0a4d45f1cfff21da7ec2167301a4bc98ea5288a52",
+      "section": "Impact of VI, plant spacing and SL on maize yield prediction",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:7f5bf976025f5509e364b9be9e5849e939054c6ca5b5fb50c70a60d6df3643c7",
+      "text": "Spatial variability in maize plant distribution and yield was strongly influenced by PS and SL, both of which were significantly associated with yield per unit area. PS showed a significant positive correlation with per-plant grain yield (r = 0.58), whereas SL exhibited a significant negative correlation with area-based yield (r = –0.75). Compared to single- or two-factor fusion models, the integration of VI, PS, and SL substantially improved estimation accuracy, with the random forest (RF) algorithm yielding the best performance. Under the sampled experimental conditions, the optimal prediction was achieved at the VT stage, with validation R2 = 0.88 and RMSE = 952.22 kg/hm2; the corresponding modeling R2 was 0.88 and modeling RMSE was 757.72 kg/hm2. These findings highlight the importance of tailoring agronomic practices to sowing and topographic conditions to support stable yield increases. These findings demonstrate the potential of integrating multi-source predictors within the RF framework to improve maize yield prediction within the studied fields. Because the validation was based on within-field random splitting and leave-one-sample-out cross-validation, and because only six",
+      "textSha256": "7f5bf976025f5509e364b9be9e5849e939054c6ca5b5fb50c70a60d6df3643c7",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:805d12985f52f03bd5221afd85f1072020ca38ef88a1128fb8097f7b6e2f4b31",
+      "text": " yield were further screened: NDVI, EVI, EVI2, NDRE, OSAVI, RVI, WDRVI, RESAVI, RERVI, and RERDVI.",
+      "textSha256": "805d12985f52f03bd5221afd85f1072020ca38ef88a1128fb8097f7b6e2f4b31",
+      "section": "Correlation analysis of the VI and maize yield, and VI-driven OLS maize yield prediction models",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:88a87bb1df8b7f40e022fb1353791b999a94a99217fc3d79f95eaf69da0383e4",
+      "text": "A comprehensive framework for maize yield prediction was developed based on the integration of UAV-derived VI, plant spacing data, SL factors, and field-measured yield data from six sites. This framework, as outlined in Figure 2, encompasses three consecutive phases: data extraction, model construction, and model validation.",
+      "textSha256": "88a87bb1df8b7f40e022fb1353791b999a94a99217fc3d79f95eaf69da0383e4",
+      "section": "Methods",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:8d5bdde9c27a03a6f4b0d8e37b65db539b1991e92a86737b9620e358a688e1e6",
+      "text": "In recent years, VI have been widely adopted as an effective tool for monitoring crop physiological and biochemical status. While VIs can reasonably capture canopy information, they are prone to saturation under conditions of high plant density or dense vegetation cover (Maimaitijiang et al., 2017). Moreover, maize differs structurally from crops such as wheat and rice; individual maize plants typically produce only one or two ears, which contribute minimally to the overall canopy spectrum (Li et al., 2021; Jiang et al., 2024). The species’ broad leaves, large plant architecture, and high fractional vegetation cover during mid-to-late growth stages further limit the ability of canopy spectral information to accurately reflect grain yield, often introducing substantial bias. This is consistent with our findings, in which VI-driven machine learning models achieved only moderate predictive performance (mean R2 = 0.72; mean RMSE = 1153.93 kg/hm2). To improve biomass and yield estimation in maize, previous studies have supplemented spectral data with structural information—most notably plant height—by integrating VIs with crop surface models (CSM) (Geipel et al., 2014; Han et al., 2019)",
+      "textSha256": "8d5bdde9c27a03a6f4b0d8e37b65db539b1991e92a86737b9620e358a688e1e6",
+      "section": "Impact of VI, plant spacing and SL on maize yield prediction",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:8edd1f2feed92d400f4010a76b2a26d0a60e5523bdbd56d03e2d47d038a79326",
+      "text": ", and prediction uncertainty quantification should be carried out, so as to provide more reliable support for precision agriculture decision-making.",
+      "textSha256": "8edd1f2feed92d400f4010a76b2a26d0a60e5523bdbd56d03e2d47d038a79326",
+      "section": "Advantages and limitations",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:99804dffe6c6d5f9799b060cd5e91f50bb5a21a99bd2da89a15609aa4b9358d1",
+      "text": "Based on the pre-processed orthomosaic, sixteen VI were computed using the Raster Calculator tool in ArcMap (Esri Inc., Redlands, USA). These indices have been widely recognized as reliable indicators for monitoring crop growth and development in previous agricultural studies (Table 1). To distinguish vegetation from soil background, a VI threshold method was applied to identify vegetated areas, which was then used to mask non-vegetated pixels in the original raster. Finally, the average VI values within each experimental plot were extracted using pre-defined plot shapefiles.",
+      "textSha256": "99804dffe6c6d5f9799b060cd5e91f50bb5a21a99bd2da89a15609aa4b9358d1",
+      "section": "Vegetation index (VI) extraction",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:9ba3bb061765f9a73c4cbd9c62d7092e1aeaedc61c4836e9449bd29a484a6016",
+      "text": "ng feature interpretation (Liang et al., 2015). Support Vector Regression (SVR) seeks to identify a regression hyperplane in a high-dimensional feature space that minimizes the total deviation of all sample points from that plane (Mountrakis et al., 2011). Its flexibility is enhanced through kernel functions—commonly linear, radial basis function (RBF), and polynomial—which enable effective modeling of complex nonlinear relationships. Model hyperparameters were optimized by grid search using only the training data. Predictor variables were z-score standardized before BPNN, SVM, and PLSR; RF was trained on the original variables because it is scale-invariant. The main configurations were as follows: BPNN used one hidden layer with 10 neurons, tansig hidden activation, purelin output activation, maximum 1000 epochs, learning rate 0.01, and goal 1×10-6. PLSR used 1–15 latent components, and the optimal number was determined by grid search. RF used 500 trees, minimum leaf size 5, bootstrap sampling, and random predictor subset selection at each split. SVM used an RBF kernel; C and gamma were optimized by grid search over 2-5–25, and epsilon was set to 0.1. Random seeds were fixed using",
+      "textSha256": "9ba3bb061765f9a73c4cbd9c62d7092e1aeaedc61c4836e9449bd29a484a6016",
+      "section": "Machine learning",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:a62e38c034e1aef4b70d8529966767dd7d60799329d7bd4789c6048476e643d2",
+      "text": "In each study area, plant spacing exhibited a wide distribution, and there were significant variations in the grain yield per plant at different spacings. As depicted in Figure 5a, the plant spacing in most study areas was approximately within the range of 0–70 cm. In study area YZ2, the plant spacing had the widest distribution, ranging from 0–100 cm. The plant spacing in each study area was mainly within a moderate range, and both small and large plant spacings accounted for a small proportion. When the spacing was less than 16 cm, most of the grain weights of single plants were lower than the mean value of the study area. When the spacing was between 16–38 cm, the grain weights of single plants were distributed both above and below the mean value of the study area, and the number of those above the mean value was greater than that below. When the spacing was greater than 38 cm, the grain weights of the majority of single plants were larger than the mean value of the study area.",
+      "textSha256": "a62e38c034e1aef4b70d8529966767dd7d60799329d7bd4789c6048476e643d2",
+      "section": "Relationship between various plant spacing types and maize grain yield per plant",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:a75bd1781d5775f34eeb8c6a0c5b2910bd1e80df1087a710f01684f7ccc5dd53",
+      "text": "To investigate the influence of SL on maize yield, topographic data were acquired from each study area using airborne LiDAR and subsequently used to derive SL metrics for analysis. On the one hand, SL affects plant growth vigor and canopy structure changes to some extent, thereby influencing maize yield (Liu et al., 2018). On the other hand, SL also impacts surface runoff and the distribution of water and nitrogen. The larger the SL category, the more uneven the distribution of water and nitrogen, and the greater the impact on plant growth. Overall, the SL factor, as an external factor in crop growth, was associated directly or indirectly with the growth and development of maize, and further with yield formation. However, because slope may covary with field location, soil texture, management, and other environmental factors, these relationships should not be interpreted as direct causal effects.",
+      "textSha256": "a75bd1781d5775f34eeb8c6a0c5b2910bd1e80df1087a710f01684f7ccc5dd53",
+      "section": "Impact of plant distribution and topographic characteristics on maize yield",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:ac338cc03f2572b3d477b1840027099eaf40ad3283618178e160cc8782b971b3",
+      "text": "As shown in Figure 10, integrating VI, PS, and SL simultaneously into the ML models further enhanced yield prediction accuracy. The performance ranking across phenological stages remained consistent with the VI+PS and VI+SL configurations (VT > R4 > V6). Among all models, the VI+PS+SL-driven RF model achieved the highest accuracy, with an average modelling R2 of 0.84 and RMSE of 885.07 kg/hm2 across stages, peaking at VT (R2 = 0.88, RMSE = 757.72 kg/hm2).",
+      "textSha256": "ac338cc03f2572b3d477b1840027099eaf40ad3283618178e160cc8782b971b3",
+      "section": "Effect of introducing PS and plant SL factor (SL) on maize yield prediction models",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:ac6e4a4bc120f9db80f138b0762e215b611c6a901de7fb8c18613e6de61e171f",
+      "text": "The SLs of each test point were extracted and the average SLs of the six study areas (KF1, KF2, YZ1, YZ2, FQ1, FQ2) were counted as shown in Figures 4a, b. The range of the SLs of the test points in KF1 was 7.9-12.8°, with an average SL of 9.39°; the range of the SLs of the test points in KF2 was 1.7-4.6°, with an average SL of 3.20°. The range of the SLs of the test points in YZ1 was 4.8-13.7°, with an average SL of 9.86°. The range of the SLs of the test points in YZ2 was 5.1-14.0°, with an average SL of 9.35°. The SLs of the test sites in FQ1 ranged from 4.8° to 10.7° with an average SL of 6.33°. The SLs of the test sites in FQ2 ranged from 5.0° to 8.2° with an average SL of 6.28°. Grading was based on the magnitude of the SLs: 0-4° was graded 1, 4-8° was graded 2, and 8-12° was graded 3.",
+      "textSha256": "ac6e4a4bc120f9db80f138b0762e215b611c6a901de7fb8c18613e6de61e171f",
+      "section": "Classification of SL grades and disparities in soil nutrients among various research areas",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:afb47584176515fac03ac6c2b0bbd088ef56091caf98707c36a3dee2836a0326",
+      "text": "Table 3 summarizes the performance of machine learning (ML) models for maize yield prediction using VI combined with SL and PS information. With the inclusion of PS, model performance across phenological stages followed the order VT > R4 > V6. Among the ML algorithms evaluated, random forest (RF) consistently outperformed BPNN, SVM, and PLSR. The VI+PS-driven RF model achieved an average R2of 0.78 and RMSE of 1050.53 kg/hm2 across the three stages, with the highest accuracy at VT (R2 = 0.82, RMSE = 1013.16 kg/hm2). Compared to VI-only models, the addition of PS improved prediction accuracy at all stages, increasing R2by 7%, 4%, and 2% at R4, VT, and V6, respectively. Validation results confirmed the advantage of VI+PS models over their VI-only counterparts (Figure 9a). During the VT stage, the four VI+PS-based ML models yielded a mean R2of 0.77 and RMSE of 1047.15 kg/hm2. The relative performance trends among ML algorithms in the validation set were consistent with those observed in the calibration set. The VI+PS-driven RF model delivered an average R2of 0.78 and RMSE of 1171.35 kg/hm2, achieving its best yield prediction at VT (R2 = 0.83, RMSE = 1135.82 kg/hm2).",
+      "textSha256": "afb47584176515fac03ac6c2b0bbd088ef56091caf98707c36a3dee2836a0326",
+      "section": "Effect of introducing PS and plant SL factor (SL) on maize yield prediction models",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:b91e8b8d7e2743c5b08abeb61ff98648b3d0034808eeed17906250cc6e370725",
+      "text": "Compared to the VI+PS models, the inclusion of both PS and SL increased average R2 by 8–10% across phenological stages; relative to VI+SL models, the improvement ranged from 7% to 8%. Gains over VI-only models were even more pronounced. At V6, average R2 rose by 12% and RMSE dropped by 167 kg/hm2. At VT, R2 improved by 13% and RMSE by 220 kg/hm2. At R4, R2 increased by 16% and RMSE by 187 kg/hm2.",
+      "textSha256": "b91e8b8d7e2743c5b08abeb61ff98648b3d0034808eeed17906250cc6e370725",
+      "section": "Effect of introducing PS and plant SL factor (SL) on maize yield prediction models",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:c1f13772429e9665d30b8604dfbc73daeaf32b02eccea809957973a390b465c9",
+      "text": "ML is evolving at a rapid pace and has achieved tremendous progress in both the horizontal expansion and vertical depth of theory. It has been widely applied in various fields (Yuan et al., 2020; Ma et al., 2024; Luu et al., 2025; Feng et al., 2026b). There is great enthusiasm for applying ML to agricultural research and production. This can maximize yields with minimal input costs and enable to make reliable predictions regarding crop yield, crop diseases, etc (Feng et al., 2017; Zhang et al., 2021; Ma et al., 2021; Tian et al., 2021). It is well established that the nonlinear relationships captured by machine learning models between predictor variables and target responses confer significant advantages in crop yield prediction.",
+      "textSha256": "c1f13772429e9665d30b8604dfbc73daeaf32b02eccea809957973a390b465c9",
+      "section": "Application of diverse ML in the construction of maize yield prediction models",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:c220a0320dc8c45736dacbb8afbc7c3417ffe703397b9860128610b8c7594e05",
+      "text": "This study was conducted in three representative maize-growing regions of Henan Province, namely Qixian (Kaifeng City), Fengqiu County (Xinxiang City), and Wuliang Town (Yuzhou City) (Figure 1). These sites encompass plain, near-river plain, and mountainous transition zones, reflecting the primary cultivation environments within the province.",
+      "textSha256": "c220a0320dc8c45736dacbb8afbc7c3417ffe703397b9860128610b8c7594e05",
+      "section": "Maize experimental area",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:c3f0de174b06f3311df4423de0ddc11c855df6c35d9225794e63f5577de106a4",
+      "text": " affects yield for models based solely on VI. Therefore, during the middle and late stages of maize growth, the model constructed after introducing PS has a better enhancement effect. Additionally, the VI+PS model has a better yield prediction effect in different phenological stages, suggesting that SL has an impact on maize yield throughout the entire phenological stage of maize.",
+      "textSha256": "c3f0de174b06f3311df4423de0ddc11c855df6c35d9225794e63f5577de106a4",
+      "section": "Impact of VI, plant spacing and SL on maize yield prediction",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:cd2c724d9c3f421dc5cf16b7be92d7c62e58d1f90fbe811d911e1f5188ba8782",
+      "text": "Both Qixian and Fengqiu County are located on the Yellow River alluvial plain, characterized by a warm-temperate continental monsoon climate. The terrain is flat with soil conditions suitable for maize growth, though Fengqiu receives slightly higher annual precipitation. In contrast, Wuliang Town represents a mountainous transition zone with significant topographic variation. While it shares the same climate classification, precipitation is more concentrated during the flood season, and diurnal temperature variation is more pronounced.",
+      "textSha256": "cd2c724d9c3f421dc5cf16b7be92d7c62e58d1f90fbe811d911e1f5188ba8782",
+      "section": "Maize experimental area",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:d03e21ed158a2df627648cd05fa7bff0ee649ff5f2d0cdb2ca92f33fd298c3f9",
+      "text": "Unmanned aerial vehicle (UAV) imagery was acquired during three key maize growth stages (V6, VT, and R4) in both the 2022 and 2023 growing seasons. In 2022, image collection in Qixian County took place on 3–6 July (V6), 28–30 July (VT), and 21–23 August (R4); in Fengqiu County on 7–9 July (V6), 1–3 August (VT), and 18–20 August (R4); and in Wuliang Town on 10–13 July (V6), 5–7 August (VT), and 25–28 August (R4). The 2023 campaign was conducted in Qixian County on 1–3 July (V6), 19–21 July (VT), and 18–21 August (R4); in Fengqiu County on 4–6 July (V6), 25–27 July (VT), and 22–24 August (R4); and in Wuliang Town on 8–12 July (V6), 3–6 August (VT), and 28–30 August (R4).",
+      "textSha256": "d03e21ed158a2df627648cd05fa7bff0ee649ff5f2d0cdb2ca92f33fd298c3f9",
+      "section": "Multidimensional data acquisition by UAV",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:d32f202428e8fd076badae0cb44515e8f9c67f7a7e51ebba8ffb54942ef99d35",
+      "text": "is too small, a single plant may have either one large kernel or two small kernels. As the PS increases, the single-plant maize grain yield gradually increases. Nevertheless, when the distance between a maize plant and the previous one is too large, the single-grain yield does not increase with the increase in PS. Instead, it results in a waste of space, causing a decrease in the overall yield of maize within a limited area.",
+      "textSha256": "d32f202428e8fd076badae0cb44515e8f9c67f7a7e51ebba8ffb54942ef99d35",
+      "section": "Impact of plant distribution and topographic characteristics on maize yield",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:daecca614c36a7d2a0749957a537f4d4dd9c0f62e8d293d0b05f771fec583c75",
+      "text": "At the methodological level, this study still has several areas for improvement. VI screening was based on correlation analysis of the full dataset. To assess the potential influence of information leakage, we repeated the feature selection using only the training data for the main RF models at the VT stage, namely the VI-only and VI+PS+SL configurations. For each of the 10 random 7:3 splits, VI was re-selected solely from the 70% training set, and the selected VIs were then used to train the RF model and evaluate the held-out 30% validation set. As shown in Tables 3 and 4, the selected VI subsets were largely consistent with those obtained using the full dataset, and the validation performance was comparable. More importantly, the main conclusions based on leave-one-out cross-validation, namely that the VT stage was optimal and that VI+PS+SL provided valuable auxiliary predictors, remained unchanged (Figure 11). These results indicate that the main conclusions are robust to the feature-selection strategy. In addition, the 48 “phenological stage–factor combination–machine learning algorithm” combinations were preliminarily evaluated using a random 30% validation set, which may have",
+      "textSha256": "daecca614c36a7d2a0749957a537f4d4dd9c0f62e8d293d0b05f771fec583c75",
+      "section": "Advantages and limitations",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:de57b631653f17ef4ad7e993949f665fa75ffd3b2fc4ebf9925221e898ae95b1",
+      "text": "To identify model input features and enhance interpretability, this study systematically evaluated the statistical relationships between various VI and maize yield through correlation analysis. By calculating correlation coefficients and setting an absolute value threshold greater than 0.5, ten VI significantly correlated with yield were identified from the original feature set, thereby achieving effective dimensionality reduction of high-dimensional features and extraction of key variables. Based on this, an ordinary least squares regression model was established using a single vegetation index as the independent variable and maize yield as the dependent variable, serving as a baseline model (Li et al., 2022). The correlation-based screening of VIs was performed on the full 120-plot dataset prior to the 70/30 split.",
+      "textSha256": "de57b631653f17ef4ad7e993949f665fa75ffd3b2fc4ebf9925221e898ae95b1",
+      "section": "Feature selection and ordinary least squares",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:e1f0735daaad3372604bef3cf01164b2ddc225cc041200addf5f5e932573a265",
+      "text": "To develop the maize yield prediction model, the dataset was split prior to model training. During the 2022 and 2023 growing seasons, each experimental plot comprised 20 sampling locations. Of these, 14 locations (70%) were randomly selected for model training, and the remaining six (30%) were used for validation. This yielded a training set of 84 samples (6 plots × 14) and a validation set of 36 samples (6 plots × 6).",
+      "textSha256": "e1f0735daaad3372604bef3cf01164b2ddc225cc041200addf5f5e932573a265",
+      "section": "Multifactor data fusion strategy",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:e1f166d672112d36c73d3d7bdb408bfda343d135f815546a5d52f948c4f1db74",
+      "text": "Figures 4c, d illustrates the variation in soil water content across the six study areas during key phenological stages. Differences in moisture levels between the 0–20 cm and 20–40 cm soil layers were negligible. Across all sites, soil water content peaked at the VT stage, followed by V6 and R4. Among the areas, FQ1 and FQ2 exhibited the highest moisture levels, with average values of 21.27% and 21.75% in the topsoil, and 21.54% and 21.40% in the subsoil, respectively. KF2 ranked next, recording 17.51% in the 0–20 cm layer and 16.85% in the 20–40 cm layer. In contrast, the lowest values were observed in KF1, YZ1, and YZ2, where soil water content ranged from 13.49% to 13.87% in the surface layer and 12.93% to 13.86% in the deeper layer.",
+      "textSha256": "e1f166d672112d36c73d3d7bdb408bfda343d135f815546a5d52f948c4f1db74",
+      "section": "Classification of SL grades and disparities in soil nutrients among various research areas",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:eb4beeafa5032a2d5121dfd884fe19048d473a6045e7b50794ce0eb6cf9002bf",
+      "text": "Prior to sowing, point cloud data of the study area was acquired using a DJI Matrice M300 RTK drone (DJI Innovations, Shenzhen, China) equipped with a Zenith L1 high-resolution LiDAR system. The flight was conducted at an altitude of 70 meters above ground level, with both forward and side overlap rates set to 70%. The LiDAR sensor was configured to operate in single-echo mode.",
+      "textSha256": "eb4beeafa5032a2d5121dfd884fe19048d473a6045e7b50794ce0eb6cf9002bf",
+      "section": "Multidimensional data acquisition by UAV",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:f0e66616356624ae40b2ae6de15512cc05be14d653775988e98f52bfc8e35408",
+      "text": "where i represents the data of the i-th sample point, yi is the measured maize yield data of the i- th sample point; xi is the predicted maize yield of the i- th sample point output by the model, y¯ is the measured mean of the model.",
+      "textSha256": "f0e66616356624ae40b2ae6de15512cc05be14d653775988e98f52bfc8e35408",
+      "section": "Accuracy evaluation",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:f1460bfa673ba3b56267f9b2b3628073b829d7925b78dedce4769959987f2bd1",
+      "text": "To quantitatively characterize plant spacing uniformity, a PS was proposed and calculated using Equation 1 as follows:",
+      "textSha256": "f1460bfa673ba3b56267f9b2b3628073b829d7925b78dedce4769959987f2bd1",
+      "section": "PS and SL factor extraction",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:f47f472905dbdc2c3bdcac0a19d018ddc778f531508113564280fa429dea5c9c",
+      "text": "Food security faces a major challenge due to spatial variability in crop yields, which is strongly influenced by topographic factors and plant spatial distribution. Topographic attributes—such as elevation, SL, aspect, curvature, flow length, and uphill contributing area—are closely associated with crop productivity. Among these, elevation and SL exhibit a particularly high correlation with maize yield (Marques da Silva and Silva, 2008). For instance, a study conducted in the northwestern Himalayan region of India demonstrated that crop yield can be influenced by altitude and aspect (Ghosh et al., 2014). This indicates the significance of land leveling and the application of organic fertilizers as fundamental measures for enhancing crop yield and quality. Furthermore, implementing tailored soil and water conservation practices—such as fertilization and ground reinforcement—according to SL gradients is essential for improving yield. In parallel, PS plays a critical role in yield formation. Field studies have reported maize yield losses ranging from 313.83 to 627.66 kg/hm2 in plots with uneven spacing (Lauer and Rankin, 2004). These results highlight the considerable impact of spacin",
+      "textSha256": "f47f472905dbdc2c3bdcac0a19d018ddc778f531508113564280fa429dea5c9c",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:f551000445c2e2bc4fae7ee72c81fd1684f7501badcff294edc9930d1a7810c1",
+      "text": "Soil nitrate-nitrogen content is presented in Figures 4e, f. Unlike water content, nitrate-nitrogen concentrations showed a pronounced stratification between the two soil depths; the 0–20 cm layer contained roughly twice the amount found at 20–40 cm. Nitrate-nitrogen levels were consistently highest during the V6 stage across all sites, with VT and R4 following in sequence. Spatially, KF2 recorded the highest nitrate-nitrogen concentrations—28.59 mg/kg in the topsoil and 22.07 mg/kg in the subsoil. This was followed by FQ1, FQ2, and KF1, which had surface values of 16.49, 17.52, and 14.69 mg/kg, and subsurface values of 9.31, 8.84, and 7.93 mg/kg, respectively. The lowest concentrations were found in YZ1 and YZ2, with nitrate-nitrogen levels of 10.18–11.44 mg/kg in the 0–20 cm layer and 5.43–6.80 mg/kg at 20–40 cm. Overall, a consistent inverse relationship was observed: the steeper the SL grade, the lower the soil water and nitrate-nitrogen content in the study area.",
+      "textSha256": "f551000445c2e2bc4fae7ee72c81fd1684f7501badcff294edc9930d1a7810c1",
+      "section": "Classification of SL grades and disparities in soil nutrients among various research areas",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:f91b397a5c5ef010ac6e5e308194808c626564d57303c1f42eadfd9f33f29ecf",
+      "text": "To enable the prediction of maize yield by integrating VI, SL, and PS, this study employed four non-parametric machine learning algorithms. Among them, the backpropagation neural network (BPNN) is one of the most widely used methods, operating through the forward propagation of input signals and the backward propagation of prediction errors. During training, the connection weights and neuron thresholds are iteratively adjusted based on error feedback. PLSR is a computationally efficient modeling technique particularly suited for constructing crop trait prediction models from multidimensional data (Guo et al., 2021b). This allows the simultaneous integration of VI, SL factors, and plant spacing factors into the modeling framework. Random Forest Regression (RFR) is an ensemble learning method based on decision trees (Breiman, 2001). It improves predictive accuracy and robustness by averaging predictions across numerous de-correlated trees. Each tree is trained on a bootstrap sample of the original data using a randomly selected subset of features. The final output is the mean prediction of all individual trees. RFR also provides an intrinsic measure of variable importance, facilitati",
+      "textSha256": "f91b397a5c5ef010ac6e5e308194808c626564d57303c1f42eadfd9f33f29ecf",
+      "section": "Machine learning",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1995508:ff190721219975bfb64a560b002259fcb088f9425ab1b05f48312e747f97a92c",
+      "text": "Overall, this study demonstrated that under the sampling experimental conditions, multi-source fusion of VI, PS, and SL can improve maize yield prediction accuracy, the RF model performed best at the VT stage, and PS and SL are valuable auxiliary predictors. However, limited by the number of fields, number of years, validation strategy, feature selection method, and confounding environmental and management factors, the current results are not yet sufficient to support broad spatial generalization conclusions. Manual measurement of every plant is labor-intensive and not directly scalable; field-scale implementation would require UAV-RGB-based plant detection or other high-throughput spacing extraction. Future research should conduct independent validation across multiple locations, multiple years, and multiple varieties, and adopt site hold-out, year hold-out, or spatial block cross-validation to evaluate the transferability of models to independent fields and independent years (Huu et al., 2024). In the future, hybrid models combining mechanistic models and machine learning should also be developed, temporal monitoring of PS and analysis of emergence dynamics should be strengthened",
+      "textSha256": "ff190721219975bfb64a560b002259fcb088f9425ab1b05f48312e747f97a92c",
+      "section": "Advantages and limitations",
+      "source": {
+        "pmcid": "PMC13848424",
+        "doi": "10.3389/fpls.2026.1995508",
+        "url": "https://doi.org/10.3389/fpls.2026.1995508",
+        "title": "Combining vegetation index, slope and plant spacing factors with machine learning for improved accuracy of UAV-based maize yield prediction",
+        "authors": [
+          "Xiao Li",
+          "Zheqing Yang",
+          "Yihan Li",
+          "Yang Liu",
+          "Jianzhao Duan",
+          "Haiyan Zhang",
+          "Ziheng Feng",
+          "Wei Feng"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "dd8daec46198663f3359311ba5774aea1ebde21e7f40ab2c69b78d7007e814ce",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848424&retmode=xml",
+        "retrievalSha256": "edcd953fd9cc40631426130430fa70f427b778b3eae78c6cd2e42c88925e9c1d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

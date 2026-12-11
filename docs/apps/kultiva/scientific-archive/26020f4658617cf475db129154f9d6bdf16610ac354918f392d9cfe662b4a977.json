@@ -1,0 +1,1640 @@
+{
+  "source": {
+    "pmcid": "PMC13834758",
+    "doi": "10.3389/fimmu.2026.1968577",
+    "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+    "authors": [
+      "Xinyue Du",
+      "Kexin Xiong",
+      "Huijuan Ren",
+      "Huaichi Wang",
+      "Jie Mei",
+      "Wenjie Guo",
+      "Qingchao Wang"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+    "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+    "reportSha256": "51ab7008166c3f65467676b8f88532afa5a8055defa864b79cfc9035433eca6d",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fimmu.2026.1968577:102b129d9dd32719ffd20000df3ee30d5d83e879bfbffc7b7d56a6c092b215a7",
+      "text": "GO enrichment analysis of the DEGs was conducted using the software Goatools. As shown in Figure 4b, the up-regulated genes were significantly enriched in 20 GO terms (Padj < 2.50×10-8). These terms were mainly involved in the ribosome and translation processes, including “structural constituent of ribosome” in molecular function, “ribosome” and “ribosomal subunit” in cellular component, and “translation”, “peptide biosynthetic process”, and “amide biosynthetic process” in biological process. In addition, terms related to cell cycle progression, such as “cell cycle process” and “cell division”, as well as broader terms like “biosynthetic process” and “cellular biosynthetic process”, were also significantly enriched. On the contrary, the GO terms significantly enriched for down-regulated genes were almost exclusively related to immune and inflammatory responses. The enriched terms included “immune system process”, “immune response”, “defense response”, “inflammatory response”, “chemokine activity”, “chemokine receptor binding”, “G protein-coupled receptor binding”, “Toll-like receptor signaling pathway”, “pattern recognition receptor signaling pathway”, “innate immune response-activ",
+      "textSha256": "102b129d9dd32719ffd20000df3ee30d5d83e879bfbffc7b7d56a6c092b215a7",
+      "section": "Transcriptomic analysis of head kidney in yellow catfish after E2 treatment",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:122c1078334071ba39d52d18e795ebe732d8633c8078ba054da90b2341107f39",
+      "text": "Further western blotting analysis was performed to compare the ERα expression level in both control and E2 treatment groups, using the prepared polyclonal antibody against yellow catfish ERα in this study. Results showed that 17β-estradiol treatment increased the expression of ERα protein in the head kidney of yellow catfish (*P < 0.05, Figure 3h), indicating that estrogen treatment upregulates ERα protein expression.",
+      "textSha256": "122c1078334071ba39d52d18e795ebe732d8633c8078ba054da90b2341107f39",
+      "section": "Preparation of polyclonal antibody against PfERα and its expression after E2 treatment",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:14509d23374e4954c9ce8af1d346331d25ff0a93b042acc57c3548d8227f0e96",
+      "text": "The above transcriptomic study with both GO and KEGG enrichment analysis showed that the down-regulated genes after E2 treatment were highly concentrated in pathways related to immune defense and inflammation. Further RT-qPCR was conducted to confirm the expression levels of genes involved in both innate and adaptive immune responses of yellow catfish after E2 treatment. Results showed that the expression of both innate immunity genes such as the innate immune genes il-8, myd88, and nod1, and the adaptive immune genes igm, igd, and tcrα was significantly downregulated (all *P < 0.05, Figure 5), confirming the immunosuppression after E2 treatment.",
+      "textSha256": "14509d23374e4954c9ce8af1d346331d25ff0a93b042acc57c3548d8227f0e96",
+      "section": "The immune responses in the head kidney of yellow catfish after E2 treatment",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:17726fba9c1f2ed4dade11a0ffffdfb66e112501bac4737030201789e152df60",
+      "text": "The fish rearing experiment and associated procedures were approved by the Animal Experiment Committee of Huazhong Agricultural University (Approval No. HZAUFI-2017-001). This approval was granted for our long-term research program on yellow catfish, and the ongoing ethical oversight and approval were maintained for all subsequent experiments, including the current study.",
+      "textSha256": "17726fba9c1f2ed4dade11a0ffffdfb66e112501bac4737030201789e152df60",
+      "section": "Ethics statement",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:231292fbaa03e820546eb721e2cc46fe1b9a339386255c43d06e7bb4ebc30194",
+      "text": "ria (e.g., Edwardsiella, Aeromonas, Plesiomonas) are known to induce ascites (20), the specific causative agent under E2 treatment remains unknown. Since water quality was similar across our groups, we propose that E2 binds to its receptor, inhibiting immune responses. According to the “triple ring” theory (pathogen, host, environment) (14), this host immunosuppression allows specific opportunistic pathogens to evade immunity and induce ascites, while factors like poor water quality or nutritional imbalances could further increase susceptibility (32).",
+      "textSha256": "231292fbaa03e820546eb721e2cc46fe1b9a339386255c43d06e7bb4ebc30194",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:2445930e0793235ed610e54da36321064411769fdfcb6142963a5d74d672535c",
+      "text": "In fact, besides estrogen treatment, ascites in yellow catfish has also been reported in fish farms across southern China and can often lead to mass mortality (11, 12). Although multiple factors are suspected to contribute to the prevalence, the mechanism of ascites is largely attributed to water retention resulting from renal dysfunction (13). Based on the triple ring theory, the outbreak of fish diseases is jointly determined by the pathogen, host and environmental factors (14). Water quality has also been linked to ascites outbreaks and ascites in yellow catfish normally develops under multiple conditions such as poor water conditions, unbalanced nutritive feed and improper management (15). Regarding the pathogenic microorganisms, previous studies indicate that these symptoms are associated with bacterial infections caused by microorganisms of the genera Aeromonas (11, 16), Edwardsiella (17), Plesiomonas (18), and others such as Streptococcus, Vibrio, and Bacillus (19). The fulfillment of Koch’s postulates through artificial infection has allowed researchers to confirm several bacterial pathogens as causative agents of ascites syndrome (20). However, the causative bacterium for ",
+      "textSha256": "2445930e0793235ed610e54da36321064411769fdfcb6142963a5d74d672535c",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:2f7981e32faa13810a202c1044cddac44734ab9c9247535dbfbf230f1e27e7f1",
+      "text": "As mentioned above, the formerly reported pathogens for ascites in yellow catfish are mainly opportunistic, and estrogen treatment is significantly correlated with immune responses (28). Thus it is proposed that the treatment of estrogen may serve as a ligand that is sensed by its receptor which may further inhibit the immune responses of yellow catfish, thus some specific opportunistic pathogens may achieve immune evasion and invade the yellow catfish to induce the ascites. Here, in this study, the pathogenic yellow catfish with ascites were dissected to isolate the pathogen, which was then validated by Koch’s postulates through artificial infection. Meanwhile, a specific antibody against yellow catfish ERα was prepared and used western blotting to identify, along with the transcriptomic sequencing to illustrate the regulatory role in fish immunity. All these combined studies will facilitate revealing the pathogenesis of ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment aimed at generating XY females during selective breeding.",
+      "textSha256": "2f7981e32faa13810a202c1044cddac44734ab9c9247535dbfbf230f1e27e7f1",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:2fe2a900ce64c98c1ee988a6014484b46a67fb16c64d8aae2c0d22e07c22186b",
+      "text": "Further histological analysis indicated that the structures of multiple tissues were significantly affected. The spleen of yellow catfish in the control group had a uniform texture and a clear histological structure, consisting of lymphocytes, granulocytes, macrophages, reticular cells, plasma cells, and various blood cells (Figure 1b). In contrast, the spleen tissue of the E2 treated group showed diffuse necrotic foci. The central area of the necrotic foci mainly consisted of necrotic splenic parenchyma, while a distinct dense cell layer and inflammatory cell infiltration were observed in the periphery of the foci. The head kidney of yellow catfish in the control fish was composed of various immune cells, reticular fibers, and collagen fibers. Compared with the normal head kidney, the head kidney of the E2 treated group exhibited multiple melanin-macrophage aggregates. The trunk kidney of yellow catfish was composed of nephrons, collecting ducts, and mesonephric ducts in the control group, with clearly structured and intact renal tubules. In contrast, the renal tubules in the trunk kidney of the E2 treated group were deformed and swollen. The yellow catfish liver in the control gr",
+      "textSha256": "2fe2a900ce64c98c1ee988a6014484b46a67fb16c64d8aae2c0d22e07c22186b",
+      "section": "The pathogenesis of ascites disease in yellow catfish during estrogen treatment",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:35a041f846222c4d5a7446ab2d9d5fd3765a21a71ee8e3c79721b0e5c9f97bec",
+      "text": "acteria were successfully re-isolated from the livers of the challenged diseased fish and confirmed by 16S rRNA sequencing. The successful completion of isolation, challenge, and re-isolation fully fulfills Koch’s postulates (Figure 2e). Previous study has showed that Ectopseudomonas composti is an important opportunistic pathogen which can infect fish when fish exhibit immunodeficiency (35). Notably, these pathogenic bacteria are ubiquitous in aquaculture environments and typically remain in a latent state without causing disease when the host immunity is normal. To our knowledge, this is the first report of Ectopseudomonas composti as the causative agent of ascites disease in estrogen-treated yellow catfish.",
+      "textSha256": "35a041f846222c4d5a7446ab2d9d5fd3765a21a71ee8e3c79721b0e5c9f97bec",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:41201453cdfea1e608de2e6e3a8ea33f2f08fefd92bc2c44a980496a7a63ef7c",
+      "text": "dulatory role in fish (26). Estrogens have been linked to the sexual dimorphism observed in some immune disorders, such as chronic inflammatory and autoimmune diseases (26). In humans, estrogen can inactivate the alternative complement system thus promoting innate immune evasion of Candida albicans (27).",
+      "textSha256": "41201453cdfea1e608de2e6e3a8ea33f2f08fefd92bc2c44a980496a7a63ef7c",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:4aa45213990295bb13bff8ff77852afb2837c5ab8a7acc3d805af7aab696cbea",
+      "text": "The specific amino acid sequence information of the yellow catfish ERα (PfERα) protein were obtained from NCBI (https://www.ncbi.nlm.nih.gov/) with the Reference Sequence: XM_027163579.2 for structural domain identification. The immunogenicity and hydrophobicity analysis of PfERα were performed using BepiPred 3.0 (https://services.healthtech.dtu.dk/services/BepiPred-3.0/) and Expasy (https://web.expasy.org/protscale/), respectively. Based on these results, the target sequences were selected for PCR amplification with specific primers containing EcoR1 and XhoI restriction sites (Table 1). Then double restriction enzyme digestion and ligation were conducted to build the pET-32a-based prokaryotic recombinant plasmids. After confirmation via sequencing, the successfully constructed recombinant plasmids were transformed into BL21 (DE3) competent cells and induced for expression under optimal conditions (0.5 mmol/L IPTG induced overnight at 16°C). The expressed soluble supernatant protein was purified by affinity chromatography using a Ni-NTA Beams 6FF gravity column, and single bands with the expected protein molecular weights were identified by SDS-PAGE.",
+      "textSha256": "4aa45213990295bb13bff8ff77852afb2837c5ab8a7acc3d805af7aab696cbea",
+      "section": "Recombinant PfERα protein expression and polyclonal antibody preparation",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:4c9e578c0868b212640a4d05a19e157406955ec725fc629728952f05b7b81265",
+      "text": "In fact, estrogen is responsible for gonadal differentiation in teleosts and it could be firstly bound with its receptors (estrogen receptors, ERs) to perform the function via its role as a transcription factor. Due to a teleost-specific whole-genome duplication event, three nuclear estrogen receptor subtypes exist in teleosts: Esr1 (ERα), Esr2a (ERβa), and Esr2b (ERβb) (36). Especially, ERα is homologous across vertebrates and rainbow trout ERα has higher basal activity compared to human ERα (over 10-fold). Moreover, ERα correlates to seasonal changes in estradiol levels, while no obvious correlation with ERβa or ERβb to seasonal changes in estradiol levels was detected in rainbow trout (37). To thoroughly investigate the targets of estrogen action in yellow catfish, we firstly prepared a recombinant ERα protein of yellow catfish using a prokaryotic expression system. The purified recombinant PfERα protein was then mixed with Freund’s adjuvant and immunized into rats to obtain antiserum. ELISA results showed that the titer of the rat-derived antibody against ERα reached 1:5.12 × 105, which is similar to the titers reported in the literature for rat antibodies (38). Subsequently, t",
+      "textSha256": "4c9e578c0868b212640a4d05a19e157406955ec725fc629728952f05b7b81265",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:56781de05ab35b97d93e97d565da27acf61c848fb900f06a6b9c52d0af66a14a",
+      "text": "RNA samples from the above-mentioned methods were further used for RT-qPCR analysis. Firstly, the qualified 1000 ng RNA was reverse-transcribed into cDNA using a reverse transcription kit (YEASEN, Shanghai, China). The synthesized cDNA was diluted to 200 ng/µL as a template for RT-qPCR. The qPCR was performed in a Jena qTOWER3G system using the real-time quantitative PCR detection kit EvaGreen 2 × qPCR Master mix (YEASEN, Shanghai, China): pre-denaturation at 95°C for 5 min; denaturation at 95°C for 10 s; annealing and extension at 60°C for 30 s; and a PCR reaction step running for 40 cycles. After RT-qPCR, melting curves were analyzed to ensure the specificity of the reaction. Using β-actin and GAPDH as reference genes, the relative expression level of each gene was calculated using the 2−ΔΔCt method. The relevant primer sequences are shown in Table 1.",
+      "textSha256": "56781de05ab35b97d93e97d565da27acf61c848fb900f06a6b9c52d0af66a14a",
+      "section": "RT-qPCR analysis",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:58028334409161d301afedb04f02fd8dad00b1a4b258ea6d6b958cd669fcc47a",
+      "text": "Under sterile conditions, the ascites and liver samples were collected from yellow catfish with obvious ascites disease symptoms, and then ground using a homogenizer. In a clean bench, a small amount of each tissue homogenate was taken and streaked onto solid Luria-Bertani (LB) agar medium. After static incubation at 28°C for 16 h, single colonies from the liver homogenate were picked and inoculated into liquid LB medium, followed by shaking incubation at 28°C and 180 r/min for 1 day. The bacterial genomic DNA were extracted using a bacterial genomic DNA extraction kit, followed by PCR amplification using universal primers for 16S rRNA (Table 1), and then sequenced by Beijing Tsingke Biotech Co., Ltd. Finally, the isolated cultures were mixed with 50% glycerol at a 1:1 ratio and stored at −80°C.",
+      "textSha256": "58028334409161d301afedb04f02fd8dad00b1a4b258ea6d6b958cd669fcc47a",
+      "section": "Bacterial isolation and identification",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:5e90e2360f9917d345d677d17add98b81d6d9d914c8dec8eb7f7e8607fd55da1",
+      "text": "Yellow catfish is a highly economic freshwater aquaculture species in China (29), exhibiting obvious sexual dimorphism where males grow significantly faster than females (5). Therefore, producing all-male populations is a major breeding goal, and artificial sex reversal via estrogen (E2) is a key technique (30). However, E2 treatment often induces severe ascites, challenging yellow catfish aquaculture. Ascites is a common bacterial infectious disease in aquaculture, characterized by abdominal distention and organ necrosis (e.g., liver and kidneys) (11, 18, 20). In our study, E2-treated fish developed typical ascites symptoms and significantly increased hepatocyte intercellular spaces (Figure 1), consistent with previous reports (20). Interestingly, estrogen-treated medaka also accumulate ascites fluid rich in hepatic proteins (e.g., vitellogenin precursors), indicating estrogen stimulates hepatocytes to secrete proteins into the peritoneal cavity (31). Our observation of increased intercellular spaces suggests a physical pathogenic mechanism where E2 directly induces protein exudation, forming ascites independent of pathogen infection. Furthermore, while various opportunistic bacte",
+      "textSha256": "5e90e2360f9917d345d677d17add98b81d6d9d914c8dec8eb7f7e8607fd55da1",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:5ebd23e9ce34c299d8b5402c4762089395114ca281f25f7beae41537faf06b8d",
+      "text": "Afterwards, the purified recombinant protein was introduced into one rat to obtain anti-sera. For the primary immunization, 100 μg of the purified recombinant protein was mixed with Freund’s complete adjuvant (1:1) and injected subcutaneously into the animal. Subsequently, three booster immunizations were performed at two-week intervals using 50 μg of the purified recombinant protein mixed with Freund’s incomplete adjuvant (1:1). After four immunizations, the rat were sacrificed to obtain the antiserum, which was purified using a Sepharose 4B affinity purification column.",
+      "textSha256": "5ebd23e9ce34c299d8b5402c4762089395114ca281f25f7beae41537faf06b8d",
+      "section": "Recombinant PfERα protein expression and polyclonal antibody preparation",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:5fd38877a7a9fd4f139a446da347e710dadedde44a3e7d868ab8c7861c6d6027",
+      "text": "ating signaling pathway”, “immune response-activating signaling pathway”, “positive regulation of immune system process”, and “interspecies interaction” (Padj < 4.00×10-7). These terms cover multiple aspects of the immune response, including recognition, signal transduction, effector functions, and regulation.",
+      "textSha256": "5fd38877a7a9fd4f139a446da347e710dadedde44a3e7d868ab8c7861c6d6027",
+      "section": "Transcriptomic analysis of head kidney in yellow catfish after E2 treatment",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:62322d652871bbd2a0990ca6fcdeeeb2a1cdb0b686c415b62026a6e429e0de83",
+      "text": "ght at 16 °C with different concentrations of IPTG, SDS-PAGE revealed a specific band of the recombinant protein at approximately 47 kDa, and the optimal IPTG concentration was determined to be 0.5 mM. The bacterial cells were disrupted by high-pressure homogenization. The target protein was detected in both the supernatant and inclusion bodies, and purification of the supernatant using a nickel column yielded a single band of approximately 47 kDa, confirming the successful expression and purification of the yellow catfish ERα recombinant protein (Figure 3e).",
+      "textSha256": "62322d652871bbd2a0990ca6fcdeeeb2a1cdb0b686c415b62026a6e429e0de83",
+      "section": "Preparation of polyclonal antibody against PfERα and its expression after E2 treatment",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:66f8e3d4d3a2c9a9f3c054b6f5839e2e789d65aa76382643ba8f6d167acdd889",
+      "text": "al segments of these tissues were stored in 4% paraformaldehyde. Other tissue samples were immediately frozen in liquid nitrogen and then stored at -80°C until further analysis.",
+      "textSha256": "66f8e3d4d3a2c9a9f3c054b6f5839e2e789d65aa76382643ba8f6d167acdd889",
+      "section": "Fish rearing and estrogen treatment",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:728a829c67c708151cc917f5faf9c64b5e505e67344d92d6404cf749bda44adf",
+      "text": "Yellow catfish were obtained from a fish farm in Hubei (China) and reared in the Aquaculture Base of Huazhong Agricultural University. During the acclimation period, the water temperature of all tanks was kept at 24 ± 1°C, with a water turnover rate of 8 L/min. Yellow catfish were fed twice daily with a basal diet during domestication. Only the healthy fish without obvious signs of disease were used for the formal experiment, and all fish were not pretreated with any reagents or drugs.",
+      "textSha256": "728a829c67c708151cc917f5faf9c64b5e505e67344d92d6404cf749bda44adf",
+      "section": "Fish rearing and estrogen treatment",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:73cb5a7b9159f190aa11f92e0a7cd54b916bbddadb34fff114b5c376786dc438",
+      "text": "Transcriptome sequencing showed that a total of 38,180,305,878 high-quality bases were obtained in this study, with 126,716,756 and 127,332,550 high-quality reads in the E2 and Con groups respectively. The percentage of bases with a quality score of Q20 was greater than 99% in all samples, the percentage of Q30 was greater than 95%, and the GC content ranged from 45.55% to 46.56% (Table 2). These results demonstrate that the data are reliable and the sequencing quality is generally high, allowing for subsequent analyses. RNA-seq data were deposited in the NCBI Sequence Read Archive (SRA) under the permanent accession number PRJNA1469836. Using the DESeq2 method, a total of 2,938 significantly differentially expressed genes (DEGs) were identified, including 1,768 up-regulated genes and 1,170 down-regulated genes. Hierarchical clustering analysis indicated a clear difference in gene expression patterns between the Con group and E2 group (Figure 4a).",
+      "textSha256": "73cb5a7b9159f190aa11f92e0a7cd54b916bbddadb34fff114b5c376786dc438",
+      "section": "Transcriptomic analysis of head kidney in yellow catfish after E2 treatment",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:788f53173905e21dc75e3c47b6a4ce9140bc9c6d1b0b5bd63343e1533d70f370",
+      "text": "To verify the reliability of the transcriptome data, 8 genes (including mustnla, il-1β, tet2, lurap1, lrrc4ba, atp2a3, prolceb, myd88) were randomly selected for qRT-PCR validation. Results showed that the expression trends of these genes in the transcriptome sequencing were consistent with those via qRT-PCR, indicating that the obtained transcriptome data were reliable (Supplementary Figure 1).",
+      "textSha256": "788f53173905e21dc75e3c47b6a4ce9140bc9c6d1b0b5bd63343e1533d70f370",
+      "section": "Transcriptomic analysis of head kidney in yellow catfish after E2 treatment",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:809328d9ebb6448d5cd4ac51e8d632818186bc93598163e06d5b72f8b3f1585f",
+      "text": "The purified recombinant protein supernatant was then used for animal immunization. After four immunizations, the rat-derived ERα antiserum was collected and the antibody titer was determined by indirect ELISA. The average value from three repeated experiments was taken. The serum dilution at which the ratio of OD450 nm of positive serum to that of negative serum was greater than 2:1 was defined as the antibody titer. Results showed that the titer of the rat-derived ERα antiserum was 1:5.12×105 (Figure 3f). Meanwhile, the specificity of the antisera was determined via western blotting, using both the purified prokaryotic recombinant PfERα protein and healthy yellow catfish tissues that were each lysed with RIPA neutral lysis buffer, and the protein supernatants were obtained for immunoblot analysis. Results showed that a band of approximately 47 kDa was detected for the purified prokaryotic recombinant PfERα protein, and a clear and single band of approximately 72 kDa could be detected in the head kidney sample from healthy yellow catfish (Figure 3g). All these results indicate that the rat-derived ERα polyclonal antibody can be used for endogenous ERα protein detection in yellow c",
+      "textSha256": "809328d9ebb6448d5cd4ac51e8d632818186bc93598163e06d5b72f8b3f1585f",
+      "section": "Preparation of polyclonal antibody against PfERα and its expression after E2 treatment",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:847cfb11443410cceedfeb002c0fc3ea4161d6734f20d82c4d5241d8b4a3dd32",
+      "text": "ever, the XY physiological females treated with estrogen have been reported to easily develop the ascites, characterized by prominent abdominal distension. Such ascites in XY physiological females can cause high mortality and severely restrict the breeding of all-male yellow catfish, yet pathogenesis remains unrevealed.",
+      "textSha256": "847cfb11443410cceedfeb002c0fc3ea4161d6734f20d82c4d5241d8b4a3dd32",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:8689ef29b3ac195ac0031d62d9254fc2a416051dcfd79c478c85f6337c915f53",
+      "text": "Further KEGG enrichment analysis was conducted using an R script. As shown in Figure 4c, the up-regulated genes were significantly enriched in 20 pathways (all Padj < 0.02). Among them, the pathway with the highest enrichment and the largest number of genes was “Ribosome”, followed by “Cell cycle” and “Oxidative phosphorylation”. Other significantly enriched pathways included “DNA replication”, “Homologous recombination”, “Fanconi anemia pathway”, “Huntington disease”, “Parkinson disease”, “Prion disease”, “Non-alcoholic fatty liver disease”, “Coronavirus disease – COVID-19” and “Chemical carcinogenesis – reactive oxygen species”. On the other hand, the down-regulated genes were also significantly enriched in 20 pathways, but the significance was much higher than that of the up-regulated genes (Padj as low as 4.00×10-²7). These pathways were almost exclusively related to immune and inflammatory responses, including: “Primary immunodeficiency”, “Intestinal IgA production immune network”, “Hematopoietic cell lineage”, “Transplantation rejection”, “Autoimmune thyroid disease”, “Rheumatoid arthritis”, “NF-κB signaling pathway”, “Natural killer cell-mediated cytotoxicity”, “B cell recep",
+      "textSha256": "8689ef29b3ac195ac0031d62d9254fc2a416051dcfd79c478c85f6337c915f53",
+      "section": "Transcriptomic analysis of head kidney in yellow catfish after E2 treatment",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:91e766f906518614a14b181e0559fb2bd8d98e92ba25c94c1671758c256c2076",
+      "text": "t, the upregulated genes were enriched in pathways such as ribosome, translation, cell cycle, and oxidative phosphorylation, indicating that estrogen may promote cellular anabolism and proliferation while broadly suppressing immune defense. In order to further confirm the immune-suppressive role of estrogen in yellow catfish, RT-qPCR was conducted to evaluate the expression levels of both innate and adaptive immune-related genes. NOD1 is a critical intracellular pattern recognition receptor, which can recognize peptidoglycan (PGN) of bacteria to induce an immune response (44). Moreover, Myd88 is an adaptor protein which can activate the yellow catfish innate immune system to initiate the inflammatory responses with the increased expression of interleukins such as il-8 (45, 46). Here in our study, the mRNA expression of il-8, myd88, and nod1 were significantly inhibited after estrogen treatment, indicating the inhibited innate immunity of yellow catfish after E2 treatment. Furthermore, teleost fish is the first bony vertebrate to develop both innate and adaptive immunity. Yellow catfish possess IgM and IgD, but not IgT/IgZ to perform the humoral immunity (47). Furthermore, fish clea",
+      "textSha256": "91e766f906518614a14b181e0559fb2bd8d98e92ba25c94c1671758c256c2076",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:92d9381645921cc2e9bb40f7fc1914416b706e7d6c7069403671e53f7e29ac23",
+      "text": "multaneous hermaphroditism, and even parthenogenesis have been reported in teleosts (7). This high degree of lability in teleosts allows the manipulation of stocks to produce XX males and XY females through the administration of sex steroid hormone treatments, a feature that has been exploited both in experimental settings and in aquaculture (8). Here, to prepare the YY super-males, normal XY male fish can be treated with sex steroid hormones (mainly estrogen) and screened using sex-linked molecular markers in yellow catfish to obtain XY physiological females. The YY super-males can be obtained by mating the XY females with normal XY male individuals or by gynogenesis (4). Thus the preparation of XY females through the administration of sex steroid hormone treatment is critical for the aquaculture of YY super-males and can significantly increase the economic value. In previous studies, the most commonly used sex steroid hormone is estrogen, also known as 17β-estradiol (E2) (9). Estrogen is essential for gonadal sex differentiation (ovary formation), and the subsequent development of the female reproductive organs, female sexual characteristics, and reproductive activities (10). How",
+      "textSha256": "92d9381645921cc2e9bb40f7fc1914416b706e7d6c7069403671e53f7e29ac23",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:9a3e829d80c7080c48ccc7d3d21bbcd5030ce399e2d77ab48caa1d1257f7650c",
+      "text": "In order to further validate the pathogenesis of the isolated bacteria for ascites disease in yellow catfish, the isolated bacteria were used to infect yellow catfish, which developed typical ascites symptoms with pronounced abdominal distension after 10 days. Further histopathological observation revealed that multiple tissues in the artificially reinfected group exhibited the same changes as those in the E2 treated group. To fulfill Koch’s postulates, the bacteria were re-isolated from the liver tissues of the artificially challenged fish exhibiting ascites symptoms. The re-isolated colonies were subjected to PCR amplification with 16S rRNA primers, and the sequencing result confirmed that the re-isolated strain was completely consistent with the original isolate (Ectopseudomonas composti).",
+      "textSha256": "9a3e829d80c7080c48ccc7d3d21bbcd5030ce399e2d77ab48caa1d1257f7650c",
+      "section": "Isolation and validation of pathogen for ascites disease in yellow catfish",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:9a912b407487f2150476313d4b7f9d0dd655b790bb5823cd08128c082d7f9eee",
+      "text": "Figure 1 shows the representative morphology of yellow catfish and the histological structures of spleen, head kidney, trunk kidney and liver in the control and E2 groups. As shown in Figure 1a, yellow catfish in the control group showed a normal body shape, with a smooth body surface and no abdominal swelling. However, yellow catfish fed with the diet containing E2 for 21 days exhibited obvious abdominal distension with the enlarged peritoneal dropsy.",
+      "textSha256": "9a912b407487f2150476313d4b7f9d0dd655b790bb5823cd08128c082d7f9eee",
+      "section": "The pathogenesis of ascites disease in yellow catfish during estrogen treatment",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:9d724fa456028334a0670cb928e72e8201e31fa10bb6627afd76092f0cf35b81",
+      "text": "the ascites disease in yellow catfish after estrogen treatment remains unknown.",
+      "textSha256": "9d724fa456028334a0670cb928e72e8201e31fa10bb6627afd76092f0cf35b81",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:9ec1ff78b961767996f37524737972a769c416bc19731f64e3d1e128629c14a9",
+      "text": "alysis of GO functions, the main biological functions of the differentially expressed genes were determined. The sequences of the obtained DEGs were annotated against the Kyoto Encyclopedia of Genes and Genomes (KEGG) database using Python scipy software. The significance threshold for KEGG enrichment analysis was similar to that for GO analysis. Through enrichment analysis of KEGG pathways, the main biological metabolic pathways and signal transduction pathways involved in the differentially expressed genes were identified. For all the above analyses, P < 0.05 was used as the threshold for statistical significance. Eight randomly selected DEGs were subjected to RT-qPCR for validation.",
+      "textSha256": "9ec1ff78b961767996f37524737972a769c416bc19731f64e3d1e128629c14a9",
+      "section": "Transcriptomic sequencing",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:a13c2a53da5a3054fb4af0e94f00a39821f948965d6072c1f7733ba1b180be37",
+      "text": "After being fixed with 4% paraformaldehyde solution for over 24 h, the spleen, trunk kidney, head kidney and liver tissues were transferred into gradient alcohol for dehydration and xylene for transparent. These tissues were then embedded using a JB-L5 embedding machine, and then serially sectioned at a thickness of 5 μm using an HM325 microtome, followed by mounting and baking of the sections. The sections were dewaxed with xylene, rehydrated in graded alcohol, stained with hematoxylin and eosin, dehydrated in graded alcohol, cleared with xylene, and mounted with neutral balsam. Finally, images were acquired and analyzed using AXIOVISION software on a microscope (Olympus).",
+      "textSha256": "a13c2a53da5a3054fb4af0e94f00a39821f948965d6072c1f7733ba1b180be37",
+      "section": "Histological analysis",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:a637f2bae82d3d90b556a469cca0812de83a3bf1b7f8881748bb601993eef01f",
+      "text": "Considering the possible involvement of the estrogen receptor during E2 treatment, thus the antibody against PfERα was firstly prepared to detect the response. Firstly, sequence analysis revealed that the PfERα protein could be divided into six functional domains from the N-terminus to the C-terminus: A/B, C (containing a zinc finger motif), D (hinge region), E (ligand-binding domain), and F (Figure 3a). Based on analyses of the secondary structure, hydrophobicity, and immunogenicity of the yellow catfish ERα protein, the 0–300 aa region showed relatively high overall hydrophilicity, while the 0–200 aa and 250–400 aa regions exhibited relatively high immunogenicity. Therefore, the 0–200 aa region was selected as the target region for prokaryotic expression (Figures 3b, c). Upstream and downstream primers containing restriction sites were designed. Using yellow catfish ovarian cDNA as a template, a target fragment of approximately 600 bp was amplified by PCR (Figure 3d). The purified, digested, and ligated product was transformed into DH5α, and positive clones were obtained (Figure 3d). The resulting plasmid was then transformed into BL21(DE3) competent cells. After induction overni",
+      "textSha256": "a637f2bae82d3d90b556a469cca0812de83a3bf1b7f8881748bb601993eef01f",
+      "section": "Preparation of polyclonal antibody against PfERα and its expression after E2 treatment",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:a7b568993c6389ac492231b9a1715e70f3f65293dd63c43e48fe9f479f815320",
+      "text": "ghest similarity to Pseudomonas composti (Figure 2d). Another single colony of the same strain was inoculated into LB liquid medium for expansion culture.",
+      "textSha256": "a7b568993c6389ac492231b9a1715e70f3f65293dd63c43e48fe9f479f815320",
+      "section": "Isolation and validation of pathogen for ascites disease in yellow catfish",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:ad4e52e231220758f0515602778bfef201c4ea16b92e721686f61f423eb4c451",
+      "text": "During the formal experiment, 600 juvenile yellow catfish (13.16 ± 0.52 g) were divided into two groups, control group (Con) and estrogen treatment group (E2). For the E2 group, 100 mg of 17β-estradiol was uniformly mixed into 1 kg of basal diet to prepare the experimental diet, while yellow catfish in the Con group was fed with the basal diet. The feeding period lasted for 21 days, twice daily until apparent satiation (equal rations were provided to both groups to ensure similar feed intake). During the rearing period, water quality parameters were maintained within appropriate ranges in a flow-through system (8 L/min), which rapidly removed potential residual hormones and ruled out environmental interference. During the rearing period, water quality parameters were maintained within appropriate ranges. At the end of 21-day feeding trial, 10 fish with obvious ascites disease symptoms in the E2 group and 10 random fish in the Con group were selected for sampling. During sampling, fish were firstly anesthetized using MS222 (1:10000) and blood was drawn from the caudal vein for serum collection. Then the liver, trunk kidney, head kidney, spleen and other tissues were taken out. Parti",
+      "textSha256": "ad4e52e231220758f0515602778bfef201c4ea16b92e721686f61f423eb4c451",
+      "section": "Fish rearing and estrogen treatment",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:b925320360c80e99299c62020379d6ef9eee32248f2a7a33aae6f29aeba54bb9",
+      "text": "Firstly, the bacterial DNA was extracted from the abdominal dropsy of the diseased fish, and PCR amplification was conducted with 16S primers for bacteria. Results showed that multiple bands could be detected after agarose gel electrophoresis (Figure 2a), indicating the existence of diverse bacteria in the abdominal dropsy. Then bacterial DNA was extracted from the liver of the diseased fish, which was used for PCR amplification with 16S primers for bacteria, and one single band could be detected, indicating the possible pathogenesis for the affected liver structure. Then the liver was ground to extract tissue fluid, and spread onto LB agar plates. After colonies grew, single colonies were picked and streaked for purification to obtain pure cultures (Figure 2b). Single colonies from the purified plates were picked, PCR amplification was performed using 16S rRNA gene primers, and the PCR products were detected by agarose gel electrophoresis. The results showed that one obvious band appeared in the E2 group (Figure 2c). The PCR product corresponding to this band was recovered and sent for sequencing. The obtained sequence was compared with the NCBI database and identified with the hi",
+      "textSha256": "b925320360c80e99299c62020379d6ef9eee32248f2a7a33aae6f29aeba54bb9",
+      "section": "Isolation and validation of pathogen for ascites disease in yellow catfish",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:bf297caede1c8281b78070c9ac21991c8242236b5ec26f211a2eda89eb10b291",
+      "text": "rly have most components associated with T cell function, including TCR, CD4 and so on (48). Here, estrogen treatment also significantly suppressed the expression of adaptive immune-related genes including igm, igd and tcrα, also confirming the inhibited adaptive immunity of yellow catfish after E2 treatment.",
+      "textSha256": "bf297caede1c8281b78070c9ac21991c8242236b5ec26f211a2eda89eb10b291",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:c17849657dd1519ffe22a4373ffb8a54b6bf90c7f2c950e204f025fb24c363e5",
+      "text": "Western blotting analysis was conducted to evaluate the specificity of the antibody with the purified recombinant PfERα protein and head kidney tissues of healthy yellow catfish, and evaluate the ERα protein level in control and E2 treatment groups using the head kidney tissues from yellow catfish in these two groups, respectively. Firstly, samples were added with SDS-PAGE protein loading buffer, and then heated in a metal bath at 95°C for 5 min, followed by centrifugation. The obtained supernatants were then subjected to SDS-PAGE electrophoresis under a stable 90 V for 2 hours. Then the proteins were transferred onto a 0.45 μm PVDF membrane using a semi-dry transfer method. The membrane was blocked with 5% non-fat milk at room temperature for 2 h, washed, and then incubated with rat-derived antibody dilution (1:1000) overnight at 4°C. After washing with PBST, the membrane was incubated with HRP-labeled goat against rat IgG secondary antibody dilution (1:10,000) at room temperature for 2 h. and visualized using ECL. Finally, the signal was visualized using ECL chemiluminescence, and images were captured using a gel imaging system for gray value analysis.",
+      "textSha256": "c17849657dd1519ffe22a4373ffb8a54b6bf90c7f2c950e204f025fb24c363e5",
+      "section": "Western blotting analysis",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:c1e8be58fa05261dbf8357d0a56821d5d80b934c421ee6abfff68693656d2ebe",
+      "text": "Total RNA was extracted from head kidney samples in the control and E2 treatment groups using VeZol Reagent (Vazyme). The concentration and purity of the extracted RNA were measured using Nanodrop2000, RNA integrity was assessed by agarose gel electrophoresis, and the RQN value was determined using an Agilent5300. The requirements for a single library preparation were: total RNA of 1 μg, concentration ≥ 30 ng/μL, RQN > 6.5, and OD260/280 between 1.8 and 2.2.",
+      "textSha256": "c1e8be58fa05261dbf8357d0a56821d5d80b934c421ee6abfff68693656d2ebe",
+      "section": "Transcriptomic sequencing",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:c36c2c0403ebf8ef0d444df6bf7643a7a692dd6ed1c7f08a58abb1c041950640",
+      "text": "Here in the present study, the abdominal dropsy was firstly used for bacterial DNA extraction and PCR amplification, and multiple bands could be detected after agarose gel electrophoresis (Figure 2a), indicating the existence of diverse bacteria in the abdominal dropsy of the diseased fish. It is possible that one main pathogenic bacterium infects yellow catfish and then many other bacteria serve as the secondary infecting bacteria (33). Considering the significantly affected tissue structure in liver, thus bacterial DNA was extracted from the liver of the diseased fish, which was used for PCR amplification with 16S primer for bacteria, and one single band could be detected, indicating the possible pathogenesis for the affected liver structure (34). Then liver tissues were homogenized and plated onto culture plates, and single colonies were isolated for subsequent sequencing and identification. 16S rRNA sequencing identified the isolated bacteria as Ectopseudomonas composti, which showed the highest similarity(99.53%, Figure 2d). Further artificial challenge experiments with this isolate reproduced the typical ascites symptoms and histopathological changes. Subsequently, the same b",
+      "textSha256": "c36c2c0403ebf8ef0d444df6bf7643a7a692dd6ed1c7f08a58abb1c041950640",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:c78b937643c3f15b299436992df73bc0c51b4aaa747607f45aa18e20878fa4ce",
+      "text": "oup showed large hepatocytes, round or polygonal in shape, with round nuclei, and arranged tightly and orderly. However, in the E2 treated group, the hepatocytes were significantly enlarged and the intercellular spaces were increased.",
+      "textSha256": "c78b937643c3f15b299436992df73bc0c51b4aaa747607f45aa18e20878fa4ce",
+      "section": "The pathogenesis of ascites disease in yellow catfish during estrogen treatment",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:c8f2da709b079d934cf389de804b8e01b313a2c6ba65b7c21592eb9807153225",
+      "text": "Therefore, the occurrence of ascites disease after estrogen treatment is more likely attributable to the immunomodulatory effects of exogenous estrogen. Estrogen treatment can activate ERα, which may inhibit the expression of immune-related genes to induce immunosuppression, thereby allowing the opportunistic pathogens, here, Ectopseudomonas composti, to proliferate extensively and subsequently trigger ascites disease. Such findings on the regulatory mechanism for ascites disease in yellow catfish supplies a theoretical basis for disease prevention and control in all-male fish breeding.",
+      "textSha256": "c8f2da709b079d934cf389de804b8e01b313a2c6ba65b7c21592eb9807153225",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:d3099691519e652b00a01298d30be795a5da7c989d18442fd318469ae6b62f70",
+      "text": "The titers of antibodies were detected by indirect enzyme-linked immunosorbent assay (ELISA). Specifically, the PfERα protein was coated onto an ELISA plate, and the serially diluted rat antiserum was then added for incubation as the primary antibody, followed by the addition of HRP-labeled goat anti-rat IgG as the secondary antibody. A tetramethylbenzidine (TMB) solution was added to develop the color and the OD450 nm value was measured using a microplate reader, with the pre-immunized rat serum as the negative control. Each sample was tested in triplicate, and the results were averaged. The antiserum titer was defined as the highest dilution at which the ratio of OD450 nm of the test well to that of the negative control well was ≥ 2.",
+      "textSha256": "d3099691519e652b00a01298d30be795a5da7c989d18442fd318469ae6b62f70",
+      "section": "Indirect enzyme-linked immunosorbent assay",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:d4742bb486dbbb137de29431893086f83876b4f4b46132ab9ff42bbdacd6608c",
+      "text": "he antiserum was purified by affinity chromatography using cyanogen bromide (BrCN)-activated Sepharose 4B (39). Western blot analysis revealed that the purified antibody recognized both the recombinant yellow catfish ERα protein and the endogenous ERα protein, indicating that the polyclonal antibody obtained in this study exhibits excellent specificity for both the native and recombinant proteins, thus providing a reliable tool for further in-depth research. Furthermore, using our prepared antibody against PfERα, western blotting was conducted to compare the ERα protein expression in the head kidney of yellow catfish after estrogen treatment. Results showed that estrogen treatment significantly upregulated ERα protein expression in the head kidney of yellow catfish (Figure 3b), indicating that exogenous estrogen enhances the expression of its own receptor, thereby potentially amplifying the effects of downstream signaling pathways.",
+      "textSha256": "d4742bb486dbbb137de29431893086f83876b4f4b46132ab9ff42bbdacd6608c",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:e0e4d17a217c2028a1f8bb7b3f1bbaa8bc2c831901189f87f89541f1b56e49e9",
+      "text": "RNA samples were sent to Shanghai Majorbio Bio-pharm Technology Co., Ltd. for library construction and sequencing. The raw reads obtained from sequencing were filtered to remove low-quality reads, adapter-contaminated reads, and reads with an excessively high content of unknown bases (N), yielding high-quality clean reads for subsequent analysis. The clean reads were accurately aligned to the reference genome (GenBank accession number: GCA_022655615.1) using HISAT2 software to obtain the localization information of the reads on the reference genome. Transcriptome sequences were quantitatively analyzed for gene and transcript expression levels using the software RSEM. The DESeq2 software package was used to screen for significantly differentially expressed genes (DEGs) in the head kidney tissues between the control group and the treatment group. The screening criteria for DEGs in this study were FDR < 0.05 and |log2FC| ≥ 1. Furthermore, Gene Ontology (GO) enrichment analysis of the screened DEGs was performed using the Goatools software. The threshold was set at P < 0.05, and GO terms satisfying this condition were considered significantly enriched. Through significant enrichment an",
+      "textSha256": "e0e4d17a217c2028a1f8bb7b3f1bbaa8bc2c831901189f87f89541f1b56e49e9",
+      "section": "Transcriptomic sequencing",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:e33b8fdab24ddbd46462390180eb66a273e6c2db36c1b7f8d2e3d313d38d95fd",
+      "text": "tor signaling pathway”,and “FcγR-mediated phagocytosis”.",
+      "textSha256": "e33b8fdab24ddbd46462390180eb66a273e6c2db36c1b7f8d2e3d313d38d95fd",
+      "section": "Transcriptomic analysis of head kidney in yellow catfish after E2 treatment",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:e39d333d0f17ac670e0b6c3e8db7fa3206580e5886eacdf9f3a0ce3f977d7fd4",
+      "text": "rogens and androgens interfere with the fish immune system, explaining why fish exposed to endocrine-disrupting chemicals are more susceptible to pathogens during gametogenesis (43). Here in the present study, transcriptome sequencing identified a total of 2,938 significantly differentially expressed genes after E2 treatment, among which 1,170 were downregulated (Figure 4a). GO enrichment analysis revealed that the downregulated genes were almost exclusively involved in immune and inflammatory responses, including immune system process, inflammatory response, chemokine activity, Toll-like receptor signaling pathway, and positive regulation of immune system process (Figure 4b). KEGG pathway analysis further confirmed that the downregulated genes were significantly enriched in pathways such as primary immunodeficiency, NF-κB signaling pathway, natural killer cell-mediated cytotoxicity, B cell receptor signaling pathway, and FcγR-mediated phagocytosis (Figure 4c). All these results demonstrate that estrogen treatment systematically suppresses both innate and adaptive immunity in yellow catfish, providing strong transcriptomic evidence for estrogen-induced immunosuppression. In contras",
+      "textSha256": "e39d333d0f17ac670e0b6c3e8db7fa3206580e5886eacdf9f3a0ce3f977d7fd4",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:e9086b4ea3d86f57e571f90a8466a2198c364c0a26649051bb30151b2beff2ca",
+      "text": "Statistical analysis was performed using SPSS 27.0.1 and GraphPad Prism 8.0 software. Differences in the protein expression level of head kidney ERα in yellow catfish before and after estrogen treatment, as well as differences in mRNA expression levels of each gene between the control group and the E2 group in the head kidney, were compared using the t-test. p values were adjusted using the Benjamini–Hochberg false discovery rate (FDR) method. Adjusted P < 0.05 was considered statistically significant. Data are presented as mean ± standard deviation (SD), with n = 3 samples per group. Statistical significance levels are indicated as follows: *P < 0.05, **P < 0.01, ***P < 0.001.",
+      "textSha256": "e9086b4ea3d86f57e571f90a8466a2198c364c0a26649051bb30151b2beff2ca",
+      "section": "Statistics",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:ec5f4b3063edb0402316d78eac04d79c18cb797e0297a8d651cf71c2398362cb",
+      "text": "In recent years, numerous studies have shown that exogenous estrogen not only regulates gonadal differentiation in teleosts but also exerts negative effects on metabolism, immune homeostasis, and the circulatory system via estrogen receptor (ER)-mediated pathways (40). For example, long-term exposure to EE2 simultaneously impairs the reproductive and immune systems of juvenile rainbow trout, manifesting as altered expression of immune-related genes, reduced parasite colonization, and a significant decrease in disease severity, indicating that estrogen systematically reprograms the immune response level in fish (26, 27). A study on sex reversal in GIFT tilapia found that estrogen treatment inhibits immune response pathways such as the TLR/NF-κB pathway in the liver, disrupts the cross-regulation between lipid metabolism and immune homeostasis, and creates a “metabolic-immune” double interference (41). Furthermore, estrogen can alter the composition and function of peritoneal immune cells in teleosts, weakening the fish’s ability to respond to infection (42), which is in accordance with the widely expressed ER receptors in immune tissues. A review explicitly states that exogenous est",
+      "textSha256": "ec5f4b3063edb0402316d78eac04d79c18cb797e0297a8d651cf71c2398362cb",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:ecedac7b9f4ae16dab0f41fed9da58378d1bc8e0b5d60d5ac2cd850e08282d18",
+      "text": "Estrogen is responsible for ovary formation during gonadal sex differentiation, as it serves as a ligand that binds to estrogen receptors (ESRs), which can further interact with estrogen response elements (EREs) in the promoter regions of target genes and activate their transcription (21). Unlike the two paralogous ESR subtypes designated ESR1 and ESR2 in most vertebrates, teleost fish produce three types of nuclear estrogen receptor proteins: Esr1 (also known as ERα), Esr2a (initially identified as ERγ, also known as ERβa or ERβ1), and Esr2b (also known as ERβb or ERβ2) (22), as a result of the teleost-specific whole genome duplication (WGD) event (23). All Esr subtypes exhibit considerable sequence similarity and some functional redundancy, as mutation of a single esr subtype alone has shown no obvious sexual phenotypes in either males or females, but double (esr2a and esr2b) and triple esr mutants develop all male phenotypes in zebrafish (24). There is increasing evidence that estrogens are not merely reproductive hormones but also they have numerous additional functions, including the regulatory roles in neural and vascular development in zebrafish (25), as well as the immunomo",
+      "textSha256": "ecedac7b9f4ae16dab0f41fed9da58378d1bc8e0b5d60d5ac2cd850e08282d18",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:fb1a668a94ee95820552dfc43671dc474cfb97420484925600fbf26cd561e5bc",
+      "text": "Yellow catfish (Pelteobagrus fulvidraco) is an important freshwater fish species of high economic value, which is natively distributed in the Yangtze River, Pearl River and other areas of China (1). Due to its delicious taste, balanced nutrition and lack of intramuscular bones characteristics, the aquaculture of yellow catfish has been widely expanded in recent years, and the annual output of yellow catfish in China reached approximately 627,689 tons by 2024 (2). Similar to many other fish species, yellow catfish exhibit obvious sexual dimorphism, and the males grow much faster than the female ones (3). Thus the sex control breeding of all-male yellow catfish strains has been an important goal for its aquaculture industry, as it will significantly increase the economic yields (4). Generally, all-male yellow catfish are produced by mating YY super-males with normal XX female individuals, and the preparation of YY super-males is particularly critical (5). In fact, teleost fish exhibit a high degree of lability in phenotypic sex and they possess genetic and temperature-dependent sex determination forms (6). Moreover, protogynous and protandrous sex change, bidirectional sex change, si",
+      "textSha256": "fb1a668a94ee95820552dfc43671dc474cfb97420484925600fbf26cd561e5bc",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fimmu.2026.1968577:fb3b8b6668020d91d449af6323f6eb9d3adcf36d5e157a722501c86478ca1da8",
+      "text": "Besides 16S rRNA sequencing, an artificial challenge experiment was conducted for verification. 20 healthy fish without any disease signs were intraperitoneally injected with 0.1 mL of bacterial suspension per fish at a concentration of 1 × 109 CFU/mL (equivalent to a challenge dose of 1 × 108 CFU per fish), and then reared in a fish tank. Meanwhile, another 20 fish reared in a parallel fish tank were intraperitoneally injected with an equal volume (0.1 mL) of sterile physiological saline and served as the negative control. After infection, the clinical symptoms and mortality were recorded daily as they occurred. Meanwhile, histopathological section analysis was performed on fish with the obvious ascites symptoms, following the aforementioned method.",
+      "textSha256": "fb3b8b6668020d91d449af6323f6eb9d3adcf36d5e157a722501c86478ca1da8",
+      "section": "Bacterial isolation and identification",
+      "source": {
+        "pmcid": "PMC13834758",
+        "doi": "10.3389/fimmu.2026.1968577",
+        "url": "https://doi.org/10.3389/fimmu.2026.1968577",
+        "title": "The estrogen receptor-regulated immunosuppression is responsible for ascites disease in yellow catfish (Pelteobagrus fulvidraco) during estrogen treatment",
+        "authors": [
+          "Xinyue Du",
+          "Kexin Xiong",
+          "Huijuan Ren",
+          "Huaichi Wang",
+          "Jie Mei",
+          "Wenjie Guo",
+          "Qingchao Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "de4d4596a7741369532906d4556908018efc06b6da57e42073ac89ed82689c24",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13834758&retmode=xml",
+        "retrievalSha256": "e8e105d84d7bb189a33087480a1e76144c27408b7e1a2a715af313b31a82800d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

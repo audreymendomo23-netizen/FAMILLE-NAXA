@@ -1,0 +1,1478 @@
+{
+  "source": {
+    "pmcid": "PMC6724400",
+    "doi": "10.3390/v11080724",
+    "url": "https://doi.org/10.3390/v11080724",
+    "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+    "authors": [
+      "Roger-junior Eloiflin",
+      "Marie Boyer",
+      "Olivier Kwiatek",
+      "Samia Guendouz",
+      "Etienne Loire",
+      "Renata Servan de Almeida",
+      "Geneviève Libeau",
+      "Arnaud Bataille"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+    "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+  },
+  "fragments": [
+    {
+      "id": "10.3390/v11080724:026734fa2574a9ca2dd734b17e46adb8a3faf7cce68ce0f80f21202b9d8bd4b8",
+      "text": "Unfortunately, it was only possible to obtain the extremity of the genomes by Sanger sequencing, so the importance of low frequency variant could not be fully explored. Still, the presence of the two variants was identified in passage 65, a passage still able to infect cells 10T1/2, suggesting that the appearance of the vaccine variant did not impede the capacity of some of the viral population to infect these cells. Further in vitro and in vivo experiments are needed to explore the role and importance of this mutation.",
+      "textSha256": "026734fa2574a9ca2dd734b17e46adb8a3faf7cce68ce0f80f21202b9d8bd4b8",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:083767f2fdc664c308af73aafc29431ac981e7dc9e5b931970ebd0d9e2c2362f",
+      "text": "Sequencing coverage and the depth obtained for each genome are shown in Figure 1 (sequencing read archive accession number XXXX, GenBank accession numbers: xxxx-yyyy). Except for the wild type strain, RACE amplification was necessary to obtain the last 1–10 bp of each extremity of the genome. Comparison of the consensus sequences for the wild type and vaccine Nigeria 75/1 strains showed that only 18 mutations differentiate the two strains. Seventeen out of 18 mutations were present at a frequency of 100% in sites with above 100x coverage, while the wild type variant at position 36 was still present at 14% frequency in the vaccine strain (Table 1). These mutations were distributed throughout the genome both in coding and non-coding regions and in the leader and trailer regions of the genome (Table 1). Nine mutations were synonymous and nine were not.",
+      "textSha256": "083767f2fdc664c308af73aafc29431ac981e7dc9e5b931970ebd0d9e2c2362f",
+      "section": "3.1. Comparison of Consensus Genome between PPRV Wild Type and Vaccine Nigeria 75/1 Strain",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:08982a962235a874b8ad2de60219fbe4e2bc1ea61fbb34f09b52149c0cd707c1",
+      "text": "Our study suggests that only a few mutations can have a serious impact on the pathogenicity of PPRV. Further work on the effect of these mutations on virus replication or protein-protein interactions may provide advance our understanding of the mechanisms of attenuation in morbilliviruses. Moreover, information on the mutations involved in attenuation may help design live-attenuated viruses, notably through genome re-encoding [41]. Importantly, our results show that the risk of reversal of PPRV strain Nigeria 75/1 after serial passages in Vero, and even CHS cell cultures, seems low. However, it is still recommended to limit the number of passages during vaccine production to ensure the quality of vaccines to be used in the eradication campaign.",
+      "textSha256": "08982a962235a874b8ad2de60219fbe4e2bc1ea61fbb34f09b52149c0cd707c1",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:08ce7723d1806aa3efe6fb41e3b8fc5c6c5fcc6d6d5b7ce3f99b06a8998862bc",
+      "text": "Mutations in the L and P coding sequence may induce dysfunctional activity of the polymerase and variable efficiency of transcription, which can directly affect protein expression [29]. The L gene of an attenuated MeV strain has also been shown to reduce gene expression and virus propagation in cell culture and in mice expressing hSLAM [30]. Therefore, mutations in the polymerase protein in PPRV could contribute to an attenuated phenotype, but also to the stability of attenuated phenotype and the increase in viral replication [31].",
+      "textSha256": "08ce7723d1806aa3efe6fb41e3b8fc5c6c5fcc6d6d5b7ce3f99b06a8998862bc",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:0c1cbe82f489731500b331654a26a95d8d60d55e3a3dd6270f9440f21a808aa8",
+      "text": "All 18 mutations differentiating the wild type and vaccine strains remained fixed in the population with no change in frequency except for mutations at positions 36, 4046 and 5627 at which the wild type variant sometimes reappeared at low frequencies (Table 2). Low-frequency variants were observed in other regions of the genome in these passages. The distribution of low-frequency variants was similar to that observed in intermediate attenuation passages, except that more variants appeared in the L gene at P90, P99, P130, and P140 (Figure 2). Some new variants increased in frequency and reached 100% in passages after the vaccine strain (Supplementary Figure S2).",
+      "textSha256": "0c1cbe82f489731500b331654a26a95d8d60d55e3a3dd6270f9440f21a808aa8",
+      "section": "3.3. Appearance of Genetic Variants in Passages after the Vaccine Master Seed",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:0d21728825c295da53df9416cbd6143c87ecee3916f1a0f2d18c13102c39a41e",
+      "text": "nting a higher risk of reversal or loss of vaccine efficacy, possibly due to the expression of SLAM receptors in these cells. This hypothesis is supported by results of a previous infection study showing that cell culture passages affect the pathogenicity of PPRV strains, with strains passaged in cells expressing SLAM demonstrating stronger virulence [39].",
+      "textSha256": "0d21728825c295da53df9416cbd6143c87ecee3916f1a0f2d18c13102c39a41e",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:109d6e11f008fdcb2f6d596f2baa9d7b9c7a620c355d540acbec15ba10694f48",
+      "text": "Mechanisms leading to attenuation in morbilliviruses are poorly understood. Many studies have been conducted on the attenuation of the measles virus, but all focused on the final formulation of the vaccine and did not investigate the process that led to the attenuation process [8,12]. High throughput sequencing of the original wild type strain and attenuation passages that led to vaccine Nigeria 75/1 strain offers a unique opportunity to identify mutations that are potentially important for PPRV attenuation and to better understand the evolution of morbillivirus during serial passages in cell cultures.",
+      "textSha256": "109d6e11f008fdcb2f6d596f2baa9d7b9c7a620c355d540acbec15ba10694f48",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:13f2c6b38ff2b0475faba6f2d5f06eb5268903f6d16a525178da745616169952",
+      "text": "The additional passages of the vaccine master seed from 76 to 85 were obtained by sequential infection from the previous passages on Vero and CHS cells. Virus solutions were first titrated on Vero cells using the method of Spearman–Karber [22]. Infection was carried out directly in 96-well plates. After a freezing-thawing procedure, supernatants from virus-infected wells were collected and titrated. The titrated cells were directly used for infection of the following cell passages.",
+      "textSha256": "13f2c6b38ff2b0475faba6f2d5f06eb5268903f6d16a525178da745616169952",
+      "section": "2.2. Cell Culture Passages",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:2ef01a7175f3bfa12c64de60ba951bd785345cb6d249fd8491d36d22ba808099",
+      "text": "Multidimensional analysis showed that the new passages produced were genetically different from historical passages after the vaccine strain. This may be due to differences in the cell culture and in the passage methodology used, resulting in a different virus replication rate, and therefore, different viral population diversity and selection pressures in the system. Therefore, the pathway to attenuation or to evolution in cell cultures, in general, may differ even for the same PPRV strain depending on the method used. For example, in another attempt to produce vaccine from the same wild-type strain, loss of clinical symptoms of PPRV was not observed before the 65th passage [40] much later than the 20th passage in the first study [10].",
+      "textSha256": "2ef01a7175f3bfa12c64de60ba951bd785345cb6d249fd8491d36d22ba808099",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:301759df382ebc1da0404bc5ddbdadc8e87db3485d963dd50f615a75e11a6512",
+      "text": "The distribution of single nucleotide polymorphisms (SNP) along the genomes is shown in Figure 2. Variants were found throughout the genome, although fewer were observed along the L viral protein.",
+      "textSha256": "301759df382ebc1da0404bc5ddbdadc8e87db3485d963dd50f615a75e11a6512",
+      "section": "3.2. Appearance of Variants in Intermediate Attenuation Passages",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:378ccd3b4717b9b025a87050928b474ab4a41143dd6cae65ade423a87fa8063f",
+      "text": "All genomes obtained were aligned to PPRV genomes publicly available on GenBank using Clustal W as implemented in the Bioedit software to assess nucleotide variability across PPRV strains.",
+      "textSha256": "378ccd3b4717b9b025a87050928b474ab4a41143dd6cae65ade423a87fa8063f",
+      "section": "2.4. Bioinformatic Analyses",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:38053747d0f1d6ebfa745fe5e688666237f1d0e146bc88fe216aa611456e90d3",
+      "text": "At the earliest passage at our disposal (Passage 47 on Vero cells + one passage on CHS cells), 12 out of the 18 mutations were present at a frequency of 100% (Table 1). However, a variant was identified at a low frequency (2–3%) at position 36 in most passages after passage 47. Five of the remaining six mutations appeared between P47 and P62. Three of these mutations were already present at a frequency of 100% at P62, whereas the “vaccine” variant reached 100% frequency at P65 for position 36 and at P69 for position 8829. RACE PCR and Sanger sequencing of the PPRV genome leader and trailer regions showed that the mutation at position 15,946 appeared in the population at passage 58 on Vero cells. Both vaccine and wild type variants were observed on the chromatogram at position 5 in the leader region of PPRV genome for P65. Only the vaccine variant was observed at P67 at the same position (Supplementary Figure S1).",
+      "textSha256": "38053747d0f1d6ebfa745fe5e688666237f1d0e146bc88fe216aa611456e90d3",
+      "section": "3.2. Appearance of Variants in Intermediate Attenuation Passages",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:3cec4fe5987714f2ff0d8cb1cea8632db3b5aa8968cac3498c21e451c301cd3c",
+      "text": "Taken together, these studies of MeV suggest that all 18 mutations observed between virulent and attenuated PPRV Nigeria 75/1 strains could play a role in its attenuation. Our study provides only a few clues to whether some mutations are more important than others. Indeed, 12 out of 18 mutations were already fixed in the viral population at passage 47. According to the results of the original attenuation experiments [10], after 20 passages in cell cultures, Nigeria 75/1 strain provoked only a transitory rise in temperature over a period of 48 h following the incubation period (5–6 days) when inoculated in goats. From the 55th passage on, infected animals presented no clinical signs of the infection, and were unable to infect naïve goats through direct contact. Therefore, the key mutations for attenuation of the wild type strain should be among the 12 mutations that appeared before passage 55. Sequencing of the passages before passage 47 would be necessary to identify the time of appearance of the 12 mutations during the attenuation process and perhaps to be able to link some of them with the loss of symptoms in goats.",
+      "textSha256": "3cec4fe5987714f2ff0d8cb1cea8632db3b5aa8968cac3498c21e451c301cd3c",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:3ec1a3b94150ac44b49932644f0cc8b7608f2622d1a70040ecf8d53df22e9eb7",
+      "text": "Risk of reversion to virulence is poorly studied in morbilliviruses, maybe because so far, there have been no reports from the field of potential reversion to virulence of PPR, rinderpest or measles vaccines. However, due to the genetic plasticity of the RNA viruses, it would be possible for mutations associated with a reversion to virulence to be generated in a viral population. Notably, work with live attenuated vaccines of other viruses, such as Rift Valley Fever virus, show that genetic drift during cell passage may present a risk of reversal [15].",
+      "textSha256": "3ec1a3b94150ac44b49932644f0cc8b7608f2622d1a70040ecf8d53df22e9eb7",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:42d1cb8d3fed7698d10c841864a6a972c7483c4b5615e65561f44c6b9ac6de3d",
+      "text": "Viral RNA extraction was performed with a KingFisherTM mL extraction robot and the ID kit Gene™ Mag Universal Extraction (IDvet, Grabels, France), following the manufacturer’s instructions. cDNA synthesis and PCR amplification of the complete PPRV genome was performed on five overlapping fragments: F1 (4050 pb), F2 (3663 pb), F3 (3816 pb), F4 (3800 pb) and F5 (3335 pb). The details of the primers used are provided in Supplementary Table S1. cDNA synthesis was performed with a Reverse Transcriptase (RT) (RevertAid RT kit, Thermo Scientific, Courtaboeuf, France) and the specific primers of each fragment (F1 to F5), following the instructions provided with the kit. The RT-PCR program was set up as follows: 65 °C for 5 min, 42 °C for 60 min and 70 °C for 5 min. First-strand cDNA of each fragment was then amplified by PCR according to the kit protocol KAPA DNA Polymerase 250 unit (KAPA HiFi PCR Kit Kapa Biosystems, Champagne-au-Mont-d’Or, France). PCR of fragment 1 was performed with the following program: 95 °C for 3 min, 10 amplification cycles (20 s at 98 °C, 15 s at 55 °C and 4 min at 72 °C), 25 amplification cycles (20 s at 98 °C, 15 s at 58.9 °C and 4 min at 72 °C) and a final ext",
+      "textSha256": "42d1cb8d3fed7698d10c841864a6a972c7483c4b5615e65561f44c6b9ac6de3d",
+      "section": "2.3. High Throughput Genome Sequencing of PPR Virus Populations",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:50d08c1c9661b4c5fd2a4c1aa00ee6f1293850a689633f4b6a55934c87041ce4",
+      "text": "The genetic distance between the consensus sequence pairs obtained was calculated using the Manhattan distance method. The Manhattan distance between the viral population and consensus of the same sample was used as a measure of intra-sample genetic diversity [26]. A matrix was constructed where the part below the diagonal contains the inter-sample Manhattan distances between pairs of consensus sequences, the part above the diagonal contains the inter-sample Manhattan distances between the frequencies of the variants, and the diagonal represents the intra-sample Manhattan distances between the consensus sequence and the frequency of the variants. The different distance matrices obtained were used to visualize in two dimensions the genetic difference between strains following Höper et al. (2015) using the package Classical (Metric) Multidimensional Scaling (cmdscale) in R Studio version 1.1.456.",
+      "textSha256": "50d08c1c9661b4c5fd2a4c1aa00ee6f1293850a689633f4b6a55934c87041ce4",
+      "section": "2.4. Bioinformatic Analyses",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:50e84faf8e31e6e7a4e358f0ac8036a15862aa91e0d6a42d39b8956182e5aa6d",
+      "text": "The Vero and CHS cells cultured in a MEM medium (minimum essential medium Eagle). C3H/10T1/2 (10T1/2) cells, a mouse fibroblastic embryonic cell line (ATCC CCL-226, Manassas, Virginia, USA) were cultured in basal medium Eagle (BME). All media were supplemented with 2 mM L-Glutamine and 10% fetal bovine serum.",
+      "textSha256": "50e84faf8e31e6e7a4e358f0ac8036a15862aa91e0d6a42d39b8956182e5aa6d",
+      "section": "2.2. Cell Culture Passages",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:52e27c17e1d72a46ef2fe9dfcbc1392c21e63ed57d340bbcb4ed240e86e587fd",
+      "text": "The quantitative PCR (Q-PCR) “Library quantification kit” (Takara Clonetech, St-Germain-en-Laye. France) was performed according to the manufacturer’s instructions on a LightCycler instrument (Roche, France) to assess the exact quantity of material for each library. The distribution of fragment sizes within each library was analyzed on an Agilent 2100 bioanalyzer with the Agilent high sensitivity DNA kit (Agilent Technologies, Les Ulis, France), according to the manufacturer’s instructions. The quantity and average size of each library were used to pool the libraries in an equimolar manner.",
+      "textSha256": "52e27c17e1d72a46ef2fe9dfcbc1392c21e63ed57d340bbcb4ed240e86e587fd",
+      "section": "2.3. High Throughput Genome Sequencing of PPR Virus Populations",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:5ffc6b01d7b630bc5dc80fc841efc2ae78feddf10dd748cf6ba3f1fb6361302d",
+      "text": "The 10T1/2 cell line was used in this study to evaluate the virulence status of different PPRV passages. Indeed, this cell line has previously shown different infection phenotype when infected by the PPRV vaccine strain or wild Nigeria 75/1 strain [20]. Virus infection was observed using immunofluorescence based on antibodies targeting the viral N protein [27]. Viral suspensions were first titrated using the method of Spearman–Karber. A 96-well flat-bottom plate was seeded with 2.104 cells per well. Different wells were infected with different viral suspensions with a multiplicity of infection (MOI) between 0.1 and 0.001 (depending on the different titers obtained). Parallel infections were carried out on Vero cells. Once the cytopathogenic effect (CPE) reached 50–60% in the Vero cells, infection of both cell types was stopped by removing the culture medium and adding an ice-cold 80% acetone solution to permeabilize cell membranes after which the cells were incubated at −20 °C for 30 min. Acetone was removed and the cells were washed three times with PBS 1X to remove excess acetone. N-antibody coupled with TRITC fluorochrome was added at a dilution of 1:100. The cells were incubate",
+      "textSha256": "5ffc6b01d7b630bc5dc80fc841efc2ae78feddf10dd748cf6ba3f1fb6361302d",
+      "section": "2.5. Immunofluorescence on 10T1/2 Cells",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:6ac38b750785b55478e0875d2835100fe0981b73370f37d8e995f25cda849156",
+      "text": "For the wild type Nigeria strain, the genome of the vaccine strain Nigeria 75/1 (GenBank Accession n° KY628761) was first used as a reference. For all other passages, the genome of the wild type Nigeria strain was used as a reference to highlight evolution towards attenuation. The analysis was performed on the SouthGreen computing cluster (CIRAD, Montpellier, France). Geneious R11 and IGV (Integrative Genome Viewer) software were used to visualize variants and to double-check alignment quality.",
+      "textSha256": "6ac38b750785b55478e0875d2835100fe0981b73370f37d8e995f25cda849156",
+      "section": "2.4. Bioinformatic Analyses",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:761733733fe510244fa8a22ddcd0df7047a49792ab58b6b3fea6d0fc5cd0af05",
+      "text": "PPRV is an enveloped virus with a single negative RNA strand encoding six structural proteins: nucleoproteins (N), phosphoproteins (P), matrix proteins (M), fusion proteins (F), hemagglutinin proteins (H) and large proteins (L). The P gene also encodes two non-structural proteins, V and C. The N protein encapsidates the viral genome and forms a helical nucleocapsid which interacts with the P and L proteins (RNA-dependent RNA polymerase) to form the ribonucleoprotein (RNP) complex [5]. The two membrane glycoproteins F and H are involved respectively in membrane fusion and in binding the virus to its cell receptor during infection. The M protein appears to play a complex role in virus assembly and is also necessary for infection during which the matrix protein dissociates from the viral membrane for the F glycoprotein to become fusogenic and the nucleocapsid to be released into the host’s cytoplasm [6].",
+      "textSha256": "761733733fe510244fa8a22ddcd0df7047a49792ab58b6b3fea6d0fc5cd0af05",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:76ed4aa4e2acb7328f6e56c961f1db5d91de52480f1f83a75ce6c989c1ed6ab1",
+      "text": "Synonymous mutations and mutations in non-coding regions may also be important for the Nigeria 75/1 attenuation process. Synonymous mutations may lead to codon deoptimization, a process linked to attenuation of several viruses including Zika and influenza A viruses [32,33]. Sequences of nine vaccine MeV strains compared with Edmonston wild-type measles virus sequence revealed differences in the noncoding regions of the genomes as well as in coding regions in all viral proteins [12]. The 5′/3′ UTR regions are involved in the fixation of the transcription factor for the RNA-dependent viral polymerase. All cis-acting regulatory elements such as promoters and encapsidation signals are contained in the first 107 and the last 109 nucleotides of the genome [34]. Consequently, mutations detected in the leader and trailer regions may interfere with viral replication. The mutation observed in the inter-regions between M and F could affect PPRV replication and cytopathogenicity. By having both long M and F UTRs, MeV may replicate efficiently and minimize cytopathogenicity [35]. Moreover, regions rich in GC could fold in complex secondary RNA structures and play a role in regulating transcript",
+      "textSha256": "76ed4aa4e2acb7328f6e56c961f1db5d91de52480f1f83a75ce6c989c1ed6ab1",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:7bf2e79299b9b06e0ff5b8179f96671ac5dcb79801d55de8e577a1c759e3abaf",
+      "text": "Results of in vitro infections of 10T1/2 cells suggested that the mutation at position 5 in the leader region of the PPRV genome is very important for the capacity of virus replication in this cell type. It is not clear if this mutation is also important for in vivo virulence. However, comparisons of PPRV genomes available in GenBank show that, to date, this mutation has only been found in vaccine strains and in one strain isolated in Ethiopia in 1994 (GenBank accession number: KJ867542). This mutation is present in other paramyxoviruses, either in vaccines or virulent strains [36,37]. In addition, IFIT-1, an interferon-induced antiviral effector, can bind to the 5′ UTR region. Mutations in the 5′ UTR have been reported to block recognition of IFT-1, and therefore, could disrupt the function of this antiviral protein [38]. Conversely, the attenuation process may involve mutations in the 5′ UTR, which could facilitate IFIT-1 binding and immune restriction.",
+      "textSha256": "7bf2e79299b9b06e0ff5b8179f96671ac5dcb79801d55de8e577a1c759e3abaf",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:7e2eb4df97f8070ccd6ec9386e643d09257866e939cef88556b128c62ab2d244",
+      "text": "Two types of cells (Vero or CHS) were used to produce up to 10 new passages from the vaccine strain. Comparison of viral genetic diversity within the two types of cells (Vero or CHS) revealed a strong increase in the amount of SNPs in the 5th passage produced on CHS (called Vero75 CHS5) compared to the 5th passage produced on Vero cells (called Vero80, 81 SNPs in Vero 80 versus 394 SNPs in Vero 75 CHS 5). However, after 10 passages, the same amount of SNPs was observed in both types of cells (Vero 85 = 366 SNPs, Vero 75 CHS 10 = 377). NMDS analyses showed that the evolution of passages after the vaccine strain differed between historical passages (P90, P99, P130, P140) and the newly produced passages (P80, P85, V75C5, V75P10, Figure 3). When only the consensus sequences were used to calculate genetic distances, the distribution of strains in the graph coincided with sequential cell passages (Figure 3A). When all the variants in each population were taken into account to compute genetic distances, the distribution appeared to be more complex (Figure 3B). The genetic differentiation of V75C5 and V75C10 from other passages was more apparent. Genetic diversity appeared especially high ",
+      "textSha256": "7e2eb4df97f8070ccd6ec9386e643d09257866e939cef88556b128c62ab2d244",
+      "section": "3.3. Appearance of Genetic Variants in Passages after the Vaccine Master Seed",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:7f609e483a446d3be712fda83da7dffcc633ccf0924b9b7a9e4b6823a07dc29c",
+      "text": "High throughput sequencing is a powerful tool to explore virus genetic diversity, and therefore, to monitor the emergence and fixation of new variants over time. In particular, the technique has been used to study intra-host diversity of RNA viruses, including West Nile, Newcastle Disease, Chikungunya, and Dengue fever viruses [16,17,18,19]. The technique could be used to monitor the evolution of genetic diversity in viral population in vitro during the attenuation process and could help identify specific mutations and genome positions which influence the virulence/attenuation of PPRV. CIRAD holds the original wild type strain at the origin of the vaccine Nigeria 75/1, some of the historical cell culture passages that led to the attenuation of this strain, and also up to the 140 passages produced after the vaccine. These passages offer a unique opportunity to explore the evolution of attenuation of the PPR vaccine strain Nigeria 75/1, its genetic plasticity and risk of virulence reversion, over cell passages.",
+      "textSha256": "7f609e483a446d3be712fda83da7dffcc633ccf0924b9b7a9e4b6823a07dc29c",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:86781bcc710c28bac77cf8ae8488bb578b18491c29fea53fc96f82cd8177c788",
+      "text": "Samples were diluted to 0.2 ng/µL, and library preparation was performed according to the instructions provided in the Nextera kit (Illumina). The libraries were prepared in “dual index”, i.e., using two indexes for each sample.",
+      "textSha256": "86781bcc710c28bac77cf8ae8488bb578b18491c29fea53fc96f82cd8177c788",
+      "section": "2.3. High Throughput Genome Sequencing of PPR Virus Populations",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:89ffb5966283e5fb999015d28a6cb44cda4158930d751233c183061898d3e39d",
+      "text": "The extremities of the genomes are usually very difficult to obtain by NGS sequencing because only a few or no good quality reads are obtained in these regions. To complete the extremities of the genome, RACE PCR (rapid amplification of cDNA-ends by polymerase chain reaction) was performed following the instructions in the 5′/3′ RACE kit second-generation (Roche, France) [23]. The PCR products obtained were sequenced using classical Sanger method at Genewiz (Bishop’s Stortford, United Kingdom).",
+      "textSha256": "89ffb5966283e5fb999015d28a6cb44cda4158930d751233c183061898d3e39d",
+      "section": "2.3. High Throughput Genome Sequencing of PPR Virus Populations",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:95e12d67693d9d5e42ee4656405671c1212386c37b486d1266b0724c049e743f",
+      "text": "Sequencing was done on a MiSeq Illumina machine at the AGAP sequencing platform (CIRAD, Montpellier, France). The samples were pooled in a group of maximum eight samples to increase the chances of obtaining a minimum depth of 100× across the entire PPR genome to study genetic diversity within viral populations.",
+      "textSha256": "95e12d67693d9d5e42ee4656405671c1212386c37b486d1266b0724c049e743f",
+      "section": "2.3. High Throughput Genome Sequencing of PPR Virus Populations",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:9b1801b2d3f1526dc82a769413a01ffce92a4b158a95afec3ae155ee97806f21",
+      "text": "PPR eradication efforts rely mainly on massive vaccination campaigns. Like for other morbilliviruses such as measles and rinderpest virus, PPRV vaccines are the product of the successful attenuation of wild virus strains [7,8]. One of the most widely used PPR vaccines is the Nigeria 75/1 strain obtained after attenuation by repeated passages in cell cultures of the wild-type isolate collected from sick sheep and goats during PPR outbreaks in Nigeria [9]. Seventy-five cell passages were performed on Vero cells to produce the attenuated vaccine strain. To assess residual virulence during the attenuation process, susceptible goats were infected with intermediate passages. Infection with the 20th passage still induced mild and transient hyperthermia for 48 h, but no other clinical signs. The 55th, 58th, and 61st passages induced no clinical signs but were able to confer protection against additional experimental infection with PPRV [10]. Additional passages were necessary to obtain a purified clone to be used for vaccine production (Adama Diallo, personal communication).",
+      "textSha256": "9b1801b2d3f1526dc82a769413a01ffce92a4b158a95afec3ae155ee97806f21",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:9d1ec4146220e37262f8cbdfe255e58cbfd4a96a5905c0132c59866164478d8a",
+      "text": "The mechanisms and factors involved in the attenuation of morbilliviruses remain poorly known. Attenuation processes generally involve the occurrence and selection of several mutations along the genome. Mutation rates and selection pressure depend on the virus strain and on the cells used for isolation and attenuation.",
+      "textSha256": "9d1ec4146220e37262f8cbdfe255e58cbfd4a96a5905c0132c59866164478d8a",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:a0b0f838e2711721a38c5f59416b759fcbd0c56a5e3ea04cf28572bab8bb3d30",
+      "text": "For the wild type Nigeria 75/1, library preparation and sequencing had been done before this study using the HiSeq Illumina platform (Macrogen, South Korea). For the vaccine strain, deep-sequencing data had already been obtained in our laboratory (Kwiatek, personal communication). For all the other strains, the protocol below was followed. The vaccine strain was sequenced again with the following protocol.",
+      "textSha256": "a0b0f838e2711721a38c5f59416b759fcbd0c56a5e3ea04cf28572bab8bb3d30",
+      "section": "2.3. High Throughput Genome Sequencing of PPR Virus Populations",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:a0bcfad6b05cbb43ca1603ced793d8bcca5672d09185444bd3d455d37f449316",
+      "text": "Unlike virulent strains, PPRV vaccine strains are only lymphotropic and no longer epitheliotropic, impeding virus shedding, and transmission between animals [10]. Mutations in the coding sequence of P/V/C and M proteins may modify cell tropism and pathogenicity of the vaccine strain. Notably, comparative nucleotide sequence analyses revealed that only two nucleotide differences separated two measles virus strains with different cell tropism and pathogenicity, one in the P/V/C gene and the other in the M gene [11].",
+      "textSha256": "a0bcfad6b05cbb43ca1603ced793d8bcca5672d09185444bd3d455d37f449316",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:a3e1d3f0debe3198c9cd36874fc5e49427676e953695825317ad99a47ee3c587",
+      "text": "In the measles virus (MeV), another morbillivirus, it has been shown that a strain isolated from the same patient with acute measles, whether isolated in B95a cells or on Vero cells, induced typical measles or no clinical signs at all, respectively, in infected monkeys. Both isolates differed in only two nucleotide mutations, one on the P/V/C gene and the other on the M gene. In this case, these differences appeared to be responsible for discrepancies in the cell tropism and pathogenicity of MeV [11,12].",
+      "textSha256": "a3e1d3f0debe3198c9cd36874fc5e49427676e953695825317ad99a47ee3c587",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:a74cb76b2b14647ef77d7b121fb0739af5d3a9b2ab563d7a119cd265068feff2",
+      "text": "The virus causing PPR is a non-segmented RNA virus of the genus Morbillivirus in the family Paramyxoviridae. Recently, the International Committee on Taxonomy of Viruses (ICTV) has changed the name of the virus from peste des petits ruminants virus to Small ruminant morbillivirus [4]. Here, the abbreviation PPRV will be used throughout the text for the PPR virus to avoid confusing non-specialist readers interested in the global PPR eradication campaign.",
+      "textSha256": "a74cb76b2b14647ef77d7b121fb0739af5d3a9b2ab563d7a119cd265068feff2",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:ac8575f8c8c22918257c17ccaf2c279657f71572a4cd738716c9033c5aed8091",
+      "text": "Peste des Petits Ruminants (PPR) is a highly infectious disease caused by a virus of the Morbillivirus genus, within the Paramyxoviridae family [1]. Small ruminants (sheep and goats) are the main hosts of PPR. PPR is an important disease burden and threatens the livelihoods and food security of smallholder farmers across Africa, the Middle East, and Asia [2]. Because of its impact, the FAO and OIE launched a campaign for the global eradication of PPR [3].",
+      "textSha256": "ac8575f8c8c22918257c17ccaf2c279657f71572a4cd738716c9033c5aed8091",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:b48188b28f49a74d945fbdfed5630dbe4ee76f7eb0f932b7fa22bd6b7565dec2",
+      "text": "ension step at 72 °C for 4 min. The PCR program for the other fragments was 95 °C for 3 min, 10 amplification cycles (20 s at 98 °C, 15 s at 50 °C and 4 min at 72 °C), 25 amplification cycles (20 s at 98 °C, 15 s at 55.2 °C and 4 min at 72 °C) and a final extension step at 72 °C for 4 min. The PCR products were then separated by electrophoresis on 1.5% agarose gel and the fragments of the expected sizes excised and purified using the NucleoSpin® Gel and PCR Clean-up kit purification kit following the manufacturer’s instructions (Machery-Nagel, Hoerdt, France). The different amplified fragments were quantified using a Qubit fluorometer (Qubit® 2.0 fluorometer, Thermo Scientific, Courtaboeuf, France) and pooled in a single tube in an equimolar manner. The pool was used to prepare sequencing libraries.",
+      "textSha256": "b48188b28f49a74d945fbdfed5630dbe4ee76f7eb0f932b7fa22bd6b7565dec2",
+      "section": "2.3. High Throughput Genome Sequencing of PPR Virus Populations",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:b69b58402f2eecb0f2b680e68a9995f6628daaa4ece50dacc3847bf0b2be416d",
+      "text": "in P70, isolating this passage from previous or subsequent passages. P90 was in an intermediate position between wild type and vaccine strains.",
+      "textSha256": "b69b58402f2eecb0f2b680e68a9995f6628daaa4ece50dacc3847bf0b2be416d",
+      "section": "3.3. Appearance of Genetic Variants in Passages after the Vaccine Master Seed",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:b6d575b95075cef9e3fffeadb0354b5d43afa249bd882a40bd1aa44fb2d3821a",
+      "text": "Our results also identified some diversity of variants in each virus population. Low-frequency variants appeared to be distributed along the whole genome in a consistent manner across passages. Our results showed no low-frequency variants at the positions of the 18 mutations potentially associated with attenuation, except position 36 and 4046. These two positions are variable across PPRV lineages, suggesting that the presence or absence of specific variant at these positions is not important for the attenuation of PPRV. In some instances, some variants increased in frequency and became fixed in the population (for example T1359A, fixed after the passage 130, Supplementary Figure S2), suggesting selection pressure possibly favoring adaptation to the cell culture system [28]. Results from passages performed in parallel on Vero and CHS cells show that diversity is higher in CHS cells, especially after five passages. Notably, a wild type variant at one of the 18 mutations potentially associated with attenuation (position 5627) re-appeared at low frequency. These results suggest that the virus is subject to different selection pressure in different types of cells, with CHS cells represe",
+      "textSha256": "b6d575b95075cef9e3fffeadb0354b5d43afa249bd882a40bd1aa44fb2d3821a",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:b85c4595d021d0a377cf7e04e28f48b07818d627199431aeb3568b2dd12be81e",
+      "text": "Better assessment of the evolution of attenuation and of viral populations in cell cultures is especially important for PPRV, as it may help identify specific mutations or genome positions which influence the virulence/attenuation of PPRV. The safety and efficacy of the Nigeria 75/1 vaccine strain is already well characterized [13], and its genome has been fully sequenced, notably using deep sequencing in the framework of quality control of the master seed held by CIRAD (Sequence Read Archive, accession number SRP100964). Currently, more than 20 government-backed and private companies produce the Nigeria 75/1 vaccine. Producers are typically advised not to go further than five cell passages of the vaccine seed during production to avoid risks of reduced vaccine efficacy and of eventual reversal to virulence [14]. However, limited information is available on whether these guidelines are followed or even adopted.",
+      "textSha256": "b85c4595d021d0a377cf7e04e28f48b07818d627199431aeb3568b2dd12be81e",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:bdbc9aaaec73aed81944c6beb2a5a8248aeb0033d22a598bc6f93422502bcb24",
+      "text": "In this study, we applied high throughput sequencing to the different cell passages of PPRV during and after attenuation of the Nigeria 75/1 strain in different cell types. Additionally, we used intermediate PPRV passages to infect a murine cell line known to be differentially affected by virulent and attenuated PPRV strains [20]. The immunofluorescence test was used to analyze the level of infection at different passages in the murine cell line to help identify mutations with a putative role in virus attenuation.",
+      "textSha256": "bdbc9aaaec73aed81944c6beb2a5a8248aeb0033d22a598bc6f93422502bcb24",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:c4dc3152421f71393daf833deda722c0ce9c4cc98b9342ce8f85e932538c16f4",
+      "text": "During the development of the PPR Nigeria 75/1 vaccine, the viral strain, attenuated after 75 passages in cell cultures, underwent additional passages (from passage 75 up to passage 140). CIRAD also stores some of these posterior passages (P89, P90, P99, P130, P149). However, the passages directly following the vaccine strain (passages 76 to 85) were not available. To test the genetic stability of the vaccine in the first few passages in a different type of cells, 10 additional passages were performed starting from the 75th passage on two types of cells in parallel: Vero cells and CHS cells.",
+      "textSha256": "c4dc3152421f71393daf833deda722c0ce9c4cc98b9342ce8f85e932538c16f4",
+      "section": "2.1. Viral Strains",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:c8acce9850b64ae1d15c72da3ff25137399efd8f452315ca68a29cdb810691ca",
+      "text": "For the wild type, data on variant frequencies were not used for the analyses, as different sequencing protocols had been used and the results concerning genetic diversity were, therefore, not comparable.",
+      "textSha256": "c8acce9850b64ae1d15c72da3ff25137399efd8f452315ca68a29cdb810691ca",
+      "section": "2.4. Bioinformatic Analyses",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:cfcc9ec0dbf2007e8b6a0ab98140c4249b640ed08848f604746f7cc091b284d2",
+      "text": "Viral strains available at CIRAD include the wild type Nigeria 75/1 strain, and intermediate passages 47 to 75 (passage 75 corresponds to the vaccine master seed). In the case of P47, titer was extremely low, and an additional passage on CV1 cells expressing the goat-sheep Signaling Lymphocyte Activation Molecule SLAM (CHS cells) [21] was needed to recover a culture with a sufficiently high titer to allow genome sequencing and infection studies.",
+      "textSha256": "cfcc9ec0dbf2007e8b6a0ab98140c4249b640ed08848f604746f7cc091b284d2",
+      "section": "2.1. Viral Strains",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:d07eccda21b999c7ed73fb5771555993e3a72290f6fed242d3829c412cb4c2eb",
+      "text": "Our results show that only 18 mutations separate the wild type strain and the vaccine strain. Even if the wild type strain was not highly pathogenic, it still provoked clinical symptoms and could be transmitted [10]. Therefore, some of these mutations may play an important role in determining PPRV pathogenicity.",
+      "textSha256": "d07eccda21b999c7ed73fb5771555993e3a72290f6fed242d3829c412cb4c2eb",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:d2d7647f7016decf5746c0fee327e2449ed35b4c7c3d87dfb5f9fb1b15eec8fa",
+      "text": "In this cellular model, immunofluorescence tests revealed a large number of viral particles in cells infected by the wild type Nigeria strain, and in all intermediate passages up to passage 65. No or few viral particles were detected in cells infected with the vaccine strain, or in passages 67 and beyond (Figure 4).",
+      "textSha256": "d2d7647f7016decf5746c0fee327e2449ed35b4c7c3d87dfb5f9fb1b15eec8fa",
+      "section": "3.4. In Vitro Infection of 10T1/2 Cell Line",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:deed996784afc3cf18c3da32537089fb87f8160a496a2df6780714ffb9c84405",
+      "text": "Thirteen mutations were located in coding regions of the viral proteins, of which nine were non-synonymous mutations. Some of these mutations may modify important protein-protein interactions. Mutations in glycoproteins F and H may affect the capacity of the viral particle to bind to cell receptors, and therefore, could directly affect the virus entry mediated by F protein and triggered by an interaction with H protein [11]. As observed in the measles virus, adaptation of PPRV to Vero cell culture may procure the ability to use the complement regulator CD46 as a major receptor to mediate virus entry and intercellular fusion [28].",
+      "textSha256": "deed996784afc3cf18c3da32537089fb87f8160a496a2df6780714ffb9c84405",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:eb94c7952db72187cb67157f09c237d79af9825862d3378d24a23f2700c9567f",
+      "text": "At the end of the Illumina sequencing, the raw data obtained were first analyzed using a homemade bioinformatics pipeline (https://github.com/loire/Varhap) to determine the consensus sequence within the sample, as well as to detect nucleotide variations (SNVs) within the population. The pipeline calls for modules available on SAMtools [24] for the different steps of the analysis, including alignment of reads (BWA) and variant calling freebayes [25]. Variant Call Format (VCF) files summarised the exact proportion of each variant detected. These variants were determined by applying a filter on raw data. The filter most frequently used to detect variants in this study was (vcffilter -f “QA/AO > 10 & AO/RO > 0.01 & DP > 100 & RPL > 2 & RPR > 2 & SAF > 2 & SAR > 2”) where QA represents the addition of base? “A” qualities, A0 (A for Alternative) represents the number of reads on the alternative base, R0 (R for reference) represents the number of reads on the reference base, DP represents the depth, RPR and RPL reads “balanced” to each side (left and right) of the site. SAF/SAR represent the number of reads on the forward/reverse sequences.",
+      "textSha256": "eb94c7952db72187cb67157f09c237d79af9825862d3378d24a23f2700c9567f",
+      "section": "2.4. Bioinformatic Analyses",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:f4f05597f738c820ce8ccd87b9ab0e6e7feb328b08ce2f5b2bb50a5bc3a7effb",
+      "text": "Non-synonymous mutations were observed at positions: 1513 (L => P), 3158 (G => E), 3694 (K => R), 4046 (R => S), 6422 (K => E), 7384 (N => T), 8829 (R => S), 12193 (D => A) and 15777 (D => N). All this information is summarized in Table 1.",
+      "textSha256": "f4f05597f738c820ce8ccd87b9ab0e6e7feb328b08ce2f5b2bb50a5bc3a7effb",
+      "section": "3.1. Comparison of Consensus Genome between PPRV Wild Type and Vaccine Nigeria 75/1 Strain",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:f9d32d86956e51bdba85fcbeaeb2e031c61edd23e806ced7de8ab913fd85a55b",
+      "text": "d at 37 °C for 30 min and then washed three times with PBS 1X. A volume of 100 µl of PBS was then added to each well before the cells were observed using a fluorescence microscope.",
+      "textSha256": "f9d32d86956e51bdba85fcbeaeb2e031c61edd23e806ced7de8ab913fd85a55b",
+      "section": "2.5. Immunofluorescence on 10T1/2 Cells",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/v11080724:ff042861fe527b1716e8747f0858540a7c8ba4f9889f0b11b669b8a6d8ac2389",
+      "text": "Twelve out of the 18 mutations observed are at genome positions that are not variable in other PPRV genome strains available publicly (see Supplementary Material). The vaccine variants at position 5 and 1513 are shared with another vaccine strain (Sungri 1996). Positions 36, 221, 4046, and 4559 are variable in multiple PPRV genome included in the alignment (see Supplementary Material).",
+      "textSha256": "ff042861fe527b1716e8747f0858540a7c8ba4f9889f0b11b669b8a6d8ac2389",
+      "section": "3.1. Comparison of Consensus Genome between PPRV Wild Type and Vaccine Nigeria 75/1 Strain",
+      "source": {
+        "pmcid": "PMC6724400",
+        "doi": "10.3390/v11080724",
+        "url": "https://doi.org/10.3390/v11080724",
+        "title": "Evolution of Attenuation and Risk of Reversal in Peste des Petits Ruminants Vaccine Strain Nigeria 75/1",
+        "authors": [
+          "Roger-junior Eloiflin",
+          "Marie Boyer",
+          "Olivier Kwiatek",
+          "Samia Guendouz",
+          "Etienne Loire",
+          "Renata Servan de Almeida",
+          "Geneviève Libeau",
+          "Arnaud Bataille"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6724400/fullTextXML",
+        "retrievalSha256": "a8c55daf97ff4c0066125577545cceffd12cb3a8b64f67bae57118ed1eb73bfd"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

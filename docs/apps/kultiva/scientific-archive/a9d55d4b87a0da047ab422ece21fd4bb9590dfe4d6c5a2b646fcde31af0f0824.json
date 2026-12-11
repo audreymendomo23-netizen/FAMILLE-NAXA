@@ -1,0 +1,1060 @@
+{
+  "source": {
+    "pmcid": "PMC13840157",
+    "doi": "10.7717/peerj.22006",
+    "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+    "authors": [
+      "Jinjin Wang",
+      "Meijie Liao",
+      "Jianlong Ge",
+      "Bin Li",
+      "Xiaojun Rong",
+      "Yingeng Wang",
+      "Mingliang Sun",
+      "Qingyu Zhang",
+      "Aijun Cui",
+      "Xiaodong Bian",
+      "Yongxiang Yu"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+    "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+    "reportSha256": "51ab7008166c3f65467676b8f88532afa5a8055defa864b79cfc9035433eca6d",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.7717/peerj.22006:1412eade7b1e878ea01a7460f6e8a19f741f9eb82dd1d1b2c3e6b3fd4e6694b9",
+      "text": " mainly from Bacteroidota Bacteroidetes, Desulfobacterota Desulfobacterales and Proteobacteria Chromatiales, a total of seven specific bacteria groups.",
+      "textSha256": "1412eade7b1e878ea01a7460f6e8a19f741f9eb82dd1d1b2c3e6b3fd4e6694b9",
+      "section": "Analysis of significantly different microflora in different samples",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:170a50ed90eb755cacedf436d1b8d8b285ebcb062d9a29fc4b91a5c2faf2a741",
+      "text": "In recent years, the gradual development and utilization of fishery resources have led to the advancement of aquaculture in the region, significantly contributing to the income of local residents (Brodie et al., 2020; Golden et al., 2022). Throughout the global evolution of aquaculture, environmental factors—particularly the local microbial community—have emerged as critical determinants of the healthy growth of aquaculture species (Kraly, Weitzman & Filgueira, 2022; Fallet et al., 2022). To enhance our understanding of the environmental micro-ecological characteristics associated with aquaculture development of in Kiribati, this study collected water and sediment samples from various aquaculture locations. This analysis of microbial community structure and diversity provides a scientific foundation for comprehending the micro-ecological conditions of aquaculture areas in Kiribati and supports the sustainable development of the aquaculture industry.",
+      "textSha256": "170a50ed90eb755cacedf436d1b8d8b285ebcb062d9a29fc4b91a5c2faf2a741",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:1a16b1d94c70e640e56023bb704aa2454b437ae0d5654c56ecead22cf2662d78",
+      "text": "At the family level, the analysis of the microflora structure characteristics of water and sediment samples revealed that the dominant microflora in the water samples were primarily Rhodobacteraceae, Flavobacteriaceae, and Chromatiaceae. Similarly, the dominant bacterial groups in the sediment samples included Rhodobacteraceae, Saprospiraceae, and Chromatiaceae. Rhodobacteraceae plays a crucial role in promoting algal growth and accelerating the carbon cycle in marine environments (Isaac, Mohamed & Amin, 2024), with its product, tropodithietic acid, exhibiting antibacterial properties (Henriksen et al., 2022). In recent years, several species of Rubrobacteriaceae have gained prominence in probiotics research. Flavobacteriaceae are significant in mitigating organic matter pollution, such as petroleum, and in facilitating the carbon cycle (Gavriilidou et al., 2020; Shih et al., 2023). Chromatiaceae play an important role in photosynthesis, sulfide treatment, sulfur cycling, and potential bioremediation and energy production (Sattley et al., 2022; Amulyasai et al., 2022). Saprospiraceae, a class of bacteria, is vital for ecosystem functioning, particularly in the decomposition of orga",
+      "textSha256": "1a16b1d94c70e640e56023bb704aa2454b437ae0d5654c56ecead22cf2662d78",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:24626d05788507d9109322acacecce4c5d3b68eedb1ac4ee0b859653803fe6a5",
+      "text": "In this study, LEfSe analysis was performed on the microbial communities in the sediment of canal (NI2), small aquaculture pond (NI3) and large aquaculture pond (NI4), a annular tree diagram of species information of different bacterial communities was constructed (Fig. 7A), and the microbial communities with significant differences (P < 0.05) in different groups were screened (Fig. 7B). According to the analysis of the bacterial communities with LDA > 4, there were 26 microbial communities with significant differences among the three groups. The bacteria with significant differences are mainly from five phyla: Proteobacteria, Bacteroidota, Desulfobacterota, Actinobacteriota and Spirochaetota. Among them, NI2 has the largest number of different bacteria groups, mainly Actinomarinales from Actinobacteriota, Flavobacteriales from Bacteroidota, Rhodobacterales from Proteobacteria, a total of 10 specific bacteria groups. Secondly, the bacteria community of NI3 is mainly Chitinophagales from Bacteroidota, Tistrellales from Proteobacteria, and Spirochaetales from Spirochaetota, a total of nine specific bacteria groups. However, the number of different bacteria in NI4 is relatively small,",
+      "textSha256": "24626d05788507d9109322acacecce4c5d3b68eedb1ac4ee0b859653803fe6a5",
+      "section": "Analysis of significantly different microflora in different samples",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:446d50308e33020225020c018bb5ef7560c1eb06d88fa82c965b367cb51d4961",
+      "text": "This study focuses on the remarkably understudied yet ecologically significant coastal ecosystems of Kiribati, addressing the gap in microbial data for this region and elucidating the characteristics of its microbial communities under unique environmental pressures. These findings provide a critical foundation for the sustainable management of local aquaculture and the conservation of its pristine ecosystems. Furthermore, relevant studies have shown that the abundance of microalgae, microfungi, and other eukaryotic microorganisms plays a significant role in the stability of aquatic farming environments and the health of aquatic animals (Zhou et al., 2021; Dasari et al., 2025). Subsequently, attention should be further paid to the community structure of these related microorganisms.",
+      "textSha256": "446d50308e33020225020c018bb5ef7560c1eb06d88fa82c965b367cb51d4961",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:4ce9d9477a8c66d3609179f022dbeb5b8119aad1c0850a81fc533524fcd2eb29",
+      "text": "To further investigate the differences in microbial community among the samples and to assess the impact of aquaculture activities on the structure of the microbial community, LEfSe analysis was conducted on the microbial community from four water samples: source water (SH1), canal water (SH2), a small aquaculture pond (SH3), and a large aquaculture pond (SH4). A annular tree diagram illustrating the species information of the different microbial community was constructed (Fig. 6A). Microbial community exhibiting significant differences (P < 0.05) among the various groups were identified (Fig. 6B). Analysis of the microflora with an LDA > 4 revealed that 39 microflora were significantly different across the four groups. These significantly different microbial groups primarily belonged to five phyla: Proteobacteria, Bacteroidota, Cyanobacteria, Actinobacteriota, and Thermoplasmatota. Notably, SH3 exhibited the highest number of significant difference bacterial groups, predominantly Chitinophagales and Balneolales from Bacteroidota, as well as Synechococcales from Cyanobacteria, Caulobacterales and Rhodobacterales from Proteobacteria, a total of 16 specific bacterial groups were iden",
+      "textSha256": "4ce9d9477a8c66d3609179f022dbeb5b8119aad1c0850a81fc533524fcd2eb29",
+      "section": "Analysis of significantly different microflora in different samples",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:505ea584d6be4b18e3a099c920f1b926abcd16bf3d457399f6a4bf9f906321c7",
+      "text": "lis, 2024). Furthermore, Cyanobacteria are closely linked to eutrophic conditions (Zuo et al., 2024). Given their bloom-forming potential, continued surveillance of algal abundance in this marine area is essential for early warning and prevention of red tide events. Proteobacteria include several pathogenic groups, such as Vibrio, Rickettsia, Escherichia coli, and Pseudomonas. These bacteria can persist in both organisms and the environment, posing health risks when their abundance increases or when the immunity of organisms is compromised due to environmental changes (Riley, 2020; Wibowo et al., 2021). Based on the differences in the role of different microbial community, the dynamic changes of flora structure should be paid attention to in the process of aquaculture, and proactive prevention and control measures should be implemented when the abundance of some harmful microbial community changes greatly to avoid damage and economic losses to aquaculture organisms.",
+      "textSha256": "505ea584d6be4b18e3a099c920f1b926abcd16bf3d457399f6a4bf9f906321c7",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:5e78851cdd8fd9fda8ee5f96bbe6af6a4c94b00f9da101426cae053c1c7bca60",
+      "text": "At the family level, the ten microbial community with the highest abundance were selected to construct the relative abundance map, and the results were shown in Fig. 2B. The top three predominant microbial community in the water samples were Rhodobacteraceae, Flavobacteriaceae and Chromatiaceae, with relative abundances of 16.66%, 11.84% and 12.52% in SH1, 13.27%, 12.63% and 12.51% in SH2, 19.53%, 6.01% and 7.56% in SH3, 19.52%, 12.57% and 11.32% in SH4, respectively. Similarly, the top three dominant bacterial groups in the sediment samples were Rhodobacteraceae, Saprospiraceae and Chromatiaceae, and their relative abundances were 8.57%, 11.62% and 3.62% in NI2, 3.63%, 21.62% and 7.42% in NI3, 5.09%, 15.18% and 9.16% in NI4, respectively.",
+      "textSha256": "5e78851cdd8fd9fda8ee5f96bbe6af6a4c94b00f9da101426cae053c1c7bca60",
+      "section": "Analysis of microbial community structure characteristics",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:6216cef37a991185511187c49da5887b59d0f971fd1fed73cd236a89bc6bc19e",
+      "text": "To further investigate the similarity of microbial communities among the seven sample groups, PCoA analysis was performed on water and sediment samples from various sources at the ASV level, utilizing the unweighted UniFrac algorithm (Fig. 4). The result shows that PC1 accounted for 68.97% of the variance, while PC2 contributed 11.83%, resulting in a total explained variance of 80.80%. The analysis revealed a clear clustering trend across all sample groups. Specifically, sample group SH3 was located in the second quadrant, while groups SH1, SH2, and SH4 were found in the third quadrant. Group NI2 occupied the first quadrant, and groups NI3 and NI4 were closely clustered in the fourth quadrant. To assess the similarity of species composition among the samples, hierarchical clustering was performed using the Bray-Curtis algorithm. The resulting hierarchical clustering tree (Fig. 5) demonstrated that each sample group formed distinct branches, indicating good repeatability. Notably, the branches corresponding to water samples SH1, SH2, and SH4 clustered closely together, suggesting a relatively similar species composition among these groups, before merging with the branch of SH3. Simi",
+      "textSha256": "6216cef37a991185511187c49da5887b59d0f971fd1fed73cd236a89bc6bc19e",
+      "section": "Analysis of microbial community diversity",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:68396f02007e0fbe8c7e065c6c7ea58b37ba48e2a3f44cde107f17cb73ce3b99",
+      "text": "This study presents the first systematic survey of bacterial community composition in Kiribati aquaculture and the first comprehensive analysis of spatial gradients in microbial diversity across aquaculture infrastructure in a tropical Pacific island system. The region exhibited a high abundance of Rhodobacteraceae, Flavobacteriaceae, Chromatiaceae, and Saprospiraceae. Notably, significant correlations were observed among Balneolaceae, Rhizobiaceae, Saprospiraceae, Propionibacteriaceae, Hyphomonadaceae, etc. These findings indicate that the microecological environment in the aquaculture areas of Kiribati is favorable and conducive to the healthy growth of aquaculture organisms.",
+      "textSha256": "68396f02007e0fbe8c7e065c6c7ea58b37ba48e2a3f44cde107f17cb73ce3b99",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:6cf8a6afcc51c65f72c0d28013ad1fefb45705727cd870a92e9a13f1dcbe86fc",
+      "text": "Aquaculture has emerged as a critical component of global food security and economic development, experiencing rapid growth worldwide in recent years (Garlock et al., 2022; Bjørndal, Dey & Tusvik, 2024). However, as the scale of aquaculture continues to expand, environmental issues within aquaculture regions are becoming increasingly pronounced. This is especially true in closed or semi-closed aquaculture environments, where the microecosystems of water bodies are highly vulnerable to external disturbances. Consequently, a variety of environmental challenges arise, including eutrophication, pathogen transmission, and ecological imbalance (Lemonnier et al., 2010; Zhang et al., 2024). These environmental issues not only compromise the health and productivity of farmed organisms but also pose significant threats to adjacent natural ecosystems. Consequently, systematic research on the environmental microecology of aquaculture areas has become a vital subject for the sustainable development of the industry.",
+      "textSha256": "6cf8a6afcc51c65f72c0d28013ad1fefb45705727cd870a92e9a13f1dcbe86fc",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:723ac6d9e97041922becf87eaf5480fe752241ce81c0807d6225014e8b6ea40d",
+      "text": "High-throughput sequencing was conducted on 21 samples, with the original sequencing reads for each sample ranging from 79,790 to 149,618. Following quality control measures, including the removal of chimeric and non-target region sequences, the effective sequence counts for the 21 samples varied between 58,006 and 137,042. The proportion of effective sequences ranged from 67.93% to 91.59%, resulting in the identification of 1,146 to 4,519 ASVs, which accurately represent the composition of the sample flora. A Venn diagram was constructed to illustrate the ASVs present in four water sample groups and three sediment groups, respectively. The analysis revealed that in the water samples (Fig. 1A), the total number of ASVs shared across the four groups was 211, with 1,005 unique ASVs in the SH1 group, 690 unique ASVs in the SH2 group, 1,553 unique ASVs in the SH3 group, and 994 unique ASVs in the SH4 group. In the sediment samples (Fig. 1B), the total number of ASVs shared across the three groups was 434, with 4,519 unique ASVs in the NI2 group, 1,739 unique ASVs in the NI3 group, and 2,250 unique ASVs in the NI4 group.",
+      "textSha256": "723ac6d9e97041922becf87eaf5480fe752241ce81c0807d6225014e8b6ea40d",
+      "section": "Analysis of microbial community abundance",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:75b20bffd4b8a46f612ac6dd734570453600e9d249f8cfcfdb00232f34c03e0e",
+      "text": "The structural characteristics of microbial community in water and sediment samples were analyzed, revealing that the dominant bacterial groups in water samples were primarily from the Proteobacteria, Bacteroidota, and Cyanobacteria. Similarly, the predominant microbial community in sediment samples consisted mainly of Proteobacteria, Bacteroidota, and Actinobacteriota, which are commonly found in aquaculture (Deng et al., 2021; Cui et al., 2025). Bacteroidota which includes Bacteroidetes, Flavobacteria, and Sphingobacteria, are predominantly important decomposers in natural ecosystems. They facilitate carbon cycling and play a crucial role in the decomposition of organic matter, including animal and plant remains as well as animal excreta (Cottrell & Kirchman, 2000; O’Sullivan, Weightman & Fry, 2002; Ren et al., 2023). Cyanobacteria which includes Oscillatoriales, Nostocales, Chroococcales, and Stigonematales, are primarily photosynthetic and contribute significantly to primary productivity. This group plays an essential role in promoting carbon and nitrogen cycling and maintaining ecosystem balance (Park & Takeuchi, 2021; Mutoti, Jideani & Gumbo, 2022; Giannakopoulos, Panou & Gke",
+      "textSha256": "75b20bffd4b8a46f612ac6dd734570453600e9d249f8cfcfdb00232f34c03e0e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:8dddd4452612573f89c1139105445184536fb2ceec1212747b72edd255e73d41",
+      "text": "E.Z.N.A. Soil DNA Kit (Omega Biotek, Norcross, GA, USA) was used to extract DNA from the collected samples. PCR amplification was performed using V3–V4 region specific primers 338F (5′-ACTCCTACGGGAGGCAGCA-3′) and 806R (5′-GGACTACHVGGGTWTCTAAT-3′) of 16S rRNA gene, and PCR products were recovered to construct sequencing libraries (Peng et al., 2025). The amplified products were high-throughput sequenced on the Illumina HiSeq platform at Novogene Co., Ltd., Beijing, China, and effective sequences were obtained by splicing, filtering, and removing chimeras of the original data using FLASH 1.2.11 software (Magoč & Salzberg, 2011) and fastp 0.23.1 software (Bokulich et al., 2013). After processing the redundant fragments, the final Amplicon Sequence Variants (ASVs) were obtained using QIIME 2 software (Northern Arizona University, Flagstaff, AZ, USA), and species annotation and alpha diversity analysis were carried out using QIIME 2 software based on Silva 138.1 database, the default confidence threshold of 0.7 was applied uniformly across all taxonomic levels (Callahan et al., 2016). The analysis of bacterial community abundance and genetic structure was conducted on the NovoMagic plat",
+      "textSha256": "8dddd4452612573f89c1139105445184536fb2ceec1212747b72edd255e73d41",
+      "section": "Analysis of microbial community structure",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:90bcf10d2e7eb30f9ee7e22701598d8564ee97fa46e1c123ab691cd9dac12c3f",
+      "text": "Kiribati is situated in the central Pacific Ocean and features a tropical marine climate, shaped by its distinctive geographical location and unique tropical marine ecosystem. The nation is endowed with rich marine resources, and in recent years, its aquaculture industry has gradually emerged as a vital pillar of the local economy. However, the region faces multiple challenges, including climate change, over-exploitation of resources, and environmental pollution, the impact of aquaculture activities on the local marine environment has garnered widespread concern (Cauchi, Correa-Velez & Bambrick, 2019). Currently, research has primarily focused on seaweed bed profiles and coral reef changes in the Kiribati region and other Pacific Island countries (Pickering, 2006; Brodie et al., 2020; Cannon et al., 2021). This study employs high-throughput sequencing to systematically characterize the environmental microecology of aquaculture areas in Tarawa, Kiribati, focusing on the compositional patterns, ecological drivers, and inter-taxon correlations of bacterial communities. By delineating community structure and functional traits at the microbial level, the present work provides a foundati",
+      "textSha256": "90bcf10d2e7eb30f9ee7e22701598d8564ee97fa46e1c123ab691cd9dac12c3f",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:96e57663fa933a7afb544f47ce28fcf7cb79ef75dd6f920c8e6c92d0eccb282a",
+      "text": "Microecology research is a crucial aspect of contemporary environmental science. By examining the structure and function of microbial communities in aquatic environments and their interactions with various environmental factors, researchers can elucidate the health status and dynamic changes within water ecosystems (Bäcker et al., 2026). Microecosystems are vital for the sustainability of aquaculture, as they regulate water quality, decompose organic matter, control pathogen populations, and support the healthy growth of aquaculture organisms (Zhang et al., 2023; Mao et al., 2025; Singh et al., 2025). The advancement and implementation of high-throughput sequencing technology provide robust technical support for accurately capturing the true state of microbial communities in their natural environments. Furthermore, when combined with bioinformatics methods, this technology can reveal the intricate interactions between microorganisms and their environments, thereby significantly broadening the research avenues and methodologies in microbiology (Youssef et al., 2009; Caporaso et al., 2010).",
+      "textSha256": "96e57663fa933a7afb544f47ce28fcf7cb79ef75dd6f920c8e6c92d0eccb282a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:9fa814c33280f39226f1e0776fb16dd95de25df7e4ebe8516acd5f7413abd230",
+      "text": "form (https://magic.novogene.com/). Alpha diversity indices (Chao1, Observed features, Shannon, and Simpson) were compared among the seven groups using both Tukey’s test and the Kruskal-Wallis rank-sum test, as implemented in the NovoMagic platform (Novogene, Beijing, China), and the relative abundance distribution histogram and Venn diagram were generated using the SVG function based on the abundance of each group of samples.",
+      "textSha256": "9fa814c33280f39226f1e0776fb16dd95de25df7e4ebe8516acd5f7413abd230",
+      "section": "Analysis of microbial community structure",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:b03c5932485af99ea2e606d65cec0c18a454cfbc8daa4cf3f4c51089b0489df9",
+      "text": "Microorganisms, especially bacteria, are a crucial component of aquaculture ecosystems, playing a significant role in the circulation of materials and the flow of energy within these systems. The maintenance of microbial diversity and stability is vital for the healthy growth of organisms in aquaculture environments and for the overall stability of the ecosystem (Adedire et al., 2022; Zhou et al., 2022). Alpha diversity is indicative of species richness and diversity within a single sample, the Chao1 and observed features indices quantify species richness, while the Shannon and Simpson indices assess species diversity. According to the Insurance Hypothesis, high biodiversity enhances ecosystem stability, thereby supporting the normal life processes of organisms (Yachi & Loreau, 1999). This study revealed significant differences in the alpha diversity index of the water samples and sediment samples across various regions, with sediment samples from the canal exhibiting a notably higher alpha diversity index compared to other groups. No significant differences were observed in the alpha diversity index between source water and canal water. Results from PCoA and cluster analysis indic",
+      "textSha256": "b03c5932485af99ea2e606d65cec0c18a454cfbc8daa4cf3f4c51089b0489df9",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:bba440744f3fe9625d3f2b603ce8f9181fc0df8d6729476dd878576d4c6ddc14",
+      "text": "ated that the samples of source water and canal water clustered together, while the water samples from small pond were distinct from the other water samples. Additionally, sediment samples from the canal differed from those of small and large aquaculture ponds, with bacterial communities in the sediments of large and small aquaculture ponds clustering together. LEfSe analysis identified 39 significantly different microbial communities among the four groups of water samples from different regions and 26 significantly different microbial communities among the three groups of sediment samples from various regions. These findings suggest that aquaculture activities can significantly influence the structure of microbial communities in both water and sediment environments (Sakami, Fujioka & Shimoda, 2008). Therefore, it is essential to pay attention to environmental protection in daily aquaculture process, so as to ensure the sustainable development of the aquaculture industry.",
+      "textSha256": "bba440744f3fe9625d3f2b603ce8f9181fc0df8d6729476dd878576d4c6ddc14",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:c87087150122559c6f51c7498ae167a58dac8c1ddea78669e004a8be152ecb9d",
+      "text": "Utilizing Fisher’s LSD algorithm, a boxplot (Fig. 3) was constructed to illustrate the alpha diversity index of bacteria across seven groups. The results indicate significant differences in Alpha diversity between water and sediment samples. The Chao1 index and observed features in the SH3 was significantly higher than that in the other three water sample groups (P < 0.05). In sediment samples, the bacterial diversity in NI2 was significantly higher than in NI3 and NI4 (P < 0.05). The Shannon and Simpson index in the SH3 was significantly greater than that of the other three water sample groups (P < 0.05), and no significant differences were found among the Shannon and Simpson index of SH1, SH2, and SH4 (P > 0.05). Regarding sediments, the Shannon and Simpson index in the NI2 samples was significantly higher than that in the NI3 and NI4 samples (P < 0.05).",
+      "textSha256": "c87087150122559c6f51c7498ae167a58dac8c1ddea78669e004a8be152ecb9d",
+      "section": "Analysis of microbial community diversity",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:d043acf89c31bfae8e0aaa8b16089cf5a1d961afb3bf53d0d763a821e89f7cbb",
+      "text": "onal understanding of the local ecosystem. The findings provide fundamental data and a methodological framework for understanding microbial ecology in Kiribati’s aquaculture systems, and offer a useful reference for future microecological investigations in tropical marine aquaculture environments.",
+      "textSha256": "d043acf89c31bfae8e0aaa8b16089cf5a1d961afb3bf53d0d763a821e89f7cbb",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:d5a5c7fb8dd2f0685c5aa900874444ad819d00e8fd9f26e9dd71df7665ed65fa",
+      "text": "At the family level, a correlation analysis was conducted to compare and screen the top 20 flora across the different groups, resulting in the identification of 20 flora with significant correlations (Fig. 8, Table S1). In the water samples, the correlated bacterial taxa belonged to four phyla: Actinobacteriota, Bacteroidota, Cyanobacteria, and Proteobacteria. The correlation analysis of the pair-wise combinations of different bacteria groups showed that 62 pairs of bacteria groups had significant positive correlation (P < 0.05), and the correlation coefficient was greater than 0.62; 15 pairs of bacteria groups had significant negative correlation (P < 0.05), and the correlation coefficient was less than −0.63. Among the top 20 bacterial families in the water network, four pairs of families exhibited extremely strong positive correlations, including Balneolaceae/Rhizobiaceae, Saprospiraceae/Propionibacteriaceae, Hyphomonadaceae/Balneolaceae, and Hyphomonadaceae/Rhizobiaceae with correlation coefficients all reaching 0.99. In the sediment samples, the correlated bacterial taxa belonged to ten phyla: Acidobacteriota, Actinobacteriota, Bacteroidota, Chloroflexi, Cyanobacteria, Desulfo",
+      "textSha256": "d5a5c7fb8dd2f0685c5aa900874444ad819d00e8fd9f26e9dd71df7665ed65fa",
+      "section": "Analysis of significantly different microflora in different samples",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:de695631da94d03bda0de6ed47bff3b1187933d2c62e345770e06016bd2ab41f",
+      "text": "Data summarization and organization were performed using Microsoft Excel 2020. Statistical analysis for significant differences among groups was conducted using SPSS version 23.0.",
+      "textSha256": "de695631da94d03bda0de6ed47bff3b1187933d2c62e345770e06016bd2ab41f",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:e6e25628ae6487842799963edfd72c9fdef01a3a6cdc0bf0e02286756af4bad1",
+      "text": "In the aquaculture region of Tarawa, Kiribati, four sampling sites were selected according to the distribution of the water source, the canal, and two aquaculture ponds of different sizes, namely the water source (1°22′28.84″N, 173°8′29.44″E), the canal (1°22′22.58″N, 173°8′46.19″E), the small pond (1°22′14.86″N, 173°8′49.06″E), and the large pond (1°22′32.17″N, 173°8′49.63″E). Water samples were designated as SH1 (water source), SH2 (canal), SH3 (small pond), and SH4 (large pond), while sediment samples were designated as NI2 (canal), NI3 (small pond), and NI4 (large pond). Three parallel samples were collected for each type and were transported back to the laboratory under low-temperature conditions (2∼6 °C) for subsequent correlation analysis. The sampling was conducted with the permission of The Fisheries and Marine Resources Development Department of The Republic of Kiribati.",
+      "textSha256": "e6e25628ae6487842799963edfd72c9fdef01a3a6cdc0bf0e02286756af4bad1",
+      "section": "Sample collection",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:e6f4780fe0a79b7975562cd6dbce39aac12010211e72006254fd027b9a9d075a",
+      "text": "bacterota, Myxococcota, Proteobacteria, Spirochaetota, and Verrucomicrobiota. The correlation analysis of the pair-wise combinations of different bacteria groups showed that 61 pairs of bacteria groups had significant positive correlation (P < 0.05), and the correlation coefficient was greater than 0.68; 62 pairs of bacteria groups had significant negative correlation (P < 0.05), and the correlation coefficient was less than −0.70. Among the top 20 bacterial families in the sediment network, two pairs of families exhibited extremely strong correlations, including Spirochaetaceae/Lentimicrobiaceae, Sandaracinaceae/Sphingomonadaceae, with correlation coefficients all reaching 0.99.",
+      "textSha256": "e6f4780fe0a79b7975562cd6dbce39aac12010211e72006254fd027b9a9d075a",
+      "section": "Analysis of significantly different microflora in different samples",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:e78ab6a25491daa2eac7ca1f7aebc2ba0906df1be97c754cd26c676b4aa6a871",
+      "text": "nic matter, nitrogen cycling, and pollution control (Kondrotaite et al., 2022). Additionally, the analysis of bacterial community correlations indicated significant associations among Balneolaceae, Rhizobiaceae, Saprospiraceae, Propionibacteriaceae, Hyphomonadaceae, etc. Relevant studies suggest that microorganisms do not exist in isolation but rather form complex ecological networks through mutual interactions, which are closely linked to the stability of their residing communities (Faust & Raes, 2012; Kéfi et al., 2016). Consequently, these highly correlated microbial groups play a significant role in maintaining ecological balance and promoting material circulation within their environments. The elevated levels of these bacterial groups in the Tarawa aquaculture region suggest that the micro-ecological conditions in this region might be favorable for the healthy growth of aquaculture species. Additionally, the abundance of beneficial bacteria contributes to the sustainability and stability of a conducive breeding environment.",
+      "textSha256": "e78ab6a25491daa2eac7ca1f7aebc2ba0906df1be97c754cd26c676b4aa6a871",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:eb139602ad13c7bed52f9ea5031076db6e0f76b50afaf98b2aaebfd4801c12c6",
+      "text": "The analysis of the bacterial structural characteristics across four groups of water samples and three groups of sediment samples revealed that the bacteria detected in a total of 21 samples were classified into 65 phyla, 134 classes, 289 orders, 387 families, and 682 genera. At the phylum level, the ten microbial community exhibiting the highest abundance were selected to construct a relative abundance map, as illustrated in Fig. 2A. In the water samples, the top three dominant bacterial groups were Proteobacteria, Bacteroidota and Cyanobacteria, with relative abundances of 70.15%, 19.33% and 2.85% in SH1, 59.96%, 18.30% and 11.21% in SH2, 56.89%, 18.14% and 18.38% in SH3, 63.54%, 21.73% and 8.01% in SH4, respectively. Similarly, in the sediment samples, the predominant bacterial groups were Proteobacteria, Bacteroidota, and Actinobacteriota, with relative abundances of 30.95%, 24.79% and 14.31% in NI2, 22.62%, 35.84% and 8.34% in NI3, 23.60%, 30.10% and 10.68% in NI4, respectively.",
+      "textSha256": "eb139602ad13c7bed52f9ea5031076db6e0f76b50afaf98b2aaebfd4801c12c6",
+      "section": "Analysis of microbial community structure characteristics",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:ef04cf8bef347812afed390840f92ff21578c23803236bfe7a04d2f0396362ec",
+      "text": "To evaluate the overall differences in bacterial community structure among groups, permutational multivariate analysis of variance (PERMANOVA) with 999 permutations was performed based on Bray–Curtis dissimilarity matrices using the adonis2 function in the R software (version 4.0.3). Statistical significance was set at P < 0.05. Based on the species classification results, the abundance values of each rank at different levels were obtained. STAMP software was used to compare the abundance differences between samples and groups, and Linear discriminant analysis effect size (LEfSe) analysis was performed. The screening condition was LDA = 4, P < 0.05 (Yu et al., 2022). Pearson correlation coefficients were calculated independently for the water and sediment samples, with a significance threshold of P < 0.05. The top 20 bacterial taxa with significant correlations were selected at the family level, and correlation network diagrams were generated using the ggplot2 package in R software (version 4.0.3).",
+      "textSha256": "ef04cf8bef347812afed390840f92ff21578c23803236bfe7a04d2f0396362ec",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:ef795037422ee2f41fb710ebbeac6b22335af40f281a1a3da43ec5c26c698237",
+      "text": "tified. The microbial community from SH2 was characterized by 10 specific groups, primarily Marine_Group_II from Thermoplasmatota, along with Puniceispirillales and SAR11_clade from Proteobacteria. In contrast, SH1 and SH4 displayed fewer significant difference bacterial groups; SH1’s significant difference bacterial groups were mainly includes six specific groups, from Proteobacteria Enterobacterales, while SH4’s significant difference bacterial groups were primarily includes seven specific groups, Actinomarinales, Flavobacteriales and Rhodobacterales from Actinobacteriota.",
+      "textSha256": "ef795037422ee2f41fb710ebbeac6b22335af40f281a1a3da43ec5c26c698237",
+      "section": "Analysis of significantly different microflora in different samples",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.7717/peerj.22006:fd9ccab4f1bc21bd584f58581968178f580fadcda7c816f19fd9dfb6335202a0",
+      "text": "larly, the branches for mud samples NI3 and NI4 were grouped together, indicating a comparable species composition, and subsequently clustered with the branch of NI2. Overall, the water and sediment sample groups each formed a large branch. PERMANOVA results (Table 1) revealed that bacterial community structure differed significantly among the seven groups (SH1–SH4 and NI2–NI4), explaining 95.87% of the total variance (R2 = 0.9587, pseudo-F = 54.203, P < 0.001), indicating that the grouping factor exerted a strong and statistically significant influence on the overall bacterial community composition.",
+      "textSha256": "fd9ccab4f1bc21bd584f58581968178f580fadcda7c816f19fd9dfb6335202a0",
+      "section": "Analysis of microbial community diversity",
+      "source": {
+        "pmcid": "PMC13840157",
+        "doi": "10.7717/peerj.22006",
+        "url": "https://doi.org/10.7717/peerj.22006",
+        "title": "Environmental microecological analysis of aquaculture areas in Tarawa, Kiribati",
+        "authors": [
+          "Jinjin Wang",
+          "Meijie Liao",
+          "Jianlong Ge",
+          "Bin Li",
+          "Xiaojun Rong",
+          "Yingeng Wang",
+          "Mingliang Sun",
+          "Qingyu Zhang",
+          "Aijun Cui",
+          "Xiaodong Bian",
+          "Yongxiang Yu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13840157/fullTextXML",
+        "retrievalSha256": "7ff1746e4ce7ea4bae512bb1318af94b50ca920389f08bb3c2379ab0e7086abf"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

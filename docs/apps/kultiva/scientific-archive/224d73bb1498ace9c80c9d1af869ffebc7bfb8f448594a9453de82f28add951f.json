@@ -1,0 +1,2845 @@
+{
+  "source": {
+    "pmcid": "PMC13848337",
+    "doi": "10.1007/s00335-026-10303-7",
+    "url": "https://doi.org/10.1007/s00335-026-10303-7",
+    "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+    "authors": [
+      "Gustavo Henrique Carvalho Borges",
+      "Eula Regina Carrara",
+      "Mário Luiz Santana",
+      "Viviane Andrade Ligori",
+      "Graziela Zacariotto Sussai",
+      "Tainara Luana da Silva Soares",
+      "Joslaine Noely dos Santos Gonçalves Cyrillo",
+      "Júlia de Paula Soares Valente",
+      "Rogério Ribeiro Vicentini",
+      "Lenira El Faro"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+    "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+  },
+  "fragments": [
+    {
+      "id": "10.1007/s00335-026-10303-7:04456e952f922fa03db1ff40e2720deb5896733729bbd883b8fd127a165f10a7",
+      "text": "where \\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$\\:{{L}_{ROH}}_{i}\\:$$\\end{document}is the length of each ROH segment for individual i, and \\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$\\:{L}_{total}$$\\end{document} corresponds to the effectively genotyped autosomal length, defined as the difference between the positions of the last and first SNPs on each chromosome. For the overall FROH, the total length of ROH of each animal was divided by the total autosomal length covered by genotyping and, therefore, chromosomes without ROH implicitly contributed zero, and all animals were included in this mean value. Chromosome-specific FROH was calculated analogously, using the length of each chromosome covered by genotyping. However, chromosome-specific mean values were summarized only among animals with at least one ROH on th",
+      "textSha256": "04456e952f922fa03db1ff40e2720deb5896733729bbd883b8fd127a165f10a7",
+      "section": "Inbreeding coefficient based on ROHs",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:091349b91f1bad44f9e50878619a82ebc4eefd80a064a19edbbeeedf079cf270",
+      "text": "In addition to the overall and chromosome-specific FROH estimates, the inbreeding fractions associated with the different ROH length classes (i.e., 1–2 Mb, 2–4 Mb, 4–8 Mb, 8–16 Mb and > 16 Mb) were also calculated. Thus, FROH2, FROH4, FROH8, FROH16, and FROH > 16 estimates were obtained, respectively, enabling the evaluation of the relative contribution of short and long segments to the inbreeding level of each animal. This step was performed using the detectRUNS package version 0.9.6 (Biscarini et al. 2019) in the R program (R Core Team, 2025).",
+      "textSha256": "091349b91f1bad44f9e50878619a82ebc4eefd80a064a19edbbeeedf079cf270",
+      "section": "Inbreeding coefficient based on ROHs",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:0cd301bd29a0641f900de65feb5d6c8423a6a68d3dd4b14a277d57fd736402d1",
+      "text": "wed a mean FROH of 6.78%, ranging from 0.08% to 30.05% (Caivio-Nasner et al. 2021).",
+      "textSha256": "0cd301bd29a0641f900de65feb5d6c8423a6a68d3dd4b14a277d57fd736402d1",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:1fe8b4b254ab83008eab6a2f51236f28e3ab003e42e49e62d1243ceda4369a73",
+      "text": "The mean number of ROHs per animal identified in the evaluated Caracu herd (58 ± 18.24) was higher than that reported by Carrara et al. (2024) in a dual-purpose Guzerá subpopulation originating from different herds and subjected to distinct selection objectives, which presented a mean value of 9.04 ± 4.16. This difference may be explained by the population structure, since the Caracu herd evaluated in the present study is predominantly closed and has been subjected to directional selection for body weight for more than 40 years, a condition that favors the accumulation and fixation of homozygous segments across generations. A similar pattern was observed in the study conducted by Bittencourt et al. (2024) with the Lemgruber line of Nellore cattle, which showed an average of 57.93 ROHs per individual, reinforcing the expectation that closed herds tend to present a greater number of ROHs. However, because the authors used a low-density panel containing 30k SNPs, these values may be biased due to the overestimation of fragments smaller than 4 Mb, as demonstrated by Falchi et al. (2024), Ferenčaković et al. (2013), and Meyermans et al. (2020).",
+      "textSha256": "1fe8b4b254ab83008eab6a2f51236f28e3ab003e42e49e62d1243ceda4369a73",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:287d8e0a423d9c40ff2e516401fbe4edb597797890b2470dad5d9eae900b8790",
+      "text": "The Caracu breeding program at the IZ focuses on growth through selection for body weight, a process maintained for over four decades. Currently, the herd consists of approximately 180 cows, which are mated during the breeding season with eight bulls, four of which are two years old (first breeding) and four of which are three years old (second breeding). The annual culling rate is 20% for females and 50% for males, and replacement males are selected from the weight gain test. Between 2016 and 2018, 31 young animals (two males and 29 females) were introduced into the herd, all originating from a single external property. Among these, those that were genotyped (29), along with their genotyped descendants, were included in the analyses. The genealogical structure and pedigree-based inbreeding and genetic diversity parameters of this population were also evaluated in a recent study (Borges et al. 2026), providing complementary evidence on the historical population structure and inbreeding dynamics of the herd.",
+      "textSha256": "287d8e0a423d9c40ff2e516401fbe4edb597797890b2470dad5d9eae900b8790",
+      "section": "Animals and data",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:2ace814a6071c1c585dc874662465b081600bc89823a205b406b3dad28879903",
+      "text": "ious ROH studies in cattle in the absence of a breed-specific genetic map (Curik et al. 2014; Paim et al. 2020; Mota et al. 2024). Accordingly, longer ROH classes (1–2, 2–4, 4–8, 8–16, and > 16 Mb) were interpreted as progressively more recent common ancestry, whereas shorter ROH were considered indicative of more distant ancestral events. These estimates should be considered approximate, as recombination rates vary across the bovine genome, and ROH length is also influenced by the parameters used, panel density, and the stochastic nature of recombination (Falchi et al. 2024).",
+      "textSha256": "2ace814a6071c1c585dc874662465b081600bc89823a205b406b3dad28879903",
+      "section": "Runs of homozygosity",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:2d3e2e49c6e1635100b01070321d96acae29731e7170c5b21e620a779e45eea8",
+      "text": "Only ROH segments larger than 1 Mb were considered for the analyses, to minimize the influence of homozygosity generated by linkage disequilibrium (Purfield et al. 2012). The identified segments were classified into five length categories: 1–2 Mb, 2–4 Mb, 4–8 Mb, 8–16 Mb, and > 16 Mb. ROH segments present in at least 50% of the animals were considered homozygous islands.",
+      "textSha256": "2d3e2e49c6e1635100b01070321d96acae29731e7170c5b21e620a779e45eea8",
+      "section": "Runs of homozygosity",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:2de7c4b32623c05a4a64e81e7fad8d79625d77115678ca16de9171ceba4d3e49",
+      "text": "The distribution of HRRs across length classes showed a higher concentration in the shortest length class: 78% of the regions were classified within the 0.5–0.8 Mb category, totaling 7,029 HRRs (Fig. 6). Chromosome 1 presented 535 HRRs in this class, followed by 176, 2, and 5 HRRs in the 0.8–1.1 Mb, 1.1–1.4 Mb, and 1.4–1.7 Mb classes, respectively. Chromosome 23 showed the lowest number in the 0.5–0.8 Mb class, with 60 HRRs, and was also the chromosome with the lowest overall proportion of HRRs. HRRs in the 1.4–1.7 Mb class were observed only on chromosomes 7 (74 HRRs) and 1 (5 HRRs).",
+      "textSha256": "2de7c4b32623c05a4a64e81e7fad8d79625d77115678ca16de9171ceba4d3e49",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:2ea69ae2362473979884e89673bd5d6b092b78c5aa45a9f5150969a78ba8e30c",
+      "text": "No HRR islands were detected because no segment was shared by at least 50% of the evaluated animals (Supplementary Fig. 5). The highest concentration of individuals within the same segment was observed on chromosome 14, spanning six SNPs between positions 25.08 Mb and 25.22 Mb, and present in 181 individuals, corresponding to 19% of the population (Supplementary Fig. 5).",
+      "textSha256": "2ea69ae2362473979884e89673bd5d6b092b78c5aa45a9f5150969a78ba8e30c",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:2ee8def6c324ee682922cac70799f0b43667d780cb9a8776dd29ce18e9526648",
+      "text": "In a recent study, Verardo et al. (2024) reported a mean FROH of 9.54% in 55 Caracu animals selected for milk production (Caracu Caldeano) and 4.37% in 24 animals selected for beef production. The dairy population has experienced limited introgression of external genetic material (Lima et al. 1992), resulting in levels of genomic inbreeding similar to those observed in the herd analyzed in the present study. Both populations share key characteristics, including restricted gene flow and long-term selection focused on a limited number of traits. Nevertheless, studies involving larger sample sizes are needed to more comprehensively characterize patterns of inbreeding and genetic diversity in this dairy population.",
+      "textSha256": "2ee8def6c324ee682922cac70799f0b43667d780cb9a8776dd29ce18e9526648",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:32e825a75c10af056f5a2ff9cd1a915349a4fcd15d00a33dcc81c1a1e8fb4330",
+      "text": "where \\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$\\:{L}_{{HRR}_{i}}$$\\end{document} is the HRR length of individual i, and \\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$\\:{L}_{total}$$\\end{document} is the total length of the autosomal genome covered by genotyping (the position of the last marker minus the position of the first marker on the chromosome). Additionally, the overall DHRR was calculated as the total length of HRRs identified divided by the total length of the autosomal genome covered by genotyping. Chromosome-specific DHRR was calculated as the total length of HRRs identified on each chromosome divided by the length of the respective chromosome covered by genotyping. For the overall DHRR, the total length of HRR of each animal was divided by the total autosomal length covered by genotyping. Therefore, chro",
+      "textSha256": "32e825a75c10af056f5a2ff9cd1a915349a4fcd15d00a33dcc81c1a1e8fb4330",
+      "section": "Heterozygosity-rich region genomic coverage",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:33e7b6047ac4025c42f2c35413b40ee154f4ae3847205b9d5437e5489dfc5c95",
+      "text": "Furthermore, these results provide important data on the herd’s population structure, revealing ROHs that overlap with genomic regions potentially related to the historical environmental adaptation of the Caracu breed, as well as HRRs distributed across all autosomes, based on the analytical criteria evaluated. These findings provide complementary information on the distribution of genomic homozygosity and heterozygosity in this important Caracu herd. The presence of HRRs across all autosomes indicates that heterozygosity-enriched genomic segments are distributed throughout the genome of the population, considering the criteria adopted in this study. While these patterns provide valuable insights into specific genomic regions, integrating additional diversity indices can offer a broader characterization of the population’s overall genetic structure.",
+      "textSha256": "33e7b6047ac4025c42f2c35413b40ee154f4ae3847205b9d5437e5489dfc5c95",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:35af46f62f4ac662f0cbc489ddda47b417bf3514daeba4ca47d97d5b0e112b80",
+      "text": "Genes fully or partially overlapping ROH and HRR islands were identified using the Ensembl database for Bos taurus taurus. Physical positions were based on the ARS-UCD1.2 bovine reference genome assembly (GCA_002263795.2). Gene annotation and Ensembl identifiers were retrieved from Ensembl release 115, accessed on 15 November 2025.",
+      "textSha256": "35af46f62f4ac662f0cbc489ddda47b417bf3514daeba4ca47d97d5b0e112b80",
+      "section": "Gene annotation",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:3a81507fabb753c525c9930b2cfc44f7558a53f7bc52f788ac8b3e8d37002a07",
+      "text": "In the second approach, the parameters applied were: (i) a minimum of 20 consecutive SNPs; (ii) two homozygous SNPs allowed and up to one missing; (iii) a minimum length of 500 kb; and (iv) a maximum gap of 500 kb between consecutive SNPs to form an HRR segment.",
+      "textSha256": "3a81507fabb753c525c9930b2cfc44f7558a53f7bc52f788ac8b3e8d37002a07",
+      "section": "Heterozygosity-rich regions",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:4294b6155e3c6dce1971e7e251d2eb748518e2dc0f10b1b5d470dcd82a11bbac",
+      "text": "For DHRR, the class that showed the highest mean was DHRR_0.8 (Fig. 7), with 0.19 ± 0.06%, ranging from 0.02% to 0.40%. The overall mean DHRR was 0.27 ± 0.08%, with a maximum of 0.50% and a minimum of 0.05%. The DHRR_1.4 and DHRR_1.7 classes presented mean values of 0.007% and 0.005%, respectively. This is because all individuals were included in each length class, and animals without HRRs in a given class were assigned a DHRR value of zero, thereby accounting for the absence of HRR within that class.",
+      "textSha256": "4294b6155e3c6dce1971e7e251d2eb748518e2dc0f10b1b5d470dcd82a11bbac",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:43f03a31757b6367c000963dfe1dca19597de1c6e9af77f4cb0d372bc6c2db71",
+      "text": ", Smaragdov (2025) observed that chromosome 14 presented the highest number of HRRs. Similarly, Mulim et al. (2024) identified an island on this same chromosome for the same breed when analyzing different genotyping panel densities and multiple metrics, totaling 45 HRR islands distributed across different chromosomes.",
+      "textSha256": "43f03a31757b6367c000963dfe1dca19597de1c6e9af77f4cb0d372bc6c2db71",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:495d163799b070629a6cd72d13985c7dffa124afd09645e115c76371f42f42a4",
+      "text": "No HRRs were identified using the sliding window approach. Therefore, all HRR and DHRR results presented below were obtained using the consecutive SNP approach, which identified 9,011 HRRs across the entire population, distributed across the 29 autosomal chromosomes. The smallest HRR was observed on chromosome 14, composed of 20 SNPs, while the largest was located on chromosome 7, containing 42 SNPs (Table 3).",
+      "textSha256": "495d163799b070629a6cd72d13985c7dffa124afd09645e115c76371f42f42a4",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:49fa585421495d798c37e5227643649b286f7d20aaa3967910a795c384b475f7",
+      "text": "Overall, future studies integrating genomic homozygosity and heterozygosity metrics with production, adaptive, and reproductive phenotypes, alongside functional validation, are recommended to further clarify the biological role of these regions. In summary, these findings provide informative baseline parameters regarding genomic homozygosity and heterozygosity to guide future monitoring and genetic management strategies in locally adapted cattle breeds.",
+      "textSha256": "49fa585421495d798c37e5227643649b286f7d20aaa3967910a795c384b475f7",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:4a3c3f3c6c503a03b468189176cc3f214cb5ffa4eb3fb9558ba5f76c6c3acd08",
+      "text": "FROH increased from 2019 onward, reaching its highest observed value in 2024 (11.22%), concomitantly with a relative reduction in DHRR, reinforcing the cumulative effect of continuous selection and the recurrent use of related animals on the genomic structure of the population. The FROH recorded in 2024 was largely associated with matings involving more recent common ancestors, a pattern evidenced in Supplementary Fig. 2, in which the FROH > 16, FROH16 and FROH8 classes (ROH > 16 Mb, 8–16 Mb and 4-8 Mb, respectively) showed expressive increases between 2023 and 2024. These results highlight the importance of adopting genetic management tools and strategies aimed at minimizing the advance of inbreeding in future generations. In addition, FROH values higher than 16% were associated with inbreeding depression effects on productive traits, such as birth weight, weight at 210 days, and weight at 378 days, in Nellore breed (Bem et al. 2024).",
+      "textSha256": "4a3c3f3c6c503a03b468189176cc3f214cb5ffa4eb3fb9558ba5f76c6c3acd08",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:4a7dd6a1daceef86746f70e22f225022b6f9bc4e56d1b0eb0213d118dc1aaf6c",
+      "text": "The SPEF2 gene, also present in the aforementioned ROH island, has been previously associated with lethal haplotypes in Angus cattle (Araujo et al. 2021) and was also identified in Senepol, Carora, and Romosinuano cattle, as well as in Angus- and Holstein-crossbred animals, in genome-wide association studies evaluating short hair coat related to animals adapted to tropical regions, indicating signatures of recent selection (Huson et al. 2014). The PRLR gene appears as one of the most recurrent genes among locally adapted taurine breeds such as Caracu, Mocho Nacional, Crioula Caqueteña, Blanco Orejinegro, and Bolivian Creole cattle (Verardo et al. 2024; Toro-Ospina et al. 2022; Caivio-Nasner et al. 2021; Marcuzzi et al. 2025), and has also been reported in the Senepol breed (Mulim et al. 2022; Porto-Neto et al. 2018). Marcuzzi et al. (2025) identified a homozygous island containing PRLR and SLC45A2 in Bolivian local cattle. The SLC45A2 gene is associated with pigmentation and heat tolerance (Ding et al. 2022). Alterations in PRLR also influence heat dissipation by favoring shorter and less dense hair coats in animals (Sosa et al. 2021).",
+      "textSha256": "4a7dd6a1daceef86746f70e22f225022b6f9bc4e56d1b0eb0213d118dc1aaf6c",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:4e05936f449fc5ad6adbb85aaa81f9d8a3eba33d5fa2a62a058682b3f211e7e5",
+      "text": "Despite its importance and complementary role in ROH and FROH studies, DHRR remains underexplored in the literature, which limits direct comparisons among breeds. Furthermore, DHRR should be interpreted as the proportion of the genotyped autosomal genome covered by heterozygosity-rich regions, rather than a direct measure of genetic diversity (Biscarini et al. 2026). Falchi et al. (2024) reported maximum DHRR values of 0.5% for the Simmental breed using a 50k panel and 0.3% using a 140k panel. For the evaluated Caracu population, the mean DHRR was 0.27%, with minimum and maximum values of 0.05% and 0.50%, respectively. The DHRR values for the 1.4–1.7 Mb class were low, which is consistent with the small number of HRRs identified in this length category.",
+      "textSha256": "4e05936f449fc5ad6adbb85aaa81f9d8a3eba33d5fa2a62a058682b3f211e7e5",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:576f80c1bb26fdd7ac0bd1762dfa195d7ce92d2a2110324c4c45cd54f730d6ad",
+      "text": "DNAJC21, which were associated with immune function, DNA repair, and ribosome biogenesis. They also observed that the short and slick hair phenotype associated with slick-hair was more abundant in regions with high temperature-humidity index, greater altitude, lower vegetation cover, and reduced humidity.",
+      "textSha256": "576f80c1bb26fdd7ac0bd1762dfa195d7ce92d2a2110324c4c45cd54f730d6ad",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:5796f9b4b0ec4a78332a0880d78f2677c45d3401a9542d03fd458891331310ec",
+      "text": "This study integrated information from ROH and HRR to characterize patterns of heterozygosity-rich region genomic coverage and inbreeding in the predominantly closed Caracu herd maintained by IZ. Combining homozygosity and heterozygosity information allows the identification of genomic regions potentially shaped by selection, including segments shared among individuals that may represent genomic islands (Falchi et al. 2024). Characterizing these patterns may support genetic management strategies aimed at preserving genetic diversity while maintaining genetic progress, thereby contributing to the long-term sustainability of the Caracu breed. As one of the longest-running selection programs for a locally adapted taurine breed in tropical environments, the IZ Caracu herd represents a valuable resource for understanding the long-term genomic consequences of selection in populations adapted to challenging production conditions. Therefore, the findings of this study may contribute not only to the sustainable management of the Caracu breed but also to breeding programs involving adapted taurine cattle in tropical and subtropical production systems.",
+      "textSha256": "5796f9b4b0ec4a78332a0880d78f2677c45d3401a9542d03fd458891331310ec",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:586247925b865463d7dfb8639f1b836fd4e1ae5dfd83e9d6e2847c735037a7f7",
+      "text": "The chromosome that showed the highest mean DHRR was chromosome 29, with 1.70 ± 0.60%. The individual with the highest DHRR value was identified on chromosome 22, reaching 4.70%, whose mean for this chromosome was 1.6%, representing the fourth highest average among chromosomes. The individual with the lowest DHRR value was observed on chromosome 1, which also presented the lowest mean for this metric, 0.60 ± 0.30% (Fig. 8).",
+      "textSha256": "586247925b865463d7dfb8639f1b836fd4e1ae5dfd83e9d6e2847c735037a7f7",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:58e3649df901cae51fef63a73ed4d95daf723f47bc3e6b5fd3a114114f699e9c",
+      "text": ", the Crioula Caqueteña, the evaluation of 127 animals genotyped with a high-density panel showed that 62.82% of the ROHs were shorter than 2 Mb and only 0.015% exceeded 16 Mb (Toro-Ospina et al. 2022). For the Caracu breed, 2.20% of the runs belonged to the > 16 Mb class, indicating a greater contribution of recent inbreeding when compared to the Crioula Caqueteña breed.",
+      "textSha256": "58e3649df901cae51fef63a73ed4d95daf723f47bc3e6b5fd3a114114f699e9c",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:5b8c1c7e70f06e22b15f67552b81d0709b0026bef1884fc6c7ea34904c67b7c0",
+      "text": " to overestimate especially short segments (1–4 Mb), as highlighted by Purfield et al. (2012).",
+      "textSha256": "5b8c1c7e70f06e22b15f67552b81d0709b0026bef1884fc6c7ea34904c67b7c0",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:5b9c88ccc5bc4d1c8e0a4df9a0ac49173f4c584d153d2adc2d05974f7db1a310",
+      "text": "FROH also showed different values in the evaluation per chromosome. Chromosome 7 showed the lowest mean FROH, with 8.86 ± 8.07% (Fig. 4), with 758 animals exhibiting some ROH on this chromosome. Chromosome 20 exhibited the highest mean FROH, 15.64 ± 10.18%, while chromosome 14 showed the highest FROH value, with one individual reaching 91.57%.",
+      "textSha256": "5b9c88ccc5bc4d1c8e0a4df9a0ac49173f4c584d153d2adc2d05974f7db1a310",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:5cc52e5a104c71a781d899d09c2ae3e081045fe7e6ce2846cfd7775284af79d3",
+      "text": "However, the consecutive SNP approach identified 9,011 HRRs, a number approximately three times higher than that reported by Mulim et al. (2022), who identified 3,576 HRRs considering the 16 analyzed cattle populations. Under the detection criteria adopted, this finding indicates that heterozygosity-rich segments remain detectable throughout the genome of this predominantly closed herd selected for a single trait. However, the number of HRR is strongly influenced by panel density and detection parameters and should not be interpreted as a direct measure of overall genetic diversity. In the study conducted by Mulim et al. (2022), the Montana Tropical breed presented the highest proportion of HRRs (1,702 HRRs in 271 animals), a result possibly associated with the fact that it is a composite breed formed from the combination of different biological groups, including taurine and zebuine breeds. In the present study, it was observed that most HRR segments in the Caracu breed were shorter than 0.8 Mb (78%). Similarly, Mulim et al. (2022), analyzing the Brazilian composite breed Purunã, formed from Angus, Charolais, Canchim, and Caracu breeds, reported that 92.3% of the HRRs were shorter ",
+      "textSha256": "5cc52e5a104c71a781d899d09c2ae3e081045fe7e6ce2846cfd7775284af79d3",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:60f590f4df9ffa9aca18a2702e80c6b343bd60c79ce478157038ac346cbbb84c",
+      "text": "Targeted selection is essential for genetic improvement but may reduce genetic diversity, particularly when only a few or closely related individuals are used as parents, thereby limiting the transmission of genetic variation across generations (Leroy 2014; Pook et al. 2026). This process may lead to genetic bottlenecks, reducing both genetic variability and effective population size (Rebelato and Caetano 2018). Therefore, understanding how selection shapes the genome and influences the distribution of genetic variation within populations is crucial for preventing undesirable changes in population genetic structure.",
+      "textSha256": "60f590f4df9ffa9aca18a2702e80c6b343bd60c79ce478157038ac346cbbb84c",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:61a8e81ee09e86463826e9bc104b0dc1385c641c6d45200a82cd075374aed313",
+      "text": "In previous studies involving other Brazilian locally adapted taurine breeds, the Pantaneiro breed presented the highest proportion of ROHs in the 4–8 Mb class (44.29%), whereas the Curraleiro breed showed the highest frequency in the class above 16 Mb (56.17%) (Santos et al. 2024). On the other hand, the evaluated Caracu population showed a predominance of shorter ROH classes, which may be consistent with the management history of its selection and conservation program, as reported by Verardo et al. (2024). Although the analyzed herd is predominantly closed and has been subjected to selection for a single trait for more than four decades, the ROH length distribution did not indicate a predominance of long segments, which are generally associated with recent inbreeding and with more severe consequences in populations, such as inbreeding depression and the occurrence of lethal haplotypes (Peripolli et al. 2017). This pattern may be associated with more distant common ancestors and could, in part, reflect the directed matings adopted in the herd to control inbreeding, although their effectiveness cannot be directly evaluated with the present data. In a locally adapted Colombian breed",
+      "textSha256": "61a8e81ee09e86463826e9bc104b0dc1385c641c6d45200a82cd075374aed313",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:62b3def5ca97203d4c8efcd965e714d749e4a2259b42e710e91803eec1dc29c1",
+      "text": "For the temporal assessment, the ROH-based inbreeding coefficient (FROH) and the heterozygosity-rich region genomic coverage (DHRR) were summarized for all genotyped animals born within the last 10 years (i.e., from 2014 to 2024). Temporal patterns were evaluated descriptively, without formal statistical tests for annual trends. Although the GGP Bovine 100k panel provides medium-density genomic coverage suitable for population-level ROH and HRR analyses, marker spacing may limit the detection of very short segments and may influence the estimated boundaries and lengths of longer segments. Therefore, interpretations related to the age of homozygosity events, heterozygosity, and putative selection signals should be regarded as approximate and specific to the marker density and parameters used in this study.",
+      "textSha256": "62b3def5ca97203d4c8efcd965e714d749e4a2259b42e710e91803eec1dc29c1",
+      "section": "Animals and data",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:62dd8ff5143d4cb8e0ea4a495a80bb549ae11eea1e745f5a30144176289a0904",
+      "text": "Regarding HRRs, no segments were detected using the sliding-window methodology, a result similar to that observed by Carrara et al. (2024) for the Guzerá breed and by Mulim et al. (2022) in 16 cattle populations from different breeds. Although the sliding-window parameters followed recent bovine literature (Carrara et al. 2024; Mulim et al. 2022; Falchi et al. 2024), no HRRs were detected. The use of a fixed 50-SNP window may have reduced the sensitivity of this approach for detecting short heterozygosity-rich segments in the evaluated Caracu population, particularly because most HRRs identified using the consecutive-SNP approach were relatively short, with a maximum of 42 SNPs. However, this potential limitation was not formally evaluated through a sensitivity analysis using alternative window sizes or parameter combinations. Therefore, the absence of HRRs detected by the sliding-window approach should be interpreted as a methodological finding rather than as evidence of false-negative detection.",
+      "textSha256": "62dd8ff5143d4cb8e0ea4a495a80bb549ae11eea1e745f5a30144176289a0904",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:698b9a9fcce18e2467958f73b7b751768e162976020ab9978a82d849aaeafa1a",
+      "text": "In the first approach, the following criteria were used: (i) a sliding window consisting of 50 SNPs, to determine whether a genomic region exhibits sufficient heterozygosity; (ii) a maximum of two homozygous SNPs and one missing SNP per window; (iii) a minimum density of one SNP per 100 kb; (iv) a minimum of 20 consecutive SNPs for segment formation; (v) minimum length of 500 kb; and (vi) maximum interval of 1000 kb between consecutive SNPs.",
+      "textSha256": "698b9a9fcce18e2467958f73b7b751768e162976020ab9978a82d849aaeafa1a",
+      "section": "Heterozygosity-rich regions",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:6ad49503e71e46285665413f46409fc048da5fc27f50126fa00ac0b4e53ef377",
+      "text": "ate (IBS), providing a more comprehensive characterization of genomic homozygosity.",
+      "textSha256": "6ad49503e71e46285665413f46409fc048da5fc27f50126fa00ac0b4e53ef377",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:74e847077bc4e7bc6cd949042901515a0cb29088b4c9969a34264140506b8fed",
+      "text": "The medium-density panel (~ 100k SNPs) covered 2,487.65 Mb of the bovine autosomal genome, providing sufficient resolution for the detection of both ROHs and HRRs. What differs among studies is the spacing between markers, which is determined by the density of the genotyping panels. Verardo et al. (2021), for example, used approximately 35k SNPs in Caracu cattle and other breeds and reported a coverage of 2,550.38 Mb, resulting in greater distance between markers and, consequently, lower resolution for the identification of short homozygous segments. This limitation is widely discussed in the literature: panels with fewer than 50k SNPs tend to fail in accurately detecting short ROHs (Ferenčaković et al. 2013; Falchi et al. 2024), whereas medium-density panels (~ 100k) show superior performance for both ROHs and HRRs (Falchi et al. 2024), which is consistent with the approach adopted in the present study. As an example of the effects of lower marker density, Bittencourt et al. (2024), when analyzing a closed herd of the Nelore breed (Lemgruber line) using a low-density panel (30k SNPs), identified 63,031 ROH segments, a high number that is consistent with the tendency of such panels",
+      "textSha256": "74e847077bc4e7bc6cd949042901515a0cb29088b4c9969a34264140506b8fed",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:7583f4f0bc0786a01d932414981dc9f0fc57528d72bc7525497c4d3e7927e61a",
+      "text": "HRR segments were smaller than ROH segments in the evaluated population. The highest mean length for HRRs was observed on chromosome 22, reaching 0.86 ± 0.17 Mb. Regarding the proportion of HRRs per chromosome, chromosome 1 showed the highest proportion, representing 7.96% of the total, with 718 HRRs (Fig. 5).",
+      "textSha256": "7583f4f0bc0786a01d932414981dc9f0fc57528d72bc7525497c4d3e7927e61a",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:75fffcf19137ec3d5d86a35f72934a3e1bcd365767e2f1c14712a4541e96da45",
+      "text": " not, by themselves, demonstrate that overall genetic diversity has been preserved.",
+      "textSha256": "75fffcf19137ec3d5d86a35f72934a3e1bcd365767e2f1c14712a4541e96da45",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:7689724c47ba2bd74b0d300bf7817d7a774140bda86b9f348fdd07e1a400ac9b",
+      "text": "in both studies. As highlighted by Dadousis et al. (2024), lower-density panels (< 50k SNPs), when imputed to higher-density panels, may introduce errors in genomic inbreeding estimation. Genomic imputation is a probabilistic procedure in which missing genotypes are inferred based on linkage disequilibrium patterns and information from a reference population. Although this approach increases the density of markers available for analysis, imputed genotypes do not correspond to direct observations, but rather to estimates subject to uncertainty. Thus, potential imputation errors may affect the identification, number, and length of ROHs, resulting in potential biases in genomic inbreeding estimates when imputed data for high-density panels are used.",
+      "textSha256": "7689724c47ba2bd74b0d300bf7817d7a774140bda86b9f348fdd07e1a400ac9b",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:7e0595a430176d5da3f94d4b80540c7bd55591e81f5a3fe423e9fce79439b085",
+      "text": "The expected length of an ROH can provide an approximate indication of the number of generations since the common ancestor, because recombination progressively breaks down autozygosity over successive generations. Following Howrigan et al. (2011), the expected length of an IBD segment can be approximated as \\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$\\:E\\left(L\\right)\\:=\\:100/(2g$$\\end{document}), where L is the segment length in centimorgans cM and g is the number of generations since the common ancestor. Therefore, the approximate number of generations can be estimated as \\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$\\:g\\approx\\:\\:100/\\left(2L\\right).$$\\end{document} For the present analysis, ROH lengths in Mb were approximately converted to genetic distance (cM) using a 1 cM ≈ 1 Mb relationship, consistent with prev",
+      "textSha256": "7e0595a430176d5da3f94d4b80540c7bd55591e81f5a3fe423e9fce79439b085",
+      "section": "Runs of homozygosity",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:7ef9c942a7b173b6da4abf0a79205ad10bf64cc910bb8f578f2801202a0d1e2e",
+      "text": "For FROH by chromosome, the lowest mean was observed on chromosome 7 (8.86 ± 8.07%) and the highest on chromosome 20 (15.64 ± 10.18%), whereas the highest individual value was recorded on chromosome 14, reaching 91.57%. Although this result was observed in only one animal, it deserves attention because it indicates a high level of homozygosity across almost the entire length of chromosome 14, suggesting the presence of a very recent common ancestor. Chromosome 20 also presented the only ROH island identified (Supplementary Figs. 1 and 6), located between 38.27 and 41.00 Mb (2.73 Mb). Similar regions were reported by Verardo et al. (2024) in Caracu animals, with ROH islands between 37.98 and 38.63 Mb in animals selected for beef production and between 38.45 and 39.96 Mb in animals selected for milk production, in addition to an island in the same region identified in the Mocho Nacional breed. Caivio-Nasner et al. (2021) also identified an island on chromosome 20 in the Blanco Orejinegro breed, and Toro-Ospina et al. (2022) in the Crioula Caqueteña breed. These findings demonstrate that different taurine breeds adapted to tropical climates share a common homozygous region on chromoso",
+      "textSha256": "7ef9c942a7b173b6da4abf0a79205ad10bf64cc910bb8f578f2801202a0d1e2e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:873770a255e20d72c6a32c0f08e71ff850ba958d131ae935bb1fb10c2809f6df",
+      "text": "To facilitate the interpretation of the temporal trends in FROH and DHRR, the number of genotyped animals born in each evaluated year (2014–2024) was also assessed. Annual sample sizes were 68, 78, 86, 98, 41, 62, 98, 81, 78, 74, and 65 animals for 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, and 2024, respectively.",
+      "textSha256": "873770a255e20d72c6a32c0f08e71ff850ba958d131ae935bb1fb10c2809f6df",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:8aafbd17f67dc5daa14728def0ffa478f7363cfecd2bb7419acbacd0fb03de8d",
+      "text": "\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$\\:DHRR=\\:\\frac{{{\\Sigma\\:}}_{i=1}^{n}{L}_{{HRR}_{i}}}{{L}_{total}}$$\\end{document}",
+      "textSha256": "8aafbd17f67dc5daa14728def0ffa478f7363cfecd2bb7419acbacd0fb03de8d",
+      "section": "Heterozygosity-rich region genomic coverage",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:8ab54bfdb9a7ac79b7dc5e6f7124d6acef61582b45f1356c6c01da58c683b5b2",
+      "text": "A total of 956 Caracu cattle (418 males and 538 females) born between 2001 and 2024 from the Caracu Breeding Program of the IZ were genotyped using the GGP Bovine 100k panel (Neogen®), comprising 95,256 SNP. Of these, 4,907 SNP located on sexual chromosomes were excluded, resulting in 90,349 SNP distributed across the 29 autosomes. The genotypic data were then subjected to quality control using PLINK v1.9 (Purcell et al. 2007; Chang et al. 2015), in which animals and markers with a call rate lower than 0.90 were discarded. This step resulted in the removal of 21 animals and 5,419 SNP. Markers with a p-value lower than 0.001 for the Hardy–Weinberg equilibrium test (deviation between observed and expected frequencies) were also removed, resulting in the exclusion of 730 SNP. This conservative threshold was applied to minimize potential genotyping errors (Lee et al. 2024; Meyermans et al. 2020; Saravanan et al. 2020). SNP were not filtered based on minor allele frequency (MAF) or linkage disequilibrium (LD), as such filtering may remove informative variants and bias the detection of ROHs and HRRs (Meyermans et al. 2020; Schiavo et al. 2022). Monomorphic SNPs were not excluded because,",
+      "textSha256": "8ab54bfdb9a7ac79b7dc5e6f7124d6acef61582b45f1356c6c01da58c683b5b2",
+      "section": "Animals and data",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:8b049eff651063a8791d7a1ad7926f48614c9c2972774e22931c908aacc14130",
+      "text": "Analyses of ROHs and HRRs in the IZ Caracu herd revealed genomic patterns consistent with the breed’s history and the long-term management of this predominantly closed population. The herd exhibited moderate FROH values compared to other breeds, with a predominance of ROH segments shorter than 4 Mb. This pattern is consistent with contributions from common ancestors at different time scales, including more distant ones, although ROH length distributions do not allow a precise reconstruction of when inbreeding occurred. The increase in FROH observed in recent birth cohorts reinforces the need for continuous monitoring of genomic inbreeding in the herd. The identification of a consistent ROH island on chromosome 20, containing candidate genes such as PRLR previously associated with tropical adaptation in other adapted taurine cattle, provides an informative candidate region that merits further functional and phenotypic validation. Regarding HRRs, the results showed that the Caracu herd harbors heterozygous genomic segments distributed across all autosomes, reflecting the spatial distribution of genomic heterozygosity under the analytical criteria evaluated, although these patterns do",
+      "textSha256": "8b049eff651063a8791d7a1ad7926f48614c9c2972774e22931c908aacc14130",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:8b427130bcbcc2e4be5d1d16187b0f99780a4bf72af6081bac04c3f7e0129c6a",
+      "text": "The distribution of ROHs by length classes in the analyzed Caracu herd indicated a predominance of the 2–4 Mb class (37.96%; 20,595 ROHs). In Gir cattle, Peripolli et al. (2018) reported a higher proportion in the 0–2 Mb class (59.42%), with the > 16 Mb class being the least frequent, a pattern similar to that observed in the present study. These results suggest a greater contribution of more recent common ancestors to genomic homozygosity in the evaluated Caracu herd than in the Gir breed, which is consistent with its smaller population size and with the fact that this herd has been subjected to a predominantly closed breeding program with restricted and controlled introduction of animals, a condition that increases the probability of accumulation of larger homozygous segments. However, Bem et al. (2024) evaluated a closed Nellore herd belonging to the same breeding program as the Caracu herd analyzed in the present study and reported a higher proportion in the 0–2 Mb class. This divergence between the values reported for the Gir breed (Peripolli et al. 2018) and the Nellore breed (Bem et al. 2024) may be explained by the use of imputed data for a high-density panel (~ 700k SNPs) ",
+      "textSha256": "8b427130bcbcc2e4be5d1d16187b0f99780a4bf72af6081bac04c3f7e0129c6a",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:92ee5f61d933a7d63a19b8acf7997e29b13f01d9c41678dfee5788c83845cbff",
+      "text": "Between 2014 and 2024, FROH showed an overall increase (Supplementary Fig. 4), with occasional fluctuations associated with specific reproductive management events. A progressive increase in FROH was observed from 2014 (8.46%) to 2017 (10.45%), with a slight decrease in 2015 (7.7%). A similar temporal pattern was observed based on pedigree information from the Caracu Genetic Improvement Program of the IZ, where the mean pedigree-based coancestry coefficient among mated animals showed lower values between 2014 and 2023, indicating reduced relatedness among breeding pairs and reflecting the variation observed in genomic inbreeding estimates (unpublished data). In 2018, a reduction in FROH (6.5%) was observed alongside the highest DHRR value (0.289) (Supplementary Fig. 4). This pattern coincided with the birth of calves from cows introduced into the herd in 2016; these cows participated in the 2017 breeding season and calved in 2018. Although this temporal coincidence provides a plausible explanation associated with the timing of their incorporation into the breeding program, this relationship remains descriptive, as formal pedigree- or genomic-relationship analyses tracing the specif",
+      "textSha256": "92ee5f61d933a7d63a19b8acf7997e29b13f01d9c41678dfee5788c83845cbff",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:938f9efd542474b9d42301067e1491eda5865938522fe3b286842bcb8e9c5703",
+      "text": "Despite its productive relevance, the Caracu breed may be considered vulnerable from a conservation perspective because of its relatively small population size. According to FAO guidelines (2007), locally adapted breeds require continuous monitoring to ensure the maintenance of genetic diversity, because the intense selection pressure often applied in managed herds can inadvertently accelerate the loss of founders’ lineages and drive a rapid increase in inbreeding. Breeding programs can concentrate favorable alleles within specific genomic regions, potentially reducing genetic diversity and effective population size and, in extreme cases, threatening long-term population viability. Consequently, balancing genetic gain with the conservation of genetic variability is essential, requiring tools capable of monitoring these parameters over time (Acharya and Lush 1968; Cañón et al. 2001; Makanjuola et al. 2020).",
+      "textSha256": "938f9efd542474b9d42301067e1491eda5865938522fe3b286842bcb8e9c5703",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:948fd6a78e41b84ed9ceba1cca33ae35190aa778703be78e1542988818e8e611",
+      "text": "The mean length of the ROHs identified in the evaluated Caracu population was 3.87 ± 4.05 Mb, a value close to that reported by Peripolli et al. (2018) for the Gir breed (3.17 Mb), a breed with a history of inbreeding as described by Santana et al. (2014), despite having a numerically larger population when compared to the Caracu breed. Higher average ROH lengths may be associated with a greater proportion of inbreeding resulting from more recent events within the population, whereas shorter lengths, as observed for the mean value identified in the Caracu herd, are associated with inbreeding related to historical events (Peripolli et al. 2017). Although the mean ROH length in the Caracu breed was relatively similar to that observed in the Gir breed, it is important to emphasize that the Caracu population analyzed belongs to a predominantly closed herd subjected to selection for a single trait for more than four decades. In contrast, the animals evaluated by Peripolli et al. (2018) originated from different herds and were subjected to distinct selection criteria. These results indicate that, even under a continuous selection regime and within a predominantly closed system, a proport",
+      "textSha256": "948fd6a78e41b84ed9ceba1cca33ae35190aa778703be78e1542988818e8e611",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:94edc6abcec331dd70dce6bd24accb42cd1f92c33605e00ad1b77a1c3b37149b",
+      "text": "The measures of ROH and HRR can be influenced by marker density, genomic coverage, and the criteria defined for their identification (Meyermans et al. 2020). Therefore, one of the main challenges in comparing ROH and HRR results among studies is the lack of standardization in marker density and analytical criteria, as these factors can directly affect the detection, number, length, and genomic distribution of the identified segments. Consequently, direct comparisons among studies should be made with caution when different genotyping panels and analytical parameters are used. Falchi et al. (2024) reported that medium-density SNP panels (50-100k) provide an appropriate genomic resolution for ROH and HRR analyses, supporting their use for population-level characterization of homozygosity and heterozygosity patterns.",
+      "textSha256": "94edc6abcec331dd70dce6bd24accb42cd1f92c33605e00ad1b77a1c3b37149b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:9550264575ae481002fbb98d6bacba3243abdfa6c6581f1226e2749b3bd57d27",
+      "text": "The Caracu cattle (Bos taurus taurus) is a breed locally adapted to tropical environments that has benefited breeding programs that have improved productive performance while maintaining adaptive characteristics, making it an important genetic resource for production in tropical regions. The genetic improvement program of Caracu maintained by the Institute of Animal Science (IZ), São Paulo State, Brazil, was established in 1976 with the dual objective of preserving genetic resources and improving economically important traits (Pereira et al. 2005). Over the past decades, this breeding program has become an important reference population for the breed, contributing to the dissemination of superior genetics through the production of the majority of Caracu bulls maintained in bull studs and, consequently, influencing a large proportion of the breed’s current population. Males are selected based on the selection differential for adjusted weight at 378 days following feedlot performance testing, whereas females are selected for adjusted weight at 550 days under pasture-based production conditions (Bonilha et al. 2012). Additional studies conducted within the program have evaluated carca",
+      "textSha256": "9550264575ae481002fbb98d6bacba3243abdfa6c6581f1226e2749b3bd57d27",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:9b48fd76dc964feec27ad771ebeb5a6374d62b38143e7b92ea0973d53a014c1d",
+      "text": "ic descendants’ contributions were beyond the scope of this descriptive temporal assessment.",
+      "textSha256": "9b48fd76dc964feec27ad771ebeb5a6374d62b38143e7b92ea0973d53a014c1d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:a103123ab6a1863f8a4b86277ac12a42008919dd061b50b718a021f8d15eda1f",
+      "text": "The DNAJC21 gene has been reported in the Montana Tropical breed as encoding proteins associated with heat stress, whereas RAD1 is involved in the cellular response to DNA damage induced by ultraviolet radiation (Costa et al. 2025). Taken together, these findings indicate that the ROH island identified in the present study is shared among different taurine breeds adapted to tropical climates, overlapping with candidate genes previously associated in the literature with adaptive processes, although the present analysis does not directly test selection or phenotype-genotype associations in this specific herd. It is particularly relevant to observe that, although the analyzed herd is predominantly closed and has been subjected for more than four decades to directional selection exclusively for a single productive trait related to body weight, the only homozygosity island detected was associated with genes involved in adaptive processes, especially those related to heat-stress response. Although some of the genes identified within the ROH island have previously been associated with biological processes and traits potentially related to environmental adaptation, further studies are nece",
+      "textSha256": "a103123ab6a1863f8a4b86277ac12a42008919dd061b50b718a021f8d15eda1f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:a19707aac9452a724d639c0ee66e9b4d34bb3bd9be15454f4b5c4886229491e3",
+      "text": "Considering together the HRR length classes used in the present study (0.5–0.8 Mb and 0.8–1.1 Mb), it was verified that 97.54% of the HRRs identified in the analyzed Caracu population were shorter than 1.1 Mb. This result is consistent with biological expectations, since the Purunã breed is a recent composite breed, originating in the 1980s (Mulim et al. 2022), a condition that favors higher levels of heterozygosity and, consequently, a higher proportion of longer HRR segments. Although the analyzed Caracu animals presented a higher proportion of short HRRs when compared to the Purunã breed, HRR were still detected under the criteria adopted, even though the analyzed Caracu herd is predominantly closed and has been subjected to directional selection for a single trait for more than four decades, factors that together tend to reduce genetic variability and heterozygosity over time.",
+      "textSha256": "a19707aac9452a724d639c0ee66e9b4d34bb3bd9be15454f4b5c4886229491e3",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:a33e6bd3718ac1910a0662fdf3263297b043917e87e114d39bbcb63778b7e12a",
+      "text": "ssary to better understand the relevance of this genomic region to phenotypic variation in Caracu cattle. In particular, functional analyses and genotype and phenotype association studies could help determine whether the observed homozygosity is related to adaptive traits and whether the genes located in this region may have pleiotropic effects on body weight, the target trait under selection in the analyzed herd.",
+      "textSha256": "a33e6bd3718ac1910a0662fdf3263297b043917e87e114d39bbcb63778b7e12a",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:a56323acdac4cd3bea8f0db9113aa620f0e6a0979279835d7a176338e671de20",
+      "text": " although uninformative for genomic prediction, they can still be part of ROH and HRR segments. After quality control, 935 animals and 84,200 SNP remained for subsequent analyses.",
+      "textSha256": "a56323acdac4cd3bea8f0db9113aa620f0e6a0979279835d7a176338e671de20",
+      "section": "Animals and data",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:a5bf6d30feeb4d4f7c3c13ed20c7a8f6bd6e8f7004cae9f950579f2fb554c6b4",
+      "text": "Chromosome 20 exhibited the highest mean FROH, while simultaneously containing the only homozygosity island detected in more than 50% of the population (Supplementary Figs. 1 and 6). This island had a length of 2.73 Mb, starting at position 38.27 Mb (38,266,128 bp) and ending at 41.00 Mb (40,996,969 bp), covering 115 SNPs. The average number of animals per SNP was 582.77 ± 45.48, with values ranging between 481 and 636. In total, 16 annotated genes were located within the ROH island (Table 2).",
+      "textSha256": "a5bf6d30feeb4d4f7c3c13ed20c7a8f6bd6e8f7004cae9f950579f2fb554c6b4",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:a62b46a4c8f658f26fcae7571c31296daaef5158aeaf3b5dbb421cb361ec1d54",
+      "text": "HRRs were identified using two complementary approaches: (1) the sliding-window method, which applies criteria to a set of SNPs within each window to determine whether the SNP belongs to an HRR; and (2) the consecutive SNP-based method, which evaluates each marker individually to determine whether or not it is included in a segment of heterozygosity. In both cases, the parameters were defined based on recent studies conducted in bovine populations, since there are no specific methodologies for the analysis of HRRs (Carrara et al. 2024; Mulim et al. 2022, 2024). HRRs were identified using the detectRUNS package version 0.9.6 (Biscarini et al. 2019) in R (R Core Team, 2025).",
+      "textSha256": "a62b46a4c8f658f26fcae7571c31296daaef5158aeaf3b5dbb421cb361ec1d54",
+      "section": "Heterozygosity-rich regions",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:a7cdbbb6ea06de5ddbbf3849c3fe3b6c6297b93438b6694017c764dda0e1fba0",
+      "text": "No consensus exists regarding the optimal parameterization for ROH detection, since factors such as marker panel density, the population’s level of inbreeding, and selection history can influence the accuracy of these estimates (Meyermans et al. 2020; Falchi et al. 2024). Therefore, the results obtained using these parameters should be interpreted with caution, as differences in sample size and other analytical conditions may also affect ROH detection and the resulting estimates.",
+      "textSha256": "a7cdbbb6ea06de5ddbbf3849c3fe3b6c6297b93438b6694017c764dda0e1fba0",
+      "section": "Runs of homozygosity",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:a9253209ec730a7ed9e3695ab6ddd5966df5412beb919731c3e6f552c0b2a605",
+      "text": "Below is the link to the electronic supplementary material.",
+      "textSha256": "a9253209ec730a7ed9e3695ab6ddd5966df5412beb919731c3e6f552c0b2a605",
+      "section": "Supplementary Information",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:acd1a422663700442d7b5be7baad2b6f421e1857bd3cca0fba87c358cdcf937f",
+      "text": "For FROH by length classes in the Caracu breed, the highest mean was observed in the 2–4 Mb class, with a value of 2.40 ± 0.80%. Caivio-Nasner et al. (2021) reported for the Colombian local breed Blanco Orejinegro the highest mean in the > 8 Mb class, with a value of 4.86%, which was also the class presenting the highest value (26.35%). In the present study, the class with the highest value was the > 16 Mb class, with 19.17%. Direct comparison among studies is limited due to differences in genotyping panels, number of animals, applied filters, ROH definition criteria, and population management (Falchi et al. 2024). Even so, the evaluated Caracu herd presented lower FROH values than those reported in other studies involving local breeds, showing, for example, a maximum value by class approximately half of that observed for the Blanco Orejinegro breed (Caivio-Nasner et al. 2021). In addition, the highest mean observed in Caracu was associated with a shorter ROH class, which is consistent with a contribution of more distant common ancestors to current homozygosity, although ROH length distributions provide only an approximate indication of when inbreeding occurred.",
+      "textSha256": "acd1a422663700442d7b5be7baad2b6f421e1857bd3cca0fba87c358cdcf937f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:b3647802bc5838a9ad314266f5fced87aa75963374deaef72f37460a57ae9748",
+      "text": "The chromosome presenting the highest mean DHRR was chromosome 29, with a value of 1.70 ± 0.60%, whereas the highest individual value was observed on chromosome 22, reaching 4.70%. No HRR islands were identified, since no region was detected in at least 50% of the animals (Supplementary Fig. 5). However, the region with the highest HRR frequency was located on chromosome 14, encompassing 6 SNPs between 25.08 and 25.22 Mb, with a frequency of 19% (181 individuals). Mulim et al. (2022) identified an island in this same region of chromosome 14 (24.16–25.95 Mb) in the Purunã breed. This region contains the TOX gene (24.95–25.26 Mb), previously associated with the immune system and reproductive traits (Colombi et al. 2024), as well as with heat stress and disease resistance in tropical cattle and Chinese local cattle breeds (Porto-Neto et al. 2014; Li et al. 2020). These findings may be associated with adaptation related to tropical diseases in the Caracu breed (Campos et al. 2017; Abduch et al. 2024). Furthermore, because the Purunã breed includes Caracu in its genetic composition, this may represent a genomic region shared between these two breeds. For Holstein cattle raised in Russia",
+      "textSha256": "b3647802bc5838a9ad314266f5fced87aa75963374deaef72f37460a57ae9748",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:b449281e12c3e71cc7903a3ba81901a1625a24765c0ff360cb45d95fe84819d7",
+      "text": "ROHs were identified in all individuals. Among all evaluated chromosomes, chromosome 1 contained ROHs in the largest number of animals (868 animals), followed by chromosomes 20 and 5, with 862 and 854 animals showing ROHs, respectively. On the other hand, chromosomes 24, 29, and 26 had the lowest numbers of animals showing ROHs, with 532, 530, and 473 individuals with ROHs. On average, ROHs were detected in 705.62 ± 109.04 animals per chromosome. Regarding the total number of ROHs per chromosome, chromosome 1 also showed the highest value, with 4,023 ROHs, while chromosome 26 showed the lowest value with 762 ROHs. The mean number of ROHs across chromosomes was 1,870.75 ± 759.96 (Table 1). Overall, 54,252 ROHs larger than 1 Mb were identified, distributed across the 29 autosomal chromosomes. The region covered by genotyping corresponded to 2,487.65 Mb, ranging from 158.27 Mb on chromosome 1, the largest one, to 42.25 Mb on chromosome 25, the smallest one (Fig. 1).",
+      "textSha256": "b449281e12c3e71cc7903a3ba81901a1625a24765c0ff360cb45d95fe84819d7",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:b67af662117f05bec183abd6545b010344b6b319f152430fa3b60b20548ebca4",
+      "text": "The DHRR was calculated according to Bordonaro et al. (2023) and Falchi et al. (2024), as the ratio between genomic regions covered by HRRs and the total genotyped autosomal length.",
+      "textSha256": "b67af662117f05bec183abd6545b010344b6b319f152430fa3b60b20548ebca4",
+      "section": "Heterozygosity-rich region genomic coverage",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:bd29773c685f766b59fe7ba842c7b6b521c3b6f8dc5ba87bacc499a45e903a7e",
+      "text": "Although some studies on ROHs and HRRs have already been conducted, further advances are still necessary to establish more standardized methodological criteria, since differences among genotyping panels, population size, applied filters, and other analytical parameters may influence the estimates and make direct comparisons difficult among populations. Even so, the filters employed in the present study allowed a characterization of homozygosity and heterozygosity patterns in a predominantly closed population subjected for more than four decades to directional selection for body weight. In this context, it is important to highlight that the predominantly closed herd used in the present study, belonging to the IZ, plays a central role in the genetic dissemination of the Caracu breed at the national level, being responsible for more than 50% of the bulls currently available in artificial insemination centers. Therefore, this herd has contributed to increasing the productivity of the breed, as well as to its greater acceptance in the market.",
+      "textSha256": "bd29773c685f766b59fe7ba842c7b6b521c3b6f8dc5ba87bacc499a45e903a7e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:bd87682d5fd6231c90197ddae71e86b53f1f062b0ae306964a7a9a53e85c94cc",
+      "text": "ion of the ROHs observed in the Caracu herd were associated with shorter segments, which are generally consistent with more distant common ancestors. However, this interpretation should be considered an approximate indication of the historical contribution to genomic homozygosity rather than a precise reconstruction of the timing of inbreeding events (Peripolli et al. 2017).",
+      "textSha256": "bd87682d5fd6231c90197ddae71e86b53f1f062b0ae306964a7a9a53e85c94cc",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:bf9eee68c44462d0e06b195d4da3099e42aae0418986c5f5f43831fe9eb7719c",
+      "text": "The overall mean FROH observed for the Caracu breed was 9.04 ± 3.90%, a value higher than that reported by Pereira et al. (2005) using pedigree-based inbreeding estimates in the same herd, considering animals born up to 2002 (mean of 1.9%). This value was also higher than the pedigree-based mean inbreeding coefficient estimated for the same population by the Caracu Genetic Improvement Program of the IZ (2.35% for animals born up to 2023; unpublished data). Comparative studies have demonstrated that ROH-based inbreeding estimates may differ from those obtained through pedigree information, even when a high number of equivalent generations is available, as evidenced by Bem et al. (2024). This occurs because ROHs allow the capture of the stochasticity generated by recombination mechanisms through direct analysis of the genome, whereas pedigree-based inbreeding relies on expected probabilities and is unable to account for recombination events. In Zebu populations, similar FROH values have been reported, such as in a dual-purpose Guzerá subpopulation, which presented a mean of 9.50%, ranging from 0.02% to 55.90% (Carrara et al. 2024). Among Colombian Creole breeds, Blanco Orejinegro sho",
+      "textSha256": "bf9eee68c44462d0e06b195d4da3099e42aae0418986c5f5f43831fe9eb7719c",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:c0c862cf9ed57aba4e0675e9672fb7d50c894d498534928e2c4ea3e58aa37cc2",
+      "text": "Regarding the historical interpretation of ROH length, shorter segments, such as those up to 2 Mb, are generally associated with more distant common ancestors, whereas longer segments are more consistent with more recent common ancestry. Based on the expected relationship between ROH length and the number of generations since the common ancestor, segments up to 2 Mb may correspond approximately to 25–50 generations, whereas ROHs between 2 and 4 Mb may correspond to approximately 12–25 generations. Considering the average generation interval of the Caracu herd, estimated at approximately 5 years (Pereira et al. 2005; Borges et al. 2026), the latter segments may therefore reflect common ancestors from more than 60 years ago. These estimates should be interpreted as approximate historical indications rather than precise reconstructions of the timing of ancestral events or inbreeding. ROH length and the inferred number of generations can be influenced by recombination rates, local genomic characteristics, marker density, genomic coverage, ROH detection criteria, and the demographic history of the population (Falchi et al. 2024; Peripolli et al. 2017).",
+      "textSha256": "c0c862cf9ed57aba4e0675e9672fb7d50c894d498534928e2c4ea3e58aa37cc2",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:c1c15b0d0f728ded1815f1cc69f0801f444c63e81b38a0d4a7f7ed6cf5a14902",
+      "text": "ROHs were identified using PLINK v1.9 (Purcell et al. 2007; Chang et al. 2015) using the following parameters: a maximum of one heterozygous SNP per window (--homozyg-window-het 1), a maximum of one missing SNP (--homozyg-window-missing 1), a minimum proportion of 0.05 overlapping homozygous windows (--homozyg-window-threshold 0.05), a maximum gap of 1,000 kb between consecutive homozygous SNPs (--homozyg-gap 1000), a minimum ROH length of 500 kb (--homozyg-kb 500), a minimum of 30 consecutive SNPs (--homozyg-snp 30), and a minimum marker density of one SNP per 50 kb (--homozyg-density 50). A sliding window of 50 SNPs was used to evaluate the continuity of homozygosity (--homozyg-window-snp 50).",
+      "textSha256": "c1c15b0d0f728ded1815f1cc69f0801f444c63e81b38a0d4a7f7ed6cf5a14902",
+      "section": "Runs of homozygosity",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:c41b9b9c70ef7caa89a14d95889dd9b99c918eab76967b8fb77a0124f508bebc",
+      "text": "ss traits, feed efficiency, growth performance, reproductive parameters, and other economically relevant traits (Abduch et al. 2022, 2024; Ligori et al. 2025; Rodrigues et al. 2024).",
+      "textSha256": "c41b9b9c70ef7caa89a14d95889dd9b99c918eab76967b8fb77a0124f508bebc",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:c70d0b32fe9d460a5f33749e69003098fd81ba00347a39b22ede87f24e9b45d3",
+      "text": "Falchi et al. (2024) also reported that increasing panel density from ~ 50k to ~ 700k SNPs resulted in a reduction of fragments > 8 Mb and an increase of fragments < 2 Mb. This occurs because the higher panel resolution allows the identification of a greater number of adjacent SNPs, including heterozygous markers within ROHs, causing the fragmentation of segments that appeared larger in analyses performed with lower-density panels. Therefore, the higher number of short ROHs observed in the Nellore and Gir herds may be associated with the genotyping panel and imputation methodology, rather than necessarily reflecting biological differences among populations. These differences in marker resolution highlight that ROH number, length distribution, and genomic boundaries should be interpreted within the methodological context of each study, particularly when short ROHs are considered.",
+      "textSha256": "c70d0b32fe9d460a5f33749e69003098fd81ba00347a39b22ede87f24e9b45d3",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:cba49131f5a31ad8033e207f8ad9789d2e6b845933a1fb2266bb340e1a75dd88",
+      "text": "The pattern observed among the different length classes of HRR over time (Supplementary Fig. 3) is consistent with the model proposed by Yadav et al. (2025), according to which selective pressures tend to increase autozygosity, whereas HRR are maintained in genomic segments subjected to prolonged balancing selection and high recombination rates. These regions are generally less frequent and shorter than homozygous segments (Mulim et al. 2024), which explains the higher values and greater variability observed in the shortest length class (0.5–0.8 Mb). Because they reflect more recent genetic events, the short HRRs are particularly sensitive to changes in reproductive management and in the composition of breeding animals used over the years.",
+      "textSha256": "cba49131f5a31ad8033e207f8ad9789d2e6b845933a1fb2266bb340e1a75dd88",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:cdb7890e098ab3737805225770028816f52d8eaadf531acc52d92c82cca7123c",
+      "text": "Carrara et al. (2024), using a 50k SNP panel in a Guzerá cattle subpopulation originating from different herds and subjected to distinct selection criteria, identified 4,843 HRRs, with a mean of 2.95 HRRs per animal. Chromosome 23 presented the highest number of segments, and all fragments were shorter than 1.73 Mb. In contrast, the Caracu population evaluated in the present study originated from a single predominantly closed herd subjected to directional selection for a single trait over several decades, which can reduce genetic variability and heterozygosity over time. Even so, a mean of 9.63 ± 2.99 HRRs per animal was observed, a value higher than that reported by Carrara et al. (2024) for the Guzerá breed. In addition, chromosome 1 contained the highest number of segments (718 HRRs) in the Caracu breed, a result possibly associated with its greater genomic extension and the higher coverage provided by the marker panel.",
+      "textSha256": "cdb7890e098ab3737805225770028816f52d8eaadf531acc52d92c82cca7123c",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:d1a559301a748779edf2c1f4926ffd33f0bc48344a4705737b97e26548d2beea",
+      "text": "Runs of homozygosity (ROH) provide a powerful framework for assessing genomic inbreeding and genetic diversity in livestock populations. Compared with pedigree-based approaches, ROHs provide more accurate estimates of both individual and population-level inbreeding because they directly capture realized genomic homozygosity (Zhao et al. 2021). Accurate estimation of the inbreeding coefficient (F) is essential for developing strategies to mitigate inbreeding depression, particularly in closed populations under long-term selection (Forneris et al. 2025). Although pedigree information has traditionally been used to estimate F, including the Caracu population (Pereira et al. 2005; Borges et al. 2026), pedigree-based methods rely on expected probabilities of identity by descent (IBD) and cannot fully capture the stochastic effects of recombination (McQuillan et al. 2008). Advances in genomic technologies and the widespread availability of high-density single nucleotide polymorphism (SNP) panels have enabled more precise estimation of F, even when pedigree records are incomplete (Allendorf et al. 2010). Furthermore, SNP-based approaches capture both identity by descent and identity by st",
+      "textSha256": "d1a559301a748779edf2c1f4926ffd33f0bc48344a4705737b97e26548d2beea",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:d2701f20cac12bdfcf86231203375e9a4fdb3732f3a8d11e1a3d4087e748badf",
+      "text": "me 20, possibly associated with adaptive traits, since this region contains the prolactin receptor gene (PRLR; 20:38 Mb-39 Mb), which has been widely associated with heat adaptation mechanisms. In cattle, the slick-hair phenotype results from a set of mutations in the PRLR and is frequently associated with greater efficiency in heat dissipation and, consequently, increased resistance to high-temperature environments (Sosa et al. 2021; Costa et al. 2025). Mulim et al. (2022) also identified an ROH island on PRLR region in Senepol cattle, a breed recognized for its high resistance to heat stress.",
+      "textSha256": "d2701f20cac12bdfcf86231203375e9a4fdb3732f3a8d11e1a3d4087e748badf",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:d4ec06e134a83b53b1d172da218d8c31d6177ff20603ef406dd71ecd334dcddf",
+      "text": "After characterizing the distribution of ROHs across the chromosomes, the organization of these fragments into length classes was also evaluated (Fig. 2). The highest frequency was observed in the 2 to 4 Mb class, which showed 20,595 ROHs, followed by the 1 to 2 Mb (18,840), 4 to 8 Mb (9,729), 8 to 16 Mb (3,892), and > 16 Mb (1,196) classes.",
+      "textSha256": "d4ec06e134a83b53b1d172da218d8c31d6177ff20603ef406dd71ecd334dcddf",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:d59e36e039f2d43b8561dc00d509415bd36abbdafa18c1217ee6c0c3c56d7bec",
+      "text": "A total of 16 genes were identified within the ROH island in the evaluated Caracu herd (Table 2). Among them, CAPSL and IL7R have both been previously associated with immunity and autoimmune diseases in humans (Borysewicz-Sańczyk et al. 2024; Verardo et al. 2024), and IL7R has also been described as a gene involved in growth processes in Caracu cattle (Verardo et al. 2024). Paim et al. (2022) also reported these two genes when analyzing 48 sheep breeds adapted to hot and cold environments. In the same study, other identified genes, such as ADAMTS12, AGXT2, BRIX1, C1QTNF3, RAD1, RAI14, SLC45A2, DNAJC21, TTC23L, RXFP3, and NPR3, were previously associated with pathways related to growth and cell proliferation, immune response, inflammation, oxidative stress, heat-shock proteins, thermogenesis, skin pigmentation, among other adaptive functions (Paim et al. 2022). Costa et al. (2025) also analyzed a population of Montana Tropical cattle by relating environmental and geographical factors associated with genetic variation in the genomic region linked to the slick-hair trait in order to identify candidate genes involved in adaptation. The main genes identified were PRLR, RAD1, BRIX1, and ",
+      "textSha256": "d59e36e039f2d43b8561dc00d509415bd36abbdafa18c1217ee6c0c3c56d7bec",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:dbf84ba8a1a8a0c81722dcffcc6afca01b8edc37a44ccba7a142eaa8ba5f5640",
+      "text": "In addition to ROH, heterozygosity-rich regions (HRR) provide complementary information on genomic diversity. Although HRR do not represent true regions of excess heterozygosity, they correspond to genomic segments enriched in heterozygous genotypes and lacking the structural continuity typically observed in ROH (Falchi et al. 2024; Marras et al. 2018). Their first application in cattle was reported by Williams et al. (2016) in the Chillingham breed, and subsequent studies demonstrated their usefulness for assessing population genetic diversity (Bordonaro et al. 2023). Because Caracu is a locally adapted taurine breed that has evolved under tropical environmental conditions, it is expected to retain valuable adaptive genetic variation and substantial levels of genetic diversity (Falchi et al. 2024). In addition, predominantly closed herds subjected to directional selection, such as the population raised at the IZ, may also exhibit an accumulation of homozygous regions.",
+      "textSha256": "dbf84ba8a1a8a0c81722dcffcc6afca01b8edc37a44ccba7a142eaa8ba5f5640",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:ddfb41a3b0e7a2af2debfd082dae63fb0760c54768c3f88dd04ccba630a3e1d6",
+      "text": "ermans et al. 2020; Falchi et al. 2024). Therefore, comparisons among studies using different genotyping platforms and ROH detection parameters should be considered informative but not directly comparable. Carrara et al. (2024) also observed differences in the number of ROHs among chromosomes in Guzera cattle, with chromosomes 5 and 6 presenting the highest numbers. This demonstrates that factors such as genomic extension, SNP panel density, breed, selection criteria, among other characteristics, may affect the distribution of ROHs.",
+      "textSha256": "ddfb41a3b0e7a2af2debfd082dae63fb0760c54768c3f88dd04ccba630a3e1d6",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:e0387ba13badfb63b2764c6019e6da250a895859ee7e8812e5701eef012b9bb7",
+      "text": "The identified segments were classified into four length categories based on the range of the smallest and largest HRR: 0.5–0.8 Mb; 0.8–1.1 Mb; 1.1–1.4 Mb; and 1.4–1.7 Mb. HRR segments present in at least 50% of the animals were considered islands of heterozygosity.",
+      "textSha256": "e0387ba13badfb63b2764c6019e6da250a895859ee7e8812e5701eef012b9bb7",
+      "section": "Heterozygosity-rich regions",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:ea9298d541646be27c4ab72693c78db6336bf44d17e0c3f94b97cd51cada98d4",
+      "text": "These parameters were selected based on previous studies with methodological and population relevance to the present study. Verardo et al. (2021, 2024) evaluated ROH in Caracu cattle using a 50k SNP panel, providing direct methodological references for the same breed. Santos et al. (2024) investigated Curraleiro Pé-Duro and Pantaneiro cattle, two locally adapted cattle breeds, also using a 50k SNP panel. In addition, Mulim et al. (2022) evaluated the Purunã composite breed, which has Caracu as one of its founder breeds, using a 100k SNP panel. These studies provided methodological references considering both the population context and the marker density of the datasets.",
+      "textSha256": "ea9298d541646be27c4ab72693c78db6336bf44d17e0c3f94b97cd51cada98d4",
+      "section": "Runs of homozygosity",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:f7c6e2b9ae815e17354ecd17c49c1805d583919473261ee6a8abc450a908db7e",
+      "text": "In addition to the estimates of DHRR overall and for each chromosome, the genomic coverage represented by HRRs belonging to different length classes (0.5–0.8 Mb; 0.8–1.1 Mb; 1.1–1.4 Mb, and 1.4–1.7 Mb) were also calculated. Thus, the estimates DHRR_0.8, DHRR_1.1, DHRR_1.4, and DHRR_1.7, were obtained, respectively, to characterize the relative contribution of short and long HRR segments to the genomic coverage of heterozygosity-rich regions in each animal.",
+      "textSha256": "f7c6e2b9ae815e17354ecd17c49c1805d583919473261ee6a8abc450a908db7e",
+      "section": "Heterozygosity-rich region genomic coverage",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:f8507e95db8f138318cde408bda064c04607fce67352803325a03029eef41bc1",
+      "text": "The average FROH of the population was 9.04 ± 3.90%, ranging from 0.20 to 31.20%. Among the length classes, the highest mean was observed for the FROH4 class, with 2.40 ± 0.80%, ranging from 0 to 5.34%. The highest FROH value was observed for the FROH > 16 class, reaching 19.17% (Fig. 3).",
+      "textSha256": "f8507e95db8f138318cde408bda064c04607fce67352803325a03029eef41bc1",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:fae37fc2588fa1bef402a30376a2508a28c4b3c4e321a81963343ebd17bf9fb6",
+      "text": "Different numbers of ROHs were identified across the chromosomes. Santos et al. (2024), analyzing Curraleiro and Pantaneiro cattle, which are also Brazilian taurine breeds adapted to tropical climates similarly to the Caracu breed, also reported differences among chromosomes regarding the frequency of ROHs. For the Curraleiro breed, chromosome 1 showed the highest number of ROHs, coinciding with the results obtained in the present study. It is important to highlight that chromosome 1 is the largest chromosome in cattle, which may explain its higher concentration of homozygous regions. In contrast, in the Pantaneiro breed, the highest concentration of ROHs was observed on chromosome 5. Comparisons among studies, however, should be interpreted with caution, since differences in genotyping panel density, genomic coverage, ROH definition criteria, and other methodological parameters may influence the number, length, and boundaries of the detected segments. This limitation is particularly relevant when comparing medium- or low-density SNP panels with imputed high-density data or whole-genome sequence data, as differences in marker resolution can affect the detection of shorter ROHs (Mey",
+      "textSha256": "fae37fc2588fa1bef402a30376a2508a28c4b3c4e321a81963343ebd17bf9fb6",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:fcd2ac6e21c3fb1de2c0003e635d3f6045ea409e65abf401380872325327e257",
+      "text": "mosomes without HRR implicitly contributed zero, and all animals were included in this mean value. In contrast, chromosome-specific mean values were summarized only among animals carrying at least one HRR on the respective chromosome. Consequently, chromosome-specific mean values are conditional on the presence of HRR and are not directly comparable with the overall mean DHRR.",
+      "textSha256": "fcd2ac6e21c3fb1de2c0003e635d3f6045ea409e65abf401380872325327e257",
+      "section": "Heterozygosity-rich region genomic coverage",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s00335-026-10303-7:ff69a6ebff1acce7ba9e6320f8131a3c6d6271605c480d39dbee5f6b57ca3b7b",
+      "text": "The FROH was calculated following McQuillan et al. (2008). Individual FROH values were obtained by summing the total length of all identified ROHs and dividing it by the total length of the autosomal genome covered by genotyping:\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$\\:\\mathrm{F}\\mathrm{R}\\mathrm{O}\\mathrm{H}=\\frac{{{\\Sigma\\:}}_{i=1}{{L}_{ROH}}_{i}}{{L}_{total}}$$\\end{document}",
+      "textSha256": "ff69a6ebff1acce7ba9e6320f8131a3c6d6271605c480d39dbee5f6b57ca3b7b",
+      "section": "Inbreeding coefficient based on ROHs",
+      "source": {
+        "pmcid": "PMC13848337",
+        "doi": "10.1007/s00335-026-10303-7",
+        "url": "https://doi.org/10.1007/s00335-026-10303-7",
+        "title": "Evaluation of runs of homozygosity and heterozygosity-rich regions in a locally adapted Caracu cattle herd",
+        "authors": [
+          "Gustavo Henrique Carvalho Borges",
+          "Eula Regina Carrara",
+          "Mário Luiz Santana",
+          "Viviane Andrade Ligori",
+          "Graziela Zacariotto Sussai",
+          "Tainara Luana da Silva Soares",
+          "Joslaine Noely dos Santos Gonçalves Cyrillo",
+          "Júlia de Paula Soares Valente",
+          "Rogério Ribeiro Vicentini",
+          "Lenira El Faro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848337/fullTextXML",
+        "retrievalSha256": "c7284212bc09af89f36b407524762d4671cdc74454a210fc553bc2ece3fe7a3d"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

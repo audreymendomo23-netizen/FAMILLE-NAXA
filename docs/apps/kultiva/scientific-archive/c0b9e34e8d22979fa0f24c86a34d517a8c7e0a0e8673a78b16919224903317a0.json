@@ -1,0 +1,1557 @@
+{
+  "source": {
+    "pmcid": "PMC13845561",
+    "doi": "10.1270/jsbbs.25093",
+    "url": "https://doi.org/10.1270/jsbbs.25093",
+    "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+    "authors": [
+      "Hongli Shi",
+      "Ke Wan",
+      "Lihuan Huo",
+      "Shuning Yue",
+      "Zhongling Li",
+      "Na Zhao",
+      "Hao Zhang",
+      "Jiakun Dai"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+    "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+  },
+  "fragments": [
+    {
+      "id": "10.1270/jsbbs.25093:06d93db496623b579448f2990959a39fbf1c873f359a03ab3312c22544c90756",
+      "text": "Cluster analysis based on genetic distance grouped the inbred lines into four distinct clusters (Fig. 2A). Genetic diversity statistics varied among these clusters (Fig. 2B, 2C). Population structure analysis determined the optimal number of subpopulations to be K = 4, based on the lowest cross-validation error (Fig. 2D), and displayed the estimated membership coefficients for each line (Fig. 2E). Principal component analysis (PCA) showed a three-dimensional distribution of individuals that was consistent with the four-cluster pattern (Fig. 2F).",
+      "textSha256": "06d93db496623b579448f2990959a39fbf1c873f359a03ab3312c22544c90756",
+      "section": "Population structure and genetic relationships",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:0f02c724829538afd3602b27c13bc0dd5968740dc9d8e061130b16275a65302e",
+      "text": "Notwithstanding these limitations, the consistency of several identified loci with previous GWAS reports in maize lends credence to their potential biological relevance. ZmTBL10 has been repeatedly associated with plant height in diverse maize populations (Wang et al. 2023), and ZmGATL5 has been implicated in cell wall biosynthesis and kernel traits (Li et al. 2024). This concordance with independent studies suggests that, despite the modest sample size, our exploratory scan may have captured biologically relevant regions that merit further investigation.",
+      "textSha256": "0f02c724829538afd3602b27c13bc0dd5968740dc9d8e061130b16275a65302e",
+      "section": "Exploratory GWAS in F1 hybrids: Candidate loci, biological plausibility, and acknowledged limitations",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:16b79796794e31fd54a494c75e554fa01d2591f10de3124b4ba64e20b3b7b43c",
+      "text": "A total of 15 significant SNP-trait associations were identified, representing 12 distinct candidate genomic regions across chromosomes 1, 2, 5, 6, 7, and 10. The number of valid markers varied among traits (ranging from 960 to 1,216) due to trait-specific missing data filtering criteria. Table 4 summarizes these candidate regions, including their physical positions, MAF, phenotypic variance explained (PVE), detection models, and putative candidate genes within 100 kb.",
+      "textSha256": "16b79796794e31fd54a494c75e554fa01d2591f10de3124b4ba64e20b3b7b43c",
+      "section": "Exploratory genome-wide association analysis of F1 hybrids",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:1ad1d09e41e29b8b35962b46efd5609cee2bfa781cfa2baf8006079ec448e916",
+      "text": "Genomic DNA was extracted from young leaf tissues and genotyped using a custom SNP chip containing 9,433 markers distributed across the maize genome. The chip was designed based on the B73 reference genome (version 4) assembly, with markers uniformly distributed across the maize genome. Genotyping quality control was conducted using PLINK (version 1.9) (Chang et al. 2015, Purcell et al. 2007), excluding SNPs with call rates below 95% or minor allele frequencies (MAF) below 5%. Inbred lines with genotyping call rates below 97% were also excluded. After quality checks, 68 inbred lines and 8,484 SNP loci were retained. The raw SNP genotype data for the inbred lines have been deposited in the ScienceDB database repository (DOI: 10.57760/sciencedb.37070) as Supplemental Table 2.",
+      "textSha256": "1ad1d09e41e29b8b35962b46efd5609cee2bfa781cfa2baf8006079ec448e916",
+      "section": "SNP chip genotyping and quality control",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:1d0e469f33454bcbc24e5ff2f405ce8d3be25dfe5b57625b6c2416b8683f016d",
+      "text": "The GWAS was conducted using the GAPIT3 package in R (Wang and Zhang 2021). To account for population structure and kinship, we employed three robust models: the Mixed Linear Model (MLM), Compressed Mixed Linear Model (CMLM), and Bayesian-information and Linkage-disequilibrium Iteratively Nested Keyway (BLINK) (Huang et al. 2019). The Q matrix (population structure covariates) was derived from parental lines and used as an approximation of hybrid structure; therefore associations were treated as exploratory. Models with high false-positive rates (GLM, general linear model) or excessive correction (FarmCPU, Fixed and random model Circulating Probability Unification (Liu et al. 2016)) were excluded from final locus selection, but their results, along with those from MLM, CMLM, and BLINK, are presented in Supplemental Fig. 1 for transparency.",
+      "textSha256": "1d0e469f33454bcbc24e5ff2f405ce8d3be25dfe5b57625b6c2416b8683f016d",
+      "section": "Genome-wide association analysis of F1 hybrids",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:260d55cd90613bd0734c3e22d983abef477f7270a4b48516f9e750772d410e92",
+      "text": "Four elite hybrids—Shaan K512, Shaan K8143, Shaan K7128 (Guo et al. 2024), and Shaan K9148—were selected from the evaluated pool based on heterotic grouping, and were subsequently advanced through the formal cultivar release pipeline. Their agronomic performance was evaluated in multi-environment trials and compared with that of a currently cultivated commercial check variety.",
+      "textSha256": "260d55cd90613bd0734c3e22d983abef477f7270a4b48516f9e750772d410e92",
+      "section": "Performance of elite hybrids",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:2836db7ea5c437524766468fa2307cd6c08ea7187adbef39559e69dc1c3e7194",
+      "text": "Table 3 presents the F-values from the analysis of variance for SCA, including the effects of intra-/inter-cluster crosses, hybrids, female parent, male parent, and SCA. Intra-/inter-cluster cross effects were highly significant (p < 0.001) for most traits across all three populations. Hybrid effects were extremely significant (p < 0.001) for all traits, with F-values presented in scientific notation. Female parent effects were significant for the majority of traits in Populations I and III, but were less frequently significant in Population II. Male parent effects were significant for selected traits, particularly KNPE across all populations. SCA effects were significant for most traits in Population I, but were less pronounced in Populations II and III.",
+      "textSha256": "2836db7ea5c437524766468fa2307cd6c08ea7187adbef39559e69dc1c3e7194",
+      "section": "Phenotypic data and hybrid performance",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:28c7553534caddd0ec6e2994c7c449958f9df71f1f87ff4b457e1e27bb7bcf4b",
+      "text": "However, a streamlined pipeline that integrates low-density SNP data to simultaneously (i) delineate heterotic groups, (ii) predict combining ability, and (iii) perform GWAS directly on the derived F1 hybrid population—thereby closing the loop from genomic analysis to hybrid prediction—remains insufficiently documented in sweet maize. GWAS using F1 hybrids, while not yet mainstream, offers the advantage of directly dissecting the genetic basis of heterosis and hybrid performance in the target breeding population. Therefore, this study employed a custom low-cost SNP chip to genotype a diverse panel of sweet maize inbred parental lines, and further utilized the derived F1 hybrid population for genetic analysis and breeding applications.",
+      "textSha256": "28c7553534caddd0ec6e2994c7c449958f9df71f1f87ff4b457e1e27bb7bcf4b",
+      "section": "Low-cost SNP chips and the objectives of this study",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:29bac2a3a8d383b0e35ef33c0c91c7d70d932a49ec0f524aa8731aa9b55c111d",
+      "text": "HLS: Conceptualization, Data curation, Formal analysis, Writing-original draft. KW: Methodology, Investigation. LHH: Methodology, Validation. SNY: Writing-review & editing. ZLL: Conceptualization, Supervision. NZ: Investigation, Validation. HZ: Visualization, Image editing. JKD: Funding acquisition, Conceptualization, Supervision.",
+      "textSha256": "29bac2a3a8d383b0e35ef33c0c91c7d70d932a49ec0f524aa8731aa9b55c111d",
+      "section": "Author Contribution Statement",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:2aecfcaa20bc22a7b69af3b29e9b5b4039d0ba2bdb39c1a1856fd3129b3130ab",
+      "text": "Incomplete diallel crossing designs (Wu and Matheson 2004) were implemented to systematically evaluate the combining ability and heterosis patterns among selected parental lines. The selection of the 25 parental inbred lines was based on the following comprehensive criteria: (1) to maximize the representation of the four distinct genetic clusters identified in the population structure analysis described in the Results (Under Population structure and genetic relationships), ensuring wide genetic diversity; (2) to encompass a wide range of phenotypic variation for key agronomic traits (e.g., plant height, ear characteristics); and (3) to incorporate important breeding values, such as disease resistance and adaptation, based on prior phenotypic investigations. These selected lines are listed in Supplemental Table 3.",
+      "textSha256": "2aecfcaa20bc22a7b69af3b29e9b5b4039d0ba2bdb39c1a1856fd3129b3130ab",
+      "section": "Incomplete diallel crossbreeding and phenotypic data collection",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:376f42c23cd6b38fac66e381b21819788160480f062bc32c4a832a525760ac48",
+      "text": "The inbred lines used in this study are listed in Supplemental Table 1 along with their group assignment. To facilitate further validation, the genetic materials are available to the research community. Interested researchers are encouraged to contact the corresponding author for access or collaboration inquiries.",
+      "textSha256": "376f42c23cd6b38fac66e381b21819788160480f062bc32c4a832a525760ac48",
+      "section": "Sweet maize germplasm materials",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:39e13f85f5dfad679e4227ce06e3fbdefdafd3c00b904c3ad8e903afb9916d6a",
+      "text": "For plant architecture traits, a pleiotropic region on chromosome 2 (936,801–1,083,914 bp) was associated with both PH and ER. Another locus on chromosome 6 (169,733,977 bp) was associated with both PH and EH, located adjacent to Zm00001d039086, which encodes a Chloroplast Unusual Positioning 1 (CHUP1)-like protein involved in chloroplast positioning (Oikawa et al. 2003). A region on chromosome 10 (4,248,287 bp) was associated with both PH and ER, located near Zm00001d023378 (ZmTBL10), a gene previously reported to influence plant height in maize (Wang et al. 2023). An EH-associated SNP on chromosome 5 (3,612,515 bp) was identified near Zm00001d013035 (smt1/1), a sterol methyltransferase homolog involved in brassinosteroid biosynthesis. Additionally, a locus on chromosome 5 (132,637,362 bp) was associated with both EH and EHC.",
+      "textSha256": "39e13f85f5dfad679e4227ce06e3fbdefdafd3c00b904c3ad8e903afb9916d6a",
+      "section": "Exploratory genome-wide association analysis of F1 hybrids",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:43775403699a1d3648d605ac33e787cb3f1c8300627eb34e7050ec3a3c9cad46",
+      "text": "Beyond direct consumption, sweet maize is also used as a key raw material in various processed products, including canned corn and cornmeal, and contributes to biofuel production. From a scientific perspective, sweet maize serves as a valuable model for genetic research (Revilla et al. 2021). Its relatively small genome and the availability of advanced genetic resources (USDA Ag Data Commons 2020) make it suitable for studying complex agronomic traits. Research on sweet maize has enhanced understanding of biological processes including photosynthesis, development, and stress responses (Dang et al. 2023).",
+      "textSha256": "43775403699a1d3648d605ac33e787cb3f1c8300627eb34e7050ec3a3c9cad46",
+      "section": "Importance and global relevance of sweet maize",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:49a686393ae2d0c8c471fde88bcfb8bf6dbd486a6c6d430357cd9252189b08b5",
+      "text": "To translate the genomic insights from the preceding analyses into breeding outcomes, a practical pipeline was implemented, integrating steps from germplasm screening to hybrid selection. Parental lines for constructing hybrid combinations were selected based on the criteria detailed in the incomplete diallel crossing subsection (representing divergent genetic clusters, phenotypic variation, and breeding value), which were informed by the initial genetic diversity and population structure assessment described in the SNP genotyping and genetic diversity analysis subsections above.",
+      "textSha256": "49a686393ae2d0c8c471fde88bcfb8bf6dbd486a6c6d430357cd9252189b08b5",
+      "section": "Breeding practice and cultivar development pipeline",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:5aea9e586cc2838b8b08f63686c0d3d5668b672266dc83500c0ab65dec0c2634",
+      "text": "The ultimate validation of this pipeline lies not in statistical metrics but in agronomic performance. As summarized in Table 5, all four registered hybrids—Shaan K512, Shaan K8143, Shaan K7128, and Shaan K9148—consistently outperformed the commercial check variety across multiple environments. For instance, Shaan K9148 exhibited a 22.05% yield increase over the check (Table 5). These results provide tangible proof that genomic insights derived from low-cost SNP chips can directly inform parental selection and accelerate genetic gain.",
+      "textSha256": "5aea9e586cc2838b8b08f63686c0d3d5668b672266dc83500c0ab65dec0c2634",
+      "section": "A cost-efficient, translatable pipeline from SNP chip to cultivar release",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:644e6ab1aecc7fe6850aa0cd9a299965a298f8789691d3c66ff2e6a3c863e1b6",
+      "text": "Analysis of variance (ANOVA) was performed to evaluate the effects of environmental factors and genetic crosses. Table 2 presents the F-values from the combined ANOVA across three hybrid populations (I, II, and III), with significance levels indicated for year, location, cross type (intra-/inter-cluster), hybrid genotype, and genotype-by-environment interaction. Location effects were significant (p < 0.05 to p < 0.001) for all traits across all three populations, except for EHC in Populations II and III. Cross type (intra-/inter-cluster) effects were significant for the majority of traits, particularly for PH, EH, EL, ED, KNPR and KNPE, with significance levels ranging from p < 0.05 to p < 0.001. Hybrid genotype effects were highly significant (p < 0.001) for all traits in Population I and for most traits in Populations II and III. Genotype-by-environment interaction effects were significant for selected traits in Populations II and III, but were generally non-significant in Population I. Year effects were non-significant for all traits across all three populations.",
+      "textSha256": "644e6ab1aecc7fe6850aa0cd9a299965a298f8789691d3c66ff2e6a3c863e1b6",
+      "section": "Phenotypic data and hybrid performance",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:65843ee87c1526a97ffb91fa30015b04d7d69170091e3bd6b71cbd6fde51875d",
+      "text": "Population structure analysis consistently resolved the 68 inbred lines into four distinct subpopulations (K = 4, Fig. 2A, 2D, 2E; PCA, Fig. 2F). This clear stratification underscores the necessity of accounting for population structure in association mapping to minimize spurious associations (Yu et al. 2022). Crucially, hybrids derived from inter-group crosses significantly outperformed intra-group crosses for multiple yield-related traits (Fig. 3C), suggesting that these SNP-based clusters may represent useful heterotic patterns. This finding aligns with the core principle of hybrid breeding—that genetic divergence between parental lines enhances heterosis (Wan et al. 2022, Xiao et al. 2021).",
+      "textSha256": "65843ee87c1526a97ffb91fa30015b04d7d69170091e3bd6b71cbd6fde51875d",
+      "section": "Genetic diversity, heterotic structure, and the validation of a genomic breeding strategy",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:69e9d887a7a28c50b77ac0b46335239236fad59458ee928756b96906d664d587",
+      "text": "This study utilized a panel of 95 sweet maize inbred lines originating from diverse geographical regions representing wide genetic variability. The inbred lines were selected based on phenotypic performance, pedigree information, and breeding value to maximize genetic diversity. These materials represent multiple genetic backgrounds, encompassing endosperm types (su, se, sh2), maturity groups (early, mid, late) and kernel colors (yellow, white, mixed).",
+      "textSha256": "69e9d887a7a28c50b77ac0b46335239236fad59458ee928756b96906d664d587",
+      "section": "Sweet maize germplasm materials",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:6be902d648ea97e751e36e0b878d1eec4cc4b32d1df0662ca4fe679f9d8c6061",
+      "text": "For yield-related traits, two significant SNPs on chromosome 1 (47,788,881 and 47,790,506 bp) were associated with KNPR, both located near Zm00001d028824 (ZmGATL5), a gene implicated in pectin biosynthesis. A region on chromosome 7 (176,067,682 bp) was associated with KNPE, suggesting a potential Quantitative Trait Locus (QTL) for kernel development.",
+      "textSha256": "6be902d648ea97e751e36e0b878d1eec4cc4b32d1df0662ca4fe679f9d8c6061",
+      "section": "Exploratory genome-wide association analysis of F1 hybrids",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:7017fba1146d732b53dde748bbbcc3dac4cc6d8a728c847d9612fd785f657e7b",
+      "text": "Table 5 summarizes the agronomic traits, yield performance, and parental genetic distances of these four registered hybrids. The parental genetic distances, derived from SNP marker data (Supplemental Table 5), ranged from 0.39 to 0.44, indicating moderate to high genetic divergence between the parental lines from different heterotic groups. All four elite hybrids exhibited superior agronomic performance compared to the check variety across multiple yield-related traits. Shaan K9148 showed the highest fresh ear yield (1216.80 ± 65.74 kg/667 m2), representing a 22.05% yield increase over the check (Table 5). These performance data provide direct empirical validation that the integrated genomic pipeline effectively guides parental selection and accelerates commercial cultivar development in sweet maize.",
+      "textSha256": "7017fba1146d732b53dde748bbbcc3dac4cc6d8a728c847d9612fd785f657e7b",
+      "section": "Performance of elite hybrids",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:766c7750e6daf6c2dd56b7ab1ffcd13799dbc0417ceb1d205681a200a7405528",
+      "text": "The 102 F1 hybrids were generated through three independent but partially overlapping incomplete diallel crossing designs (Populations I, II, and III), which shared a subset of common parental lines to connect the datasets while each also included unique parents to expand the genetic and phenotypic space sampled. A randomized complete block design was adopted across three years at two locations: Xi’an and Hainan. Each hybrid was planted in single rows, with three replications. Rows were 4 m in length with 0.6 m between rows and 0.25 m between plants.",
+      "textSha256": "766c7750e6daf6c2dd56b7ab1ffcd13799dbc0417ceb1d205681a200a7405528",
+      "section": "Incomplete diallel crossbreeding and phenotypic data collection",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:78f342dafee2cf1c4dc00eb1ca0b19377639d4db5d501ca29a6d1d033c028120",
+      "text": "This exploratory GWAS scan, performed directly on 102 F1 hybrids, identified 15 significant SNP-trait associations representing 12 distinct candidate genomic regions (Table 4). Several of these loci co-localized with genes of known function, providing biological plausibility for their putative roles in trait regulation. However, we explicitly acknowledge several important limitations of this GWAS approach and emphasize that these findings are strictly preliminary, requiring independent validation.",
+      "textSha256": "78f342dafee2cf1c4dc00eb1ca0b19377639d4db5d501ca29a6d1d033c028120",
+      "section": "Exploratory GWAS in F1 hybrids: Candidate loci, biological plausibility, and acknowledged limitations",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:7c9afe9a300ad388f8a02e5ea0e6422c78183ad30b667c83f05514ab6ae1b273",
+      "text": "For hybrid crop breeding, understanding and exploiting heterosis is paramount. Heterosis refers to the tendency for hybrid offspring to outperform the mid-parent or better parent (Xiao et al. 2021) and contributes to yield improvement and food security (Sadaiah et al. 2013). It is influenced by parental genetic distance and combining ability (Wan et al. 2022, Xiao et al. 2021). Thus, elucidating heterosis patterns and identifying optimal parental combinations are essential for efficient hybrid breeding. Heterotic groups represent genetically distinct germplasm pools that, when crossed, tend to produce superior hybrids.",
+      "textSha256": "7c9afe9a300ad388f8a02e5ea0e6422c78183ad30b667c83f05514ab6ae1b273",
+      "section": "The need for studying genetic diversity and heterosis patterns",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:81d3abcc518915b4477082e6e040402d910ef40d755baf1f2103f4af8d3df152",
+      "text": "The Manhattan and quantile-quantile (Q-Q) plots for all traits across the five GWAS models (GLM, FarmCPU (Liu et al. 2016), MLM, CMLM, and BLINK) are provided in Supplemental Fig. 1. Candidate genes were identified by examining annotations within a 100-kb window of each significant SNP, based on the B73 RefGen_v4 coordinates from MaizeGDB 2024 (Portwood et al. 2019, Shamimuzzaman et al. 2020). These exploratory findings provide candidate genomic regions for future validation and marker-assisted selection, but require confirmation in independent populations. The candidate genes listed in Table 4 should be considered putative, as their functional relevance to the associated traits remains to be experimentally validated.",
+      "textSha256": "81d3abcc518915b4477082e6e040402d910ef40d755baf1f2103f4af8d3df152",
+      "section": "Exploratory genome-wide association analysis of F1 hybrids",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:82082174fb44f514f4088f383d7d02471286f669bb69f013c172c398663a2e7e",
+      "text": "An exploratory GWAS was performed on 102 F1 hybrids to identify candidate genomic regions associated with key agronomic and yield traits. To minimize false positives, MLM (Yu et al. 2006), CMLM (Zhang et al. 2010) and BLINK (Huang et al. 2019) models, which incorporate population structure (Q) and kinship (K), were employed as the primary analytical approaches. The GWAS was conducted using the GAPIT3 package in R (Wang and Zhang 2021). A significance threshold of p < 1/N (where N is the number of valid markers for each trait) was applied.",
+      "textSha256": "82082174fb44f514f4088f383d7d02471286f669bb69f013c172c398663a2e7e",
+      "section": "Exploratory genome-wide association analysis of F1 hybrids",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:84a10b894317bdb79c2be6a9018d31a1661212b185cc901c77a82e3544366d9f",
+      "text": "To fully harness genetic diversity and heterosis, an integrated approach combining genomic analysis with phenotypic evaluation is required (Crossa et al. 2017), allowing informed rather than empirical parental selection.",
+      "textSha256": "84a10b894317bdb79c2be6a9018d31a1661212b185cc901c77a82e3544366d9f",
+      "section": "The need for studying genetic diversity and heterosis patterns",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:87673074b2b789bb64322fc392cccc69f009ae7c29088af698238a47d861d80e",
+      "text": "First, the sample size of 102 F1 hybrids derived from 25 parental lines is insufficient for GWAS. This limitation reduces statistical power and increases the risk of false positives and inflated effect sizes (the Beavis effect). The observed distortion in Q-Q plots for some trait–model combinations (e.g., GLM and FarmCPU in Supplemental Fig. 1) likely reflects this constraint. Such overestimation of effect sizes is well-documented in underpowered GWAS and underscores the need for independent validation (Korte and Farlow 2013).",
+      "textSha256": "87673074b2b789bb64322fc392cccc69f009ae7c29088af698238a47d861d80e",
+      "section": "Exploratory GWAS in F1 hybrids: Candidate loci, biological plausibility, and acknowledged limitations",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:87a117d62f8b533b7c773305f3bbffa3eeb23a0494dba59b6275d4b69eee0ce4",
+      "text": "A major contribution of this study is the demonstration of a complete, cost-efficient breeding pipeline that integrates low-density SNP genotyping, genetic diversity analysis, heterotic grouping, combining ability assessment, and exploratory GWAS into a unified workflow—culminating in the development and official registration of four elite commercial hybrids (Table 5). While many studies have reported genomic analyses in sweet maize, few have closed the loop from marker data to marketable product.",
+      "textSha256": "87a117d62f8b533b7c773305f3bbffa3eeb23a0494dba59b6275d4b69eee0ce4",
+      "section": "A cost-efficient, translatable pipeline from SNP chip to cultivar release",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:8b08254fd551383be7aadbdd3b64bf0bd76b07b722a7fa9c6f3dec6f82aea683",
+      "text": "Despite its nutritional and economic importance, sweet maize production faces challenges, including susceptibility to pests and diseases, sensitivity to environmental stressors, and the need for improved yield and quality traits (Revilla et al. 2021, USDA-ARS 2022). Addressing these issues requires continuous cultivar improvement.",
+      "textSha256": "8b08254fd551383be7aadbdd3b64bf0bd76b07b722a7fa9c6f3dec6f82aea683",
+      "section": "Importance and global relevance of sweet maize",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:9367ec3b9c1630f8ea69f38add3d147ea51df6c43af3550faaf927c38a5a8355",
+      "text": "Second, GWAS using F1 hybrids—while enabling direct dissection of heterotic loci in the target breeding population—is not yet a mainstream approach and introduces complexities in statistical correction. The Q matrix used in our models was derived from parental inbred lines based on STRUCTURE analysis at K = 4. However, this matrix may not fully capture the genetic stratification of the hybrid population, and we cannot rule out the possibility of overcorrection, as suggested by the downward skew of Q-Q plots for some traits under certain models (Supplemental Fig. 1).",
+      "textSha256": "9367ec3b9c1630f8ea69f38add3d147ea51df6c43af3550faaf927c38a5a8355",
+      "section": "Exploratory GWAS in F1 hybrids: Candidate loci, biological plausibility, and acknowledged limitations",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:96cba03dae98fa3fc238c938c47f48eafb6515107b93024a4ad578999ef8153a",
+      "text": "To obtain robust phenotypic values for genetic analyses, the raw data were processed as follows. First, the multi-environment mean was calculated for each hybrid-trait combination. Subsequently, a linear mixed model was fitted using the lme4 package (Bates et al. 2015) in R (version 4.3.2) (R Core Team 2023), with F1 hybrid genotype as a random effect and environment (location-year) as a fixed effect. Variance components were estimated using Restricted Maximum Likelihood (REML) (Patterson and Thompson 1971). The Best Linear Unbiased Prediction (BLUP) for each genotype was then extracted (Bernardo 1996). The BLUP value for each F1 hybrid, estimated from the linear mixed model described above, was used as the phenotypic input for all subsequent genetic analyses, including combining ability analysis (general combining ability, GCA; specific combining ability, SCA) and GWAS. These BLUP values integrate information across environments and provide robust estimates of genotypic performance.",
+      "textSha256": "96cba03dae98fa3fc238c938c47f48eafb6515107b93024a4ad578999ef8153a",
+      "section": "Incomplete diallel crossbreeding and phenotypic data collection",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:9cf66aa33148ffc89b7049591616da51c38993ed412f6df0cd231578c65c8520",
+      "text": "A significance threshold of p < 1/N (where N is the number of valid markers for each trait) was applied. Candidate genes were identified by examining annotations within a 100-kb window of each significant SNP, based on the B73 RefGen_v4 coordinates from MaizeGDB 2024 (Shamimuzzaman et al. 2020).",
+      "textSha256": "9cf66aa33148ffc89b7049591616da51c38993ed412f6df0cd231578c65c8520",
+      "section": "Genome-wide association analysis of F1 hybrids",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:a0e4a3018bf2e74eb44d1add55b6cac1d46e9cd1b17b267b264d1cd3ace485fd",
+      "text": "The SNP genotyping revealed substantial genetic variation within the sweet maize inbred panel, as evidenced by a mean PIC of 0.307 and a balanced MAF distribution (Fig. 1C, 1A). This level of diversity is consistent with previous findings that sweet maize retains considerable polymorphism useful for improvement (Liu et al. 2003, Revilla et al. 2021). More importantly, this variation was not merely descriptive but was actively translated into breeding outcomes: the four registered commercial hybrids developed in this study were all derived from parental lines selected based on this genomic information (Table 5).",
+      "textSha256": "a0e4a3018bf2e74eb44d1add55b6cac1d46e9cd1b17b267b264d1cd3ace485fd",
+      "section": "Genetic diversity, heterotic structure, and the validation of a genomic breeding strategy",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:a1c125d28a8610dd305972944cca876e4510cebbf5d2717b8ea94c479097cd8b",
+      "text": "We therefore emphasize that the associations reported here should be considered strictly preliminary. They provide hypotheses and prioritize genomic regions for future investigation, but are not ready for direct implementation in marker-assisted selection without independent validation. The candidate genes listed in Table 4, while biologically plausible, require functional validation through complementary approaches such as fine-mapping, haplotype analysis, and validation in biparental populations or larger, independent diversity panels.",
+      "textSha256": "a1c125d28a8610dd305972944cca876e4510cebbf5d2717b8ea94c479097cd8b",
+      "section": "Exploratory GWAS in F1 hybrids: Candidate loci, biological plausibility, and acknowledged limitations",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:aac4e019afa7b0ea955948e6205085a3ba5c4e9238f1a8446d4d346fa145483e",
+      "text": "Sweet maize (Zea mays L. var. saccharata), commonly known as sweet corn, is distinguished by its high sugar content and characteristically sweet taste (Revilla et al. 2021, Szymanek 2009). Unlike grain maize, which is harvested at physiological maturity when kernels are dry and hard, sweet maize is harvested at the milk stage when kernels remain tender and moist, making it a preferred crop for direct human consumption (Ye et al. 2023). Globally, sweet maize has emerged as a valuable crop not only for fresh consumption and processing but also for its high consumer demand and adaptability to sustainable food systems (Sidahmed et al. 2025).",
+      "textSha256": "aac4e019afa7b0ea955948e6205085a3ba5c4e9238f1a8446d4d346fa145483e",
+      "section": "Importance and global relevance of sweet maize",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:aba9aa99cf99a816f4f2021f6d77ab7747e9639233d8d9f22713bae34df52f12",
+      "text": "Genetic diversity within the germplasm was assessed by calculating heterozygosity, MAF, and polymorphism information content (PIC) using PowerMarker (version 3.25) (Liu and Muse 2005). Genetic distances among inbred lines were computed using Roger’s algorithm (Rogers 1972), and a neighbor-joining (NJ) dendrogram was constructed.",
+      "textSha256": "aba9aa99cf99a816f4f2021f6d77ab7747e9639233d8d9f22713bae34df52f12",
+      "section": "Genetic diversity and population structure analysis",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:accb30ccb179f419144bd6d4ce68c8846fac0207664a1338af5c2c950973dfc1",
+      "text": "Candidate hybrids generated from these crosses were evaluated in the multi-environment trials as described in the incomplete diallel crossing subsection. Elite hybrids that consistently outperformed commercial check varieties were advanced for development. The agronomic performance of these superior hybrids, which validates the effectiveness of this pipeline, is presented in the Results section (Performance of elite hybrids).",
+      "textSha256": "accb30ccb179f419144bd6d4ce68c8846fac0207664a1338af5c2c950973dfc1",
+      "section": "Breeding practice and cultivar development pipeline",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:af84beaeaaee59539d14631a876b1cb25f40ecc2538221d1d0be3ade28c21726",
+      "text": "GWAS was performed as an initial scan to identify candidate genomic regions associated with key agronomic and yield traits. The analysis utilized the BLUP values for each F1 hybrid, as described in the preceding subsection. Hybrid genotypes were inferred from their parental genotypes: for SNPs where both parents were homozygous and identical, the hybrid was assigned the same genotype; where parents were homozygous but different, the hybrid was coded as heterozygous; and for SNPs with parental heterozygosity, the hybrid genotype was set as missing. Markers with <20% missing data were retained, resulting in 7,280 SNPs for association testing.",
+      "textSha256": "af84beaeaaee59539d14631a876b1cb25f40ecc2538221d1d0be3ade28c21726",
+      "section": "Genome-wide association analysis of F1 hybrids",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:b23e9eff9e35dc9e2f6abe0a7826a8512f28b47a1196ac971f081a023030bf4a",
+      "text": "To address these limitations, we adopted a conservative analytical strategy: (i) we retained only associations detected by robust models (MLM, CMLM, BLINK) that incorporate both population structure (Q) and kinship (K); (ii) we excluded models with high false-positive rates (GLM) or evidence of excessive correction (FarmCPU) from final locus selection; (iii) we removed all associations with PVE > 1 to minimize the inclusion of likely spurious signals; and (iv) we explicitly report MAF, p-values, and detection models for each candidate locus to ensure transparency (Table 4).",
+      "textSha256": "b23e9eff9e35dc9e2f6abe0a7826a8512f28b47a1196ac971f081a023030bf4a",
+      "section": "Exploratory GWAS in F1 hybrids: Candidate loci, biological plausibility, and acknowledged limitations",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:b445b8def101d1b131acfbb4f6875dd1d78a97f252ff17dd8b5c6016767e2fae",
+      "text": "Significant positive correlations were observed between parental genetic distance and both phenotypic performance and SCA for multiple yield-related traits (Fig. 4). Genetic distance showed significant positive correlations with PH, EH, EHC, ED, KNPR and KNPE, while no significant correlation was detected for EL and ER (Fig. 4A). Genetic distance also exhibited significant positive correlations with SCA effects for all eight target traits, with the strongest associations observed for KNPR, KNPE and EH (Fig. 4B). PH was strongly correlated with EH (r = 0.644, p < 0.001), and significant positive correlations were also observed among most yield-related traits (Fig. 4A).",
+      "textSha256": "b445b8def101d1b131acfbb4f6875dd1d78a97f252ff17dd8b5c6016767e2fae",
+      "section": "Phenotypic data and hybrid performance",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:b5db72af2521de4e5afbc4ad96cb40337a13ad726efcb514c83c3a335d175592",
+      "text": "The development of superior cultivars fundamentally relies on effective exploitation of genetic variation. Genetic diversity forms the foundation of biodiversity and enables populations to adapt to changing environments. In plant breeding, wider genetic diversity provides more opportunities to improve key traits, including yield and abiotic/biotic stress tolerance (Dang et al. 2023, Yu et al. 2022). Therefore, a comprehensive assessment of genetic diversity and population structure is essential in modern breeding programs (Baldauf and Hochholdinger 2023, Xiao et al. 2022).",
+      "textSha256": "b5db72af2521de4e5afbc4ad96cb40337a13ad726efcb514c83c3a335d175592",
+      "section": "The need for studying genetic diversity and heterosis patterns",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:bb788340132f7d6500f3bfbbaca296040742fc5804157f6c6930a4dc8b1f2df5",
+      "text": "Recent advances in genotyping technologies have made such an integrated approach feasible. Single nucleotide polymorphisms (SNPs) are the most abundant form of genetic variation and provide a rich resource for genetic studies. SNP chips enable high-throughput genotyping and have revolutionized genetic studies. In particular, low-density SNP arrays have improved accessibility of genomic tools for breeding programs (Dou et al. 2023, Guo et al. 2022, Xu et al. 2020, Yu et al. 2022), allowing analysis of larger sample sizes and increasing statistical power for genetic diversity assessment, population structure inference, and genome-wide association studies (GWAS).",
+      "textSha256": "bb788340132f7d6500f3bfbbaca296040742fc5804157f6c6930a4dc8b1f2df5",
+      "section": "Low-cost SNP chips and the objectives of this study",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:c5c2f7020c0fd3f85a30dce4b88834bbdf83bac4f405c9ebad31786fa7b7ac33",
+      "text": "Genotyping of 95 sweet maize inbred lines using the custom SNP chip resulted in retention of 68 inbred lines and 8,484 high-quality SNP loci after quality control. The mean MAF across all loci was 0.238, with 61.3% of SNP loci having MAF values greater than 0.20 (Fig. 1A). The average heterozygosity across loci was 0.099 (Fig. 1B), and the mean PIC was 0.307 (Fig. 1C). Detailed information on MAF, heterozygosity, and PIC values is provided in Supplemental Table 4, and the genetic distance matrix for all pairwise comparisons is available in Supplemental Table 5 (both accessible via the ScienceDB repository, DOI: 10.57760/sciencedb.37070).",
+      "textSha256": "c5c2f7020c0fd3f85a30dce4b88834bbdf83bac4f405c9ebad31786fa7b7ac33",
+      "section": "SNP genotyping analysis of sweet maize inbred lines",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:e5939940519710b1ab4bdc392347b784375d3f5ba044d183157cac253cd510d0",
+      "text": "This pipeline is particularly relevant for public-sector and resource-limited breeding programs. The custom SNP chip used in this study provides genome-wide marker coverage at a fraction of the cost of high-density arrays or sequencing-based genotyping, making genomic-assisted breeding accessible to programs where cost has historically been a barrier (Xu et al. 2020, Yu et al. 2022). The approach demonstrated here—using low-density markers for diversity analysis, heterotic grouping, and targeted trait dissection—offers a replicable model for sweet maize and potentially other under-resourced crop breeding programs. This work thus provides a replicable roadmap for sweet maize breeding programs worldwide, particularly for public-sector and resource-limited initiatives aiming to enhance efficiency and genetic gain, demonstrating that meaningful genomic-assisted breeding does not necessarily require high-density arrays or large sequencing investments.",
+      "textSha256": "e5939940519710b1ab4bdc392347b784375d3f5ba044d183157cac253cd510d0",
+      "section": "A cost-efficient, translatable pipeline from SNP chip to cultivar release",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:e5b98ccdaf994dcaa88c773958114551e89016e13042b1620add3c41929032bc",
+      "text": "Combining ability analysis further supported this strategy. A significant, trait-specific positive correlation was observed between parental genetic distance and SCA for KNPR, KNPE, and EH (Fig. 4B). However, genetic distance alone is insufficient for predicting hybrid performance. The four registered cultivars were all derived from crosses between parents belonging to divergent heterotic groups, with parental genetic distances ranging from 0.39 to 0.44 (Table 5). Several specific cross combinations also exhibited superior SCA for yield-related traits in the combining ability analysis (Table 3), reinforcing the role of genetic divergence and favorable non-additive effects in driving heterosis. Nevertheless, maintaining strong GCA remains crucial for long-term breeding progress and yield stability (Laude and Carena 2015).",
+      "textSha256": "e5b98ccdaf994dcaa88c773958114551e89016e13042b1620add3c41929032bc",
+      "section": "Genetic diversity, heterotic structure, and the validation of a genomic breeding strategy",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:e7357244a233f4a8a8dc86fd8f865d8e5794b27ef03be4b9ff8cf0796eca53a8",
+      "text": "Phenotypic data were collected for agronomic and yield traits. Agronomic traits measured included plant height (PH), ear height (EH), and ear height coefficient (EHC), while yield traits included ear length (EL), ear diameter (ED), ear row number (ER), kernel number per row (KNPR), and kernel number per ear (KNPE). All traits were measured following standard protocols.",
+      "textSha256": "e7357244a233f4a8a8dc86fd8f865d8e5794b27ef03be4b9ff8cf0796eca53a8",
+      "section": "Incomplete diallel crossbreeding and phenotypic data collection",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:f12e401db7ec51e3aeb1b311b3e1cd41bb6a7e7d3c989df5ebbaed411cae6e01",
+      "text": "Population structure was inferred using STRUCTURE software (version 2.3.4) (Falush et al. 2003, Pritchard et al. 2000). The optimal K was determined using the Evanno ΔK method (Evanno et al. 2005) implemented in STRUCTURE HARVESTER (Earl and vonHoldt 2012). Principal component analysis (PCA) in TASSEL (5.0) (Bradbury et al. 2007) complemented clustering results. Visualization of population structure and PCA outputs was performed in R (version 4.3.2) (R Core Team 2023). The inferred population structure and genetic relationships were used to inform the selection of parental lines for crossing, as described in the next section.",
+      "textSha256": "f12e401db7ec51e3aeb1b311b3e1cd41bb6a7e7d3c989df5ebbaed411cae6e01",
+      "section": "Genetic diversity and population structure analysis",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:f319333f0f7aef260226fced20765f5e0b856f6977a423dd9e9c1cdd7263c49c",
+      "text": "Our specific objectives were to: (1) assess the genetic diversity and population structure; (2) evaluate hybrid performance and combining ability; (3) investigate the correlation between parental genetic distance and heterosis; and (4) perform a preliminary genome-wide scan to identify candidate genomic regions associated with agronomic traits via GWAS in the F1 hybrids. Ultimately, the aim is to construct and validate a practical breeding process from genomic analysis to variety selection. The overarching aim was to establish a practical, genomics-informed breeding pipeline that translates genomic insights into efficient parental selection and, ultimately, cultivar development.",
+      "textSha256": "f319333f0f7aef260226fced20765f5e0b856f6977a423dd9e9c1cdd7263c49c",
+      "section": "Low-cost SNP chips and the objectives of this study",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1270/jsbbs.25093:fb4c8f17197a4dbfcc9c3f85b70ea1ecdcf9bf9d59fc71474145322f763f4633",
+      "text": "Table 1 summarizes phenotypic variation and heritability estimates for eight agronomic and yield-related traits across the 102 F1 hybrids. Coefficients of variation (CV) ranged from 8.05% (ED) to 23.14% (KNPE). Broad-sense heritability (H2) estimates ranged from 0.28 (KNPE) to 0.58 (PH), while narrow-sense heritability (h2) estimates ranged from 0.03 (KNPR) to 0.18 (PH). Most traits exhibited approximately normal distributions, with skewness and kurtosis values below 1.0 for all traits except ED and EHC (Table 1, Fig. 3A). Hybrids grown in Xi’an (long-day conditions) exhibited higher mean values for most traits than those grown in Hainan (short-day conditions) (Fig. 3B). Phenotypic values for inter-group crosses were significantly higher than those for intra-group crosses (Fig. 3C). BLUP values demonstrated high consistency across trial years (Fig. 3D). The raw phenotypic data for each F1 hybrid across all environments (locations and years) are provided in Supplemental Table 6, and the BLUP values used for phenotypic correlation and combining ability analyses are provided in Supplemental Table 7.",
+      "textSha256": "fb4c8f17197a4dbfcc9c3f85b70ea1ecdcf9bf9d59fc71474145322f763f4633",
+      "section": "Phenotypic data and hybrid performance",
+      "source": {
+        "pmcid": "PMC13845561",
+        "doi": "10.1270/jsbbs.25093",
+        "url": "https://doi.org/10.1270/jsbbs.25093",
+        "title": "Genetic diversity and heterotic pattern analysis in sweet maize inbred lines and a preliminary GWAS in F1 hybrids using a low-cost SNP chip",
+        "authors": [
+          "Hongli Shi",
+          "Ke Wan",
+          "Lihuan Huo",
+          "Shuning Yue",
+          "Zhongling Li",
+          "Na Zhao",
+          "Hao Zhang",
+          "Jiakun Dai"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13845561/fullTextXML",
+        "retrievalSha256": "693c1ffd974ef29be1f3c7ed20a46edd38afc0d4e609c5abd7f04e56b68cfe1f"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

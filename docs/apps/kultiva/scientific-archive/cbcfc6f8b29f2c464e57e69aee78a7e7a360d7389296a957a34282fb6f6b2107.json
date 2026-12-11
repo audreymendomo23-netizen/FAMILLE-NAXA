@@ -1,0 +1,2029 @@
+{
+  "source": {
+    "pmcid": "PMC13809846",
+    "doi": "10.1002/pei3.70252",
+    "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+    "authors": [
+      "Aloyce Mathew Magogwa",
+      "Christina Fabian Pius",
+      "Fanuel Josephat Ligate"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+    "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+    "reportSha256": "877639feb499daac491f1f9f408ecd90c534c9590ba40e12dab166347ba29bd5",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.1002/pei3.70252:04ea35453231a60d2f18678330927bffc6b0a1b82690ac9ba70d75ef5d7717a3",
+      "text": "In SSA, smallholder farmers rely on traditional methods for maize storage, using locally available materials and indigenous practices. These include cribs, made of wood or bamboo for drying maize on the cob (Wu et al. 2024). Granaries are widespread in Ethiopia, Malawi, and Uganda and are raised with thatched roofs to reduce rodent and moisture damage. However, after 4–6 months of storage, they still lose 15%–25% of their weight (Kaur et al. 2022). Studies have shown that using polypropylene sacks which are commonly used in Nigeria, Ghana, and Tanzania for both shelled and unshelled maize can result in even greater losses; under farmer conditions, grain weight loss can range from 35% to 51% in 30 weeks (Adomako 2025; Nyarko et al. 2021). Clay pots, employed for small‐scale storage in Ethiopia and Sudan, generally limit losses to 10%–15% though capacity is low (Hussen 2021). In drier regions such as Zimbabwe and Ethiopia, underground pits are used to protect against temperature fluctuations. However, poor aeration often results in 25%–40% losses due to mold and insect damage (Hussen 2021). House‐corner storage in baskets or sacks inside homes is also typical in rural Tanzania and Mo",
+      "textSha256": "04ea35453231a60d2f18678330927bffc6b0a1b82690ac9ba70d75ef5d7717a3",
+      "section": "Traditional Maize Storage Methods",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:05a7f88ecf8b0a54687315b1d8cccd77d66ebb28fc06559acf017ef0874391d5",
+      "text": "Studies show that sweet corn ( Z. mays saccharata) is generally the most vulnerable to fungal and insect attacks, followed by floury corn, dent corn, popcorn, and then flint corn, which is the most resistant (Berger 2024; Revilla et al. 2021; Sah et al. 2022). This ranking is based on the structural characteristics of the kernels and their susceptibility to damage and infestation (Sah et al. 2022). In addition to small amounts of fat, vitamins, dietary fiber, and minerals like iron (Fe) and phosphorus (P), yellow sweet maize is a good source of protein and carbohydrates. It can be kept for a long time (Saritha et al. 2020). Thus, maize is a key crop in ensuring the availability of food and ensuring food security among poor communities in SSA (Giller 2020).",
+      "textSha256": "05a7f88ecf8b0a54687315b1d8cccd77d66ebb28fc06559acf017ef0874391d5",
+      "section": "Sweet Corn ( Z. mays saccharata)",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:0c0031f6ea023243b44671256f2c6994b9a0e3e9b821a5ba709157b02c001f6a",
+      "text": "The pH level of maize grain is an important indicator of storage quality, as shifts in pH can reflect microbial activity, fermentation, and chemical changes that affect nutritional and processing properties (Chaves‐López et al. 2020). Maize is frequently subjected to high levels of moisture, insects, and fungal contamination when stored using conventional techniques like cribs, granaries, and clay pots (Baributsa et al. 2020). Microbial growth, particularly by fungi such as Aspergillus and Penicillium, produces organic acids during metabolism, which lower the pH of stored maize (Luz et al. 2021). Studies report that maize stored in open cribs or poorly ventilated granaries can experience pH reductions from 6.2–6.5 to 5.5–5.8 over several months (Omodara 2020). In contrast, modern storage methods such as hermetic storage, improved metal silos, and chemical treatments help maintain more stable pH levels. Hermetic storage limits oxygen and moisture, suppressing microbial metabolism, which preserves the initial pH range of maize (typically 6.2–6.5) over 6–12 months. Chemical treatments, including fungicides and organic acids, can inhibit fungal growth, indirectly preventing significant",
+      "textSha256": "0c0031f6ea023243b44671256f2c6994b9a0e3e9b821a5ba709157b02c001f6a",
+      "section": "Effects of Storage Methods on Maize pH",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:0d438d91b8a40dd8ae7b6d1022d2b2c00c4654d4ea8b84e2cb784de8d841bf5b",
+      "text": "Despite numerous studies have investigated individual storage technologies and specific drivers of PHL, relatively little attention has been directed toward a comprehensive evaluation of how traditional, modern and chemical‐based storage practices collectively influence the nutritional quality, safety and overall integrity of stored maize in SSA (Nath et al. 2024; Olorunfemi and Kayode 2021; Yurchak et al. 2021). Addressing this knowledge gap is essential, given the central role of maize in regional food security and nutrition. This review synthesizes current evidence on the effects of different post‐harvest storage methods on the physicochemical properties, nutritional composition, microbial safety and storage stability of maize across SSA. By critically examining the advantages, limitations and sustainability implications of existing storage practices, the review aims to identify approaches that effectively minimize PHL, preserve grain quality and nutritional value and enhance food safety. Ultimately, the findings are intended to inform researchers, policymakers, extension services and farming communities in developing sustainable and context‐appropriate storage strategies that c",
+      "textSha256": "0d438d91b8a40dd8ae7b6d1022d2b2c00c4654d4ea8b84e2cb784de8d841bf5b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:0dd29f9c8f5ea057c7f261c4a00dea25c235c59f884436a87e152d4b2681881f",
+      "text": "Integrated pest management (IPM), which blends suitable chemical and non‐chemical techniques, might lessen the negative impacts of pesticides. Farmers should use only registered insecticides recommended for stored maize; they should also apply the correct dosage, follow label directions, and avoid unnecessary repeated applications. Reducing reliance on chemical insecticides can be achieved using hermetic storage technologies such as PICS bags, proper drying and cleaning of maize before storage, routine checking of stored grain, and adequate cleanliness. Where chemical treatment is necessary, the use of the appropriate PPE, safe handling and storage of pesticides, proper disposal of containers and prescribed methods of application are imperative. Periodic checks for pesticide residues are also important to ensure that treated maize remains within predetermined food safety limits.",
+      "textSha256": "0dd29f9c8f5ea057c7f261c4a00dea25c235c59f884436a87e152d4b2681881f",
+      "section": "Adverse Effects and Management of Insecticides",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:0e5c29ce9130439c41fa1464ac993603af78cb55b05ba09f50ef389eee5dbfd5",
+      "text": " to sell their produce right after harvest due to a lack of appropriate grain storage structures and storage management technologies. As a result, farmers get low market prices for any extra grain they produce (Berhe et al. 2022).",
+      "textSha256": "0e5c29ce9130439c41fa1464ac993603af78cb55b05ba09f50ef389eee5dbfd5",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:1069b635e7b995701baae9aef34dc97ee1fc11a6f5d86071cd34ab61c6e7ae0d",
+      "text": "mers, whereas microbial Bt formulations deliver highly targeted and effective control of major invasive pests such as the fall armyworm ( Spodoptera frugiperda ), one of the most destructive threats to maize productivity in SSA (Yurchak et al. 2021). Consequently, the integration of botanical and microbial biopesticides into integrated pest management (IPM) frameworks has considerable potential to enhance crop protection, environmental sustainability, and agricultural resilience in smallholder farming systems.",
+      "textSha256": "1069b635e7b995701baae9aef34dc97ee1fc11a6f5d86071cd34ab61c6e7ae0d",
+      "section": "Microbial Biopesticides ( Bacillus thuringiensis—Bt)",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "storage": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:178d635a0f2e8aa5ff0797e7c84500f56903b759504ea86c094524184b93e228",
+      "text": "Sweet corn, scientifically known as Z. mays saccharata, is a type of maize (corn) cultivated for its sweet kernels that are eaten as a vegetable, as shown in Figure 3 (Revilla et al. 2021). Because of a genetic mutation that makes it sugarier and less starchy than field corn, it is preferred for fresh consumption when it is still in the immature “milk” stage. Sweet corn is particularly vulnerable to fungal growth and insect infestations due to its high sugar and moisture content. Because its soft kernels are easily damaged, pests and diseases can enter (Revilla et al. 2021). Compared to traditional maize varieties, sweet corn production in SSA is still quite small. Most of the sweet grain crops are grown in South Africa, Kenya, Uganda, and Tanzania (Santpoort 2020).",
+      "textSha256": "178d635a0f2e8aa5ff0797e7c84500f56903b759504ea86c094524184b93e228",
+      "section": "Sweet Corn ( Z. mays saccharata)",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:19b34a1d7345c6a6c0ed25f53d6425d60d45346556f89061ce351c6081cae606",
+      "text": "According to cereal, it provides an estimated 10%–15% of the world's calories and protein respectively. Maize is a grain with many uses; although it can be consumed directly by humans, its nutritional value is increased when it is utilized as an ingredient in food processing and animal feed (Tanumihardjo et al. 2020). Studies show that maize kernels contain the composition shown in Table 1 (Mut et al. 2022). These will vary due to variety, hybrid, growing seasons, and soil conditions.",
+      "textSha256": "19b34a1d7345c6a6c0ed25f53d6425d60d45346556f89061ce351c6081cae606",
+      "section": "White Corn ( Z. mays )",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "storage": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:1aac9e2e7b6b0fea0988a8034b479d50dc0b14e1fa9e4351dd9581e6d0ec3618",
+      "text": ", carbohydrate degradation is greatly reduced by contemporary storage techniques like chemical treatments, better metal silos, and hermetic storage. By limiting oxygen, hermetic storage preserves the starch and sugar content by inhibiting fungal growth and insect metabolism (Yewle et al. 2023). Metal silos, especially those that are airtight and shaded shield maize from microbial activity and moisture changes, preserving over 95% of its carbohydrate content for 6–12 months of storage (Kaur et al. 2022). Chemical treatments, including fungicides and organic acids, suppress fungal growth and indirectly protect carbohydrates from enzymatic breakdown (Kaur et al. 2022).",
+      "textSha256": "1aac9e2e7b6b0fea0988a8034b479d50dc0b14e1fa9e4351dd9581e6d0ec3618",
+      "section": "Effects of Storage Methods on Maize Carbohydrate Content",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:2236071b70680fd3031c17451125082e48571f719944d0df32a2bd1d611d5b0b",
+      "text": "n, misuse may result in chemical residues and health risks (Otieno and Alwenge 2020b).",
+      "textSha256": "2236071b70680fd3031c17451125082e48571f719944d0df32a2bd1d611d5b0b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:271f28e2b73ebef1338048423b31c4df3ced0fad95bdf0e8915f305d096049da",
+      "text": "Post‐harvest loss is defined as measurable food loss in the post‐harvest system (Bendinelli et al. 2020). The post‐harvest system refers to a chain of interconnected activities from the time of harvest to the time the food reaches the end consumers (Bendinelli et al. 2020). In the case of cereal, the chain comprises activities such as harvesting, shelling, drying, storage, packaging, transportation, milling, and marketing. Studies have shown that maize loses some of its nutrients during pre‐storage processing (shelling, drying, and transportation), storage, and marketing (Mutungi et al. 2020; Swati et al. 2024). Quantitative PHL is defined as the reduction in the physical weight of food available for human consumption and other utilization (Everest et al. 2022). Quantitative losses are due to spillage, grain breakage, rodent and pest damage, and spoilage due to temperature changes, chemical changes, and humidity content (Everest et al. 2022). Qualitative PHL refers to loss in the nutritional value, edibility, caloric value, acceptability, or other intrinsic features of the food (Colbert 2023). The sources of qualitative PHL include contamination by microorganisms, pest and rodent a",
+      "textSha256": "271f28e2b73ebef1338048423b31c4df3ced0fad95bdf0e8915f305d096049da",
+      "section": "PHL of Maize in SSA",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:2839beb3fc001e3e2754809010e9bb56614ed396fa86fdf676cf96f223bb419d",
+      "text": "The major abiotic factors influencing post‐harvest maize losses include moisture content, relative humidity, and temperature (Okori et al. 2022). High grain moisture and water activity increase susceptibility to deterioration during storage. When maize is exposed to surrounding air, moisture exchange occurs until equilibrium is reached; therefore, appropriate moisture and relative humidity are important for maintaining storage stability. Temperature fluctuations can also cause moisture migration through condensation and evaporation within stored maize, creating conditions that favor deterioration and subsequent mold development (Vishwakarma et al. 2022). Thus, inadequate control of moisture, humidity, and temperature can reduce the quality and storage life of maize (Daba et al. 2023).",
+      "textSha256": "2839beb3fc001e3e2754809010e9bb56614ed396fa86fdf676cf96f223bb419d",
+      "section": "Abiotic Causes",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:2e552f2deb82a715721a0f3c15ab6a7f879febb993b2757a6e1f00bde0f64464",
+      "text": "A greater PHL in maize indicates that a considerable quantity of the nation's food is lost and that a considerable amount of resources used for production are lost (Bendinelli et al. 2020). The majority of SSA countries prefer to store maize using chemicals over other methods because they are efficient, reasonably priced, and can be used in large quantities (Lehmane et al. 2022).",
+      "textSha256": "2e552f2deb82a715721a0f3c15ab6a7f879febb993b2757a6e1f00bde0f64464",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:31c87c2454e003e89fcb428cc0b1bff489ce15c0937c635af7ded5ebebda65fc",
+      "text": "Maize is a major staple crop grown widely in Central African countries such as Cameroon, the Democratic Republic of Congo (DRC), and the Central African Republic (Ndeko et al. 2025). Issues with production include poor soil fertility, pests, illnesses, and restricted availability of better seeds and fertilizers (Epule et al. 2022). To prevent maize losses from pests and moisture, maize is kept in granaries, cribs, or woven baskets in CA countries. It is occasionally sealed with mud, polypropylene bags, hermetic bags (PICS bags), or metal silos (Kaur et al. 2022). Weevils and other storage pests are managed through the use of insecticides or storage chemicals (Rajendran 2020). Polypropylene bags are widely used but are vulnerable to pests (Nyarko et al. 2021). By preventing pests from receiving oxygen, hermetic bags (such as Purdue Improved Crop Storage, or PICS bags) can cut storage losses to less than 5% (Oyewole et al. 2025). NGOs are promoting metal silos more because they can safely store 1–2 tons of maize for up to a year (Farnworth et al. 2021). Corn is preserved by applying insecticides (Actellic Super) to its grains. However, if maize is not properly aired before consumptio",
+      "textSha256": "31c87c2454e003e89fcb428cc0b1bff489ce15c0937c635af7ded5ebebda65fc",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "storage": 1,
+        "cameroon": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:35826c357e9e492402f5b8e777502b134c17a51ec339d15df896a5fc6602a20f",
+      "text": "Storage conditions affect the taste and texture of maize through microbial growth, moisture content, insect activity, and chemical changes in lipids, proteins, and starches (Daba et al. 2023). In traditional storage methods such as cribs, granaries, clay pots, and underground pits, maize is exposed to insects, rodents, and fungal contamination, which degrade starch, proteins, and lipids (Kaur et al. 2022). Grain with a coarser and less consistent texture results from endosperm loss and physical damage caused by insect feeding. Due to the metabolism of sugars and lipids, fungal growth, especially that of Aspergillus and Penicillium, can produce off‐flavors and reduce sweetness, resulting in a musty or bitter taste (Eche et al. 2025). On the other hand, contemporary storage techniques like metal silos, chemical treatments, and hermetic storage help maintain texture and flavor by reducing fungal growth, insect damage, and moisture fluctuations. Airtight metal silos and chemical protectants guarantee uniform texture and lessen susceptibility to spoiling, while hermetic storage preserves the integrity of starch and lipids, avoiding rancidity and off‐flavors (Odjo, Palacios‐Rojas, et al.",
+      "textSha256": "35826c357e9e492402f5b8e777502b134c17a51ec339d15df896a5fc6602a20f",
+      "section": "Effects of Storage Methods on Maize Taste and Texture",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:37fa158098d19a06abd302762e0949f5228f358f22d2a61709ba8cb5ac276be1",
+      "text": "A staple food crop in EA, maize is produced using both conventional harvesting and drying techniques which are frequently followed by storage structures like granaries, cribs, baskets, or sacks, as well as more contemporary options like metal silos, hermetic storage, and chemical treatments (Epule et al. 2022). Insect, rodent, and moisture protection are common storage issues, which has led to recommendations for appropriate drying to below 14% moisture content and focused farmer training on better, region‐specific storage methods (Ikendi et al. 2024). For instance, maize in Ethiopia is severely impacted by a variety of biotic and abiotic stressors. The most frequently cited biotic constraint is insect pests. In the field and in storage, lepidopterous stem borers and coleopterous weevils are the most significant insect pests, respectively (Fufa et al. 2021). The excessive post‐harvest losses (PHL) of grains such as maize due to stored product insect pests, both on smallholder farms and nationally, have posed a serious threat to food security. These losses are mostly caused by the Angoumois grain moth and the maize weevil (Berhe et al. 2022). This is a result of growers being forced",
+      "textSha256": "37fa158098d19a06abd302762e0949f5228f358f22d2a61709ba8cb5ac276be1",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:389150794359b9b1e5c0848b939ddc939b84e9060cc3b5740755f32a221b4a24",
+      "text": "Post‐harvest deterioration of maize remains a critical challenge across SSA, undermining food security, nutritional quality, and economic livelihoods. Inadequate storage conditions facilitate insect infestations, fungal contamination, nutrient degradation, and mycotoxin accumulation, all of which contribute substantially to PHL and compromise consumer health. This review critically evaluated the effectiveness of traditional, modern, and chemical‐based storage approaches in mitigating PHL while preserving the quality and safety of stored maize.",
+      "textSha256": "389150794359b9b1e5c0848b939ddc939b84e9060cc3b5740755f32a221b4a24",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:39c33ac6f1859b44ac78669c89b86ec715620a6acc07ecd6b3b122e55d8238cb",
+      "text": " pH changes (Yewle et al. 2023). Metal silos, when properly sealed and shaded, similarly maintain near‐neutral pH, reducing the risk of acidification and spoilage (Bwambale et al. 2020).",
+      "textSha256": "39c33ac6f1859b44ac78669c89b86ec715620a6acc07ecd6b3b122e55d8238cb",
+      "section": "Effects of Storage Methods on Maize pH",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:3d95bba2a29806e451c4c79c677a84ca752a1e70f8d36eb0759382688f9682d3",
+      "text": "Maize is essential to ensuring the domestic food supply in Southern Africa, including South Africa (S.A) (Sinyolo 2020). Crop losses must be kept to a minimum for storage to be successful (Ngumbela et al. 2020). The fact that South Africa's small‐scale and subsistence farmers still frequently employ traditional storage methods in spite of significant losses calls for research into better storage options as well as the development of suitable, cost‐effective, and efficient post‐harvest technologies for small‐scale farmers (Ngumbela et al. 2020).",
+      "textSha256": "3d95bba2a29806e451c4c79c677a84ca752a1e70f8d36eb0759382688f9682d3",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:3fe602b6b78338895c171351a48b01f203ea786193fd82e93c37c2ff4271bc56",
+      "text": "The carbohydrate content of maize, primarily composed of starch and simple sugars, is affected by storage practices, as pests, moisture, and microbial activity can induce biochemical changes and reduce grain quality (Kaur et al. 2022). Traditional storage techniques like cribs, granaries, clay pots, and underground pits expose maize to rodents, fungi, and insect pests, all of which use starch and sugars as energy. (Stathas et al. 2023). For example, Prostephanus truncatus and Sitophilus zeamais actively consume the endosperm, which causes both direct weight loss and the depletion of carbohydrates. Starch can also be broken down into simpler sugars by fungal contamination, especially from Aspergillus and Penicillium species. The fungi may then metabolize some of these sugars, which would reduce the amount of total carbohydrates. (Quellhorst 2023). Studies in Nigeria and Tanzania report 10%–25% carbohydrate loss in maize stored in traditional cribs or granaries for 4–6 months (Mohamed 2023; Sonka 2020). The enzymatic hydrolysis of starch is accelerated by high moisture and inadequate aeration, which further lowers the amount of carbohydrates and alters energy value. On the other hand",
+      "textSha256": "3fe602b6b78338895c171351a48b01f203ea786193fd82e93c37c2ff4271bc56",
+      "section": "Effects of Storage Methods on Maize Carbohydrate Content",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:44427c25cea9cc74b9759964573b45455b824da379f6694307f65d8ece5b9225",
+      "text": "The evidence indicates that traditional storage systems remain widely adopted due to their affordability, accessibility, and cultural acceptability; however, they generally provide limited protection against moisture ingress, insect pests, and microbial contamination. In contrast, modern storage technologies, particularly hermetic systems and metal silos, demonstrate superior performance in reducing biotic and abiotic deterioration, thereby enhancing grain quality, extending storage life, and minimizing losses. Chemical protectants and fumigants remain effective tools for the management of storage pests and fungal pathogens, including aflatoxin‐producing species. Nevertheless, concerns regarding pesticide residues, occupational exposure, environmental contamination, and the emergence of resistant pest populations highlight the need for their judicious and regulated use. Collectively, these findings underscore that the effectiveness of storage systems should be assessed not only on their capacity to reduce physical grain losses but also on their ability to safeguard nutritional integrity, food safety, and public health.",
+      "textSha256": "44427c25cea9cc74b9759964573b45455b824da379f6694307f65d8ece5b9225",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:45ad97368c1501c282a530f7009f1d1bac44f25e2558c597987801dc938c9511",
+      "text": "Dent corn is more resilient than sweet and floury corn; weevils and other pests can still infiltrate it, particularly in the soft starch regions of the kernel. Dent corn contains both soft and hard starch (Kaur et al. 2022). Dent corn is primarily yellow‐colored, as seen in Figure 3. The type of dent has a high lysine content and contains essential amino acids (Yadesa 2021). In EA and SA, dent varieties dominate maize breeding and releases (Chivasa et al. 2022). Dent maize, for instance, accounted for roughly 57% of the varieties of maize grown in Eastern Africa. Approximately 85% of the maize varieties that are released in SA are dent varieties (Epule et al. 2022).",
+      "textSha256": "45ad97368c1501c282a530f7009f1d1bac44f25e2558c597987801dc938c9511",
+      "section": "Dent Corn ( Z. mays indentata)",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:4665275f51069142994e33188fd5952a182d378e483498c8a8d2c1a5da867436",
+      "text": "However, despite maize's contribution to the production of food, there is significant post‐harvest loss ranging from 12% to 46% of the harvested maize all along its production chain: that is harvesting (4%–8%), transportation (2%–4%), drying (1%–2%), threshing and winnowing (1%–3%), storage (2%–25%), and marketing (2%–4%) (Sugri et al. 2021). Inefficiencies along any part of the production chain will result in maize PHL, whereby among other aspects, storage loss plays a role. Such PHL calls for urgent action, including designing post‐harvest resilient strategies to be used by maize growers in SSA (Stathers, Onumah, and Lamboll 2024).",
+      "textSha256": "4665275f51069142994e33188fd5952a182d378e483498c8a8d2c1a5da867436",
+      "section": "White Corn ( Z. mays )",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:47bc84dc5410d209bd8c4d73bc21385ead16945a28a01b94689d7fcb43611164",
+      "text": "Grain color and endosperm type are the main characteristics that differentiate maize varieties, as indicated in Figure 2 (Xu et al. 2021). The outermost protective layer of the kernel, known as the hull (pericarp/seed coat), shields the seed from pathogens, pests and physical harm (Rehal et al. 2023). Endosperm (the largest part 80%–85% of kernel weight) contains starch granules and proteins (Pinto and Paraginski 2022). Providing energy to the embryo during germination and serves as food for humans and animals. It is rich in proteins, oils and enzymes. The germ (Embryo) (10%–12% of kernel weight) contains the plumule (shoot), radicle (root) and scutellum (cotyledon) (Shewry et al. 2023). It is rich in oil, vitamins and enzymes. The tip cap is the point of attachment to the cob and allows water and nutrient exchange between the kernel and cob (Ojediran and Olorunlowu 2025).",
+      "textSha256": "47bc84dc5410d209bd8c4d73bc21385ead16945a28a01b94689d7fcb43611164",
+      "section": "Types of Maize",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:4824d85a74e29b0017011a94e74f41d4cbf504df7baa06e595e786790a7c8c9a",
+      "text": "Maize is a key food crop in West Africa, where Benin, Ghana, Burkina Faso, and Nigeria account for most of the regional production (Adigoun et al. 2022). West Africa is estimated to produce 16 million tons of maize annually (Epule et al. 2022). In West African nations, maize plays a significant role in the diets of both rural and urban populations (Grote et al. 2021). A different hermetic technology that was introduced in West Africa in 2007 for the storage of maize and cowpeas is the Purdue Improved Crop Storage (PICS) bag, which has shown better storage (Baributsa and Concepcion Ignacio 2020). Its effectiveness in the control of Callosobruchus maculatus is well studied.",
+      "textSha256": "4824d85a74e29b0017011a94e74f41d4cbf504df7baa06e595e786790a7c8c9a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:4f6840ebb72d675ea746d03e653115f47be6a250465cc359276202e2ad883198",
+      "text": "te (0.1%–0.5%) has also been shown to reduce fungal growth by 68%–84%, whereas urea (0.1%–0.5%), citric acid (0.5%), and sodium propionate (0.1%–0.5%) demonstrated moderate antifungal efficacy (Tenge et al. 2024). Recent studies have further highlighted the potential of integrated chemical preservation strategies that combine fungicides and insecticides to enhance post‐harvest protection. Such combined treatments provide simultaneous control of insect pests and fungal pathogens, resulting in improved grain quality, reduced storage losses, and enhanced seed viability during storage (Tenge et al. 2024). However, despite their effectiveness, concerns regarding chemical residues, environmental sustainability, occupational safety, and the development of resistance underscore the need for careful regulation and the exploration of safer and more sustainable alternatives for maize storage in SSA.",
+      "textSha256": "4f6840ebb72d675ea746d03e653115f47be6a250465cc359276202e2ad883198",
+      "section": "Chemical Methods for Maize Storage",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:59a167b1d683f00e5b5ffd0bf77d4ba0f76c410cd287444b2616000ed9369adb",
+      "text": "Insecticides are important in the prevention of pest damage to stored maize and reduction of PHL. However, inappropriate use can have negative effects on the environment, human health, and food quality (Anaduaka et al. 2023). Acute symptoms of exposure to insecticide residues in contaminated maize include headache, nausea, dizziness, vomiting, and irritation of the skin or eyes, although sustained or repeated exposure may pose more serious concerns depending on the pesticide and level of exposure. Contaminated maize may cause immediate symptoms because of the presence of insecticide residues, e.g., headache, nausea, dizziness, vomiting, and irritation of the skin or eyes. Long or repeated exposure may be more hazardous, depending on the pesticide and the degree of exposure. Insecticides are also harmful to non‐target organisms such as beneficial insects and contaminate soil and water (Hongsibsong et al. 2017). In stored maize, excessive application, incorrect dosage, repeated use, or failure to observe the recommended pre‐harvest or storage intervals can result in pesticide residues exceeding permitted maximum residue limits (MRLs).",
+      "textSha256": "59a167b1d683f00e5b5ffd0bf77d4ba0f76c410cd287444b2616000ed9369adb",
+      "section": "Adverse Effects and Management of Insecticides",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:59e685ff65b02245e924c1d45693eb10db3fc223553d0446c78a2cf14f592942",
+      "text": "PHL of maize arise from interacting abiotic and biotic factors during handling and storage. Abiotic factors create storage conditions that may directly deteriorate maize quality and can favor the development of biological agents, while biotic factors cause physical damage, nutrient deterioration, and contamination of stored maize (Bolaji Umar et al. 2021).",
+      "textSha256": "59e685ff65b02245e924c1d45693eb10db3fc223553d0446c78a2cf14f592942",
+      "section": "Biotic and Abiotic Causes of Post‐Harvest Maize Losses",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:5c3f397625ff3ad63e7a349cd4e6430407023f6e4ab5c849ef85d0cd4ee3a93a",
+      "text": "Storage methods directly control moisture, temperature, and oxygen levels which dictate how well maize grain preserves its starch, proteins, lipids, and overall nutritional value.",
+      "textSha256": "5c3f397625ff3ad63e7a349cd4e6430407023f6e4ab5c849ef85d0cd4ee3a93a",
+      "section": "Impacts of Storage Methods on the Nutritional Quality of Maize Grain",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:5dac2418d19ef6e968349febcc07e003523073b5133411da3dcdf3172af1a3d0",
+      "text": "revent insect entry, reducing fungal colonization. Fungal growth is inhibited by chemical treatments such as fungicides and organic acids like sodium benzoate or propionic acid, which also indirectly stop the synthesis of mycotoxins (Ghosh and Das 2025). Collectively, these modern methods are more effective at preserving maize safety, preventing both fungal proliferation and subsequent mycotoxin accumulation.",
+      "textSha256": "5dac2418d19ef6e968349febcc07e003523073b5133411da3dcdf3172af1a3d0",
+      "section": "Effects of Storage Methods on Mycotoxin Contamination in Maize",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:60e5d5973c99ec54099980a07cfc5c04ff8c8623bc15eea32798a247b8216f88",
+      "text": " 2022). Consequently, maize stored using modern methods retains its natural sweetness, crispness, and desirable cooking properties, even after several months of storage.",
+      "textSha256": "60e5d5973c99ec54099980a07cfc5c04ff8c8623bc15eea32798a247b8216f88",
+      "section": "Effects of Storage Methods on Maize Taste and Texture",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:625c136a7ac749d6f4fc17a2d5ba88014288e79cbf18dbc07dd5430a716ba998",
+      "text": "Since both conventional and contemporary methods impact the degree of protein degradation during storage, storage conditions have a significant impact on the quality of maize protein. The presence of insects, rodents, and mold in conventional storage systems like cribs, granaries, clay pots, and underground pits frequently causes a considerable loss of crude protein (Kaur et al. 2022). Endosperm proteins are consumed by insects like Sitophilus zeamais and Prostephanus truncatus , whereas fungi like Aspergillus and Penicillium break down amino acids and create proteolytic enzymes that lower the actual digestibility of maize protein (Demis and Yenewa 2022). Studies in Ethiopia and Nigeria report protein losses of 15%–30% in maize stored traditionally for 4–6 months, largely due to infestation and mold development (Fufa et al. 2021; Lehmane et al. 2022). Moreover, fungal contamination is linked with biochemical changes, including a reduction in essential amino acids such as lysine and tryptophan (Silao and Ljungdahl 2021). By contrast, modern storage methods help preserve protein quality more effectively. Hermetic storage (PICS bags and metal silos) limits oxygen, creating a modified ",
+      "textSha256": "625c136a7ac749d6f4fc17a2d5ba88014288e79cbf18dbc07dd5430a716ba998",
+      "section": "Effects of Storage Methods on Maize Protein Quality",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:68416abdecc35e26b2bcde2a736584959f2c534357d2fe603f9d46391c832384",
+      "text": "Additionally, it is estimated that 40% of the food consumed by consumers in SSA comes from maize (Grote et al. 2021). Grain is susceptible to insect pest attacks during storage, which can cause significant losses. It has been estimated that the average postharvest losses for maize in SSA are 18.6% annually (Stathers, Holcroft, et al. 2024). Warm and humid storage conditions favor the rapid development of insect pests, thereby increasing the risk of maize infestation (Guru et al. 2022). To manage grain storage insect pests, many farmers in SSA use synthetic pesticides. However, many others who cannot afford or obtain synthetic pesticides employ “botanical leaf powders” to control pests (Ngegba et al. 2022). The storage of synthetic pesticides creates toxicity in maize, which has become a global problem for human health (Ngegba et al. 2022).",
+      "textSha256": "68416abdecc35e26b2bcde2a736584959f2c534357d2fe603f9d46391c832384",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:698a35629eeca7594133b314d98f85b77d6b6132e2f681b3aed865b0125e92b6",
+      "text": "Biopesticides provide an eco‐friendly and sustainable alternative to synthetic chemicals for managing major maize pests in SSA.",
+      "textSha256": "698a35629eeca7594133b314d98f85b77d6b6132e2f681b3aed865b0125e92b6",
+      "section": "The Use of Biopesticides for Maize Protection in SSA",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:6a7ba1fa6f5c0b3384b9e22a346ca65a8f540b644a0c74727cb6f749dceaa5c4",
+      "text": "logies (such as PICS bags and airtight metal silos) reduce oxygen availability, suppressing oxidative degradation and fungal growth (Andersa et al. 2023). This helps preserve carotenoids and B‐vitamins more effectively, with losses reported at less than 10% over 6 months (Andersa et al. 2023). Chemical treatments can inhibit mold growth and indirectly protect vitamins, though they do not directly stabilize vitamin compounds (Lehmane et al. 2022). Metal silos, especially when shaded and sealed, also maintain higher levels of carotenoids and thiamine compared to traditional storage (Kaur et al. 2022).",
+      "textSha256": "6a7ba1fa6f5c0b3384b9e22a346ca65a8f540b644a0c74727cb6f749dceaa5c4",
+      "section": "Effects of Storage Methods on Vitamin Retention in Maize",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:6fb2ad27dd9caedea54cf225ba9ecd75cb126e10fb37a8e6cfbcaa3b5318336e",
+      "text": "PICS bags and other multilayer airtight storage bags are among the wide varieties of hermetic bags available for grain storage. Among the hermetic technologies that are frequently reported are PICS bags. Grain is kept in an airtight atmosphere thanks to the protective layers that make up the PICS bags. As long as the bag is undamaged and securely sealed during storage, they function. Hermetic storage can reduce maize storage losses to less than 5% by limiting the oxygen required for storage pests to survive and reproduce (Oyewole et al. 2025). In addition to reducing insect infestation, reduced oxygen availability can also inhibit fungal growth and oxidative deterioration, which can help to preserve maize quality and nutritional value over long periods of storage (Andersa et al. 2023). In this way, hermetic bags offer a critical non‐chemical option for the storage of maize, especially for smallholder farmers who want to decrease their reliance on synthetic pesticides and PHL. Families can now safely store their harvests, eat better, and sell their superior produce to make more money. This entails using airtight containers or bags, such as PICS bags, to minimize insect infestation a",
+      "textSha256": "6fb2ad27dd9caedea54cf225ba9ecd75cb126e10fb37a8e6cfbcaa3b5318336e",
+      "section": "Hermetic Bags",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:7a02918ea4d386af273944ba809f178f344eefa3f0c143dc23e90fe9cd7e4aeb",
+      "text": "In Kenya, harvested maize is sun‐dried and stored in shelled form, depending on the farming practice (Harrison 2024). The stored crop is mostly consumed at home and sold to generate revenue. Area‐specific storage techniques differ and the farmyard may be equipped with unique freestanding storage structures (Kaur et al. 2022). Among them are cylindrical containers made of woven twigs with thatch roofs that are held up by poles elevated above the ground. To prevent theft and maize deterioration, a few other farmers choose to keep their goods on the roof space above the cooking fire (Duguma 2020). Furthermore, fire smoke provides some defense against insect pests. Others merely kept maize in pots or Hessian bags in a room without a specific storage area. Maize is the primary staple food in Tanzania. It is essential to the majority of people's income and the foundation of food security.",
+      "textSha256": "7a02918ea4d386af273944ba809f178f344eefa3f0c143dc23e90fe9cd7e4aeb",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:7a32d5a9beca565b266e746e85eb80f1d1e358276f452f7863c6159e866dd972",
+      "text": "Reduction of PHL through appropriate agricultural transportation, grain treatment and good storage structures and methods, including a favorable environment free from pest infestation and microbial activity, can significantly help SSA nations achieve their goal of self‐sufficiency in maize production sustainably. Harvesting is one of the strategies for reducing PHL. When the grain reaches physiological maturity (moisture content of 20%–30%), producers in SSA countries harvest the crop (Baidhe et al. 2024). The grain is particularly vulnerable to pest attacks at this point. Due to a lack of food or a desperate need for money, poor farmers occasionally harvest their crops too early. This reduces the food's nutritional and financial value, and if it is unfit for human consumption, it may be wasted (Baidhe et al. 2024). Drying: The majority of SSA farmers, big and small, rely almost entirely on the natural drying of crops, which combines sunlight and airflow through the product. Grain should be dried so that it sustains the least amount of damage and that the moisture content is less than what is needed to encourage the growth of mold while being stored (usually less than 13%–15%; Bari",
+      "textSha256": "7a32d5a9beca565b266e746e85eb80f1d1e358276f452f7863c6159e866dd972",
+      "section": "Strategies for Reducing Post‐Harvest Maize Losses",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:7adb9589e1b9fd03c40f5946045303ea2e22c6aecb76668a04ee939a68aa0c4f",
+      "text": " concentrates, commonly based on Bt kurstaki and Bt aizawai strains. These products are typically applied directly into maize whorls, where early‐stage larvae actively feed, thereby maximizing exposure and efficacy. Despite their effectiveness, several limitations constrain the performance of Bt‐based products under field conditions. Successful pest control depends heavily on precise application timing, as treatments must target early‐instar larvae before they penetrate maize stalks or ears, where they become less accessible to insecticides. Furthermore, heavy tropical rainfall can reduce efficacy through wash‐off, necessitating repeated applications during the growing season. Nevertheless, Bt biopesticides remain a cornerstone of sustainable intensification (SI) strategies for maize production in SSA because they provide highly selective pest suppression while reducing dependence on conventional synthetic insecticides (Yurchak et al. 2021). More broadly, biopesticides offer significant opportunities for advancing sustainable maize production systems across the region. Botanical pesticides provide affordable, locally available, and resistance‐resilient solutions for smallholder far",
+      "textSha256": "7adb9589e1b9fd03c40f5946045303ea2e22c6aecb76668a04ee939a68aa0c4f",
+      "section": "Microbial Biopesticides ( Bacillus thuringiensis—Bt)",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "storage": 1,
+        "tropical": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:7c2e2971646d5feac00401ad25a08a8d796024c652d570f07f4d3c236189346a",
+      "text": "Metal silos (Figure 5) have gained widespread recognition as an effective grain storage technology in Africa due to their capacity to reduce PHL and contribute to improved food security. These airtight containers, which are frequently constructed of galvanized metal, shield grains from insects and rodents and can greatly increase storage time, enabling farmers to sell their produce later in the growing season at higher prices. Metal silos, which are thought to be more effective for long‐term storage and protection from moisture and pests, are frequently used by commercial farmers as shown in Figure 5 (Shimbwadala et al. 2025).",
+      "textSha256": "7c2e2971646d5feac00401ad25a08a8d796024c652d570f07f4d3c236189346a",
+      "section": "Metal Silos",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:7ed249e5e11e2a777b9838255e4e1a8b065b7ec18da2e6e96ec3ef326352c381",
+      "text": "Maize ( Zea mays L.) is the third most important food crop in the world after rice and wheat (Neupane et al. 2022). It is a staple food crop in Africa, particularly in sub‐Saharan Africa (SSA) regions including Central Africa (CA), East Africa (EA), Southern Africa (SA), and West Africa (WA), where it serves as a primary source of nutrition as shown in Figure 1 (Santpoort 2020). About 1.2 billion people in SSA depend on maize as their main cereal crop and staple food.",
+      "textSha256": "7ed249e5e11e2a777b9838255e4e1a8b065b7ec18da2e6e96ec3ef326352c381",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:820d07e427ad6911fa8f1258ca16520f70c6fdb722dd3ac289522518e63cea4f",
+      "text": "ed by maintaining seed viability through the use of metal silos with airtight sealing and chemical treatments that inhibit microbial growth (Kulazhanov et al. 2024).",
+      "textSha256": "820d07e427ad6911fa8f1258ca16520f70c6fdb722dd3ac289522518e63cea4f",
+      "section": "Effects of Storage Methods on Maize Germination Potential",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:8b588c29f58315c160cd525b09f781bbf15a37283ce422b71ece842d5c350cf7",
+      "text": "Flint corn is distinguished by its dense, hard kernels that contain a trace amount of soft starch as shown in Figure 3. It is the most resilient of these types because of its tough outer layer which offers considerable defense against fungal and insect attacks (Sah et al. 2022). Flint corn consists of short, flat or rounded kernels with a hard hull around them and soft starchy endosperm in the centre. The endosperm is typically soft and starchy in the middle and it is surrounded by a corneum outer layer. Throughout most of East, South, and West Africa, flint corn is grown (Shewry et al. 2023). It is a major source of energy.",
+      "textSha256": "8b588c29f58315c160cd525b09f781bbf15a37283ce422b71ece842d5c350cf7",
+      "section": "Flint Corn ( Z. mays indirata)",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:92af600246585ceabc942c1ac1d8ef36fc80ebd9388e8872d3a98a68fe8e5443",
+      "text": "Bacillus thuringiensis‐Bt‐based biopesticides represent an environmentally sustainable pest management strategy that selectively targets herbivorous insect pests while minimizing adverse effects on beneficial organisms. Their insecticidal activity is mediated by crystalline proteins, primarily Cry and Vip toxins, which are synthesized by specific strains of the soil‐dwelling bacterium B. thuringiensis (García‐Cruz et al. 2026). Following ingestion by susceptible maize pests, these protein crystals are solubilized in the alkaline environment of the insect midgut and activated by digestive enzymes. The activated toxins subsequently bind to specific receptors on midgut epithelial cells, forming membrane pores that disrupt cellular integrity, resulting in gut paralysis, cessation of feeding, and eventual mortality within 2–5 days. A key advantage of Bt biopesticides is their high target specificity, particularly against lepidopteran larvae such as caterpillars, while posing negligible risks to non‐target organisms, including natural predators, parasitoids, and pollinators (Yurchak et al. 2021). In SSA, Bt formulations are commercially available as wettable powders, granules, and liquid",
+      "textSha256": "92af600246585ceabc942c1ac1d8ef36fc80ebd9388e8872d3a98a68fe8e5443",
+      "section": "Microbial Biopesticides ( Bacillus thuringiensis—Bt)",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:96a6cef9d628b605bd72cb4b3ba7ce885795777a63881307c03434620ab40987",
+      "text": "ttacks, humidity content, chemical changes, broken grain, contamination by poisonous fungi, and pesticide residues (Tadesse 2020). If qualitative deterioration of food makes it unfit for human consumption, leading to eventual rejection, this will be counted as a quantitative loss.",
+      "textSha256": "96a6cef9d628b605bd72cb4b3ba7ce885795777a63881307c03434620ab40987",
+      "section": "PHL of Maize in SSA",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:97e7a39fcf2f8847f9f41956950d7110d9b6fb9be909b7c91db822a565d8eb64",
+      "text": "s oxygen exposure, which limits microbial lipase activity and oxidative rancidity. Over a six‐month period, fatty acid losses have been reported to be less than 5%–10%. The application of antifungal chemicals and airtight, shaded metal silos further lessen enzymatic lipid degradation and preserve the nutritional value of maize oil (Kaur et al. 2022).",
+      "textSha256": "97e7a39fcf2f8847f9f41956950d7110d9b6fb9be909b7c91db822a565d8eb64",
+      "section": "Effect of Storage Methods on Fatty Acids",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:9935456229a56fb5488e2deafcb647fe841a4eeb011b22c6b21a6d64e77a671f",
+      "text": "The mineral content of maize, including essential elements such as calcium, magnesium, potassium, Fe, and zinc (Zn) can be influenced by storage practices, primarily through moisture‐driven leaching, microbial activity, and pest damage (Wang et al. 2020). The high humidity, insect infestation, and microbial growth that maize experiences in conventional storage methods like cribs, granaries, clay pots, and underground pits can have an indirect impact on mineral retention (Gallego‐Castillo et al. 2021). While minerals are generally more stable than proteins or vitamins, prolonged storage under poor conditions may lead to minor reductions in bioavailable mineral content due to microbial metabolism and enzymatic activity (Revilla et al. 2022). For example, studies report a 2%–10% decrease in certain minerals (Fe and Zn) after 4–6 months in poorly ventilated traditional storage (Kaur et al. 2022). In contrast, modern storage methods such as hermetic storage, airtight metal silos, and chemical treatments maintain mineral content more effectively (Kaur et al. 2022). These techniques help maintain the entire spectrum of vital minerals by reducing microbial and insect activity and managing ",
+      "textSha256": "9935456229a56fb5488e2deafcb647fe841a4eeb011b22c6b21a6d64e77a671f",
+      "section": "Effects of Storage Methods on Maize Mineral Content",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:9a346baf749b931c3447729df01a66296c41819ec4da00525d3e6ef26120593a",
+      "text": "To safely protect white maize against storage pests, the process must begin with rigorous pre‐storage conditioning, requiring the grain to be dried to a moisture content below 13.5% and the facility thoroughly cleared of residual debris to stop early infestation as shown in Figure 3 (Addae‐Mensah 2014). For chemical preservation, applying synthetic dusting insecticides containing active ingredients like pirimiphos‐methyl (Actellic Dust) evenly at a rate of 50 g per 90 kg bag provides up to 6 months of active defense against weevils and larger grain borers (Masta et al. 2025). Large‐scale, commercial operations can alternatively utilize aluminium phosphide fumigation tablets within completely airtight silos. For a highly effective chemical‐free approach, growers can utilize triple‐layered hermetic storage like PICS bags, which drop oxygen levels to starve and suffocate insects, or mix the maize with low‐cost natural alternatives like diatomaceous earth and wood ash to mechanically dehydrate and eliminate pests (Oyewole et al. 2025).",
+      "textSha256": "9a346baf749b931c3447729df01a66296c41819ec4da00525d3e6ef26120593a",
+      "section": "White Corn ( Z. mays )",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:9b31fe14f94c8a6adb74f5bff0e8deeeef75ab9ef54985293708754992826387",
+      "text": "The germination potential of maize, an important indicator of seed viability and quality, is highly sensitive to storage conditions, including moisture, temperature, pest infestation, and microbial contamination (Odjo, Bongianino, et al. 2022). In traditional storage methods such as cribs, granaries, clay pots, and underground pits, maize is frequently exposed to insects, rodents, and fungal pathogens (Kaur et al. 2022). Fungal contamination, especially from Aspergillus and Fusarium species, lowers seed vigor by enzymatically breaking down storage proteins and lipids, while insect infestation, such as that caused by Sitophilus zeamais , damages the embryo and endosperm (Dong 2022). As a result, seeds that are conventionally stored for four to six months may lose 20%–40% of their germination potential. On the other hand, germination potential is successfully preserved by contemporary storage techniques like chemical protectants, airtight metal silos, and hermetic storage. Hermetic storage can sustain germination rates above 90% for 6–12 months by reducing oxygen, managing moisture, and inhibiting insect and fungal activity (Sagar and Pareek 2020). High germination potential is ensur",
+      "textSha256": "9b31fe14f94c8a6adb74f5bff0e8deeeef75ab9ef54985293708754992826387",
+      "section": "Effects of Storage Methods on Maize Germination Potential",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:9e41d9b2cc92b7b9e1acfc8049ee015eea7a53a077e03d3f820414c09600aac8",
+      "text": "Additionally, in Tanzania 60% of households grow maize which makes up 47% of the total area planted with annual crops (Chegere et al. 2020). Maize also comprises about 72% of total cereal production in the country (Kitole et al. 2023). The crop accounts for approximately 3436% of daily caloric intake, making it a significant dietary component (Saidia and Natai 2023).",
+      "textSha256": "9e41d9b2cc92b7b9e1acfc8049ee015eea7a53a077e03d3f820414c09600aac8",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:a1689436fe7d165a8cedffd4c5ac8809a63d6cfe6fbd064750e9acd3557ad81c",
+      "text": "Since the stability of heat‐ and light‐sensitive micronutrients is influenced by both environmental factors and pest infestation, storage conditions have a significant impact on the vitamins that are retained in maize. Conventional storage techniques like granaries, cribs, and clay pots expose maize to high humidity, temperature swings, and pest infestation, all of which hasten the deterioration of delicate vitamins (Kaur et al. 2022). Fungi and insects increase oxidative and enzymatic processes that deplete vitamins in addition to decreasing grain dry matter. Mold infestation is particularly likely to cause the loss of water‐soluble vitamins like the B‐complex (thiamine, riboflavin, and niacin), whereas exposure to light and oxygen causes vitamin A carotenoids to break down quickly (Ekpa et al. 2021). For example, studies from Tanzania and Nigeria show a 30%–50% loss of carotenoids in yellow maize stored traditionally for 3–6 months (Mboya 2020). Similarly, B‐vitamin degradation of 20%–35% has been reported due to fungal activity and poor aeration in open cribs and granaries (Mboya 2020). In contrast, modern storage methods offer improved vitamin retention. Hermetic storage techno",
+      "textSha256": "a1689436fe7d165a8cedffd4c5ac8809a63d6cfe6fbd064750e9acd3557ad81c",
+      "section": "Effects of Storage Methods on Vitamin Retention in Maize",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:ab4be893fd20fb6aaeaf37fbcced8c3f1bf27c5a465cfbd2fb300859aa604969",
+      "text": "Although maize is an important crop for food and nutrition security in SSA, there are still considerable losses in quantity and quality during post‐harvest storage. Inadequate storage exposes maize to insects, rodents, moisture fluctuations, and fungal contamination, leading to physical losses and deterioration of nutritional and safety characteristics. Chemical protectants are effective in controlling storage pests, but inappropriate use can raise concerns about pesticide residues, and some traditional storage systems are not adequately protective. Therefore, as follows: choosing suitable storage techniques necessitates taking into account not only how well they can minimize physical losses but also how they will affect the quality, nutritional value, and safety of the corn.",
+      "textSha256": "ab4be893fd20fb6aaeaf37fbcced8c3f1bf27c5a465cfbd2fb300859aa604969",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:aba126e3b684887c353e519b839fd5609b5c4ef266403541cd642227a6c873bf",
+      "text": "an health risks, environmental contamination, and the emergence of pesticide‐resistant pest populations. Nevertheless, when properly applied following grain drying, chemical treatments can substantially reduce PHL and improve maize preservation outcomes (Asemu et al. 2020). Given the hazardous nature of many storage chemicals, their use should be restricted to trained personnel equipped with appropriate personal protective equipment (PPE), while measures should be taken to prevent contamination of water bodies and surrounding ecosystems. Beyond pest control, several chemical agents have demonstrated effectiveness in suppressing fungal growth and reducing aflatoxin contamination. Propionic acid (0.1%–0.5%), ammonia (0.5%), copper sulphate (0.5%–1.0%), and benzoic acid (0.1%–0.5%) have been reported to completely inhibit the growth of Aspergillus parasiticus, thereby preventing aflatoxin production (Gowda et al. 2004). Similarly, sodium benzoate exhibited strong antifungal activity against Aspergillus niger, A. flavus , and A. fumigatus , while effectively suppressing aflatoxin formation in packaged gari stored at room temperature (30°C ± 2°C) (Lehmane et al. 2022). Sodium hypochlori",
+      "textSha256": "aba126e3b684887c353e519b839fd5609b5c4ef266403541cd642227a6c873bf",
+      "section": "Chemical Methods for Maize Storage",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "storage": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:acde1534a9b15319d64cdbe2a31eef01f34da7d13336da91bf0447f406f9eca6",
+      "text": "ontribute to improved food and nutrition security in the region. This review, provides comprehensive information on aspects of grain losses and proposes different storage methods and strategies farmers can employ to minimize post‐harvest loss of maize grains in SSA.",
+      "textSha256": "acde1534a9b15319d64cdbe2a31eef01f34da7d13336da91bf0447f406f9eca6",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:b2ecbc3071021c9f963d01911f9d664562c3c9ab03bf70556c7c624e091dbe80",
+      "text": "In SSA, chemical preservatives are widely employed to protect stored maize from insect pests and fungal contamination after harvest (Table 2). Among the most commonly used products is pirimiphos‐methyl (Actellic), an organophosphate insecticide applied either as a dust or spray to maize grains, protecting against storage pests for approximately 6–9 months (Otieno and Alwenge 2020). Pest control is often achieved through fumigation, a process that releases toxic gases capable of eliminating insect populations within stored commodities. To enhance the effectiveness of post‐harvest treatments, the Nigerian Stored Products Research Institute (NSPRI) recommends drying maize to a moisture content below 15% prior to shelling, although lower moisture levels are generally required for long‐term safe storage. Propionic acid is another widely used preservative, functioning as a fungicide that can suppress mold development for more than 1 year under appropriate storage conditions (Iheanacho and Ogbechi 2020). Additional fumigants, including aluminium phosphide, are frequently utilized because of their high efficacy against storage pests. However, their application raises concerns regarding hum",
+      "textSha256": "b2ecbc3071021c9f963d01911f9d664562c3c9ab03bf70556c7c624e091dbe80",
+      "section": "Chemical Methods for Maize Storage",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:b352a87dd85c35f66a1dfaad6ac3287ebc093c7b3983736e0cd49b4772859049",
+      "text": "Cereal provides an estimated 10%–15% of the world's calories and protein, respectively. Maize is a grain with many uses; although it can be consumed directly by humans, its nutritional value is increased when it is utilized as an ingredient in food processing and animal feed (Tanumihardjo et al. 2020). These will vary due to variety, hybrid, growing seasons, and soil conditions. Starch is the most abundant component of the entire kernel, followed by protein, fat, and fiber. The pericarp, endosperm, and embryo (germ) of maize kernels have different proximate compositions: the pericarp is high in fiber, the endosperm is rich in starch and moderate in protein, and the embryo contains the majority of the kernel's fat, protein, and minerals as shown in Table 1 (Ashogbon 2022).",
+      "textSha256": "b352a87dd85c35f66a1dfaad6ac3287ebc093c7b3983736e0cd49b4772859049",
+      "section": "Proximate Composition of the Main Parts of Maize Kernels",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "storage": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:b3e59b1725107d3c99fcdcb86fc038fe2025b054998910ad7d7abe7b6c1a9699",
+      "text": "The bag shown in Figure 5 is known as a hermetic storage bag and is revolutionizing food storage across rural Africa (Yewle et al. 2024). To protect maize, airtight storage systems such as hermetic bags limit the exchange of gases between the grain and its environment. With good sealing, the respiration of insects and microbes, as well as the grain itself, gradually reduces the availability of oxygen and increases the concentration of carbon dioxide (Ngwenyama et al. 2023).",
+      "textSha256": "b3e59b1725107d3c99fcdcb86fc038fe2025b054998910ad7d7abe7b6c1a9699",
+      "section": "Hermetic Bags",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:b5eb43cd85359020d00a794db9d2f606b0844525ccaf6c4478276b2eb5df0a56",
+      "text": "nd create an environment that prevents the growth of mold and insects (Ngwenyama et al. 2022).",
+      "textSha256": "b5eb43cd85359020d00a794db9d2f606b0844525ccaf6c4478276b2eb5df0a56",
+      "section": "Hermetic Bags",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:ba09e2b141887f31a38616a51402b811619ef7fc7f0784ea4e8b50e217346c08",
+      "text": "Biotic causes include insects, rodents, fungi and other microorganisms. Storage insects feed and reproduce in maize, resulting in grain damage, weight loss and reduced nutritional quality. Important storage pests discussed in the literature include maize weevils, beetles and moths (Demis and Yenewa 2022). Rodents, including Rattus rattus , Rattus norvegicus and Mus musculus can also cause considerable losses through feeding and physical damage to stored maize (Htwe et al. 2026). Fungal and microbial contamination further deteriorates maize quality and may contribute to nutrient degradation and mycotoxin contamination. The interaction between these biotic agents and unfavorable abiotic conditions can therefore substantially increase post‐harvest maize losses.",
+      "textSha256": "ba09e2b141887f31a38616a51402b811619ef7fc7f0784ea4e8b50e217346c08",
+      "section": "Biotic Causes",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1,
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:c0343f4375815f74cd35c8d54fbcef510a924363737685edafd9fc395109df2e",
+      "text": "zambique, but this exposes maize to insects and rodents, resulting in losses of 20%–30% over several months (Tibaingana et al. 2023). To mitigate these challenges, farmers traditionally apply botanical protectants, such as ash, sand, or neem ( Azadirachta indica ) leaves, which can reduce insect damage by up to 40%–50% compared to untreated maize, but still fall short of ensuring long‐term protection (Opiyo 2021). Overall, while these traditional methods are low‐cost and culturally adapted, they often fail to prevent significant PHL which in SSA are estimated at 20%–40% of total maize production annually (Sibanda and Workneh 2020). The harvested crop may be dried in the yard and in a crib as indicated in Figure 4.",
+      "textSha256": "c0343f4375815f74cd35c8d54fbcef510a924363737685edafd9fc395109df2e",
+      "section": "Traditional Maize Storage Methods",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:cd3db57b5d897f1f7e6af44975e2cb552532f42d8510212426ffd862870b0245",
+      "text": "ic insecticides (Mak 2020). Despite its effectiveness, pyrethrum has several limitations. Its active compounds are highly susceptible to degradation under intense tropical ultraviolet (UV) radiation, necessitating frequent reapplication to maintain efficacy. In addition, achieving consistent concentrations of active ingredients in homemade extracts remains challenging, which can lead to variability in insecticidal performance (Aina et al. 2026). Consequently, improving formulation stability and establishing standardized extraction protocols remain critical priorities for enhancing the reliability and scalability of pyrethrum‐based pest control interventions.",
+      "textSha256": "cd3db57b5d897f1f7e6af44975e2cb552532f42d8510212426ffd862870b0245",
+      "section": "Botanical Biopesticides (Plant Extracts)",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "storage": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:cf221a552a54537c6d1d0f121691cb4f8f0266d0a94a9b27cbdf67a9e82090e4",
+      "text": "Grain water activity indicates how susceptible it is to microbial growth. Maize grain is more susceptible to microbial deterioration the higher the water activity. When food grains with a specific amount of moisture are exposed to air, the grain and the surrounding air exchange moisture until the moisture content reaches equilibrium (Díaz‐Cruz et al. 2022).",
+      "textSha256": "cf221a552a54537c6d1d0f121691cb4f8f0266d0a94a9b27cbdf67a9e82090e4",
+      "section": "Biotic Causes",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:d3273e7b37bb7f0d56650eb599df2d214e0c9f787aaf249868e842a2d6993ccf",
+      "text": "butsa et al. 2020). This is necessary to prevent further growth of fungal species that may be present on fresh grains. Threshing/shelling: Maize grain may be stored on the cob with or without sheathing leaves for some months, or the cobs may be shelled and grain stored (Baributsa et al. 2020). Winnowing/cleaning: It is usually done before storage or marketing if the grain is to be sold directly. For most smallholders, this procedure is carried out by hand. Commercially speaking, it is comparatively ineffective because grain bought from smallholders usually needs to be screened to get rid of stones, sand, and unnecessary organic matter (Lehmane et al. 2022). Post‐harvest loss can be controlled by effective traditional and modern methods.",
+      "textSha256": "d3273e7b37bb7f0d56650eb599df2d214e0c9f787aaf249868e842a2d6993ccf",
+      "section": "Strategies for Reducing Post‐Harvest Maize Losses",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "text": "The authors declare no conflicts of interest.",
+      "textSha256": "d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "section": "Conflicts of Interest",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:d974002ab7dce17cb610403e93e68a8e29a4f70456f225700a4bd12eb5dfcbd7",
+      "text": "atmosphere that suppresses insect metabolism and fungal growth (Andersa et al. 2023). As a result, protein degradation is minimized, with reported losses of less than 5% over 6 months compared to > 20% in traditional storage (Baributsa et al. 2020). Insecticides, fungicides, and organic acids like propionic acid or benzoic acid are examples of chemical treatments that can further prevent microbial proteolysis; however, their efficacy is dependent on dosage and consistent application (Abdel‐Kader et al. 2022).",
+      "textSha256": "d974002ab7dce17cb610403e93e68a8e29a4f70456f225700a4bd12eb5dfcbd7",
+      "section": "Effects of Storage Methods on Maize Protein Quality",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:dce9558d453a661df70b92cbd32c43d5afc2e4557437c98ad5492c1845f85386",
+      "text": "Achieving sustainable maize storage in SSA will require the widespread adoption of storage technologies that simultaneously minimize post‐harvest losses, preserve nutrient quality, and reduce health and environmental risks. Accordingly, greater investment is needed to improve access to affordable hermetic and other non‐chemical storage solutions, particularly for smallholder farming communities that account for a substantial proportion of regional maize production. While chemical protectants will continue to play an important role in integrated storage management, their application must adhere strictly to recommended guidelines and safety protocols. Future research should prioritize long‐term assessments of nutrient retention, mycotoxin dynamics, pesticide residues, and economic feasibility across storage systems under diverse agroecological conditions. Such evidence will be essential for developing resilient, safe, and sustainable maize storage strategies capable of supporting food and nutrition security in the face of population growth, climate variability, and evolving post‐harvest challenges in SSA.",
+      "textSha256": "dce9558d453a661df70b92cbd32c43d5afc2e4557437c98ad5492c1845f85386",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:de4bfbf0c4e68d7aefc8de89cd74ca4b517d300e86cc9611023b9aaedb62810a",
+      "text": "Botanicals are naturally occurring plant‐derived chemicals that repel, inhibit or kill pests. They are highly accessible for smallholder farmers in SSA (Aina et al. 2026). Neem ( Azadirachta indica ). The most commonly used botanical. The bioactive compound azadirachtin acts as an anti‐feedant, insect growth regulator, and deterrent to egg laying. It affects the hormonal system of Fall Armyworm larvae, impairing their normal development. (Almadiy et al. 2025). Tephrosia ( Tephrosia vogelii ): Contains rotenone, a natural insecticide and cellular respiration inhibitor. Crude leaf extracts are very toxic to stem borers when sprayed directly on maize whorls (Zhang et al. 2020). Pyrethrum ( Chrysanthemum cinerariifolium ) is a botanical insecticide derived from the flowers of the pyrethrum plant, which is commercially cultivated in several East African countries (Zeng et al. 2024). Its insecticidal activity is attributed to pyrethrins, a group of naturally occurring compounds that target the insect nervous system, causing rapid paralysis and knockdown. Owing to its complex mixture of bioactive constituents, insects are less likely to develop resistance to pyrethrum than to many synthet",
+      "textSha256": "de4bfbf0c4e68d7aefc8de89cd74ca4b517d300e86cc9611023b9aaedb62810a",
+      "section": "Botanical Biopesticides (Plant Extracts)",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:e21985b33c62ec267a34ed684b4c62a3f26388d292d5ccd9a7263b9c63c76285",
+      "text": "moisture, with losses usually being less than 2% even after prolonged storage times (Seyi‐Amole and Onilude 2021). Through the prevention of fungal colonization and related metabolic disruption, chemical treatments indirectly promote mineral retention. In general, modern storage techniques, particularly hermetic and chemically protected systems, are very successful in maintaining the amount and bioavailability of minerals in maize, whereas conventional storage techniques can result in slight decreases in mineral content (Peivasteh‐Roudsari et al. 2022).",
+      "textSha256": "e21985b33c62ec267a34ed684b4c62a3f26388d292d5ccd9a7263b9c63c76285",
+      "section": "Effects of Storage Methods on Maize Mineral Content",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:e4650cc022fc2119f168d2c42899a584b2086ef047a389eab64987c82b488ef7",
+      "text": "Insecticides and fungicides like organophosphates (malathion and pirimiphos‐methyl), fumigants like phosphine and substances like copper sulphate or sodium hypochlorite are used to store maize chemically. This method works well to protect grains from pests and fungi, but it frequently leaves residues on the kernels (Malalgoda and Simsek 2021). The persistence of these residues depends on the type of chemical, dosage, and storage duration and when not properly managed they can accumulate in maize grain and processed products (Kaur et al. 2022). Eating tainted maize can cause acute health problems like nausea, lightheadedness, and respiratory irritation. Long‐term exposure can also have long‐term effects like neurological, reproductive, and possibly cancerous effects. Grain protection is extended by chemical storage, but it also poses serious health risks to humans, such as cancer (Ali et al. 2020).",
+      "textSha256": "e4650cc022fc2119f168d2c42899a584b2086ef047a389eab64987c82b488ef7",
+      "section": "Chemical Residues in Stored Maize and Implications for Human Health",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:e99212b72eea0981e9c42964161a078c22a434defe999222c12bf782fe2cdd30",
+      "text": "Due to oxidation, microbial activity, and insect damage, maize's fatty acid content, mainly unsaturated lipids like linoleic and oleic acids, is extremely vulnerable to deterioration during storage (Sun et al. 2021). Maize is frequently subjected to air, moisture, temperature fluctuations, and pest infestation in conventional storage methods like cribs, granaries, clay pots, and underground pits. These circumstances hasten the process of lipid peroxidation, which results in rancidity and a decrease in the amount and quality of essential fatty acids (Revilla et al. 2022). Fungal contamination, particularly by Aspergillus and Penicillium species, produces lipolytic enzymes that further degrade triglycerides and free fatty acids (de Moura Dickel et al. 2023). Studies indicate that maize stored in traditional cribs or granaries can experience a 10%–30% reduction in total unsaturated fatty acids over 4–6 months, with the greatest losses observed in linoleic acid (Olorunfemi and Kayode 2021). In contrast, modern storage methods such as hermetic storage, improved metal silos, and chemical treatments help preserve fatty acid composition (Olorunfemi and Kayode 2021). Hermetic storage reduce",
+      "textSha256": "e99212b72eea0981e9c42964161a078c22a434defe999222c12bf782fe2cdd30",
+      "section": "Effect of Storage Methods on Fatty Acids",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:f1358dee5f9dfc084b342ec16c27929474bb0f3a775eedec0570f7df17f8a15e",
+      "text": "Popcorn (also called popped corn, popcorns, or pop‐corn) is a variety of corn kernel which expands and puffs up when heated (Serna‐Saldivar 2022). The term also refers to the snack food produced by the expansion. It is commonly eaten salted, buttered, sweetened, or with artificial flavorings. Popcorn can “pop” because of its hard endosperm. Despite being more resilient than soft maize, it is still susceptible to storage pests like large grain borers and maize weevils (Amanjyoti Singh et al. 2024). It is among the healthier maize‐based snacks due to its high fiber and antioxidant content. Although it is not a staple crop in SSA, popcorn is produced commercially in South Africa and on a smaller scale in East and West Africa to satisfy the demand for urban snacks (Serna‐Saldivar 2023a, 2023b).",
+      "textSha256": "f1358dee5f9dfc084b342ec16c27929474bb0f3a775eedec0570f7df17f8a15e",
+      "section": "Popcorn ( Z. mays truricata)",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pei3.70252:f19b70802adbeff70dc19cda9109d8c1c9df44d54b38c4f5c7413e80537f2947",
+      "text": "Mycotoxin contamination, particularly by aflatoxins and fumonisins, is a major concern in stored maize, as it directly affects food safety and human and animal health (Ekwomadu et al. 2021). Corn is commonly subjected to high humidity, temperature swings, insect damage, and inadequate ventilation in conventional storage methods like cribs, granaries, clay pots, and underground pits (Worku et al. 2022). These conditions promote the growth of toxigenic fungi, especially Aspergillus flavus, A. parasiticus , and Fusarium species, which produce aflatoxins and fumonisins (Worku et al. 2022). Studies in SSA report that maize stored in open cribs or traditional granaries can have aflatoxin contamination levels exceeding 50–200 μg/kg, often surpassing recommended safety limits (Mwenda 2023; Wekesa 2022). On the other hand, mycotoxin contamination is greatly decreased by contemporary storage techniques like chemical treatments, metal silos, and hermetic storage. Aflatoxin production and fungal growth are inhibited by hermetic storage, which keeps levels below 10 μg/kg even over several months (Yewle et al. 2024). Metal silos, particularly when airtight and shaded, maintain low moisture and p",
+      "textSha256": "f19b70802adbeff70dc19cda9109d8c1c9df44d54b38c4f5c7413e80537f2947",
+      "section": "Effects of Storage Methods on Mycotoxin Contamination in Maize",
+      "source": {
+        "pmcid": "PMC13809846",
+        "doi": "10.1002/pei3.70252",
+        "url": "https://doi.org/10.1002/pei3.70252",
+        "title": "Effects of Storage Practices on Postharvest Maize Quality in Sub‐Saharan Africa",
+        "authors": [
+          "Aloyce Mathew Magogwa",
+          "Christina Fabian Pius",
+          "Fanuel Josephat Ligate"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809846/fullTextXML",
+        "retrievalSha256": "368cae1c266e410dd48172ef09dca97c953e128bbb5ed1fcf9925289e5652da2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

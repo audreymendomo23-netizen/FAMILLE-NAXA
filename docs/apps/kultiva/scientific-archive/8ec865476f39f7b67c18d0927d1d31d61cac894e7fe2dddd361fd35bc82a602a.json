@@ -1,0 +1,1235 @@
+{
+  "source": {
+    "pmcid": "PMC13851261",
+    "doi": "10.1002/ece3.74883",
+    "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+    "authors": [
+      "Na Zhu",
+      "Zhiyuan Wang",
+      "Heping Fu",
+      "Shuai Yuan"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+    "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+    "reportSha256": "51444d51901852ccd220435351d62ee0e71c1196395bed38587c966e77e343fe",
+    "run": "48728382378",
+    "sha": "c7a15d304031e4aa682889a9158c08d823d41c34",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.1002/ece3.74883:02cc30ace0ac9ac033662abaccca625162f0dbc737ca9d242ba7ccdef374fa0d",
+      "text": "In summary, this study identified a spring plant‐based bait formulation for further evaluation in Meriones meridianus under controlled feeding conditions. The feeding results require confirmation with clearly independent replication, verified non‐target assays, and field testing. The present study does not establish replacement of wheat bait, toxicological safety, or ecosystem‐level benefits. And explicitly a spring bait; autumn/off‐season efficacy is not assumed, and a season‐specific follow‐up is recommended, given the documented seasonal diet shift. Natural food availability, bait encounter, weathering, competition, population density, and predator access could all change uptake or consequences. The formulation should therefore be presented as a candidate for field evaluation rather than an established eco‐friendly control solution. The small poison‐bait groups and uncertainty in the non‐target and substitution assays limit the strength of inference. Feeding preference and consumption under the tested conditions do not establish field control efficacy, equivalence to wheat bait, toxicological safety, or ecosystem benefits. Future work should verify the trial records, assess acce",
+      "textSha256": "02cc30ace0ac9ac033662abaccca625162f0dbc737ca9d242ba7ccdef374fa0d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:0a89f51b25a747cf8d4e9363a2f66f749d3fe4778defb1d34d383db3f7c8b96e",
+      "text": ". However, the acceptance in laboratory settings, suitability for field use and ecological consequences will need to be verified in the future.",
+      "textSha256": "0a89f51b25a747cf8d4e9363a2f66f749d3fe4778defb1d34d383db3f7c8b96e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:0aa67b8ad98737a2c18a9f9cf67f8ae640c1b1099caa03a20241b61e6f902cf7",
+      "text": "In the buffet experiment, various foods were placed in separate containers within a designated area, allowing experimental animals to select and feed on their preferred foods. The buffet experiment was used to verify plant preference, bait combination and formula, bait feeding effect, and targeting of Meriones meridianus .",
+      "textSha256": "0aa67b8ad98737a2c18a9f9cf67f8ae640c1b1099caa03a20241b61e6f902cf7",
+      "section": "Buffet Experiment",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:0cc84d7f12139158b86da7cc84c9b728e3ce06d80932a69cfe100e2a3f72f1fe",
+      "text": "The preliminary screening (16 formulations, n = 20 per formulation), secondary screening (five formulations, n = 20), ratio screening (seven formulations, n = 40), and supplementation experiment (four formulations, n = 6 independent animals per formulation) were analyzed separately using one‐way ANOVA. Preliminary and secondary screenings were evaluated within stage, without testing changes between stages. All pairwise formulation contrasts were estimated using Tukey's HSD, with adjusted p values and simultaneous 95% confidence intervals within each model. Residual normality and variance homogeneity were assessed using the Shapiro–Wilk and median‐centered Brown–Forsythe tests, respectively. Welch's ANOVA and Games–Howell comparisons were performed as sensitivity analyses for unequal variances. Values were analyzed on their original scale.",
+      "textSha256": "0cc84d7f12139158b86da7cc84c9b728e3ce06d80932a69cfe100e2a3f72f1fe",
+      "section": "Data Analysis",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:144d22897be2fd5ce7ea8a55d3635170a003abff9b17ebb83b34e979125497df",
+      "text": "Rodents, as primary consumers and secondary producers of ecosystems, play an important role in maintaining material circulation and energy flow (Singleton et al. 2021). Not all rodents are harmful. In rodent management, there are differences between ecological regulation, monitoring, and early warning, and chemical or physical killing, that is, the difference between prevention and killing (Chambers et al. 1999; Singleton et al. 2024). In rodent control, especially in agricultural areas and towns, the common method is to use bait stations to reduce non‐target animals' exposure to bait (Burke et al. 2021). But it is not suitable for the prevention and control of large areas of grassland. Therefore, to ensure that the developed bait‐carrying rodenticide effectively attracts targeted animals and achieves the desired control effect. After completing screening of bait formulations and determining the target, this study compared the feeding effects of the best‐ratio bait in spring and the poison bait prepared with wheat. The experimental results showed no significant difference in palatability between the bait and the wheat bait, and may serve as the basis for field noninferiority trials",
+      "textSha256": "144d22897be2fd5ce7ea8a55d3635170a003abff9b17ebb83b34e979125497df",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:18e39e66933a10132be7eccd4d69fb2649a9043eccd39028b5f66a9b1ce4040e",
+      "text": "Preliminary experimental results indicate that Allium mongolicum is consumed in significant quantities during the experiment. From a cost‐control perspective, this study further validates the feasibility of using dipropyl disulfide as a substitute for Allium mongolicum.",
+      "textSha256": "18e39e66933a10132be7eccd4d69fb2649a9043eccd39028b5f66a9b1ce4040e",
+      "section": "Validation of Bait Formulation Substitutes",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:1d480bd7e66eba731e10234acfc6fe6668cc5240ce7db55917f6c9a2faeaa666",
+      "text": "The handling of the experimental animals described above complies with the Ethical Guidelines for Laboratory Animals of Inner Mongolia Agricultural University (Approval No.: NND2023081; Approval Date: March 6, 2023).",
+      "textSha256": "1d480bd7e66eba731e10234acfc6fe6668cc5240ce7db55917f6c9a2faeaa666",
+      "section": "Validation of Bait Formulation Substitutes",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:1e8314c2a155cd69c17133d77d1a0e89f6e6f4c1ac883a7dca42b85a33f39d2d",
+      "text": "Experimental Procedure: Six Meriones meridianus were used in a simultaneous‐choice assay. Each animal was offered 5 g of each of the three nominal‐concentration formulations (0.2, 0.4, and 0.6 mg/kg bait) and 5 g of the original spring formulation as the control. Remaining food was weighed after 12 h, and PI was calculated for each animal within the four‐food choice set. Thus, the four bait observations from an individual were not independent experimental replicates.",
+      "textSha256": "1e8314c2a155cd69c17133d77d1a0e89f6e6f4c1ac883a7dca42b85a33f39d2d",
+      "section": "Validation of Bait Formulation Substitutes",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:2352abdc2970a45c36e805c67c0492f8bb96f9deddcaa40176edcd118f2b6d6d",
+      "text": "A comparative analysis of the feeding effects of the poison bait prepared by the Meriones meridianus bait in spring and the traditional wheat bait showed that there was no significant difference in the feeding amount, total feeding amount, and average feeding amount between the two on the 1st, 3rd, 5th, and 7th days (F(1,4) = 0.084, p = 0.787, Figure 6, Table S1). It shows that bait prepared by Meriones meridianus using the bait formula in spring has strong attraction and an edible effect.",
+      "textSha256": "2352abdc2970a45c36e805c67c0492f8bb96f9deddcaa40176edcd118f2b6d6d",
+      "section": "Consumption of Bromadiolone‐Containing Bait",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:29231c158dcf80b603f34deabd1eacd8edd1f9595b3ecbc5914a1e254f41f2e8",
+      "text": "At present, a broad‐spectrum rodenticide baited with wheat is commonly used to prevent and control grassland rodents in China (Yuan et al. 2024). While this method acts quickly, it does not allow precise species targeting because the drugs lack specificity. As a result, control accuracy and efficiency are compromised, and non‐target animals may suffer direct toxicity or indirect effects, threatening regional ecological security and biosafety (Hua and Chai 2022; Jones et al. 2019). Additionally, against the backdrop of China's strong emphasis on food security and persistently high wheat prices, increasing annual use of wheat as bait results in significant resource waste and challenges, including low palatability and escalating control costs (Singleton et al. 2021; Zhang et al. 2022). These issues present major obstacles for future global rodent control strategies (Baker et al. 2020; Zhou et al. 2024). Thus, exploring new control technologies and methods is essential for effective (Magagnoli et al. 2024), targeted management of grassland rodents and for maintaining ecosystem stability (Yuan et al. 2024; X. hui Liu 2019). Improving targeted delivery of control measures by optimizing b",
+      "textSha256": "29231c158dcf80b603f34deabd1eacd8edd1f9595b3ecbc5914a1e254f41f2e8",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:2c5d4670da552f77b94ed525052828ab587d498d7aaec6fe25e01b6ef22123c4",
+      "text": "The study area is a typical desert (104°10′–105°30′ E, 37°24′–38°25′ N) in southern Alxa Left Banner, Alxa League, Inner Mongolia Autonomous Region. Winters are cold and dry; summers are hot. Day‐night temperature differences are large. The region has a temperate, continental desert climate. Annual precipitation is 80–220 mm; annual evaporation is 2900–3300 mm. Sunshine totals 3316 h, the annual average temperature is 7.2°C, and the frost‐free period is 120–180 days. Soil is light brown calcareous. Vegetation is mainly xerophytic, hyperxeric, halophytic, and sandy desert types. A few perennial grasses and legumes grow. The dominant plants are Chenopodiaceae, Compositae, and Zygophyllaceae; Rosaceae and Tamaricaceae are also present (Yuan et al. 2011).",
+      "textSha256": "2c5d4670da552f77b94ed525052828ab587d498d7aaec6fe25e01b6ef22123c4",
+      "section": "Overview of the Study Area",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:2ec1b8796c566d446e7fac4398252b0efa842b5116fbce6151d6b6eae15c3066",
+      "text": "Twenty kinds of plant hay for spring feeding were provided in separate cages, and the amount of each plant hay was 5 g, and sufficient drinking water was provided (Figure 2A). After 12 h of feeding, the remaining amount of each plant was weighed and recorded to calculate the feeding amount, and the selectivity index (PI) of Meriones meridianus for each plant was then determined. The top 10 plants with selectivity index were selected for secondary screening, and the first 10 plants were randomly placed in the buffet experiment again with 5 g, with sufficient drinking water provided (Figure 2B). After 12 h of feeding, the remaining amount and the feeding amount of each plant were weighed and recorded. According to the selectivity index, the top five plants preferred by Meriones meridianus in spring and autumn were selected (selectivity index > 1). The calculation formula of the selectivity index was as follows: PI=Di/Vi Di was the proportion of food taken by the mouse in all food intake, and Vi was the proportion of food delivered in the total food supply. PI > 1 indicates a liking, and PI < 1 indicates a dislike.",
+      "textSha256": "2ec1b8796c566d446e7fac4398252b0efa842b5116fbce6151d6b6eae15c3066",
+      "section": "Screening of Edible Plants",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:2ff15945993b1404a8747486873e2d108e84a03efeaa02302ff5c2f5bf66c495",
+      "text": "OTU clustering of stomach contents from Meriones meridianus was used to determine diet composition across seasons. According to the diet composition of Meriones meridianus in spring and autumn (Chen 2023), potential feeding plants were collected. A total of 20 plant species, including Salsola tragus , Zygophyllum xanthoxylum, and Ammopiptanthus mongolicus , were collected. The plants were collected before the fruiting period and dried to a water content of about 15% for the buffet experiment.",
+      "textSha256": "2ff15945993b1404a8747486873e2d108e84a03efeaa02302ff5c2f5bf66c495",
+      "section": "Collection of Gastric Contents",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:313f9090c80881ba532bd62e3f9305a477e570e86f57483110a814fcbce52ff4",
+      "text": "Both non‐target non‐rodent species showed lower selectivity indices (PI) for the spring bait than for the conventional wheat bait (Figure 7B): Gallus gallus domesticus (F(1,s5) = 608.504, p < 0.001) and Ovis aries (F(1,5) = 1227.349, p < 0.001). This pattern was consistent with that observed in non‐target rodents, indicating lower relative preference for the spring formulation among the tested non‐target animals.",
+      "textSha256": "313f9090c80881ba532bd62e3f9305a477e570e86f57483110a814fcbce52ff4",
+      "section": "Non‐Target Non‐Rodent Animal Feeding Test",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:34c326fac2ebe25e983901bd7b2d6f96300557e4e69b5c10ec057707be171737",
+      "text": "Experimental Preparation: Dipus sagitta , Orientallactaga sibirica, Rhombomys opimus , and Gallus gallus domesticus (3 females, 3 males) were housed individually in cages, while Ovis aries were kept in pens. Six animals of each non‐target species were used (3 females, 3 males). As before, a 5 days acclimatization feeding period was conducted, followed by a 12 h fasting period prior to the start of the formal experiment. These five species were selected because they are the dominant small mammals found in the study area, where they coexist, and they are also the main domesticated herbivores in the region; consequently, they are most likely to come into contact with the scattered bait. Gallus gallus domesticus were chosen as a surrogate species for birds, as most grassland birds are protected species and are not suitable for capture; Ovis aries were included in the experiment as the main livestock reared in the study area.",
+      "textSha256": "34c326fac2ebe25e983901bd7b2d6f96300557e4e69b5c10ec057707be171737",
+      "section": "Verification of Bait Ingestion by Non‐Target Animals",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:3598c77e6a8de10045b4080f2a1cc1626799eb9ea7adf0411f32126fb5186b3a",
+      "text": "cal features of different rodent species (Zhou et al. 2024). Long‐term use may induce drug resistance, creating a cycle of declining effectiveness. Therefore, the development of precise prevention and control technologies is urgently needed to address the current dilemma in desert rodent management (X. Liu 2023).",
+      "textSha256": "3598c77e6a8de10045b4080f2a1cc1626799eb9ea7adf0411f32126fb5186b3a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:3627566b80c56a3f8e98b98bdc97e5316be8eb413a2f348d6daa959fa5fb73fa",
+      "text": "Targeting is a key indicator of the success of bait prevention and treatment (Hohenberger et al. 2022; Liu et al. 2025; Pott et al. 2015). The prevention bait has high attraction to targeted animals and minimizes impact on non‐target animals, especially those that coexist with targeted animals (Ruder et al. 2011). In view of this, this study further verified the feeding effects of non‐target rodent species on the selected baits. The results showed that the best bait ratio of Meriones meridianus in spring showed significant targeting. The feeding of other rodent non‐target animals (Orientallactaga sibirica, Dipus sagitta, and Rhombomys opimus ) and non‐rodent non‐target animals ( Ovis aries and Gallus gallus domesticus) coexisting in the same area was extremely limited. This means that the targeted bait in this study has high mouse species specificity and the tested non‐target species consumed less of the optimized bait than of wheat bait. Despite lower primary intake by tested non‐targets, bromadiolone is a second‐generation anticoagulant with known secondary‐poisoning risk to predators/scavengers (Huang et al. 2016; Justice‐Allen and Loyd 2017), and that the present study did not ",
+      "textSha256": "3627566b80c56a3f8e98b98bdc97e5316be8eb413a2f348d6daa959fa5fb73fa",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:572021b790d77bab318a77e274617bb3533a2c5ebd2d0167e9ab388bf031ff61",
+      "text": " equally effective for the Meriones meridianus (Liu et al. 2025). stomach‐content/DNA work documents the seasonal diet of Meriones meridianus in Alxa (Chen 2023), but no study has converted this diet information into a formulated, target‐selective bait. Existing grassland baits are wheat‐based and broad‐spectrum, with documented non‐target exposure. because Meriones meridianus is a selective seasonal feeder, a bait built from its preferred spring plants should simultaneously raise target acceptance and lower incidental intake by species with different diets.",
+      "textSha256": "572021b790d77bab318a77e274617bb3533a2c5ebd2d0167e9ab388bf031ff61",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:57b5824bb068796a4c4feefaf2205d19a6c4eda13361a844582d789d5b23b4c1",
+      "text": "Using the preferred plants of Meriones meridianus in spring, 16 bait combinations were made, including 5 plant combinations, 1 bait, 4 plant combinations, 5 baits, and 3 plant combinations, 10 baits (Table 1). In the preliminary screening, G3, G4, G11, G12 and G13 differed significantly from the other combinations (F(15,304) = 3.877, p < 0.001); in the secondary screening, G3 differed significantly from the other combinations (F(4,95) = 6.291, p < 0.001, Figure 4). After two screenings of baits by the Meriones meridianus buffet experiment, the best combination of Meriones meridianus baits in spring was determined to be G3. Then, the best combination in spring was formulated into 7 bait formulations: G3−1… 3–7 (Table 2). The results of the Meriones meridianus buffet experiment showed that the best combination in spring was the G3−5: 60% Allium mongolicum + 30% Chenopodium ficifolium + 10% Astragalus scaberrimus (F(6,273) = 22.651, p < 0.001, Figure 5).",
+      "textSha256": "57b5824bb068796a4c4feefaf2205d19a6c4eda13361a844582d789d5b23b4c1",
+      "section": "Bait Formula Screening",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:59b0335ee1cfddec3769eb837ac701151de576ee78e213d382184a35d96dac53",
+      "text": "Experimental Procedure: The initial non‐target animal studies utilized a multiple‐choice feeding test. Dipus sagitta , Orientallactaga sibirica, and Rhombomys opimus were provided with wheat and spring bait (5 g of each food). Rodent observations lasted 12 h and were repeated on two consecutive days. Gallus gallus domesticus were offered wheat and spring bait (30 g each) for approximately 15 min on two consecutive days. Ovis aries were offered wheat, spring bait (100 g each) for approximately 15 min on two consecutive days (Degen et al. 2010). Food positions were randomized. Only comparisons involving the spring Meriones meridianus formulation and wheat are presented here, while the PI calculation retains the full original choice set.",
+      "textSha256": "59b0335ee1cfddec3769eb837ac701151de576ee78e213d382184a35d96dac53",
+      "section": "Verification of Bait Ingestion by Non‐Target Animals",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:5b86c0b8b1a0f8d0fd02ad6f7bec435ca441b6b13a37d2ebdf44a01c9c28348e",
+      "text": "Five plants (selectivity index > 1) preferred by Meriones meridianus in spring were screened out by a buffet experiment.",
+      "textSha256": "5b86c0b8b1a0f8d0fd02ad6f7bec435ca441b6b13a37d2ebdf44a01c9c28348e",
+      "section": "Screening of Edible Plants",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:616748f0851a4754cd5d2e9897320fad8f570bf424dbbc9b19e37a55cf84b724",
+      "text": "Under spring conditions, there were no significant differences in the selection indices of the Meriones meridianus between bait bases treated with different concentrations of dipropyl disulfide and the blank control (F(3,20) = 0.933, p = 0.443, Figure 8); under the conditions of this experiment, dipropyl disulfide did not appear to have a significant effect on the Meriones meridianus selection preferences. Whether it can replace Allium mongolicum as an odor component in the bait matrix requires further verification of its field‐trapping efficacy and equivalence.",
+      "textSha256": "616748f0851a4754cd5d2e9897320fad8f570bf424dbbc9b19e37a55cf84b724",
+      "section": "Validation of Alternatives to Bait Formulations",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:61b722402d80f199c6c8a5ee53e55ab35747d9f1f7c1c8515d682028e04a0b26",
+      "text": "In this study, the Meriones meridianus showed seasonal changes in feeding habits. There were some overlaps and obvious differences in different seasons. Generally speaking, with the change of seasons, environmental conditions and food resources change accordingly. To breed smoothly and survive the winter, rodents will make adaptive adjustments to their feeding strategies (Chen 2023; Rudolf 2019; Rusch et al. 2014). In the spring, rodent activity gradually becomes more frequent and enters the peak reproductive period. At this stage, rodent control can effectively curb the growth trend of the rodent population, which is a critical period for grassland rodent control (Su et al. 2013; Bolduc et al. 2025; Eoche‐Bosy et al. 2016; Imakando et al. 2023; Wang et al. 2021). Meriones meridianus , the dominant rodent in the desert areas of China, serves as the basis for selecting precise control bait based on its seasonal variation in feeding habits. This kind of bait not only meets the natural food requirements of Meriones meridianus in spring, but reduces prevention and control costs, prevents ineffective delivery, and enhances the targeting and accuracy of prevention and control work (Takác",
+      "textSha256": "61b722402d80f199c6c8a5ee53e55ab35747d9f1f7c1c8515d682028e04a0b26",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:65733e1eed7b139c5f5c6de70b7ee9218ff952c9204a36ff0429fe859b5f5433",
+      "text": "ptance under field conditions and alternative food availability, and evaluate direct and secondary exposure to bromadiolone in relevant non‐target wildlife.",
+      "textSha256": "65733e1eed7b139c5f5c6de70b7ee9218ff952c9204a36ff0429fe859b5f5433",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:7fb7b5ab088dc142398f97f25db4e289c7bed595ffc52e57cadd92aa63b7e695",
+      "text": "Rodent non‐target animals: 6 Dipus sagitta (3♀, 3♂), 6 Rhombomys opimus (3♀, 3♂), 6 Orientallactaga sibirica (3♀, 3♂).",
+      "textSha256": "7fb7b5ab088dc142398f97f25db4e289c7bed595ffc52e57cadd92aa63b7e695",
+      "section": "Test Non‐Target Animals",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:81f37b1ad43d936dfba6ed8faf2295202112e15020470b7b6d3fb8d616eeaa24",
+      "text": "Rodents are key consumers in desert ecosystems. When overly abundant, their gnawing and digging alter vegetation, soil, and ecosystem functions. Consequences include reduced vegetation, wind erosion, desertification, and lower grassland productivity (Brown and Heske 1990; Schmolz 2010). Rodents also endanger health (Friant et al. 2025), livestock, and other species by spreading zoonotic diseases such as plague and hantavirus (Andreassen et al. 2021; Hansen et al. 2016). Human disturbance, overgrazing, and poor land reclamation have worsened grassland degradation and desertification, triggering widespread rodent outbreaks. Thus, rodent control is essential for ecological protection and disease prevention (Hilal et al. 2024; Wu et al. 2023). However, not all rodents are harmful; at natural population densities, rodents also play a role in soil disturbance and in supporting the food web.",
+      "textSha256": "81f37b1ad43d936dfba6ed8faf2295202112e15020470b7b6d3fb8d616eeaa24",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:83f23364d7d818f31600788ef8d7fcbc4be6c07213db33c5a9de89b1800338e4",
+      "text": "Experimental Procedure: Bait containing 0.05% bromadiolone and wheat treated with 0.05% bromadiolone were provided to two groups of Meriones meridianus , with 20 g of each bait placed in a bait box. Starting at 7:00 PM each day after the experiment was initiated, the consumption of spring and wheat bait was recorded, and the positions of the bait boxes were swapped. The feeding efficacy was evaluated by calculating the difference in consumption between the two baits. The time of death for individual animals was not recorded, nor was any survival analysis conducted.",
+      "textSha256": "83f23364d7d818f31600788ef8d7fcbc4be6c07213db33c5a9de89b1800338e4",
+      "section": "Verification of Bait Consumption by Target Animals",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:8684b523e410480453bc2eacda63b7fb9eeb0b0847a9c419f971ff939ee807eb",
+      "text": "For non‐target feeding, the two bait measurements were paired within each animal. Spring bait and wheat bait were compared separately within each of the five species using one‐factor repeated‐measures ANOVA, with bait as the within‐animal factor and animal defining the repeated‐measures structure (six animals per species). With two bait levels, the F‐test is equivalent to the squared paired t‐test and requires no sphericity correction or additional multi‐group post hoc test. Mean paired differences were defined as wheat bait minus spring bait, with pointwise 95% paired t confidence intervals. The five species‐specific p values were adjusted using Holm's method. Normality of paired differences was assessed using the Shapiro–Wilk test. Exact two‐sided paired sign tests, also Holm‐adjusted across the five species, provided a distribution‐free directional sensitivity analysis. These tests assess the signs rather than the magnitudes of paired differences and have limited resolution with six pairs.",
+      "textSha256": "8684b523e410480453bc2eacda63b7fb9eeb0b0847a9c419f971ff939ee807eb",
+      "section": "Data Analysis",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:9893c0565e865299158de64dafffe698be03ad4bf31cc4b49153c4b6cd44f838",
+      "text": "The experimental species was selected as the dominant species in the desert area: 20 Meriones meridianus (10♀, 10♂).",
+      "textSha256": "9893c0565e865299158de64dafffe698be03ad4bf31cc4b49153c4b6cd44f838",
+      "section": "Experimental Targeted Animals",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:9dd514f3a7ff277f7fc833cefe5307502871fd364127d4e2153eab2cd3a2ef53",
+      "text": "Chemical control is the primary method for large‐scale, rapid rodent emergency disposal in desert areas due to its quick action and ease of operation (Krijger et al. 2017; Zaitzove‐Raz et al. 2020). However, its effectiveness is significantly constrained by drug properties, the complexity of the desert ecosystem, and rodent population characteristics, leading to ecological risks (Singleton et al. 2007). Specifically, first, the drugs lack precision in targeting. Existing broad‐spectrum rodenticides can cause high toxicity to non‐target organisms, including rodents' natural enemies and livestock, and may result in secondary poisoning through direct ingestion or the food chain (Huang et al. 2016; Justice‐Allen and Loyd 2017; Ruder et al. 2011). Second, imprecise pesticide application—exacerbated by the vast and complex desert terrain, traditional flooding, and random distribution—leads to low pesticide utilization, uneven control effects, and excessive soil and water residues, contravening ecological sustainability (Zhou et al. 2022). Third, rodent population adaptability is poor: a single agent cannot deliver precise trapping and killing tailored to the feeding habits and physiologi",
+      "textSha256": "9dd514f3a7ff277f7fc833cefe5307502871fd364127d4e2153eab2cd3a2ef53",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:a0b625babced6dc5f6ca5191056967f606c63b7a66944bb739ebe4d6a579c508",
+      "text": "The five plant species ultimately selected with a selectivity index > 1 were used to prepare 16 bait combinations in equal proportions (Combinations 1–16), including 10 combinations of three plant species, 5 combinations of four plant species, and 1 combination of five plant species. After screening for the optimal combination (Combination X) via a buffet test, seven bait formulations (Combinations X−1…7) were prepared using high, medium, and low concentration ratios. A buffet test was then conducted again to further identify the bait with the optimal ratio.",
+      "textSha256": "a0b625babced6dc5f6ca5191056967f606c63b7a66944bb739ebe4d6a579c508",
+      "section": "Screening of Bait Formulations",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:a152e4755edd224ba52f79d678bf6e615078ec72c824de29760794c7eafa717e",
+      "text": "Cage dimensions: 60 × 40 × 40 cm; all foods were presented simultaneously in identical labeled containers (5 g); positions were randomized and swapped at each weighing to avoid side bias; spillage and waste were collected in a tray beneath each container and weighed back; dry‐matter basis was controlled by re‐drying a parallel subsample to constant mass so that consumption is expressed on an equivalent 15% moisture basis. In order to cover the main nocturnal foraging periods of the Meriones meridianus and to standardize the observation times for different food items (Wei et al. 2025).",
+      "textSha256": "a152e4755edd224ba52f79d678bf6e615078ec72c824de29760794c7eafa717e",
+      "section": "Buffet Experiment",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:a6b29b25bb6ef1ede308172c5f15fe1001d8089f57032a4b93b9ab2ce806ffd1",
+      "text": "This experiment was funded by the Inner Mongolia Autonomous Region Department of Education First‐Class Discipline Scientific Research Special Project (YLXKZX‐NND‐031; YLXKZX‐NND‐005), Inner Mongolia Nature Foundation (2023MS03025), Major Science and Technology Project of Inner Mongolia Autonomous Region (2021ZD0006).",
+      "textSha256": "a6b29b25bb6ef1ede308172c5f15fe1001d8089f57032a4b93b9ab2ce806ffd1",
+      "section": "Funding",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:ba90df021ed614f3166c17b4fc845047fc8a397f4837347a36b978d4cf79e49c",
+      "text": "All statistical analyses were performed in R 4.4.3. Individual animals were the experimental units. Individual selectivity index (PI = Di/Vi) values were analyzed for bait screening, non‐target feeding and dipropyl disulfide supplementation; food intake was expressed in grams. Measured zeros and extreme observations were retained.",
+      "textSha256": "ba90df021ed614f3166c17b4fc845047fc8a397f4837347a36b978d4cf79e49c",
+      "section": "Data Analysis",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:bbd72ed3d84f88465f30c7c1fee4d370fdc8163e5ad4ecf43a7fbfd005218721",
+      "text": "Animals were wild‐caught adults in [06/2023] from the study area, sexed by external inspection, and held individually under a 14 L:10D cycle at [20°C ± 2°C] with water ad libitum. Animals were not reused across independent screening stages (a fresh subset was used for formulation, wheat‐comparison, non‐target, and dipropyl disulfide experiments), although within the repeated‐day consumption trial the same individuals were measured on successive days.",
+      "textSha256": "bbd72ed3d84f88465f30c7c1fee4d370fdc8163e5ad4ecf43a7fbfd005218721",
+      "section": "Experimental Animals",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:bc774d5eedf6b387de60b3c0e2559f3d9406b4811029cf7603e5fe3b789e876a",
+      "text": "ait composition offers a feasible path for more precise rodent management (Guo et al. 2025; Liu et al. 2025; Smith and Meyer 2015). As bait serves both as a pesticide carrier and attractant for target species, its effectiveness largely determines control outcomes: it must be highly palatable for target animals while minimizing impact on non‐target species (Guo et al. 2025; Liu et al. 2025; Smith and Meyer 2015). Therefore, developing specialized baits tailored to the feeding characteristics of targeted rodents can improve targeting and palatability and may reduce control costs (Zhou 2023) (Figure 1).",
+      "textSha256": "bc774d5eedf6b387de60b3c0e2559f3d9406b4811029cf7603e5fe3b789e876a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:c9b6e91a68f7d1fcfd7525602358c0c006b9f5cb309111a2e8f40f1415e8c58a",
+      "text": "Na Zhu: data curation (equal), formal analysis (lead), visualization (equal), writing – original draft (equal). Zhiyuan Wang: data curation (equal), formal analysis (equal). Heping Fu: project administration (equal), resources (equal), writing – review and editing (equal). Shuai Yuan: conceptualization (lead), project administration (equal), resources (equal), writing – review and editing (equal).",
+      "textSha256": "c9b6e91a68f7d1fcfd7525602358c0c006b9f5cb309111a2e8f40f1415e8c58a",
+      "section": "Author Contributions",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:cb396611d91a74507ab52c081f9399f5a0c6fbc78386674c14ae582af6f3a4c0",
+      "text": "Experimental Preparation: Allium mongolicum in the spring bait was replaced with 0.2 mg/kg, 0.4 mg/kg, and 0.6 mg/kg of dipropyl disulfide (Zhang et al. 2022). A total of three spring baits with different concentrations of dipropyl disulfide were prepared as treatment baits, while a spring bait without dipropyl disulfide served as the control bait. 6 Meriones meridianus were randomly selected per group, regardless of sex, and housed individually. They underwent a 5‐day acclimatization feeding period, followed by a 12 h fasting period prior to the start of the formal experiment to prepare them for the ad libitum feeding trial.",
+      "textSha256": "cb396611d91a74507ab52c081f9399f5a0c6fbc78386674c14ae582af6f3a4c0",
+      "section": "Validation of Bait Formulation Substitutes",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:cda2eea5aa0c8f0bfee939b8bc9046627c6059f580bd217be02fe01be0e1ba40",
+      "text": "The plant diet of the Meriones meridianus exhibits seasonal variations. Through buffet experiments, five plant species with a selection index > 1 were identified as the preferred spring foods of the Meriones meridianus : Bassia dasyphylla, Cleistogenes songorica, Chenopodium ficifolium , Astragalus scaberrimus, and Allium mongolicum (Figure 3).",
+      "textSha256": "cda2eea5aa0c8f0bfee939b8bc9046627c6059f580bd217be02fe01be0e1ba40",
+      "section": "Screening of Preferred Plants",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:ced93db913735bb64281d2791b75427b3913ad3509b91ada426f003030d74a13",
+      "text": "Nonrodent non‐target animals: 6 Gallus gallus domesticus (3♀, 3♂) and 6 Ovis aries (3♀, 3♂).",
+      "textSha256": "ced93db913735bb64281d2791b75427b3913ad3509b91ada426f003030d74a13",
+      "section": "Test Non‐Target Animals",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:cf3cc53138b8c53f91edf25679897bdf7efec568fc40ad441c1832427adb4719",
+      "text": "Meriones meridianus is one of the dominant small‐mammal species reported from the Alxa Desert, When Meriones meridianus populations exceed ecological thresholds, they greatly intensify grassland desertification (Wang et al. 2022) and are a recognized plague‐host species in the region (Wu et al. 2022). Their activity increases in spring, making this period ideal for population control (Yuan et al. 2024). Seasonal variation in food availability and animal requirements provides a rationale for testing a spring‐oriented formulation. Developing targeted baits tailored for Meriones meridianus can improve rodent control accuracy, better protect non‐target species, optimize control efficacy, and minimize ecological impacts (Hua and Chai 2022). A spring‐formulated bait therefore matches a narrow, high‐demand feeding window and should outperform an all‐season formulation in that window. That targeted management is justified only when its density exceeds the ecological/economic threshold, and that the aim is density reduction, not eradication. The diet‐based bait selection for the Brandt's vole provides a relevant precedent; however, these findings do not prove that the same approach would be",
+      "textSha256": "cf3cc53138b8c53f91edf25679897bdf7efec568fc40ad441c1832427adb4719",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:d4419d3aed709b14c35578e9cfdc5d7bd2788fb18315a0f0284039600d947686",
+      "text": "s et al. 2017). To screen for the most attractive and effective bait formula for prevention and control, this study used a buffet experimental design with 20 plants and 16 bait formulas, successfully identifying a seasonal, botanical bait for controlling Meriones meridianus in the desert. A. mongolicum contains processing‐sensitive volatiles (Zhang et al. 2022), but this does not identify the cue responsible for Meriones meridianus preference. Nutrient composition, taste, texture, and prior experience may also influence consumption. We did not isolate olfactory attraction from ingestion or measure volatile release, receptor responses, or storage stability. The mechanism should therefore be presented as a hypothesis requiring dedicated chemical and behavioral tests, rather than as an established explanation of the substitution result.",
+      "textSha256": "d4419d3aed709b14c35578e9cfdc5d7bd2788fb18315a0f0284039600d947686",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:d6d54bb59e0978f000fcd064bae0a7bfc4e01f68630b7f443b111b207c7e6a5f",
+      "text": "Descriptive statistics included n, mean, SD, SE and pointwise 95% t confidence intervals. Figures show means ± SE unless otherwise specified. Independent‐group ANOVA effect sizes were expressed as η 2 and ω 2; intervals for the population variance‐explained proportion were obtained by inversion of the noncentral F distribution under the fixed‐factor model. Partial η 2 was reported for repeated‐measures effects. Contrast intervals were distinguished from group‐mean intervals and were not interpreted as simultaneous across species or days unless adjusted accordingly. Tests used a two‐sided α = 0.05, and nonsignificant results were not interpreted as evidence of equivalence. Figures were generated using ggplot2 and patchwork.",
+      "textSha256": "d6d54bb59e0978f000fcd064bae0a7bfc4e01f68630b7f443b111b207c7e6a5f",
+      "section": "Data Analysis",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "text": "The authors declare no conflicts of interest.",
+      "textSha256": "d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "section": "Conflicts of Interest",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:e0aae239f8a40b6ddd4aa748eaa7cce768301b5c1934c8d68fc815f1343efd7a",
+      "text": "The spring bait elicited lower selectivity indices (PI) than conventional wheat bait in all three non‐target rodent species (Figure 7A): Orientallactaga sibirica (F(1,5) = 128.870, p < 0.001), Dipus sagitta (F(1,5) = 90.922, p < 0.001), and Rhombomys opimus (F(1,5) = 20.746, p = 0.006). These findings indicate a lower relative preference for the spring formulation among the tested non‐target rodents, suggesting its potential to reduce non‐target bait acceptance.",
+      "textSha256": "e0aae239f8a40b6ddd4aa748eaa7cce768301b5c1934c8d68fc815f1343efd7a",
+      "section": "Rodent Non‐Target Animal Feeding Test",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:f1d8d6bb68281041292d3397672ea1a7e07dfe2ef5d6fa7c5b9f84f90dc2084b",
+      "text": "Based on this gap, we tested three predictions: (1) In spring, Meriones meridianus shows a marked preference for a few species of native plants; (2) The consumption rate of the plant‐based spring bait, once formulated, by the Meriones meridianus was comparable to that of traditional wheat bait; (3) As this bait aligns with the Meriones meridianus natural spring feeding habits, co‐occurring non‐target rodents and livestock are less likely to consume it than wheat bait, thereby reducing the risk of non‐target exposure. As a supplementary cost‐reduction test, we further examined whether dipropyl disulfide, the characteristic sulfur volatile of A. mongolicum , can substitute for the dried plant in attracting Meriones meridianus .",
+      "textSha256": "f1d8d6bb68281041292d3397672ea1a7e07dfe2ef5d6fa7c5b9f84f90dc2084b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:f6ec836230fc87ec48cf068133ae4979b6dc1750ace1c6958006b7195c836f37",
+      "text": "Experimental Preparation: Six healthy adult Meriones meridianus were randomly selected and housed individually. Three were used to verify the bait consumption efficacy in spring, and three were used to verify the bait consumption efficacy with wheat. Two batches of 0.05% bromadiolone stock solution were prepared, evenly sprayed onto the bait with the optimal formulation and the wheat, and air‐dried until the moisture content reached 15%. Before the experiment, the Meriones meridianus underwent a 5 days acclimatization feeding period to eliminate stress. A 12 h fasting period began at 19:00 on the day of the experiment, and the trial officially commenced at 19:00 the following day.",
+      "textSha256": "f6ec836230fc87ec48cf068133ae4979b6dc1750ace1c6958006b7195c836f37",
+      "section": "Verification of Bait Consumption by Target Animals",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/ece3.74883:ffaf7ab9530ad14c22c35ce296e11d19882f4463111ad9ffa59e9b62a464df48",
+      "text": "Daily and cumulative food intake over 8 days was analyzed separately using repeated‐measures ANOVA, with treatment (toxic spring bait or toxic wheat bait) as a between‐animal factor and day as a within‐animal factor. Animal and animal‐by‐day error strata were used, and Greenhouse–Geisser corrections were applied to day and treatment‐by‐day effects. Day‐specific treatment comparisons were Holm‐adjusted across 8 days separately for each outcome. Total eight‐day intake was compared using one‐way ANOVA. Per‐animal mean daily intake was total intake divided by eight and was not treated as an independent additional endpoint. These analyses were exploratory because each treatment contained only three animals.",
+      "textSha256": "ffaf7ab9530ad14c22c35ce296e11d19882f4463111ad9ffa59e9b62a464df48",
+      "section": "Data Analysis",
+      "source": {
+        "pmcid": "PMC13851261",
+        "doi": "10.1002/ece3.74883",
+        "url": "https://doi.org/10.1002/ece3.74883",
+        "title": "Screening of Plant‐Derived Targeted Control Baits for Meriones meridianus in the Desert Area",
+        "authors": [
+          "Na Zhu",
+          "Zhiyuan Wang",
+          "Heping Fu",
+          "Shuai Yuan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851261/fullTextXML",
+        "retrievalSha256": "d3c25cb08fff49cef6038cc5a847739be49ff49e0a4d2c6944b1d4cedcf3ae12"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

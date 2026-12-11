@@ -1,0 +1,2141 @@
+{
+  "source": {
+    "pmcid": "PMC13849948",
+    "doi": "10.1186/s13071-026-07657-x",
+    "url": "https://doi.org/10.1186/s13071-026-07657-x",
+    "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+    "authors": [
+      "Erhan Yalcindag",
+      "Benedict E. Karani",
+      "Deepali Vasoya",
+      "Bram A. D. van Bunnik",
+      "Emily June Freeman",
+      "Stephen Ngulu",
+      "Richard van Aardt",
+      "Philip Toye",
+      "Neil Sargison",
+      "Liam J. Morrison",
+      "Barend Mark de C. Bronsvoort"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+    "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+  },
+  "fragments": [
+    {
+      "id": "10.1186/s13071-026-07657-x:0279f52933e9a47cc493e5170ec025787f9417a2bdd82821bc9db57aac4679cd",
+      "text": "Traditional PCR-based methods are highly sensitive and specific but often rely on single GIN species/genus amplification. Reslova et al. [91] highlighted that PCR-based methods exhibit high sensitivity and specificity for detecting parasite DNA; however, their application for in vivo diagnosis of GIN infections directly from faecal samples has, to date, been limited to only three studies [13, 92, 93]. Most molecular diagnostics still target DNA from eggs [13, 38, 94–97] or cultivated larvae [13, 97–99]. Although faecal DNA extraction was once considered unsuitable due to inhibitory substances [13], recent advances in extraction and inhibitor-removal technologies now enable reliable molecular analysis.",
+      "textSha256": "0279f52933e9a47cc493e5170ec025787f9417a2bdd82821bc9db57aac4679cd",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:058db7adbef07857f75f10b3cf9b015864a8130e916795e1ecd2c920c503048f",
+      "text": "In Kenya, GIN epidemiology is primarily based on faecal egg count (FEC) data.[2, 3, 32–37]. However, genomic approaches offer an information-rich platform for parasite research, the potential for unbiased diagnostics and surveillance, as well as providing more useful information than FECs. Although conventional and real-time PCR assays are increasingly used to detect livestock parasites, these methods primarily indicate the presence or absence of different known parasite species in a sample [38], and have rarely been applied to studies at the wildlife–livestock interface. Conventional PCR assays have shown discrimination in some cases as the technique identifies to genus level or, more commonly, the identification of a single nematode species [39, 40]. These widely used diagnostic methods are labour intensive, are prone to errors, and are low throughput [41]. Recently, Avramenko et al. [41] developed the less biased nemabiome tool, based on deep-amplicon sequencing of the internal transcribed spacer-2 (ITS-2) rDNA, and they validated its ability to quantitatively assess the species composition of cattle GIN (Clade V) communities.",
+      "textSha256": "058db7adbef07857f75f10b3cf9b015864a8130e916795e1ecd2c920c503048f",
+      "section": "Background",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:05dbf710b82fd7eff56aa80ae99fc94847cb9a14d696d7385ef061d3cbdb9d25",
+      "text": "GIN species composition at the L3 life-stage varied across sampling periods between calves and dams. At the initial calves were characterised by co-infections dominated by C. curticei (46.8%), H. contortus (34.3%) and C. punctata (13.4%), whereas dams were predominating by T. axei (35.7%), C. pectinata (35.5%) and C. punctata (28.6%). Later in Jan-20, calves remained predominantly co-infected with C. pectinata (40.2%) followed by H. placei (34.05%) and T. axei (13.14%). In dams, T. axei (53.04%) remained dominant, followed by H. placei (26.96%) and C. punctata (10.87%). In May-20, only dam samples were present, and these were exclusively composed of T. axei (100%). At the final sampling (Jul-20), both calves and dams were dominated by H. contortus (100%) (Table S8).",
+      "textSha256": "05dbf710b82fd7eff56aa80ae99fc94847cb9a14d696d7385ef061d3cbdb9d25",
+      "section": "Nemabiome of cultured faecal L3(all timepoints)",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:07e8f17efaa779e34d8d4494a6572f2d26c1a94e4f2aafec22b59ec3ac70f1be",
+      "text": "Briefly, coprocultures were set up as described in Roberts and O’Sullivan [44] but with the substitution of vermiculite, and incubated at room temperature (~ 21 °C) for 2 days for L1, and 21 days for L3. The coproculture technique used to produce L1 and L3 was processed as described in Burgess et al. [45] and Avramenko et al. [41]. The larvae from individual samples were collected by Baermannisation and fixed in 70% ethanol, and stored at −80 °C.",
+      "textSha256": "07e8f17efaa779e34d8d4494a6572f2d26c1a94e4f2aafec22b59ec3ac70f1be",
+      "section": "Faecal culturing and nematode larvae harvesting",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:131a5e05cf9afc3a9bf1d3a2ddb68246d4cf8db27d6e67e1244e3bbdfdd53258",
+      "text": "No significant difference was found in overall infection proportion between calves and dams (calves 90%, dams 54.1%; χ2= 2.55, 1 df; p = 0.11, Table 2). However, at the species level, calves showed a significantly higher frequency of infection with C. pectinata. Significant differences were also observed for both Haemonchus spp. and T. circumcincta between host groups.",
+      "textSha256": "131a5e05cf9afc3a9bf1d3a2ddb68246d4cf8db27d6e67e1244e3bbdfdd53258",
+      "section": "Nemabiome of faeces",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:1a194b1c2f07fbce47f7c8691987b35931637722249693bb40b8742d6c78efbc",
+      "text": "A total of 15 native Boran dams that had given birth and their respective 14 calves were selected based on similar calving dates. The selected animals were ear-tagged, and followed over the subsequent 10 months from November 2019 to July 2020, which included periods of COVID-19 restrictions that impacted upon sampling dates. Four sample collections of dams and their calves were conducted as follows: November 2019 (calves 2 months, dry seasons), January 2020 (4 months, wet season), May 2020 (8 months, two weeks before anthelmintic treatment, dry season) and July 2020 (10 months, wet season). The final sampling coinciding with weaning and was conducted 20 days after anthelmintic treatment. Ivermectin was administrated only to the calves at a dose of 0.2 mg/kg body weight, in accordance with the standard veterinary protocol used in Ol Pejeta Conservancy, Kenya (Personal communication with Richard Van Aardt). Under this protocol, calves (but not the dams) received anthelmintic treatment around the time of weaning, whereas the dams were not scheduled for treatment at any point during the study period.",
+      "textSha256": "1a194b1c2f07fbce47f7c8691987b35931637722249693bb40b8742d6c78efbc",
+      "section": "Study design, faecal collection and FEC",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:1cae878bf1d507ff77bad52f9c3d586a0aa6608341bf3b28d00e17800f16b8ee",
+      "text": "We did not find any significant difference in the overall proportion of infection between calves and dams (calves 90%, dams 54.1%; χ2= 2.55, 1 df; p = 0.11). However, for species infections, the results revealed that calves had significantly higher frequencies than dams of infection with C. curticei (calves 60%, dams 0%; χ2=13.6, 1 df; p < 0.05) and H. placei (calves 80%, dams 12.5%; χ2=11.7, 1 df; p < 0.05) (Table 3). For both calves and dams, a significant correlation between C. punctata and C. pectinata was observed (Figure S4c, d). Furthermore, in calves, L1 results revealed a significant correlation between H. placei and T. axei (Figure S4c, d).",
+      "textSha256": "1cae878bf1d507ff77bad52f9c3d586a0aa6608341bf3b28d00e17800f16b8ee",
+      "section": "Nemabiome of faecal cultured L1(only May-20 and Jul-20 visits)",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:20d46f1793bdd527b0da3493938a9a49ec9c74bdc6e9c21cf6ac333819c91f5d",
+      "text": "ASV richness was higher in calves, with 83 out of 110 ASVs representing all 8 GIN species, compared to 53 ASVs in dams, which included only 6 species with the absence of C. curticei and T. colubriformis (Fig. 2). Of the total ASVs, 57 ASVs were only observed in calves, 27 ASVs were exclusive to dams, and 26 ASVs were shared between the two groups (Table S2).",
+      "textSha256": "20d46f1793bdd527b0da3493938a9a49ec9c74bdc6e9c21cf6ac333819c91f5d",
+      "section": "Phylogenetic analyses",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:2831c67065de6feb1a2ae5d1ffe067283e5c099967ba6cba93e3c8f09f6dc78d",
+      "text": " dynamics, and the influence of environmental and ecological factors. This highlights the complexity of parasite transmission in wildlife–livestock systems, their interactions, and the broader impact on animal health.",
+      "textSha256": "2831c67065de6feb1a2ae5d1ffe067283e5c099967ba6cba93e3c8f09f6dc78d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:2eaa34f6a4f545c92084eb8ccf9747ce69901a544c283e810edc82524bd11b70",
+      "text": "rly during their first grazing season, are at increased risk of GIN infections due to immature immunity, including studies conducted in Kenya and other sub-Saharan African regions [2, 3, 36, 62, 63].",
+      "textSha256": "2eaa34f6a4f545c92084eb8ccf9747ce69901a544c283e810edc82524bd11b70",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:3592c432867e2027d4cf2e0af6f53cf378ddbea545b719f53273ae29d92bd959",
+      "text": "Haemonchus contortus was the most diverse species with nearly half of the detected ASVs (48 ASVs, 43.6%). In contrast, H. placei was represented by only 6 ASVs (5.4%) across all three life stages, regardless of the animal age. Both H. contortus and H. placie ASVs clustered with previously published sequences and formed a distinct group (bootstrap >80) separated from the other species.",
+      "textSha256": "3592c432867e2027d4cf2e0af6f53cf378ddbea545b719f53273ae29d92bd959",
+      "section": "Phylogenetic analyses",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:35e34fa476d6807aba9c80a191c5d777f2e33ef99a825034fe8577eb47f91e2d",
+      "text": "GIN species composition varied over time and between host groups. In Nov-19, calves were dominated by H. contortus (43.4%) followed by C. pectinata (38.0%) and H. placei (9.6%), whereas dams were predominantly infected with C. pectinata (72.9%), followed by C. punctata (16.5%). In Jan-20, C. pectinata (41.3%) remained more prevalent in calves followed by H. contortus (26.8%) and H. placei (16.5%), while T. axei was being more abundant (58.4%) in dams, followed by C. pectinata (16.8%) and T. circumcincta (12.6%). In May-20, H. placei (59.5%) was the dominant species in calves, followed by C. pectinata (25.5%) and C. punctata (15.1%). In dams T. axei (73.1%) remained dominant followed by H. placei (19.7%), and T. circumcincta (4.6%). At the final sampling (no calves sample was available) dams were again dominated by T.axei (35.0%) followed by C. punctata (31.5%) and T. circumcincta (17.4%) with the presence of other species in low abundance. Detailed species composition for calves and dams, derived from faecal samples across the different sampling periods, including proportional representation is presented in Figure S3a, b and Table S8.",
+      "textSha256": "35e34fa476d6807aba9c80a191c5d777f2e33ef99a825034fe8577eb47f91e2d",
+      "section": "Nemabiome of faeces",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:367cb19a0e9d7a4b0641994ec3fc93a785c88ca470c62a5b85cb7e4500ae3ba4",
+      "text": "Comparisons of faecal eggs, L1, and L3 life stages have also been conducted, and the use of faecal eggs and L1 has been validated in studies on North American sheep nematodes [106]. To our knowledge, the present study is the first to apply direct faecal sample extraction and metabarcoding in cattle livestock. Although L1 larvae were cultured only during the last two sampling visits, both faecal egg and L1 stages showed higher prevalence and captured greater gastrointestinal nematode (GIN) diversity than L3. Our results are consistent with previous findings, confirming that direct faecal sample extraction combined with next-generation sequencing (NGS) detects a broader diversity of strongylid profiles compared to coprocultures (L1 and L3), and further enables analyses of strongylid host specificity in complex communities [104, 105]. Overall, this study demonstrates that faeces–L1 isolates represent a practical alternative to L3 coproculture, providing a more robust and logistically feasible approach for direct analysis of nemabiome communities in tropical livestock systems. In addition, the application of faecal DNA and / or L1 metabarcoding may contribute to a more thorough compreh",
+      "textSha256": "367cb19a0e9d7a4b0641994ec3fc93a785c88ca470c62a5b85cb7e4500ae3ba4",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:39bfc233068a194a1d0556586f8ee77728b5a7c9886e3cf72faa1b6e795b913f",
+      "text": "at calves carry more diverse and dynamic parasite communities, while infections in dams remain lower in burden and more stable over time.",
+      "textSha256": "39bfc233068a194a1d0556586f8ee77728b5a7c9886e3cf72faa1b6e795b913f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:410ce43fb952e612ac9e13d0b1c6d740d15f9aab98b8945bcea4446276021571",
+      "text": "Calves exhibited higher richness during the wet seasons (Nov-19 and May-20), particularly in the faecal stage for both sampling periods and L1 stages in May-20. Richness indices declined in Jan-20 (dry season) in all three life stages, but calves still showed higher values than dams. In July-20 (dry season), after anthelmintic treatment was applied only to calves, dams had higher richness in L1 and L3 stages, while calves maintained higher richness in faecal stage.",
+      "textSha256": "410ce43fb952e612ac9e13d0b1c6d740d15f9aab98b8945bcea4446276021571",
+      "section": "GIN diversity",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:440ea1990a02677217231eb99fcb50fe26b280d69fc08c7e5e34b16c9c937f22",
+      "text": "In May 2020, calves were preliminary infected by H. placei (40.6%) and H. contortus (38.61%) followed by C. punctata (11.96%). In July-20, only 1 calf sample was available in which C. pectinata (58.4%) and C. punctata (41.6%) were detected. In May 2020, dams were dominated by T. axei (58.5%) followed by H. placei (16.3%) and C. punctata (16.2%). At the final sampling dams were characterised by higher relative abundance of C. punctata (46.1%), C. pectinata (33.9%) and T. axei (14.9%) (Table S8).",
+      "textSha256": "440ea1990a02677217231eb99fcb50fe26b280d69fc08c7e5e34b16c9c937f22",
+      "section": "Nemabiome of faecal cultured L1(only May-20 and Jul-20 visits)",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:4c1dda3c70a600ab93a4ab0ebbb464147d5b0f2b6df8be53cb000037f239c893",
+      "text": "ica, and support identifying strategies to achieve sustainable parasite control within a One Health framework.",
+      "textSha256": "4c1dda3c70a600ab93a4ab0ebbb464147d5b0f2b6df8be53cb000037f239c893",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:4d42423ed90dd8c7232c443692eaa41b75ada3bc32eaf92931fd3b2422ca2a59",
+      "text": "Helminth infections (including nematodes) in domestic ruminants are of major economic importance for cattle husbandry across all agro-ecological zones [1, 2]. They are a primary, but often overlooked, factor in the reduction of productivity in low- and middle-income countries (LMICs) [3–7]. Clade V parasites of the phylum Nematoda represent some of the most economically important gastrointestinal nematodes (GIN) of domestic animals [8–10]. These are the most prevalent livestock parasites worldwide and are those that cause the general syndrome of parasitic gastroenteritis (PGE) [11]. Clinical signs of PGE including poor growth, weight loss, anorexia, and in blood-feeding species, anaemia and oedema due blood and/or plasma proteins loss [12, 13]. However, these clinical signs are often non-specific or subtle and indirect making the economic and clinical impacts of GIN infections difficult to estimate [1, 14]. These impacts include poor or slower growth rates, increased susceptibility to other pathogens, and immune modulation [15, 16]. In addition, the increased potential of methane emission intensity associated with poor health and inefficient production are also of concern, which is",
+      "textSha256": "4d42423ed90dd8c7232c443692eaa41b75ada3bc32eaf92931fd3b2422ca2a59",
+      "section": "Background",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:50c64a147d51ba7bafbb5a539736df8e827a759d82d789704c71a1f86c1d2722",
+      "text": "Shannon and Simpson diversity followed similar trends. Calves had higher diversity in both wet (Nov-19 and May-20) and early dry season (Jan-20) especially in faecal and L3 stages. By July-20, dams had greater L3 diversity. Calves showed slightly higher diversity early in the study, whereas dams had higher values later. These patterns indicate host age- and season-dependent structuring of nematode communities, with early high diversity in calves linked to initial exposure, and later increases in dams potentially reflecting cumulative larval intake and host–parasite interactions.",
+      "textSha256": "50c64a147d51ba7bafbb5a539736df8e827a759d82d789704c71a1f86c1d2722",
+      "section": "GIN diversity",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:53618a9a8020e223be88cc01ad0c5e31fe33d255bc1a262dbced58b19600181c",
+      "text": "Prior to July-20, calves exhibited more diverse nematode communities than dams. Following the anthelmintic treatment in July-20 (applied 20 days prior), calves showed a marked reduction in richness and diversity, while dams remained stable, highlighting the direct, selective impact of anthelmintic treatment on the parasite community in calves. However, these observations should be interpreted with caution due to sampling bias and number of samples which may limit the robustness of these findings.",
+      "textSha256": "53618a9a8020e223be88cc01ad0c5e31fe33d255bc1a262dbced58b19600181c",
+      "section": "GIN diversity",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:57e806c67146738ad1438f42bc3f45b9dddf87ae8b12596c4a425a70984106dd",
+      "text": "ension of the genetic variations accountable for anthelmintic resistance as there is increased global spread of nematode parasites and the rise of anthelmintic resistance, there is a pressing need for more comprehensive and rapid nematode diagnostic tools. [103, 107].",
+      "textSha256": "57e806c67146738ad1438f42bc3f45b9dddf87ae8b12596c4a425a70984106dd",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:5dc86abaf01b6290eaa1cd5f4d88205569b3050ff974916c4222b4a230d1f60f",
+      "text": "In total, 192 DNA samples were successfully extracted, comprising 80/82 faecal, 34/34 L1, and 78/82 L3 samples (Table 1; Table S6). Amplicons from all successfully extracted samples were subsequently submitted for sequencing. Faecal and L3 samples were available for every visit, while L1 samples were only available for the May-20 and July-20 visits. A total of 4,606,357 sequencing reads were generated from all PCR amplicons. After bioinformatic workflow processing 1,480,124 reads remained (Table S6). Based on read counts in positive and negative control samples (Table S7), a threshold of 200 reads was used to distinguish true positives from background noise; read counts below this threshold were considered negative. Assay validation included 47 negative controls—from PCR and DNA extraction per plate and life stage. Of these, 45 showed no reads, while the remaining 2 exhibited low read counts, all below the 200-read threshold (Table S7). Samples that had less than 200 reads per nematode species were removed from the dataset, as they were considered negative for GIN infection. Twenty-five out of 29 animals (86.2%) were infected with one or multiple nematode species on at least one of",
+      "textSha256": "5dc86abaf01b6290eaa1cd5f4d88205569b3050ff974916c4222b4a230d1f60f",
+      "section": "Nemabiomes of individual cattle",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:5e84303cbb90b21f05228493fecef1e4e88db40df849adbf6921d9fbf41629c0",
+      "text": "A phylogenetic tree was generated after multiple alignments of ASVs using a set of reference sequences from nine different nematode species in Clade V from GenBank (Table S3). The best-fitting ML model under the Akaike information criterion (AIC) was HKY85+G+I for nucleotides as identified by Mega11 software [57]. MrBayes software 3.2.7 [58] was used for tree construction using the web service https://ngphylogeny.fr [59]. Markov Chain Monte Carlo (MCMC) parameters were set to sample a tree every 10000 steps of 106 generations and the burn-in was set at 250 trees sampled. Caenorhabditis elegans (AY268117) was used as the outgroup to root the tree following the study by Avramenko et al. [41]. The final tree was drawn using iTOL v.5.4. [60].",
+      "textSha256": "5e84303cbb90b21f05228493fecef1e4e88db40df849adbf6921d9fbf41629c0",
+      "section": "Phylogenetic analyses",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:5f400d895fd96d1c4a124c05a91057bf2c121c6e0849bf7a88653a3ef700bf3b",
+      "text": "Mixed infections are known to have both positive and negative impacts on individual hosts, depending on the interactions between co-infecting organisms and the burden of infections; some co-infections slowed growth, while others were associated with relatively higher growth rates; heavier helminth burdens reduced growth by up to 30%. [19]. However, co-infections are linked to more severe pathology and may modulate the host immune response, thereby increasing susceptibility to other microparasitic infections [20, 21]. The severity of infection also depends on the species composition of the parasites present [13, 21]. However, the interactions between co-infecting species and their hosts are still poorly understood [22]. Different GIN species vary in their geographical distribution, pathogenicity, epidemiology, and susceptibility to anthelmintic drugs [22, 23]. Knowledge of GIN species present in a particular geographical area, their responses to different environmental conditions and understanding of their biology and epidemiology, has important implications for the control of PGE, especially given the increasing problems of anthelmintic resistance [13, 24, 25].",
+      "textSha256": "5f400d895fd96d1c4a124c05a91057bf2c121c6e0849bf7a88653a3ef700bf3b",
+      "section": "Background",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:6fa1f932df931a1eba9e5554600f921d696980aae9cbc6549062579ba47c866e",
+      "text": "The raw sequencing data have been submitted to the European Nucleotide Archive and is available under the project accession number PRJEB102272. The obtained DNA sequences for each species were grouped separately, and duplicate sequences were merged into a single representative sequence using FaBox DNA collapser (https://birc.au.dk/~palle/php/fabox/dnacollapser.php) to obtain amplicon sequence variants (ASVs) as previously described [52]. ASVs were aligned using clustalW multiple alignment under Bioedit software [53]. The ASVs were then assessed by BLAST on NCBI to confirm the relevant species. The top three BLAST results for each ASV, including the percentage identity with previously published sequences in NCBI Genbank, are presented in Table S2.",
+      "textSha256": "6fa1f932df931a1eba9e5554600f921d696980aae9cbc6549062579ba47c866e",
+      "section": "Bioinformatic analyses",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:71cc2ad8cc45c05f2cf3ea6c173b23a74db4015a42998180a00d0d1639ff61f0",
+      "text": "Based on both the molecular and microscopy results, we found higher infection rates in calves compared to their dams. The results suggest that these calves harbour a greater nematode diversity and were frequently infected with multiple species, while dams exhibited lower burdens and lower species richness using faecal, L1, and L3 genotyping, we identified multiple GIN species and frequent co-infections were observed. DNA extraction from faecal samples and L1 life stages provides a robust resource for assessing GIN diversity, and these sampling methods can serve as simpler routes to obtaining reliable DNA sources in tropical regions, compared to current more involved methods for obtaining L3 samples. Further studies are needed to better understand the emergence of anthelmintic resistance, the epidemiology and dynamics of GIN transmission between wildlife, livestock and humans in tropical Africa following a one-health approach.",
+      "textSha256": "71cc2ad8cc45c05f2cf3ea6c173b23a74db4015a42998180a00d0d1639ff61f0",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:72231fd109050eef526407ef7fc6639108317cd58d08c99f7c9dda7c5c0f6831",
+      "text": "L3 analysis for calves revealed significant species correlation between Cooperia species, as well as between T. axei, T. colubriformis and H. placei (Figure S4e). However, no species correlation was observed in dams (Figure S4f).",
+      "textSha256": "72231fd109050eef526407ef7fc6639108317cd58d08c99f7c9dda7c5c0f6831",
+      "section": "Nemabiome of cultured faecal L3(all timepoints)",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:730af529bc075bc526e8936c7a2b407a0b9ed8aef1a949211903a04499b01717",
+      "text": "The genus Trichostrongylus formed a monophyletic cluster, comprising five ASVs (4.5%) that aligned with T. axei sequences and were detected across different life stages and host age groups. Only two ASVs (1.8%) were clustered with T. colubriformis, but they diverged into two distinct subclades (bootstrap >80) (Fig. 2). ASV47 aligned with a T. colubriformis sequence (KT215378) from a baboon and clustered alongside two Cyathostominae spp. sequences—one from an impala (KT215384) and another from a baboon (KT215388) [40]. ASV60 grouped with the remaining T. colubriformis sequences, which were isolated from various hosts (Supplementary Table S3).",
+      "textSha256": "730af529bc075bc526e8936c7a2b407a0b9ed8aef1a949211903a04499b01717",
+      "section": "Phylogenetic analyses",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:78002f1d6cc7a1e7cef2d793508280e4b4e04d841769a4ae5c7fd8e3e63927e5",
+      "text": "Based on faecal sampling, calves carried a wider range of nematode species, Cooperia and Haemonchus species being more prevalent, consistent with earlier microscopy-based studies primarily conducted on smallholder farms from Kenya and sub-Saharan African regions [36, 37, 64, 65]. Notably, calves also harboured C. curticei and T. colubriformis, which were absent in their dams, reflecting their higher susceptibility and early exposure to infection. However, our results showed that T. circumcincta were more prevalent in dams may reflect chronic low-level exposure and persistence in older animals within this extensive livestock–wildlife interface system. L1 cultures further confirmed higher infection frequencies and greater diversity in calves, whereas dams displayed more restricted nemabiome profiles.",
+      "textSha256": "78002f1d6cc7a1e7cef2d793508280e4b4e04d841769a4ae5c7fd8e3e63927e5",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:7b0d5128c12da2cc1ff9d5809b744d472271eaaaed4ed1536682fd14899597f8",
+      "text": " another important reason to reduce disease burden and inefficiencies in production [17, 18].",
+      "textSha256": "7b0d5128c12da2cc1ff9d5809b744d472271eaaaed4ed1536682fd14899597f8",
+      "section": "Background",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:7bdea0f92f3cbcc16b2ecb7f516392ec181815f60700d362076cf4599bca7688",
+      "text": "At the species level for calves, 5 samples (16.7%) were infected with both H. contortus and C. pectinata, respectively. Only 3 samples (10%) were positive for C. punctate, while and H. placei were detected in 2 samples (6.7%). Finally, T. axei and T. colubriformis were only found in 1 sample (3.3%) (Table 4). Nine dams (18.7% frequency) were infected with C. punctata or T. axei, followed by C. pectinata in 5 samples (10.4%). H. placei and H. contortus were detected in 2 (4.2%) and 1 (2.1%) sample, respectively. T. circumcincta was not detected in either calves or dams, while C. curticei and T. colubriformis were not detected in dams.",
+      "textSha256": "7bdea0f92f3cbcc16b2ecb7f516392ec181815f60700d362076cf4599bca7688",
+      "section": "Nemabiome of cultured faecal L3(all timepoints)",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:7c1991eeba894305c154f4a9ac30c2d20beee26765985ad5e58ad9f2e45bb9e0",
+      "text": "the purified DNA was eluted in 100 μl of the kit-supplied elution buffer.",
+      "textSha256": "7c1991eeba894305c154f4a9ac30c2d20beee26765985ad5e58ad9f2e45bb9e0",
+      "section": "Extraction of DNA from faecal material and L1, and L3life stages",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:80496d9fb0b102481415c014ae6f83dd18c71263af8f344949af975e7079f31a",
+      "text": "Consistent with other African studies [34, 70, 71] this study demonstrated that multiple GIN infections are the rule rather than the exception. Up to six species were detected concurrently, with co-infections involving Cooperia and Haemonchus being particularly common in calves, and Cooperia and T. axei co-infection in dams, respectively. Similarly, Cheptoo et al. [7] using the nemabiome tool, identified nine GIN species and the prevalence with C. punctata (27.8%), H. placei (26.3%), and H. contortus (23.6%) being the most abundant and reported that GIN co-infections accounted for 69.5% of all infections in Kenyan dairy cattle based on L1. Such patterns likely reflect interactions between host immunity, species abundance, grazing management, co-grazing with wildlife, and environmental persistence of eggs and larvae. [34, 62, 72, 73].",
+      "textSha256": "80496d9fb0b102481415c014ae6f83dd18c71263af8f344949af975e7079f31a",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:83109b527b1aa603b808bf37580e56e1466917b2e7f30dcf3f90fe642d384abc",
+      "text": "GIN species composition varied substantially across samples types and seasons, reflecting dynamic transmission patterns. In calves, H. contortus (faecal: 43.46%; L3: 34.37%) and C. pectinata (faecal: 38.04%; L3: 46.8%) predominated during the early dry season, followed by a shift towards H. placei dominance in the later dry season, particularly evident in faecal (59.57%) and L1 (40.61%) samples. However, C. pectinata remained consistently present across all time points data in calves. In contrast, dams were characterised by a strong predominance of T. axei which persisted across all sampling timepoints. L1 data further supported these patterns, with H. contortus (28.61%) and H. placei (40.61%) dominating in calves during the dry season, whereas dams consistently showed higher relative abundances of T. axei. At the L3 stage, early mixed-species infections in both host groups shifted towards reduced diversity and eventual single-species dominance, with T. axei dominating in May 2020 and H. contortus in July 2020. This highlights the combined influence of seasonality, host age, and parasite life stage on GIN community structure and transmission dynamics. Altogether, results suggest th",
+      "textSha256": "83109b527b1aa603b808bf37580e56e1466917b2e7f30dcf3f90fe642d384abc",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:8349cff18ff262510049cbf08bead9bf31c512ceea98707cb91cebd7f197c143",
+      "text": "In dams, six GIN species were identified, with T. circumcincta being the most frequently detected (14/48; 29.2%), followed by C. punctata (8/48; 16.7%) and T. axei (5/48; 10.4%). C. pectinata was detected in 4 samples (8.3%), while H. contortus and H. placei were less abundant, each detected in 3 samples (6.3%) (Table 2). Overall, 18 out of 48 samples (37.5%) were positive. Notably, C. curticei and T. colubriformis were detected exclusively in calves (Figure S3a).",
+      "textSha256": "8349cff18ff262510049cbf08bead9bf31c512ceea98707cb91cebd7f197c143",
+      "section": "Nemabiome of faeces",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:83b792759ae05d01a8ee3696860c1bea952fd37cb1a1c32a9fd7831fa21b460d",
+      "text": "Cooperia pectinata was also represented by six different ASVs (5.4%), which were isolated from both calves and dams across all three life stages. However, the sequence KT215383 originally described as C. oncophora from Kenyan cattle [40] clustered in the C. pectinata group, alongside with detected ASVs. In addition, twelve ASVs (10.9%), all derived from three life stages, were aligned with previously published C. curticei sequences and were restricted to calves.",
+      "textSha256": "83b792759ae05d01a8ee3696860c1bea952fd37cb1a1c32a9fd7831fa21b460d",
+      "section": "Phylogenetic analyses",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:83c2a935794ad667eb95b499c625dc4c7b61fd40d30c3bd8a85de241ede35bc1",
+      "text": "The last clade contained thirteen ASVs (11.8%), all of which were isolated exclusively from faecal samples. These ASVs grouped with previously published sequences of T. circumcincta, isolated from various small ruminants’ species. In addition, a sequence labelled as T. circumcincta (KT215382), isolated from a Grant’s gazelle in Kenya, was positioned separately from the other T. circumcincta sequences (Fig. 2).",
+      "textSha256": "83c2a935794ad667eb95b499c625dc4c7b61fd40d30c3bd8a85de241ede35bc1",
+      "section": "Phylogenetic analyses",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:8ceaf08e76fa0d8fdc781355011a736fcbcb891f9fd7fa764c9f0b704d003372",
+      "text": "We measured alpha diversity using three indices: richness, the Shannon index (H), and the Simpson index (1D) by using the phyloseq package [56]. Richness represents the number of different taxa observed in the community. The Simpson diversity index reflects species evenness, with values ranging from 0 to 1, lower values indicate lower diversity and greater dominance by a few taxa. In contrast, the Shannon diversity index accounts for both richness and evenness; higher values indicate greater community diversity.",
+      "textSha256": "8ceaf08e76fa0d8fdc781355011a736fcbcb891f9fd7fa764c9f0b704d003372",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:920645b3f19a87aaff92c7c4595cd2a1a9351a3a1598d0882174a4e55c0d600b",
+      "text": "The amplicon sequence data were analysed using a previously developed bioinformatic pipeline [7]. Briefly, amplicon sequence data were analysed using a Snakemake pipeline adapted from Yalcindag et al. [48]. Raw reads were trimmed at a Phred score of 28 using Sickle [49], then merged with Flash [50]. Reads with exact primer matches were retained, and identical sequences were clustered into unique variants. These were matched against a custom nematode database (nemabiome.ca), the NCBI database, and 18S/16S rRNA SILVA database v138.1 using Blast [51].",
+      "textSha256": "920645b3f19a87aaff92c7c4595cd2a1a9351a3a1598d0882174a4e55c0d600b",
+      "section": "Bioinformatic analyses",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:9a914ce2b8725b0a0b3d0088d028d7d2679f93e146c2f89d20285dc2acc88169",
+      "text": "The study was conducted at the Ol Pejeta Conservancy (OPC), a wildlife reserve that also functions as a commercial cattle ranch. OPC is located on the Laikipia plateau between Mount Kenya and the Aberdare Mountains, on the equator (00 0ʹN, 36056ʹ E), at an altitude of approximately 1800 m (Figure S1). The average annual rainfall is ~900 mm, mainly distributed between March and October to December, which constitutes the wet season. The dry season occurs from July to September and January to February. OPC has a semi-arid savannah ecosystem [42] and boasts a large diversity of wildlife species, and cattle share grazing pastures and water sources with wildlife.",
+      "textSha256": "9a914ce2b8725b0a0b3d0088d028d7d2679f93e146c2f89d20285dc2acc88169",
+      "section": "Study site",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:a0d0ebc0b13c5020d02ccab45e6746eb6909c89575a81333b2a32aa2473c31fc",
+      "text": "The method described by Avramenko et al. [41] was used to amplify the rDNA ITS-2 region of Clade V nematode for species detection and quantification. Briefly, the method involves two PCR reactions with the first PCR using NC1 and NC2 primers described by Gasser et al. [47] with Illumina adapters. The second PCR using limited cycles was carried out in order to add unique barcode combinations to each sample. Then, 10 μl PCR product from each sample was pooled to make a master sequencing library pool, which was purified using AMPure XP magnetic beads according to manufacturer’s recommendations. Finally, 70 μl of the pooled sample was submitted to Genewiz Genomics (https://www.genewiz.com) for Illumina MiSeq sequencing using a 500-cycle paired-end reagent kit (MiSeq Reagent Kits v2, MS-103-2003) with the addition of 10% PhiX Control v3 (Illumina, FC-110-2003) to generate 250 bp paired-end sequencing reads. Each sequencing step followed Illumina’s standard protocol.",
+      "textSha256": "a0d0ebc0b13c5020d02ccab45e6746eb6909c89575a81333b2a32aa2473c31fc",
+      "section": "PCR amplification and sequencing of the rDNA ITS-2",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:ada8897b456204fd02e329dc9eb7713a7fbab011992bbff0ed0d9b07e9dd039a",
+      "text": "The absence of Oesophagostomum spp. (i.e., Oesophagostomum radiatum) was unexpected, as several studies have reported cattle Oesophagostomiasis in tropical regions including Kenya [3, 37, 40, 87, 89]. However, most of these studies were based on microscopy or morphological identification and, to our knowledge, molecular confirmation or sequence data for O. radiatum from sub-Saharan Africa remain unavailable. The discrepancy may be explained by the relatively long prepatent period (PPP) of Oesophagostomum spp., defined as the interval between initial infection and the appearance of eggs in faeces, which is approximately 3 to 6 weeks for this genus [90]. Therefore, infections would be less likely to be detected in calves. Further molecular investigations of Oesophagostomum in tropical areas are needed to clarify their occurrence, transmission dynamics and source of infection in cattle. Similarly, the nemabiome based study of dairy calves did not detect any Oesophagostomum spp. [7] which aligns with our findings. In contrast the above-mentioned study reported Ostertagia ostertagi with a prevalence of 14.5% in dairy cattle smallholder farms in Nandi County, Kenya, whereas we did not id",
+      "textSha256": "ada8897b456204fd02e329dc9eb7713a7fbab011992bbff0ed0d9b07e9dd039a",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:ade49c0d85984eee963dfab4726b246633db5c29045e45369dbdebafd0cd8286",
+      "text": " the four sampling points. All 14 calves were positive, but 4/15 cows (Animal IDs: 1888, 1898, 1900 and 5454) were negative for all 4 sampling time points for any parasite stage (Table S6).",
+      "textSha256": "ade49c0d85984eee963dfab4726b246633db5c29045e45369dbdebafd0cd8286",
+      "section": "Nemabiomes of individual cattle",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:ae35aadbe641ca2529f847c127fc0b7e47f176efd1867dcce4f6382da996e97f",
+      "text": "All data were analysed using R software [54]. Geometric mean FEC was used as in previously studies [55]. The geometric means were compared using Welch’s t test for the logarithm of the FEC records from each visit by animal ages.",
+      "textSha256": "ae35aadbe641ca2529f847c127fc0b7e47f176efd1867dcce4f6382da996e97f",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:b09e057c59f59104ccd1cac0397b72941476c4d0ef4c8cdbedebf74c898f4c1a",
+      "text": "The aims covered in this study were (i) to pilot the use of this nemabiome tool to investigate GIN infections in dams and their calves in an East African setting, where wildlife and livestock co-exist and (ii) to simplify the protocols and investigate the use of the first-stage larvae (hereafter L1) or faecal samples directly, as alternative material for DNA extraction.",
+      "textSha256": "b09e057c59f59104ccd1cac0397b72941476c4d0ef4c8cdbedebf74c898f4c1a",
+      "section": "Background",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:b14fd2d9c7428b374eeb65e5a40d4f506255857b10f3fc5411718ce63b5464bf",
+      "text": "DNA metabarcoding is emerging as a powerful method to overcome the challenges of morphological worm identification. It allows the characterisation of entire nematode communities by capturing targeting DNA from eggs and larvae shed in faeces. This approach offers higher throughput and provides species-level identification of GIN [4, 100–102]. According to Charrier [103] only three studies to date have applied nematode metabarcoding directly to faecal material [100, 104, 105]. These studies demonstrated that faecal samples provide a time- and cost-efficient means of characterising strongylid communities while offering higher taxonomic resolution than traditional methods.",
+      "textSha256": "b14fd2d9c7428b374eeb65e5a40d4f506255857b10f3fc5411718ce63b5464bf",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:b298eb22616b4b9edc830bfd0e061371ddec09ed895f2e843cca48eb9438f2ee",
+      "text": "Furthermore, inter-species hybridization may occur within the Cooperia and Haemonchus genera, and have been documented to result in hybrid nematodes [74, 75] which may further complicate infection dynamics and pathogenicity [10, 76, 77]. This phenomenon is important, since mixed infections comprising several Cooperia/Haemonchus species may occur in ruminant hosts potentially explaining the significant co-infection correlation. In addition, Cooperia/Haemonchus parasitic nematodes are known to be more pathogenic and presence of these virulent species in sub-Saharan Africa cattle suggests the need for intervention strategies to safeguard animal production and growth [78].",
+      "textSha256": "b298eb22616b4b9edc830bfd0e061371ddec09ed895f2e843cca48eb9438f2ee",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:bf9ca42902bce2c90c85a20556d65aa5158818a156d6863d05a138b6e2a223c3",
+      "text": "Coprological analysis revealed temporal variation in faecal egg counts (FEC) across sampling periods. At the initial sampling, FEC did not differ significantly between calves and dams, likely reflecting limited parasite exposure in the youngest animals [61]. In subsequent pre-treatment samplings, calves exhibited significantly higher mean FEC than dams, consistent with increased susceptibility in young cattle. In addition, higher parasite diversity and FEC were observed during the wet season, indicating a seasonal influence on transmission dynamics. This pattern likely reflects environmental or developmental constraints associated with the dry season. Following anthelmintic treatment, FEC was markedly reduced in both age groups at the final sampling conducted 20 day post-treatment. In calves, treatment also reduced GIN diversity and species richness, highlighting that targeted treatment can lead to age-structured shifts in parasite populations. However, due to the small sample size, these findings should be interpreted with caution, as this may limit the robustness of the conclusions. Nevertheless, these findings are consistent with previous studies reporting that calves, particula",
+      "textSha256": "bf9ca42902bce2c90c85a20556d65aa5158818a156d6863d05a138b6e2a223c3",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:c2552646b638bd53ea62343e646b0e646372d66745eabf0f21c102500a140a60",
+      "text": "Beyond quantifying infection intensity, nemabiome analysis revealed the specific parasite species composition. Four genera were identified: Cooperia, Haemonchus, Trichostrongylus and Teladorsagia comprising eight GIN species: three Cooperia species (C. curticei, C. pectinata, and C. punctata), two Haemonchus species (H. contortus and H. placei), two Trichostrongylus species (T. axei and. T. colubriformis) and one Teladorsagia species (T. circumcincta).",
+      "textSha256": "c2552646b638bd53ea62343e646b0e646372d66745eabf0f21c102500a140a60",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:c3554288e299e8e41cdc84581dfa605043f0bc41c5af860288c97c2de4ab6c80",
+      "text": "Trichostrongylus axei, T. colubriformis and T. circumcincta, species are known to infect both.",
+      "textSha256": "c3554288e299e8e41cdc84581dfa605043f0bc41c5af860288c97c2de4ab6c80",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:c4efa0811207ac63f0290a07d41762223ef0ae439167cac0c24fdd451906b577",
+      "text": "It should be noted that, this study has several limitations, including small and unequal sample sizes, incomplete L1 sampling, potential biases associated with larval coproculture, the absence of an untreated calf control group, and the confounding effects of host age, season, sampling time, and anthelmintic treatment. Therefore, the findings should be interpreted within these caveats. However, despite these limitations, this longitudinal study provides important insights into age-related and temporal variation in GIN burden and community composition in native (Boran) cattle at a wildlife–livestock interface. By combining FEC with nemabiome sequencing, the study demonstrates the value of integrating conventional parasitological and molecular approaches for characterising GIN infections to more accurately measure and appreciate circulating GIN diversity. Future studies should include larger, more balanced cohorts, appropriate untreated controls, repeated seasonal sampling, direct wildlife sampling, and integrated assessments of anthelmintic resistance. Such research would improve our understanding of the important issue of GIN transmission among wildlife, livestock and humans in Afr",
+      "textSha256": "c4efa0811207ac63f0290a07d41762223ef0ae439167cac0c24fdd451906b577",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:c5fc57d9e0711ddc1b7711daf464604a1d44bf1f04152527029df8dfd3e1eaea",
+      "text": "Teladorsagia circumcincta was only detected from faecal samples. This species is also more commonly found in small ruminants, although cattle can be infected [79]. The larvae culture conditions (27 °C for 7 days) are suitable for most nematode species and our L1 and L3 culture followed these conditions. However, Teladorsagia species develop better at lower temperatures [85] which may explain their absence in the larval culture results [7]. Also, it has been shown that animals can be infected with environmentally transmitted nematodes through passive ingestion of larvae and eggs by grazing [86]. Accordingly, Rehbein et al. [87] concluded that T. circumcincta infection does not establish well in cattle and our findings agree with that.",
+      "textSha256": "c5fc57d9e0711ddc1b7711daf464604a1d44bf1f04152527029df8dfd3e1eaea",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:c670e7b50dfbccfdd96f553165cb99b5372f2177ea941d661ee5b03573e0c960",
+      "text": "Of the 18 ASVs (16.3%) assigned to C. punctata, all were isolated across both calves and dams and across the faecal, L1 and L3 life stages. These ASVs grouped with previously published sequences including a C. spatulata sequences (MH267786) that was 100% identical to ASV3.",
+      "textSha256": "c670e7b50dfbccfdd96f553165cb99b5372f2177ea941d661ee5b03573e0c960",
+      "section": "Phylogenetic analyses",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:c715903f54bfc306a2c43d85e1b86c4aaf51dbb3d5293ca1ee60fd74223ac78a",
+      "text": "Agriculture is a major component of the Kenyan economy, contributing a third of the country’s Gross Domestic Product in 2019, and livestock are forecast to become the most important sector of agriculture in Kenya by 2030 [26]. Livestock production systems in the country range from intensive to semi-intensive and extensive [27]. Extensive production systems consist of both traditional pastoralism and commercial ranching. Currently, there are approximately 250 ranches in the country, and many support and integrate livestock production with wildlife conservation [28]. A diversity of wild ruminants occupy a variety of savanna, woodland and open grassland habitats across sub-Saharan Africa, and are very likely to harbour diverse GIN communities [29] that include species of potential risk to domestic livestock. In environments where wildlife and livestock share resources such as grazing areas and water sources (a scenario that has increased in recent decades—as studied, for example, with African buffalo [30]), contamination with infective larvae is likely to facilitate bidirectional cross-species transmission [31].",
+      "textSha256": "c715903f54bfc306a2c43d85e1b86c4aaf51dbb3d5293ca1ee60fd74223ac78a",
+      "section": "Background",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:ce39d22638718f639fa67a29d91ab642c25ab9b2ce58b3a4daec3b88c7f494b6",
+      "text": "In this study, we combined traditional microscopy (FEC) with nemabiome sequencing to characterise Clade V parasitic nematodes at a wildlife–livestock interface in Kenya, across three sample types (faecal, L1, and L3) derived from both calves and dams.",
+      "textSha256": "ce39d22638718f639fa67a29d91ab642c25ab9b2ce58b3a4daec3b88c7f494b6",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:d1a7cab7c5df810fd25a9b3b226d1837d54acc7b8943cbc4eb5946f4d67cc10a",
+      "text": "Despite the absence of small ruminants in Ol Pejeta, H. contortus, C. curticei and T. colubriformis were detected in cattle. These species are typically associated with small ruminants in temperate regions [12, 79]. It has been shown that cattle can sustain infections from these parasites, even in the absence of small ruminants [80, 81]. It is plausible that wildlife species act as reservoirs, and the role of co-grazing with wildlife in the transmission of these nematodes cannot be excluded [72, 82, 83]. Supporting this hypothesis, Phetla et al. [84] analysed GIN infections in captive ungulates by using nemabiome tool and found that animals were infected with Haemonchus, Trichostrongylus, and Cooperia genera with H. contortus and T. colubriformis showing high relative abundance. In addition, a study conducted in Ol Pejeta by Titcomb et al. [31] showed that cattle aggregation around shared resources may create potential nematode exposure hotspots for wildlife, with important consequences for wildlife health. While nematode pathology in wildlife is not well understood, faecal sampling and molecular tools such as the nemabiome can provide crucial insights into GIN diversity, infection",
+      "textSha256": "d1a7cab7c5df810fd25a9b3b226d1837d54acc7b8943cbc4eb5946f4d67cc10a",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:d65a0dc7afc7c27ec30152fdc565b4e540cc55b9979ca974eae44bf83a2ce9da",
+      "text": "Out of 82 total faecal samples, only 80 faecal DNA samples were successfully extracted, 32 samples derived from calves and 48 from dams (Table 1, Table S1).",
+      "textSha256": "d65a0dc7afc7c27ec30152fdc565b4e540cc55b9979ca974eae44bf83a2ce9da",
+      "section": "Nemabiome of faeces",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:d89943ee2c2d247267911ebbc54a49bf7f7587c06eac74488d8fa8a385fa1830",
+      "text": "Faecal samples were collected by rectal grab from each animal and placed in individually labelled, airtight plastic bags. Then, 1 g of faeces from each sample was used to perform a faecal egg count (FEC) using a saturated salt flotation and the cuvette method with a detection threshold of 1 egg per gram (epg) [43] at OPC, to minimise delay and egg hatching. The samples were then placed in a cool box with ice packs and transported to the International Livestock Research Institute (ILRI) laboratories in Nairobi for faecal culture and molecular processing.",
+      "textSha256": "d89943ee2c2d247267911ebbc54a49bf7f7587c06eac74488d8fa8a385fa1830",
+      "section": "Study design, faecal collection and FEC",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:df41ab89d7b38262fb70bb2133c629f237c893ef3fceb5d915f79f3cc9fcd1ca",
+      "text": "humans, wildlife and livestock [2, 88]. Cheptoo et al. [7] found 8% of dairy calves infected by T. colubriformis and this could lead to increased exposure among farmers. Further studies should be conducted to better understand the epidemiology and dynamic of aforementioned species transmission between human, non-human primates, other wild species and livestock, mainly in sub-Saharan Africa, following a one-health approach.",
+      "textSha256": "df41ab89d7b38262fb70bb2133c629f237c893ef3fceb5d915f79f3cc9fcd1ca",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:e1ab685d4e0dc3530fd74d7611fb39771a91c50c748d2e52dfaf1f181ccb6202",
+      "text": "In contrast, the L3 cultures indicated comparable overall prevalence between age groups, although calves showed stronger inter-species associations. However, the sensitivity of the L3 culture method used in this study may have been limited. This may be due to factors such as some nematode eggs failed to hatch or were lost during the corpoculture process, as well as subtle differences in sample quality, initial eggs and/or larval density, sampling time (i.e., season) or handling procedures prior to incubation [66]. Another possible explanation can be the L3 culture method employed may not be suitable for tropical regions. Alternative methods, such as Harada–Mori technique [67], which has been successfully applied in tropical settings [68, 69], could provide a more reliable option.",
+      "textSha256": "e1ab685d4e0dc3530fd74d7611fb39771a91c50c748d2e52dfaf1f181ccb6202",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:edf33fdd629f0f9c353889ed29be997f8b08a9b5b2ee35d0f9fdd53466cd8ecb",
+      "text": "Out of 24 samples from adult animals, 13 (54.2%) were positive for any GIN species. Among these, 9 animals (69.2%) were co-infected with multiple species, while 4 animals (30.8%) were infected with a single species, one with C. punctata and three animals infected with T. axei (Fig. 3, Figure S3c). 10 samples (41.7%) were infected with C. punctata, followed by 8 samples (33.3%) with C. pectinata, and 6 samples (25.0%) with T. axei. Both Haemonchus species were less abundant, 3 samples infected with H. placei and only 1 sample with H. contortus (Table 3). Dams showed infection patterns similar to those of calves, with no detection of C. curticei, T. circumcincta or T. colubriformis infection.",
+      "textSha256": "edf33fdd629f0f9c353889ed29be997f8b08a9b5b2ee35d0f9fdd53466cd8ecb",
+      "section": "Nemabiome of faecal cultured L1(only May-20 and Jul-20 visits)",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s13071-026-07657-x:f3883db95a42e5bd0cffa88202f7b07eff10e2f4b7b6e3ee850570329a3a357a",
+      "text": "DNA was extracted from faecal samples directly as per the instructions of the QIAamp DNA stool MiniKit (QIAGEN, Hilden, Germany), with the following modifications. 100 mg of faeces was mixed with 1.4 mL ASL buffer in a 2 mL tube and vortexed until the sample was thoroughly homogenised. Samples were subsequently mixed with 0.2 g sterile zirconia/silica beads (diameter 0.1 mm; Biospec Product, ROTH, Karlsruhe, Germany) then processed on a TissueLyser (Qiagen Retsch GmbH, Hannover, Germany) for 5 min at 30 Hz.” with “DNA extraction was performed on faecal samples using the QIAamp DNA Stool MiniKit (QIAGEN, Hilden, Germany), with certain modifications to the standard protocol. Briefly, 100 mg of faecal material was combined with 1.4 mL of ASL buffer within a 2 mL tube and vortexed thoroughly to achieve complete homogenisation. The homogenised samples were then supplemented with 0.2 g of sterile zirconia/silica beads (0.1 mm diameter; Biospec Product, ROTH, Karlsruhe, Germany) and subjected to mechanical lysis using a TissueLyser (Qiagen Retsch GmbH, Hannover, Germany) at 30 Hz for a duration of 5 min. Lysis was then completed by incubating the samples at 95 °C for 5 min. Subsequently, ",
+      "textSha256": "f3883db95a42e5bd0cffa88202f7b07eff10e2f4b7b6e3ee850570329a3a357a",
+      "section": "Extraction of DNA from faecal material and L1, and L3life stages",
+      "source": {
+        "pmcid": "PMC13849948",
+        "doi": "10.1186/s13071-026-07657-x",
+        "url": "https://doi.org/10.1186/s13071-026-07657-x",
+        "title": "Gastrointestinal nematode diversity in Kenyan cattle at wildlife–livestock interfaces: a deep-amplicon sequencing approach",
+        "authors": [
+          "Erhan Yalcindag",
+          "Benedict E. Karani",
+          "Deepali Vasoya",
+          "Bram A. D. van Bunnik",
+          "Emily June Freeman",
+          "Stephen Ngulu",
+          "Richard van Aardt",
+          "Philip Toye",
+          "Neil Sargison",
+          "Liam J. Morrison",
+          "Barend Mark de C. Bronsvoort"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8e3b47aadb33f43de8bdd80a6b823ebd6b65e51d5387d4e668ae413241932abe",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849948&retmode=xml",
+        "retrievalSha256": "a220a8e9d6b1b0b8b2f678898c04be6b8fab2b6c219c3200a44e6e0154217c67"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

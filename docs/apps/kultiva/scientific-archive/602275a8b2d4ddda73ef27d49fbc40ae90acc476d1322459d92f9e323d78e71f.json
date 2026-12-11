@@ -1,0 +1,1033 @@
+{
+  "source": {
+    "pmcid": "PMC13850060",
+    "doi": "10.1155/vmi/4992862",
+    "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+    "authors": [
+      "Agnes Carol Kisanga",
+      "Rosemary Peter Mramba",
+      "Kabuni Thomas Kabuni"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+    "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+    "reportSha256": "503ea159e0ce142ac233b3b2e5b3d2e5afcf35b533fa160f2ae7c14d0376992c",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.1155/vmi/4992862:03c4eb8c50d440951ec6ddaa8f66d08db82c8c02c86a8f3625dc5ee0052416a9",
+      "text": "Three wards (Mkindo, Mvomero and Dakawa) were randomly selected from the livestock‐keeping wards in Mvomero District. Household lists were obtained with assistance from Extension Officers and Ward Executive Officers, and households were selected using simple random sampling with computer‐generated numbers. Unavailable or nonconsenting households were replaced using the same procedure. A total of 150 households participated. This sample size is comparable to those used in household‐based studies of livestock production, animal health and disease management in Tanzania and elsewhere in sub‐Saharan Africa [32, 33].",
+      "textSha256": "03c4eb8c50d440951ec6ddaa8f66d08db82c8c02c86a8f3625dc5ee0052416a9",
+      "section": "2.3. Sampling Procedure and Sample Size",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:08377d15005fb9548878e3d760e59dae5a0955816f7c85e40ea5aa52979a31de",
+      "text": "Livestock disease management encompasses the prevention, surveillance and treatment of diseases through coordinated interventions that minimise disease occurrence, limit pathogen transmission and reduce the impacts of infection on animal health and productivity [7]. Effective disease management relies on conventional approaches such as vaccination, diagnosis and treatment, biosecurity, quarantine, vector control and veterinary services [8]. However, access to these interventions remains uneven across many pastoral and agro‐pastoral communities due to inadequate veterinary infrastructure, high treatment costs and shortages of veterinary personnel [9, 10]. Consequently, many livestock keepers continue to rely on ethnoveterinary knowledge, which encompasses locally developed practices, medicinal plants and husbandry strategies used to prevent and manage livestock diseases [11, 12]. These practices are locally available, culturally accepted and relatively affordable, particularly where formal animal health services are limited [13, 14]. Combining conventional and ethnoveterinary approaches is increasingly recognised as important for livestock disease management in resource‐constrained ",
+      "textSha256": "08377d15005fb9548878e3d760e59dae5a0955816f7c85e40ea5aa52979a31de",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:083e325820884f4736a90f2f0282db511201bb3fca611168da18c1b276a65202",
+      "text": "Respondents identified improved veterinary services and training on disease management as key priorities, highlighting the need to strengthen professional animal health services and extension programmes [6, 10, 59]. The widespread use of indigenous practices and respondents’ recommendation to strengthen indigenous knowledge indicate its continued importance in livestock healthcare. Scientifically validating commonly used indigenous remedies and incorporating proven practices into health programmes may support more sustainable disease management [15, 69].",
+      "textSha256": "083e325820884f4736a90f2f0282db511201bb3fca611168da18c1b276a65202",
+      "section": "4.4. Implications for Livestock Disease Management",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:0f901ea20ba79782b74555aa16439e8dd5c0ea20cbc0be51e54da4a55493adde",
+      "text": "This study showed that livestock disease management among pastoral and agro‐pastoral households in Mvomero District involved the concurrent use of conventional veterinary services and indigenous practices, shaped by household‐head gender, herd size, grazing area and access to extension services. The concurrent use of both approaches indicates that conventional and indigenous knowledge systems are complementary rather than mutually exclusive. Strengthening veterinary and extension services, while recognising and scientifically evaluating indigenous practices, could support more locally appropriate and sustainable livestock disease management.",
+      "textSha256": "0f901ea20ba79782b74555aa16439e8dd5c0ea20cbc0be51e54da4a55493adde",
+      "section": "5. Conclusion",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:100ddc5e0ce6c554c886aa5a93270327ed40ac945d6f634e5a794b31ac3e535c",
+      "text": "Data were coded in Microsoft Excel and analysed using R Version 4.5.2. Data were viewed using histograms and scatter plots to assess distributions, identify outliers and check for entry errors. Descriptive statistics were summarised as frequencies and percentages for categorical variables, and means ± standard deviations or median for continuous variables.",
+      "textSha256": "100ddc5e0ce6c554c886aa5a93270327ed40ac945d6f634e5a794b31ac3e535c",
+      "section": "2.5. Data Analysis",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:13b83706475378c648588680ad9e3cd3f858f174631ad6e76e8fb649069d8655",
+      "text": "Agriculture and livestock keeping are the main livelihood activities, with cattle, goats and sheep predominating under pastoral and agro‐pastoral systems. The district is also used seasonally by pastoral communities, including Maasai and Sukuma, who move livestock in search of pasture and water [29, 30]. This mobility is associated with competition for grazing and water resources, farmer–herder conflicts and disease transmission risk [30, 31].",
+      "textSha256": "13b83706475378c648588680ad9e3cd3f858f174631ad6e76e8fb649069d8655",
+      "section": "2.1. Description of the Study Area",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:2a2e39f1097ce887adf29740a0d3c92f4fa9fc92f741b6d95d3ce003ce86125b",
+      "text": "Agnes Carol Kisanga, Kabuni Thomas Kabuni and Rosemary Peter Mramba conceived and designed the study. Agnes Carol Kisanga conducted the fieldwork and initial data analysis. Rosemary Peter Mramba performed additional statistical analyses and revised the manuscript. Kabuni Thomas Kabuni supervised the research.",
+      "textSha256": "2a2e39f1097ce887adf29740a0d3c92f4fa9fc92f741b6d95d3ce003ce86125b",
+      "section": "Author Contributions",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:3cb1952d53d9d1d871c86db08dc7a3617fbcb60ebbc544f2c1dd57b75feb329a",
+      "text": "The widespread use of indigenous disease‐management practices highlights their continued importance in pastoral and agro‐pastoral production systems. Across sub‐Saharan Africa, ethnoveterinary medicine remains integral to livestock healthcare [13, 60–62]. Medicinal plants were the predominant indigenous treatment, as reported in other ethnoveterinary studies across Africa [11, 13, 63]. The use of indigenous practices reflects both perceived effectiveness and cultural attachment, consistent with their established role in livestock healthcare in pastoral communities. The cultural importance of ethnoveterinary practices has also been documented elsewhere [64, 65]. Female‐headed households were more likely to use indigenous practices than male‐headed households, possibly reflecting differences in access to veterinary inputs and financial resources [66–68].",
+      "textSha256": "3cb1952d53d9d1d871c86db08dc7a3617fbcb60ebbc544f2c1dd57b75feb329a",
+      "section": "4.3. Indigenous Livestock Disease‐Management Practices",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:43d02dd784a482294a62147b371e091ce4018fab7e6f03d38389e346ebaaed77",
+      "text": "imates. Multivariable binary logistic regression identified factors associated with the use of indigenous disease‐management methods, using the same predictors as above. Disease experience was also included as a predictor, as it may influence household disease‐management choices.",
+      "textSha256": "43d02dd784a482294a62147b371e091ce4018fab7e6f03d38389e346ebaaed77",
+      "section": "2.5. Data Analysis",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:45def82ef2569f18b1a3fb0ecfbb4af7c08d66b4a7b1c7d8606ce6097e9fb266",
+      "text": "Indigenous methods for livestock disease management were used by 66.7% of respondents. The use of medicinal plants was the most common indigenous method, followed by the use of salt and charcoal (Table 3). Conventional and indigenous approaches were used concurrently, as reported by 48.6% of respondents who used veterinary services routinely, 68.9% of those who used them occasionally and 79.5% of those who did not use veterinary services. More than half of the respondents perceived indigenous methods as equally effective as modern veterinary treatments (Table 3). Improved veterinary services (43.3%) and training on disease management (42.7%) were the main strategies suggested for improvement, while 14.0% recommended strengthening indigenous knowledge. Male respondents had lower odds of using indigenous methods of disease management than female respondents (OR = 0.23, 95% CI: 0.06–0.64, p = 0.01). Respondent’s ethnicity was not significantly associated with use of indigenous methods (OR = 1.22, 95% CI: 0.90–1.35, p = 0.39).",
+      "textSha256": "45def82ef2569f18b1a3fb0ecfbb4af7c08d66b4a7b1c7d8606ce6097e9fb266",
+      "section": "3.5. Indigenous Livestock Disease‐Management Practices",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:4ec6775bc1fa5e246543eb272526e2a1ded0b880cc9d56f4410d5df2ef45da5f",
+      "text": "The study was conducted in Mvomero District, Morogoro Region, Tanzania. The district is located between 6°00′ and 7°00′ S and 37°00′ and 38°30′ E and covers approximately 6631 km2. According to the 2022 National Population and Housing Census, the district had a population of 421,741 [25].",
+      "textSha256": "4ec6775bc1fa5e246543eb272526e2a1ded0b880cc9d56f4410d5df2ef45da5f",
+      "section": "2.1. Description of the Study Area",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:507c4ea4111e62acc982ac6a2e62ca2ca8ad5cf7f9f2821d6463d06bd500c82b",
+      "text": "The high proportion of livestock disease experiences during the 1‐year recall period indicates that disease remains an important challenge in pastoral and agro‐pastoral production systems. Similar findings have been reported across sub‐Saharan Africa, where infectious and parasitic diseases constrain livestock productivity despite prevention and control efforts [37–39]. Grace et al. [40] noted that pastoral production systems, characterised by communal grazing and frequent livestock movement, provide conditions favourable for disease transmission. The farmers reported a clear seasonal pattern in livestock disease occurrence, with the highest frequency during the long rainy season. Studies of pastoral systems across East Africa reported similar patterns [41, 42]. Wet conditions favour pathogen survival and vectors such as ticks and gastrointestinal parasites [43, 44]. The seasonal pattern supports strengthening disease surveillance and preventive measures during the rainy season.",
+      "textSha256": "507c4ea4111e62acc982ac6a2e62ca2ca8ad5cf7f9f2821d6463d06bd500c82b",
+      "section": "4.1. Livestock Disease Experience by Farmers",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:5197e9305095adccbeeee05fae42497d6237b1dfd52775c568ea89e73919b990",
+      "text": "Livestock disease management is becoming increasingly challenging as climate change, pastoral mobility and drug resistance reshape disease dynamics and control measures. Climate change alters pathogen and vector distribution, while seasonal herd movements increase contact among livestock, wildlife and shared grazing resources, facilitating disease transmission [16, 17]. Similarly, seasonal herd movements in search of pasture and water increase contact among livestock and wildlife, facilitating pathogen transmission and complicating disease surveillance and control [18, 19]. Inappropriate use of antimicrobials and anthelmintics contributes to antimicrobial and anthelmintic resistance, reducing treatment efficacy and threatening animal and public health [20, 21]. These challenges highlight the need for locally appropriate disease‐management strategies that integrate conventional veterinary interventions with indigenous knowledge.",
+      "textSha256": "5197e9305095adccbeeee05fae42497d6237b1dfd52775c568ea89e73919b990",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:5819ab8d741456ed2a9424b42b82f7e35cf08fea8f6214ce51acdf86a70c047c",
+      "text": "To characterise the sample, negative binomial regression was used to assess differences in livestock numbers among species and factors associated with total herd size, with gender, age, education, tribe, production experience and grazing area included as predictors based on their potential influence on livestock ownership and management [34, 35]. The Kruskal–Wallis test was used to compare production experience among grazing systems and tribes. Further, multivariable binary logistic regression identified factors associated with reported disease experience, using gender, age, education, tribe, herd size, production experience, extension services and grazing system as predictors. To address objective (i), descriptive statistics were used to summarise veterinary service and indigenous disease‐management methods. To address objective (ii), Pearson’s chi‐square test assessed factors associated with veterinary service use, including gender, receipt of extension services, grazing area, disease experience, education level and tribe [36]. Ordinal logistic regression was considered, but the proportional‐odds assumption was not supported, and sparse category combinations produced unstable est",
+      "textSha256": "5819ab8d741456ed2a9424b42b82f7e35cf08fea8f6214ce51acdf86a70c047c",
+      "section": "2.5. Data Analysis",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:693ea9ab8443c7cd2c1d26f8f5041fc1ed23e3845c00be21f25c41adb5514c5e",
+      "text": "Information on disease‐management practices and livestock disease experience was based on respondents’ recall, which may have introduced recall and reporting bias. Household income was not directly measured, although economic differences could influence access to and affordability of veterinary services. The cross‐sectional design also captured practices at a single point in time and could not assess changes associated with seasonal conditions or disease outbreaks.",
+      "textSha256": "693ea9ab8443c7cd2c1d26f8f5041fc1ed23e3845c00be21f25c41adb5514c5e",
+      "section": "4.5. Study Limitations",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:7b008cfc20f36cf0981df99299292843d229dc0dede918785ad5458b0c82f42f",
+      "text": "Veterinary service use was widespread among pastoral and agro‐pastoral households, although regular use was uncommon. Vaccination was the most frequently used service, while professional consultation was the least frequently reported. Similar patterns have been reported in pastoral systems across sub‐Saharan Africa, where vaccination is recognised as an effective preventive measure against livestock diseases [53, 54]. Limited access to professional veterinary services has been attributed to shortages of animal health personnel, long travel distances and financial constraints [55, 56]. Greater veterinary service use among households using private grazing land may reflect greater livestock wealth and capacity to invest in preventive veterinary care [49, 50, 57, 58].",
+      "textSha256": "7b008cfc20f36cf0981df99299292843d229dc0dede918785ad5458b0c82f42f",
+      "section": "4.2. Veterinary Disease‐Management Practices",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:80adb9cf263e19453e7558f26e908548b8d78487d62972e74492e8c79e02f6fc",
+      "text": "Before each interview, study objectives were explained, and informed verbal consent was obtained. Participation was voluntary, and respondents could decline or withdraw at any stage. No personal identifiers were recorded, and all information was treated confidentially and used exclusively for research purposes. The study was conducted in accordance with the ethical principles and guidelines of the Institutional Research Review Ethics Committee of the University of Dodoma, which granted ethical approval and issued the research permit (Ref. MA84/261/91/192).",
+      "textSha256": "80adb9cf263e19453e7558f26e908548b8d78487d62972e74492e8c79e02f6fc",
+      "section": "2.4. Data Collection",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:82e59ead9e8e57ec498b0e91512b40c511f44cfb6d7f858123f42243d2ef146b",
+      "text": "A larger proportion of female‐headed households reported experiencing livestock disease than male‐headed households, suggesting that disease occurrence could be more common among these households. Previous studies have attributed gender differences in livestock health management to disparities in access to productive resources, veterinary inputs, financial capital and extension services [45, 46]. Such disparities highlight the importance of gender‐responsive animal health interventions. The lower odds of disease experience among households with large herds were unexpected, as large herds generally have greater disease transmission risk due to increased animal contact, stocking density and movement [47, 48]. This finding could reflect greater capacity to invest in preventive measures, including vaccination and timely treatment, as herd size also reflects household economic capacity [49, 50]. This may explain the higher frequency of disease reported among female‐headed households, which had smaller herds than male‐headed households.",
+      "textSha256": "82e59ead9e8e57ec498b0e91512b40c511f44cfb6d7f858123f42243d2ef146b",
+      "section": "4.1. Livestock Disease Experience by Farmers",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:85d3f32215eaf18d283953b7a639ae5b582d8e3209eab772d18cd1c96caf20a4",
+      "text": "Additional supporting information can be found online in the Supporting Information section.",
+      "textSha256": "85d3f32215eaf18d283953b7a639ae5b582d8e3209eab772d18cd1c96caf20a4",
+      "section": "Supporting Information",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:8a25c7904132f9de7ecfab8b80e36d00f1323e984a37b2a11465c1e563d7df87",
+      "text": "A cross‐sectional household survey was conducted between March and May 2025 among livestock‐keeping households in Mvomero District. This design allowed simultaneous assessment of livestock production, disease experience, disease‐management practices and associated factors.",
+      "textSha256": "8a25c7904132f9de7ecfab8b80e36d00f1323e984a37b2a11465c1e563d7df87",
+      "section": "2.2. Research Design",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:8ab616c5239f14d0c6700e8c0800317dcf02aca7856e76fec84074955417afbc",
+      "text": "Although progress has been made in livestock disease control, limited attention has been given to disease‐management practices in pastoral and agro‐pastoral systems [6, 22]. Disease management in these systems is influenced by local production conditions, resource availability and access to animal health services [23, 24]. The present study was guided by the conceptual framework in Figure 1, which links household sociodemographic characteristics, herd characteristics and institutional service availability to livestock disease experience and management. Mvomero District provides an appropriate setting due to the immigration of pastoral households, creating diverse livestock production, grazing practices and access to veterinary services. To address these knowledge gaps, this study assessed livestock disease‐management practices among pastoral and agro‐pastoral households in Mvomero District, Tanzania. Specifically, the study aimed to (i) identify livestock disease‐management practices employed by pastoral and agro‐pastoral households and (ii) determine the factors associated with livestock disease‐management practices. The findings will improve understanding of livestock disease man",
+      "textSha256": "8ab616c5239f14d0c6700e8c0800317dcf02aca7856e76fec84074955417afbc",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:8fc32ed50ebf10ae97b606b685ecb30fa371c1e919c7ba1754acfb1c2ecf3fc4",
+      "text": "Final logistic regression models were obtained using backward stepwise selection based on the Akaike Information Criterion. Model diagnostics showed negligible multicollinearity (VIF = 1.01–1.04), adequate goodness of fit (Hosmer–Lemeshow test, p > 0.05) and acceptable to good discriminatory ability (AUC = 0.657–0.807). All statistical tests were two‐sided, and statistical significance was set a priori at p < 0.05 line 202–203.",
+      "textSha256": "8fc32ed50ebf10ae97b606b685ecb30fa371c1e919c7ba1754acfb1c2ecf3fc4",
+      "section": "2.5. Data Analysis",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:91fe21110ed84ca06ddb9f597e081091a96e37ffb153d056f92e9a9adfa10546",
+      "text": "Herd size was larger in male‐headed households (Figure 3A; β = 0.332, z = 2.17, p = 0.04) and among households with private grazing land (Figure 3B; β = 0.288, z = 2.07, p = 0.03) and increased with household‐head age (Figure 3C; β = 0.008, z = 2.57, p = 0.01). Pare respondents kept smaller herds than respondents from other tribes (Figure 3D).",
+      "textSha256": "91fe21110ed84ca06ddb9f597e081091a96e37ffb153d056f92e9a9adfa10546",
+      "section": "3.2. Livestock Production Characteristics",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:9328d9c6bcb9af8e8c6a15661c3a9f57384f839ee6ee8a678b651d7e251a619c",
+      "text": "Pastoral and agro‐pastoral livestock production systems support the livelihoods of millions of households across sub‐Saharan Africa, where cattle, sheep and goats provide food, income and other livelihood resources [1]. However, infectious and parasitic diseases constrain livestock productivity and sustainability by reducing animal survival, growth, reproductive performance and the quantity and quality of livestock products [2–4]. These losses disproportionately affect pastoral and agro‐pastoral households because livestock are their principal livelihood asset, threatening food security and household resilience [5]. Effective disease management is therefore essential for animal health and sustainable livestock production [6].",
+      "textSha256": "9328d9c6bcb9af8e8c6a15661c3a9f57384f839ee6ee8a678b651d7e251a619c",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:95782072cbeba5cb1e5b9198b6a940b252d0b3191187976eb5cd4423ac84c3e5",
+      "text": "Furthermore, households that had received extension services had higher odds of experiencing livestock diseases. This association may indicate that households experiencing livestock disease problems were more likely to seek extension services [10, 51]. Extension services may also improve recognition and reporting of otherwise unrecognised diseases [52]. However, disease experience may not fully reflect actual occurrence because of differences in disease recognition and recall.",
+      "textSha256": "95782072cbeba5cb1e5b9198b6a940b252d0b3191187976eb5cd4423ac84c3e5",
+      "section": "4.1. Livestock Disease Experience by Farmers",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:9df73d3b4c2b19f26bbd079d45b912920c31fb70a325f9bcf6dfdc206beb1882",
+      "text": "The questionnaire collected information on sociodemographic characteristics (gender, age, education level, primary economic activity and tribe), livestock production characteristics (species kept, herd size, grazing system and livestock production experience) and diseases and management‐related factors (access to extension services, disease experience during the preceding 12 months, veterinary service utilisation and use of indigenous methods). Livestock production experience is the number of years respondents had been engaged in livestock production. The questionnaire comprised single‐response, multiple‐response and numerical items, with multiple responses permitted for applicable questions on diseases, veterinary services and indigenous disease‐management methods. Follow‐up questions were asked where applicable.",
+      "textSha256": "9df73d3b4c2b19f26bbd079d45b912920c31fb70a325f9bcf6dfdc206beb1882",
+      "section": "2.4. Data Collection",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:a86da014736f01139d9bfdc0eaae8b46a0f537302ef80153d275e6720383a5ff",
+      "text": "Most respondents were male (80.0%), with a mean age of 46.0 ± 16.0 years. Primary education was most common (42.0%), followed by informal education (38.7%). Agriculture was the predominant occupation (70.0%), and the Maasai were the dominant tribe (62.0%) (Table 1).",
+      "textSha256": "a86da014736f01139d9bfdc0eaae8b46a0f537302ef80153d275e6720383a5ff",
+      "section": "3.1. Socioeconomic and Demographic Characteristics of Respondents",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:aee26a37499c0b0ecdf423e371af5e259d7dd23687fd1f1fe2215c96dbaffaef",
+      "text": "Male‐headed households had lower odds of experiencing livestock disease than female‐headed households (OR = 0.17, 95% CI: 0.03–0.67, p = 0.02) (Figure 5A). Further, respondents who had received extension services had higher odds of experiencing livestock disease than those who had not (OR = 6.06, 95% CI: 2.53–15.47, p < 0.001) (Figure 5B). Every 10‐animal increase in herd size was associated with a 4% reduction in the odds of experiencing livestock disease (OR = 0.96, 95% CI: 0.93–0.98, p = 0.002) (Figure 5C).",
+      "textSha256": "aee26a37499c0b0ecdf423e371af5e259d7dd23687fd1f1fe2215c96dbaffaef",
+      "section": "3.3. Livestock Disease Experience",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:be31a8910741206ee58cb9b23262011526d1fa431029db60992db6727101e6f9",
+      "text": "Data were collected through face‐to‐face interviews using a structured questionnaire (S1_Questionnaire) developed specifically for this study and reviewed by a panel of experts as part of the research proposal development. Interviews were administered in Swahili by interviewers fluent in both English and Swahili. Face‐to‐face interviews were preferred because literacy levels varied among respondents, allowing interviewers to explain questions where necessary and ensure understanding before responses were given. The questionnaire was pretested among 15 livestock keepers (10% of the final sample) in a neighbouring ward who were not included in the final survey to improve wording, sequence and clarity. Following pretesting, the questionnaire was slightly shortened and reordered to improve flow.",
+      "textSha256": "be31a8910741206ee58cb9b23262011526d1fa431029db60992db6727101e6f9",
+      "section": "2.4. Data Collection",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:bf1b2b713fba25e9297b30dd23a9ed0f1a68fe0ace27dc3e5586833a18c9280c",
+      "text": "Ethical approval for this study was obtained from the Institutional Research Review Ethics Committee (IRREC) of the University of Dodoma, which also issued a research permit (Ref. MA84/261/91/192). All study procedures followed IRREC’s ethical principles and guidelines.",
+      "textSha256": "bf1b2b713fba25e9297b30dd23a9ed0f1a68fe0ace27dc3e5586833a18c9280c",
+      "section": "Ethics Statement",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:c373bc6a4ae0926bc15763d5db87104eec7f19eceaa3310d0ef5051ee7a81144",
+      "text": "Respondents kept a median of 258 head of livestock per household (interquartile range: 179.3–406.8) (Figure 2). Livestock numbers differed significantly among species (χ 2 = 133.46, df = 2, p < 0.001), with significantly fewer goats (z = −6.78, p < 0.001) and sheep (z = −11.45, p < 0.001) kept than cattle. Regarding grazing area, 47.3% of respondents used both communal rangelands and private land, 34.7% relied exclusively on communal rangelands and 18.0% grazed exclusively on private land.",
+      "textSha256": "c373bc6a4ae0926bc15763d5db87104eec7f19eceaa3310d0ef5051ee7a81144",
+      "section": "3.2. Livestock Production Characteristics",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:d08a49f3a649dcbbb7cafc3eaf01e15a42d0c61e9ba590173c76fa5569a7c827",
+      "text": "Veterinary services were used by most respondents, although regular use was uncommon (Table 2). The use frequency was significantly associated with receipt of extension services (χ 2 = 16.46, df = 2, p < 0.001) and grazing area (χ 2 = 10.54, df = 4, p = 0.03), with more frequent use among those who had received extension services and those grazing exclusively on private land. Vaccination was the most commonly used veterinary service and was undertaken more often during disease outbreaks (Table 2). In contrast, 30.0% of respondents purchased antibiotics without a veterinary prescription.",
+      "textSha256": "d08a49f3a649dcbbb7cafc3eaf01e15a42d0c61e9ba590173c76fa5569a7c827",
+      "section": "3.4. Veterinary Service Utilisation",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "text": "The authors declare no conflicts of interest.",
+      "textSha256": "d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "section": "Conflicts of Interest",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:dc5cd1cffeefdb42051c7781b8f4e8e4c385f4b3be8615b6bea435651b8fa74f",
+      "text": "Respondents who received extension services reported more frequent veterinary service use. This is consistent with the higher odds of disease experience among these households, reflecting the role of veterinary services in managing livestock diseases and extension services in transferring knowledge on disease recognition and management. Through disease diagnosis, farmer education and treatment recommendations, extension services facilitate informed veterinary service use [22, 59]. Despite widespread use of veterinary services, vaccination was more commonly undertaken during outbreaks than routinely, highlighting the need for continued emphasis on routine vaccination. Similar reactive use has been reported in pastoral systems, where preventive healthcare is constrained by limited veterinary infrastructure, financial resources and irregular vaccine access [40].",
+      "textSha256": "dc5cd1cffeefdb42051c7781b8f4e8e4c385f4b3be8615b6bea435651b8fa74f",
+      "section": "4.2. Veterinary Disease‐Management Practices",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:e0af98856e233fce7ec38d9b6208148bf40b3f2c9cd46583b8289efeb6849c88",
+      "text": "No funding was received for this research.",
+      "textSha256": "e0af98856e233fce7ec38d9b6208148bf40b3f2c9cd46583b8289efeb6849c88",
+      "section": "Funding",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:e100252d0cdc52c55a3ec98367c501baad8475839d51b8ac0c26e43f2c2d1217",
+      "text": "The corresponding author confirms that this manuscript provides a complete and transparent account of the study and that any deviations from the study plan have been appropriately disclosed. All authors reviewed and approved the final manuscript. All authors reviewed and approved the final manuscript. Rosemary Peter Mramba had full access to all data and takes full responsibility for the integrity of the data and accuracy of the analysis.",
+      "textSha256": "e100252d0cdc52c55a3ec98367c501baad8475839d51b8ac0c26e43f2c2d1217",
+      "section": "Disclosure",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:e2fd2bcafbb05e75b408dc153c5838164ee5dbe9be2f5206b4ce05f0222598fb",
+      "text": "Livestock grazing area was significantly associated with respondent gender (χ 2 = 16.54, df = 2, p < 0.001) and tribe (χ 2 = 17.80, df = 8, p = 0.02). Female respondents relied more often on communal rangelands than males (63.3% vs. 27.5%), while exclusive private land grazing was reported only among males (22.5%). Among Sukuma respondents, 45.0% used private.",
+      "textSha256": "e2fd2bcafbb05e75b408dc153c5838164ee5dbe9be2f5206b4ce05f0222598fb",
+      "section": "3.2. Livestock Production Characteristics",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:e306550a47ca393dbe0e2808af9a057250826b0558bd18a7efdb0ffa6b9d4412",
+      "text": "Livestock disease experience during the previous 12 months was reported by 66.7% (n = 100) of respondents. Foot‐and‐mouth disease was the most frequently reported, and disease experience showed a seasonal pattern (Figure 4).",
+      "textSha256": "e306550a47ca393dbe0e2808af9a057250826b0558bd18a7efdb0ffa6b9d4412",
+      "section": "3.3. Livestock Disease Experience",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:e7f621a4c794d922000210ad2d2456f59bad9dbff1892b06261940a97fde56bc",
+      "text": "agement in pastoral and agro‐pastoral production systems and inform context‐specific animal health interventions and veterinary extension services.",
+      "textSha256": "e7f621a4c794d922000210ad2d2456f59bad9dbff1892b06261940a97fde56bc",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/vmi/4992862:fd35757df95d16052ce14ff4459665ae88c1c82d5906822b4ff3dafe4d2a5c58",
+      "text": "Mvomero has a tropical subhumid climate with bimodal rainfall, with short rains from October to December and long rains from March to May. Mean annual rainfall ranges from 800 to 1000 mm and temperatures from 20°C to 30°C [26, 27]. These conditions support extensive grazing and mixed crop‐livestock production systems [28, 29].",
+      "textSha256": "fd35757df95d16052ce14ff4459665ae88c1c82d5906822b4ff3dafe4d2a5c58",
+      "section": "2.1. Description of the Study Area",
+      "source": {
+        "pmcid": "PMC13850060",
+        "doi": "10.1155/vmi/4992862",
+        "url": "https://doi.org/10.1155/vmi/4992862",
+        "title": "Livestock Disease‐Management Practices Among Pastoralists and Agro‐Pastoralists in Mvomero District, Tanzania",
+        "authors": [
+          "Agnes Carol Kisanga",
+          "Rosemary Peter Mramba",
+          "Kabuni Thomas Kabuni"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850060/fullTextXML",
+        "retrievalSha256": "710a924427ec5845b706d2929e10d46fc1a9bda89d21abc7b1934a1ce3e2afe1"
+      },
+      "conceptVector": {
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

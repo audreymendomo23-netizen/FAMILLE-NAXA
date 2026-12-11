@@ -1,0 +1,1182 @@
+{
+  "source": {
+    "pmcid": "PMC13806446",
+    "doi": "10.3390/molecules31224093",
+    "url": "https://doi.org/10.3390/molecules31224093",
+    "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+    "authors": [
+      "Zheng Jiang",
+      "Naomi Vinden",
+      "Dugald C. Close",
+      "Alieta Eyles"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+    "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+  },
+  "fragments": [
+    {
+      "id": "10.3390/molecules31224093:0442a33cd7c9e0d18c871d474ca6f67c37767f56f082aff44ec899973feecb3f",
+      "text": "The E-tongue PCA model provided a robust representation of taste variation among treatments, with PC1 and PC2 explaining 78% and 20% of the total variance, respectively (Figure 2D). The non-steamed 35 °C oven-dried treatment was clearly separated from the other treatments along the negative side of PC1, indicating a distinct taste profile (Figure 2D).",
+      "textSha256": "0442a33cd7c9e0d18c871d474ca6f67c37767f56f082aff44ec899973feecb3f",
+      "section": "2.3. E-Tongue Analysis of OD 35 °C and Freeze-Dried Treatments",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:1449def3fc4bbbc8f0044e15027edfb7849eda301f1e9fbdfe44e391ed1b177a",
+      "text": "With the exception of the bitter aftertaste (Table S1), a two-way ANOVA revealed a significant interaction effect between drying method and steaming treatment on the aftertaste of astringency, umami, richness and saltiness (Table S1). The effect of drying method depended on steaming treatment. Among non-steamed samples, the FD treatment had significantly higher response values for aftertaste of astringency, umami, richness, and saltiness than the 35 °C OD treatment (Figure 3). In contrast, no significant differences in these taste attributes were observed between the FD and 35 °C OD treatments in the steamed samples (Figure 3). Bitter aftertaste was influenced by the main effect of drying treatment only whereby the FD treatment produced a significantly stronger bitter aftertaste than the 35 °C OD treatment (Figure 3; Table S1).",
+      "textSha256": "1449def3fc4bbbc8f0044e15027edfb7849eda301f1e9fbdfe44e391ed1b177a",
+      "section": "2.3. E-Tongue Analysis of OD 35 °C and Freeze-Dried Treatments",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:1a9c5b9cb44fe78218e88dfddc0bba6ed64948586b924734ab18f2e025c9023a",
+      "text": "Clear visual differences in the appearance of salvia root extracts were observed (Figure 2B). Steaming produced lighter reddish-brown extracts, whereas non-steamed samples exhibited a darker colour. FD samples also appeared lighter than their OD counterparts.",
+      "textSha256": "1a9c5b9cb44fe78218e88dfddc0bba6ed64948586b924734ab18f2e025c9023a",
+      "section": "2.3. E-Tongue Analysis of OD 35 °C and Freeze-Dried Treatments",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:1e5f95fc15bc4dbc272bb5984f3b1647bc0a4efce92a76e5dd447bdecc22494e",
+      "text": "The individual tanshinones had no correlations with any measured taste attributes (Figure 4). In contrast, salvianolic acid B concentration was significantly and positively correlated with richness, saltiness and aftertaste of astringency, while showing a significant negative correlation with bitterness (Figure 4).",
+      "textSha256": "1e5f95fc15bc4dbc272bb5984f3b1647bc0a4efce92a76e5dd447bdecc22494e",
+      "section": "2.3. E-Tongue Analysis of OD 35 °C and Freeze-Dried Treatments",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:20136112236e40265d7bd0b7a9f3e4dcb4da81365060b0881ec5fffab2640512",
+      "text": "Therefore, the aim of this study was to investigate the effects of postharvest steaming and drying treatments on taste profiles and the concentrations of bioactive compounds in salvia roots. Particular emphasis was placed on elucidating the processing-dependent responses of flavour attributes and major bioactive compounds, as well as identifying the relationships between taste profiles and metabolite composition. The latter was restricted to freeze-drying and oven-drying at 35 °C. This study aimed to identify an optimal postharvest processing strategy for S. miltiorrhiza through evaluating flavour quality and bioactive accumulation under different processing conditions.",
+      "textSha256": "20136112236e40265d7bd0b7a9f3e4dcb4da81365060b0881ec5fffab2640512",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:210c20e7f7585afca2be5418c48b8b5c2c21958c03ed62a4b788f023ce11a658",
+      "text": "The results of this study demonstrated that postharvest processing markedly influenced the E-tongue taste profile of salvia roots. For non-steamed samples, oven drying at 35 °C generally reduced the intensity of taste attributes compared to FD. In contrast, for steamed samples, the majority of the taste attributes were largely unaffected by subsequent drying treatments. The lighter coloured decoctions (Figure 2) observed for the steamed samples suggest that steaming reduced the chemical reactions associated with browning. Previous studies have shown that, during browning, phenolic compounds are oxidised by polyphenol oxidase to form quinones, which subsequently undergo non-enzymatic polymerisation to produce brown pigments [25]. Such oxidation could alter the pool of soluble phenolic compounds available in the aqueous extract and thereby contribute to differences in sensor responses between processing treatments.",
+      "textSha256": "210c20e7f7585afca2be5418c48b8b5c2c21958c03ed62a4b788f023ce11a658",
+      "section": "3.3. Postharvest Processing May Contribute to Taste Profile in Salvia Roots",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:2461c2cf81fa765e520c861cdd0d6b2d7da34471b4e6f64145f761a29bc3832d",
+      "text": "A significant interaction between steaming and drying method was detected for tanshinone I and total tanshinone concentrations, indicating that steaming influenced the response of tanshinones to drying treatments (Table S1). However, post hoc comparisons showed a similar overall pattern regardless of steaming treatment, with 105 °C OD significantly reducing tanshinone concentrations, while only minor differences were observed among the FD, 35 °C, and 60 °C OD treatments (Figure 1). These results suggest that, despite the significant interaction, steaming did not fundamentally alter the overall pattern of tanshinone concentration in relation to the drying method.",
+      "textSha256": "2461c2cf81fa765e520c861cdd0d6b2d7da34471b4e6f64145f761a29bc3832d",
+      "section": "2.1. Effects of Steaming and Drying on Tanshinones",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:2f13b80c15bc257170aa1a77af65edd1bd4306148597071b9c9f37f210fd5a25",
+      "text": "This study demonstrated that postharvest processing influenced both the chemical and sensory quality of salvia roots. Steaming reduced the sensitivity of salvianolic acid B and several taste attributes to subsequent drying conditions. In non-steamed samples, salvianolic acid B varied substantially among drying treatments but remained consistently high following steaming, suggesting that steaming stabilised salvianolic acid B during subsequent processing, potentially through early inactivation of enzymes involved in phenolic oxidation. Similarly, drying-related differences in umami, richness, saltiness and astringent aftertaste were largely absent in steamed samples. In contrast, tanshinone concentrations were predominantly influenced by drying temperature. Overall, steaming may provide a useful pre-treatment for maintaining more consistent chemical and sensory characteristics across drying conditions, although validation using freshly harvested rather than previously frozen roots and under commercial conditions is warranted.",
+      "textSha256": "2f13b80c15bc257170aa1a77af65edd1bd4306148597071b9c9f37f210fd5a25",
+      "section": "5. Conclusions",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:3e1dae8b4b0874a8fc4612a540c9cd4fe6807f4f9413e8ccb78ca7793fc4064a",
+      "text": "Among phenolic acids, salvianolic acid B is the most abundant hydrophilic compound in salvia roots and is strongly associated with antioxidant, anti-inflammatory, and cardioprotective activities [4]. In contrast, lipophilic tanshinones such as cryptotanshinone, tanshinone I, and tanshinone IIA contribute to anti-inflammatory, antimicrobial, and anticancer effects and are widely regarded as key quality markers for medicinal efficacy [5].",
+      "textSha256": "3e1dae8b4b0874a8fc4612a540c9cd4fe6807f4f9413e8ccb78ca7793fc4064a",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:45807bce99b5b9b37fb6fedfde2fb453a5eb74ec5e8370a11d8b86af0638d92c",
+      "text": "Parallel treatment responses of salvianolic acid B with several taste attributes were supported by correlation analysis, with salvianolic acid B positively associated with richness, saltiness and astringent aftertaste and negatively associated with bitterness. Other phenolic compounds, such as rosmarinic acid and salvianolic acid A [1], may have also contributed to the observed taste responses, although their concentrations and contributions were not assessed in this study. Phenolic acids are known to possess strong protein-binding capacities and interact with salivary proline-rich proteins, a mechanism widely recognised as a major contributor to astringency perception [28,29]. This mechanism may also contribute to the positive correlation observed with astringency aftertaste. Although these relationships suggest that changes in phenolic composition may contribute to processing-induced differences in taste; the correlations do not establish salvianolic acid B as the causal determinant of these attributes.",
+      "textSha256": "45807bce99b5b9b37fb6fedfde2fb453a5eb74ec5e8370a11d8b86af0638d92c",
+      "section": "3.3. Postharvest Processing May Contribute to Taste Profile in Salvia Roots",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:48bda0e6030c5591cc4d434d71fcf89b5b36192dc8469f665698bcdb72e545a1",
+      "text": "Salvia miltiorrhiza Bunge (Lamiaceae), commonly known as red-rooted sage or danshen, is a dicotyledonous erect perennial herb commonly used in traditional Chinese medicine (TCM) and is increasingly cultivated to meet growing global demand [1]. Its dried roots are widely used in the treatment of cardiovascular and cerebrovascular disorders, with therapeutic activity attributed to a diverse suite of bioactive compounds, particularly phenolic acids and diterpenoid quinones (tanshinones) [2,3].",
+      "textSha256": "48bda0e6030c5591cc4d434d71fcf89b5b36192dc8469f665698bcdb72e545a1",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:49e646fef86bec6385bc377d2f6d6ede7ffcde507927199d381e5f0215414160",
+      "text": "Taste evaluation of salvia roots was determined using an E-tongue taste sensing system (TS-5000Z; Insent, Atsugi City, Japan). The test sensors detected four basic tastes (sourness, bitterness, umami and saltiness) and three aftertastes (aftertaste-A for astringency, aftertaste-B for bitterness, and richness for umami). Unfortunately, it was not possible to analyse astringency due to technical issues. Initially, the basic taste was measured as the potential difference between the sample and the reference solution set to zero. The measurement cycle consisted of measuring the response to the reference solution (2.24 g of KCl and 0.045 g of tartaric acid in 1 L of distilled water; Vr), the sample solution (Vs) and aftertaste (Vr’) after an initial rinsing procedure, followed by another 330 s cleaning procedure. For each measurement, 35 mL of sample solution was placed into a dedicated beaker, and the sample was continuously monitored for 30 s. Subsequently, the aftertaste of the sample was detected for an additional 30 s. The measurement data were recorded every 1 s. Each sample was measured five times, and the data from the last three measurements were applied for further analysis.",
+      "textSha256": "49e646fef86bec6385bc377d2f6d6ede7ffcde507927199d381e5f0215414160",
+      "section": "4.4. E-Tongue Analysis",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:4dcd8d4a27c99aa751222b7a3ef4878363be41457c9e793e819e7ca73d8f6c8d",
+      "text": "In the present study, all steamed and non-steamed FD samples contained more than 3.0% salvianolic acid B and therefore met the Chinese Pharmacopoeia requirement. In contrast, none of the non-steamed OD samples dried at 35, 60, or 105 °C reached this quality standard. Further analysis revealed that, among the non-steamed OD samples, salvianolic acid B concentration increased progressively with increasing OD temperature. Previous studies have consistently demonstrated that postharvest drying conditions markedly influence salvianolic acid B retention, although the temperature associated with maximum retention varies among studies. Zhou et al. [8] reported that increasing drying temperature promoted the accumulation of phenolic acids and suggested that approximately 130 °C was most favourable for salvianolic acid B preservation. In contrast, Mei et al. [7] found that salvianolic acid B concentration increased with drying temperature, reached a maximum at approximately 100 °C, and subsequently declined at higher temperatures. These differences in the reported temperature response may reflect variation in drying duration, sample preparation and plant material among studies, highlighting ",
+      "textSha256": "4dcd8d4a27c99aa751222b7a3ef4878363be41457c9e793e819e7ca73d8f6c8d",
+      "section": "3.1. Steaming Stabilises Salvianolic Acid B Across Drying Regimes",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:528454d5a2abb36e81de036c2394b98f64a2e4284470ce0d663b388c1c9091a9",
+      "text": "Beyond its traditional medicinal applications, S. miltiorrhiza has attracted increasing attention as a functional food ingredient owing to its rich concentration of bioactive compounds. Consequently, it has been increasingly incorporated into herbal teas, functional beverages, and dietary supplements [11,12,13]. Flavour represents an important quality attribute that can influence consumer acceptance and perceived product quality. Therefore, reliable evaluation of flavour characteristics is important for assessing the quality of S. miltiorrhiza products.",
+      "textSha256": "528454d5a2abb36e81de036c2394b98f64a2e4284470ce0d663b388c1c9091a9",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:554fa44ccdd11108d3c225f287db2d3052160f57df897dba9930ab7df18b6008",
+      "text": "Nevertheless, OD at 105 °C resulted in a lower salvianolic acid B concentration than FD. This finding is likely attributable to the rapid removal of tissue water under low-temperature and low-pressure conditions, thereby minimising enzymatic activity and other postharvest metabolic processes. Consequently, FD better preserves the inherent metabolite profile of plant tissues. Compared with thermal drying, FD therefore provides more effective protection against both enzymatic degradation and heat-induced decomposition of salvianolic acid B.",
+      "textSha256": "554fa44ccdd11108d3c225f287db2d3052160f57df897dba9930ab7df18b6008",
+      "section": "3.1. Steaming Stabilises Salvianolic Acid B Across Drying Regimes",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:5819e3d72c34b1cbe740e6bc581c4694a1e12732b654550d7c720d60a21e1c40",
+      "text": "Postharvest processing is a major determinant of chemical quality in S. miltiorrhiza. The concentrations of both phenolic acids and tanshinones can change substantially after harvest due to physiological and biochemical processes that continue in plant tissues during processing [6,7,8]. Previous controlled oven-drying studies have demonstrated that salvianolic acids—particularly salvianolic acid B—can be synthesised during dehydration, often showing temperature- and time-dependent “reverse V-shaped” dynamics, with maxima reported to arise from a drying temperature of ~130 °C for 40 min [6,8]. More recent metabolomics work also indicates that a key transition in the drying response occurs at around 100 °C, consistent with a shift from predominantly enzymatic processes at lower temperatures to chemically induced transformation at higher temperatures [7].",
+      "textSha256": "5819e3d72c34b1cbe740e6bc581c4694a1e12732b654550d7c720d60a21e1c40",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:5ac05158b3b2b2fd982a0ce17e6d0014d931368bcb4081f24ad1dc4dc4ff907e",
+      "text": "For the analysis of tanshinones, the mobile phase consisted of 0.02% phosphoric acid in water (A) and acetonitrile (B), with a gradient elution as follows: 0–6 min, 39% A; 6–20 min, linear decrease to 10% A. The flow rate was set at 0.3 mL/min. For the analysis of salvianolic acid B, the mobile phase consisted of 0.1% phosphoric acid in water (A) and acetonitrile (B) in a fixed ratio of 7:3 (v/v), with the flow rate also set at 0.3 mL/min.",
+      "textSha256": "5ac05158b3b2b2fd982a0ce17e6d0014d931368bcb4081f24ad1dc4dc4ff907e",
+      "section": "4.3. Chemical Analysis",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:5d617ca62d0eb9c7c546beba70eaa27b831f8e6e5c3638fe98b4e08fa4b32412",
+      "text": "E-tongue analysis was restricted to freeze-dried and 35 °C oven-dried samples because of budget constraints. Four replicate samples from freeze-dried (FD) and 35 °C oven-dried (OD) roots from both steamed and non-steamed treatments were selected. Nine g of sliced salvia roots (5 mm) were extracted in 120 mL of deionized water and incubated in a water bath at 90 °C for 2 h. After centrifugation at 4000 rpm for 10 min, the supernatant was carefully collected prior to E-tongue analysis. Three replicates of commercial dried and sliced salvia roots, obtained from Shandong Province, China, served as control samples for the E-tongue analysis.",
+      "textSha256": "5d617ca62d0eb9c7c546beba70eaa27b831f8e6e5c3638fe98b4e08fa4b32412",
+      "section": "4.4. E-Tongue Analysis",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:5d7194a2f073b9c97b24ac01d24b25821871bd3513f9240e724dc8687476ca36",
+      "text": "Unlike the responses reported for some other TCM herbs, steaming did not produce a consistent directional change in individual taste attributes in the present study. Instead, its primary effect was to reduce the differences between the FD and 35 °C OD treatments. This is in contrast to previous studies in other TCM herbs that demonstrated improvements in taste arising from steaming-induced changes in chemical profiles. For example, steaming Rehmanniae Radix was found to increase sweetness by the hydrolysis of oligosaccharides into higher-sweetness monosaccharides and degradation of bitter iridoid glycosides [26]. Steaming followed by hot-air drying reduced bitterness while enhancing umami of Panax quinquefolius by reducing the concentration of the bitter malonylginsenosides [27]. The comparatively stable taste profile of steamed samples should nevertheless be interpreted in the context of the frozen starting material used in this study. Although all treatments were subjected to the same pre-processing storage conditions, freezing may have altered the tissue integrity and subsequent enzymatic activity. Therefore, the magnitude of the responses observed in this study may differ from ",
+      "textSha256": "5d7194a2f073b9c97b24ac01d24b25821871bd3513f9240e724dc8687476ca36",
+      "section": "3.3. Postharvest Processing May Contribute to Taste Profile in Salvia Roots",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:688dec125fd3d50c7cbfe9564e5930c9cc3219247a4048d442d4ce23d0fbf7ab",
+      "text": "The quantification of tanshinones and salvianolic acid B in the samples was performed in accordance with the methods outlined in the Chinese Pharmacopoeia [33]. Quantitative analysis was carried out using an Agilent 1260 Infinity II LC system equipped with a diode array detector (DAD, UV spectrometer) (Agilent Technologies, Santa Clara, CA, USA). Chromatographic separation was achieved using a Poroshell 120 EC-C18 column (100 mm × 3 mm, 2.7 μm) maintained at 20 °C. The absorption spectra of the compounds were recorded in the range of 190–400 nm, and the detection wavelength was set at 270 and 286 nm for tanshinones and salvianolic acid B, respectively.",
+      "textSha256": "688dec125fd3d50c7cbfe9564e5930c9cc3219247a4048d442d4ce23d0fbf7ab",
+      "section": "4.3. Chemical Analysis",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:6c03fbd03e82b172259bea884c61e57eebb84ec9031542ffd2ff27030437ca04",
+      "text": "A two-way analysis of variance (ANOVA) was conducted to examine the main effects and interaction effects of drying method and steaming on the concentrations of the targeted compounds and taste attributes. Normality and homogeneity of the variance assumptions were evaluated using the Shapiro–Wilk and the Levene’s test, respectively. Tukey’s honestly significant difference (HSD) test was performed as a post hoc multiple comparison procedure to determine significant differences among treatment means. Principal component analysis (PCA) was performed to evaluate the overall variation in taste attributes among samples. Spearman correlation analysis was subsequently conducted to examine relationships between taste attributes and concentrations of chemical compounds using data from all treatments. All data analyses were performed in the R environment (R version 4.3.2) using the ‘bruceR’ and ‘car’ packages.",
+      "textSha256": "6c03fbd03e82b172259bea884c61e57eebb84ec9031542ffd2ff27030437ca04",
+      "section": "4.5. Data Analysis",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:6f576a88267f835f70ee56b2b75d8df0929bb7d10b9d0836e6da6fd21aff0b38",
+      "text": "Traditionally, flavour assessment of traditional Chinese medicinal herbs (TCMHs) has relied largely on subjective sensory evaluation by experienced practitioners, with outcomes strongly influenced by individual perception and experience [14]. However, human sensory evaluation is inherently limited by pronounced subjectivity, considerable inter-individual variability, sensory fatigue, and poor reproducibility [15]. To overcome these limitations, artificial sensory technologies such as the electronic tongue (E-tongue) have emerged as promising tools for the objective and quantitative evaluation of TCMH quality [16,17]. These technologies employ sensor arrays that mimic the human gustatory system and use computational models to process and interpret sensor-generated signals, enabling precise characterisation of taste attributes and discrimination of flavour differences [18,19,20].",
+      "textSha256": "6f576a88267f835f70ee56b2b75d8df0929bb7d10b9d0836e6da6fd21aff0b38",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:77f31e3951cd627cbedb3333350b7f08c699243d53dfe171cb27c3da85afd59d",
+      "text": "The tasteless point represents the sensory threshold below which a taste attribute is generally considered imperceptible to human perception [22]. The tasteless points for sourness and saltiness were −13 and −6, respectively, whereas a value of 0 was defined as the tasteless point for all other taste attributes [22]. In the present study, the sourness values of all salvia roots were below the tasteless point. All other taste attributes exceeded their respective tasteless points, indicating that they could be perceived and contribute to the overall taste profile of salvia roots.",
+      "textSha256": "77f31e3951cd627cbedb3333350b7f08c699243d53dfe171cb27c3da85afd59d",
+      "section": "2.3. E-Tongue Analysis of OD 35 °C and Freeze-Dried Treatments",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:794e72ff06995123fb3a1f6da3b9228591a87ff2616dc2f927b13129545dccc2",
+      "text": "In the present study, the total tanshinone concentrations in samples subjected to FD, 35 °C OD, and 60 °C OD all exceeded the 0.25% requirement of the Chinese Pharmacopoeia. In contrast, all samples dried at 105 °C contained less than 0.25% total tanshinones and therefore failed to satisfy the prescribed quality standard.",
+      "textSha256": "794e72ff06995123fb3a1f6da3b9228591a87ff2616dc2f927b13129545dccc2",
+      "section": "3.2. Tanshinones Are Primarily Sensitive to Drying Temperature Rather than Steaming",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:7c4b13efc721a1d3ab02ab023890b4155cd84d6ac13bc76565bcb11ef5ef7fab",
+      "text": "While drying temperature has received considerable attention, accumulating evidence suggests that other processing parameters, including slicing practices, tissue moisture status, and steaming treatments, can also substantially affect the retention and transformation of bioactive metabolites in S. miltiorrhiza. For example, comparisons of fresh versus conventional processing and different drying modes (sun, shade, and oven) show that the “best” method can vary by compound class [9]. In parallel, metabolomics evidence suggests that enzymatic browning initiated after slicing can be a primary driver of phenolic acid loss and broader metabolic change, and that steaming (and moisture control during slicing) can mitigate browning and better retain phenolic acids, albeit with some reduction in tanshinones [10]. Collectively, these studies highlight compound-specific and process-dependent responses, emphasising an opportunity for targeted evaluation of steaming and drying combinations to optimise key quality markers such as salvianolic acid B and major tanshinones.",
+      "textSha256": "7c4b13efc721a1d3ab02ab023890b4155cd84d6ac13bc76565bcb11ef5ef7fab",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:8b2a28fd0cfe4b01f874ae23a66f98c82e563195e939f61bb1b518e51897e06c",
+      "text": "The PCA loading plot revealed that saltiness, umami, richness, sourness, and the aftertaste of astringency were positively associated with PC1, whereas bitterness was negatively associated with this component (Figure 2D). Consequently, the position of non-steamed 35 °C oven-dried treatment on the negative side of PC1 was primarily related to its stronger bitterness response and lower responses for the other taste attributes (Figure 2D). This interpretation was supported by the radar plot based on ID values, which showed that non-steamed 35 °C oven-dried treatment exhibited the highest bitterness intensity but the lowest responses for sourness, saltiness, umami, richness, and the aftertaste of astringency among all treatments (Figure 2C).",
+      "textSha256": "8b2a28fd0cfe4b01f874ae23a66f98c82e563195e939f61bb1b518e51897e06c",
+      "section": "2.3. E-Tongue Analysis of OD 35 °C and Freeze-Dried Treatments",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:94bbce6302f143b032e8d9352e175ba3a6d2c2e3f121dbf453d40d1020bd45b1",
+      "text": "To ensure inter-day precision, each measurement sequence began with a control sample extraction positioned first in the run order. The data processing software (Insent’s Taste Sensing software) was used to calculate both interpolation addition (IA) and interpolation difference (ID) values for each taste attribute. IA values are calculated to represent the absolute sensor response for each sample, preserving the magnitude of the taste signal. ID calculations were then applied by subtracting the IA value of a control sample, effectively normalising the data by setting the control response to zero. This allows for direct comparison of taste differences between different treatments and E-tongue runs.",
+      "textSha256": "94bbce6302f143b032e8d9352e175ba3a6d2c2e3f121dbf453d40d1020bd45b1",
+      "section": "4.4. E-Tongue Analysis",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:96f4f8db996904f263a0c7d18a5075c776dadcfc2b6feadd51e9ee431f7813a0",
+      "text": "those occurring in freshly harvested roots, and future studies should assess whether the benefits of steaming are maintained under commercial-scale processing of fresh material.",
+      "textSha256": "96f4f8db996904f263a0c7d18a5075c776dadcfc2b6feadd51e9ee431f7813a0",
+      "section": "3.3. Postharvest Processing May Contribute to Taste Profile in Salvia Roots",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:a43649cab20cb276634447127b8d47777a39fdc0d045004369959f2630583a1e",
+      "text": "A notable finding was that steaming reduced the dependence of salvianolic acid B concentration on the subsequent drying method. Following steaming, the salvianolic acid B concentration became largely independent of the subsequent drying method and drying temperature, with all steamed samples consistently remaining above the pharmacopoeia requirement. This protective effect is most likely attributable to the heat treatment during steaming, which may rapidly inactivate browning-related enzymes such as PPO and POD before tissue dehydration begins, thereby preventing the subsequent enzyme-mediated oxidative degradation of salvianolic acid B throughout the subsequent drying process. This interpretation is consistent with the findings of Qiu et al. [10], who reported enhanced accumulation of total phenolic acids in steamed salvia roots.",
+      "textSha256": "a43649cab20cb276634447127b8d47777a39fdc0d045004369959f2630583a1e",
+      "section": "3.1. Steaming Stabilises Salvianolic Acid B Across Drying Regimes",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:a4addddb41634ffcf962fe2e8f402a3084c09e95dd839a2a5ec7b0c2aee309c2",
+      "text": "S. miltiorrhiza is considered to have a faint aroma and a slightly bitter taste [21]. To the best of our knowledge, the sensory properties of S. miltiorrhiza have received relatively little attention, particularly in relation to postharvest processing and associated changes in bioactive compounds. Although previous studies have examined the effects of processing on phytochemical composition, the combined influence of steaming and subsequent drying on chemical and taste characteristics remains poorly understood.",
+      "textSha256": "a4addddb41634ffcf962fe2e8f402a3084c09e95dd839a2a5ec7b0c2aee309c2",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:abb7f264275c3f7d27f70104acda44506a0dca0c3328659f72976eb68352d58b",
+      "text": "that salvianolic acid B retention is determined by the overall processing conditions rather than drying temperature alone.",
+      "textSha256": "abb7f264275c3f7d27f70104acda44506a0dca0c3328659f72976eb68352d58b",
+      "section": "3.1. Steaming Stabilises Salvianolic Acid B Across Drying Regimes",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:c1197c5248877d3165ed76853f7a579fa4ba21fcc23b9a7c4dff1efa65263868",
+      "text": "All samples were subjected to the same frozen-storage conditions (−20 °C) until March 2025, when they were partially thawed at room temperature (15 °C) and processed before slicing (3–5 mm sections) and then assigned to the postharvest treatments. Root samples were subjected to postharvest steaming and drying treatments prior to chemical analysis. Half of the samples were steamed over a water bath (WB5000 D Ratek, Ratek Instruments Pty Ltd., Melbourne, Australia) for 10 min, while the remaining samples were left unsteamed. For steaming, sliced root samples were placed in a single layer on a perforated stainless-steel mesh that was positioned above the boiling water and covered with the water bath lid. Both steamed and unsteamed samples were subsequently dried using one of four methods: freeze-drying (FD; Martin Christ Beta 1-8 LO plus, Osterode am Harz, Germany; condenser temperature set at −50° C), or oven-drying (OD) at 35 °C, 60 °C, or 105 °C. Each treatment combination was replicated four times. Samples were dried to constant weight, which required approximately 96 h under FD, 72 h at 35 °C, 36 h at 60 °C, and 24 h at 105 °C.",
+      "textSha256": "c1197c5248877d3165ed76853f7a579fa4ba21fcc23b9a7c4dff1efa65263868",
+      "section": "4.2. Processing Treatments",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:c684e60c5721631b6e17e09cc56f6d0690e3a3fcbdef8c2b937f2e13af4c72b4",
+      "text": "In contrast to salvianolic acid B, the concentrations of tanshinones were primarily determined by drying temperature, with the greatest reductions occurring at 105 °C, regardless of steaming treatment. These findings are likely associated with the relatively poor thermal stability of tanshinones during prolonged heating. Roth et al. [23] reported that tanshinone I can undergo transformation to tanshinone IIA in solution. Furthermore, Liu and Xia [24] demonstrated that tanshinone IIA exhibits reduced stability at temperatures above 60 °C and is susceptible to thermal degradation. Therefore, the decline in tanshinone concentration observed at elevated drying temperatures may be attributed to thermal degradation and structural transformation occurring during the drying process.",
+      "textSha256": "c684e60c5721631b6e17e09cc56f6d0690e3a3fcbdef8c2b937f2e13af4c72b4",
+      "section": "3.2. Tanshinones Are Primarily Sensitive to Drying Temperature Rather than Steaming",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:ca89d2bef0c9abe2c1adca34d45a63dcd8085d018978c371f3fa1d5b7300d513",
+      "text": "A two-way ANOVA revealed a significant interaction between drying method and steaming treatment on salvianolic acid B concentration (Table S1; Figure 1), indicating that the effect of drying method depended on whether samples had been steamed. In the non-steamed group, FD-treated samples exhibited the highest salvianolic acid B concentration, followed by samples dried at 105 °C. In contrast, samples dried at 35 °C and 60 °C contained substantially lower levels of salvianolic acid B, with no significant difference between these two treatments (Figure 1). Under steaming conditions, salvianolic acid B concentrations remained at relatively high levels across all drying treatments, and no significant differences were detected among drying methods (Figure 1).",
+      "textSha256": "ca89d2bef0c9abe2c1adca34d45a63dcd8085d018978c371f3fa1d5b7300d513",
+      "section": "2.2. Effects of Steaming and Drying on Salvianolic Acid B",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:da6a21956ae27dc1b9e2d03111f51cb44c476f263ebb48b78053dea24323182d",
+      "text": "Enzymatic degradation (visually indicated by browning) is likely to be one of the primary mechanisms responsible for salvianolic acid B loss during postharvest processing. Qiu et al. [10] reported that freshly harvested salvia roots are highly susceptible to enzymatic browning, during which polyphenol oxidase (PPO) and peroxidase (POD) utilise phenolic compounds, including salvianolic acid B, as substrates to catalyse oxidative polymerisation reactions. The resulting high-molecular-weight polymers exhibit reduced extractability and detectability, leading to a lower measured salvianolic acid B concentration. Consequently, higher drying temperatures may alleviate salvianolic acid B loss by rapidly inactivating PPO and POD, thereby suppressing enzymatic oxidation [7,10]. This mechanism is consistent with the temperature-dependent increase in the concentration of salvianolic acid B observed among the OD samples in the present study. However, polyphenol oxidase and peroxidase activities were not measured in this study, so their proposed involvement in salvianolic acid B degradation remains a possible mechanism rather than a demonstrated explanation.",
+      "textSha256": "da6a21956ae27dc1b9e2d03111f51cb44c476f263ebb48b78053dea24323182d",
+      "section": "3.1. Steaming Stabilises Salvianolic Acid B Across Drying Regimes",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:de067abbf8d4270d975fdd7348ce3afc8d3b430534aa9204ca29fd09f2100299",
+      "text": "Among the evaluated taste attributes, saltiness, umami, and aftertaste of astringency exhibited relatively high response values (Figure 2A).",
+      "textSha256": "de067abbf8d4270d975fdd7348ce3afc8d3b430534aa9204ca29fd09f2100299",
+      "section": "2.3. E-Tongue Analysis of OD 35 °C and Freeze-Dried Treatments",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:f01a395ab9022ec539eeb716e94b5cbb2e5a36542ab105ec617efb7ffa848591",
+      "text": "Compound identities of salvianolic acid B and tanshinone IIA were confirmed by comparison of retention times with authenticated commercial standards purchased from 1st Scientific, LLC (San Diego, CA, USA). Tanshinone I was identified based on its relative retention time (RRT = 0.79) with respect to tanshinone IIA, following the Chinese Pharmacopoeia. Salvianolic acid B and tanshinone IIA were quantified from external calibration curves (both R2 = 0.99). The concentration of tanshinone I was calculated using the correction factor specified in the Chinese Pharmacopoeia (f = 1.31), with tanshinone IIA as the reference compound. Cryptotanshinone was not detected in any of the samples. Therefore, total tanshinone concentration was then calculated as the sum of tanshinone I and tanshinone IIA.",
+      "textSha256": "f01a395ab9022ec539eeb716e94b5cbb2e5a36542ab105ec617efb7ffa848591",
+      "section": "4.3. Chemical Analysis",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:f0493c5f61fafc5e1f4e07208d26ab6bbe64a98e34ca08c2dc6fc190161e3a83",
+      "text": "A two-way ANOVA revealed that drying method significantly affected the concentrations of tanshinone I, tanshinone IIA, and total tanshinones (Table S1; Figure 1), whereas the main effect of steaming on these compounds was not significant (Table S1). The concentrations of tanshinone I, tanshinone IIA, and total tanshinone were similar for the FD, 35 °C, and 60 °C OD treatments and significantly higher than those subjected to the 105 °C OD treatment (Figure 1).",
+      "textSha256": "f0493c5f61fafc5e1f4e07208d26ab6bbe64a98e34ca08c2dc6fc190161e3a83",
+      "section": "2.1. Effects of Steaming and Drying on Tanshinones",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:f4d418c65a2cf1bd062970d480bef5e1de218968853e25bc453cfe3b354d8c20",
+      "text": "Three-month-old transplants of S. miltiorrhiza were planted in the field on 20 December 2022 at the Tasmanian Institute of Agriculture Research Farm, located in northwest Tasmania (41°13′ S, 146°16′ E). The soil is a red Ferrosol [31]. Northwest Tasmania is characterised as a high-rainfall temperate climate with an annual mean precipitation of 1152 mm [32]. The plants were harvested in May 2024. Following harvest, roots were cleaned to remove adhering soil and stored frozen prior to laboratory processing. Roots with diameters of approximately 10–20 mm were selected to ensure uniformity across treatments.",
+      "textSha256": "f4d418c65a2cf1bd062970d480bef5e1de218968853e25bc453cfe3b354d8c20",
+      "section": "4.1. Plant Materials",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:f6b7d5d739d7b0c6b137df0db6fa81d8e526e939d4f1b463c3e3a3996951395a",
+      "text": "The dried roots were ground into a fine powder using a ball mill. Precisely 50 mg of the powder was weighed and transferred into a 2 mL centrifuge tube, followed by the addition of 0.5 mL of extraction solvent (methanol for tanshinones; 70% methanol for salvianolic acid B). The mixture was extracted under agitation at 4 °C for 24 h. This procedure was repeated twice, and the supernatants were combined. The pooled extract was centrifuged at 13,000 rpm for 10 min, and the supernatant was stored at −20 °C prior to HPLC analysis.",
+      "textSha256": "f6b7d5d739d7b0c6b137df0db6fa81d8e526e939d4f1b463c3e3a3996951395a",
+      "section": "4.3. Chemical Analysis",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:f78b08e86138add317234fe18bac30584799317e4c73c4f6dd10bcac6afb7ac8",
+      "text": "The absence of a significant steaming effect on total tanshinone concentration suggests that optimisation of tanshinone concentration should focus primarily on drying conditions rather than pre-treatment strategies. Drying at ≤60 °C and FD remain the most effective approaches for preserving the tanshinone concentration. The contrasting responses of salvianolic acid B and tanshinones further demonstrate that different classes of bioactive compounds show distinct responses to postharvest processing because of their different physicochemical properties. Therefore, optimisation of postharvest processing should take into account the physicochemical properties of different classes of bioactive compounds, as well as the intended quality profile of the final product, with processing strategies tailored to prioritise phenolic acids, tanshinones, or a balanced quality profile encompassing both classes of compounds.",
+      "textSha256": "f78b08e86138add317234fe18bac30584799317e4c73c4f6dd10bcac6afb7ac8",
+      "section": "3.2. Tanshinones Are Primarily Sensitive to Drying Temperature Rather than Steaming",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:fc55e8d133f104a5870b683a11632b56f4627270756dc116361fd9fdb888c27c",
+      "text": "The electronic tongue analysis in the present study was performed using aqueous extracts, whereas tanshinones are lipophilic compounds with limited solubility in water [30]. Consequently, although representative of typical decoction preparation, extraction of tanshinones may have been limited in the aqueous samples, which may partly explain the absence of significant correlations with the electronic tongue responses. Furthermore, although astringent aftertaste was measured, astringency could not be assessed because of technical issues. Consequently, further measurements of astringency would be required to clarify the effects of steaming and drying on this aspect of the taste profile.",
+      "textSha256": "fc55e8d133f104a5870b683a11632b56f4627270756dc116361fd9fdb888c27c",
+      "section": "3.3. Postharvest Processing May Contribute to Taste Profile in Salvia Roots",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/molecules31224093:fed0031de43f3371677e471153024bd27254d1908a83442e9267f85ca0518929",
+      "text": "Overall, the observed treatment responses are consistent with a role for enzymatic degradation in salvianolic acid B loss during postharvest processing. FD, elevated drying temperatures, and steaming all reduced salvianolic acid B loss likely by suppressing enzyme activity to varying degrees. Among these treatments, steaming demonstrated the greatest versatility, maintaining salvianolic acid B quality across multiple drying conditions. Consequently, steaming represents a promising pre-treatment strategy that broadens processing flexibility while supporting compliance with pharmacopoeial quality standards.",
+      "textSha256": "fed0031de43f3371677e471153024bd27254d1908a83442e9267f85ca0518929",
+      "section": "3.1. Steaming Stabilises Salvianolic Acid B Across Drying Regimes",
+      "source": {
+        "pmcid": "PMC13806446",
+        "doi": "10.3390/molecules31224093",
+        "url": "https://doi.org/10.3390/molecules31224093",
+        "title": "Effects of Postharvest Processing Methods on Bioactive Compounds and Taste Profile of Salvia miltiorrhiza Bunge",
+        "authors": [
+          "Zheng Jiang",
+          "Naomi Vinden",
+          "Dugald C. Close",
+          "Alieta Eyles"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "46e4ea8dc249cc286c7e05ce846865faa04bc4016c3e8f349f1f6b31ce8593b2",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13806446&retmode=xml",
+        "retrievalSha256": "4b372977512454ed0a3931350e89ba77e4c82f3078ad2b7c08e58006e8623392"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

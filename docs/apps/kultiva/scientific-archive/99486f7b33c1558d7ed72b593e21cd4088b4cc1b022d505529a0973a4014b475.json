@@ -1,0 +1,1349 @@
+{
+  "source": {
+    "pmcid": "PMC13851264",
+    "doi": "10.1093/hr/uhag260",
+    "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+    "authors": [
+      "Lili Zhang",
+      "Chen Zhang",
+      "Chaoyan Chen",
+      "Chunyu Suo",
+      "Geng Zhou",
+      "Xuehao Chen",
+      "Xiaodong Yang"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+    "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+    "reportSha256": "51444d51901852ccd220435351d62ee0e71c1196395bed38587c966e77e343fe",
+    "run": "48728382378",
+    "sha": "c7a15d304031e4aa682889a9158c08d823d41c34",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.1093/hr/uhag260:00860949d3ff2053d4a95cbeb1c97b3aef7dc968da84fe2d47f05fd5600e83a0",
+      "text": "Data were analyzed using statistical software SPSS. Differences in cucumber seedling growth parameters, physiological indices, and aphid populations among treatment groups were compared using analysis of variance (ANOVA) or Student’s t test. Results were represented graphically to visually illustrate the effects of SL on cucumber seedling growth and aphid control.",
+      "textSha256": "00860949d3ff2053d4a95cbeb1c97b3aef7dc968da84fe2d47f05fd5600e83a0",
+      "section": "Data analysis",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:01c594f0fadd7ecb0605319f49d5968571b2d7126a900a3cb9950e73646d454f",
+      "text": "SL was first discovered in root exudates [31] and later gained widespread attention as branching inhibitors [32, 33]. Extensive research has been conducted on the role of SLs in plant growth and development, such as their influence on shoot branching, root architecture, and nutrient absorption [34, 35]. When evaluating the aphid resistance of the obtained transgenic lines with knockout of the SL biosynthesis genes CsCCD7 and CsCCD8, we observed a significant increase in branch number in these knockout lines. This finding is consistent with previous reports in Dactylis glomerata and grapevine, where suppression of CCD7 or CCD8 expression led to increased branching. This branching phenotype further confirms the successful generation of our transgenic lines [36]. In addition to their role in growth and development, SLs also play a crucial role in plant responses to biotic and abiotic stresses [37–41]. However, research on the role of SLs in cucumber resistance to aphids is limited. Our study demonstrates that SLs positively regulate cucumber resistance to aphids. Exogenous application of the SL analog rac-GR24 enhanced cucumber resistance to aphids, while application of the SL inhibit",
+      "textSha256": "01c594f0fadd7ecb0605319f49d5968571b2d7126a900a3cb9950e73646d454f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:170978be7a99b97fdffd6c1ee0e03603dec947bdf70e590d299eeaa04b75c0c5",
+      "text": "The transcriptional regulatory activity was further verified by dual-luciferase reporter assays. The CsCCD7 promoters were cloned into the pGreenII 0800-LUC reporter vector, and the CsMYC2-1and CsMYC2-2 coding sequences were cloned into the pGreenII 62-SK effector vector (Fig. 5B). These constructs were co-transformed into Nicotiana benthamiana leaves for transient expression analysis. The results demonstrated that both CsMYC2-1 and CsMYC2-2 significantly activated the luciferase activity driven by the CsCCD7 promoters (Fig. 5C). To further verify whether CsMYC2-1 and CsMYC2-2 directly bind to the CsCCD7 promoter, we performed an electrophoretic mobility shift assay (EMSA). The HIS-CsMYC2-1 and HIS-CsMYC2-2 fusion proteins expressed and purified from Escherichia coli were incubated with a biotin-labeled CsCCD7 promoter probe. The results showed that both HIS-CsMYC2-1 and HIS-CsMYC2-2 markedly reduced the electrophoretic mobility of the labeled probe, forming clear protein–DNA complex bands (Fig. 5D), whereas the empty HIS protein control produced no shifted bands. When an excess of unlabeled competitor probe was added, the shifted bands were effectively competed away, while a mutat",
+      "textSha256": "170978be7a99b97fdffd6c1ee0e03603dec947bdf70e590d299eeaa04b75c0c5",
+      "section": "CsMYC2 regulates strigolactone homeostasis by upregulating the expression of CsCCD7",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:214cd2502a5499bd75d997fdafd2a7c7084a6d8924c21af879095d366e24bc23",
+      "text": "When plants are subjected to stress, they produce a large amount of ROS, which cause oxidative damage to the plants themselves. To further elucidate the mechanism by which SLs enhance cucumber resistance to aphids, we measured the ROS levels in leaves treated (or untreated) with 10 μM SLs and infested (or uninfested) with aphids for 72 h. The four treatments were named as follows: mock uninfected leaves (M), rac-GR24-treated uninfected leaves (G), mock A. gossypii–infected leaves (A), and rac-GR24-treated A. gossypii–infected leaves (A + G). The results of DAB (3,3′-diaminobenzidine) and NBT (Nitro Blue Tetrazolium) staining were consistent, showing that the ROS levels were the lowest in rac-GR24-treated uninfected leaves (G), followed by mock uninfected leaves (M) and rac-GR24-treated A. gossypii–infected leaves (A + G), while the ROS levels were the highest in mock A. gossypii–infected leaves (A) (Fig. 6A).",
+      "textSha256": "214cd2502a5499bd75d997fdafd2a7c7084a6d8924c21af879095d366e24bc23",
+      "section": "Strigolactone enhanced cucumber resistance to aphids by regulating reactive oxygen species levels",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:2f15e261de92315691fc5ef0b4f8d62f358b0752d8c261ac31f1e40fed6a31f4",
+      "text": "Meanwhile, we detected the expression of CCD7 and CCD8 at different times after spraying the SL analog rac-GR24 and the SL biosynthesis inhibitor TIS108. The results showed that after spraying rac-GR24 at 0, 6, 24, 72, and 120 h, the overall trend of the two genes was to increase first and then decrease. The transcriptional levels of the two genes reached their peaks at 72 h after spraying the SL analog rac-GR24. Compared with the control, the transcriptional level of CsCCD7 was upregulated nearly 5-fold and that of CsCCD8 was upregulated nearly 20-fold at 3 days after spraying SL (Fig. 3D and E).",
+      "textSha256": "2f15e261de92315691fc5ef0b4f8d62f358b0752d8c261ac31f1e40fed6a31f4",
+      "section": "Expression of CCD7 and CCD8 were induced by aphid infection in cucumber leaves",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:31796279d32bbd503ff86db5a4a69e4646fc72ee69df1d4130c2278bfbb1a0ee",
+      "text": "By applying the SL analog rac-GR24 and the SL inhibitor TIS108, we confirmed that SL have aphid-resistant properties. Further, using VIGS technology to transiently silence the SL biosynthesis genes CsCCD7 and CsCCD8, we observed a significant increase in aphid numbers in silenced plants, further demonstrating that SL positively regulates cucumber resistance to aphids. To explore the mechanism of SL-mediated aphid resistance, we measured the activity of antioxidant enzymes in plants treated with SL. The results revealed that SL effectively enhance antioxidant enzyme activity in cucumbers, thereby elucidating the mechanism by which SL improves cucumber resistance to aphids through increased antioxidant enzyme activity.",
+      "textSha256": "31796279d32bbd503ff86db5a4a69e4646fc72ee69df1d4130c2278bfbb1a0ee",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:38a90559a3a0b2d035e0b9eea98870d94543aaf364e937cc0218b5d73a25df2f",
+      "text": "Both biotic and abiotic stresses can lead to the accumulation of reactive oxygen species (ROS), which, when excessive, can cause oxidative damage to plants [22]. In response to oxidative stress, plants enhance the activity of antioxidant enzymes to eliminate surplus ROS and restore internal redox balance [23]. Aphid infestation also induces ROS accumulation in plants, with levels rising sharply within a short period [24, 25]. To combat free radical damage caused by aphids, plants typically rely on their antioxidant systems. Research indicates that compared to aphid-sensitive wheat varieties, aphid-resistant wheat accumulates certain antioxidants, such as phenolics and amino acids, more rapidly and in greater amounts during aphid infestation [26]. Additionally, applying selenium to pea plants has been shown to inhibit pea aphid reproduction, primarily because low concentrations of selenium diminish the oxidative stress induced by aphid feeding on pea leaves [27]. Many studies have demonstrated that SL enhanced plant resistance to abiotic stress by alleviating oxidative stress [28–30]. However, research on how SL improved aphid resistance by boosting antioxidant capacity is limited. ",
+      "textSha256": "38a90559a3a0b2d035e0b9eea98870d94543aaf364e937cc0218b5d73a25df2f",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:38fcb6eb68afb7914dda0beac1d4a6bc5db8c74df67c51233de9df4c11be2bff",
+      "text": "To further investigate the transcriptional regulatory mechanism underlying the involvement of SL biosynthetic genes in cucumber aphid resistance, we performed yeast one-hybrid screening using CsCCD7 as bait. Through this approach, we successfully identified two transcription factors, CsMYC2-1 and CsMYC2-2, which act as upstream positive regulators of CsCCD7 expression. Given that MYC2 is a core transcription factor in the JA signaling pathway and is closely associated with JA-mediated responses, we further evaluated the aphid resistance following exogenous methyl jasmonate (MeJA) treatment. The results showed that foliar application of 2 and 5 μM MeJA significantly enhanced aphid resistance in cucumber plants (Supplemental Fig. S2).",
+      "textSha256": "38fcb6eb68afb7914dda0beac1d4a6bc5db8c74df67c51233de9df4c11be2bff",
+      "section": "CsMYC2 regulates strigolactone homeostasis by upregulating the expression of CsCCD7",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:43ad5fdc11b8346550fa025dd77791e30adc0647a21c401be59270718b5a35c2",
+      "text": "ficantly larger lesions than the wild type, indicating increased susceptibility to fungal infection. Further investigations showed that levels of JA, salicylic acid (SA), and abscisic acid (ABA) were lower in the mutant, suggesting that SL modulates plant defense responses by influencing other hormonal signaling pathways, particularly those associated with JA [21].",
+      "textSha256": "43ad5fdc11b8346550fa025dd77791e30adc0647a21c401be59270718b5a35c2",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:48a8ec7f6586d937a02a91e3d35066f3541923ad59d0a0d9a7e576dc512ebcd2",
+      "text": "Research on SL in cucumbers has primarily focused on growth, development, and resistance to abiotic stresses. For instance, applying high concentrations of GR24 to the axils of cucumber plants significantly inhibited lateral branch growth, primarily due to the downregulation of lateral branch inhibitors (cscls) and blind (csblind) expression [42]. Application of rac-GR24 to cucumber seedlings alleviated the growth inhibition caused by low light, with further studies suggesting that SLs mitigate low light stress by enhancing antioxidant content and sucrose synthase activity [43]. SLs also alleviate salt stress–induced inhibition of cucumber seed germination by improving antioxidant capacity [44]. This study focuses on the role of SLs in regulating cucumber resistance to aphids, elucidating the function of SL biosynthesis genes CCD7 and CCD8 in this process. Our findings provide a theoretical foundation for further understanding the role of SLs in regulating biotic stress responses in cucumbers (Fig. 6).",
+      "textSha256": "48a8ec7f6586d937a02a91e3d35066f3541923ad59d0a0d9a7e576dc512ebcd2",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:558e7f1bd10704dbb582a6665921b4b5914642b307030383f66d09e67516d90d",
+      "text": "ed probe failed to compete, indicating sequence-specific binding. In summary, CsMYC2-1 and CsMYC2-2 directly and specifically bind to the CsCCD7 promoter in vitro. These results indicate that CsMYC2 enhances aphid resistance in cucumber by positively regulating the expression of CsCCD7.",
+      "textSha256": "558e7f1bd10704dbb582a6665921b4b5914642b307030383f66d09e67516d90d",
+      "section": "CsMYC2 regulates strigolactone homeostasis by upregulating the expression of CsCCD7",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:5ab6cb8896a7e3a1793b03d4bac7fd284bbae391942bc453c7ccd07ba2cc2be9",
+      "text": "To further investigate the role of exogenous SL in cucumber resistance to aphids, we performed additional experiments using TIS108, a biosynthesis inhibitor of SL. First, we sprayed TIS108 onto cucumber leaves at the two-leaf-one-heart stage for 3 days and then introduced 10 second-instar aphids onto the leaves. We monitored aphid populations for 10 days, with daily TIS108 applications to aphid-free leaves. The results showed that, compared to the control, aphid numbers significantly increased with both 5 and 10 μM treatments, and the increase was concentration-dependent (Fig. 2A and B). These results indicated that decreasing the content of SL reduced the aphid resistance of cucumber. These results indicates that SL plays an important role in cucumber aphid resistance.",
+      "textSha256": "5ab6cb8896a7e3a1793b03d4bac7fd284bbae391942bc453c7ccd07ba2cc2be9",
+      "section": "Exogenous application of strigolactone analog rac-GR24 and its biosynthesis inhibitor TIS108 modulates aphid resistance in cucumber",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:6f8d1c7a80afe1ccb00876dd2fb0de94e9d225bae1eedb778577621039978e57",
+      "text": "ily applications of rac-GR24 or TIS108 (on leaves without aphids) and counted the total number of aphids after 10 days, using these counts as an indicator of aphid resistance.",
+      "textSha256": "6f8d1c7a80afe1ccb00876dd2fb0de94e9d225bae1eedb778577621039978e57",
+      "section": "Plant growth and treatment",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:72ba66fb71e42674ebcd7391c24521ae8f956062feb44110526a3dc75b13668c",
+      "text": "Aphids are small insects that primarily feed on plant sap [1]. Their prolific reproductive capabilities allow them to generate several generations within a single year [2, 3]. Using specialized mouthparts, aphids pierce, and sap plant tissues, resulting in curling and yellowing of leaves. Additionally, aphids excrete honeydew—a nutrient-rich substance that attracts natural enemies such as ants and bees—leading to synergistic infestations with other pests and further exacerbating crop losses [4]. Moreover, aphids are vectors for various viral diseases. By feeding on virus-infected plants, they can transmit these pathogens to healthy plants, facilitating the spread and outbreak of diseases [5, 6]. The impact of aphids is substantial, as they have a wide host range, capable of infesting nearly all crops and wild plants, including cereals, vegetables, and fruit trees. Consequently, both staple food crops and horticultural plants are vulnerable to aphid damage [7]. Their rapid reproductive rate and increasing pesticide resistance further complicate aphid management [8]. Therefore, it is crucial to explore effective and environmentally friendly methods for aphid control to promote sustai",
+      "textSha256": "72ba66fb71e42674ebcd7391c24521ae8f956062feb44110526a3dc75b13668c",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:7a6509fc2cc6ffc2003965f2e31a4b2743bb45d42002f6fefd75ee7adb655dbf",
+      "text": "To further analyze the differences in ROS levels, we measured the activities of antioxidant enzymes, including superoxide dismutase (SOD), ascorbate peroxidase (APX), glutathione reductase (GR), monodehydroascorbate reductase (MDHAR), and dehydroascorbate reductase (DHAR), in the four treatments. The results showed that compared to M, the application of the SL analog rac-GR24 (G) induced an increase in the activities of these antioxidant enzymes. Compared to M, aphid infestation (A) also induced an increase in antioxidant enzyme activities. The antioxidant enzyme activities were significantly induced in A + G compared to G. However, when facing aphid infestation, the application of rac-GR24 induced the antioxidant enzymes to scavenge excessive ROS in the plants, thereby reducing aphid infestation. Specifically, the antioxidant enzyme activities were significantly higher in A + G compared to A (Fig. 6B). These results suggest that SLs may contribute to enhancing cucumber resistance to aphids, potentially by modulating the activity of key antioxidant enzymes, thereby influencing ROS homeostasis.",
+      "textSha256": "7a6509fc2cc6ffc2003965f2e31a4b2743bb45d42002f6fefd75ee7adb655dbf",
+      "section": "Strigolactone enhanced cucumber resistance to aphids by regulating reactive oxygen species levels",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:7df84c0178f1085b6693d7fca512894b1656e5807613d1893a0ac76ac3c36437",
+      "text": "Strigolactone (SL), as a kind of plant growth hormone, plays multiple roles in plant growth [17]. The biosynthetic pathway of SL has been studied for many years. Important synthetic genes include D27, CCD7/MAX3, CCD8/MAX4, and CYP711As/MAX1 [18]. The synthetic pathway is different in different species, but CCD7 and CCD8, as important synthetic genes of SL, have been reported in many studies. Knockout of CCD8 gene in grapevine increased shoot branching. The results showed that the synthetic gene VvCCD8 of SL has the function of controlling shoot branching in grapevine [19]. Overexpression of grapevine CCD7 in Arabidopsis thaliana improved drought resistance and adaptability to low phosphorus stress. The fundamental reason was that overexpression of VvCCD7 in A. thaliana under drought stress increased the antioxidant enzyme activity and reduced the oxidative damage in plant endosome. Overexpressing VvCCD7 in A. thaliana could maintain normal root growth under low phosphorus stress and enhanced the adaptability to low phosphorus stress [20]. Studies involving the inoculation of Botrytis cinerea on wild-type tomato and the SL-deficient mutant slccd8 revealed that slccd8 exhibited signi",
+      "textSha256": "7df84c0178f1085b6693d7fca512894b1656e5807613d1893a0ac76ac3c36437",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:8548aeb70f2a1b6d574285bd94f2a4509355cb71e0d9cdda602bcd145a1809b0",
+      "text": "To verify whether these two factors directly regulate CsCCD7, we first performed a yeast one-hybrid assay. Promoter fragments of CsCCD7 were cloned into the pAbAi vector and integrated into the Y1HGold yeast genome to generate bait strains (the minimum inhibitory concentration of AbA for both strains was 100 ng/ml). Meanwhile, the full-length coding sequences of CsMYC2-1 and CsMYC2-2 were cloned into the pGADT7 prey vector and transformed into the bait strains for interaction validation. The results showed that both CsMYC2-1 and CsMYC2-2 could bind to the promoters of CsCCD7 (Fig. 5A).",
+      "textSha256": "8548aeb70f2a1b6d574285bd94f2a4509355cb71e0d9cdda602bcd145a1809b0",
+      "section": "CsMYC2 regulates strigolactone homeostasis by upregulating the expression of CsCCD7",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:855c79ad55da6eabd3fc6c3cb9c919e9f5a6778dc346265afa30caceeb0f9fe8",
+      "text": "In this study, we reveal that the strigolactone (SL) biosynthesis genes CsCCD7 and CsCCD8 in cucumber are positively regulated by CsMYC2, a core transcription factor of the JA signaling pathway, and that they enhance aphid resistance by increasing antioxidant enzyme activity.",
+      "textSha256": "855c79ad55da6eabd3fc6c3cb9c919e9f5a6778dc346265afa30caceeb0f9fe8",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:86b2c540dfd373e457f111dd980698e250157e18e120b16f9168b4cee25cee8d",
+      "text": "ay, loss of function of CsCCD7 and CsCCD8 significantly impairs the defense capacity of cucumber against aphids.",
+      "textSha256": "86b2c540dfd373e457f111dd980698e250157e18e120b16f9168b4cee25cee8d",
+      "section": "Knockout of CsCCD7 or CsCCD8 reduces aphid resistance in cucumber",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:8ad6433017ea70c2ddf2a0a54ead5b69c1ec454a10956ab030b4a542e18b6c33",
+      "text": "The full-length coding sequences of CsMYC2-1 and CsMYC2-2 were cloned into the pRYE-His vector, transformed into E. coli BL21(DE3), and induced with 0.25 mM IPTG at 16 overnight. His-tagged fusion proteins were purified by Ni-NTA affinity chromatography. Primers were generated for PCR amplification of pRYE-HIS-MYC2-1 and pRYE-HIS-MYC2-2 (see Table S1). A biotin-labeled probe for the CsCCD7 promoter (containing the predicted G-box motif CGAACGTGGT), along with unlabeled competitor probe (same sequence) and a mutated probe (with the G-box mutated to ATAAATTGTG), was synthesized. Purified protein (1 μg) was incubated with 0.2 pmol of labeled probe in binding buffer for 20 min at room temperature. For competition assays, a 200-fold molar excess of unlabeled probe was added prior to the labeled probe. The reaction mixture was electrophoresed on a 6% nondenaturing polyacrylamide gel in 0.5× TBE (Tris-Borate-EDTA buffer) buffer at 4°C and 100 V, then transferred to a nylon membrane, cross-linked by UV, and detected using a chemiluminescence method to visualize protein–DNA complex retardation.",
+      "textSha256": "8ad6433017ea70c2ddf2a0a54ead5b69c1ec454a10956ab030b4a542e18b6c33",
+      "section": "Electrophoretic mobility shift assay",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:8e31f2833361b761b5eee5fc9732c1602a937a287023e65a6e6e447382e64d5c",
+      "text": "To verify the interaction between the CsCCD7 promoters and CsMYC2-1/2, the promoter fragments were cloned into the pGreenII 0800-LUC vector, and the coding sequences were cloned into the pGreenII 62-SK vector. After sequencing confirmation, the constructs were transformed into A. tumefaciens strain GV3101. The bacterial cultures were grown to an appropriate density, resuspended to OD600 = 1.5, and the transcription factor–harboring bacterial suspension was mixed in equal volumes with the promoter-harboring suspension. Acetosyringone was added, and the mixture was incubated in darkness for 3 h before infiltration into the abaxial side of N. benthamiana leaves (left side: negative control; right side: experimental combinations). The infiltrated plants were kept in darkness for 12 h and then transferred to normal photoperiod conditions. At 2–3 days postinfiltration, leaves were sprayed with luciferin substrate, and luminescence signals were observed using an in vivo imaging system.",
+      "textSha256": "8e31f2833361b761b5eee5fc9732c1602a937a287023e65a6e6e447382e64d5c",
+      "section": "Dual-luciferase assay",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:90cb6cfe4fdd4c5b70ab133a5c267dbdfb94a21045e2b1c94e409747d4e0665d",
+      "text": "When cucumber seedlings reached the one true leaf stage, 40 adult aphids were gently placed on the adaxial surface of the first true leaf of each seedling using a fine brush. The aphids were removed after 0, 6, 24, 72, and 120 h. The leaves were then gently washed and dried, and samples were collected, with three biological replicates for each time point. The samples were subsequently stored at −80°C until further analysis. Total RNA was extracted using the RNA Easy Fast Plant Tissue RNA Extraction Kit (TIANGEN, China). The concentration and purity of RNA were analyzed using the Life Real instrument. RNA samples were standardized to a concentration of 800 ng prior to agarose gel electrophoresis, with successful results indicated by the presence of distinct double bands for further experimentation. Reverse transcription of the RNA into cDNA was performed using the HiScript II Q RT SuperMix for qPCR (+gDNA wiper) kit (Vazyme, China). The qPCR amplification reaction was prepared according to the components outlined in the ChamQ SYBR qPCR Master Mix kit (Vazyme, China). The qPCR was conducted using specialized Quantagene® 96-well plates on the Quantagene q225 instrument. Specific prime",
+      "textSha256": "90cb6cfe4fdd4c5b70ab133a5c267dbdfb94a21045e2b1c94e409747d4e0665d",
+      "section": "qRT-PCR analysis",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:9303c4e8baaf49fe6436ad4d9f57acfbf48e134a3d3af18d936f42e5c4c043ef",
+      "text": "d pGADT7-p53 served as a positive control.",
+      "textSha256": "9303c4e8baaf49fe6436ad4d9f57acfbf48e134a3d3af18d936f42e5c4c043ef",
+      "section": "Yeast one-hybrid assay",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:994d098f8dd017b33254094d6747b455c665592b9feb70bcdb3c58d3a3280d66",
+      "text": "stance to aphids by increasing antioxidant enzyme activity, thereby mitigating oxidative stress (Fig. 7). This is consistent with previous reports that SL protect plant cells from oxidative damage by enhancing antioxidant enzyme activity to scavenge ROS [28, 47, 48]. Existing studies have demonstrated that SLs positively regulated the plant antioxidant enzyme system, thereby enhancing plant tolerance to abiotic stresses. For instance, in tomato, SLs induce the expression of key genes such as heat shock protein HSP70 and cold-responsive factor CBF1 through an ABA-dependent signaling pathway, subsequently activating antioxidant enzyme activities and effectively mitigating oxidative damage caused by heat and cold stress [49]. Similarly, other phytohormones, such as JA, have also been reported to significantly enhance the activities of antioxidant enzymes—including SOD, peroxidase, catalase, and APX—by upregulating the expression of genes involved in the antioxidant defense system. This alleviates membrane lipid peroxidation induced by salt stress in wheat, thereby improving its salt tolerance [50]. Based on these findings, we hypothesize that the mechanism by which exogenous applicati",
+      "textSha256": "994d098f8dd017b33254094d6747b455c665592b9feb70bcdb3c58d3a3280d66",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:a626dfad9a2df6f35405f378038e684276c7f52de59c0919fbc1f99d5395ffb5",
+      "text": "The cucumber green mottle mosaic virus (CGMMV) VIGS system was employed to analyze the functions of CsCCD7 and CsCCD8, following the methodology described by Pan et al. [51]. The recombinant viral vector pV190 was provided by Professor Qinsheng Gu from the Fruit Research Institute of the Chinese Academy of Agricultural Sciences. PCR primers were designed and used to amplify the coding sequences (CDSs) of CsCCD7 and CsCCD8 (see Table S1 for details). These sequences were subsequently inserted into the BamHI site of the pV190 vector to generate pV190-CsCCD7 and pV190-CsCCD8. After verifying the correctness of the sequences through Sanger sequencing, the recombinant vectors were introduced into the Agrobacterium tumefaciens strain GV3101. positive clones were activated, centrifuged, and resuspended in an infection solution to an OD600 of ~0.8. Injection of the cotyledons was performed when the cucumber seedlings reached the stage where the true leaves had just emerged, and subsequent experiments were conducted ~3 weeks postinfection. Silencing efficiency was verified using quantitative real-time PCR (Supplementary Fig. S1).",
+      "textSha256": "a626dfad9a2df6f35405f378038e684276c7f52de59c0919fbc1f99d5395ffb5",
+      "section": "Virus-induced gene silencing",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:a6cbf6037cc0a4bd3cd206b8ad4a5ac53078cefc839d25b8f558f95604c649de",
+      "text": "or TIS108 reduced this resistance (Figs 1 and 2). We observed that CsCCD7 responded more rapidly to the same concentration of SL, whereas CsCCD8 exhibited a delayed response compared to CsCCD7. This may be due to the reported SL biosynthesis pathway, where CCD7 is located upstream of CCD8, allowing CCD7 to respond more quickly to exogenous SL treatment [18].",
+      "textSha256": "a6cbf6037cc0a4bd3cd206b8ad4a5ac53078cefc839d25b8f558f95604c649de",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:ab8156fc4a00967121f0f2edc32bbe5d7939b8dbc058b750af26238142b0eb5b",
+      "text": "Cucumber plants used in this study were from the high-generation inbred line YZU009A. Cucumber seeds were germinated in a constant-temperature incubator at 28°C to ensure uniform sprouting. Once germinated, the seeds were sown into small pots and placed in a climate chamber under controlled conditions: a day/night temperature cycle of 25°C (18 h) and 18°C (6 h), with a light intensity of 12 000 lx and relative humidity maintained between 60% and 90%. These conditions provided optimal growth for the cucumber seedlings. SL analog rac-GR24 was prepared using water as the solvent, with 0.0125% Tween 20 added to facilitate solubility. Solutions of rac-GR24 were prepared at concentrations of 0 (control), 5, and 10 μM. TIS108 was initially dissolved in acetone to create a 10 mM stock solution, which was then diluted with water to final concentrations of 5 and 10 μM. The solution was inverted 10 times to achieve complete dissolution and ensure uniform mixing. When the cucumber seedlings had grown to the 7-day-old stage, individuals with uniform growth were selected for treatment. Different concentrations of rac-GR24 and TIS108 solutions were applied through foliar spraying. We continued da",
+      "textSha256": "ab8156fc4a00967121f0f2edc32bbe5d7939b8dbc058b750af26238142b0eb5b",
+      "section": "Plant growth and treatment",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:b09aa9def4eff4e809e4137a40aa1573468bec3f9bfea8c1d19c998be1b3807b",
+      "text": "After treating cucumber leaves with the SL biosynthesis inhibitor TIS108 for 0, 6, 24, 72, and 120 h, the expression trends of CsCCD7 and CsCCD8 were different. The expression level of CsCCD7 kept increasing after TIS108 treatment, reached the maximum at 72 h of treatment, approximately five times that of the control (Fig. 3F). The expression level of CsCCD8 first increased and then decreased, reaching the maximum at 24 h, approximately three times that of the control (Fig. 3G).",
+      "textSha256": "b09aa9def4eff4e809e4137a40aa1573468bec3f9bfea8c1d19c998be1b3807b",
+      "section": "Expression of CCD7 and CCD8 were induced by aphid infection in cucumber leaves",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:b16e186d7c9c2b1fafe6c60c6fea159bfdcfbf708774e24c9222065bba2b22e1",
+      "text": "To assess antioxidant enzyme activity, 0.1 g of leaf tissue was grounded on ice and mixed with 1 ml of extraction buffer, followed by homogenization. The mixture was centrifuged at 8000 × g for 10 min at 4°C, and the supernatant was collected for enzyme activity assays. Enzyme activities were measured according to the manufacturer’s instructions provided with commercial kits. The activities of SOD, APX, GR, MDHAR, and DHAR were determined using the following kits: SOD Kit® (SKU: BC0175, Solarbio), APX Kit® (SKU: BC0225, Solarbio), GR Kit® (SKU: BC1165, Solarbio), MDHAR Kit® (SKU: BC0655, Solarbio), and DHAR Kit® (SKU: BC0665, Solarbio). Measurements were conducted on a fully automatic microplate reader (EPOCH2, BioTek).",
+      "textSha256": "b16e186d7c9c2b1fafe6c60c6fea159bfdcfbf708774e24c9222065bba2b22e1",
+      "section": "Antioxidant enzyme activity assay",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:b299d87b031885f83e3238c21e544f79da4bce9bf6cd3837c174904c71862efa",
+      "text": "Based on the above results, we illustrate a key regulatory module underlying SL-mediated defense against aphids in Cucumis sativus. The biosynthesis of SL is initiated from 9-cis-β-carotene, which undergoes sequential cleavage catalyzed by CsCCD7 and CsCCD8. Specifically, the transcription factor CsMYC2 directly activates the expression of CsCCD7, driving the conversion of 9-cis-β-carotene into 9-cis-β-apo-10′-carotenal, which is further converted to SL by CsCCD8. Upon aphid infestation, SL enhances aphid resistance in cucumber (symbolized by the red lightning bolt) by activating the antioxidant enzyme system to suppress ROS outburst.",
+      "textSha256": "b299d87b031885f83e3238c21e544f79da4bce9bf6cd3837c174904c71862efa",
+      "section": "Strigolactone enhanced cucumber resistance to aphids by regulating reactive oxygen species levels",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:bde3806b9f2099a24e756426b93eb8e64747831555f71abe137eeaad6dd58fb3",
+      "text": "In the yeast one-hybrid assay, promoter fragments of CsCCD7 were amplified from cucumber genomic DNA and cloned upstream of the AUR1-C reporter gene in the pAbAi vector. The resulting bait plasmids were linearized and integrated into the genome of the Y1HGold yeast strain. Transformants were selected on YPDA medium containing aureobasidin A (AbA). The minimum inhibitory concentration of AbA for each bait strain was determined to be 100 ng/ml by inoculating yeast cells onto SD/-Ura medium supplemented with increasing concentrations of AbA. Meanwhile, the full-length coding sequences of CsMYC2-1/2 were amplified from cucumber cDNA and cloned into the pGADT7 prey vector. These constructs were subsequently transformed into the Y1HGold strain harboring the bait sequences. For interaction assays, yeast strains carrying both the promoter bait and the transcription factor prey were cultivated to an OD600 of 0.2, and then spotted onto SD/-Leu medium with or without 100 ng/ml AbA. The plates were incubated at 28°C for 3–5 days, and yeast growth was recorded as an indicator of protein–DNA interaction. The empty pGADT7 vector was used as a negative control, while the combination of p53-AbAi an",
+      "textSha256": "bde3806b9f2099a24e756426b93eb8e64747831555f71abe137eeaad6dd58fb3",
+      "section": "Yeast one-hybrid assay",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:c4d8ce1a5833955db651324d00927720578097a3a1fa2391b07dde06f70fb4b9",
+      "text": "Select healthy cucumber seedlings with one leaf and one heart, free from pests and diseases, and divide them into four groups: mock uninfected leaves (M), 10 μM rac-GR24-treated uninfected leaves (G), mock Alternaria gossypii–infected leaves (A), and 10 μM rac-GR24-treated A. gossypii–infected leaves (A + G). During the experimental procedure, the rac-GR24 solution should be precisely applied to the primary true leaf of cucumber seedlings. Following three consecutive days of treatment, the leaves should be gently rinsed with deionized distilled water (ddH2O) and subsequently blotted dry using sterile filter paper. Then, immerse the leaves in the DAB staining solution, incubate at room temperature away from light for 6 h until the positive areas show deep brown, remove, and rinse with ddH2O for five times, dry with filter paper, and then immerse in 95% ethanol at 40°C water bath for 16 h. During this period, replace the fresh 95% ethanol several times to better remove the chlorophyll. Rinse again with ddH2O for five times, absorb the excess water with filter paper, and then immerse in the DAB sample preservation solution for 30 min, then remove and take a photo. Leaf tissues previou",
+      "textSha256": "c4d8ce1a5833955db651324d00927720578097a3a1fa2391b07dde06f70fb4b9",
+      "section": "Reactive oxygen species staining",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:c6cb896b4af47dfd7108f04269bf79b962f1cf626d18ce39ac07b6b4480c0691",
+      "text": "Plants defend themselves against aphid infestation by activating a multifaceted defense network, in which phytohormones act as central signaling molecules. JA-mediated defense responses have been extensively characterized across various species, with the transcription factor MYC2 serving as a master regulator of the JA signaling pathway by orchestrating downstream gene expression. In this study, using yeast one-hybrid and dual-luciferase reporter assays, we demonstrate for the first time that MYC2 positively regulates the expression of CCD7, a key SL biosynthesis gene, thereby enhancing aphid resistance in cucumber. These findings indicate a close crosstalk between SL and JA signaling pathways. Previous work in tomato has shown that SL deficiency leads to reduced JA levels and suppressed expression of JA-responsive genes such as PinII, consequently attenuating resistance against fungal pathogens, suggesting that SL generally contributes positively to plant defense [21]. However, whether impaired SL biosynthesis reciprocally affects JA homeostasis and its downstream gene expression in the context of cucumber aphid resistance remains to be further elucidated. Notably, the regulatory ",
+      "textSha256": "c6cb896b4af47dfd7108f04269bf79b962f1cf626d18ce39ac07b6b4480c0691",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:ce924c8c133061316204e5fed9eacada124996631e9344222a56ab4999841144",
+      "text": ". In the study on Brassica napus cv., it was demonstrated that MYC2, a core transcription factor in the JA signaling pathway, is downregulated in response to Myzus persicae infestation [15]. In Arabidopsis, MYC2 not only functions as a central component of the JA signaling pathway but also collaborates with ANAC transcription factors to regulate aphid resistance [16]. However, the mechanism by which MYC2 regulates cucumber resistance to aphids remains to be elucidated.",
+      "textSha256": "ce924c8c133061316204e5fed9eacada124996631e9344222a56ab4999841144",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:d09b722a701dc0e71bb8fb42d6391f16b9688b74fad25faf0ae2abcc516a7722",
+      "text": "Previous studies have demonstrated that phytohormones are involved in plant resistance to aphids. Among plant hormones, jasmonic acid (JA) was well documented for their roles in aphid resistance. Research indicates that JA levels are elevated in soybean plants with resistance traits [9]. An intermediate in the JA biosynthesis pathway, OPDA, promotes callose accumulation, enhancing resistance to the corn leaf aphid [10]. Further investigations revealed that OPDA prolongs aphid saliva secretion, which is a marker for aphid suppression of plant defense responses [11]. In soybean plants resistant to aphids, JA-isoleucine (JA-Ile) levels increase only during nontoxic aphid infestations, as toxic aphids do not induce JA-Ile accumulation. Additionally, applying JA-Ile can reduce subsequent populations of toxic aphids [12]. MYC2 functions as a key regulatory hub in the JA signaling pathway, orchestrating plant responses to pathogen infection, abiotic stress, and developmental processes [13]. It not only promotes the expression of downstream transcription factors but also modulates the synthesis of upstream JAZ repressor proteins, thereby establishing a complex feedback regulatory loop [14]",
+      "textSha256": "d09b722a701dc0e71bb8fb42d6391f16b9688b74fad25faf0ae2abcc516a7722",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:d4e938fe2decf90293ac043601126d12951b37768543715cbb943df3f4843f76",
+      "text": "rs for the selected genes are listed in Supplemental Table S1. The gene IDs are detailed in Supplemental Table S2.",
+      "textSha256": "d4e938fe2decf90293ac043601126d12951b37768543715cbb943df3f4843f76",
+      "section": "qRT-PCR analysis",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:d5273efaa8c916ca378c6aa831e67ee80a81c23d01d2fd0d472e15fb29cc0d1c",
+      "text": "To test the role of SL in cucumber resistance to aphids, we sprayed leaves with 0, 5, or 10 μM rac-GR24 for 3 days, then added 10 aphids per plant. We continued spraying leaves without aphids daily and counted the aphids after 10 days. Results indicated that the application of 5 μM rac-GR24 reduced aphid populations by ~25%, while the 10 μM treatment resulted in a 60% reduction compared to the control (Fig. 1A and B). Notably, the 10 μM concentration exhibited significantly greater aphid resistance than the 5 μM treatment. The above results showed that exogenous application of SL could improve the aphid resistance of cucumber.",
+      "textSha256": "d5273efaa8c916ca378c6aa831e67ee80a81c23d01d2fd0d472e15fb29cc0d1c",
+      "section": "Exogenous application of strigolactone analog rac-GR24 and its biosynthesis inhibitor TIS108 modulates aphid resistance in cucumber",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:d95fdbc249fbf022ec5618d1583850c304cce4117b0f0dc55b53dcea07f890ff",
+      "text": "To further investigate the regulatory role of SLs in cucumber aphid resistance, this study conducted a functional analysis of the key SL biosynthesis genes CsCCD7 and CsCCD8. Using the high-generation inbred cucumber line ‘9930’, we successfully generated knockout lines for CsCCD7 and CsCCD8 via CRISPR/Cas9 gene editing, obtaining two independent homozygous lines for each gene (Fig. 4A and B). Sequencing results confirmed that each knockout line carried nucleotide insertions or deletions, leading to frameshift mutations and premature termination of protein translation. Second-instar aphids were inoculated onto the treated plants, and aphid population numbers were statistically analyzed 10 days postinfestation (Fig. 4C). As shown in the figure, the obtained transgenic plants exhibited an obvious increased branching phenotype. The results showed that aphid populations on both CsCCD7 and CsCCD8 knockout plants were significantly higher than those on the control group. Specifically, aphid numbers on CsCCD7 knockout lines were ~1.8-fold higher than the control, while those on CsCCD8 knockout lines were ~1.9-fold higher (Fig. 4D). In conclusion, as core genes in the SL biosynthesis pathw",
+      "textSha256": "d95fdbc249fbf022ec5618d1583850c304cce4117b0f0dc55b53dcea07f890ff",
+      "section": "Knockout of CsCCD7 or CsCCD8 reduces aphid resistance in cucumber",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:e173bcac63e7b9232876616e984dde5c5d37dc854a59c97806a4918ef80d911d",
+      "text": "Taken together, these results suggest that the expression of SL biosynthesis genes, CsCCD7 and CsCCD8, is upregulated in response to aphid infestation, indicating their potential involvement in cucumber’s defense response against aphids.",
+      "textSha256": "e173bcac63e7b9232876616e984dde5c5d37dc854a59c97806a4918ef80d911d",
+      "section": "Expression of CCD7 and CCD8 were induced by aphid infection in cucumber leaves",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:eceb19a8951892fdb0eb4975ecb0ba793eb9f1efb949ffef5e8ad4bc88e5b5a6",
+      "text": "Before the experiment, aphids (Aphis gossypii Glover) were cultured in a controlled environment until reaching a sufficient population to ensure they were healthy and active. Cucumber seedlings with one true leaf were subjected to chemical treatments. The treatment solutions were applied to the seedlings through foliar spraying over three successive days. Following this, 10 second-instar aphids were gently placed on the adaxial surface of the first true leaf using a fine brush, while an equal number of untreated cucumber seedlings were maintained as controls. After the aphids were introduced, all cucumber seedlings were individually covered with insect netting. Treatments were applied daily at the same time for 10 days. At the end of this period, the insect nets were removed, and the total number of aphids on each plant was counted.",
+      "textSha256": "eceb19a8951892fdb0eb4975ecb0ba793eb9f1efb949ffef5e8ad4bc88e5b5a6",
+      "section": "Aphid resistance screening",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:f29f00280d376aff591adb373ab3388487a683c543e962d557121928b4d04a3d",
+      "text": "sly stained with DAB were subsequently processed for NBT staining through overnight (12-h) incubation in staining solution under dark conditions. Poststaining, the samples were extensively washed with ddH2O using five consecutive washing steps. Place the leaves on filter paper to absorb excess moisture, then immerse in the tissue decolorization solution and treat at 75°C for 40 min until completely decolorized, then take a photo. It is necessary to strictly control the processing time, solution volume, and environmental conditions (such as temperature and light) to ensure that all treatment groups are conducted under the same and suitable conditions to accurately assess the effect of SL on the level of ROS in cucumber leaves.",
+      "textSha256": "f29f00280d376aff591adb373ab3388487a683c543e962d557121928b4d04a3d",
+      "section": "Reactive oxygen species staining",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:f3515f43ca53614e95c6411739e951bc8e4aa5d4df4a0a9b1c23ab836d600be7",
+      "text": "on of SLs enhances antioxidant enzyme activity may involve crosstalk with other hormonal signaling pathways or direct activation of key genes in the antioxidant defense system, collectively strengthening the plant’s capacity to resist oxidative stress.",
+      "textSha256": "f3515f43ca53614e95c6411739e951bc8e4aa5d4df4a0a9b1c23ab836d600be7",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:f3eb2c4dfaac3e2313dae5c15f5f8834934a9c4e6d00b78a96f2a786839923a7",
+      "text": "When plants are infested by aphids, they accumulate significant amounts of ROS. To counteract oxidative damage, plants activate ROS scavenging systems. In plants, ROS scavenging is regulated by a series of nonenzymatic and enzymatic antioxidants. Ascorbate and glutathione, as key nonenzymatic antioxidants, protect plant cells from oxidative stress by maintaining cellular redox balance [45]. The ROS scavenging process involves the conversion of superoxide anions to hydrogen peroxide by SOD. Hydrogen peroxide is then converted to water by APX. In plant cells, the ASC-GSH cycle components, including APX, MDHAR, DHAR, and GR, play a more effective role in H2O2 detoxification [46]. Our study shows that aphid infestation increases ROS levels in cucumber leaves, but exogenous application of SLs significantly reduces ROS levels. We further measured the activities of antioxidant enzymes, including SOD, APX, DHAR, MDHAR, and GR, in aphid-infested leaves with and without SL application. The results indicate that the activities of these antioxidant enzymes were significantly higher in SL-treated leaves compared to untreated leaves (Fig. 6). These findings suggest that SLs enhance cucumber resi",
+      "textSha256": "f3eb2c4dfaac3e2313dae5c15f5f8834934a9c4e6d00b78a96f2a786839923a7",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:f5a91c87ca5d3ea47b23eaae599e6e3aa6c2db3f59dd4b40c58eee56e6e49479",
+      "text": "patterns exhibit considerable interspecific diversity. In cotton resistance against Verticillium wilt, GbMYC2 has been reported to bind to the promoters of CCD7/CCD8 and repress their expression, forming a negative feedback loop to maintain hormonal homeostasis [40]. This contrasts sharply with our finding that MYC2 promotes CCD7 expression in cucumber. Such divergent regulatory directions reveal the remarkable plasticity and specificity of the MYC2-SL module across different species and in response to distinct biotic stressors (e.g. aphids vs. fungi), providing new insights into the complexity of hormonal interaction networks in plants.",
+      "textSha256": "f5a91c87ca5d3ea47b23eaae599e6e3aa6c2db3f59dd4b40c58eee56e6e49479",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:fb70d73a6b39adf4094cc99c4966fd1728ed92ff6e3207339b689994d03e122a",
+      "text": "Our preliminary experiments using virus-induced gene silencing (VIGS) confirmed that silencing CsCCD7 and CsCCD8 reduces aphid resistance in cucumber (Supplementary Fig. S1). To further validate these findings, we successfully generated knockout mutants for both genes using CRISPR/Cas9 technology in this study.",
+      "textSha256": "fb70d73a6b39adf4094cc99c4966fd1728ed92ff6e3207339b689994d03e122a",
+      "section": "Knockout of CsCCD7 or CsCCD8 reduces aphid resistance in cucumber",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:fdcc4a3771aa5f2c93e12cdb9843cf2b9579d7bfdf88b657b2a2ac68cb44f927",
+      "text": "To investigate the role of SL biosynthesis genes CCDs in cucumber aphid resistance, we constructed phylogenetic trees for Arabidopsis and cucumber. The gene CsaV3_6 G008730 was designated as CsCCD7 (red dot), and CsaV3_2G012080 was designated as CsCCD8 (orange dot) (Fig. 3A). Cucumber leaves were infested with 40 adult aphids, and samples were collected at 0, 6, 24, 72, and 120 h postinfestation to analyze the expression of CsCCD7 and CsCCD8. The results showed that both genes responded significantly after aphid inoculation. The expression level of CsCCD7 was the highest at 72 h after aphid inoculation, ~2.5 times higher than that of the control (Fig. 3B). The expression level of CsCCD8 kept increasing after aphid inoculation and reached the maximum at 72 h after inoculation, with the expression level being approximately four times that of the control (Fig. 3C).",
+      "textSha256": "fdcc4a3771aa5f2c93e12cdb9843cf2b9579d7bfdf88b657b2a2ac68cb44f927",
+      "section": "Expression of CCD7 and CCD8 were induced by aphid infection in cucumber leaves",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/hr/uhag260:ff43079f711b9ced3768590c908b842007d601253cf29ea8b59376752128dd2c",
+      "text": "In this study, CRISPR/Cas9 gene-editing technology was employed to generate transgenic cucumber lines. Specifically, specific sgRNAs were designed using CRISPR-P 2.0 and cloned into the pCS4106 vector, which carries the spectinomycin resistance gene (aadA). Following sequence verification, the recombinant vectors were transformed into A. tumefaciens strain EHA105 via the freeze–thaw method. Cotyledons from cucumber inbred line CCMC, harvested 2 days after germination, were used as explants for Agrobacterium-mediated transformation. After co-cultivation under alternating dark/light conditions, the explants were subjected to successive stages of selection, elongation, and rooting on media supplemented with 50 mg/L spectinomycin to regenerate transgenic seedlings. Putative transgenic plants were initially screened by PCR for the aadA marker gene, and gene mutations at the target sites were confirmed by PCR amplification and sequencing of the T1 generation.",
+      "textSha256": "ff43079f711b9ced3768590c908b842007d601253cf29ea8b59376752128dd2c",
+      "section": "CRISPR/Cas9-mediated generation of cucumber knockout lines",
+      "source": {
+        "pmcid": "PMC13851264",
+        "doi": "10.1093/hr/uhag260",
+        "url": "https://doi.org/10.1093/hr/uhag260",
+        "title": "Strigolactone enhances aphid resistance by increasing antioxidant enzyme activity in cucumber",
+        "authors": [
+          "Lili Zhang",
+          "Chen Zhang",
+          "Chaoyan Chen",
+          "Chunyu Suo",
+          "Geng Zhou",
+          "Xuehao Chen",
+          "Xiaodong Yang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8b04e28a9fd74232ddf8ca199924bf42905841567db46b0c045637a9e40a87d3",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851264&retmode=xml",
+        "retrievalSha256": "572b47fdfeb1fba78e6e03c2a857203f9b9350caa606ac4b7be3ee4993b3ea56"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

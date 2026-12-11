@@ -1,0 +1,1654 @@
+{
+  "source": {
+    "pmcid": "PMC13850838",
+    "doi": "10.1111/jbg.70072",
+    "url": "https://doi.org/10.1111/jbg.70072",
+    "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+    "authors": [
+      "Laura B. da C. Pereira",
+      "Viviane A. Ligori",
+      "Hinayah R. de Oliveira",
+      "Eula R. Carrara",
+      "Carolina A. de S. D. Muniz",
+      "Edson L. de A. Ribeiro",
+      "Lenira E. F. Zadra"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+    "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+  },
+  "fragments": [
+    {
+      "id": "10.1111/jbg.70072:01caebf6f2a44be803a37211ad98b9af256f79edde4f7dd669da7489a09c52f0",
+      "text": "The diseases evaluated in this study (i.e., CD, BP, UI, and TF) represent important causes of morbidity and mortality in the first months of calf life, directly affecting animal performance and the economic viability of dairy production systems. The h 2 estimates obtained in this study for CD and BP (Table 3) confirm the low values previously reported in the literature for Holstein cattle (Schneider et al. 2010; Haagen et al. 2021). Heritability estimates for both calf diarrhoea and respiratory disease are in the low‐to‐moderate range, typically from 0.02 to 0.24 in Canadian Holstein (Lynch et al. 2024). Estimates can vary significantly depending on factors like disease prevalence, study methodology, and data quality.",
+      "textSha256": "01caebf6f2a44be803a37211ad98b9af256f79edde4f7dd669da7489a09c52f0",
+      "section": "Variance Components and Heritabilities",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:03b40b5359a9d59aa36f033551d73181af38fda63eaaef6b6e340c0d38202dab",
+      "text": "likely due to greater diagnostic objectivity of UI via palpation/inspection compared to the subjective faecal and respiratory scoring for CD and BP, which increases phenotypic misclassification and reduces heritability estimates (Lynch et al. 2024).",
+      "textSha256": "03b40b5359a9d59aa36f033551d73181af38fda63eaaef6b6e340c0d38202dab",
+      "section": "Variance Components and Heritabilities",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:0787e2174c264d75d30a2e35efd7e55a40589b6340ebbe44a939e1f8fa666e84",
+      "text": "Unlike BW, W70 is a trait that has been explored little in the literature, as weaning age varies widely according to management. The h 2 estimate for W70 was 0.27 ± 0.02 (Table 3), indicating moderate genetic control. For ADG up to 70 days, the estimate was lower, at 0.17 ± 0.02 (Table 3), suggesting a greater influence of environmental factors such as nutrition, health, and pre‐weaning management, as well as disease occurrence, especially in tropical systems. This difference between W70 and ADG can be explained by the fact that W70 reflects accumulated weight, whereas ADG expresses a growth rate that is more sensitive to environmental variation. In the Holstein breed, h 2 estimates for early growth traits vary widely, ranging from 0.45 to 0.79 (36–69 days; Coffey et al. 2006; Brotherstone et al. 2007). In contrast, estimates for Gir populations are generally lower, ranging from 0.11 to 0.31 (Muniz et al. 2005; Knackfuss et al. 2006). These results reinforce the predominance of environmental effects on early growth in this breed.",
+      "textSha256": "0787e2174c264d75d30a2e35efd7e55a40589b6340ebbe44a939e1f8fa666e84",
+      "section": "Variance Components and Heritabilities",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:084bbc4476394c9a89fd8553d3d6ad3d0e8ffd6b3193729b464092a31681b374",
+      "text": "For BP, the h 2 of 0.05 reported in Norwegian Red cattle (Heringstad et al. 2008) is similar to the value estimated in this study (Table 3), indicating low genetic variability for BP. Similar heritabilities have been reported in Holstein and Fleckvieh cattle from Austria, Canada, China, and the United States for BP, ranging from 0.03 to 0.09 (Fuerst‐Waltl et al. 2010; Henderson et al. 2011; McCorquodale et al. 2013; Haagen et al. 2021; Zhang et al. 2022; Lynch et al. 2024). Likewise, for CD, estimates ranging from 0.02 to 0.06 have been reported in these breeds, confirming the predominantly environmental nature of their occurrence. These results reinforce that, although some genetic variability exists for BP and CD, environmental factors largely determine the occurrence of these diseases, particularly under tropical or semi‐extensive conditions. For UI, the h 2 estimate of 0.13 reported by Henderson et al. (2011) in Holstein breed is similar to the value observed for the Girolando breed in this study (Table 3), indicating that this genetic parameter is consistent across populations for this trait. Although still of low magnitude, the h 2 for UI was higher than those for CD and BP, ",
+      "textSha256": "084bbc4476394c9a89fd8553d3d6ad3d0e8ffd6b3193729b464092a31681b374",
+      "section": "Variance Components and Heritabilities",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:09f6db8e819b317cad883ec9e49a6cfc56e123a8f4842f5c76af96c1a5c40002",
+      "text": "Tick fever is particularly relevant in tropical production systems because the disease is transmitted by ticks (Rhipicephalus spp.), whose populations are favoured by heat and humidity typical of these regions. Under these conditions, animals are constantly exposed to the vectors, increasing the incidence of anaemia, reduced weight gain, mortality, and reproductive losses (Costa et al. 2021). In this study, the h 2 estimated for TF was low (0.04; Table 3), considering the joint occurrence of anaplasmosis and babesiosis, and lower than the value reported by Romero et al. (2023), who estimated an h 2 of 0.09 for seropositivity to A. marginale and B. bigemina in dairy cattle in Mexico. This difference may be attributed to different evaluation criteria (clinical occurrence versus seropositivity) and to herd‐specific conditions. The low magnitude of h 2 reinforces the difficulty of achieving genetic progress through direct selection against clinical disease, with indirect selection for resistance to the tick vector being more efficient, as this trait presents higher heritability, especially in Zebu breeds and their crosses (Shyma et al. 2015; Cardoso et al. 2021; Feltes et al. 2021).",
+      "textSha256": "09f6db8e819b317cad883ec9e49a6cfc56e123a8f4842f5c76af96c1a5c40002",
+      "section": "Variance Components and Heritabilities",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:0eff738207e1173fa5bb6a6f4d0d37880c53afcba810d84c63bf71705aca936a",
+      "text": "Recent studies focused on the Holstein breed have recognized the need to understand the relationships between early growth, disease occurrence, and reproductive performance (Walsh et al. 2011; Heinrichs et al. 2017; Oliveira, Reis, and dos Santos 2024). However, most genetic studies on crossbreed dairy cattle have focused on multiple trait analyses for yield and type traits in Europe (mainly under temperate climates; Meyer et al. 1987; Misztal et al. 1992), leaving specific knowledge about Zebu dairy breeds and their crosses under tropical conditions still limited (Lagrotta et al. 2010). This gap limits the optimization of integrated management and genetic selection strategies in tropical dairy production systems. Therefore, the aim of this study was to evaluate the genetic and phenotypic associations among growth, disease occurrence, and reproductive performance traits in Girolando cattle during the calf‐to‐heifer period, in order to understand how these relationships may influence calf health and reproductive precocity in Girolando dairy females.",
+      "textSha256": "0eff738207e1173fa5bb6a6f4d0d37880c53afcba810d84c63bf71705aca936a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "tropical": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:11e712d438bd05cc1ecc1e1487a3b2be4887423198be97268ba2e973e752d079",
+      "text": "Some limitations of the present study should be acknowledged, which in turn open avenues for future research. First, the data were sourced from a single, high‐management commercial farm. While this provides a detailed and consistent dataset, it may limit the generalizability of our findings to other herds with different management practices, genetic backgrounds, or environmental conditions. In addition, the diagnosis of health traits relied on clinical observations rather than laboratory‐confirmed etiological agents. For instance, bovine tick fever was recorded based on a set of clinical signs without distinguishing between Anaplasma and Babesia infections. This approach, while practical for on‐farm data collection, can introduce diagnostic inaccuracies and may have contributed to the low heritability estimates. Therefore, future studies would benefit significantly from incorporating data from multiple herds across diverse tropical production systems and integrating other diagnostic tools to improve the accuracy of health phenotypes and validate the genetic correlations identified here.",
+      "textSha256": "11e712d438bd05cc1ecc1e1487a3b2be4887423198be97268ba2e973e752d079",
+      "section": "Limitations and Future Directions",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:1e1434e7d29e0c5b5fb1f08b9270f26821a4a241fbc56f7f8b18b6980dbbeed1",
+      "text": "Genetic correlations reflect the sharing of genetic bases among different traits caused by pleiotropy (Malhado et al. 2002; Falconer and Mackay 2009). Positive correlations among growth traits indicate that the same genetic factors influence multiple aspects of body development, such as animals with higher birth weight showing faster growth during the first weeks of life (Ahunu et al. 1997; Boligon et al. 2009). In contrast, negative correlations between growth and reproductive traits suggest that genes promoting higher early growth performance are also associated with faster sexual maturation (Bourdon and Brinks 1982; Boligon et al. 2010; Shin et al. 2021). Thus, animals that grow faster tend to reach puberty and first calving earlier. These patterns may be explained by pleiotropic effects, efficient allocation of body resources, and the historical selection of the breed, in which body development also improves reproductive precocity (Facó et al. 2008; Santana Júnior et al. 2010; Canaza‐Cayo et al. 2016, 2018).",
+      "textSha256": "1e1434e7d29e0c5b5fb1f08b9270f26821a4a241fbc56f7f8b18b6980dbbeed1",
+      "section": "Phenotypic and Genetic Correlation",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:204918b43f2126bc8ffca38f115a439be5ded47310ad5c93b5ab8b1d77884e96",
+      "text": "Early growth traits in Girolando showed low to moderate heritability, indicating that both genetic and environmental factors influence the expression of these traits. The low heritability estimates for disease occurrence traits indicate that these traits are substantially influenced by environmental factors, suggesting that improvements in management practices and preventive protocols are essential for controlling disease incidence in Girolando calves. Early growth was positively associated with reproductive precocity, showing that females with greater weight and body development tend to start reproduction earlier. Among calf diseases, diarrhoea stood out as the main health challenge in this herd due to its high frequency. Genetic correlations suggest that greater early growth may be associated with a higher occurrence of umbilical infections; however, this relationship should be interpreted with caution given the early onset of umbilical issues relative to the growth period. Additionally, faster growth was associated with a lower occurrence of pneumonia. Regarding reproduction, earlier‐maturing females tended to exhibit a lower incidence of umbilical infections. Successful rearing",
+      "textSha256": "204918b43f2126bc8ffca38f115a439be5ded47310ad5c93b5ab8b1d77884e96",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:2329de5ca6d42808b15d2db38bd9dd52738335da790805935bbc153042b4bce1",
+      "text": "Data were sourced from a commercial dairy farm located in a tropical and high‐altitude region in the city of Passos, southern Minas Gerais State, Brazil (−20.55, −46.77). The calves were produced using in vitro fertilisation and embryo transfer from matings between purebred Holstein (HO) sires and genetic dams with varying Girolando compositions (1/2 HO + GL, 3/4 GL + HO, 3/4 HO + GL, 5/8 HO + GL).",
+      "textSha256": "2329de5ca6d42808b15d2db38bd9dd52738335da790805935bbc153042b4bce1",
+      "section": "Animal Population and Database Description",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:2ab2615c45770112b1e3ab6d396d6519289070fc41a6b42138f4355b7db38749",
+      "text": "The absence of genetic correlation between TF and the other traits (Table 3), combined with its low h 2, indicates minimal genetic influence and little risk of antagonistic responses to selection for disease resistance traits. This suggests that TF is primarily driven by non‐genetic factors such as tick infestation pressure, health status, or management conditions rather than pleiotropic genetic effects (Lynch et al. 2024). In addition, measurement of this trait should be standardized and further studied to enable accurate detection of its occurrence and facilitate reliable genetic evaluation. (Zavadilová et al. 2021). Likewise, CD showed low correlations with other traits (Table 3), indicating that its incidence may depend more on environmental exposure, nutrition, hygiene management, and herd health control than on genetic variation. No previous studies were found estimating the genetic correlations between CD and other traits in calves.",
+      "textSha256": "2ab2615c45770112b1e3ab6d396d6519289070fc41a6b42138f4355b7db38749",
+      "section": "Phenotypic and Genetic Correlation",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:2d15c1d00b9b5f351b1d89516dfa4e6f2d449e2b3b0d7fb3ed8789cc1b095cbd",
+      "text": "The Bayesian approach was applied using the Gibbs sampling algorithm implemented in the GIBBSF90+ program (Lourenco et al. 2022). A threshold model was used for the binary traits (i.e., CD, BP, UI, and TF), and a linear model for the other ones. A single Gibbs chain of 600,000 samples was generated. Thereafter, the initial 100,000 samples were discarded as burn‐in, and one in every 50 samples was stored to compute the posterior means and standard deviations. Convergence was assessed visually, and using the Raftery and Lewis (1992) and the Heidelberger and Welch (1983) diagnostics, all available in the BOA package in R (Smith 2007).",
+      "textSha256": "2d15c1d00b9b5f351b1d89516dfa4e6f2d449e2b3b0d7fb3ed8789cc1b095cbd",
+      "section": "Statistical Analyses",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:2f6ba28159948a68c5152ab90b30994df1171166af7e322c501295090c2adc1b",
+      "text": "Prior to the analysis, data quality control was performed differently according to the nature of the traits. For continuous traits (BW, W70, ADG, and AFC), records exceeding ±3 standard deviations from the mean were considered outliers and removed to ensure biological consistency. For the binary disease traits, quality control focused on verifying record consistency and confirming the presence of complete health records (only absence or only presence); no standard deviation filtering was applied to these traits due to their binary nature. Records with incomplete information or missing pedigree data (sire, dam, or breed composition) were also removed, as well as contemporary groups with fewer than three animals. Contemporary groups (CG) were defined as the combination of month and year of birth. Ninety‐two CGs were formed, with an average of 166 ± 57 animals per CG, ranging from 26 to 282. At weaning, 173 CGs were formed, with an average of 73.34 ± 37.27 animals per CG, ranging from 4 to 188.",
+      "textSha256": "2f6ba28159948a68c5152ab90b30994df1171166af7e322c501295090c2adc1b",
+      "section": "Phenotypic Data and Quality Control",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:30f97542485e90da047e6357d36c833ea4a0fbbee09aebba3c18e0a9f98b48db",
+      "text": "To our best knowledge, this study provides the first comprehensive evaluation of the genetic and phenotypic relationships among growth, health, and reproductive traits in Girolando cattle. The findings reveal that while the herd demonstrated adequate growth performance, it faced significant disease pressure. Furthermore, the genetic correlations identified suggest that selection strategies focused solely on growth may have unintended antagonistic effects on health traits, highlighting the need for a balanced, multi‐trait approach to genetic improvement in tropical dairy systems. Due to the limited number of studies reporting results for growth, reproduction, and disease traits in Girolando cattle during the calf to heifer period, some of the results from this study were compared with studies focused on its founder breeds (i.e., Holstein and Gir purebreeds).",
+      "textSha256": "30f97542485e90da047e6357d36c833ea4a0fbbee09aebba3c18e0a9f98b48db",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:311e0c93332540c2517f26ac15fe8484b13955124915d9f7647b176374e46f9f",
+      "text": " of Girolando from birth to first calving depends on an approach that integrates effective health management and genetic strategies, aiming to improve both health and reproductive efficiency of females. Thus, the results of this study provide useful parameters for selection programs focused on integrating growth, disease resistance, and reproductive precocity in the Girolando breed.",
+      "textSha256": "311e0c93332540c2517f26ac15fe8484b13955124915d9f7647b176374e46f9f",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:335b49dede789b6cf24148aa0406dea551c762b98fb6d9dfee2042b92b91d116",
+      "text": "The genetic correlations between growth and some diseases studied herein ranged from low to high magnitude (Table 3), reflecting different levels of genetic sharing. Focusing on moderate and high correlations, a positive association between BW and UI and between W70 and UI was observed, indicating that animals heavier at birth and during the first months of life tend to be more susceptible to umbilical problems. This pattern may be explained by anatomical factors, as larger animals have the navel relatively closer to the ground, increasing exposure to trauma or contamination (Bombardelli et al. 2021; Lang et al. 2023; Meier et al. 2024). In addition, possible metabolic stress effects may be associated with rapid growth (Wang et al. 2022; Ockenden et al. 2023). On the other hand, moderate negative correlations between early growth traits (BW, W70, ADG) and BP suggest that animals with better body development show greater resistance to certain infections, possibly due to better overall vigour, more efficient immune development, and greater colostrum intake during the first hours of life (Aghakhani et al. 2023; Sutter et al. 2023). Zhang et al. (2022) also reported similar association",
+      "textSha256": "335b49dede789b6cf24148aa0406dea551c762b98fb6d9dfee2042b92b91d116",
+      "section": "Phenotypic and Genetic Correlation",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:341c8dc35747f73e7523494c76f23274ab621ecd9898ce947db7c91ff437c76b",
+      "text": "During the first 3 days of life, calves received transition milk; after this period, they were fed pasteurized waste milk or milk replacer (MR, Sprayfo Violeta, 20% protein, 16% fat, 46% lactose, and 4178 kcal/kg, Sloten, Trouw Nutrition, The Netherlands). The liquid diet was offered via buckets, providing 6 L/day in two meals from day 1 to day 35 of life, followed by 3 L/day in a single meal until weaning, which occurred after a minimum of 70 days. Water and starter feed (22.15% protein and 0.86 Mcal of energy/kg DM) were provided ad libitum from the second day of life. Throughout the pre‐weaning period, trained staff performed daily visual checks of calf health conditions. After weaning, calves remained in the same area for 7 days, receiving a transition diet.",
+      "textSha256": "341c8dc35747f73e7523494c76f23274ab621ecd9898ce947db7c91ff437c76b",
+      "section": "Animal Population and Database Description",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:3495cad69ec9efe37cc80d63ff05ae873b77de7318a090f73f7a5fc6636759d4",
+      "text": "nd economic loss, reducing feed intake, weight gain, and feed efficiency (Ganga et al. 2011; Woolums et al. 2018; Kang et al. 2020; Morrison 2020). Bovine tick fever, caused by Anaplasma marginale and Babesia spp., is highly prevalent in tropical systems and causes significant productive and reproductive losses (De Vos 1992; Lombardi et al. 2022). These health factors interact in complex ways with animal growth and reproduction, jointly affecting productive efficiency.",
+      "textSha256": "3495cad69ec9efe37cc80d63ff05ae873b77de7318a090f73f7a5fc6636759d4",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "tropical": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:362009d7756cd8476826b049dd56d91065227b7a25a2449f69a4a577c3741608",
+      "text": "Genetic correlations (Table 3) among growth traits were positive and moderate. The r g between growth traits and AFC was negative, with the highest estimate observed between W70 and AFC (−0.75 ± 0.13), indicating that animals heavier at weaning tend to calve earlier. The r g between growth traits and the probabilities of disease occurrence varied in both direction and magnitude. For growth traits and CD and TF, the generally high standard errors indicated r g not different from zero. For growth traits and BP, the r g was negative but of low magnitude, indicating that animals heavier at birth and at weaning have lower probabilities of pneumonia occurrence. In contrast, for growth traits and UI, the r g were higher and positive, ranging from 0.50 to 0.75.",
+      "textSha256": "362009d7756cd8476826b049dd56d91065227b7a25a2449f69a4a577c3741608",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:464a35e7ee41a951e0cb1d3433b58cefb2dd42a79922b3d9d4f9dd36fd87edcb",
+      "text": "In dairy cattle breeding programs, the emphasis has been placed mainly on production traits. However, selection focused exclusively on productivity may lead to adverse effects on functional traits, such as fertility, longevity, and disease resistance (da Silva et al. 2025). The period from birth to first calving is critical for a heifer's future performance, as key traits related to growth, health, and reproduction are established. Early growth traits, such as birth weight and weaning weight, are key determinants of the future performance of dairy heifers, and they are genetically associated with average daily gain and sexual precocity (Chester‐Jones et al. 2017; Eastham et al. 2018). Therefore, animals exhibiting optimal growth are more likely to reach puberty earlier, enhancing their reproductive potential and accelerating genetic progress. However, high sexual precocity in females is associated with an increased risk of dystocia (Dastranj et al. 2022) and should be managed with caution. In addition, animal health management is another key factor affecting future performance. Calf diseases such as diarrhoea, pneumonia, and umbilical disorders are significant causes of mortality a",
+      "textSha256": "464a35e7ee41a951e0cb1d3433b58cefb2dd42a79922b3d9d4f9dd36fd87edcb",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1,
+        "cattle": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:4a03f4c839c6a548ed1b3543cd35a0014832f58507d9048347243af28f9588f6",
+      "text": "Laura B. da C. Pereira: conceptualization, methodology, formal analysis, writing − original draft. Viviane A. Ligori: data curation, formal analysis, methodology, investigation, writing − review and editing. Hinayah R. de Oliveira: formal analysis, writing − review and editing. Eula R. Carrara: formal analysis, data curation, writing − review and editing (translation). Carolina A. de S. D. Muniz: supervision, visualization, writing − review and editing. Edson L. de A. Ribeiro: supervision, writing − review and editing. Lenira E. F. Zadra: conceptualization, project administration, supervision, resources, writing − review and editing.",
+      "textSha256": "4a03f4c839c6a548ed1b3543cd35a0014832f58507d9048347243af28f9588f6",
+      "section": "Author Contributions",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:56bc55f0ef1bde4b31850d6416347c3bf527036960f166251d7369ace5b86894",
+      "text": "nal and reproductive condition. In the Gir breed, ages range from 32.7 to 40.2 months until first conception (Lima 2009).",
+      "textSha256": "56bc55f0ef1bde4b31850d6416347c3bf527036960f166251d7369ace5b86894",
+      "section": "Animal Performance and Health Status",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:56c41ffa7c02480aa270b4e6acffbdc5d48028da7788bc4df5405f4ef2b4efcb",
+      "text": "The growth performance of the Girolando heifers (Table 1) was consistent with or superior to previous reports for the breed, reflecting efficient nutritional management during the milk‐feeding phase. The observed BW falls within the expected range for the Girolando breed, close to values reported by de Oliveira and Nogueira (2006) and Weiller et al. (2024) for Girolando females (between 29.27 to 35.45 kg, respectively). When compared with the purebreds Holstein and Gir, the BW observed in this study is intermediate. For instance, studies with Gir dairy calves have reported means from 21 to 26 kg, varying according to sex (Bellido et al. 1986; Neves and Goulart 2024), whereas studies with Holstein calves show higher BW values, ranging from 41 to 43 kg (Kertz et al. 1997).",
+      "textSha256": "56c41ffa7c02480aa270b4e6acffbdc5d48028da7788bc4df5405f4ef2b4efcb",
+      "section": "Animal Performance and Health Status",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:572d11cac7445c8651009b567751a64a50ebba1fd74bffc0f6c90983bdee700a",
+      "text": "t been well quantified in the literature for this age group, which highlights the relevance of the data presented in this study to characterize the health scenario of calves under tropical conditions.",
+      "textSha256": "572d11cac7445c8651009b567751a64a50ebba1fd74bffc0f6c90983bdee700a",
+      "section": "Animal Performance and Health Status",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:5dd86a59669b3f2cc6e9de5e18907d0d7220c47875b17e500eb9b546df1e79cc",
+      "text": "The dataset used in this study included records from 15,311 heifers born between 2017 and 2024, with measurements of growth, reproduction, and disease occurrence from birth to first calving. The data originated from a single commercial dairy farm operating as a closed‐loop production system. In this herd, performance‐tested heifers are routinely retained within the farm as internal replacement females, subsequently becoming the future dams of the next generations. In addition, embryo transfer is routinely implemented as part of the breeding program, accelerating the dissemination of superior genetics and increasing the reproductive contribution of elite females. The analysed pedigree comprised 20,055 individuals descended from 458 sires and 2178 dams. Ancestry tracing allowed the computation of an average and a maximum equivalent complete generation depth of 0.95 and 3.82, respectively, spanning up to nine maximum generations. The most ancestral information was concentrated in the first and second generations, reflecting the herd management strategy and systematic pedigree recording. Parental identification included 2096 founders, 17,818 animals with both parents known, 136 with on",
+      "textSha256": "5dd86a59669b3f2cc6e9de5e18907d0d7220c47875b17e500eb9b546df1e79cc",
+      "section": "Phenotypic Data and Quality Control",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:5e1a675962e64aa9212279185c6d9cf6802ddb1c39ba4e93f1e0b786088dd2c9",
+      "text": "The following growth traits were analysed: birth weight (BW), measured up to 24 h of birth; weaning weight (W70), recorded at an average of 84.88 ± 11.35 days of age and subsequently adjusted to 70‐day weight using a linear regression of weight on weaning age; and average daily gain (ADG), defined as the regression coefficient estimated to obtain the 70‐day weight. The reproduction trait analysed was age at first calving (AFC), defined as the elapsed time in days from the date of birth to the date of first calving. Health traits included the occurrence of calf diarrhoea (CD), pneumonia (BP), umbilical infection (UI), and bovine tick fever (TF) up to 12 months of age.",
+      "textSha256": "5e1a675962e64aa9212279185c6d9cf6802ddb1c39ba4e93f1e0b786088dd2c9",
+      "section": "Phenotypic Data and Quality Control",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:704b2bbeeb840901730db36883bd180f030c4280353e8cb4da8ecaab618df219",
+      "text": "The general model used in this study is defined as follows: y=Xb+Z1a+Z2mpe+e, where y is the vector of phenotypes; b is the vector of systematic effects; a is the vector of direct additive genetic effects; mpe is the vector of maternal permanent environmental effects (in this case, a recipient dam effect); Z 1 and Z 2 are incidence matrices relating a and mpe to y, respectively; and e is the vector of residuals. Single‐ and multiple‐trait models were used in this study. (Co)variance components were obtained using single‐trait animal models (for heritabilities) and three‐trait animal models (for genetic and phenotypic correlations) under Bayesian approach. Therefore, the assumptions for both classes of models were that a, mpe, and e follow normal distributions, with E(a) = 0, E(mpe) = 0, and E(e) = 0, with the following (co)variance structures for the single‐ and multiple‐traits modes, respectively: Var ampee=Aσa2000I1σmpe2000I2σe2, and Var ampee=G0⊗A000M0⊗I1000R0⊗I2, where σa2, σmpe2, σe2 are the additive genetic, maternal permanent environmental, and residual variances, respectively; G 0, M 0, and R 0 are the additive genetic (co)variances matrix among traits, maternal permanent e",
+      "textSha256": "704b2bbeeb840901730db36883bd180f030c4280353e8cb4da8ecaab618df219",
+      "section": "Statistical Analyses",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:707b8b22d23bfbd4155267d2e507718d5a58fc322af37b2cfbd2fb57f9b599d3",
+      "text": "The posterior estimates were used to calculate heritabilities (h 2), as well as genetic (r g) and phenotypic (r p) correlations. When the same pair of traits had multiple estimates from the three‐trait analyses, the weighted mean estimates of r g and r p were calculated using the inverse‐variance‐weighted method. In this method, each estimate was weighted by the inverse of its squared standard error (1/SE2), in order to account for the precision of each result (Koots et al. 1994). In this case, the standard errors were considered an approximation of the posterior standard deviation.",
+      "textSha256": "707b8b22d23bfbd4155267d2e507718d5a58fc322af37b2cfbd2fb57f9b599d3",
+      "section": "Statistical Analyses",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:75d30c11f4009d822c4737434c18a413a98d78ca691dcdeab57ebe95fd1197ea",
+      "text": "The herd was composed of Girolando animals with genetic compositions of 1/2 HO + GL (n = 8256), 3/4 HO + GL (n = 6753), 5/8 HO + GL (n = 160), and 3/4 GL + HO (n = 100). The farm adopted seasonal management, keeping cows on pasture during summer and autumn, and in confinement during winter and spring. Cows were dried off 90 days before the expected calving date and kept in specific groups; 30 days before calving, they were transferred to maternity pens with covered and shaded areas containing Tifton 85 grass. The prepartum diet consisted of corn silage, soybean meal, and mineral supplementation. Calvings were monitored by trained staff, who ensured the administration of 4 L of high‐quality colostrum (Brix ≥ 22%) within the first 6 h of life, as well as the application of a 10% iodine solution to the navel twice daily for the first 5 days. Within 12 h after birth, calves were allocated to individual pens, tied with a 1.5 m chain attached to an 8.5 m steel wire installed in a covered area with Tifton 85 grass. Each pen had water and individual buckets distributed over approximately 4.5 m2, with 3.5 m spacing between rows to prevent physical contact among animals.",
+      "textSha256": "75d30c11f4009d822c4737434c18a413a98d78ca691dcdeab57ebe95fd1197ea",
+      "section": "Animal Population and Database Description",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:7d30e6fa0aec3e304b934c06d12205ff775842f2383d960a031a7cc19159fdc2",
+      "text": "The heritability estimate for BW (0.27 ± 0.02; Table 3) was moderate and consistent with the official estimate for the Girolando breed (PMGG Bull Summary, 2025), indicating that BW can be modified through selection. However, caution is needed to select BW, as it usually should be maintained at a constant level to avoid dystocia. Similar h 2 estimates for BW have been reported in the literature for Holstein cattle (h 2 = 0.26; Johanson et al. 2011). However, higher values have also been described, reaching up to 0.58 (Coffey et al. 2006; Brotherstone et al. 2007; Kibar 2023). Differences among studies may be associated with contrasting environmental conditions, especially in tropical systems, where nutritional, health, and welfare management of pregnant cows are critical to ensure adequate birth weight. For the Gir breed, h 2 estimates for BW showed greater variation, ranging from 0.13 to 0.50 (Knackfuss et al. 2006; Parikh et al. 2022) in populations from Brazil and India. It is important to note that Gir herds may be used for beef, dairy, or dual‐purpose production, which may help to explain this large variability in estimates.",
+      "textSha256": "7d30e6fa0aec3e304b934c06d12205ff775842f2383d960a031a7cc19159fdc2",
+      "section": "Variance Components and Heritabilities",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:7d8af0e8aae5d31c34c9f17a7fbcbdc174571f527312d84cc9e2433ca8ceed6a",
+      "text": "s, linking better body condition to lower incidence of respiratory diseases in Holstein calves.",
+      "textSha256": "7d8af0e8aae5d31c34c9f17a7fbcbdc174571f527312d84cc9e2433ca8ceed6a",
+      "section": "Phenotypic and Genetic Correlation",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:82d9c3871b3bc47e72ab7b91d4361f944e4aca6d0103de538838afedb56dc118",
+      "text": "Ethical approval was not required for this study, as it used historical data collected during routine herd management on a commercial farm, which was made available for research purposes.",
+      "textSha256": "82d9c3871b3bc47e72ab7b91d4361f944e4aca6d0103de538838afedb56dc118",
+      "section": "Ethics Statement",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:8aa490abca13b7160b4b71deb8030d3185fcc7de39a0785be7fd6743247901e3",
+      "text": "Age at first calving is a critical trait for the reproductive and economic efficiency of the herd, as it represents the onset of a female's productive life. Reducing AFC can improve the economic efficiency of the system by decreasing rearing costs and shortening the generation interval, thereby potentially increasing lifetime productivity relative to the animal's age (Do et al. 2013; Boulton et al. 2017; Brzáková et al. 2020; Turiello et al. 2020). The AFC trait also influences the rate of genetic progress, as precocious heifers (i.e., lower values for AFC) are associated with higher reproductive performance and contribute to faster genetic improvement in the herd (Weller et al. 2022). In general, Zebu heifers tend to reach puberty later, whereas crosses between Bos indicus and Bos taurus may result in more precocious animals, depending on the management adopted (Nogueira 2004). In this study, the mean AFC was 874.10 days (approximately 29 months; Table 1), lower than averages previously reported for F1 Holstein × Gir heifers (da Silva et al. 2025). For comparison, age at first insemination in Holstein cows occurs between 15 and 17 months, provided that heifers are in good nutritio",
+      "textSha256": "8aa490abca13b7160b4b71deb8030d3185fcc7de39a0785be7fd6743247901e3",
+      "section": "Animal Performance and Health Status",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:9000b0534b5b6cc1b555111089095082bc5c712c0e3f1855905f1aea3ad9bbb9",
+      "text": "For BW, W70, CD, BP, UI, TF, and AFC, the systematic effects included in the models were the CG (formed by month and year of birth), the genetic compositions of the animal, of the dam, and of the sire. For BW, the maternal permanent environmental effect was also included exclusively for this trait, considering information from embryo recipient dams. For ADG, the CG also included the month and year of weaning.",
+      "textSha256": "9000b0534b5b6cc1b555111089095082bc5c712c0e3f1855905f1aea3ad9bbb9",
+      "section": "Statistical Analyses",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:a5a7ded10a55f73f7b7e5bdcff56b0f76cc2c658c07a6ea4d8aefa3581504f84",
+      "text": "The incidence rates of calf diseases revealed a significant health challenge in the herd, being highest for CD, TF, and BP. The UI had the lowest incidence rate (Figure 1). The descriptive statistics for growth and reproductive traits are summarized in Table 1.",
+      "textSha256": "a5a7ded10a55f73f7b7e5bdcff56b0f76cc2c658c07a6ea4d8aefa3581504f84",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:a6ecdeca43dea4310d861734b3f431f17a730841703e901f11aea8875b40e932",
+      "text": "Phenotypic correlations (r p) were generally of lower magnitude than the genetic correlations but followed a similar pattern. The lowest values were observed for W70 × UI (0.18 ± 0.01), ADG × UI (0.05 ± 0.005), and ADG × TF (0.06 ± 0.005), and a moderate value was estimated for BW × UI (0.28 ± 0.01). The highest r p estimates were observed between W70 and AFC (−0.26 ± 0.10), with the negative value indicating a favourable direction. For UI, r p were positive with BW and W70, although of small magnitude, following the same pattern observed for r g.",
+      "textSha256": "a6ecdeca43dea4310d861734b3f431f17a730841703e901f11aea8875b40e932",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:a94663aab20fae5a6f13041496261eee8ff63720de32d4c77b89ae3aa5414ab8",
+      "text": "Average daily gain is a relevant indicator of calf performance during the milk‐feeding phase. In this study, the mean ADG (0.70 kg/day; Table 1) was higher than values reported in previous studies with Girolando calves, which ranged from 0.41 to 0.54 kg/day (Duarte 2017; de Oliveira and Nogueira 2006). Interestingly, ADG values for Girolando also seem to exceed the ADG estimates for Gir beef calves, which have values previously reported between 0.43 and 0.57 kg/day (Bacalhau et al. 1998; Silva et al. 1998; Muniz et al. 2005). For Holstein calves, ADG ranges from 0.35 to 0.79 kg/day, depending on management and feeding practices (Eckert et al. 2015; Yaylak et al. 2015). This superior performance confirms the effect of heterosis and breed complementarity in Girolando cattle and indicates a good level of management in the studied herd, whose animals had a healthy start to life, with good potential for reproductive and productive development.",
+      "textSha256": "a94663aab20fae5a6f13041496261eee8ff63720de32d4c77b89ae3aa5414ab8",
+      "section": "Animal Performance and Health Status",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:aab6fcbc3e185d2d7f7ba39b881ca5dfc0dcf92e5462fbcf402bbd28534d306b",
+      "text": "The disease occurrences observed in this study reflect relevant health challenges for Girolando calves from this farm during early life. Diarrhoea was recorded in 41.10% of animals, representing the main health problem, followed by BP (30.83%), TF (33.63%), and UI (16.90%). These rates indicate that, despite satisfactory growth performance, disease pressure is high and may compromise the full expression of productive and reproductive potential. In Brazilian dairy herds, Rotavirus A, one of the main causes of neonatal diarrhoea, was detected in 27.4% of diarrheic samples (Medeiros et al. 2020), whereas studies in Holstein calves reported diarrhoea incidence of approximately 47.6%, respiratory disease (BRD) of 45%, and umbilical infection of 3.83% (Gomes et al. 2021). In addition, the umbilical infections observed in this study (16.90%) were considerably higher than most reports (Gomes et al. 2021; Meier et al. 2024; Torkaman et al. 2025), although lower than historical rates in tropical dairy herds (Reis et al. 2009), reinforcing the calf vulnerability and the need for strict preventive management. Bovine tick fever, representing the occurrence of anaplasmosis and babesiosis, has no",
+      "textSha256": "aab6fcbc3e185d2d7f7ba39b881ca5dfc0dcf92e5462fbcf402bbd28534d306b",
+      "section": "Animal Performance and Health Status",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:b320ded836078be55bc0d52e2c12cc45b14772e2a7a254a7ed06a667c7794bb6",
+      "text": "The h 2 estimated for AFC was 0.07 ± 0.02 (Table 3), indicating low magnitude and suggesting that environmental and management factors have a greater influence on the expression of this trait. In previous studies, h 2 values for Girolando cattle ranged from 0.12 to 0.33 (Vercesi Filho et al. 2007; Facó et al. 2008; Canaza‐Cayo et al. 2016, 2018; da Silva et al. 2025), reflecting differences in rearing environment, nutritional and reproductive management, herd genetic composition, and methodologies used. For the Holstein breed, h 2 estimates for AFC range from 0.10 to 0.47 (Bertipaglia et al. 2007; Ruiz‐Sánchez et al. 2007; McManus et al. 2008; Zeleke et al. 2016; Ayalew et al. 2017; Heise et al. 2018; Stefani et al. 2021), showing that favourable management conditions allow greater expression of genetic variance, whereas challenging environments may mask this variation. For Zebu breeds such as Gir, h 2 estimates are narrower, between 0.20 and 0.26 (Santana Júnior et al. 2010; Reis Filho et al. 2015; Silva et al. 2016), indicating sufficient genetic variability for selection response, but with strong environmental influence.",
+      "textSha256": "b320ded836078be55bc0d52e2c12cc45b14772e2a7a254a7ed06a667c7794bb6",
+      "section": "Variance Components and Heritabilities",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:b3d551701f633e607b0d0ed96261ec4a92fd7e4330ad92697de9308aeeca9574",
+      "text": "Pairwise correlations among the four health traits were not evaluated directly within the multiple‐trait models. The primary objective was to evaluate growth and reproductive traits against health conditions, using ADG as an anchor trait. Furthermore, simultaneous modelling of multiple low‐prevalence threshold traits frequently yields convergence instability due to sparse non‐zero values.",
+      "textSha256": "b3d551701f633e607b0d0ed96261ec4a92fd7e4330ad92697de9308aeeca9574",
+      "section": "Statistical Analyses",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:bc0b464cdc42d25750e0d20753ee269dd524ac599703994e8fd5458114f2cb25",
+      "text": "Looking forward, the low heritabilities observed for CD, BP, UI, and TF indicate that improvements in health, nutritional, and environmental management will have a much more immediate impact on reducing the incidence of these diseases than direct genetic selection. However, this does not diminish the long‐term value of genetic improvement. The inclusion of health information in genomic evaluations can contribute to cumulative, long‐term gains in disease resistance. To facilitate this, the standardization of disease measurement and prevalence recording across the industry is crucial, as this would improve the reliability of genetic estimates by reducing phenotypic misclassification and minimizing the environmental noise that can mask additive genetic effects. Furthermore, this study utilised a traditional pedigree‐based animal model. The integration of genomic data represents the next significant step.",
+      "textSha256": "bc0b464cdc42d25750e0d20753ee269dd524ac599703994e8fd5458114f2cb25",
+      "section": "Limitations and Future Directions",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:c28ed7bbcfed6d3715ca2c9777b33850324cbd52b6e2212e5f85281bd2fde20f",
+      "text": "Weaning weight is an important parameter to evaluate early animal performance up to weaning, an age that may vary depending on herd management. The mean of 84.83 kg for W70 observed in this study (Table 1) is consistent with other studies on Girolando calves, which reported weights ranging between 81.68 and 88.95 kg at 60 days of age (de Oliveira et al. 2013; Oliveira, Reis, and Santos 2024). Interestingly, the W70 for Girolando seems to exceed expected values in its parental breeds, i.e., Holstein and Gir, likely underscoring the benefits of heterosis and breed complementarity in this production system. For instance, weaning weight for Gir calves have been reported to range between 52.4 and 61.1 kg at 90 days of age (Chieffi et al. 1950; Gaur et al. 2003), while for Holstein calves, an average weaning weight of 77.9 kg has been reported at 77 days of age (Yaylak et al. 2015).",
+      "textSha256": "c28ed7bbcfed6d3715ca2c9777b33850324cbd52b6e2212e5f85281bd2fde20f",
+      "section": "Animal Performance and Health Status",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:c32a02bba15a5947a39b6329a3e7747f3cc129740994dc0c45f22052839b8f9f",
+      "text": "In the three‐trait analyses, ADG was included as an anchor trait for all analyses. This choice was based on three main criteria: (i) ADG had the third largest number of observations in the dataset, providing greater robustness to the estimates; (ii) unlike BW, which requires the maternal permanent environmental effect due to embryo recipient dams, ADG used a simpler model structure; and (iii) from a livestock production perspective, direct selection for increased BW may increase the risk of dystocia, especially in dairy herds, making ADG a safer and better indicator of early animal performance. Bayesian analyses were used due to their robustness in situations with reduced sample size and suitability for modelling binary variables, such as the health traits (disease occurrence) analysed in this study (van de Schoot et al. 2021).",
+      "textSha256": "c32a02bba15a5947a39b6329a3e7747f3cc129740994dc0c45f22052839b8f9f",
+      "section": "Statistical Analyses",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:c9c7d2f1c36c3207872fa7e5ba4f67889384e9f7ebc41794ff35970f204ab0c5",
+      "text": "This study was financed in part by the Coordination for the Improvement of Higher Education Personnel‐ Finance Code 001 and National Council for Scientific and Technological Development (CNPq) – Finance Code 402491/2023‐8.",
+      "textSha256": "c9c7d2f1c36c3207872fa7e5ba4f67889384e9f7ebc41794ff35970f204ab0c5",
+      "section": "Funding",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:d67e80d996bc53157934717e00f3866b8250aac060073cf6a924cb7a01f8980a",
+      "text": "ly the sire known, and 5 with only the dam known. Offspring were produced by 2636 animals; sires averaged 39.2 progeny (max: 836) and dams averaged 8.2 (max: 205). Additionally, 7737 full‐sibling families were identified, averaging 2.3 individuals per family.",
+      "textSha256": "d67e80d996bc53157934717e00f3866b8250aac060073cf6a924cb7a01f8980a",
+      "section": "Phenotypic Data and Quality Control",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:d68a0a57e147ac9e04b1da5d31099f056c0620468a5972d14be26ce70cd33bd8",
+      "text": "Although the genetic compositions showed only modest differences in phenotypic means across the evaluated traits (Table S1), the estimated effects of genetic composition in the genetic evaluation model were generally associated with wide confidence intervals that overlapped zero, indicating that most effects were not statistically different from zero (Table S2). This may be explained by the data being limited to a single herd and by the unequal and relatively small number of animals within some genetic compositions. Nevertheless, the genetic composition effect was retained in the model because assessing its influence was included as a secondary objective of the study. Variance components estimated for each trait are shown in Table 2. In general, the h 2 for the growth traits was moderate, whereas the estimate for AFC was of small magnitude. For disease occurrence, the estimates were low, with the highest value observed for UI (Table 3).",
+      "textSha256": "d68a0a57e147ac9e04b1da5d31099f056c0620468a5972d14be26ce70cd33bd8",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "text": "The authors declare no conflicts of interest.",
+      "textSha256": "d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "section": "Conflicts of Interest",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:dbafa78d6593abcb71331d9ce9fd85ab2bde4dc6d4baad564c3412148e06df2d",
+      "text": "Girolando has become one of the most popular and relevant dairy breeds in Brazil. This breed is the result of a cross between the purebred Holstein ( Bos taurus ), which is recognized for its high productive potential, and the Gir breed ( Bos indicus ), which is characterized by its hardiness and great adaptation to tropical conditions. The main objective of this crossbreeding system is to combine, through heterosis and breed complementarity, animals with good productive performance and the ability to adapt to the tropical environment (Canaza‐Cayo et al. 2014; da Silva et al. 2025). At the national level, dairy production is dominated by crossbred animals, mainly Holstein × Gir (Girolando), which account for approximately 80% of Brazil's milk output, produced mostly by Girolando cows (Cole and Silva 2016).",
+      "textSha256": "dbafa78d6593abcb71331d9ce9fd85ab2bde4dc6d4baad564c3412148e06df2d",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:dbb9448966c6b2dbc5299b47d71cbc7a0a99bf12f11f7d52562ff8ba38ab93fa",
+      "text": "In general, phenotypic correlations followed the same direction as genetic correlations but presented a lower magnitude (Table 3). This pattern suggests that environmental effects act similarly to genetic factors, reinforcing the observed associations. For growth traits, the positive phenotypic correlations indicate that superior environmental conditions, such as nutrition and management, simultaneously promote weight gain at different ages. Nutritional factors, such as supplementation during the transition phase from milk feeding to dry matter intake, are essential to ensure that development is not compromised (de Oliveira and Nogueira 2006). Regarding the generally low implying that, in the field, disease occurrence is heavily influenced by random environmental factors and specific pathogen exposure, rather than being strongly determined solely by the animal's growth rate.",
+      "textSha256": "dbb9448966c6b2dbc5299b47d71cbc7a0a99bf12f11f7d52562ff8ba38ab93fa",
+      "section": "Phenotypic and Genetic Correlation",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:e9d4576f13cb4cbb807754aa4f77f2dfb34cd124d5970b020b880a283fb68d49",
+      "text": "In general, additive genetic variances (σa2) were sufficient to demonstrate that the studied traits possess genetic variability (Table 2), particularly for growth traits such as BW and W70. However, for reproductive (AFC) and health traits (CD, BP, UI, and TF), residual variances (σe2) were substantially higher than genetic variances. For instance, the residual variance for AFC was more than 10 times the genetic variance, while for health traits, estimates of σe2 were consistently high compared to the low σa2 values. This pattern indicates that the phenotypic expression of these traits is heavily influenced by environmental factors, management conditions, and non‐genetic effects, which naturally lead to lower heritability estimates.",
+      "textSha256": "e9d4576f13cb4cbb807754aa4f77f2dfb34cd124d5970b020b880a283fb68d49",
+      "section": "Variance Components and Heritabilities",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:efcefe89a0244b265e2c7cfaadf3a3342af7b9513694914bef37f9e2e415bd33",
+      "text": "nvironmental (co)variance matrix among traits, and residual (co)variance matrix among traits, respectively. I 1 is an identity matrix of order equal to the number of recipient dams; and I 2 is an identity matrix of order equal to the number of animals with records.",
+      "textSha256": "efcefe89a0244b265e2c7cfaadf3a3342af7b9513694914bef37f9e2e415bd33",
+      "section": "Statistical Analyses",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/jbg.70072:fe5ec49ff0241437a6dc66820750aaf70fc21c262e81b5d13c26cfbd2024b873",
+      "text": "Daily visual assessments of faecal and respiratory scores were performed by trained staff using the methodologies described by McGuirk (2008) and McGuirk and Peek (2014). Faecal scores were assigned from 0 (normal, firm) to 3 (severe diarrhoea, with blood), where calves scoring 2 or 3 were classified as diarrheic and subject to treatment protocols. Respiratory scores were evaluated using five clinical parameters (coughing, nasal discharge, eye discharge, ear position, rectal temperature), each graded from 0 (normal) to 3 (severely abnormal), and calves with a total score ≥ 5 or ≥ 2 parameters scoring 2–3 were classified as pneumonic and treated accordingly. The diagnosis of bovine tick fever followed the clinical signs described by (Kocan et al. 2010), including apathy, increased heart and respiratory rates, pyrexia, weakness, lethargy, anorexia, and pale mucous membranes; calves showing this set of signs were considered positive. Repeated events of the same disease were considered distinct only when there was a minimum interval of 14 days between them. For each disease, a binary response variable was created, coded as 1 for absence (healthy calf) and 2 for occurrence (at least one",
+      "textSha256": "fe5ec49ff0241437a6dc66820750aaf70fc21c262e81b5d13c26cfbd2024b873",
+      "section": "Phenotypic Data and Quality Control",
+      "source": {
+        "pmcid": "PMC13850838",
+        "doi": "10.1111/jbg.70072",
+        "url": "https://doi.org/10.1111/jbg.70072",
+        "title": "Genetic and Phenotypic Correlations Among Growth, Disease Occurrence, and Reproductive Performance From Calf to Heifer in Girolando Dairy Cattle",
+        "authors": [
+          "Laura B. da C. Pereira",
+          "Viviane A. Ligori",
+          "Hinayah R. de Oliveira",
+          "Eula R. Carrara",
+          "Carolina A. de S. D. Muniz",
+          "Edson L. de A. Ribeiro",
+          "Lenira E. F. Zadra"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "57f0f3875a29c0c3bfb9f010a106b2af9d177fbc5a3bb2ede07c8bbdada7ad16",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850838&retmode=xml",
+        "retrievalSha256": "3e3a36a5d509822df7b0238d8749432d1f1380875c7de86246bc0e109e12190c"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

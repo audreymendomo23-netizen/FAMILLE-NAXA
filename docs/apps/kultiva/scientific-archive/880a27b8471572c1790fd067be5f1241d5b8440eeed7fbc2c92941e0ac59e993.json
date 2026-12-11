@@ -1,0 +1,1733 @@
+{
+  "source": {
+    "pmcid": "PMC13848198",
+    "doi": "10.3389/fmicb.2026.1999990",
+    "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+    "authors": [
+      "Yi Chen",
+      "Xiaoqing Yi",
+      "Hong Chen",
+      "Dongwei Yin",
+      "Jinglei Zhang",
+      "Xiaodan Li",
+      "Shuna Li",
+      "Shuxiang Wang",
+      "Lijie Gao",
+      "Wenjing Xing",
+      "Hongya Li"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+    "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+    "reportSha256": "d828314b205dee7c7f7bdd261ab3342a696646496dc4c033af387b0a143a840c",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fmicb.2026.1999990:01cc047a46891dafd2008e769302bf26ba97cf5d81ed5aec474a87b563bf2aab",
+      "text": "Rice straw (RS) was collected from the experimental paddy field of Hebei Agricultural University, air-dried, ground to pass a 40-mesh sieve, and extracted three times using ethanol-benzene mixture (1:2, v/v). After vacuum filtration, the solid fraction was dried to remove residual ethanol and benzene completely and stored at room temperature.",
+      "textSha256": "01cc047a46891dafd2008e769302bf26ba97cf5d81ed5aec474a87b563bf2aab",
+      "section": "Pretreatment of rice straw and enzymatic hydrolysis lignin",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:0262894a0a192b18b13532092918a4cc4dc6204a2d70f8f9efaa31842a607e65",
+      "text": "Nutrient broth (NB) contained (g/L): peptone 10.0, beef extract 3.0, NaCl 5.0, pH 7.2. The trace element solution contained (g/L): CoCl2·6H2O 0.050, CuCl2·2H2O 0.005, EDTA 0.500, FeSO4·7H2O 0.200, H3BO3 0.015, MnSO4·H2O 0.020, NiCl2·6H2O 0.010, and ZnSO4·7H2O 0.400, natural pH. The minimal salt medium (MSM) consisted of (g/L): Na2HPO4·12H2O 3.5, KH2PO4 1.0, (NH4)2SO4 0.50, MgCl2·6H2O 0.10, CaCl2 0.0235, and 50 mL of trace element solution at pH 7.2–7.4. Enzymatic hydrolysis lignin-minimal salt medium (EHL-MSM) was prepared by supplementing MSM with 2.0 g/L enzymatic hydrolysis lignin (EHL), and the pH was adjusted to 7.2–7.4. Rice straw-minimal salt medium (RS-MSM) was prepared by supplementing MSM with10.0 g/L rice straw (RS), and the pH was adjusted to 7.2–7.4. All media were sterilized by autoclaving at 115 °C for 30 min prior to inoculation.",
+      "textSha256": "0262894a0a192b18b13532092918a4cc4dc6204a2d70f8f9efaa31842a607e65",
+      "section": "Strain and cultures",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:04ffabedb4b6eb874934db4f6146eeac1eb03e486c155f4ca92623cbb0cac5e8",
+      "text": "Swiss-Prot, Kyoto Encyclopedia of Genes and Genomes (KEGG), Gene Ontology (GO), and Clusters of Orthologous Groups (COG) databases. Carbohydrate-active enzymes (CAZymes) were identified by searching the CAZy database (Li et al., 2024a).",
+      "textSha256": "04ffabedb4b6eb874934db4f6146eeac1eb03e486c155f4ca92623cbb0cac5e8",
+      "section": "Whole-genome sequencing and bioinformatic analysis",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:10e37a6def6ddd1d68b0289cb526de374a583458e4bd6da489ba1153f7ebe4de",
+      "text": "The EDX spectra for RS and EHL fermented by strain MN-13 are presented in Supplementary Figure S4. Carbon and oxygen were the predominant elements in both RS and EHL. EHL exhibited a higher carbon percentage and a lower oxygen percentage than RS, which indicates that EHL has a higher carbon density than cellulose and hemicellulose. As fermentation proceeded, the carbon percentage decreased, whereas the oxygen percentage increased progressively in RS, and similar trends were also observed for EHL. For both substrates, the decline in carbon and rise in oxygen were ascribed to partial removal of carbon-rich lignin, together with cleavage of lignin interunit bonds and glycosidic linkages of polysaccharides. This bond rupture exposes plentiful oxygen-containing functional groups such as hydroxyl groups. These observations are consistent with the reductions in NDF, ADF and ADL contents and the structural disruption revealed by SEM. The variations in nitrogen and mineral element percentages arose from relative enrichment effects following the degradation of the surrounding lignocellulosic matrix. Combined with fiber composition and other characterization data, these elemental changes supp",
+      "textSha256": "10e37a6def6ddd1d68b0289cb526de374a583458e4bd6da489ba1153f7ebe4de",
+      "section": "Microstructure characterization of RS and EHL treated by strain MN-13",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:12ca315e7a9cf5a6efde40eea7ee64317489e1568f50b47636eabb5f4843d127",
+      "text": " by subtracting the background values measured in the uninoculated controls. To verify the expression of lignocellulytic enzyme-encoding genes, five representative lignocellulytic genes were selected for quantitative real-time PCR (qRT-PCR) analysis. The selected genes included gene efeB (encoding BaDyP), cotA (encoding CotA), bglC (endoglucanase), ydhP (β-glucosidase), and ydhT (β-mannanase), which cover key enzymatic and metabolic functions involved in lignin oxidative depolymerization, as well as cellulose and hemicellulose degradation. The primers used are presented in Supplementary Table S1, and the qRT-PCR protocol was employed as previously described (Li et al., 2024b). Relative gene expression levels were calculated using the 2–ΔΔCt method (Livak and Schmittgen, 2001), with 16S rRNA serving as the internal reference gene for normalization.",
+      "textSha256": "12ca315e7a9cf5a6efde40eea7ee64317489e1568f50b47636eabb5f4843d127",
+      "section": "RS and EHL degradation by strain MN-13",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:16406359aa972db63fd2b2b31729bdb6a10eb653340fb1275a8451efb48dc044",
+      "text": "critical knowledge gaps, the present study comprehensively evaluated the application potential of strain MN-13 in rice straw fermentation by integrating genomic characteristics with multi-dimensional phenotypic assessments, including fermentation performance, fiber degradation efficiency, extracellular lignocellulolytic enzyme activities, lignocellulosic structural alterations. The findings of this study systematically clarify the lignocellulose degradation mechanism of MN-13 and demonstrate its promising prospect as a high-efficiency microbial inoculant to improve the digestibility and feeding value of rice straw.",
+      "textSha256": "16406359aa972db63fd2b2b31729bdb6a10eb653340fb1275a8451efb48dc044",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:1a8f08297fdad99363997184905c1dbf9c3d24a5498e8342a93564b57f274bf0",
+      "text": " namely CotA laccase and BaDyP, were detected in both experimental groups. During the first 3 days of fermentation, CotA activity in the EHL group was higher than that in RS. Nevertheless, CotA activity in RS exceeded that in EHL during the middle and late fermentation stages (Figure 3C). BaDyP activity in the RS group reached its maximum on day 4 at 12.10 U/mL, compared with 7.80 U/mL in the EHL group at the same time point (Figure 3D). qRT-PCR analysis of genes encoding these enzymes (Supplementary Figure S3) showed expression trends largely consistent with enzyme activities.",
+      "textSha256": "1a8f08297fdad99363997184905c1dbf9c3d24a5498e8342a93564b57f274bf0",
+      "section": "Lignocellulolytic enzymes",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:2e566fa96e3699060ebb573fc49afe24a0a41e2d79215c2ebe1f31a38750d35f",
+      "text": "In terms of rumen nutritional availability, NDF can be divided into digestible and indigestible subfractions (Mertens, 1997; Pereira et al., 2023). Cellulose and hemicellulose are readily degraded and utilized by rumen microorganisms to generate volatile fatty acids, providing critical energy substrates for ruminant growth, lactation, and weight gain (Weimer, 2022). In contrast, lignin is a heterogeneous aromatic polymer composed of three major phenylpropane units: p-hydroxyphenyl (H), guaiacyl (G), and syringyl (S), featuring highly cross-linked structures and inherent chemical recalcitrance (Rosado et al., 2021). Partial lignin degradation during biological pretreatment rarely achieves complete lignin removal, instead, it often remodels the relative proportions of H-, G-, S- -phenylpropane units and modifies the S/G ratio, alters inter-unit cross-linkages, and releases diverse phenolic fragments. These structural rearrangements strongly influence key functional properties of residual lignocellulose, including non-productive enzyme adsorption, the generation of inhibitory aromatic compounds, and ultimately the ruminal fermentability of pretreated straw residues (Yuan et al., 2021)",
+      "textSha256": "2e566fa96e3699060ebb573fc49afe24a0a41e2d79215c2ebe1f31a38750d35f",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:33c2e94d501e1e54a98f9ccd1a0337fcbcc391c256cd4147408da27b87d84569",
+      "text": "lined by day 7. Aromatic signatures at 1600–1510 cm−1 and guaiacyl/syringyl aryl–O stretches at 1220–1260 cm−1 weakened post-incubation, alongside gradual attenuation of the 1,030 cm−1 carbohydrate signal, consistent with depolymerization and removal of free lignin units. RS exhibited far broader spectral modifications across hydroxyl, carbonyl and carbohydrate regions, consistent with its 53.32% higher lignin removal rate and higher ligninolytic enzyme activities than EHL. The substantially greater spectral alterations observed in RS than in EHL suggest that the coexistence of cellulose and hemicellulose stimulated bacterial metabolic activity and enzyme biosynthesis, thereby facilitating more extensive lignocellulose deconstruction. This structural evidence further supports our core conclusion that polysaccharides act synergistically to boost lignin depolymerization during co-degradation of full lignocellulosic components.",
+      "textSha256": "33c2e94d501e1e54a98f9ccd1a0337fcbcc391c256cd4147408da27b87d84569",
+      "section": "Microstructure characterization of RS and EHL treated by strain MN-13",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:33c9c7bba98d3787aca38728ca9ae4ec43ce1254581ff98d39b167289f621517",
+      "text": "The lignin-removal dynamics of RS and EHL groups throughout fermentation are illustrated in Figure 2. Lignin removal progressively increased over time and plateaued at days 6–7 for both substrates. Notably, lignin removal in the RS group was consistently higher than in the EHL group throughout fermentation, with the greatest difference observed on day 5, when lignin-removal in RS was 53.32% higher than that in EHL. Two major factors may account for this observation. First, cellulose and hemicellulose present in raw rice straw serve as readily utilizable carbon substrates that support bacterial growth and trigger the biosynthesis of ligninolytic enzymes, thereby facilitating lignin degradation. This polysaccharide-lignin synergistic effect has been reported in bacterial lignocellulose degradation systems, where lignin removal was higher in native lignocellulose than purified lignin (Peng et al., 2023). Second, during lignin oxidative degradation, oxidation of phenolic H/G/S-type lignin moieties may generate reactive phenoxy-radical intermediates. These radicals can undergo radical-radical coupling reactions to form new recalcitrant condensed C-C linkages, which represents another pl",
+      "textSha256": "33c9c7bba98d3787aca38728ca9ae4ec43ce1254581ff98d39b167289f621517",
+      "section": "Lignocellulose degradation",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:36af2749269abdd647bf81fe40ddf32e9aa175552d995d56102bc1f9d72e4251",
+      "text": "In conclusion, Bacillus amyloliquefaciens MN-13 effectively degrades cellulose, hemicellulose and lignin in rice straw through a synergistic co-degradation mechanism, wherein polysaccharide hydrolysis stimulates ligninolytic enzyme secretion to accelerate lignocellulose dismantling. This carbohydrate-driven lignin depolymerization strategy represents a key mechanistic feature of strain MN-13. Consequently, fermentation with MN-13 significantly reduced straw NDF, ADF and ADL contents, and increased IVNDFD from 34.21% to 49.72%, demonstrating a marked improvement in ruminal fiber digestibility. As a single-strain inoculant, MN-13 offers practical advantages over mixed consortia, including community stability and simplified application. Collectively, B. amyloliquefaciens MN-13 shows strong potential as a biological pretreatment agent for upgrading rice straw into high-quality ruminant roughage. This study provides a mechanistic and experimental basis for developing microbial-driven strategies to enhance the utilization efficiency of crop residues in ruminant feed production.",
+      "textSha256": "36af2749269abdd647bf81fe40ddf32e9aa175552d995d56102bc1f9d72e4251",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:38e1c93effb75c1b9a4cd8eba25ab3dbf8e6362ea1bbf0196cff20164cfdbc12",
+      "text": "ausible contributing factor for the poorer degradability of EHL. This competing depolymerization-repolymerization mechanism has been well-supported by in vitro enzyme-lignin model-compound studies (Bugg, 2024). It should also be noted that condensed structures may already form during EHL preparation prior to fermentation.",
+      "textSha256": "38e1c93effb75c1b9a4cd8eba25ab3dbf8e6362ea1bbf0196cff20164cfdbc12",
+      "section": "Lignocellulose degradation",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:419f9ac6615e34c701a8ad03023c1ba55d8299e99ecf9df03f5694f515896682",
+      "text": " MN-13 can circumvent the common practical limitations of mixed consortia, such as community instability and inter-species incompatibility during application.",
+      "textSha256": "419f9ac6615e34c701a8ad03023c1ba55d8299e99ecf9df03f5694f515896682",
+      "section": "Lignocellulose degradation",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:43f601abb31cfb04fbba821bb12bed1cef7bdb2959400cc87acfac765ae1921e",
+      "text": "Ligninolytic bacteria with versatile multi-carbon utilization capabilities for both carbohydrates and lignin possess unique advantages in realizing full-component lignocellulose bioconversion, thus exhibiting great application potential for improving the fermentation quality and digestibility of rice straw feed (Ma et al., 2024). A growing number of studies have verified the excellent application potential of ligninolytic bacteria in lignocellulose valorization. For example, Rhodococcus opacus DSM 1069 can utilize organosolv-pretreated pine biomass as the sole carbon source for lipid synthesis (Wells et al., 2015). After 120 h of fermentation under a solid concentration of 1.5% (w/v), the cellular lipid content of this strain reaches 26.9% of dry cell weight, with oleic, palmitic, and stearic acids as predominant fatty acid components. Pseudomonas putida is also considered a high-efficiency biocatalyst for the biotransformation of sugars and lignocellulose-derived aromatic compounds. Specifically, P. putida KT2440 can efficiently utilize multiple lignocellulosic fractions and enhance the synthesis of medium-chain-length polyhydroxyalkanoates (mcl-PHAs) (Liu et al., 2019). Among the",
+      "textSha256": "43f601abb31cfb04fbba821bb12bed1cef7bdb2959400cc87acfac765ae1921e",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:452c5616840860aba333fb8bdb8c71f00a93d67906847f42bc14d296e03f0d63",
+      "text": "Bacillus amyloliquefaciens MN-13, a high-efficiency ligninolytic bacterium, was previously isolated from Simmental cattle manure (Yang et al., 2018; Yang et al., 2019). Genomic and proteomic analyses from our previous studies have confirmed that strain MN-13 possesses a diverse ligninolytic enzyme repertoire, including typical lignin-degrading enzymes (e.g., CotA and dye-decolorizing peroxidase) and ROS homeostasis-related enzymes (e.g., MnSOD and Cu/ZnSOD). Additionally, the catechol meta-cleavage pathway has been identified as the core metabolic pathway for the strain to catabolize lignin-derived aromatic intermediates (Li et al., 2024a). Strain MN-13 exhibits strong lignin-degrading capacity, and our previous work has confirmed that cellulose model substrates (sodium carboxymethyl cellulose and glucose) can promote lignin degradation (Li et al., 2024b). Nevertheless, the inhibitory effects of lignin fragments and lignin-derived phenolic intermediates on cellulose degradation remain poorly characterized, and the potential synergistic interplay between carbohydrate and lignin degradation during fermentation of complex lignocellulosic biomass also remains unclear. To address these ",
+      "textSha256": "452c5616840860aba333fb8bdb8c71f00a93d67906847f42bc14d296e03f0d63",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:4c9470b9ad1599385488c9fb86a33a05c405d9eb1afbacfc5e8182433de2f544",
+      "text": "There are various physical and chemical methods for the lignocellulose degradation, including mechanical pulverization, alkaline and acid treatment. These approaches can disrupt the lignocellulosic matrix and break ether bonds within lignin, but they often suffer from high energy consumption, chemical input and the generation of inhibitory by-products (Yu et al., 2019; Xie et al., 2022). By comparison, microbial fermentation is an eco-friendly and efficient pretreatment strategy for improving the nutritional quality and ruminal degradability of straw roughage (Sharma et al., 2019; Chen et al., 2022). However, most reported microbial agents for straw pretreatment exhibit weak lignin-degrading capacity, which restricts their ability to substantially improve straw utilization efficiency. Single supplementation with cellulase or cellulase-producing microorganisms only decomposes partial polysaccharide components but fails to destroy the recalcitrant lignin network, resulting in limited improvements in straw nutritional quality (Karuna et al., 2014; Chakraborty et al., 2024). Inoculation with feruloyl esterase-producing Lactobacillus strains can moderately mitigate the covalent cross-li",
+      "textSha256": "4c9470b9ad1599385488c9fb86a33a05c405d9eb1afbacfc5e8182433de2f544",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:52a45d71b56ddbd131567c83255ffd50ef9a5cc9717bc6005e809f1b81e6075a",
+      "text": " diverse functional microorganisms for lignocellulose co-bioconversion, Bacillus species have attracted extensive research attention due to their rapid growth rate, strong stress resistance, and capacity to secrete abundant extracellular enzymes (Sharker et al., 2023; Zhang X. B. et al., 2023).",
+      "textSha256": "52a45d71b56ddbd131567c83255ffd50ef9a5cc9717bc6005e809f1b81e6075a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:53afda23dcb099eb4a609d66125a3756119eabedf9ae50a6a26169c34784519d",
+      "text": "Enzymatic hydrolysis lignin (EHL) was obtained from Jinzhou Lingyu Chemical Co., Ltd. (China). It is a rice straw-derived residue from the biorefinery process for the production of functional sugars and bioenergy (e.g., biomethane and ethanol). EHL was further purified as described below: 6.0 g of EHL was dried at 90 °C for 2 h and then mixed with 120 mL of 1,2-dichloroethane/ethanol (2,1, v/v) under magnetic stirring. The mixture was centrifuged at 12,000 rpm for 10 min, and the supernatant was collected. Anhydrous ethyl ether was added dropwise to the supernatant until turbidity appeared. The mixture was kept at room temperature for 1 h, and was vacuum-filtered. The resulting precipitate (purified lignin) was dried and stored at 4 °C.",
+      "textSha256": "53afda23dcb099eb4a609d66125a3756119eabedf9ae50a6a26169c34784519d",
+      "section": "Pretreatment of rice straw and enzymatic hydrolysis lignin",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:57de1a55de8e330e1a7d0ea8adc812031638b6f12d2168e0e9624b7bfb6436f0",
+      "text": "X-ray photoelectron spectroscopy (XPS) was employed to investigate the chemical states of surface elements in fermented RS and EHL. The results showed that both straw and lignin samples were mainly composed of carbon and oxygen elements. The C1s peaks of carbon were located between 280 eV and 290 eV, while the O1s peaks of oxygen were observed between 530 eV and 540 eV (Supplementary Figure S7). After treatment with strain MN-13 for 2 and 7 days, the O/C ratio of RS samples increased compared to that at day 0, indicating that the cellulose in the straw was degraded to varying degrees, exposing more oxygen-containing functional groups on the surface (Supplementary Table S5).",
+      "textSha256": "57de1a55de8e330e1a7d0ea8adc812031638b6f12d2168e0e9624b7bfb6436f0",
+      "section": "Microstructure characterization of RS and EHL treated by strain MN-13",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:5adbf0068d55a6307a3c984435e747cac2fc6ad0efc7107eaa7b15335e6fabf1",
+      "text": "Experimental outcomes were expressed as mean values ± standard deviation (SD). Data were analyzed with one-way analysis of variance (ANOVA) in SPSS version 23.0. The least significant difference (LSD) test was used to calculate significant differences. p < 0.05 was considered statistically significant.",
+      "textSha256": "5adbf0068d55a6307a3c984435e747cac2fc6ad0efc7107eaa7b15335e6fabf1",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:6a9c5c4e2727406aa5e3bd3a46fe2f037ada43394b1c119eb9156db14f7db5e5",
+      "text": "Cellulase, xylanase and mannanase activities of culture supernatant were assayed according to previously described methods (Gusakov et al., 2011). For cellulase components, carboxymethyl cellulose sodium (CMC-Na) was used as the substrate for endocellulase, microcrystalline cellulose for exocellulase, and cellobiose for β-D-glucosidase. Xylan and mannan served as substrates for xylanase and mannanase, respectively. One unit (U) was defined as the amount of enzyme releasing 1 μmol of reducing sugar per minute under assay conditions. Laccase activity was measured using 2,2′-azino-bis(3-ethylbenzothiazoline-6-sulfonic acid) (ABTS) as the substrate, while DyP-type peroxidase (BaDyP) activity was determined with veratryl alcohol as the substrate. One unit (U) of laccase activity was defined as the amount of enzyme that oxidized 1 μmol of ABTS per min under the assay conditions, while one unit (U) of BaDyP activity was defined as the amount of enzyme that oxidizes 1 μmol of veratryl alcohol to veratraldehyde per min under the assay conditions (Yang et al., 2018; Yang et al., 2019). Enzymatic activities in the culture supernatant were expressed in U/mL. Enzymatic activities were corrected",
+      "textSha256": "6a9c5c4e2727406aa5e3bd3a46fe2f037ada43394b1c119eb9156db14f7db5e5",
+      "section": "RS and EHL degradation by strain MN-13",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:7646e1a46a854c54c8259f4f02634b187a09f142fdb534964a08c198a11af735",
+      "text": "The high-resolution C1s spectrum could be deconvoluted into four peaks at 284.8, 286.2, 287.3, and 288.2 eV, corresponding to C–H/C–C/C=C, C–O–C, C=O, and –COO− groups, respectively. In addition, the O1s spectrum revealed three distinct peaks at 531.7 eV (C=O), 533.0 eV (C–O–C), and 533.7 eV (C–OH) (Weng et al., 2023). The contents of hydroxyl (–OH) and ether (C–O–C) groups decreased, while the contents of carbonyl (C=O) and carboxyl (–COOH) groups increased in RS samples from day 0 to day 7. This trend is likely attributable to the fact that strain MN-13 mediates the oxidation of phenolic hydroxyl groups in lignin and the cleavage of ether linkages, followed by Cα oxidation, which ultimately generates quinones, aromatic aldehydes, and carboxylic acids. In contrast, when EHL was used as the sole carbon source, the opposite trend was observed that an increase in –OH and C–O–C groups and a decrease in C=O groups (Supplementary Figure S8). This trend confirms that EHL undergoes less extensive lignin oxidation, depolymerization and ring-opening compared to RS, as the lack of cellulose limits the strain’s ability to produce ligninolytic enzymes and access lignin.",
+      "textSha256": "7646e1a46a854c54c8259f4f02634b187a09f142fdb534964a08c198a11af735",
+      "section": "Microstructure characterization of RS and EHL treated by strain MN-13",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:79f023927deb4209cd2da140998e224f53a8ff4ca0d82c2e339bcbd7b09e5dd2",
+      "text": "The strain was cultivated in NB at 37 °C with shaking at 180 rpm for 14 h. Cells were harvested by centrifugation at10,000 rpm for 10 min, washed three times with sterile water. The resulting cells were used as inoculum for subsequent fermentation assays or frozen in liquid nitrogen and stored at −80 °C as cell pellets for whole-genome sequencing.",
+      "textSha256": "79f023927deb4209cd2da140998e224f53a8ff4ca0d82c2e339bcbd7b09e5dd2",
+      "section": "Strain and cultures",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:7b1f04c2b096547df1cbb6c6e481037ba236a407f22dec850553cd38be88793c",
+      "text": "ort the progressive disruption of the rice straw matrix during fermentation by strain MN-13.",
+      "textSha256": "7b1f04c2b096547df1cbb6c6e481037ba236a407f22dec850553cd38be88793c",
+      "section": "Microstructure characterization of RS and EHL treated by strain MN-13",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:7ff8c9d6db6e1fb1c97272c32cacdc162da9a43544ec0d20d4be2ece145aa4b0",
+      "text": "The crystallinity index (CrI) of RS was calculated using the Segal method, and the CrI values after 0, 2, and 7 days of fermentation were 37.67%, 43.60%, and 45.63%, respectively, maintaining an increasing trend over time (Supplementary Figure S6). This indicated that the amorphous regions of cellulose were significantly degraded, resulting in an overall increase in crystallinity.",
+      "textSha256": "7ff8c9d6db6e1fb1c97272c32cacdc162da9a43544ec0d20d4be2ece145aa4b0",
+      "section": "Microstructure characterization of RS and EHL treated by strain MN-13",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:81b7e45e0294bbcc16043cb15d9acc16fac25240fc9a296f07fc3345a2076d09",
+      "text": "Lignin content changes during fermentation were monitored using a commercial lignin assay kit (Solarbio Life Science, Beijing, China) based on the acetyl bromide method (Fukushima et al., 2021). At the end of the 7-day fermentation, neutral detergent fiber (NDF), acid detergent fiber (ADF) and acid detergent lignin (ADL) of rice straw residues were quantified via the Van Soest detergent fiber method (Van Soest et al., 1991).",
+      "textSha256": "81b7e45e0294bbcc16043cb15d9acc16fac25240fc9a296f07fc3345a2076d09",
+      "section": "RS and EHL degradation by strain MN-13",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:83052fbc901a2be0677266e8418330f785408f2eb9a935b9bac4ae135b1b40ba",
+      "text": "Neutral detergent fiber (NDF) is an indispensable fibrous nutrient in ruminant diets, which maintains rumen microbial homeostasis, optimizes rumen fermentation conditions, and sustains animal growth and productive performance (Pereira et al., 2023; Shi et al., 2023). Rice straw is one of the most abundant and cost-effective agricultural by-products globally, which is generated at approximately 1,140 million tons per year (Kumar et al., 2019). It contains abundant NDF and acts as an important alternative roughage source for ruminant diets (Sarnklong et al., 2010; Kyawt et al., 2024). Efficient utilization of rice straw can effectively alleviate the shortage of high-quality forage resources and facilitate the sustainable development of animal husbandry (Singh et al., 2024; Jose et al., 2025). According to the classic Van Soest fiber classification system, the structural fiber of rice straw is predominantly composed of cellulose (32%–47%), hemicellulose (19%–27%), and lignin (5%–24%), which constitute the primary NDF fraction of straw forage (Van Soest et al., 1991; Mertens, 1997; Singh et al., 2021). Considerable compositional variation exists among rice straw samples, driven by plan",
+      "textSha256": "83052fbc901a2be0677266e8418330f785408f2eb9a935b9bac4ae135b1b40ba",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:934afeb6288e73f6f9a67ebe96354288f4f890682c971b066bedf16c640300d7",
+      "text": "The SEM images of RS and EHL samples treated with strain MN-13 after 0, 2, and 7 d of fermentation are presented Figure 4.",
+      "textSha256": "934afeb6288e73f6f9a67ebe96354288f4f890682c971b066bedf16c640300d7",
+      "section": "Microstructure characterization of RS and EHL treated by strain MN-13",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:9432c87309930882e5dd269d52de32741ae900a343aab32e2df59bd500100178",
+      "text": "Consistent with genomic analysis demonstrating that strain MN-13 encodes an extensive set of lignocellulolytic enzyme genes, these enzymes were successfully detected in the fermentation system. The activities of cellulases, hemicellulases, and ligninolytic enzymes produced by strain MN-13 in RS and EHL are illustrated in Figure 3, Supplementary Figures S1, S2. In the RS group, exocellulase and endocellulase activities peaked on day 4, with values of 60.08 U/mL and 69.43 U/mL, respectively. In contrast, β-glucosidase activity reached its maximum of 143.03 U/mL on day 6, and remained consistently higher than that of the other two cellulases throughout the entire fermentation process (Figure 3A). With respect to hemicellulases, mannanase activity in the RS group peaked on day 5 at 125.41 U/mL, while xylanase activity reached an early maximum on day 2, with a value of 223.54 U/mL (Figure 3B). Most cellulases and hemicellulases are substrate-inducible enzymes. The scarcity of polysaccharides in EHL limits induction, resulting in substantially lower cellulase and hemicellulase activities in in the EHL group (Supplementary Figure S1). Two key ligninolytic enzymes secreted by strain MN-13,",
+      "textSha256": "9432c87309930882e5dd269d52de32741ae900a343aab32e2df59bd500100178",
+      "section": "Lignocellulolytic enzymes",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:9d54a70685477e721c3e19406a9ab4a29295175781328f179a43d809bc2364bc",
+      "text": "Structural characterization of RS and EHL after 0, 2, and 7 days of fermentation was performed using Fourier transform infrared spectroscopy (FTIR, KBr), scanning electron microscopy (SEM), energy dispersive X-ray spectroscopy (EDX) analysis, X-ray photoelectron spectroscopy (XPS), and X-ray diffraction (XRD), following previously reported methods (De et al., 2020; Ningthoujam et al., 2023). Particle-size distribution of rice straw was determined by wet laser diffraction using a Mastersizer 3,000 analyzer (Malvern Panalytical, Malvern, UK) (Rajaonarivony et al., 2022). Three replicate samples were characterized for each treatment and sampling time point, with representative micrographs and spectra provided.",
+      "textSha256": "9d54a70685477e721c3e19406a9ab4a29295175781328f179a43d809bc2364bc",
+      "section": "RS and EHL degradation by strain MN-13",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:a1655b0294298564be604e4f9d89a10ea2194238206e35615c8a75f8b2d49f59",
+      "text": "ive lignin depolymerization, but also stimulate the production of ligninolytic enzymes such as BaDyP (Figures 3D,E). Furthermore, DyP and CotA, similar to laccase and ligninolytic peroxidases, can catalyze the polymerization of lignin-derived phenolic compounds into less toxic oligomers for detoxification, as reported previously (Dhiman et al., 2015; Kumar et al., 2019; Yang et al., 2019). In addition, strain MN-13 is capable of mineralizing these phenolic intermediates via the catechol meta-cleavage pathway to avoid toxic accumulation (Li et al., 2024a). This establishes a positive-feedback loop: polysaccharide degradation fuels the biosynthesis of ligninolytic enzymes such as BaDyP (Figures 3D,E). These oxidative enzymes not only promote lignin depolymerization but also mitigate the inhibitory effects of lignin-derived phenolic compounds. In turn, lignin deconstruction exposes embedded structural polysaccharides to enzymatic attack. This synergism accounts for the superior lignocellulose deconstruction performance of strain MN-13 on native rice straw relative to purified EHL (Figure 2) (Zhang et al., 2012).",
+      "textSha256": "a1655b0294298564be604e4f9d89a10ea2194238206e35615c8a75f8b2d49f59",
+      "section": "Lignocellulolytic enzymes",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:a23a71c2741af35f2feb0f6787482f7cf267c9614cab1699aae58e53681479c7",
+      "text": "Strain MN-13 was inoculated into RS-MSM or EHL-MSM at 6% inoculum volume (v/v) and incubated at 37 °C and 150 rpm. Non-inoculated RS-MSM and EHL-MSM served as negative controls. All experiments were performed in triplicate. Samples were collected every 24 h and centrifuged at 10,000 rpm for 10 min at 4 °C. Supernatants were used for enzyme activity assays, while pellets were subjected to structural characterization and detergent fiber analysis.",
+      "textSha256": "a23a71c2741af35f2feb0f6787482f7cf267c9614cab1699aae58e53681479c7",
+      "section": "RS and EHL degradation by strain MN-13",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:a5d12c0776955b5c86a086ec70109d32973f389ffa34b5a4174a1b8ee07d117b",
+      "text": "β-glucanase yielded an IVNDFD of 48.75%, with an increase of 8.3% relative to the non-inoculated rice straw. In contrast, inoculation with strain MN-13 can achieve a larger enhancement in IVNDFD and a simultaneous increase in IVDMD.",
+      "textSha256": "a5d12c0776955b5c86a086ec70109d32973f389ffa34b5a4174a1b8ee07d117b",
+      "section": "In vitro digestibility of fermented rice straw",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:a63e5fe264159b9f34367c15b4c84f80380f38e3dd5fd835e77de9f6d303f675",
+      "text": "t cultivar, growth stage, harvesting time, and agronomic conditions. Such natural variation in carbohydrate and lignin fractions can substantially affect pretreatment efficiency, enzyme-substrate accessibility, and final ruminal digestibility, posing practical challenges for consistent bioconversion of rice straw feedstocks (Bainton et al., 1991).",
+      "textSha256": "a63e5fe264159b9f34367c15b4c84f80380f38e3dd5fd835e77de9f6d303f675",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:aaffa43a779920011828ddb541fc856cf01ceae0f2592eddb60124f96ec93595",
+      "text": "The DM recovery, IVDMD, and IVNDFD of rice straw in untreated, uninoculated, and inoculated with strain MN-13 groups are presented in Figure 5. After 7 days of fermentation, an IVNDFD of 49.72%, and an IVDMD of 40.06% were achieved in the inoculated RS. These values outperformed the uninoculated RS control, which yielded IVNDFD of 34.21% and IVDMD of 23.39%. Furthermore, the untreated RS showed IVNDFD of 33.85% and IVDMD of 22.13%. All these results confirm that strain MN-13 improves the digestibility of rice straw. Such gains in fiber digestibility are plausibly attributed to partial disassembly of the lignocellulosic matrix, consistent with the above microstructural characterization results. This matrix disruption increases the accessibility of structural carbohydrates to ruminal fibrolytic enzymes and consequently facilitates fiber biodegradation. In earlier studies, rice straw inoculated with Lactobacillus acidophilus increased IVNDFD from 34.51% to 36.35%, accompanied by a slight reduction in IVDMD from 45.28% to 44.93% (Chen et al., 2017). In the work (Ma et al., 2022), a composite microecological agent containing Lactobacillus plantarum, L. buchneri, cellulase, xylanase and ",
+      "textSha256": "aaffa43a779920011828ddb541fc856cf01ceae0f2592eddb60124f96ec93595",
+      "section": "In vitro digestibility of fermented rice straw",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:ad887bfd739fb23e19d675ef71390cc8ef10a3837e1bc32cb30d3ae8f6502b07",
+      "text": "Collectively, the multi-scale structural evidence, including SEM morphological disruption, FTIR spectral alterations, XRD crystallinity changes, and XPS surface chemical modifications, consistently supports a synergistic co-degradation mechanism, wherein the coexistence of cellulose and hemicellulose stimulates bacterial metabolic activity and lignocellulolytic enzyme biosynthesis, driving more extensive lignocellulose deconstruction that may enhance the IVNDFD of the fermented rice straw.",
+      "textSha256": "ad887bfd739fb23e19d675ef71390cc8ef10a3837e1bc32cb30d3ae8f6502b07",
+      "section": "Microstructure characterization of RS and EHL treated by strain MN-13",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:b0f9c064cda8ec48cb62f97bfc88bc4baf81254e8afbd1ad07cd50b56721d1e6",
+      "text": "The in vitro dry matter digestibility (IVDMD) and neutral detergent fiber digestibility (IVNDFD) of rice straw were evaluated using an artificial rumen fermentation system. Fresh rumen fluid was collected from three rumen-cannulated sheep before morning feeding and immediately transported to the laboratory in a pre-warmed thermos under anaerobic conditions. The rumen fluid was filtered through four layers of cheesecloth and mixed with pre-warmed McDougall’s artificial saliva buffer at a buffer-to-rumen-fluid ratio of 3:1 (v/v) (McDougall, 1948). Approximately 0.5 g of each dried straw sample was placed in an ANKOM F57 filter bag and incubated with the buffered rumen fluid at 39 °C for 48 h. All experiments were performed in triplicate. After incubation, the filter bags were rinsed, and the residues were dried at 65 °C to constant weight to determine IVDMD and IVNDFD using the previously reported method (Contreras-Govea et al., 2011).",
+      "textSha256": "b0f9c064cda8ec48cb62f97bfc88bc4baf81254e8afbd1ad07cd50b56721d1e6",
+      "section": "RS and EHL degradation by strain MN-13",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:b6c4f975085388905341a343af65ee63e31c6a92a91950a7185ada502afdcfaa",
+      "text": "The structural variations of RS and EHL degraded by Bacillus amyloliquefaciens MN-13 were characterized via FT-IR spectroscopy (Supplementary Figure S5). For RS, the broad hydroxyl O–H stretch band (~3,400 cm−1) and aliphatic C–H bands (2,920 and 2,850 cm−1) intensified continuously over 7 days, reflecting RS matrix disassembly and exposed hydroxyl moieties arising from lignin and polysaccharide depolymerization. The C=O band (1730 cm−1) assigned to acetyl and uronic ester groups gradually rose, reflecting oxidation of lignin side chains and carbonyl intermediate generation. Elevated absorbance at 1600 and 1,510 cm−1 (aromatic skeletal vibrations) revealed exposed aromatic units after partial breakdown of lignocellulosic networks. The 1,000–1,200 cm−1 zone for cellulose/hemicellulose C–O/C–O–C stretches showed the strongest signal enhancement, demonstrating profound structural remodeling of carbohydrate fractions (Faix, 1991; Sun et al., 2000; Mei et al., 2020). These overall spectral changes verified simultaneous breakdown of lignin and polysaccharides in RS. In contrast, EHL displayed divergent and milder spectral dynamics. While the 3,400 cm−1 O–H band increased at day 2 yet dec",
+      "textSha256": "b6c4f975085388905341a343af65ee63e31c6a92a91950a7185ada502afdcfaa",
+      "section": "Microstructure characterization of RS and EHL treated by strain MN-13",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:bbfc0101633bbb35b689f06567c59a3d410ab6ecf1b33f956e93e2d3c100102e",
+      "text": "At day 0, both RS and EHL displayed an intact and dense surface microstructure with a compact texture. After 2 days of fermentation, RS exhibited partial structural damage, where the cellular arrangement of some epidermal tissues became loose, while the overall structural integrity was largely preserved. By day 7, RS was degraded into irregular fragments with a loose and porous surface morphology. In comparison, obvious structural disruption occurred in EHL on day 2, and EHL presented a loose honeycomb-like porous microstructure with severe morphological destruction by day 7. These morphological observations further confirm that strain MN-13 possesses a robust lignin-degrading capacity. More importantly, beyond its efficient lignin degradation ability, this strain can simultaneously degrade lignin, cellulose and hemicellulose components in raw RS.",
+      "textSha256": "bbfc0101633bbb35b689f06567c59a3d410ab6ecf1b33f956e93e2d3c100102e",
+      "section": "Microstructure characterization of RS and EHL treated by strain MN-13",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:c4331200d7b1b56b8f19bfbd78191d5a54c9cc35673135ed1f760ec4f617aa18",
+      "text": "nking between lignin and carbohydrates and reduce partial indigestible fiber content, yet these strains cannot depolymerize the lignin backbone or achieve comprehensive lignocellulose digestibility (Esteban-Torres et al., 2013; Wang et al., 2026). Accordingly, the simultaneous co-degradation of cellulose, hemicellulose, and lignin is recognized as a core approach to thoroughly eliminate indigestible fiber barriers and maximize the utilization value of straw roughage (Sharker et al., 2023; Phienluphon et al., 2024).",
+      "textSha256": "c4331200d7b1b56b8f19bfbd78191d5a54c9cc35673135ed1f760ec4f617aa18",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:c44bd956f855eea4654613ec1e09366372083b26ccf7e7b6ffac9f6bf5917a66",
+      "text": "Alongside the improved digestibility, the inoculated RS exhibited a lower DM recovery (77.65%) than the uninoculated control (93.55%). This observation further verifies active lignocellulose degradation by strain MN-13. The strain hydrolyzes structural polysaccharides into soluble sugars and depolymerizes lignin into phenolic intermediates. These metabolites enter the liquid phase and are discarded during solid–liquid separation, accounting for the reduced DM recovery of solid residues. This type of DM loss is typical of submerged fermentation and is markedly alleviated under solid-state fermentation conditions (Wang et al., 2021). Such biodegradation not only loosens the residual lignocellulosic matrix to facilitate ruminal digestion, but also depolymerizes polysaccharides into soluble sugars, contributing to the overall fermentation performance. This highlights the merit of its full-component lignocellulose co-degradation capacity, making strain MN-13 a promising functional inoculant for rice straw forage improvement.",
+      "textSha256": "c44bd956f855eea4654613ec1e09366372083b26ccf7e7b6ffac9f6bf5917a66",
+      "section": "In vitro digestibility of fermented rice straw",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:cf7839646361fd09679e9b8108258eb1720fd6a4ea14b1eae7ef72ae3ec1a87c",
+      "text": "Oxidative breakdown of lignin releases H/G/S phenolic monomers and oligomeric lignin fragments. Such partial-degraded lignin and lignin-derived phenolics are potent inhibitors of lignocellulolytic microbes and hydrolases, posing a major barrier to biomass biodegradation (Ximenes et al., 2010). In the RS group, ligninolytic enzyme (BaDyP and CotA) activity peaked before cellulase activity, confirming the early release of phenolic intermediates during lignin depolymerization. Nevertheless, cellulase activity maintained an increasing trend in the RS group, suggesting that the RS matrix enables strain MN-13 to alleviate phenolic inhibition. This inference is further corroborated by the contrasting profile in the EHL group, in which exocellulase activity increased at early fermentation stages and subsequently declined (Figure 3). Differences in fiber composition and enzyme profiles between the RS and EHL groups provide mechanistic insights into lignocellulose co-degradation. In RS, continuous hydrolysis of cellulose and hemicellulose releases soluble sugars. These sugars not only provide sufficient carbon and energy for bacterial growth and alleviate oxidative stress arising from oxidat",
+      "textSha256": "cf7839646361fd09679e9b8108258eb1720fd6a4ea14b1eae7ef72ae3ec1a87c",
+      "section": "Lignocellulolytic enzymes",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:d179c6181f9a390159ca17e90543c2b2061202b6acf916b1692e45f7a206349f",
+      "text": "Whole-genome annotation of Bacillus amyloliquefaciens MN-13 revealed a comprehensive repertoire of carbohydrate-active enzymes (CAZymes) that endow this strain with genetic potential for lignocellulose transformation. In total, 540 CAZyme-related coding sequences were identified in the genome of strain MN-13, which were categorized into glycoside hydrolases (GHs, 145 genes), glycosyltransferases (GTs, 263 genes), carbohydrate esterases (CEs, 43 genes), carbohydrate-binding modules (CBMs, 84 genes), and auxiliary activities (AAs, 5 genes) (Figure 1A). The abundant GH, CE and CBM modules reflect the strain’s capacity to dismantle plant structural polysaccharides including cellulose and hemicellulose. Notably, the small set of AA-family genes is of particular importance, as members of this family encode oxidative enzymes responsible for lignin modification and depolymerization.",
+      "textSha256": "d179c6181f9a390159ca17e90543c2b2061202b6acf916b1692e45f7a206349f",
+      "section": "Genome annotation of strain MN-13",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:d63f241db1f38a8f8f56b3e2743fe5d70f6bc382e9cbf06fd283c3bac0621321",
+      "text": "Genome annotation identified a genomic neighborhood containing several genes related to polysaccharide hydrolysis and carbohydrate transport (Figure 1B), harbors yxiA (encoding β-xylosidase), bglP2 (encoding a glucose/maltose/N-acetylglucosamine-specific PTS IIC component) and bglH (encoding β-glucosidase), pelB (encoding pectate lyase), bglS (encoding β-glucanase). In addition, discrete scattered genes encoding key lignocellulolytic enzymes were detected across the chromosome, including endoglucanase, xylanase, mannanase, CotA (multicopper oxidase), DyP-type peroxidase, and several enzymes dedicated to lignin-derived aromatic intermediate metabolism (Supplementary Table S2). These genomic features demonstrate that strain MN-13 harbors a broad genetic arsenal for the conversion of plant-derived structural polysaccharide and lignin.",
+      "textSha256": "d63f241db1f38a8f8f56b3e2743fe5d70f6bc382e9cbf06fd283c3bac0621321",
+      "section": "Genome annotation of strain MN-13",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:d93c0cb60ca99737652ff7b899fea8e3ddc51c1b33953b97ff73c71f25dc3c54",
+      "text": "Compared with the non-inoculated, NDF, ADF and ADL contents of residual rice straw inoculated with strain MN-13 decreased by 19.71%, 21.63%, and 30.20%, respectively, after 7-day fermentation (Supplementary Table S3). The slightly lower degradation rate of NDF (19.71%) relative to ADF (21.63%) does not contradict the proposed co-degradation mechanism; instead, it reflects the high lignin-removal efficiency of strain MN-13. As lignin constitutes a major fraction of ADF, its preferential depolymerization contributes to a more substantial reduction in ADF. Concurrent degradation of cellulose and hemicellulose, albeit at differing relative rates, collectively accounts for the overall decrease in NDF, which confirms synergistic disassembly of the complete lignocellulosic matrix. Although strain MN-13 achieved 30.20% lignin removal after 7 days of incubation, a magnitude comparable to the 31.18% reported for a lignin-degrading bacterial consortium (Xu et al., 2021). In contrast, the single strain MN-13 not only harbors robust lignin-degrading potential, but also enables simultaneous co-degradation of cellulose and hemicellulose. Furthermore, single-strain inoculants exemplified by strain",
+      "textSha256": "d93c0cb60ca99737652ff7b899fea8e3ddc51c1b33953b97ff73c71f25dc3c54",
+      "section": "Lignocellulose degradation",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:dc339743bc610df195407a49f06d429d2890e5b4bff70d731f3ab822223b546e",
+      "text": "Despite the promising degradation performance observed here, it should be noted that only partial lignin depolymerization was achieved in our fermentation system. Consistent with previous reports (Yuan et al., 2021), such partial degradation may reshape H−/G-/S-subunit distribution and inter-unit linkages of residual lignin, which could further modulate lignocellulose recalcitrance and biodegradation performance.",
+      "textSha256": "dc339743bc610df195407a49f06d429d2890e5b4bff70d731f3ab822223b546e",
+      "section": "Lignocellulose degradation",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:e121b873bb701bd51ca23e140fe4f7689597ff9ca08a246922a4be26c3d8a224",
+      "text": "Structural disruption induced by strain MN-13 not only loosened the straw matrix but also fragmented straw particles (Supplementary Table S4). From day 0 to day 2, Dv90 decreased from 636.33 to 610.42 μm, while Dv10 and Dv50 increased slightly from 57.10 to 60.10 μm and 186.33 to 190.40 μm, respectively. This trend indicates incomplete fragmentation of coarse particles at the early fermentation stage: coarse fractions broke down and shifted toward intermediate particle sizes, accounting for the rise in Dv10 and Dv50. By day 7, Dv10, Dv50 and Dv90 declined to 41.27, 149.67 and 517.21 μm, together with reductions in D[3,2] (64.91 μm) and D[4,3] (225.33 μm). The synchronous drop in all particle-size parameters reveals sustained particle comminution, reducing the overall equivalent particle size of rice straw. Such structural loosening coupled with gradual particle size reduction facilitates subsequent ruminal enzymatic hydrolysis and improves digestibility.",
+      "textSha256": "e121b873bb701bd51ca23e140fe4f7689597ff9ca08a246922a4be26c3d8a224",
+      "section": "Microstructure characterization of RS and EHL treated by strain MN-13",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:e6ccdc71afcee9bb230ea93e9c51106a364f6a45e71127dba5ac0591605437d2",
+      "text": "Bacillus amyloliquefaciens MN-13, a ligninolytic bacterium isolated in our previous study, was preserved at −80 °C. The complete genome sequence of strain MN-13 has been deposited in the NCBI database with GenBank BioProject number PRJNA814424.",
+      "textSha256": "e6ccdc71afcee9bb230ea93e9c51106a364f6a45e71127dba5ac0591605437d2",
+      "section": "Strain and cultures",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:f4b099c71992c1ce4bc47ad5bd2cad8359db70790921ac95158ca6407a85b469",
+      "text": "Genomic DNA was extracted using HiPure Bacterial DNA Kits (Magen, Guangzhou, China) according to the manufacturer’s instructions. The DNA quality was detected using Qubit (Thermo Fisher Scientific, Waltham, MA) and Nanodrop (Thermo Fisher Scientific, Waltham, MA) accordingly. Whole-genome sequencing and bioinformatic analysis were performed by Guangzhou Genedenovo Biotechnology Co., Ltd. (Guangzhou, China) (Zhong et al., 2022). Genomic DNA was sheared using a g-TUBE (Covaris, Woburn, Massachusetts, USA), followed by end repair and SMRTbell library construction. Fragments larger than 10 kb were selected using the BluePippin system. Long-read sequencing was performed on the PacBio Sequel II platform (Pacific Biosciences, Menlo Park, CA, America). After quality filtering, sequencing reads were assembled de novo using FALCON (version 0.3.0). Gene prediction and functional annotation were performed based on the assembled genome sequence. Protein-coding genes were predicted and annotated using the Prokka genome annotation pipeline (version 1.11) (Seemann, 2014). Further functional annotation was performed using publicly available databases, including the NCBI non-redundant protein (NR), ",
+      "textSha256": "f4b099c71992c1ce4bc47ad5bd2cad8359db70790921ac95158ca6407a85b469",
+      "section": "Whole-genome sequencing and bioinformatic analysis",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1999990:f59ada225dfd5ed16b15eb0a41a8a4e5021e3a6fbbdec92d6f9f214d6656dec8",
+      "text": ". Furthermore, lignin forms stable covalent linkages with hemicellulose and further encapsulates cellulose microfibrils, forming a dense and rigid lignocellulosic network (Pei et al., 2024). This structural barrier restricts the accessibility of rumen hydrolysis enzymes to structural polysaccharides, thereby limiting fiber degradation and nutrient availability (Weimer, 2022; Zhang X. Y. et al., 2023; Beck and Mushrif, 2024). Accordingly, lignin is the core component of indigestible fiber and primarily accounts for the low feeding value of raw rice straw (Zhang X. Y. et al., 2023; Singh et al., 2024). Therefore, improving the ruminal digestibility of rice straw requires not only facilitating the degradation of cellulose and hemicellulose but also efficiently disrupting and depolymerizing lignin and its cross-linked structures (Wu et al., 2022; Nazar et al., 2025).",
+      "textSha256": "f59ada225dfd5ed16b15eb0a41a8a4e5021e3a6fbbdec92d6f9f214d6656dec8",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848198",
+        "doi": "10.3389/fmicb.2026.1999990",
+        "url": "https://doi.org/10.3389/fmicb.2026.1999990",
+        "title": "Biological upgrading of rice straw by Bacillus amyloliquefaciens MN-13: lignocellulose co-degradation and improvement of in vitro ruminal digestibility",
+        "authors": [
+          "Yi Chen",
+          "Xiaoqing Yi",
+          "Hong Chen",
+          "Dongwei Yin",
+          "Jinglei Zhang",
+          "Xiaodan Li",
+          "Shuna Li",
+          "Shuxiang Wang",
+          "Lijie Gao",
+          "Wenjing Xing",
+          "Hongya Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "44513f110a9beb733ad41b403e5a80672d33c04db43a5681abb8df2f8f031662",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848198&retmode=xml",
+        "retrievalSha256": "649e76af673206bd634378ae4c08dba74304491665116e437a915f96ab324b19"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

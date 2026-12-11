@@ -1,0 +1,576 @@
+{
+  "source": {
+    "pmcid": "PMC13804101",
+    "doi": "10.3390/insects17111215",
+    "url": "https://doi.org/10.3390/insects17111215",
+    "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+    "authors": [
+      "Yong-Biao Liu"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+    "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+  },
+  "fragments": [
+    {
+      "id": "10.3390/insects17111215:00975ee1cbf9c045c0696bfe169f1ee41f33b360b3739ea548237553a4bc5ffc",
+      "text": "In the 24 h fumigations, chlorobenzene vapor concentrations showed good correlations with western flower thrips mortality based on the high R2 value of 0.7807 for the regression line between logarithms of chlorobenzene vapor concentrations and thrips mortality (Figure 1). In the 24 h fumigations in 1.9 L jars, the 50 µL/L dose had an average vapor concentration of 368 ppm. This value was almost half of the vapor concentration for the same dose in the 6 h fumigations in 21.8 L chambers (Table 1). There were many factors that make it difficult to compare the two fumigation treatments on vapor concentration. Chlorobenzene vapor concentrations declined steadily by over 50% during 24 h at 2 °C. Therefore, it is logical that the mean vapor concentration in 6 h fumigations would be higher than in 24 h fumigations with the same doses of chlorobenzene. Also, the larger 21.8 L chamber has a much smaller surface/volume ratio as compared with the 1.9 L jars, and such a difference may also affect the adsorption rate of chlorobenzene on chamber surfaces and the average chlorobenzene vapor concentrations. Sorption on fumigated fresh produce may also affect vapor concentrations measured during the",
+      "textSha256": "00975ee1cbf9c045c0696bfe169f1ee41f33b360b3739ea548237553a4bc5ffc",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:0178b83fbe68f443860e15034b39b3c69517d369fe9cd6491d13fa1fba6b39e4",
+      "text": "Chlorobenzene fumigation was effective against western flower thrips. In 24 h fumigations in 1.9 L jars, there were significant differences among different chlorobenzene doses in western flower thrips mortality. Chlorobenzene at doses of 50 and 75 µL/L achieved 95.63 and 100% mortalities, respectively. The average chlorobenzene vapor concentrations corresponding with the two doses were 368 and 625 ppm, respectively (Table 1). There was also significant correlation between logarithms of chlorobenzene vapor concentrations and western flower thrips mortalities, with a R2 value of 0.7807 (Figure 1). In 6 h fumigations with fresh fruit and vegetables at 2 °C, chlorobenzene at the two doses of 50 and 100 µL/L resulted in 97.46 and 100% mortalities, respectively. There was no significant difference between the two treatments. The average vapor concentrations of chlorobenzene for 50 and 100 µL/L doses were 650 and 1150 ppm, respectively (Table 1).",
+      "textSha256": "0178b83fbe68f443860e15034b39b3c69517d369fe9cd6491d13fa1fba6b39e4",
+      "section": "3. Results",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:02e5d04fddc857a930d918abe8b199bafeaea78878e005b529c13b79af085d1c",
+      "text": "In addition to western flower thrips, there are many other thrips species that are also important pests, including bean thrips (Caliothrips fasciatus) and California citrus thrips (Scirtothrips citri). Both species are quarantined on exported citrus fruit to Australia [2]. Phosphine fumigation is the primary postharvest treatment for thrips on fresh products. Western flower thrips can be controlled with phosphine fumigations at 1000 ppm concentration in 24 h at a low temperature of 2 °C on lettuce, broccoli, asparagus, and strawberries [4]. Bean thrips can be controlled with phosphine fumigation using cylinderized pure phosphine in 12 h on exported citrus fruits from California [16]. Phosphine is very toxic to mammals. Fumigations with pure phosphine gas also require specialized dispensing equipment [3], adding additional costs.",
+      "textSha256": "02e5d04fddc857a930d918abe8b199bafeaea78878e005b529c13b79af085d1c",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:0772f2dc010c43c29513626fe68f1959afb7ebcd9f84bc5698fd73d2dcb0873f",
+      "text": "In comparison with phosphine, chlorobenzene has a very low toxicity to humans, with a maximum exposure limit of 75 ppm in workplace air for an 8 h/day and 40 h work week [17]. Given the high efficacy of chlorobenzene fumigation against western flower thrips and its safety for navel oranges and other fresh products, chlorobenzene fumigation has the potential to be a safer and economical alternative to phosphine fumigation to control thrips, including bean thrips and California citrus thrips, on exported navel oranges and other fresh products.",
+      "textSha256": "0772f2dc010c43c29513626fe68f1959afb7ebcd9f84bc5698fd73d2dcb0873f",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:170efa146c1ca93999206a9ca9a5935e6bde377b618f3dfac13f218bbd161116",
+      "text": "Many studies have been conducted to develop alternative treatments for postharvest pest control including western flower thrips on fresh commodities, including ultralow oxygen treatment, phosphine fumigation, ethyl formate fumigation, nitric oxide fumigation, sulfur dioxide fumigation, and irradiation [4,5,6,7,8,9]. In recent years, several organic volatile compounds (VOCs) were also found to be effective fumigants against postharvest pests. They include anisole, cyclohexanone, and chlorobenzene [10,11,12].",
+      "textSha256": "170efa146c1ca93999206a9ca9a5935e6bde377b618f3dfac13f218bbd161116",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:1a3c5c0987497690f7929c29b7c992d61c8de5c10d9d81b08015ea7c330dd78d",
+      "text": "Two sets of 6 h fumigations were conducted with fresh fruit and vegetables at 2 and 5 °C, respectively, in 21.8 L chambers modified from pressure cookers. Each chamber had a metal platform with multiple openings positioned about 1 cm above the bottom. A 5 cm diameter tube was positioned vertically at the center of the chamber. An air circulation fan was inserted in the tube. A small container with a piece of filter paper was position at the top of the tube. The fan was used to aid vaporization of chlorobenzene in the small container and circulate air in the chamber. To conduct a fumigation, after fumigation subjects were placed in a treatment chamber, chlorobenzene liquid was delivered into the container using a syringe, and the chamber was then sealed immediately with the lid. The chamber was then transferred into a walk-in cooler at 2 or 5 °C and kept in the cooler for the duration of the treatment with the fan turned on.",
+      "textSha256": "1a3c5c0987497690f7929c29b7c992d61c8de5c10d9d81b08015ea7c330dd78d",
+      "section": "2.3. Chlorobenzene Fumigation of Western Flower Thrips with Fresh Produce",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:39a532bc3e6a910a63cd2922f5505b4c6359921b5af2005ab8c8117f54914bce",
+      "text": "At 5 °C, however, fumigations for 6 h resulted in apparent injuries to skins of bell peppers. The fumigated peppers appeared to have the surface wax layer compromised. There were no visible differences in appearance between the treatment and control for broccoli, green apples, and navel oranges (Figure 3). The effects on visual appearance were also reflected by the significant differences in the color parameter measurements L*, a*, and b* between the control and the treatment for bell peppers. For the rest of the three produce items, broccoli, green apples, and navel oranges, there was no significant difference in any of the color parameters (Table 3). Chlorobenzene vapor concentrations were estimated to be 1400–1600 ppm, higher than those for the same dose of 100 µL/L at 2 °C. There was no significant difference in firmness between chlorobenzene fumigations and controls for apples, navel oranges, or strawberries (Table 4).",
+      "textSha256": "39a532bc3e6a910a63cd2922f5505b4c6359921b5af2005ab8c8117f54914bce",
+      "section": "3. Results",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:406738e7526bcc5c8fbb843c0b1152062d27f4797fc80b501ce9fbb94ab7f99e",
+      "text": "ultiple holes on the walls for ventilation at 2 °C in the walk-in cooler. Postharvest visual quality was evaluated 7 d after fumigation for broccoli, green peppers, and strawberries and 14 d after fumigation for apples and navel oranges. Each treatment was replicated 3 times. For fumigations at 5 °C, broccoli, green bell peppers, green apples, and navel oranges, without western flower thrips, were fumigated with chlorobenzene at a dose of 100 µL/L for 6 h. The fumigation procedures were the same as described above. The treatment was replicated 3 times.",
+      "textSha256": "406738e7526bcc5c8fbb843c0b1152062d27f4797fc80b501ce9fbb94ab7f99e",
+      "section": "2.3. Chlorobenzene Fumigation of Western Flower Thrips with Fresh Produce",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:46acc1d40543268ea050cefc5aa24f42ec16246be94c4746d75387b848b4d59e",
+      "text": "Among the three VOCs, anisole and cyclohexanone have vapor pressures of 3.54 and 5.2 mmHg at 25 °C, respectively [10,11]. Chlorobenzene has the highest vapor pressure of 11.7 mmHg at 20 °C among the three VOCs and, therefore, is more suitable to be used as a fumigant than others with lower vapor pressures [13,14]. Chlorobenzene is an industrial solvent and was reported to be effective against two stored-product insects as a fumigant [12]. In this study, chlorobenzene fumigation was evaluated for efficacy against western flower thrips and safety for the visual quality of fresh produce.",
+      "textSha256": "46acc1d40543268ea050cefc5aa24f42ec16246be94c4746d75387b848b4d59e",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:4d76f0ea5c06187469a41db7eeeb1843a85a591283525f1fa8f0c182df997b25",
+      "text": "There has been a considerable increase in studies on ethyl formate fumigation for postharvest pest control on fresh products in recent years. Several safe and effective treatments for thrips control have been reported, including for western flower thrips and bean thrips on citrus fruits [8,18]. However, ethyl formate fumigation for pest control can have phytotoxicity for many fresh products [19,20]. It is likely that chlorobenzene can be used on a much broader variety of fresh products for postharvest pest control than ethyl formate based on results of the current study.",
+      "textSha256": "4d76f0ea5c06187469a41db7eeeb1843a85a591283525f1fa8f0c182df997b25",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:68ab11fab91981cbc65a021c2a79b55f59742b72b35349aa1d4c7e80d680ceb0",
+      "text": "Since chlorobenzene is a new fumigant, there are only very limited data on its efficacy and safety for postharvest pest control. Previously, chlorobenzene fumigation was reported to be effective against stored-product insects, including confused flour beetles (Tribolium confusum) and rice weevils (Sitophilus oryzae) [12]. Chlorobenzene fumigation was also found to be effective against spotted wing drosophila (Drosophila suzukii) in blueberries [21]. With the current findings of high efficacy against western flower thrips and safety for the postharvest quality of most fresh products, chlorobenzene fumigation is likely to have a broad range of target pests to control and a broad range of suitable fresh products to be used on. However, given large variations in susceptibility among different insects and variations in tolerance among different fresh products, individual pest species and fresh products need to be evaluated for efficacy and tolerance to develop safe and effective chlorobenzene fumigation treatments. Therefore, more research efforts are warranted to expand target pests, as well as to identify suitable fresh produce for chlorobenzene fumigation.",
+      "textSha256": "68ab11fab91981cbc65a021c2a79b55f59742b72b35349aa1d4c7e80d680ceb0",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:6f7eae21b250fe6095bc9221f179d86799c0415a4d458019c503c9df6c706dfc",
+      "text": "For postharvest quality evaluation, a spectrophotometer (CM-700d, Konica Minolta Sensing Americas, Inc., Ramsey, NJ, USA) was used to measure the color parameters L*, a*, and b* of all fresh produce from treatments and controls. The color parameters L*, a*, and b* represent the brightness, redness–greenness, and yellowness–blueness of color, respectively. Each of the fruits and vegetables was measured 3 times, and the average value was used in data analysis. Photos of the produce from treatments and controls were also taken at the time of quality evaluation for visual comparisons. Firmness was also measured for green apples, navel oranges, and strawberries for fumigations conducted at 2 and 5 °C, using a fruit hardness tester (Model FR-5105, Lutron Electronic Enterprise Co, Ltd., Taipei, Taiwan) with a 3 mm diameter probe on the same dates of color measurements. For apples, skin was peeled to measure firmness. For apples and oranges, each fruit was measured three times. Each strawberry fruit was measured two times. The average value for each fruit was used in data analysis.",
+      "textSha256": "6f7eae21b250fe6095bc9221f179d86799c0415a4d458019c503c9df6c706dfc",
+      "section": "2.3. Chlorobenzene Fumigation of Western Flower Thrips with Fresh Produce",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:80a5678baf89b183e26d24ccae5eec91f6cc9ad6ea806620fd96d62dd04b83f4",
+      "text": "The 6 h fumigations at 2 °C resulted in no distinguishable differences between controls and the two fumigation treatments for the visual appearance of broccoli, green bell peppers, green apples, and navel oranges. For strawberries, however, although there was no visible difference in the color of fruit bodies, strawberries from the treatments showed darker calyxes as compared with those from controls (Figure 2). There were no significant differences between the treatments in the color parameters L*, a*, or b* for green peppers, green apples, and navel oranges. For broccoli, the two treatments had significantly higher a* values than the control, indicating shifting from green toward red. The colors of strawberries from fumigation treatments showed significantly lower b* values than the controls, indicating shifting from yellow to blue (Table 2).",
+      "textSha256": "80a5678baf89b183e26d24ccae5eec91f6cc9ad6ea806620fd96d62dd04b83f4",
+      "section": "3. Results",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:97e08c33e1f5f287cee53e03214421c462cf3ef63c6567635945110b45b88a0d",
+      "text": "Western flower thrips were reared on lettuce plants in a greenhouse under natural lighting. For fumigation tests, larvae and adults were collected using a vacuum-powered aspirator into small 49 mL plastic vials (3 cm diameter by 7 cm height). Each vial had a piece of lettuce leaf, and about 20 thrips were collected in each vial. Vials were sealed with screened lids and kept at 2 °C in a walk-in cooler before being used in fumigation tests. Chlorobenzene (99.8% purity) was obtained from MilliporeSigma (Burlington, MA, USA). All fresh produce including broccoli, apples, navel oranges, green peppers, and strawberries used in this study were acquired from local supermarkets.",
+      "textSha256": "97e08c33e1f5f287cee53e03214421c462cf3ef63c6567635945110b45b88a0d",
+      "section": "2.1. Chemical and Insects",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:9c851646cb58ff0174272437138c7573a19a0277fc68d190754d89cf9d7aa850",
+      "text": "Insect mortality data from different treatments were transformed by arcsine√x prior to one-way analysis of variance (ANOVA) and Tukey’s HSD multiple range test. Regression analysis was also carried out between logarithms of chlorobenzene vapor concentrations and insect mortality rates. For color measurements of each of the vegetables and fruits from treatments at 2 and 5 °C, average values of L*, a*, and b* were calculated for each treatment in each test, and they were compared between the treatment and the control using one-way ANOVA. Similarly, average fruit firmness values were calculated for all treatments in each test, and they were compared using one-way ANOVA. All statistical analyses were conducted using JMP Statistical Discovery Software v19 [15].",
+      "textSha256": "9c851646cb58ff0174272437138c7573a19a0277fc68d190754d89cf9d7aa850",
+      "section": "2.4. Data Analysis",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:b96b432191e499978956e41dc41fd05be4a02fab203070ee02e97c0b8529638d",
+      "text": "For fumigations at 2 °C, broccoli, green peppers, green apples, navel oranges, and strawberries, together with western flower thrips, were fumigated with 50 or 100 µL/L doses of chlorobenzene for 6 h. All fresh produce was from local supermarkets and was screened to remove defected ones before being used in the study. In each test, 3 apples, 3 oranges, 3 green peppers, 4–5 broccoli crowns, and more than 10 strawberries were placed in each chamber, together with 5 vials of thrips, for a fumigation treatment. For 50 and 100 µL/L doses, volumes of 1 and 2 mL chlorobenzene liquid were added to the small containers in the two fumigation treatment chambers. The chambers were then sealed and held at 2 °C in a walk-in cooler for 6 h with the air circulation fans turned on. Chlorobenzene vapor concentrations were measured 2 h after the start and the end of fumigation. At the end of fumigation, fumigation chambers were aerated for at least 2 h. Vials with insects were then kept at 2 °C in the walk-in cooler over night before thrips mortality was scored. Treated fresh produce, together with untreated controls, was placed in perforated plastic sleeves and sealed in 8L plastic containers with m",
+      "textSha256": "b96b432191e499978956e41dc41fd05be4a02fab203070ee02e97c0b8529638d",
+      "section": "2.3. Chlorobenzene Fumigation of Western Flower Thrips with Fresh Produce",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:bc25670348ad92778d3b8ac50f821f0ae951d7e74df9ccc308d4511e2dfe17e4",
+      "text": "Chlorobenzene is a newly discovered fumigant for pest control. In this study, 6 h fumigations with chlorobenzene at 2 °C achieved complete control of western flower thrips. There were considerable variations among fresh products in tolerance to chlorobenzene fumigation. Fumigations for controlling thrips at 2 °C had no negative impact on the postharvest visual quality of broccoli, green peppers, green apples, and navel oranges, but they caused darkened calyxes of strawberries. Fumigations with higher chlorobenzene concentrations at 5 °C, however, did cause degradation of cuticle wax surfaces of green peppers, indicating the high sensitivity of certain fresh produce to chlorobenzene fumigation. Results of this study suggest that chlorobenzene fumigation has good potential to be used to control western flower thrips on select fresh products.",
+      "textSha256": "bc25670348ad92778d3b8ac50f821f0ae951d7e74df9ccc308d4511e2dfe17e4",
+      "section": "5. Conclusions",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:db8d540ee6a695b089f3bc3e31c3440db7470d754558c4ca8e84bb2be3110d9d",
+      "text": " vapor concentrations in diluted samples were measured using the chlorobenzene detector tubes with a 2–500 ppm range. At the end of fumigation, jars were aerated in a fume hood for at least 2 h, and vials with insects were then kept at 2 °C overnight before the mortality of thrips was scored. Thrips that were motionless in response to probes with a brush were scored as dead. Moribund thrips that could only move appendages and could not walk were also classified as dead. The test was replicated 3 times, and 15 vials were used in each treatment. A total of 1783 thrips were used.",
+      "textSha256": "db8d540ee6a695b089f3bc3e31c3440db7470d754558c4ca8e84bb2be3110d9d",
+      "section": "2.2. Chlorobenzene Fumigation Against Western Flower Thrips",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:de560b18acbb944d5e75b45bd66855046162c0a795085c6bbc5bac42b500dd32",
+      "text": "There were considerable variations among different produce in sensitivity to chlorobenzene fumigation. Fumigations at 2 °C were safe for all produce except strawberries. Calyxes of fumigated strawberries showed injuries in the form of darker discoloration. However, there was no injury to fruit bodies, indicating limited effects on marketability. For all others, including broccoli, green peppers, green apples, and navel oranges, the fumigation treatment with a 100 µL/L dose of chlorobenzene completely controlled western flower thrips and was safe for postharvest visual quality. However, when fumigations with the same 100 µL/L dose were conducted at 5 °C, the treatment caused injuries to both bell peppers and yellow apples. This is likely due to higher chlorobenzene vapor concentrations of about 1400–1600 ppm at 5 °C than the average concentration of 1150 ppm in fumigations at 2 °C. As the 6 h treatment duration was relatively short, the temperature difference might have very limited effects on postharvest visual quality traits. The injuries to fresh produce from 6 h fumigations at 5 °C only also indicated that chlorobenzene fumigations at low temperatures have the potential to cause",
+      "textSha256": "de560b18acbb944d5e75b45bd66855046162c0a795085c6bbc5bac42b500dd32",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:e35c4e5573b5cd854cd67ccffa17b81e86cd4a85d476f5d043f9b7ea5b779250",
+      "text": "Chlorobenzene fumigation was demonstrated to be effective against western flower thrips at a cold-storage temperature of 2 °C for fresh produce. As thrips tested were mixed life stages of larvae and adults, complete control means that the treatment is effective against all mobile life stages, even if they may differ in susceptibility to chlorobenzene fumigation. Chlorobenzene fumigations for thrips control were safe for most fresh produce tested. However, discolorations of strawberry calyxes caused by chlorobenzene fumigations, as well as injuries to peppers by fumigations with high chlorobenzene vapor concentrations at 5 °C, also showed that some fresh produce has low tolerance to chlorobenzene fumigation treatment for pest control. This study demonstrated that chlorobenzene fumigation has good potential to be used as a fumigant to control western flower thrips on fresh produce. But fresh produce needs to be screened to identify suitable target fresh products for chlorobenzene fumigation.",
+      "textSha256": "e35c4e5573b5cd854cd67ccffa17b81e86cd4a85d476f5d043f9b7ea5b779250",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:ebb4113ba085c217a377a51a0e780d155684e1032c713d3f5f78526679cdc003",
+      "text": "Western flower thrips, Frankliniella occidentalis (Pergande) (Thysanoptera: Thripidae), is a major pest on a wide variety of crops in the U.S. It causes economic injuries not only by directly feeding on plants but also by transmitting many plant virus diseases such as impatiens necrotic spot virus (INSV) and tomato spotted wilt virus (TSWV) [1]. Western flower thrips is also an invasive pest quarantined in some regions such as Australia and Taiwan and therefore affects U.S. exports of fresh fruit and vegetables [2]. Currently, methyl bromide fumigation under critical use exemptions (CUEs) is still available for pre-shipping phytosanitary treatment for exported products even though production of methyl bromide has been phased out globally due to its harmful effects on atmospheric ozone. Future availability of methyl bromide CUE is uncertain. The major alternative is fumigation with cylindered pure phosphine (VAPORPH3OS), which requires specialized dispensing equipment [3]. Phosphine is also very toxic to mammals. Safer alternatives are highly desirable to solve quarantine pest problems of western flower thrips and others.",
+      "textSha256": "ebb4113ba085c217a377a51a0e780d155684e1032c713d3f5f78526679cdc003",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:edf40ca1e3f4ae58cbe924e7d7ec4aef99ddd5a743cb3ba7cc31ae180ae94647",
+      "text": " injuries, and treatment protocols need to be followed closely to ensure safety for product quality.",
+      "textSha256": "edf40ca1e3f4ae58cbe924e7d7ec4aef99ddd5a743cb3ba7cc31ae180ae94647",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/insects17111215:feea192712fee22f9de8dfd23abc99b27611b4ad42303730a8a859a12ef72bbc",
+      "text": "Western flower thrips in small vials were fumigated with chlorobenzene at 0 (control), 15, 25, 50, and 75 µL/L doses for 24 h at 2 °C to determine the efficacy of chlorobenzene fumigation. Fumigations were carried out in 1.9 L jars using the same procedures as described previously [12]. Five vials with thrips were sealed in each jar for fumigation treatment. The lid for each jar had two ports equipped with stopcocks. Tubing was connected to one port underneath the lid to reach to the middle of the jar. A filter paper disk (5.5 cm diameter) was fixed under the second port for receiving chlorobenzene injected through the second port. A syringe with a long needle was used to inject chlorobenzene liquid through the stopcock and the port to deposit chlorobenzene to the filter paper disk in a fume hood. Jars were then held at 2 °C in the walk-in cooler to start a fumigation treatment. About 2 h after injection and at the end of fumigation, chlorobenzene vapor concentrations were measured with chlorobenzene detector tubes (Gastec Corp., Kanagawa, Japan), following previously described procedures [12]. A 100 mL air sample was taken from each jar and was diluted 20-fold. Then, chlorobenzene",
+      "textSha256": "feea192712fee22f9de8dfd23abc99b27611b4ad42303730a8a859a12ef72bbc",
+      "section": "2.2. Chlorobenzene Fumigation Against Western Flower Thrips",
+      "source": {
+        "pmcid": "PMC13804101",
+        "doi": "10.3390/insects17111215",
+        "url": "https://doi.org/10.3390/insects17111215",
+        "title": "Effects of Chlorobenzene Fumigation on Mortality of Western Flower Thrips (Thysanoptera: Thripidae) and Postharvest Visual Quality of Select Fresh Produce",
+        "authors": [
+          "Yong-Biao Liu"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13804101/fullTextXML",
+        "retrievalSha256": "eddc919dfdbe0f92fb9d4725ec6e12e5d42d37d6fe2722e0fe2d9c4f76e4e479"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

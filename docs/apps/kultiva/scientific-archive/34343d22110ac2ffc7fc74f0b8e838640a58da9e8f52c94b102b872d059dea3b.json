@@ -1,0 +1,1903 @@
+{
+  "source": {
+    "pmcid": "PMC13844628",
+    "doi": "10.3389/fpls.2026.2002586",
+    "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+    "authors": [
+      "Qing Xu",
+      "Xiongfei Zhang",
+      "Shulong Huang",
+      "Jialei Ren",
+      "Guangshuai Li",
+      "Yu Luo",
+      "Xing Fu",
+      "Chaowen Zhou",
+      "Haibiao Lu",
+      "Xin Liu",
+      "Jinchi Zhang"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+    "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+    "reportSha256": "4ebf28eba2b520482beaa109166ef0fddcae2fe8e2455248e00b9060af72489e",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fpls.2026.2002586:0028d95b8ec5967d465eb90daba8ed4a215cc1597e119328c7412e47a877380a",
+      "text": "BO/C and CWM-rrn exhibited contrasting patterns across restoration states (Figure 5). In the long-term Casuarina equisetifolia L. plantation, BO/C reached 0.52 and 0.37 in the 0–20 and 20–50 cm soil layers, respectively, corresponding to 6.50 and 2.31 times the values observed in the bare mudflat control. In contrast, CWM-rrn declined to 2.99 and 3.13 in the two soil layers, respectively. Across all samples, BO/C was strongly and negatively related to CWM-rrn (R2 = 0.75, P < 0.001), with similarly strong relationships in the 0–20 cm (R2 = 0.82) and 20–50 cm (R2 = 0.70) layers. BO/C was positively associated with standardized SMF (overall R2 = 0.48; 0–20 cm, R2 = 0.59; 20–50 cm, R2 = 0.51; all P < 0.001), whereas CWM-rrn was negatively associated with standardized SMF (overall R2 = 0.48; 0–20 cm, R2 = 0.54; 20–50 cm, R2 = 0.50; all P < 0.001).",
+      "textSha256": "0028d95b8ec5967d465eb90daba8ed4a215cc1597e119328c7412e47a877380a",
+      "section": "Bacterial life-history indicators and their relationships with soil multifunctionality",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:0239acfe9063b1624f091be16040d5f16ec728b57d2252965422ffb9d7f9aaa9",
+      "text": "The larger differences in bacterial life-history indicators in surface soils indicate that associations between restoration state and community-level strategy patterns varied with depth. Surface soils receive greater plant-derived inputs and support stronger biological activity, whereas deeper horizons generally exhibit lower C availability and compositionally distinct microbial communities shaped by depth-specific environmental filtering (Eilers et al., 2012). Subsurface communities may consequently respond differently or more slowly to restoration, supporting H2. Nevertheless, oligotrophy and copiotrophy should be interpreted as positions along a continuum rather than fixed categories (Stone et al., 2023). Agreement between BO/C and CWM-rrn supports a consistent community-level pattern, although neither directly measures in situ growth rate or C-use efficiency.",
+      "textSha256": "0239acfe9063b1624f091be16040d5f16ec728b57d2252965422ffb9d7f9aaa9",
+      "section": "Vegetation restoration favored relatively resource-conservative bacterial strategies with depth-dependent responses",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:025f8edffeec92fbe1a8138afe97969cd2857587f2d5a6f2caf52ae9330024de",
+      "text": "resource-allocation theory. The coexistence of a resource-conservative community signature with greater N- and P-acquiring enzyme activity further indicates that relatively low potential reproductive rates do not necessarily correspond to lower enzyme-based resource-acquisition multifunctionality.",
+      "textSha256": "025f8edffeec92fbe1a8138afe97969cd2857587f2d5a6f2caf52ae9330024de",
+      "section": "Bacterial life-history strategies may link environmental improvement to soil multifunctionality",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:02ae730a2ff8da34b90e4c6a58815f7a1e89ba069d8badb92fc699d8137dd123",
+      "text": "However, such belowground functional responses cannot be assessed adequately from soil salinity or individual nutrient variables alone. Soil microorganisms sustain multiple ecological processes through organic matter decomposition and nutrient transformations, and their diversity and composition are closely linked to ecosystem multifunctionality (Delgado-Baquerizo et al., 2016, Delgado-Baquerizo et al., 2020; Wagg et al., 2014). In salt-affected soils, salinity can both suppress microbial growth and metabolism and select for communities with different functional attributes (Rath and Rousk, 2015; Rath et al., 2019). Studies of coastal wetland succession have further associated declining salinity and increasing resource availability with changes in bacterial diversity, community composition, and enzyme activity (Li et al., 2018, Li et al., 2021; Wang et al., 2020). Extracellular enzymes mediate organic substrate breakdown and microbial acquisition of C, N, and P, thereby providing process-level indicators of belowground biogeochemical functions (Burns et al., 2013; Sinsabaugh et al., 2008). Integrating multiple enzyme activities offers a functional perspective on microbial resource a",
+      "textSha256": "02ae730a2ff8da34b90e4c6a58815f7a1e89ba069d8badb92fc699d8137dd123",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:0410f57a15a760ec9cbef440fea4e9cbd13a3b988ac1b9715c8e96216d823043",
+      "text": "ces associated with restoration duration within each vegetation type. Comparisons between H and HA and between HL and AL were used to assess vegetation-type differences at comparable restoration stages. HAM provided an auxiliary inoculation comparison and was compared primarily with HA. These six states were selected for complementary comparisons rather than as a fully factorial experiment; vegetation type, restoration duration, and inoculation were not completely crossed. Short- versus long-term comparisons were made within natural herbaceous vegetation (H vs. HL) and Casuarina equisetifolia L. plantations (HA vs. AL), whereas H versus HA and HL versus AL represented contrasts between vegetation types at comparable restoration stages. Because herbaceous species composition may differ among naturally restored sites, the H–HL contrast represents differences between restoration states rather than a strictly species-controlled temporal sequence.",
+      "textSha256": "0410f57a15a760ec9cbef440fea4e9cbd13a3b988ac1b9715c8e96216d823043",
+      "section": "Experimental design and soil sampling",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:042a0576b42a4acab1169ace1d26f2ab5ffd004d4999b1257631c8cfce490c4b",
+      "text": "edictor contributions, with predictor rankings interpreted as associations rather than causal effects. For conventional structural equation modeling (SEM), correlated variables were summarized using principal component analysis, and PC1 scores representing soil nutrients, soil physicochemical properties, microbial abundance, and bacterial life-history strategy were used as composite variables. SEMs were fitted separately for the two soil depths to evaluate statistical pathways linking restoration state, the soil environment, bacterial life-history strategy, and SMF. Standardized direct, indirect, and total effects were reported: direct effects corresponded to standardized path coefficients connecting predictors with responses; indirect effects were calculated as products of standardized coefficients along mediating paths and summed across relevant paths; and total effects were obtained by adding direct and indirect effects. This decomposition reflects the prespecified SEM path structure and distinguishes direct and indirect statistical associations with SMF. Model fit was evaluated using χ²/df, the normed fit index (NFI), goodness-of-fit index (GFI), adjusted goodness-of-fit index ",
+      "textSha256": "042a0576b42a4acab1169ace1d26f2ab5ffd004d4999b1257631c8cfce490c4b",
+      "section": "Statistical analyses",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:0519b0d4153a4c3f2f1c355c821dcacd6c9ea03c83f6c8cb5d664b26b12f06fc",
+      "text": "wth and inoculant persistence were not directly measured, its effects on plant establishment and inoculation success cannot be assessed. Future studies integrating long-term field monitoring with direct measurements of microbial growth rates and carbon-use efficiency, together with metagenomic or transcriptomic analyses, would provide stronger evidence for the mechanistic links between microbial life-history strategies and soil functioning. Specifically, OTUs that could not be assigned to either oligotrophic or copiotrophic groups accounted for 28.15% and 23.54% of total bacterial sequence abundance in the 0–20 and 20–50 cm soil layers, respectively, whereas OTUs without assigned rrn copy numbers accounted for 8.21% and 8.55%. The exclusion of these OTUs means that BO/C and CWM-rrn represent the fractions with available strategy or rrn assignments rather than the entire bacterial community. If unassigned OTUs differ in abundance or ecological traits among restoration states, their exclusion could influence the estimated community-level strategy composition and the magnitude of between-state differences. In addition, phylum-level rrn estimates may not fully capture variation among l",
+      "textSha256": "0519b0d4153a4c3f2f1c355c821dcacd6c9ea03c83f6c8cb5d664b26b12f06fc",
+      "section": "Limitations and implications",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:054c8e174dd12ce493b18773f1ceb36b6a60208eefe95e44998375a669e97e2f",
+      "text": "story PC1 were 0.45 and 0.43; all were significant and positive (Figures 7C, D). Vegetation restoration also had positive indirect effects in both layers, yielding total effects greater than its direct effects, whereas the bacterial life-history PC1 was associated with SMF predominantly through direct paths. Soil nutrient PC1 showed a relatively large total effect in the 0–20 cm layer, while vegetation restoration had the largest total effect at 20–50 cm. Soil physicochemical PC1 exhibited a negative direct effect and a positive indirect effect at 0–20 cm; at 20–50 cm, its association with SMF was mainly mediated through indirect paths (Figures 7C, D).",
+      "textSha256": "054c8e174dd12ce493b18773f1ceb36b6a60208eefe95e44998375a669e97e2f",
+      "section": "Integrated associations of soil multifunctionality with environmental factors and bacterial life-history indicators",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:06b515c8806bcae864c44aa8c86508903753d9840279ccd0f2012b6a5a2f0e1b",
+      "text": " demonstrated close associations of soil pH with bacterial community composition and diversity (Lauber et al., 2009). Vegetation establishment may progressively relax these constraints through surface cover, root development, and plant-derived organic inputs. Rhizodeposition represents a major pathway by which plant C enters soil microbial food webs (Pausch and Kuzyakov, 2018), and repeated plant inputs can leave persistent legacies in soil microbiomes (Nannipieri et al., 2023). These effects are consistent with broader plant–soil feedback theory (van der Putten et al., 2013) and with observations of reduced salinity and increased C accumulation during coastal vegetation succession (Li et al., 2018). Thus, higher SMF in long-term restoration states co-occurred with lower salinity and altered soil resource conditions, suggesting that variation in enzyme-based multifunctionality was associated with a suite of soil properties rather than a single factor.",
+      "textSha256": "06b515c8806bcae864c44aa8c86508903753d9840279ccd0f2012b6a5a2f0e1b",
+      "section": "Soil salinity and resource conditions were associated with enzyme-based multifunctionality",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:09684017bfdec68f8411fb2fa48cbda7821e043c916116fc17a71da21e412fd7",
+      "text": "Total microbial DNA was extracted from 0.5 g of fresh soil using a FastDNA SPIN Kit (MP Biomedicals, USA) according to the manufacturer’s instructions. DNA integrity was checked by 1% agarose gel electrophoresis, and DNA concentration and purity were determined using a NanoDrop 2000 spectrophotometer (Thermo Scientific, USA), with A260/A280 ratios between 1.8 and 2.0. Bacterial communities were characterized by amplifying the V3–V4 region of the 16S rRNA gene using primers 341F (5′-CCTACGGGNGGCWGCAG-3′) and 806R (5′-GGACTACHVGGGTWTCTAAT-3′) (Klindworth et al., 2013). Fungal communities were characterized by amplifying the ITS2 region using primers ITS3_KYO2 (5′-GATGAAGAACGYAGYRAA-3′) and ITS4 (5′-TCCTCCGCTTATTGATATGC-3′) (Toju et al., 2012). PCR products were purified, quantified, pooled equimolarly, and sequenced on an Illumina MiSeq PE250 platform (Majorbio Bio-Pharm Technology Co., Ltd., Shanghai, China). The raw amplicon sequencing data have been deposited in the NCBI Sequence Read Archive (SRA) under BioProject accession number PRJNA1455844.",
+      "textSha256": "09684017bfdec68f8411fb2fa48cbda7821e043c916116fc17a71da21e412fd7",
+      "section": "High-throughput sequencing and sequence analysis",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:0a5757fbf01265b5392cff14d41a6c261d16b356bbf1ca949b24e2508c66c38f",
+      "text": "The HAM treatment was included to explore the potential role of salt-tolerant plantgrowth-promoting rhizobacteria (PGPR) as an auxiliary intervention during early Casuarinaequisetifolia L. establishment. The selected strains had both salt-tolerance and plant-growth-promoting potential; thus, HAM was primarily compared with the uninoculated short-term Casuarina equisetifolia L. plantation (HA). The long-term states were not inoculated and served to characterize changes in soil conditions and belowground processes across restoration stages, not as direct controls for inoculation effects. In HAM, Casuarina equisetifolia L. seedlings were inoculated at planting with a salt-tolerant plant growth-promoting bacterial consortium consisting of Bacillus safensis ZX-1, Bacillus xiamenensis ZX-2, Bacillus pumilus ZX-3, Bacillus subtilis ZX-5, and Bacillus haikouensis ZX-6 (Supplementary Table S2). The strains exhibited functions associated with biological N fixation, P solubilization, or phytohormone production. Each seedling received 250 mL of mixed bacterial suspension, with each strain adjusted to 1 × 108 CFU mL-1. Seedlings were regularly watered during the initial establishment period, af",
+      "textSha256": "0a5757fbf01265b5392cff14d41a6c261d16b356bbf1ca949b24e2508c66c38f",
+      "section": "Experimental design and soil sampling",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:0db9caacd354287b5680300b746e13ae8dc622610b94da37912005521bdbd4e7",
+      "text": "Across the six restoration states, soil salinity and enzyme-based soil multifunctionality associated with C, N, and P resource acquisition differed, with restored states generally showing lower electrical conductivity and total soluble salts and higher SMF than the bare mudflat control. The long-term Casuarina equisetifolia L. plantation showed the highest SMF, with its enzyme profile characterized primarily by higher N- and P-acquiring activities rather than uniform increases across all enzyme-mediated functions. Restored soils, particularly under long-term Casuarina equisetifolia L. plantation, were characterized by higher BO/C and lower CWM-rrn, with stronger differences in surface soil. The occurrence of more resource-conservative bacterial strategies despite higher total nutrient pools and reduced salinity suggests that bacterial life-history strategies may be influenced not only by resource quantity but also by resource origin, continuity of supply, and long-term environmental filtering. BO/C and CWM-rrn remained consistently associated with SMF across both soil depths, supporting life-history reorganization as a potential biological linkage between restoration status and mic",
+      "textSha256": "0db9caacd354287b5680300b746e13ae8dc622610b94da37912005521bdbd4e7",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:1c871209a6c87e767ec476030f491c1518908653021931a31e09fb578c4f44e9",
+      "text": "The positive relationship between BO/C and SMF, the negative relationship between CWM-rrn and SMF, and their consistent multivariate associations across both soil depths collectively indicate that bacterial resource-use indicators covaried with multifunctionality. Trait-based approaches can provide mechanistic information beyond taxonomic composition because microbial traits determine how organisms allocate acquired resources to growth, maintenance, and extracellular resource acquisition (Krause et al., 2014; Malik et al., 2020). Under saline conditions, increased energetic investment in osmotic adjustment and ion homeostasis may reduce the resources available for growth and extracellular processes (Rath and Rousk, 2015). The higher BO/C and lower CWM-rrn observed in some long-term restoration states, together with higher N- and P-acquiring enzyme activities, suggest that community-level resource-use patterns and microbial resource-acquisition functions varied together across the restoration gradient. Differences in salinity, resource supply, and the continuity of plant-derived inputs may provide a plausible environmental context for these associations, consistent with trait-based ",
+      "textSha256": "1c871209a6c87e767ec476030f491c1518908653021931a31e09fb578c4f44e9",
+      "section": "Bacterial life-history strategies may link environmental improvement to soil multifunctionality",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:2165d45cb2055798c9de502f6947eff228380e904f7fd9bcdd3d80454de5fec1",
+      "text": "The higher BO/C and lower CWM-rrn observed in the long-term Casuarina equisetifolia L. plantation indicate a community-level pattern consistent with relatively resource-conservative bacterial strategies. High rrn copy numbers are generally associated with rapid responses to resource pulses, whereas lower rrn values tend to characterize slower potential growth strategies (Klappenbach et al., 2000; Roller et al., 2016). However, resource strategy cannot be inferred from resource quantity alone. Soil bacteria differ strongly in their responses to substrate chemical quality (Goldfarb et al., 2011), and cross-biome metagenomic analyses demonstrate systematic links between environmental resource conditions and microbial functional attributes (Fierer et al., 2012). Moreover, microbial life-history classifications are context dependent, and responses assigned to oligotrophic and copiotrophic groups can vary among environmental settings and taxonomic scales (Ho et al., 2017). Long-term vegetation states may differ not only in resource quantity but also in the temporal continuity, chemical heterogeneity, and spatial distribution of plant-derived substrates (Nannipieri et al., 2023; Pausch an",
+      "textSha256": "2165d45cb2055798c9de502f6947eff228380e904f7fd9bcdd3d80454de5fec1",
+      "section": "Vegetation restoration favored relatively resource-conservative bacterial strategies with depth-dependent responses",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:26007fd6a64af639d980c19ba1f601b4fa598a8ff93a4e66f98cac3159644a4f",
+      "text": "All statistical analyses were conducted in R. Data are presented as means ± standard deviations (n = 5). Normality and homogeneity of variance were assessed using Shapiro–Wilk and Levene tests, respectively. Two-way ANOVA was used to test the effects of restoration state, soil depth, and their interaction, followed by Tukey’s HSD tests. Variables not meeting parametric assumptions after transformation were analyzed using Kruskal–Wallis tests. Bacterial and fungal β-diversity was quantified using Bray–Curtis dissimilarity and visualized by NMDS, and PERMANOVA was used to assess community differences among restoration states. Spearman correlations with Benjamini–Hochberg correction were used to examine associations among variables, while Mantel tests were used to evaluate relationships between bacterial or fungal community dissimilarities and environmental variables. The BO/C–CWM-rrn relationship was additionally evaluated using linear regression. Random forest models (Breiman, 2001) were fitted separately for the two soil depths (n = 30 per depth), and five-fold cross-validation was used to evaluate model performance. SHAP values (Lundberg and Lee, 2017) were used to characterize pr",
+      "textSha256": "26007fd6a64af639d980c19ba1f601b4fa598a8ff93a4e66f98cac3159644a4f",
+      "section": "Statistical analyses",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:28225a0fff68e9f36995a93aea11b8e54452b2516c6a98405fa14a010b56934a",
+      "text": "Here, we investigated coastal saline–alkali soils in Taizhou, Zhejiang, China, using a space-for-time comparison of six treatments: a bare mudflat control, short- and long-term natural herbaceous restoration, short- and long-term Casuarina equisetifolia L. plantations, and an inoculant-assisted short-term Casuarina equisetifolia L. plantation. The inoculant-assisted treatment served as an auxiliary comparison with the corresponding uninoculated short-term plantation. Soil samples were collected from depths of 0–20 and 20–50 cm. Soil physicochemical properties, C/N/P hydrolytic enzymes, and microbial communities were analyzed together with the oligotroph-to-copiotroph ratio (BO/C) and community-weighted mean rrn copy number (CWM-rrn) to characterize bacterial life-history strategies. An enzyme-based SMF index was constructed to represent microbial C/N/P resource acquisition, and random forest models interpreted using SHapley Additive exPlanations (SHAP) and conventional structural equation modeling (SEM) were used to examine statistical relationships among restoration state, soil environment, bacterial strategies, and multifunctionality. We hypothesized that (H1) progression toward ",
+      "textSha256": "28225a0fff68e9f36995a93aea11b8e54452b2516c6a98405fa14a010b56934a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:286eab9782efa9234766ab740c62b01d0bc96a8f25de2752ffb2c70862b72761",
+      "text": "lowground responses (Eilers et al., 2012; He et al., 2014; Wang et al., 2020). Thus, vegetation restoration in coastal saline–alkali soils involves not only the re-establishment of aboveground plant cover but also the reorganization of soil conditions and belowground biological processes. Whether belowground functions improve in parallel with vegetation recovery is therefore integral to evaluating restoration outcomes.",
+      "textSha256": "286eab9782efa9234766ab740c62b01d0bc96a8f25de2752ffb2c70862b72761",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:2ffc141094c9696efceebd8f1c229b3668e648ee58648cfc51cf8bf3f2538c51",
+      "text": "robial resource-acquisition multifunctionality. Overall, evaluations of coastal saline–alkali land restoration should consider not only improvements in salinity and nutrient conditions but also microbial resource-use strategies and their vertical differentiation within the soil profile, thereby providing a more comprehensive assessment of ecological functional recovery.",
+      "textSha256": "2ffc141094c9696efceebd8f1c229b3668e648ee58648cfc51cf8bf3f2538c51",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:32a855f5202faf6e9831f32112c493495fd9d0f06362d6f055e4a6676140376c",
+      "text": "longer-term restoration states would be accompanied by reduced saline–alkali stress and increased SMF; (H2) bacterial communities would shift toward higher BO/C and lower CWM-rrn, indicating a relatively resource-conservative strategy, with responses differing between soil depths; and (H3) shifts in bacterial life-history strategies would represent an important biological link between vegetation restoration and SMF.",
+      "textSha256": "32a855f5202faf6e9831f32112c493495fd9d0f06362d6f055e4a6676140376c",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:3a011dd7b04144f31f802d5768cddc094ecb93c58a0b62ccc1d7bccfa860647c",
+      "text": "The higher activities of N- and P-acquiring enzymes, alongside weaker responses of some C-acquiring enzymes, show that enzyme-based multifunctionality varied among restoration states in a process-specific manner rather than increasing uniformly across all functions. Extracellular-enzyme production entails substantial energetic costs, and enzyme allocation is constrained by substrate availability and microbial stoichiometric demand (Burns et al., 2013; Sinsabaugh et al., 2008; Sinsabaugh and Follstad Shah, 2012). Relatively constrained microbial C:N:P stoichiometry can generate strong nutrient-acquisition responses when soil resources become imbalanced (Cleveland and Liptzin, 2007), while microbial C-use efficiency is likewise sensitive to nutrient stoichiometry and environmental conditions (Manzoni et al., 2012). More generally, changes in microbial physiological allocation can substantially alter soil C processing (Allison et al., 2010). The combination of increased TP and reduced Olsen-P under long-term restoration may therefore reflect greater P accumulation in less immediately available pools while biological demand for available P remains strong, maintaining phosphatase invest",
+      "textSha256": "3a011dd7b04144f31f802d5768cddc094ecb93c58a0b62ccc1d7bccfa860647c",
+      "section": "Soil salinity and resource conditions were associated with enzyme-based multifunctionality",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:3d227e33fa29b8901a4055e2baf3c914a0f17b0bf13b010050b3e2ff376ca5af",
+      "text": "Analysis of representative strategy-associated taxa showed that Sphingomonas, Thiobacillus, Streptomyces, and Pseudomonas contributed to the relatively copiotrophic group, whereas Longimicrobiaceae, Gemmatimonadaceae, Vicinamibacterales, and Caldilineaceae contributed predominantly to the relatively oligotrophic group (Figure 6). The long-term Casuarina equisetifolia L. plantation showed the clearest increase in the relative representation of oligotrophic taxa together with a reduction in copiotrophic taxa, consistent with its highest BO/C.",
+      "textSha256": "3d227e33fa29b8901a4055e2baf3c914a0f17b0bf13b010050b3e2ff376ca5af",
+      "section": "Bacterial life-history indicators and their relationships with soil multifunctionality",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:47a571f01ef863277e6ed05d3bca4f28da12a713045e853b2a163dabd15cfaef",
+      "text": "Correlation analysis showed that soil multifunctionality was significantly positively correlated with BO/C, total C, total N, NH4+-N, and total P, but significantly negatively correlated with CWM-rrn, electrical conductivity, total salt content, and exchangeable sodium percentage (Figure 7A). Based on these relationships, the random forest models interpreted using SHAP explained 81% and 66% of the variation in soil multifunctionality in the 0–20 and 20–50 cm soil layers, respectively (R2 = 0.81 and 0.66), with CWM-rrn ranking among the most important predictors at both depths. Structural equation modeling further showed that the models explained 81% and 73% of the variation in soil multifunctionality in the 0–20 and 20–50 cm layers, respectively. Restoration state and the bacterial life-history-related composite both exhibited significant positive standardized paths to SMF at both depths. Effect decomposition showed significant direct statistical associations of bacterial life-history-related traits with SMF. Standardized direct effects of vegetation restoration on SMF were 0.40 and 0.45 at 0–20 and 20–50 cm, respectively, while corresponding direct effects of the bacterial life-hi",
+      "textSha256": "47a571f01ef863277e6ed05d3bca4f28da12a713045e853b2a163dabd15cfaef",
+      "section": "Integrated associations of soil multifunctionality with environmental factors and bacterial life-history indicators",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:4f8de8bfb4e39d1e57a733a2f4f896dbbb5ef8b3b8e1bb0a5ae33e9fea303bb3",
+      "text": "Bacterial OTUs were assigned to oligotrophic or copiotrophic categories based on the oligotroph–copiotroph continuum and supporting literature (Chen et al., 2021; Fierer et al., 2007; Ho et al., 2017; Stone et al., 2023). Classification was performed at the phylum level using the predefined oligotrophic and copiotrophic groups, and each OTU was assigned only once to avoid repeated assignment across nested taxonomic levels. Taxa for which evidence was insufficient, contradictory, or highly context dependent were retained in the community dataset but excluded from BO/C calculation. The resulting classifications covered 91.41% and 91.42% of total bacterial sequence abundance in the 0–20 and 20–50 cm soil layers, respectively; the remaining 8.59% and 8.58% were unclassified and excluded from BO/C calculation. The oligotroph-to-copiotroph ratio (BO/C) was calculated using Equation 3:",
+      "textSha256": "4f8de8bfb4e39d1e57a733a2f4f896dbbb5ef8b3b8e1bb0a5ae33e9fea303bb3",
+      "section": "Oligotroph-to-copiotroph ratio",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:52c33b42a6af0c6ed1d700dfcd2164283c004afd5d463b079b58f72cecdf0708",
+      "text": "Potential activities of β-1,4-glucosidase (BG), cellobiohydrolase (CBH), β-1,4-N-acetylglucosaminidase (NAG), leucine aminopeptidase (LAP), and alkaline phosphatase (AP) were determined using fluorometric microplate assays following established procedures (German et al., 2011; Saiya-Cork et al., 2002). Fresh soil suspensions were dispensed into black 96-well microplates. BG, CBH, NAG, and AP were assayed using their corresponding 4-methylumbelliferone-linked substrates, whereas LAP was assayed using a 7-amino-4-methylcoumarin-linked substrate. Soil-background controls, substrate blanks, and quench controls were included. Fluorescence was measured at 365 nm excitation and 450 nm emission. Enzyme activities were expressed as nmol product g-1 dry soil h-1. BG and CBH represented C acquisition, NAG and LAP represented N acquisition, and AP represented P acquisition.",
+      "textSha256": "52c33b42a6af0c6ed1d700dfcd2164283c004afd5d463b079b58f72cecdf0708",
+      "section": "Soil extracellular enzyme activities",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:631b6e05cf4be625918bc07e3b152f67603d79b1ca1fb7210b8b4c19cc32b7e1",
+      "text": "ter which irrigation was discontinued. No fertilization or other management practices were applied during subsequent restoration.",
+      "textSha256": "631b6e05cf4be625918bc07e3b152f67603d79b1ca1fb7210b8b4c19cc32b7e1",
+      "section": "Experimental design and soil sampling",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:65641240f898b6f63cbc65c13c73e5d51e24ea43ac148c38bd263eb7a74487bb",
+      "text": "where n = 5. All five normalized enzyme indicators received equal weight (20% each), and higher SMF values indicate a greater overall capacity of a sample to simultaneously maintain enzyme-mediated processes related to C, N, and P resource acquisition. Because C and N acquisition were each represented by two enzyme indicators whereas P acquisition was represented by one, the index is an indicator-level average rather than an equal weighting of the three elemental acquisition dimensions. Accordingly, the SMF quantified in this study should be interpreted specifically as enzyme-based microbial resource-acquisition multifunctionality and does not encompass broader ecosystem functions such as carbon storage, soil structural stability, or greenhouse gas regulation.",
+      "textSha256": "65641240f898b6f63cbc65c13c73e5d51e24ea43ac148c38bd263eb7a74487bb",
+      "section": "Soil multifunctionality",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:6ae1ae52585fe108c31b727a1a9efaa1788138dae42b21a139e17cd7ec75788e",
+      "text": "(AGFI), model P value, and root mean square error of approximation (RMSEA).",
+      "textSha256": "6ae1ae52585fe108c31b727a1a9efaa1788138dae42b21a139e17cd7ec75788e",
+      "section": "Statistical analyses",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:701711f859c0321744ce5558c9a431132d1c5ab6e03a9c75d2af3947fff58b40",
+      "text": "Vegetation restoration significantly altered soil salinity and structural characteristics (Figure 2). EC differed significantly among restoration states (P < 0.001), whereas soil depth and the restoration state × soil depth interaction had no significant effects (Figure 2B). In the 0–20 cm layer, EC in the bare-mudflat control was 4,000 μS cm-¹ and was significantly higher than in all restored states, which did not differ significantly from one another. In the 20–50 cm layer, EC in CK was 3,200 μS cm-¹ and was likewise significantly higher than in all restored states. In addition, EC under short-term natural herbaceous restoration was significantly higher than under the short- and long-term Casuarina equisetifolia L. plantations (Figure 2B). Total soluble salts were lower in all restored states than in the unvegetated mudflat (Figure 2C). CEC was not significantly affected by restoration state, soil depth, or their interaction (Figure 2D). ESP was markedly lower under long-term natural herbaceous restoration and long-term Casuarina plantations at both depths (Figure 2E). Differences in BD and porosity among restoration states were concentrated mainly in the 0 -20 cm layer (Figures ",
+      "textSha256": "701711f859c0321744ce5558c9a431132d1c5ab6e03a9c75d2af3947fff58b40",
+      "section": "Soil physicochemical properties and nutrient characteristics",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:71710be8aba5896aa25c768d811f601928dad6e8774c3bba60021e7066f443b0",
+      "text": "where pi and pj represent the relative abundances of the (i)th oligotrophic OTU and the (j)th copiotrophic OTU, respectively, and (O) and (C) denote the sets of oligotrophic and copiotrophic OTUs supported by published evidence. Higher BO/C values indicate a greater relative tendency of the bacterial community toward an oligotrophic strategy.",
+      "textSha256": "71710be8aba5896aa25c768d811f601928dad6e8774c3bba60021e7066f443b0",
+      "section": "Oligotroph-to-copiotroph ratio",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:75c52185faf36777d424c332748fd111993d0f2b6f47bbaa7982a9c17a51f51a",
+      "text": "ower-level taxa, introducing uncertainty into absolute CWM-rrn values. These factors should be considered when interpreting the indices, particularly when comparing restoration states.",
+      "textSha256": "75c52185faf36777d424c332748fd111993d0f2b6f47bbaa7982a9c17a51f51a",
+      "section": "Limitations and implications",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:844d5a841a67ce840246a622c42d187d70a71103787950456c2f65066aabc013",
+      "text": "An averaging approach was used to construct SMF (Byrnes et al., 2014; Delgado-Baquerizo et al., 2016; Garland et al., 2021; Maestre et al., 2012). Five hydrolytic enzymes were included as functional indicators of microbial C, N, and P acquisition. BG and CBH represented C acquisition, NAG and LAP represented N acquisition, and AP represented P acquisition. Individual enzyme activities were first transformed using min–max normalization (Equation 5), following the standardized-function averaging framework (Byrnes et al., 2014; Garland et al., 2021; Maestre et al., 2012):",
+      "textSha256": "844d5a841a67ce840246a622c42d187d70a71103787950456c2f65066aabc013",
+      "section": "Soil multifunctionality",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:881de45113817c05048ea25d2b245b5c74f2c450693e9f1307b5b99975d76901",
+      "text": "d Kuzyakov, 2018). Repeated environmental filtering may also contribute to differences in ecological strategy composition within soil bacterial communities (Evans and Wallenstein, 2014). Thus, the resource-conservative signature observed in restored soils despite higher total nutrient pools and reduced salinity may reflect the combined influence of resource quality, sustained supply, competition, and environmental filtering rather than simple nutrient abundance, consistent with trait-based resource-allocation frameworks (Malik et al., 2020).",
+      "textSha256": "881de45113817c05048ea25d2b245b5c74f2c450693e9f1307b5b99975d76901",
+      "section": "Vegetation restoration favored relatively resource-conservative bacterial strategies with depth-dependent responses",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:89be63df35caec2c3afba8c2343feff139e14e4c3ffb6216ca4a5783514fdd0a",
+      "text": "Soil bulk density (BD) was determined using the core method. Stainless steel cutting rings with a volume of 100 cm3 were used to collect soil samples perpendicular to the soil profile from the 0–20 cm and 20–50 cm layers, respectively. The collected fresh soil samples were placed in a forced-air drying oven, dried at 105 °C for 48 h, cooled to room temperature, and weighed to record the dry mass. Soil bulk density was calculated as the ratio of dry soil mass to the internal volume of the cutting ring. Soil total porosity (%) was calculated using Equation 1, based on the measured bulk density and a commonly assumed particle density of 2.65 g cm-3, following the conventional soil physics approach (Danielson and Sutherland, 1986). In addition, because organic matter generally has a lower particle density than mineral particles, assuming a constant particle density of 2.65 g cm-³ may slightly overestimate porosity in samples with higher total C content.",
+      "textSha256": "89be63df35caec2c3afba8c2343feff139e14e4c3ffb6216ca4a5783514fdd0a",
+      "section": "Soil structure indicators",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:8f975e5040bd2c642cedd2a595bfd036087af0cfef31e896d85d8165a5759aa8",
+      "text": "where Xij is the measured value of the (j)th functional indicator in the (i)th sample, Xj,min and Xj,max are the minimum and maximum values of that indicator across all samples, respectively, and Fij is the normalized functional value ranging from 0 to 1. All functions were weighted equally according to established averaging approaches (Byrnes et al., 2014; Garland et al., 2021; Maestre et al., 2012), and SMF was calculated as the arithmetic mean of all normalized functional values within each sample using Equation 6:",
+      "textSha256": "8f975e5040bd2c642cedd2a595bfd036087af0cfef31e896d85d8165a5759aa8",
+      "section": "Soil multifunctionality",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:9398d67746438991cf4a598d95a2626e8ed706f9cfc5910570def4ead7907a9b",
+      "text": "The study area is located in Taizhou Bay New Area, Zhejiang Province, eastern China(28°34′–28°46′ N, 121°21′–121°32′ E; Supplementary Figure S1). The region has a subtropical monsoon climate, with a mean annual temperature of approximately 17 °C and mean annual precipitation of approximately 1500 mm, most of which occurs during the warm season. The study area lies adjacent to the East China Sea and represents a typical reclaimed coastal plain. Soil parent materials consist predominantly of silty clay and silt deposits, and the soils are characterized by relatively high salinity and alkalinity and low nutrient availability. To minimize site heterogeneity, all restoration sites were selected within the same reclaimed coastal area under comparable topographic, hydrological, and parent-material conditions.",
+      "textSha256": "9398d67746438991cf4a598d95a2626e8ed706f9cfc5910570def4ead7907a9b",
+      "section": "Study area",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:9b89718a821ec634f8f9fcf0f0fad41a6fec5b4cd96c192b2c50228c7d4579ee",
+      "text": "SMF differed significantly among restoration states and between soil depths, whereas the restoration state × soil depth interaction was not significant (Figure 1). SMF values were generally higher in the vegetation-restoration treatments than in the baremudflat control at both depths, with the highest values in the long-term Casuarinaequisetifolia L. plantation. SMF reached 0.62 and 0.46 at 0–20 and 20–50 cm, respectively, corresponding to 2.48 and 3.07 times the bare-mudflat values. The auxiliary comparison between the short-term Casuarina equisetifolia L. plantation and its inoculant-assisted counterpart showed no significant difference in SMF at either depth; SMF in HAM was numerically 11% and 27% lower than in HA at 0–20 and 20–50 cm, respectively. Extracellular enzyme activities also differed among restoration states (Supplementary Figure S2). Soils under the long-term Casuarina equisetifolia L. plantation showed relatively high NAG, LAP, and AP activities but comparatively low CBH activity.",
+      "textSha256": "9b89718a821ec634f8f9fcf0f0fad41a6fec5b4cd96c192b2c50228c7d4579ee",
+      "section": "Soil multifunctionality and C-, N-, and P-acquiring enzyme activities",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:9da9f80e6d75f9ca375e7f38352aa11a960cc10ecabb15f7a49de50d44777f48",
+      "text": "Several limitations of this study should be acknowledged. First, from a temporal perspective, the space-for-time design cannot fully substitute for continuous time-series observations, and the restoration states differed in both restoration stage and vegetation composition. Therefore, temporal effects of restoration should be interpreted cautiously, and the sequence of environmental improvement, shifts in microbial life-history strategies, and functional recovery requires further verification through long-term monitoring of permanent plots or manipulative experiments. Second, SMF was constructed from five C-, N-, and P-related hydrolytic enzymes and therefore primarily represents the microbial resource-acquisition dimension of soil multifunctionality, rather than broader ecosystem functions such as carbon storage, soil structural stability, or greenhouse gas regulation. Third, both BO/C and CWM-rrn are community-level proxy traits, and uncertainties associated with taxonomic strategy assignment and rrn database matching are unavoidable. Moreover, HAM was included only as an auxiliary inoculation treatment during short-term Casuarina equisetifolia L. establishment. Because plant gro",
+      "textSha256": "9da9f80e6d75f9ca375e7f38352aa11a960cc10ecabb15f7a49de50d44777f48",
+      "section": "Limitations and implications",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:ad657475d1c7bed03e4b69985f9ca346257b66b48466db3f35c2b35370fcf17a",
+      "text": "Differences in SMF among restoration states coincided with lower soil EC and altered nutrient conditions. EC was negatively correlated with SMF, indicating an association between reduced salinity and greater activities of enzymes involved in microbial C, N, and P acquisition. In line with the Mantel results, bacterial community composition was significantly associated with soil pH and EC, whereas fungal community composition was not significantly associated with either variable. This pattern indicates that variation in pH and EC tracked bacterial community turnover more clearly than fungal community turnover across restoration states. Salinity and exchangeable Na+ can inhibit microbial activity through osmotic stress, ion toxicity, deteriorating soil physical conditions, and increased cellular maintenance costs (Munns and Tester, 2008; Rath and Rousk, 2015; Rengasamy, 2010), while salinity-related environmental filtering has also been reported for bacterial communities (Rath et al., 2019). By contrast, pH varied non-monotonically among restoration states, and short-term Casuarina equisetifolia L. plantations had higher pH than long-term plantations at both depths. Previous work has",
+      "textSha256": "ad657475d1c7bed03e4b69985f9ca346257b66b48466db3f35c2b35370fcf17a",
+      "section": "Soil salinity and resource conditions were associated with enzyme-based multifunctionality",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:b5127fe7896bdcdac33457cfdb4e5df438e6504924df2086fd0d9d24a1dc2cb9",
+      "text": "Soil samples were collected in September 2025 using aseptic procedures to minimize contamination by external microorganisms and cross-contamination among sites. One soil profile was sampled within each independent plot, resulting in 30 independent profiles. Samples were collected from 0–20 and 20–50 cm depths, yielding 60 depth-specific samples paired within profiles. Surface litter, visible roots, and stones were removed before homogenization. Fresh soil intended for microbial community and extracellular enzyme analyses was immediately preserved on dry ice and transported to the laboratory under dry-ice conditions. Remaining subsamples were air-dried, ground, and sieved for physicochemical analyses. Undisturbed 100 cm3 soil cores were collected for bulk-density determination.",
+      "textSha256": "b5127fe7896bdcdac33457cfdb4e5df438e6504924df2086fd0d9d24a1dc2cb9",
+      "section": "Experimental design and soil sampling",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:b995926a27a15570bb83eda5123e458fbbb33f5276f932d4762150682bd1f7e5",
+      "text": "In terms of community composition, Pseudomonadota,Actinomycetota, Chloroflexota, Gemmatimonadota,Bacteroidota, Acidobacteriota, and Myxococcota were the dominant bacterial phyla. In the 0–20 cm layer, Actinomycetota accounted for 46% of the bacterial community in the bare mudflat control but declined to 18%–27% following vegetation restoration, whereas Myxococcota reached 4.7% under long-term natural herbaceous restoration. In the 20–50 cm layer, Actinomycetota and Acidobacteriota accounted for 25% and 14%, respectively, in the long-term Casuarina equisetifolia L. plantation, both significantly higher than in the other restoration states (Supplementary Figure S4). Fungal communities were dominated by Ascomycota and showed clearrestoration-dependent compositional shifts (Supplementary Figures S3; S4). UpSet analysis further showed shared and restoration-state-specific fungal taxa, withmaximum intersection sizes of 828 and 562 OTUs in the 0–20 and 20–50 cm layers,respectively (Supplementary Figure S5).",
+      "textSha256": "b995926a27a15570bb83eda5123e458fbbb33f5276f932d4762150682bd1f7e5",
+      "section": "Microbial diversity and community composition",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:ba9250fd069f0ad9f229898748331e4c55bfe17824e935dcc2a41b230b984042",
+      "text": "The more pronounced differences associated with long-term restoration states are consistent with the accumulation of plant–soil feedbacks over longer periods (van der Putten et al., 2013; Wardle et al., 2004). By contrast, the comparison between the short-term Casuarina equisetifolia L. plantation with and without inoculation showed no significant increase in SMF following inoculation. The field performance of plant growth-promoting rhizobacteria depends on colonization success, competition with resident microorganisms, and environmental conditions (Bashan et al., 2014; Lugtenberg and Kamilova, 2009; Trabelsi and Mhamdi, 2013), none of which was directly assessed in this study. Thus, HAM provides an auxiliary comparison of inoculation during early plantation establishment, whereas the contrasts between short- and long-term restoration states form the basis for interpreting the broader vegetation-associated patterns. The consistent associations between bacterial strategies and SMF across both depths support H3 by identifying life-history reorganization as a potential biological linkage between restoration status and multifunctionality.",
+      "textSha256": "ba9250fd069f0ad9f229898748331e4c55bfe17824e935dcc2a41b230b984042",
+      "section": "Bacterial life-history strategies may link environmental improvement to soil multifunctionality",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:bc1f7c40902cf91687e1703f50e7ec4a11f2e8e1018b1990f24bc088d5eb3f2e",
+      "text": "Raw sequences were quality-filtered and paired-end reads were merged using FLASH (Magoč and Salzberg, 2011). After low-quality sequences and chimeras were removed, and operational taxonomic units (OTUs) were clustered at 97% sequence similarity using UPARSE (Edgar, 2013). Representative bacterial sequences were taxonomically assigned using the SILVA database (Quast et al., 2013), whereas fungal sequences were taxonomically assigned using the UNITE database (Nilsson et al., 2019). Chao1, ACE, Shannon, and Simpson indices were calculated from the standardized OTU table. Bacterial and fungal β-diversity was quantified using Bray–Curtis dissimilarity and visualized by non-metric multidimensional scaling (NMDS). Community-composition differences were tested using permutational multivariate analysis of variance (PERMANOVA) with 999 permutations (Anderson, 2001), accompanied by tests of multivariate dispersion (Anderson, 2006). Shared and unique fungal OTUs were visualized using UpSet plots.",
+      "textSha256": "bc1f7c40902cf91687e1703f50e7ec4a11f2e8e1018b1990f24bc088d5eb3f2e",
+      "section": "Sequence processing and microbial community analyses",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:c3199f2e214527522ee007c26e58a4e3ac451b92f8a9d0dcf4f43c066d8066df",
+      "text": "2F, G). Soil pH also differed significantly among restoration states (P < 0.001), whereas neither soil depth nor the restoration state × depth interaction had a significant effect. At both depths, pH was relatively high in short-term Casuarina equisetifolia L. plantations and lower in long-term Casuarina equisetifolia L. plantations (Figure 2A).",
+      "textSha256": "c3199f2e214527522ee007c26e58a4e3ac451b92f8a9d0dcf4f43c066d8066df",
+      "section": "Soil physicochemical properties and nutrient characteristics",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:c459806c0554a157c68e4e32aba4fea339c5eef69687c7eccd9b013266ca9c39",
+      "text": "Soil total carbon (TC) and total nitrogen (TN) were measured with an elemental analyzer (Vario EL III, Elementar, Germany). Soil total phosphorus (TP) was determined following digestion with a H2SO4–HClO4 mixture, using the molybdenum blue spectrophotometric method. Available phosphorus (Olsen-P) was extracted with 0.5 mol L-1 NaHCO3 (pH 8.5) and quantified by molybdenum blue colorimetry (Olsen et al., 1954). Nitrate-N (NO3--N) and ammonium-N (NH4+-N) were extracted with 2 mol L-1 KCl, and concentrations in the extracts were measured by ultraviolet spectrophotometry and the indophenol blue method, respectively.",
+      "textSha256": "c459806c0554a157c68e4e32aba4fea339c5eef69687c7eccd9b013266ca9c39",
+      "section": "Soil nutrient indicators",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:c4f84eec8d741d7ccfe4c95e7869d90e5ad4e5337818503c132a04f7e7e44ed2",
+      "text": "Bacterial OTU classifications were used to assign rrn copy-number estimates following the rrnDB taxonomic framework (Stoddard et al., 2015). When a reliable estimate was unavailable at lower taxonomic ranks, predefined phylum-level fallback estimates were used. OTUs lacking reliable assignments were excluded. The assigned OTUs accounted for 91.79% and 91.45% of total bacterial sequence abundance in the 0–20 and 20–50 cm soil layers, respectively; the remaining 8.21% and 8.55% were unassigned. Relative abundances of assigned OTUs were then renormalized to sum to one. Following previous community-level rrn copy-number approaches (Klappenbach et al., 2000; Nemergut et al., 2016; Roller et al., 2016), community-weighted mean rrn copy number (CWM-rrn) was calculated using Equation 4:",
+      "textSha256": "c4f84eec8d741d7ccfe4c95e7869d90e5ad4e5337818503c132a04f7e7e44ed2",
+      "section": "Community-weighted mean rrn copy number",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:c85cb8517c90cb81e19ed85ab5cb334d9fe528a59ae651df1a5a1a50cdd621e6",
+      "text": "The study combined field comparisons among different restoration states with a space-for-timeapproach representing short- and long-term restoration stages. Six restoration states were included(Supplementary Table S1): bare mudflat control (CK), short-term (2 years) naturally restored herbaceous vegetation (H), short-term (2 years) Casuarina equisetifolia L. plantation (HA), microbial inoculant-assisted short-term Casuarina equisetifolia L. plantation (HAM), long-term (>10 years) naturally restored herbaceous vegetation (HL), and long-term (>10 years) Casuarina equisetifolia L. plantation (AL). For each restoration state, five spatially independent restoration sites were selected, and one 10 m × 10 m plot was established at each site, yielding five independent field replicates per restoration state. Each restoration state was represented by five spatially independent restoration sites, with one 10 m × 10 m plot established at each site, yielding five independent field replicates per treatment. The central restoration comparisons focused on short- versus long-term states within natural herbaceous vegetation (H vs. HL) and Casuarina plantations (HA vs. AL), thereby evaluating differen",
+      "textSha256": "c85cb8517c90cb81e19ed85ab5cb334d9fe528a59ae651df1a5a1a50cdd621e6",
+      "section": "Experimental design and soil sampling",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:cc283e12fa1de37a94b3f5a2dfed6fc1eee27ef80f02771af68b86c1db9991f6",
+      "text": "source supply and plant inputs, may alter trade-offs between growth and resource acquisition (Ning et al., 2023; Rath et al., 2019). Studies of coastal vegetation restoration have established links among salinity, nutrient availability, vegetation change, and bacterial community restructuring (Li et al., 2018, Li et al., 2021; Ning et al., 2023). Yet the extent to which compositional shifts reflect changes in life-history-related traits, and whether such trait changes coincide with coordinated variation in microbial resource-acquisition functions, remains insufficiently resolved. Clarifying these relationships is essential for understanding how salinity alleviation and resource reorganization accompanying vegetation recovery relate to microbial functional responses.",
+      "textSha256": "cc283e12fa1de37a94b3f5a2dfed6fc1eee27ef80f02771af68b86c1db9991f6",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:e489863fc36d8e074b56d92e8148df6affc797477e89fe088b53eee8f0759adb",
+      "text": "Soil salinization is a major environmental constraint on plant establishment and belowground biological processes in coastal ecosystems (Munns and Tester, 2008; Rath and Rousk, 2015; Rath et al., 2019; Rengasamy, 2010). Excess soluble salts impede plant water uptake and growth by reducing soil water potential and inducing ion toxicity and nutrient imbalances, while strongly filtering soil microbial communities (Munns and Tester, 2008; Rath and Rousk, 2015; Rath et al., 2019). Once vegetation becomes established, root development, litter inputs, and plant-mediated water uptake can alter soil water–salt distributions and resource availability, creating plant–soil feedbacks (He et al., 2014; van der Putten et al., 2013; Wang et al., 2020; Wardle et al., 2004). Studies of coastal saline–alkali soils have shown that vegetation succession is often accompanied by reduced soil salinity, accumulation of organic carbon and nutrients, and shifts in bacterial diversity and community composition (Li et al., 2018, Li et al., 2021). Moreover, differences in vegetation type and soil depth can affect the spatial distribution of water–salt transport and resource inputs, resulting in heterogeneous be",
+      "textSha256": "e489863fc36d8e074b56d92e8148df6affc797477e89fe088b53eee8f0759adb",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:e5f52ae49f1c4dbdb3418d2af3c7c7709ae070095660f7a262f9acb3c756dab5",
+      "text": "Microbial α-diversity and community structure differed significantly among restoration states (Figure 4; Supplementary Figure S3). The bacterial Shannon index showed significant effects of restoration state and its interaction with soil depth, whereas Chao1 richness showed significant effects of soil depth, restoration state, and their interaction. In the 0–20 cm soil layer, the bacterial Shannon index was 4.5 in the bare mudflat control and 5.6–6.3 in restored states; Chao1 richness was approximately 1400 in the bare mudflat control and 2200–2900 in restored states. In the 20–50 cm layer, the Shannon index reached 6.2 under both long-term natural herbaceous restoration and the long-term Casuarina equisetifolia L. plantation. NMDS ordination further revealed significant separation of both bacterial and fungal communities among restoration states at both soil depths. Restoration state explained 54% of the variation in bacterial community composition at both depths, whereas the corresponding R2 values for fungal communities were 0.42 and 0.40 in the 0–20 and 20–50 cm layers, respectively.",
+      "textSha256": "e5f52ae49f1c4dbdb3418d2af3c7c7709ae070095660f7a262f9acb3c756dab5",
+      "section": "Microbial diversity and community composition",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:e9ae3e77a803440fecbb90fd8c24f892cb2f564d8b0c3ec72f402643063f69e2",
+      "text": "where pi represents the relative sequence abundance of the (i)th assigned OTU, ci represents its predicted or database-matched rrn copy number, and (k) is the total number of OTUs successfully assigned an rrn copy number. Higher CWM-rrn values generally indicate a greater maximum potential growth rate and a stronger capacity to respond rapidly to resource pulses, whereas lower values are generally associated with slower growth and more conservative resource-use strategies (Klappenbach et al., 2000; Roller et al., 2016).",
+      "textSha256": "e9ae3e77a803440fecbb90fd8c24f892cb2f564d8b0c3ec72f402643063f69e2",
+      "section": "Community-weighted mean rrn copy number",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:f00fb8056711d5281aadfeb8c4fba416cc7fd339f31fddc33cdbf156a4664bf8",
+      "text": "Changes in microbial community functioning also depend on how taxa respond to resource availability and environmental stress (Evans and Wallenstein, 2014; Ho et al., 2017; Malik et al., 2020). The oligotroph–copiotroph framework describes bacterial resource-use strategies along a resource-availability gradient: copiotrophic taxa generally have a greater capacity for rapid resource responses and potential growth, whereas oligotrophic taxa are better adapted to resource-limited conditions (Chen et al., 2021; Fierer et al., 2007). Recent evidence, however, indicates that these strategies are better represented as a continuum than as two discrete categories (Stone et al., 2023). Ribosomal RNA operon copy number (rrn) is associated with bacterial growth potential and responses to resource pulses, and thus provides an indirect proxy for community life-history-related traits (Klappenbach et al., 2000; Roller et al., 2016). In coastal saline–alkali soils, microbial strategies are shaped by more than resource supply alone. High salinity may select for salt-tolerance traits and increase allocation to stress resistance rather than growth, whereas salinity alleviation, together with greater re",
+      "textSha256": "f00fb8056711d5281aadfeb8c4fba416cc7fd339f31fddc33cdbf156a4664bf8",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:f3948fce9e31502cf1765141d6675f47de1bdf53dd7ed6ec59783c94d3eff6d1",
+      "text": "Soil nutrient properties were primarily influenced by restoration state (Figure 3). In the 0–20 cm layer, TC, TN, NH4+-N, and TP in the long-term Casuarina equisetifolia L. plantation reached 11.4 g kg-¹, 1.06 g kg-¹, 6.8 mg kg-¹, and 0.7 g kg-¹, respectively, and were generally maintained at relatively high levels, whereas Olsen-P was lower. In the 20–50 cm layer, TN, NH4+-N, and TP were also relatively high under the long-term Casuarina equisetifolia L. plantation, and TC reached 8.8 g kg-¹, exceeding that of the bare mudflat control. NO3--N showed a significant main effect of restoration state, although differences among restoration states within the same soil layer were not significant. The highest C/N ratio in the 20–50 cm layer was observed under long-term natural herbaceous restoration.",
+      "textSha256": "f3948fce9e31502cf1765141d6675f47de1bdf53dd7ed6ec59783c94d3eff6d1",
+      "section": "Soil physicochemical properties and nutrient characteristics",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:f5ecabe4a68eac08c8d96768b9a57547c78daf624c357a5a43106b88e1877f18",
+      "text": "Soil pH, electrical conductivity (EC), and total salinity were determined using a 1:5 (m/v) soil-to-water extract. Air-dried soil was passed through a 2 mm sieve and then mixed with deionized water at a 1:5 ratio (soil:water), shaken for 30 minutes, and then allowed to stand. The extract was analyzed for pH (potentiometrically), EC (with a conductivity meter), and total salinity (gravimetrically by the dried residue method). Soil cation exchange capacity (CEC) was determined by extraction with 1 mol L-1 ammonium acetate (pH 7.0). Exchangeable Na+ in the same extract was measured by flame photometry. Exchangeable sodium percentage (ESP) was calculated according to the definition in the U.S. Salinity Laboratory handbook (U.S. Salinity Laboratory Staff, 1954), using Equation 2:",
+      "textSha256": "f5ecabe4a68eac08c8d96768b9a57547c78daf624c357a5a43106b88e1877f18",
+      "section": "Soil salinity indicators",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:fb7064ea5ee0348e4609de0fc19857c751577f89ff214dd8418fc64a53339f6c",
+      "text": "cquisition, which represents an important dimension of soil multifunctionality but does not encompass the full range of soil functions. Importantly, these responses may also reflect changes in community attributes, including the resource-use traits and ecological strategies of different microbial groups, highlighting the value of a trait-based perspective.",
+      "textSha256": "fb7064ea5ee0348e4609de0fc19857c751577f89ff214dd8418fc64a53339f6c",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002586:fddacfc498d2830ec7eed2535c65045f582ec9f0d64f0dbef9adc2f9fa770dee",
+      "text": "ment (Margalef et al., 2017). These patterns support H1 by indicating that advanced restoration states maintain a broader suite of C/N/P resource-acquisition processes after saline constraints are relaxed.",
+      "textSha256": "fddacfc498d2830ec7eed2535c65045f582ec9f0d64f0dbef9adc2f9fa770dee",
+      "section": "Soil salinity and resource conditions were associated with enzyme-based multifunctionality",
+      "source": {
+        "pmcid": "PMC13844628",
+        "doi": "10.3389/fpls.2026.2002586",
+        "url": "https://doi.org/10.3389/fpls.2026.2002586",
+        "title": "Vegetation restoration is associated with higher soil multifunctionality and shifts in bacterial life-history strategies in coastal saline–alkali soils",
+        "authors": [
+          "Qing Xu",
+          "Xiongfei Zhang",
+          "Shulong Huang",
+          "Jialei Ren",
+          "Guangshuai Li",
+          "Yu Luo",
+          "Xing Fu",
+          "Chaowen Zhou",
+          "Haibiao Lu",
+          "Xin Liu",
+          "Jinchi Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "978675b1a23547614fee878dff925765bb5d4b0d2238d32da7474c91da4efce7",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844628&retmode=xml",
+        "retrievalSha256": "71827eff20e944b15d103eede3fd883a53c185a09eeeb3482594dabfb5591be5"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

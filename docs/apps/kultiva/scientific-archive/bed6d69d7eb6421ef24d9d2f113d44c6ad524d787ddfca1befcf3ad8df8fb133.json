@@ -1,0 +1,1746 @@
+{
+  "source": {
+    "pmcid": "PMC13848598",
+    "doi": "10.3389/fpls.2026.2014419",
+    "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+    "authors": [
+      "Mandla Rajashekhar",
+      "Ongole Shaila",
+      "Banda Rajashekar",
+      "Thalla Prabhakar Reddy",
+      "Keerthi Manikyanahalli Chandrashekara",
+      "Kommagoni Ramakrishna",
+      "Kalisetti Vanisree",
+      "Somireddy Srinivasa Reddy",
+      "Padala Vinod Kumar",
+      "Adhi Shankar",
+      "Vodnala Ratnakar",
+      "Panuganti Rajanikanth",
+      "M. V. Nagesh Kumar",
+      "Chanda Venkata Sameer Kumar"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+    "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+    "reportSha256": "e7143cd156502999647433445f7010665bb421680175e95e311417df2748e08a",
+    "run": "48733385404",
+    "sha": "d745ca6426456d4c4f246eab37ed2c5dd379d831",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fpls.2026.2014419:00bdff16d23372fc411832409c9c3885c939694a13c900a53e964646410a5592",
+      "text": "Additionally, applications of Azadirachtin (1500 ppm) and Emamectin benzoate (5% SG) were made when pest populations reached the ETL. Farmers were systematically trained to identify serpentine mines, damaged leaves, flowers, and fruits and were instructed to collect and destroy infested plant parts at 15-day intervals. In contrast, the farmers’ conventional practices included the routine application of synthetic pesticides (as detailed in Table 1), administered twice weekly. Over two years, all necessary inputs were provided to each participating farmer during the demonstration. Observations on the incidence of pinworms were recorded by assessing leaf and fruit damage on 50 randomly selected tomato plants. The serpentine mines were manually examined by opening them to detect the presence of P. absoluta larvae. The infestation level was calculated by counting the number of infected leaves and damaged fruits, which was expressed as a percentage.",
+      "textSha256": "00bdff16d23372fc411832409c9c3885c939694a13c900a53e964646410a5592",
+      "section": "Treatment details",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:0533223184022f3fbd2827a3246bb845f9517c8f127c8d52367864aada8706ff",
+      "text": "n of P. absoluta have predominantly occurred through the agricultural trade of tomato fruits (Desneux et al., 2010). As a polyphagous pest, P. absoluta is well-adapted to diverse environmental conditions, allowing it to multiply rapidly and expand its range. This facilitated its spread across India, reaching western regions by 2014 and eastern areas by 2017, with particularly severe infestations in southern India (Sankarganesh et al., 2017).",
+      "textSha256": "0533223184022f3fbd2827a3246bb845f9517c8f127c8d52367864aada8706ff",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:0563c6b6c7ce9550b15f1e586bf7428a7470b7c60659aade458908a85de82ec3",
+      "text": "Tomato, (Solanum lycopersicum L., F: Solanaceae), is one of the most important vegetable crops after potato, with a global production of approximately 186 million tons of fresh fruit in 2022 (FAO, 2023). Similarly, tomato is a crucial vegetable in India and is cultivated across the country throughout all three growing seasons, contributing approximately 11.04% to the nation’s total vegetable production. It is recognized as an essential “protective food” due to its significant nutritional benefits. However, its high perishability limits year-round preservation. In addition, tomato plants are highly vulnerable to insect pests and disease infestations. The problem of biotic stress was aggravated by the invasion of the South American tomato pinworm, P. absoluta (Meyrick) (Lepidoptera: Gelechiidae) in India in 2014 (Shashank et al., 2015). Since then, it has become a major biotic constraint that limits tomato production and productivity in greenhouse and open-field conditions. The P. absoluta is native to South America, and the pest has been a major challenge in tomato cultivation in South America for over 50 years (Biondi et al., 2018). It has been presumed that the spread and expansio",
+      "textSha256": "0563c6b6c7ce9550b15f1e586bf7428a7470b7c60659aade458908a85de82ec3",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:059c38ed76a6e66ddbf79a47fd5f7e718ead66e40303b7c5f2ab6fa456185fd3",
+      "text": " returns of $4617.25/ha in 2022-23 and $3111.82/ha in 2023-24, compared to $3832.81/ha and $2308.99/ha in farmer practices, respectively (Table 4, 5).",
+      "textSha256": "059c38ed76a6e66ddbf79a47fd5f7e718ead66e40303b7c5f2ab6fa456185fd3",
+      "section": "Economics of management of P. absoluta in tomato during 2022-23 and 2023-24 in different adopted villages",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:09916c917cece4847ba1d58e697bad706da1378544fe57e9bdee965e0712ec43",
+      "text": "nction, leading to feeding cessation and irreversible paralysis (Ishaaya, 2001).",
+      "textSha256": "09916c917cece4847ba1d58e697bad706da1378544fe57e9bdee965e0712ec43",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:0d06e01ae444a52b4cd49b0a8468b701dcfecbf1412db3c748466c647366f420",
+      "text": "The management of P. absoluta in tomato crops during 2022-23 and 2023-24 reveals significant shifts in the technical gap, extension gap, and technological index, providing insights into the effectiveness of extension strategies. This progress is a result of our collective efforts and collaboration. In 2022-23, the technology gap was 34.08 (Figure 9), representing the difference between the potential yield of tomato (102 tons/ha) and the actual yield obtained by farmers implementing IPM strategies. During 2023-24, the technology gap was reduced to 2.02, which shows the potential impact of our IPM module. Similarly, the technology index was 33.41 during 2022-23 and decreased to 1.98 during 2023-24, showing the ease of adoption of IPM technology over the year. In contrast, the extension gap was 8.79 during 2022-23 and increased to 18.27 during 2023-24, indicating the difference between the actual yield obtained by farmers implementing IPM strategies and the yield achieved under the farmer’s practice. This trend underscores the necessity for targeted interventions such as On-Farm Testing (OFT) and Front-Line Demonstrations (FLD) and comprehensive skill training programs. These initiati",
+      "textSha256": "0d06e01ae444a52b4cd49b0a8468b701dcfecbf1412db3c748466c647366f420",
+      "section": "Technology gap, extension gap and technology index in adopting IPM strategies during 2022-23 and 2023-24",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:163a7b63e7c9b869cb8cccc76c66775fb29268ab49ed58e0b76576b2b0837fe3",
+      "text": "This study establishes that IPM effectively mitigates Phthorimaea absoluta infestations, significantly reducing crop damage, enhancing yield productivity, and improving economic returns compared to conventional farmer practices. Seasonal pest dynamics identified November as a critical intervention period, underscoring the importance of timely and adaptive management. Most importantly adoption of IPM practices reduced insecticidal sprays. These findings validate IPM as a scientifically robust and sustainable approach to managing tomato pinworm in diverse agro-ecological systems.",
+      "textSha256": "163a7b63e7c9b869cb8cccc76c66775fb29268ab49ed58e0b76576b2b0837fe3",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:1a25e909e65d6ef32fa376b90633ce8be176baec43f0f5d7bb9abe6e0c825e5e",
+      "text": "To assess the bio-efficacy of Azadirachtin and Emamectin benzoate, pinworm larvae were counted in a 50 m² area (comprising at least 50 plants) before and after applying insecticides. The incidence of pinworm before and after treatment with pesticides, as well as other plant protection measures, was recorded and compared between fields practicing IPM through Front Line Demonstrations (FLDs) and those following farmers’ conventional practices (Rajashekhar et al., 2020).",
+      "textSha256": "1a25e909e65d6ef32fa376b90633ce8be176baec43f0f5d7bb9abe6e0c825e5e",
+      "section": "Treatment details",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:1dc17d51a95d5c7641eab2c49d3b243e577e55bf54f0c784bb7268201258a87f",
+      "text": "The data on percent fruit damage in IPM fields for the years 2022–23 and 2023–24 indicates a consistent reduction in damage within Demo plots compared to Farmers’ Practice across both years. In 2022–23, Farmers’ Practice plots recorded higher damage percentages across all IPM fields, with the highest damage in IPM1 (38.88%), while Demo plots in IPM1 showed a significant reduction to 22.73%. Other fields also followed this trend, with Demo plots consistently showing lower fruit damage percentages compared to Farmers’ Practice. In 2023–24, fruit damage generally decreased in both practices, but Demo plots continued to show lower damage, reinforcing the overall trend of lower fruit damage in Demo plots. For example, IPM1 dropped to 27.81% in Farmers’ Practice but was further controlled to 15.54% in Demo. Similar reductions were seen across other fields, with IPM2 through IPM6 Demo plots consistently showing lower percentages than Farmers’ Practice. These results suggest that Demo plots maintained better control over fruit damage, supporting the adoption of IPM for reduced crop losses (Figure 5).",
+      "textSha256": "1dc17d51a95d5c7641eab2c49d3b243e577e55bf54f0c784bb7268201258a87f",
+      "section": "Mean percentage of fruit damage in different IPM villages (farmer practice and demonstration) during 2022-23 and 2023-24",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:1fc0932477070ca2d859d6c6916bf071cd32bb71346f208549a4cf1fcb6c3bb6",
+      "text": "The per cent reduction in pest population was calculated using.",
+      "textSha256": "1fc0932477070ca2d859d6c6916bf071cd32bb71346f208549a4cf1fcb6c3bb6",
+      "section": "Treatment details",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:26912be5143e2d14aaff476f9cea970e00a07fbbd7249b28be4ddc87a45cc4e6",
+      "text": "The technology index, as defined by Jeengar et al. (2006), measures the feasibility of advanced technology in the farmers’ fields, with a lower score indicating higher suitability. The collaboration of farmers in these demonstrations led to positive results, as seen in the reduction of the technology gap from 34.08 to 2.02. Factors such as farmer training, soil fertility variations, organic manure application, and environmental conditions like rainfall and temperature may contribute to the technology gap (Dhandhalya and Shiyani, 2009). Over the study period, the extension gap increased from 8.79 to 18.27 tons/ha, highlighting scientists’ efforts to educate farmers on IPM practices. A lower technology index value indicates the practicality of implementing new technologies on farms. During the study, fluctuations in the technology index, from 33.41% to 1.98%, may be linked to soil fertility differences and varying weather conditions.",
+      "textSha256": "26912be5143e2d14aaff476f9cea970e00a07fbbd7249b28be4ddc87a45cc4e6",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:2b980845624b528ada78eef73a94e8abc330ee361422d6b1b5c86bf9989d9c6d",
+      "text": "The South American tomato pinworm, T. absoluta, is a major pest of tomato crops, now affecting over 111 countries outside South America (EPPO, 2024). It poses a significant threat to global tomato production and, to a lesser extent, other solanaceous crops like potatoes, eggplants, peppers, and tobacco (Desneux et al., 2010; Campos et al., 2017; Mansour et al., 2018). Various biological and ecological traits drive its invasiveness and feeding potential (Ponti et al., 2021). To combat this pest quickly, farmers are mainly relying on chemical pesticides. Only a few IPM modules have been developed and tested for effectiveness against P. absoluta worldwide. Recognizing the need for an IPM approach suited to semi-arid regions, we developed and evaluated a module in Telangana, India. The results are promising, and its potential for adoption in other regions with similar climates is discussed.",
+      "textSha256": "2b980845624b528ada78eef73a94e8abc330ee361422d6b1b5c86bf9989d9c6d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:30ce82a2142676400a90b3f6e96ec83d02303593b5624238854096c98de8e028",
+      "text": "Benefit: Cost ratio= Gross Returns/Total cost of cultivation.",
+      "textSha256": "30ce82a2142676400a90b3f6e96ec83d02303593b5624238854096c98de8e028",
+      "section": "Economics of IPM module",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:3b1f95c76426a31aecd38f0b379b19c31a2699c821bdd79d15bd25bc6816b42a",
+      "text": "upport the broader adoption of IPM as a crucial approach for improving yield quality and minimizing crop losses from pests.",
+      "textSha256": "3b1f95c76426a31aecd38f0b379b19c31a2699c821bdd79d15bd25bc6816b42a",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:3e59d72d2fe136a4e4e645037597757a42bd4ac6c72060af9dde61b2c8b624fa",
+      "text": "The economic analysis of P. absoluta management in tomato crop for 2022-23 and 2023-24 demonstrates the effectiveness of IPM practices in increasing yields and economic returns. Across both years, the adoption of IPM trials resulted in significant yield improvements over traditional farmer practices. In 2022-23, the average yield increased from 59.13 tons/ha in farmer practice to 67.92 tons/ha under the IPM trial, marking a 14.87% yield increase. This trend was even more pronounced in 2023-24, where the average yield rose from 81.71 tons/ha in farmer practice to 99.98 tons/ha in the IPM trial, translating to a 22.38% yield increase (Table 4, 5). In terms of economic returns, the average gross returns for IPM trials increased from $4573.52/ha to $5253.58/ha in 2022-23, with a similar rise observed in 2023-24, where gross returns averaged $3874.65/ha under IPM, compared to $3257.58/ha in farmer practice. Notably, the cost of cultivation was lower in the IPM trials across both years, averaging $2026.06/ha in 2022-23 and $762.82/ha in 2023-24, as opposed to higher average costs in traditional practices. Consequently, net returns in IPM trials were substantially higher, with average net",
+      "textSha256": "3e59d72d2fe136a4e4e645037597757a42bd4ac6c72060af9dde61b2c8b624fa",
+      "section": "Economics of management of P. absoluta in tomato during 2022-23 and 2023-24 in different adopted villages",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:3e9de8c552fd8c654d93018f705ad5185d88ab202c9b32c30b524d5bc35725d8",
+      "text": "in response to changing environmental conditions.",
+      "textSha256": "3e9de8c552fd8c654d93018f705ad5185d88ab202c9b32c30b524d5bc35725d8",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:4610209bf481ca8164040a6b350f86c005d620e779f327e728c131815e1f3aab",
+      "text": "e. Data were recorded fortnight intervals from at least four traps and subjected to further analysis (Domínguez et al., 2019).",
+      "textSha256": "4610209bf481ca8164040a6b350f86c005d620e779f327e728c131815e1f3aab",
+      "section": "Installation of sticky and pheromone trap",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:49ad3fe275d0c4d2e91a3071824aae671065babbf670acce69b3554613c5a121",
+      "text": "ArcGIS software used to prepare the GIS maps depicting the study location and the villages practicing IPM. (https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview?utm_source). The two-sample t-test was performed to study the significant differences between the before and after application of bio-pesticide and insecticide using an online statistical software WASP-Web Agri Stat Package 2.0 (https://ccari.res.in/wasp2.0/).",
+      "textSha256": "49ad3fe275d0c4d2e91a3071824aae671065babbf670acce69b3554613c5a121",
+      "section": "Statistical methods",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:4b78670c7d57c38446e08b3cb23817cefe8de67a7facb46c8f5ad7b391f61de0",
+      "text": "The adoption of the IPM module led to significantly higher fruit yields (67.92 and 99.98 tons/ha) and monetary returns (2.59 and 5.11 USD per USD invested) compared to fields relying solely on insecticides, which achieved yields of 59.13 and 81.71 tons/ha with returns of 2.13 and 3.44 USD per USD invested in 2022-23 and 2023-24, respectively. Buragohain et al. (2021) found a substantially higher benefit-cost ratio in IPM fields (ranging from 2.18 to 6.03) compared to conventional farmer practices (ranging from 1.13 to 3.56). This difference may be attributed to higher fruit yields and improved market prices for IPM-grown produce (Buragohain et al., 2021; Rajashekhar et al., 2024). Lower yields in fields using standard practices may result from the rejection of damaged fruits due to P. absoluta infestations. Additionally, P. absoluta has developed resistance to commonly used insecticides, including indoxacarb 14.5 SC, flubendiamide 39.5 SC, cyantraniliprole 10.25 SC, and emamectin benzoate 5 SG (Silva et al., 2019; Prasannakumar et al., 2020) and Spinosad 45% SC (Campos et al., 2014).",
+      "textSha256": "4b78670c7d57c38446e08b3cb23817cefe8de67a7facb46c8f5ad7b391f61de0",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:5bc4e1e4bf2a71bba741a07effb10132dc2ab2f61febb7b876e6ef19616d6edb",
+      "text": "As the crop growing period progressed and fruit harvesting began, the number of adults trapped in all IPM fields steadily increased until mid-December, just before the final fruit harvest, after which the population declined. A similar population trend was observed in consecutive years across all IPM fields. Goftishu et al. (2014) recorded a similar pattern in an open-field tomato crop in Eastern Ethiopia. The subsequent population increase may be attributed to the expansion of P. absoluta host resources (leaves and fruits). Abdurrahman and Mutlu (2019) also reported that the tomato leafminer population density increased over time, peaked, and then declined. They further noted that the movement of adults from neighboring fields and the emergence of adults from infested fruit discarded during harvesting could have contributed to higher adult catches during the crop-growing season (Asma and Kaouthar, 2017; Shiberu and Getu, 2018). These findings highlight the importance of continuous, seasonally adjusted monitoring of moth populations to support pest management programs, emphasizing the role of pheromone trapping in anticipating population dynamics and optimizing pest control timing ",
+      "textSha256": "5bc4e1e4bf2a71bba741a07effb10132dc2ab2f61febb7b876e6ef19616d6edb",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:6773736035d322e4ae37aebd2cd6418e5e8d732f7bccd517e283f2e8724d657d",
+      "text": "Yellow sticky traps baited with pheromone lures are highly effective at attracting adult P. absoluta moths (Medigo et al., 2013). This study confirms that yellow sticky traps with pheromone lures are even more effective than pheromones alone, capturing a higher number of adult moths. During the early vegetative and flowering stages, mean trap catches ranged from 1.28 to 12.23 moths per trap in 2022-23 and from 2.01 to 11.10 moths per trap in 2023-24. During the fruiting stage, the highest captures were 64.22 and 51.34 adults per trap in 2022-23 and 2023-24, respectively. Few studies have explored the use of sticky traps combined with pheromone lures for managing P. absoluta (Megido et al., 2013; Polat, 2019). Under heavy infestations, sticky inserts may become saturated with insects, reducing their trapping effectiveness. Trap color also appears to influence effectiveness (Uchoa-Fernandes et al., 1995). The 2023-24 season showed a higher cumulative trap catch and an earlier peak than 2022-23, possibly due to environmental factors, host crop availability, or trap sensitivity. These findings underscore the utility of yellow sticky traps for monitoring moth populations and emphasize t",
+      "textSha256": "6773736035d322e4ae37aebd2cd6418e5e8d732f7bccd517e283f2e8724d657d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:723193c3c3923e53074e677dc295b65e9c55624a6e6955646a9fdd76a143b23e",
+      "text": "The economics of IPM module and farmers practice (FP) were worked and qualitative data were converted into quantitative form and expressed in terms of per cent increase in yield (Rajashekhar et al., 2020).",
+      "textSha256": "723193c3c3923e53074e677dc295b65e9c55624a6e6955646a9fdd76a143b23e",
+      "section": "Economics of IPM module",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:7bb06164ca51b32ce467cb4eab33e133b9e97ef111de4d6b8e2da0c26cedc6f0",
+      "text": "The Benefit-Cost (B: C) ratio analysis further underscores the economic advantage of IPM trials over conventional practices. In 2022-23, the average B:C ratio increased from 2.13 in farmer practice to 2.59 in the IPM trial, while in 2023-24, the ratio improved from 3.44 in farmer practice to 5.11 under IPM, demonstrating a significant economic benefits. The data shows that insecticide spray usage was consistently lower in IPM villages compared to farmers’ practice across both years. In 2022-23, IPM villages used 7.83 sprays, significantly less than the 12.5 sprays under farmers’ practice. Similarly, in 2023-24, IPM villages recorded 7.67 insecticide sprays, while farmers’ practice remained higher at 12.17 sprays, highlighting IPM’s efficiency in reducing pesticide reliance (Figure 8). Although IPM trials generated higher yields and returns, farmers often faced challenges with fluctuating market prices, which impacted their income stability despite improvements in productivity and profitability. This analysis highlights the importance of both effective pest management and market stability in optimizing farmer returns.",
+      "textSha256": "7bb06164ca51b32ce467cb4eab33e133b9e97ef111de4d6b8e2da0c26cedc6f0",
+      "section": "Economics of management of P. absoluta in tomato during 2022-23 and 2023-24 in different adopted villages",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:7bf5f737ec738295c62d94d12f5779e8bf4d85959a0840474f2d515e69f0447f",
+      "text": "The management of P. absoluta requires a comprehensive approach, combining preventive and curative strategies through cultural, physical, mechanical, biological, and chemical control methods. Preventive tactics include strict phytosanitary inspections of propagation materials, mechanical protections, and continuous monitoring of pest populations using crop surveys, sticky traps, or pheromone traps (Campos et al., 2017; Roditakis et al., 2018). Meanwhile, curative measures rely on targeted insecticidal applications. Effective pest management relies on sampling and monitoring to determine the need for specific interventions, guiding the application of appropriate tactics. Although no single IPM approach- apart from chemical control- is fully effective on its own, combining these methods provides a safer, more sustainable agricultural solution. Attempts to standardize and test IPM modules across the country have shown regional variability, necessitating modifications to suit local conditions. Ensuring the availability of IPM resources is essential for farmer adoption. Despite extensive efforts to develop IPM modules, adoption remains limited due to varying performance across regions. ",
+      "textSha256": "7bf5f737ec738295c62d94d12f5779e8bf4d85959a0840474f2d515e69f0447f",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:7f3c0a88d6ebe5f3ff13db49ef0e96f6add60dd8f9dcb0bb3bbc463dedbaa915",
+      "text": "The comparative analysis of moth recovery per pheromone trap from September 15 to January 31 across two consecutive years (2022-23 and 2023-24) demonstrates significant seasonal and inter-annual variations in moth activity (Figures 2, 3). Peak trap captures were consistently recorded from late October to late December, with moth counts gradually decreasing as the season advanced towards mid-winter. Notably, the 2022-23 seasons exhibited a higher overall trap capture rate, alongside an earlier peak occurrence compared to the 2023-24 season, a promising finding that could guide future research. The lowest trap catch of 2 moths/trap was recorded during Sep 1-15 of IPM 5 villages during 2022-23, while during 2023-24, the lowest trap catch of 2.40 moths/trap was recorded in IPM 4 villages during Sep-15 of 2023-24. The highest trap catches were recorded between Nov 1-15 in IPM village 1 (64.20 moths/trap) during 2022-23, while the highest trap catches were recorded between Nov 1-15 in IPM village 5 (54.38 moths/trap), during 2023-24. The trend of moth catches in IPM villages is more or less similar in all IPM villages during both the year of study.",
+      "textSha256": "7f3c0a88d6ebe5f3ff13db49ef0e96f6add60dd8f9dcb0bb3bbc463dedbaa915",
+      "section": "Population dynamics of adult moths catches in pheromone trap during 2022-23 and 2023-24",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:8519a118bd965980ea1f86545e0881a10cb2b11d0f32525bb805c690088bfeef",
+      "text": "Management of insect pests by the application of botanicals and insecticides based on the ETL of pests is essential for sustainable control (Mohiuddin et al., 2009). In this study, Azadirachtin (1500 ppm) and Emamectin benzoate (5% WG) effectively reduced P. absoluta infestations. The mean percentage reduction in fruit damage from P. absoluta following Azadirachtin application ranged from 47.11% to 25.26% in 2022-23 and from 42.50% to 24.07% in 2023-24. Emamectin benzoate showed slightly higher efficacy, with fruit damage reduction from 42.50% to 24.07% in 2022-23 and from 43.89% to 16.73% in 2023-24. Previous studies have documented significant insecticidal activity of azadirachtin against P. absoluta due to various effects, including antifeedant, insect growth regulation, larvicidal, repellent, and oviposition deterrence (Tomé et al., 2013; Berxolli and Shahini, 2017; Chaudhary et al., 2017). Additionally, Emamectin benzoate has proven superior for P. absoluta management under field conditions (Taleh et al., 2021; Chouikhi et al., 2022; Stavrakaki et al., 2022). The emamectin benzoate affects the nervous system of arthropods by increasing chloride ion flow at the neuromuscular ju",
+      "textSha256": "8519a118bd965980ea1f86545e0881a10cb2b11d0f32525bb805c690088bfeef",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:87948ffee177a7996de6ed3f4ce2f64c63fd7e89e061e575d0dbd626590916f8",
+      "text": "ves are essential for bridging the extension gap and fostering sustainable management practices against T. absoluta, ultimately leading to increased tomato production and farmer profitability.",
+      "textSha256": "87948ffee177a7996de6ed3f4ce2f64c63fd7e89e061e575d0dbd626590916f8",
+      "section": "Technology gap, extension gap and technology index in adopting IPM strategies during 2022-23 and 2023-24",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:90506fa582f8f85540677d674364eecd0c1a4adb9b6c0009d0e8c2e6dfd5d6b6",
+      "text": "maintenance phase through December and January. This pattern highlights the importance of early detection and identifies November as a critical period for intensified pest control. Observations from IPM2, showing a gradual population increase, and IPM4, with notable mid-season pressure, illustrate how localized environmental conditions influence pest behavior and reinforce the need for site-specific IPM adjustments. These findings underscore the advantages of data-driven, adaptive IPM strategies for optimizing pest control in agricultural systems.",
+      "textSha256": "90506fa582f8f85540677d674364eecd0c1a4adb9b6c0009d0e8c2e6dfd5d6b6",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:9e4f4e8dc2aace2bf688207a429c7b364046425fb8323071ee7758747f92de80",
+      "text": "The yellow sticky pheromone traps baited with pheromone lures were procured from the Pheromone Chemicals, Hyderabad (Plot No. 23, TSIIC Techpark, Road No. 15, IDA Nacharam, Hyderabad – 500076, Telangana, India- e-shop: https://www.pheromonechemicals.in/). Specifications for the yellow pheromone sticky traps (YSPT-D) were as follows: the base material used was rigid PVC with a density of 270 gsm. The trap color was yellow, and the release paper weighted 90 gsm. The glue coating was 38 gsm, made from pressure-sensitive hot melt adhesive, and applied on both sides in an area of 220 x 254 mm. Each trap measured 220 x 280 mm, with a total surface area of 84 square inches. Traps were positioned vertically at 25 cm above the crop canopy or 30 cm above ground level (Megido et al., 2013).",
+      "textSha256": "9e4f4e8dc2aace2bf688207a429c7b364046425fb8323071ee7758747f92de80",
+      "section": "Installation of sticky and pheromone trap",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:a366b83691d664b993c1650e31651edb9a9d02cf27b19b59900c6fa3accc49f9",
+      "text": "Where, Xi - number of larvae before insecticide application and Xo- number of larvae after insecticide application.",
+      "textSha256": "a366b83691d664b993c1650e31651edb9a9d02cf27b19b59900c6fa3accc49f9",
+      "section": "Treatment details",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:a613db5c6c446e29bb6ca10fe4d48edc6fde9f5409b5d2ad682f9c59ad59bc38",
+      "text": "IPM and non-IPM practicing farmers acquired poly house-raised hybrid tomato (US-440) seedlings from the KVK, Paelm, Nagarkurnool district and transplanted them into the main field. The seedlings were spaced 120 cm between rows and 60 cm between plants. All recommended agronomic practices, except plant protection measures, were meticulously implemented according to a standard package of practices.",
+      "textSha256": "a613db5c6c446e29bb6ca10fe4d48edc6fde9f5409b5d2ad682f9c59ad59bc38",
+      "section": "Tomato cultivation",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:a77a579f80638a0aa8f963c85940a00c5f8c9841f44ed343141b1171b1906020",
+      "text": "Early detection and monitoring of invasive species are essential to limiting their spread and mitigating their impact in newly invaded areas (Desneux et al., 2022). Consequently, the use of sex pheromones has become a widely adopted tool worldwide, as it provides reliable information for detecting, monitoring populations, and managing specific species, including P. absoluta (Megido et al., 2013). P. absoluta affects crops from the seedling to harvest stages, making pest population monitoring the critical first step in initiating control measures. Results from pheromone trap catches indicate that mean catches during the vegetative and early flowering stages ranged from 2 to 12.2 moths per trap across all IPM villages in 2022-23 and from 2.40 to 11.16 moths per trap in 2023-24. The maximum trap catches reached 64.2 and 54.38 moths per trap during the 2022-23 and 2023-24 seasons, respectively. Research has shown that early pheromone trap catches are crucial for deciding when to implement pest management practices (Mkonyi et al., 2020; Mangrio et al., 2023). Temporal trends in pest dynamics revealed three distinct phases: a buildup phase in September-October, a peak in November, and a ",
+      "textSha256": "a77a579f80638a0aa8f963c85940a00c5f8c9841f44ed343141b1171b1906020",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:b2034f69da7286df16593d2d5a718452afe69df2d34b48098a43f7d90ea6f914",
+      "text": "The pheromone traps (Lure: 3,8,11-tetradecatrienyl acetate) were procured from Pheromone Chemicals, Hyderabad (Plot No. 23, TSIIC Techpark, Road No. 15, IDA Nacharam, Hyderabad – 500076, Telangana, India- e-shop: https://www.pheromonechemicals.in/). The trap details are Phero-Sensor TM-BP-Sleeve type with T handle (specifications include: Top canopy diameter-145 mm, Thickness-2.5 mm, Funnel diameter 90 mm, Funnel bottom hole diameter 45 mm, Funnel height-30 mm, T handle 60 mm, Collection bag 610 mm, Color of canopy-Green, Color of funnel-Yellow). Traps were installed at the 1-month-old tomato crop for early insect monitoring, targeting future generations before pest populations could be established. Each trap was supplied with a rubber septa dispenser type of synthetic 1 mg pheromone. The traps were maintained 1 ft above the crop canopy and positioned upright, with no obstacles within a 1.5-meter radius. ‘T’ pins were handled with clean hands to secure the lures. Insects were removed from the collection bags every alternate day, aiding in timely pest intensity identification and extending the bags’ lifespan. Lures were replaced at 21 days intervals to ensure optimal trap performanc",
+      "textSha256": "b2034f69da7286df16593d2d5a718452afe69df2d34b48098a43f7d90ea6f914",
+      "section": "Installation of sticky and pheromone trap",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:b224d0a39dd55c0ca9407c8497abfe5871c39399dc64d76888c576c972e014b4",
+      "text": "he need to adjust pest management practices to match changing population trends, enabling more proactive pest control.",
+      "textSha256": "b224d0a39dd55c0ca9407c8497abfe5871c39399dc64d76888c576c972e014b4",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:b25a953545b44025e4de77b8f436b785f847203b65b3f5f7c6e58ead780ec370",
+      "text": "In the following year, 2023-24, both insecticides again demonstrated substantial reductions in fruit damage. Initial fruit damage levels were lower than in the previous year, with Azadirachtin reducing damage from 36.78-46.78% before spraying to 22.45-26.10% after spraying, indicated by T-statistics values of 11.00 to 16.67. Emamectin benzoate reduced fruit damage from a pre-treatment range of 40.12-51.32% to 12.48-19.32% post-treatment, with T-statistics ranging from 18.99 to 31.59 (Table 3). The consistently higher T-statistics for Emamectin benzoate across both years highlight its superior efficacy over Azadirachtin in reducing P. absoluta infestation.",
+      "textSha256": "b25a953545b44025e4de77b8f436b785f847203b65b3f5f7c6e58ead780ec370",
+      "section": "The mean percent of fruit damage due to P. absoluta before and after application of different chemicals in IPM adopted villages during 2022-23 and 2023-24",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:b8616a997e18c4354793aef3c172919f37b498b4bb2b152cbfe21e0e9da10181",
+      "text": "The experimental procedures, encompassing the selection of study sites and participating farmers, the establishment of demonstration plots, and farmer participation in the implementation process, were carried out in accordance with the methodology described by Rajashekhar et al. (2022). Each IPM module and the corresponding farmers’ practice plots were established over an area of 0.4 hectares (equivalent to 1 acre). Annually, at least two villages, comprising six locations, were selected for the study. The IPM treatment protocol incorporated several critical measures: installing sleeve pheromone traps and yellow sticky pheromone traps from the early vegetative stage, commencing 32 days after transplanting, and continuing until harvest. Trap lures were replaced every 21 days to ensure efficacy.",
+      "textSha256": "b8616a997e18c4354793aef3c172919f37b498b4bb2b152cbfe21e0e9da10181",
+      "section": "Treatment details",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:b9d43b326057f7732fe7238f863b0d8b5a8577094dab3a6f1df3d838f7553709",
+      "text": "The comparative study on pest management efficacy between IPMand conventional Farmers’ Practice (FP) during the 2022-23 cropping season offered valuable insights into pest population dynamics and crop protection outcomes. Using pheromone and yellow sticky pheromone traps, the study tracked pest activity, showing a synchronized peak across all sites in November, with trap catches ranging between 40 and 65 adults (Figure 6). In all the IPM adopted villages trend of comparison of trap catches shows that even though the adult trap catches remain high (45.89 to 64.2 adults/pheromone trap and 32.19 to 64.2 adults/sticky pheromone trap) the percent fruit damage remain low in IPM adopted villages i.e., 7.14 to 18.18%, even lower than FP i.e., 22.22 to 35.56% during 2022-23. Similar trend of lower fruit damage was observed during different metrological week with their corresponding fruit picking period during 2023-24 (Figure 7).",
+      "textSha256": "b9d43b326057f7732fe7238f863b0d8b5a8577094dab3a6f1df3d838f7553709",
+      "section": "Comparison of adult catch in pheromone trap, yellow sticky pheromone trap with fruit damage in different picking time of IPM villages and Farmers practice in 2022-23 and 2023-24",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:ba1ec3b6664e7a10c67eb6e44966d0c6213b8e3a29816b75e1ca6f9d394bfd18",
+      "text": "To enhance awareness of IPM strategies for effective pinworm management, farmer meetings and diagnostic field visits were conducted throughout the crop growing season. The implemented IPM strategy encompassed four primary components: the deployment of sleeve pheromone traps (4 traps, each with 40 lures), yellow sticky pheromone traps (8 traps per 0.4 ha, totaling 40), application of Azadirachtin at a concentration of 1500 ppm (1 liter per 0.4ha), and Emamectin benzoate 5% SG applied at a rate of 100 g per 0.4 ha. Participating farmers received comprehensive guidance and practical demonstrations on critical IPM practices, including the proper installation of pheromone traps and the timely application of plant protection chemicals based on the pest’s Economic Threshold Level (ETL) (Table 1 and Figure 1). This multifaceted approach aims to foster sustainable pest management practices while minimizing reliance on chemical pesticides.",
+      "textSha256": "ba1ec3b6664e7a10c67eb6e44966d0c6213b8e3a29816b75e1ca6f9d394bfd18",
+      "section": "Treatment details",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:bbcae7905fd3f3e65851320aad1ed65da009231b0726f2178bdbcd241f6d91b5",
+      "text": "The study assessed the efficacy of Azadirachtin (1500 ppm) and Emamectin benzoate (5% WG) in reducing fruit damage caused by P. absoluta in tomato crops across IPM-adopted villages during 2022-23 and 2023-24. Both insecticides significantly decreased fruit damage post-application, with the impact measured using mean percent damage reduction and T-statistics, which were significant at both the 5% and 1% levels. In 2022-23, Azadirachtin application resulted in fruit damage reduction across locations, with mean values declining from 32.60–52.19% before spraying to 19.58–29.90% after spraying, yielding T-statistics values between 14.78 and 93.47. Similarly, Emamectin benzoate reduced damage from 42.81–56.41% to 20.57–24.47%, with T-statistics ranging from 36.48 to 84.37 (Table 2). These results suggest that while both treatments significantly lower damage, Emamectin benzoate exhibited a slightly higher efficacy.",
+      "textSha256": "bbcae7905fd3f3e65851320aad1ed65da009231b0726f2178bdbcd241f6d91b5",
+      "section": "The mean percent of fruit damage due to P. absoluta before and after application of different chemicals in IPM adopted villages during 2022-23 and 2023-24",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:bf33c0fba4de1313c0460ddf5289ff7171d432fe9be2cfca847067ea947c84f0",
+      "text": "Subsequently, the extension gap, technology gap, technology index, and benefit-cost ratio were calculated (Ramadevi et al., 2020) using the following formulas:",
+      "textSha256": "bf33c0fba4de1313c0460ddf5289ff7171d432fe9be2cfca847067ea947c84f0",
+      "section": "Economics of IPM module",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:c6b684de36570f7c76efe458d6aaf56a178565a1bc18bd021b2d612d4ecb5671",
+      "text": "The analysis of moth recovery on yellow sticky traps from September 15 to January 31 over two consecutive years (2022-23 and 2023-24) reveals distinct seasonal and inter-annual trends in moth population dynamics (Figures 3, 4). Across both years, moth captures per trap were highest from early November through late December, followed by a gradual decline towards the end of January, reflecting seasonal population shifts. The lowest trap catch of 1.28 moths/trap was recorded during Sep 1-15 of IPM 5 villages during 2022-23, while during 2023-24, the lowest trap catch of 2.01 moths/trap was recorded in IPM 5 villages during Sep-15 of 2023-24. These lowest trap catches are significant as they indicate the periods of least moth activity. The highest trap catches were recorded between Nov 1-15 in IPM village 1 (64.20 moths/trap) during 2022-23, while the highest trap catches were recorded between Nov 15-31 in IPM village 5 (51.34 moths/trap), during 2023-24. These highest trap catches are important as they highlight the periods of peak moth activity. The trend of moth catches in IPM villages is more or less similar in all IPM villages during the year of study.",
+      "textSha256": "c6b684de36570f7c76efe458d6aaf56a178565a1bc18bd021b2d612d4ecb5671",
+      "section": "Population dynamics of adult moths catches in yellow sticky pheromone traps during 2022-23 and 2023-24",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:cdab3773830c7a51d4bc554320b8b62dde034e0511c048550660c01b1bb2787c",
+      "text": "P. absoluta is a highly polyphagous insect pest with a broad host range that includes plant species belonging to several families, including Fabaceae, Amaranthaceae, Convolvulaceae, and Malvaceae (Tonnang et al., 2015). Although tomato is its principal host, the pest can also survive and complete its life cycle on various weed species. Adults are small, greyish moths measuring approximately 5–7 mm in body length, with a wingspan of 8–10 mm and characteristic dark spots on their forewings. Owing to its high reproductive capacity, P. absoluta can complete 10–12 generations annually under favorable conditions (Garzia et al., 2012). The larval stage causes damage by feeding within the leaf mesophyll and forming characteristic inter-laminar mines, resulting in necrotic lesions, leaf tissue destruction, and reduced photosynthetic efficiency, ultimately compromising tomato yield and fruit quality. Severe infestations create a “burnt” leaf appearance, with mines filled with excrement near openings (Son et al., 2017). Typical damage signs include puncture marks, irregular lesions, exit holes, and fruit rot from secondary infections. Chemical overuse to control P. absoluta has raised pestici",
+      "textSha256": "cdab3773830c7a51d4bc554320b8b62dde034e0511c048550660c01b1bb2787c",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:da013180c0315e783d7dae533f0f016f72d94e88a6a24e858a567c7f713f4ae1",
+      "text": "Recognizing these limitations and the farmers’ preference for IPM over chemical-only approaches, we have customized an IPM module for Telkapally mandal in Nagarkurnool district, Telangana, India which represents semi-arid conditions. We hypothesize that implementing and evaluating this tailored IPM module will help farmers manage P. absoluta effectively. This module may also be applicable in other areas with similar climates, broadening its impact on sustainable pest management across the country.",
+      "textSha256": "da013180c0315e783d7dae533f0f016f72d94e88a6a24e858a567c7f713f4ae1",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:dbc746b07c5205a1b54734435e4185578461658cc8a93209af032393d684930a",
+      "text": "The incidence of T. absoluta, measured by percent fruit damage, was compared between IPM fields and fields managed using standard farmer practices. Results show that the IPM fields consistently had lower fruit damage. In 2022-23, fruit damage in IPM fields ranged from 13.86% to 22.73%, significantly lower than in fields managed by farmer practices, which ranged from 23.74% to 38.88%. A similar trend was observed in 2023-24, with IPM fields showing 14.54% to 17.28% fruit damage, compared to 23.75% to 31.15% in fields with traditional practices. Buragohain et al. (2021) reported that an IPM approach combining microbial pesticides, neem products, and chemical pesticides achieved minimal fruit damage in South India. Integrating pheromone traps, sticky traps, botanicals, and selective insecticides in IPM fields effectively reduced fruit damage. This outcome highlights IPM as a sustainable and effective strategy for mitigating crop losses due to pests. The consistent success of IPM in reducing fruit damage over multiple locations and successive seasons underscores its value in pest management, promoting enhanced crop protection and reducing dependence on chemical inputs. These findings s",
+      "textSha256": "dbc746b07c5205a1b54734435e4185578461658cc8a93209af032393d684930a",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:e5d7c9687e97ff2bfff01f4bde929af8c12260212c8eec26657da73ce24ca1a1",
+      "text": "Krishi Vigyan Kendra (KVK), Palem, Nagarkurnool, affiliated with Professor Jayashankar Telangana Agricultural University (PJTAU), Telangana, India, conducted 12 Front Line Demonstrations (FLDs) on the “Management of Pinworm in Tomato” under real irrigated farming conditions during the late Kharif season for two consecutive years (2022-23 and 2023-24) in different adopted villages (n=12) (Table 1, Figure 1). All FLDs were carried out in 0.4 ha area in the semi-arid regions of the southern Telangana zone, Telangana state, India. Progressive tomato farmers, recognized for their rapid adoption of IPM practices, were purposefully selected for this study. As key contact farmers, they are instrumental in disseminating IPM technologies to other farmers within the district. Their role promotes the broader adoption of sustainable pest management strategies, significantly reducing chemical pesticide use and its environmental impact, improving pest management, and enhancing crop productivity. This approach also facilitates the establishment of local knowledge-sharing networks, supporting the district-wide implementation of IPM practices.",
+      "textSha256": "e5d7c9687e97ff2bfff01f4bde929af8c12260212c8eec26657da73ce24ca1a1",
+      "section": "Study location and farmer’s selection",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2014419:f487605c55936b4ab2c0094bf1e9e31df9ec947d1d3fe27a326e45073f856fd8",
+      "text": "de resistance, prompting farmers to increase doses, thereby risking human health and environmental harm. Sustainable pest management strategies are essential to mitigate these effects while ensuring effective control.",
+      "textSha256": "f487605c55936b4ab2c0094bf1e9e31df9ec947d1d3fe27a326e45073f856fd8",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848598",
+        "doi": "10.3389/fpls.2026.2014419",
+        "url": "https://doi.org/10.3389/fpls.2026.2014419",
+        "title": "Field validation of integrated pest management for Phthorimaea absoluta (Meyrick) to reduce insecticide use in semi-arid tomato ecosystems of India",
+        "authors": [
+          "Mandla Rajashekhar",
+          "Ongole Shaila",
+          "Banda Rajashekar",
+          "Thalla Prabhakar Reddy",
+          "Keerthi Manikyanahalli Chandrashekara",
+          "Kommagoni Ramakrishna",
+          "Kalisetti Vanisree",
+          "Somireddy Srinivasa Reddy",
+          "Padala Vinod Kumar",
+          "Adhi Shankar",
+          "Vodnala Ratnakar",
+          "Panuganti Rajanikanth",
+          "M. V. Nagesh Kumar",
+          "Chanda Venkata Sameer Kumar"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848598/fullTextXML",
+        "retrievalSha256": "8a2e1598dda93e3d29438d9bcbb22b381b665c3fb1a1dfa8751a2b84b920c627"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

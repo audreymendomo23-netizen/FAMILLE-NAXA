@@ -1,0 +1,1939 @@
+{
+  "source": {
+    "pmcid": "PMC13851104",
+    "doi": "10.1371/journal.pone.0351599",
+    "url": "https://doi.org/10.1371/journal.pone.0351599",
+    "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+    "authors": [
+      "Nicolas Biot",
+      "Rio Dallemagne",
+      "Emeline Dierge",
+      "Nicolas Dendoncker",
+      "Guillaume Lobet"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+    "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0351599:034b58bd9ffc510cc4b8873a68be9843ae69a7b4e0adbe3323a6f7061ecb0c48",
+      "text": "While the perceived stress between organic and conventional production systems can explain the differences between production systems, it does not explain the variations observed between market gardening farms and supermarkets, implying additional factors influencing the vitamin C content. Possible explanations for differences between food chain types include the plant genetic, differences in maturity at harvest and storage duration, and other characteristics associated with industrial farming systems.",
+      "textSha256": "034b58bd9ffc510cc4b8873a68be9843ae69a7b4e0adbe3323a6f7061ecb0c48",
+      "section": "Supply chain differences in vitamin C could reflect genetic, maturity, and storage factors beyond production system effects",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:040df56867006749d6c517c57c53dbc330ca9a9651e24d1b67eedfeb39865ede",
+      "text": "In European countries, consumers can choose between short (i.e., maximum one intermediary between producers and consumers; [24]) and long food supply chains (i.e., more than one intermediary), as well as between organic and conventional production systems. In the French-speaking part of Belgium (Brussels and Wallonia regions), most fresh vegetables are purchased through long food supply chains, with 77% of market share attributed to supermarkets, hypermarkets, and hard discount retailers in 2024. Although still limited, the share of vegetables distributed through short food supply chains, such as on-farm shops, markets, and specialized stores, is increasing and is reaching 5.6% of the market. Similarly, the share of organic fruit and vegetables is also showing a slight upward trend, with vegetables accounting for 1.7% of market share. Despite persistent barriers to the consumption of products from short supply chains and organic production, particularly in terms of price, accessibility, and product diversity, consumer interest remains strong. Indeed, 87% of Walloon consumers report an intention to increase their consumption of products from short food supply chains and 68% express ",
+      "textSha256": "040df56867006749d6c517c57c53dbc330ca9a9651e24d1b67eedfeb39865ede",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:064f14824206193cbf8eca842d5ebba1d08147facb4b93f392d655d64456062f",
+      "text": "The present study arose from questions by the market gardeners of the cooperative “Maraîchers en Condroz” and the regional natural park about whether their vegetables have higher vitamin C content than those sold in supermarkets. Reflecting the normative-empowerment approach, the research process was collegial: market gardeners and the park consulted scientists for expertise on vitamin C, while retaining final decision-making authority. A preliminary meeting clarified that, as scientists, results would be presented, regardless of outcome.",
+      "textSha256": "064f14824206193cbf8eca842d5ebba1d08147facb4b93f392d655d64456062f",
+      "section": "Context of the research: Participatory action research process in Coeur de Condroz",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:06efbc7fdb8de674721f87021f74860c4417651fe7530c53e737ec46cb279013",
+      "text": "Results are presented separately for each vegetable type (salad and tomato). Throughout this article, “market gardening farms” refers to the market gardeners’ farms of the cooperative from which vegetables were sampled. For each vegetable type, both total vitamin C concentration (AA + DHA) and AA concentration are reported. Descriptive statistics for salad and tomato are provided in S1 Fig and S2 Fig, respectively. The final section of the results provides an estimation of the cost required to meet the average recommended daily intake of vitamin C for each supply chain and production type.",
+      "textSha256": "06efbc7fdb8de674721f87021f74860c4417651fe7530c53e737ec46cb279013",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:0a2e17b63dc58e59005d327fc03b48434ecd8d33c0486c08d1a43f93688f52fa",
+      "text": "Concerning the main effects, as for the total vitamin C concentration, the only significant difference found is between supply chain types, with market gardening farms exhibiting 1.18-fold higher AA concentrations than supermarkets (p-value<0.1; Fig 5 and S11 Table).",
+      "textSha256": "0a2e17b63dc58e59005d327fc03b48434ecd8d33c0486c08d1a43f93688f52fa",
+      "section": "Total vitamin C concentrations in tomatoes are higher for market gardening farms from the cooperative, with a contrasting effect of production type between the two supply chain types",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:0c8ec24865d9665575d18fbe911b14aef46c11d234672ebee9911c2fa9363423",
+      "text": "Vitamin C acts as a major antioxidant in the human body and serves as an enzymatic co-factor in hydroxylation, amidation, and redox reactions [8]. It is essential for collagen synthesis, immune function, the absorption of non-heme iron from plant-based foods, and cellular protection against oxidative stress, the latter being implicated in the development of cardiovascular diseases, cancers, and inflammatory disorders [8–10]. More than 90% of dietary vitamin C intake originates from fruits and vegetables [11,12]. While adult requirements were initially estimated at around 10–30 mg day-1, corresponding to the minimal intake needed to prevent scurvy, higher intakes of vitamin C are now recommended in light of its antioxidant role and broader physiological functions, with current reference values set at 95 mg day-1 for women and 110 mg day-1 for men [13].",
+      "textSha256": "0c8ec24865d9665575d18fbe911b14aef46c11d234672ebee9911c2fa9363423",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:0eb402cb78a1466c0bdc4c5c7ef44c92d4a18d896e5ce498b9d4b40d5992af48",
+      "text": "This could help policymakers considering supply chain characteristics and production systems in their strategies for improving dietary quality and accessibility. However, it is important to note that our results focus solely on vitamin C content in vegetables, addressing only one aspect of nutritional quality. Given the scale of transformation needed to mitigate environmental impacts and improve human health outcomes, approaches based solely on individual behavior or nutritional density are unlikely to be sufficient on their own [66]. They should therefore be complemented by broader dietary changes and active government involvement, as suggested by other scholars [4–7,34,67].",
+      "textSha256": "0eb402cb78a1466c0bdc4c5c7ef44c92d4a18d896e5ce498b9d4b40d5992af48",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:145eb89c65b7cb5199fe62ea3e816e4f5d4edbca4c32dabf89b5f0929b1ec5a7",
+      "text": "The significant interaction between production type and supply chain type reflects contrasting patterns between supply chains. In market gardening farms, tomatoes from organic production exhibit higher vitamin C concentrations (29.6 mg/100 g) than those from conventional production (21.7 mg/100 g), whereas the opposite trend is observed in supermarkets, where organic tomatoes show lower concentrations (19.4 mg/100 g) than conventional ones (23.1 mg/100 g; Fig 4).",
+      "textSha256": "145eb89c65b7cb5199fe62ea3e816e4f5d4edbca4c32dabf89b5f0929b1ec5a7",
+      "section": "Total vitamin C concentrations in tomatoes are higher for market gardening farms from the cooperative, with a contrasting effect of production type between the two supply chain types",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:164642a1bdc3b0d6d30ebb70da12a0cb3f0db33f13685ad08c01f0311e8b31c8",
+      "text": "Hence, along with evidence that short food supply chains can benefit consumer health and dietary habits [41], our findings highlight the need to integrate nutritional value into true cost accounting frameworks and to compare the true cost of food across different supply chain types.",
+      "textSha256": "164642a1bdc3b0d6d30ebb70da12a0cb3f0db33f13685ad08c01f0311e8b31c8",
+      "section": "Short food supply chains can offer better vitamin C value for money, highlighting the need to integrate nutritional value into true cost accounting.",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:1a4b964bc06b75e00a13b629e7a60adbbb0e2571142d002781d26de34d82eb46",
+      "text": "A similar pattern is observed for tomatoes, although the differences are less pronounced. Tomatoes from market gardening farms averaged €3.98 per kilogram, compared with €3.49 per kilogram in supermarkets. When expressed in terms of the cost required to reach the recommended daily intake of vitamin C, this corresponds to €1.85 for tomatoes from market gardening farmsand €1.92 for supermarket tomatoes (a negligible difference compared to that observed for salads).",
+      "textSha256": "1a4b964bc06b75e00a13b629e7a60adbbb0e2571142d002781d26de34d82eb46",
+      "section": "Daily intake of vitamin C appears cheaper to achieve with salads and tomatoes from market gardening farms (short chain) than from supermarkets (long chain)",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:1bf9c2a6d1e9365fabcf3cd54c0508513cc48bc1511e3a9bcb0d853248d467a0",
+      "text": "Hence, this could explain why differences are not significant in the case of tomatoes. Indeed, the differences in salads seemed to result mainly from a difference in DHA. Since tomatoes are less sensible to vitamin C degradation and have a higher proportion of AA as compared to DHA, their total vitamin C concentration may be less influenced by the production system than salads. Another possible explanation is that the production of vitamin C in different plant organs (leaf or fruit) comes from different pathways [8], resulting in different responses.",
+      "textSha256": "1bf9c2a6d1e9365fabcf3cd54c0508513cc48bc1511e3a9bcb0d853248d467a0",
+      "section": "Contrasting oxidative status between salads and tomatoes suggests the role of post-harvest oxidative dynamics in shaping vitamin C differences",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:1c7e6cf1cebed10e9461377471b066299cec7181a90fa2d8931ed172b864f25f",
+      "text": "In this study, the average price of salads was €2.68 per unit from market market gardening farms compared with €1.91 in supermarkets (Table 2). Note that this high value for salads is due to the mesclun sold by one market gardening farm which costed €13.75 per kilogram at the time of sampling. The average cost of a salad from a market gardening farm was €1.56 per salad otherwise. If we consider that salads weight on average 500 g and that there is no difference in sizes between salads from supermarkets and salads from market gardening farms, the cost of 110 mg of vitamin C (the recommended daily dietary allowance for men and women in Belgium; [45]) is of €6.33 for market gardening farms and €12.01 for supermarkets, highlighting the higher cost of vitamin C in supermarkets. While these values are theoretical, they provide a useful benchmark for comparing the economic efficiency of vitamin C acquisition across production systems and supply chain types. Moreover, expressing these costs in euros for a tangible quantity (110 mg) makes them more intuitive and easier to interpret than values per milligram, which can appear negligible.",
+      "textSha256": "1c7e6cf1cebed10e9461377471b066299cec7181a90fa2d8931ed172b864f25f",
+      "section": "Daily intake of vitamin C appears cheaper to achieve with salads and tomatoes from market gardening farms (short chain) than from supermarkets (long chain)",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:21b1667103120bda39042b3760d06b9c1b13e887922cefcb4592d51b640f297b",
+      "text": "The pairwise comparisons between all combinations of production type and supply chain type revealed only two statistically significant differences: organic market gardening farms have 5.24 (p-value < 0.001) times higher estimated vitamin C concentration than conventional supermarkets, and conventional market gardening farms have 2.65 (p-value < 0.1) times higher estimated vitamin C concentration than conventional supermarkets (Fig 2 and S5 Table). The other pairwise comparisons did not reach significance.",
+      "textSha256": "21b1667103120bda39042b3760d06b9c1b13e887922cefcb4592d51b640f297b",
+      "section": "Total vitamin C concentrations in salads are higher for market gardening farms from the cooperative and under organic production",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:21fbca2d04bce96f31ff0d2136294981390cf0d02a6f06c757a03e9801a0830c",
+      "text": "Harvest dates for supermarket salads were unavailable, but salads may have been harvested earlier than those from market gardening farms due to the longer supply chain associated with supermarkets. This extended chain introduces additional steps, such as auctions, wholesalers, and purchasing centers, which prolong the time between harvest and consumer availability [51]. On the contrary, all salads from market gardening farms were harvested the morning of the sampling day, to reflect their common practice. Although this could explain higher value of total vitamin C in salads from market gardening farms, it does not explain why this difference is mainly due to a difference in DHA, as the proportion of DHA is normally higher with the storage duration [11]. For tomatoes, the higher degree of ripening at harvest is known to increase the AA content in fruits, and could thus explain a higher level of AA (and thus, total vitamin C) for tomatoes from the market gardening farms than for supermarket ones, because we assume that tomatoes from the market gardening farms might have been harvested at a higher maturity level [52]. Indeed, longer supply chains, which handle larger volumes, are know",
+      "textSha256": "21fbca2d04bce96f31ff0d2136294981390cf0d02a6f06c757a03e9801a0830c",
+      "section": "A fresher harvest in market gardening farms may contribute to higher vitamin C in salads, while better ripeness at harvest could explain higher ascorbic acid in tomatoes.",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:2cf1dde2f74d7bc57f15b182b268d104bfe0d54e7da8bb4264d538fb2a75d97f",
+      "text": "est sample size, our results provide a reasonable picture of what may be observed at the territorial scale.",
+      "textSha256": "2cf1dde2f74d7bc57f15b182b268d104bfe0d54e7da8bb4264d538fb2a75d97f",
+      "section": "Sampling procedure",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:2ffd868957be6af7c66992b5e44d08a895a900666b301a51f59ef4a97477a2b0",
+      "text": "In general, the range of value for vitamin C concentration is similar to those observed previously for salad [46–48] and for tomato [49]. The initial hypotheses were generally confirmed with our results for salad and partly for tomato: market gardening farms from the producer cooperative produce tomatoes and salads with more total vitamin C concentration than supermarkets, and organic production type produces salads with higher total vitamin C than conventional production type, whereas no significant difference was observed for tomatoes between the two production types.",
+      "textSha256": "2ffd868957be6af7c66992b5e44d08a895a900666b301a51f59ef4a97477a2b0",
+      "section": "The shorter supply chain of market gardening farms and, for salads, organic production are associated with higher vitamin C concentrations",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:31d64625456bdb3d2be3d3b324f74f7aeea1a0e6ba1e4a3f162ad03c7df67c35",
+      "text": "The sampling strategy was defined collaboratively with members of the cooperative and experts from the Transdisciplinary Centre for the Study of Food Transformations and Transition (CETRAL, UCLouvain) and from the Mineral and Organic Chemical Analysis technology platform (MOCA, UCLouvain). Due to financial constraints, the analysis focused on two vegetables and one nutritional indicator. Vitamin C was selected given its recognized importance for human health and its relevance in the chosen vegetables. Tomato was selected because it constitutes a major source of vitamin C in the human diet, is well documented in the literature, and represents a high-value crop for market gardeners. Salad was chosen as a complementary leafy vegetable (in contrast to fruit vegetables such as tomato), also widely produced and documented. Both vegetables were available and harvested at the time of the study (September), ensuring seasonal consistency. As the objectives of the study were to compare supply chain and production system types, the final criterion was that both selected vegetables had to originate from Belgium (or from the Netherlands when Belgian products were unavailable), including those so",
+      "textSha256": "31d64625456bdb3d2be3d3b324f74f7aeea1a0e6ba1e4a3f162ad03c7df67c35",
+      "section": "Sampling procedure",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:3294adf43d90ece56f995684d25f9a9a88e065746b241ae49ce69b880818acd2",
+      "text": "nt classification. This approach also limits the risk of over-interpretation, as market gardening farms and supermarkets belong only to specific examples of short and long food supply chains, respectively.",
+      "textSha256": "3294adf43d90ece56f995684d25f9a9a88e065746b241ae49ce69b880818acd2",
+      "section": "Sampling procedure",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:367085032b765d3b7e5d6a6189bc8541ea2bf36f36fb1d8edb799c9313de8449",
+      "text": "This research is part of a broader participatory action research framework [25,26] conducted in the Coeur de Condroz region (seven municipalities, in Belgium; [27]), which aims to assess the sustainability of market gardening short food supply chains and to explore pathways for its development at the territorial scale. Within this framework, the present study addresses a research question raised by a local cooperative of market gardeners called “Maraîchers en Condroz” (https://maraichersencondroz.be/) concerning the potential nutritional implications of their products for consumers.",
+      "textSha256": "367085032b765d3b7e5d6a6189bc8541ea2bf36f36fb1d8edb799c9313de8449",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:37f91db272c35c4534918b092fa6693338ec81bb9a8890db8b01ed1a58b78877",
+      "text": "Interestingly, our results show a higher influence of the type of food chain than of production system. This is particularly observed in tomatoes, where no significant difference exists between organic and conventional production systems, but where organic production from market gardening farms significantly differs from that of supermarkets. This may align with the debate on the conventionalization of organic farming practices in the literature [36,54,55]. First, the use of modern varieties for organic supermarket vegetables may contribute to the genetic dilution effect [33,34,56]. Second, the reliance on specialized and organic-approved external inputs in supermarkets, such as readily soluble nitrogen fertilizers, may induce a nitrogen dilution effect, whereas small- and medium-scale market gardeners rely on manure and compost, which release nitrogen more gradually [10,35]. These characteristics may result in lower or comparable vitamin C concentrations in organic products relative to conventional ones in supermarket supply chains [36,57]. Although supermarket organic production systems comply with certification standards, they do not necessarily align with broader organic princi",
+      "textSha256": "37f91db272c35c4534918b092fa6693338ec81bb9a8890db8b01ed1a58b78877",
+      "section": "Supply chain type seems to outweigh production system in driving vitamin C content: Possible effect of conventionalization of organic farming.",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:396fee2a8d85a1f54c2d844b612c59662fe0c5da558bc2a5875e09be962b1f2b",
+      "text": "Vitamin C concentrations in fruits and vegetables depend on a complex interaction of genetic, environmental, agronomic, and post-harvest factors that are impacted by both production systems and supply chain characteristics [10–12,20–23].",
+      "textSha256": "396fee2a8d85a1f54c2d844b612c59662fe0c5da558bc2a5875e09be962b1f2b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:4057c0a4019b0b6795e8329fcc34e96c2190cfdc98d1f19e79ab40184c19290e",
+      "text": "g farms (and in some cases under organic production) offer a lower cost per recommended daily intake of vitamin C, contributing to the emerging framework of true cost accounting in food systems. Together, these findings call for integrating both supply chain type and adherence to core organic principles into future research, breeding programs, and food policy aimed at improving the nutritional quality and affordability of fresh vegetables.",
+      "textSha256": "4057c0a4019b0b6795e8329fcc34e96c2190cfdc98d1f19e79ab40184c19290e",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:46459575439535dec2732369790ce4bc32de86c8674de6ad2a0b5c8b74f0e91a",
+      "text": "However, despite these trends, the only statistically significant difference observed concerns organic market gardening farms and organic supermarkets, with tomatoes from organic market gardeningfarms containing 1.53-fold higher vitamin C concentrations than those from organic supermarkets (p-value<0.05; S9 Table).",
+      "textSha256": "46459575439535dec2732369790ce4bc32de86c8674de6ad2a0b5c8b74f0e91a",
+      "section": "Total vitamin C concentrations in tomatoes are higher for market gardening farms from the cooperative, with a contrasting effect of production type between the two supply chain types",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:47f1363e030c6013465c23ff0b72975aced7045fd76f35c76b614396a1ff0468",
+      "text": "the same intention for organic food [15].",
+      "textSha256": "47f1363e030c6013465c23ff0b72975aced7045fd76f35c76b614396a1ff0468",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:4c358569b73bef50b3d1730a374cfe248c791f9c423f9f0b3602af5557ce2546",
+      "text": "Future research should validate these results in other settings and regions and also across diverse production systems and supply chains. For example, additional production systems, such as agroecological or conservation agriculture, as well as other types of supply chains (e.g., intermediate chains) could be further investigated, as our study compared only two types of production systems and supply chains.",
+      "textSha256": "4c358569b73bef50b3d1730a374cfe248c791f9c423f9f0b3602af5557ce2546",
+      "section": "Limitations and implications for research and society",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:5422e097b6bec365ad20de5f95a03fac7971715a84915608ed44583bc3d9b915",
+      "text": "Regarding our hypothesis on organic versus conventional systems, meta-analyses suggest a trend toward higher vitamin C levels in organic vegetables, though results vary due to environmental and methodological factors [10,21]. This may reflect genetic and nitrogen dilution effects: conventional systems often rely on high-yielding varieties and readily assimilable nitrogen, which can dilute nutrient concentrations, including vitamin C [33,34]. Organic systems, in contrast, may enhance vitamin C synthesis as a stress-response mechanism, as plants develop robustness under less controlled conditions [8,35].",
+      "textSha256": "5422e097b6bec365ad20de5f95a03fac7971715a84915608ed44583bc3d9b915",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:568713d85a0a309cf5bcd633bc5cd36fcab0a8d720c5f76b3c1632c9087e0e87",
+      "text": "By empirically testing these hypotheses, this study contributes both to locally grounded knowledge production and, more broadly, to the scientific literature on sustainable and resilient food systems, by providing context-specific evidence into how supply chain length and production systems may influence the vitamin C content of vegetables. While this study focuses on a single vitamin in two vegetable types, its findings open avenues for further research into the nutritional dimension of sustainable food systems.",
+      "textSha256": "568713d85a0a309cf5bcd633bc5cd36fcab0a8d720c5f76b3c1632c9087e0e87",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:59642e05f531a4f8ce1aecaf9c49ea049771dd63440f97248a484d82a4962749",
+      "text": "Our study demonstrates a case where vitamin C in salads and tomatoes is higher in a short food supply chain (market gardeners’ cooperative) than in supermarkets, while organic production’s influence varies with crop and supply chain. For salads, organic production confers higher total vitamin C, driven by elevated DHA levels suggesting an impact of the oxidative status. These differences may reflect a combination of varietal diversity, harvest maturity, and post-harvest storage conditions rather than production system alone. For tomatoes, we measured higher vitamin C content in organic vegetables from market gardening farms of the producer cooperative (short chain) than in organic vegetables from supermarkets (long chain). This pattern is consistent with the conventionalization hypothesis for organic farming in longer supply chains. However, our observational design cannot verify this interpretation, as cultivar, harvest maturity, storage conditions, and farm management practices were not controlled. More research directly comparing practices along supply chains is needed to test it. Beyond nutritional quality, we suggest that in our study context, products from the market gardenin",
+      "textSha256": "59642e05f531a4f8ce1aecaf9c49ea049771dd63440f97248a484d82a4962749",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:5dfdb576ce3392c701608bcfa41905736e17ec51c4ec9d7f6c67a018cd317591",
+      "text": "Our results show that vegetables from market gardening farms have higher vitamin C concentrations, lowering the cost for consumers to meet daily vitamin C requirements. While the magnitude varies by vegetable, being more pronounced for salads than for tomatoes, this suggests that although supermarkets may offer lower prices, these can translate into higher effective costs when vitamin C content is considered. Regarding production systems, this pattern does not hold. However, the price gap between organic and conventional products narrows when vitamin C concentration is taken into account. While our results are limited to a case study focusing on salads, tomatoes, and vitamin C content, they contribute to the ongoing quantification of the hidden costs of food [58–60]. Previous work suggests that food would roughly be three times more expensive if environmental and health externalities were considered, but the literature on true cost accounting has mainly focused on dietary shift or environment impacts alone [58].",
+      "textSha256": "5dfdb576ce3392c701608bcfa41905736e17ec51c4ec9d7f6c67a018cd317591",
+      "section": "Short food supply chains can offer better vitamin C value for money, highlighting the need to integrate nutritional value into true cost accounting.",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:5e793d8aa7f1b732400968a5ba733a2420d23b057f1366af15597c783c3453e9",
+      "text": "Furthermore, our conclusions are context-specific and cannot be generalized to all short or long supply chains in every setting. Our evidence is based on five market gardening farms from a single cooperative and six surrounding supermarkets. These farms represent a third to a quarter of all market gardening farms in the Coeur de Condroz region (where there are between 14 and 20 such farms, depending on the year), and our five-year involvement in the research project and previous characterization of the farms suggests they reflect the diversity of local practices [27]. However, while our findings can reasonably be applied for the Coeur de Condroz territory, they cannot be extrapolated to the entire Walloon region or Belgium without further confirmation.",
+      "textSha256": "5e793d8aa7f1b732400968a5ba733a2420d23b057f1366af15597c783c3453e9",
+      "section": "Limitations and implications for research and society",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:60bb01b442a84e29f178d4a02aceab8340cda59547a02343ae3a5d05261a69aa",
+      "text": "Samples were collected from five market gardening farms within the cooperative: two medium-scale conventional farms and three small-scale organic farms. This corresponds to all market gardeners in the cooperative at the time of sampling. Currently, the cooperative includes all market gardeners considered in the sampling, with the exception of one conventional farmer who is no longer formally a member but continues to collaborate with the cooperative. Consequently, the dataset comprises all current member farms, along with this additional farm. According to the previous territorial survey [27], 18 vegetable farms were identified in Cœur de Condroz, 12 of which (67%) were certified organic, with farm sizes ranging from less than 2.5 ha to 8.3 ha. The five member farms of the cooperative included in the present study reflect this documented diversity: three of the five farms (60%) are certified organic, and their sizes fall within the territorial range [27]. Although the farms were not randomly sampled (as they all belong to the cooperative), this sample captures the range of production systems and farm scales identified in Coeur de Condroz. We therefore consider that, despite the mod",
+      "textSha256": "60bb01b442a84e29f178d4a02aceab8340cda59547a02343ae3a5d05261a69aa",
+      "section": "Sampling procedure",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:62e5ab1182ba52457615d58ac08c81e289e8af31dcc20fc8711242e0977495dc",
+      "text": "However, comparing the effects of food supply chain types (short versus long) and production systems (organic versus conventional) on vitamin C content in vegetables from a consumer perspective remains challenging, as results are highly context-dependent and influenced by factors such as vegetable type and variety, local environmental conditions, and the logistics of supply chains. For example, types of commercialization and supply chain length may affect vitamin C concentrations through differences in the production methods, harvest maturity, storage duration, and post-harvest handling [12,23]. Concerning differences in production systems, empirical evidence comparing organic and conventional produce remain mixed due to limited number of studies and strong influence of environmental and methodological factors [10,21].",
+      "textSha256": "62e5ab1182ba52457615d58ac08c81e289e8af31dcc20fc8711242e0977495dc",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:642a748a9dc692938cf9b3a012a3818e8bc990d7e6c49fea0144e18b96e9fc8d",
+      "text": "n to harvest tomatoes at earlier ripening stages to minimize mechanical damage [53]. While differences in freshness and ripeness are a plausible mechanism for the higher total vitamin C in vegetables from market gardening farms of the producer cooperative, this could not be directly tested, as no harvest, storage, or transport information was available for supermarket products.",
+      "textSha256": "642a748a9dc692938cf9b3a012a3818e8bc990d7e6c49fea0144e18b96e9fc8d",
+      "section": "A fresher harvest in market gardening farms may contribute to higher vitamin C in salads, while better ripeness at harvest could explain higher ascorbic acid in tomatoes.",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:648c00198164d7012145d27a318a5a11132db12a2fc908916474e4adebdf4d7e",
+      "text": "AA concentrations follow the same pattern when looking at the combined effect of supply chain type and production type (Fig 6): organic market gardening farms show the highest vitamin C concentrations in tomatoes (26.2 mg/100 g), compared to conventional market gardening farms (21.3 mg/100 g), organic supermarkets (18.4 mg/100 g), and conventional supermarkets (21.7 mg/100 g). Nevertherless, the only significant difference remains between organic market gardeningfarms and organic supermarkets (1.42-fold; p-value<0.1; S12 Table).",
+      "textSha256": "648c00198164d7012145d27a318a5a11132db12a2fc908916474e4adebdf4d7e",
+      "section": "Total vitamin C concentrations in tomatoes are higher for market gardening farms from the cooperative, with a contrasting effect of production type between the two supply chain types",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:65318c77a89b21fde5faac32185e01f9959e362f321a9fc954e68e5d1856ecaa",
+      "text": "Given the central role of fruits and vegetables in sustainable diets, the public health importance of vitamin C, and the conflicting evidence regarding the effects of production and supply chain types, this study aims to compare vitamin C concentrations in two different vegetables (tomato and salad) obtained from a market gardening farms of a producer cooperative (i.e., short food supply chain) and supermarkets (i.e., long, supermarket-based food supply chain). The analysis further accounts for production type (i.e., organic versus conventional) and aims to compare vitamin C content across the four scenarios from a consumer perspective.",
+      "textSha256": "65318c77a89b21fde5faac32185e01f9959e362f321a9fc954e68e5d1856ecaa",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:6594bc96d8e1f8c987107d36d115e6a67aa421e14e62b503f637cb6b9327ce8f",
+      "text": "The daily intake of vitamin C varies across the globe, with low-income countries facing more vitamin C deficiencies than high-income countries [14]. In Belgium, the average consumption of vitamin C is of 72 mg day-1, with 61 percent of the population having a vitamin C under the recommended intake for its antioxidant role and broader physiological functions [15]. This can largely be explained by low vegetable consumption, as the average intake of the adult Belgian population is 172 g day-1, which is below the recommended 300 g day-1. In fact, only 7% of adults meet the recommended intake level in Belgium [16]. This evidence underscores the public health relevance of accurately characterizing vitamin C concentrations in commonly consumed vegetables.",
+      "textSha256": "6594bc96d8e1f8c987107d36d115e6a67aa421e14e62b503f637cb6b9327ce8f",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:670c85d51ca56e856773422621d8864b4204453147e4974acce02601d26dd022",
+      "text": "Vitamin C concentrations in plant samples were determined by high-performance liquid chromatography (HPLC). Vegetable samples were stored at −20 °C (for salad) and 4°C (for tomato) until analysis. All samples were analyzed within the same week as their collection. All preparation steps were conducted on ice, protected from light, and under an inert argon atmosphere to minimize oxidative degradation of vitamin C.",
+      "textSha256": "670c85d51ca56e856773422621d8864b4204453147e4974acce02601d26dd022",
+      "section": "Extraction process",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:6a5b04c79850114f3a17d636b0aec6becfe9d4f7ba4e2a65414d0904d073b90f",
+      "text": "For total vitamin C quantification, DHA was reduced to AA using dithiothreitol (DTT). Samples were incubated on ice for 30 min following the addition of Tris buffer (pH 7.3) and a 25 mM DTT solution, after which extraction was carried out as described above. In some cases, tris(2-carboxyethyl)phosphine hydrochloride (TCEP) was used as an alternative reducing agent, allowing DHA reduction under acidic conditions.",
+      "textSha256": "6a5b04c79850114f3a17d636b0aec6becfe9d4f7ba4e2a65414d0904d073b90f",
+      "section": "Extraction process",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:72938e82df06526475fee266a4bdef2fc05299288755e27b8742bdde6064c363",
+      "text": "For each ID location and type of vegetable (Table 1), the six units of vegetables were randomly pooled into three composite samples (each consisting of two units), which were used for vitamin C analysis in the laboratory. Although pooling reduces the ability to estimate biological variability, it captures a broader range of intra-location variability while keeping the number of vitamin C analyses within budgetary constraints. The composite samples from a same location and sampling week were considered as analytical subsamples of a single lot rather than fully independent replicates, and were modeled accordingly (see Statistical analysis). This resulted in 78 tomato and 66 salad composite samples.",
+      "textSha256": "72938e82df06526475fee266a4bdef2fc05299288755e27b8742bdde6064c363",
+      "section": "Extraction process",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:74e2af98f34eab8e7985256a0aa4e3a82c6f9226d478c28383e3ac062e2311b4",
+      "text": "Regarding production type, organic salads averaged €2.91 per unit, whereas conventional salads cost €1.19 per unit. This translates into a cost of €7.90 to meet the recommended daily intake of vitamin C for organic salads, compared with €6.41 for conventional salads, indicating a higher cost of vitamin C for organic produce. The same trend is observed for tomatoes. Organic tomatoes averaged €4.73 per kilogram, compared with €1.96 per kilogram for conventional tomatoes. The estimated cost of meeting the recommended daily intake of vitamin C was €2.17 for organic and €0.96 for conventional tomatoes.",
+      "textSha256": "74e2af98f34eab8e7985256a0aa4e3a82c6f9226d478c28383e3ac062e2311b4",
+      "section": "Daily intake of vitamin C appears cheaper to achieve with salads and tomatoes from market gardening farms (short chain) than from supermarkets (long chain)",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:77e67ca4a0aed31c2c14d63d0bfb5ab78c4245ebd424dae5d17d8fcb3ed7a433",
+      "text": "Sampling was conducted over two consecutive weeks (16 and 23 September 2025). At each sampling date, six samples of tomatoes and salads (when available) were collected from each location and transported immediately to the laboratory for pooling and analysis. Vegetables from the market gardening farms were collected at the cooperative’s logistical hub. However, for three farms, collection was carried out directly on-site due to time constraints. In normal practice, producers follow a coordinated planning system in which specific vegetables are delivered by designated farms at given times, rather than each farm supplying all products. As this study required the same vegetables from each farm, this standard organization could not be followed due to limitation of time for the market gardeners. This deviation is unlikely to affect the results, given the short distance between the farms and the hub and the comparable harvesting and handling conditions. No specific permits were required for this study, as the research involved only the purchase of final agricultural products directly from local market gardeners (members of the cooperative) and supermarkets, with no access to restricted fi",
+      "textSha256": "77e67ca4a0aed31c2c14d63d0bfb5ab78c4245ebd424dae5d17d8fcb3ed7a433",
+      "section": "Sampling procedure",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:7b6e6a28c428beb8620f6df891a1d5217f0d869dcc60e177b7a7a9c6ba4eb3e8",
+      "text": "In addition, six supermarkets within the study area were selected. These did not represent the full set of supermarkets but were chosen to reflect a realistic consumer choice context, with comparable distances between shops (all locations were present in a radius of twenty kilometers). Depending on availability, supermarkets offered organic and/or conventional tomatoes and salads, although not all combinations were systematically present. The distribution of samples across market gardeners and supermarkets resulted in thirteen different location and is detailed in Table 1.",
+      "textSha256": "7b6e6a28c428beb8620f6df891a1d5217f0d869dcc60e177b7a7a9c6ba4eb3e8",
+      "section": "Sampling procedure",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:81c0b1367acd56cc88e6440d01151f56fcbc69509cef2edf4d55cb4fc165d0e2",
+      "text": "The underlying hypotheses are that vegetables originating from the cooperative and from organic production systems may yield higher nutritional quality, as reflected here by vitamin C concentrations in selected vegetables. Our hypotheses stem from both the experiential knowledge of market gardeners (particularly valued in participatory action research contexts; [25,26]) and evidence from the literature.",
+      "textSha256": "81c0b1367acd56cc88e6440d01151f56fcbc69509cef2edf4d55cb4fc165d0e2",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:81f499f13a71e08b5465d3e6e7c9a8a317d3fc1752831d4fbd8d976d496942ac",
+      "text": "Therefore, from a societal perspective, our results suggest that, in the studied area, promoting fresh vegetables from short food supply chains (such as that of the market gardeners’ cooperative) and from organic farming practices (particularly when practices align with the core principles of organic farming) could contribute to offering higher-quality vegetables to local consumers, as exemplified here by the vitamin C content of tomatoes and salads. To confirm this assumption, further research is needed to better quantify the nutritional value and its implication on the hidden costs of fresh vegetables by expanding analyses beyond vitamin C to include a broader range of nutrients, micronutrients, fiber, and phytochemicals. From a breeding perspective, programs aimed at improving nutrient density should be carefully designed to avoid focusing on single nutrients at a time, as it is often the case in current biofortification approaches [65], and should go beyond nutritional density by also investigating nutrient retention [48].",
+      "textSha256": "81f499f13a71e08b5465d3e6e7c9a8a317d3fc1752831d4fbd8d976d496942ac",
+      "section": "Limitations and implications for research and society",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:83197bd034480e335093f4109537e8c1247e6fa1b813c9c1fd67f90eaed3a430",
+      "text": "Our study methodology, allowing to answer our research questions from a consumer-oriented and participatory action research perspective, does not allow for the establishment of causal links to explain the observed differences in our results. Thus, our discussion on the factors underlying production systems and food supply chains that may influence vitamin C content must be nuanced and should be viewed as a starting point for future research. Several key determinants of vitamin C content were not controlled in this study and require further investigation, such as, the impact of crop varieties, the characterization of harvesting and post-harvest handling practices (maturity at harvest, storage duration, and storage and transport conditions), and the role of management practices.",
+      "textSha256": "83197bd034480e335093f4109537e8c1247e6fa1b813c9c1fd67f90eaed3a430",
+      "section": "Limitations and implications for research and society",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:85827f64cf0ff21c4dece19d3a04fb81e396393b4938587e5f20c9203b6c5091",
+      "text": "Accordingly, the oxidative status of the plant might explain the variation between salads and tomatoes in our results. The oxidative stress of salad, estimated by the mean of DHA/(AA + DHA) ratio, is much higher than the one of tomatoes (salads = 0.37 and tomatoes = 0.06). This is in line with previous literature that showed that vitamin C degradation during storage appears to be more pronounced in salad than in tomatoes. For example, whereas salad leaves lose 35–86% of their AA during 10 days of storage at 4 °C [46], no significant changes are observed in tomatoes under the same conditions, aside from a slight decreasing trend [50]. One of the reasons is that the high acidity of tomatoes allows a better retention of both AA and DHA [17].",
+      "textSha256": "85827f64cf0ff21c4dece19d3a04fb81e396393b4938587e5f20c9203b6c5091",
+      "section": "Contrasting oxidative status between salads and tomatoes suggests the role of post-harvest oxidative dynamics in shaping vitamin C differences",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:8587bdcff3cd08c4e346bf9c4b1959666301657ded73dedcbd7b0e5180a74d6d",
+      "text": "Finally, we hypothesize that organic production systems managed by local small- and medium-scale market gardeners will lead different results from organic production systems supplying supermarkets. This distinction arises from their contrasting supply chains: the cooperative involves small- and medium-scale market gardeners, while supermarkets partner with large-scale producers. These larger producers are more likely to adopt industrial farming methods. This hypothesis aligns with the growing debate on the conventionalization of organic farming in the literature, defined as: “a process in which organic agriculture increasingly adopts the features of conventional modes of production based on industrial farming methods” [36].",
+      "textSha256": "8587bdcff3cd08c4e346bf9c4b1959666301657ded73dedcbd7b0e5180a74d6d",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:90ee6972950393f86e3d287237c7e01382efc4e0e11cce62b1ddcd1cdb9bc30f",
+      "text": "HPLC analyses were performed using a UV-DAD detector and a C18 column (250 x 4.6 mm, 5 μm). Isocratic elution was conducted with 0.02% orthophosphoric acid at a flow rate of 0.7 mL min-1. Column temperature was maintained at 40 °C, and AA was detected at 254 nm with an injection volume of 20 μL. Quantification was achieved using an external calibration curve prepared from L-ascorbic acid standards. Results were expressed as mg of AA, DHA, or total vitamin C (AA + DHA) per 100 g of fresh matter.",
+      "textSha256": "90ee6972950393f86e3d287237c7e01382efc4e0e11cce62b1ddcd1cdb9bc30f",
+      "section": "Extraction process",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:9180f6f8f7aca95feedd26a00299133e7503d2202c34a515e924b600cee55778",
+      "text": "While the environmental and pesticide-related health benefits of organic farming are well established, its nutritional advantages remain debated [60,61]. Our results contribute to estimating the true cost of food by incorporating both production systems and nutritional value, showing that the price gap between organic and conventional products narrows when vitamin C concentration is considered. However, as also observed for environmental impacts [60], accounting for vitamin C reduces the price gap but does not reverse it. Future research should investigate the combined effect of environmental and nutritional benefits on the true cost of food [58]. Additionally, comparisons of production systems should account for supply chain types or their alignment with organic farming principles. As discussed above, the “conventionalization” of organic products in longer supply chains may dilute the potential benefits of produce that not only meet standards but also adhere to the core principles of organic farming [57].",
+      "textSha256": "9180f6f8f7aca95feedd26a00299133e7503d2202c34a515e924b600cee55778",
+      "section": "Short food supply chains can offer better vitamin C value for money, highlighting the need to integrate nutritional value into true cost accounting.",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:a2be4fc29583cf9a37e5267db097fe38f0836c2cf9520e6306c8fac8d9e78d7a",
+      "text": "As observed for total vitamin C concentration, the lot-level random intercept (location x sampling week) was highly significant (p-value<0.001) in the model for AA concentration in salads. This confirms the substantial heterogeneity among individual lots from the same location, which was also evident for total vitamin C concentration. However, for AA concentration, the only significant fixed effect was the sampling week, with samples collected during the second week showing a 1.57-fold higher AA concentration compared to those from the first week (p-value<0.1; S6 Table).",
+      "textSha256": "a2be4fc29583cf9a37e5267db097fe38f0836c2cf9520e6306c8fac8d9e78d7a",
+      "section": "Total vitamin C concentrations in salads are higher for market gardening farms from the cooperative and under organic production",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:a81b91faf42a0bd3611cdb0ab941c161c6be15e361f6cda53d62e6c06446aa57",
+      "text": "At the time of the study, the types of tomatoes and salads available differed between supply chains. For example, supermarkets mainly offered multicolored lettuce mixes and oak leaf lettuce, whereas market gardeners provided mesclun, frisée lettuce, oak leaf lettuce, and head lettuce. Most salad types belonged to Lactuca sativa L., although mixed products such as mesclun and multicolored salads may include additional species. For tomatoes, similar trend was observed with a diversity of varieties grown by market gardeners as compared to supermarkets. Organic and conventional market gardeners rely on the same sources of varieties, as they typically share the same suppliers. These suppliers provide varieties that differ from those distributed through supermarket supply chains. Therefore, in our study, differences in varieties were driven more by the type of food chain than by the production system. Hence, previous studies have documented significant differences among cultivars in both AA content and its retention in salad [46,48] and tomato [49], with modern varieties generally showing lower vitamin C concentrations due to a genetic dilution effect.",
+      "textSha256": "a81b91faf42a0bd3611cdb0ab941c161c6be15e361f6cda53d62e6c06446aa57",
+      "section": "Greater varietal diversity in market gardening farms could explain supply chain differences.",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:ab7baecdf3aa0d04956f4f6dc690c3637475f0bc79224f82b5d9cfa749b40f01",
+      "text": "Results for AA concentrations in tomatoes are similar to those for total vitamin C, although the associated p-values were generally less significant. The lot-level random intercept (location x sampling week) remains highly significant (p-value<0.001), and both supply chain type and the interaction between production type and supply chain type were also significant, although to a lesser extent (p-value<0.1; S10 Table).",
+      "textSha256": "ab7baecdf3aa0d04956f4f6dc690c3637475f0bc79224f82b5d9cfa749b40f01",
+      "section": "Total vitamin C concentrations in tomatoes are higher for market gardening farms from the cooperative, with a contrasting effect of production type between the two supply chain types",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:b03fbf48a96748841525bbe35ab715ae9a23cba75506cfc601c0fc6fdb903df6",
+      "text": "For total Vitamin C concentration in salads (AA + DHA), the lot-level random intercept (location x sampling week) accounted for a substantial proportion of the residual variance (likelihood-ratio test, p-value<0.001), indicating that concentrations varied considerably among individual lots from the same location (i.e., the relative performance of a given location was not consistent across sampling weeks). Despite this high heterogeneity, results from the analysis of variance show a significant effect (p-value<0.05) of the type of supply chain and the type of production, with the type of supply chain having the highest significant effect (p-value<0.01; S3 Table).",
+      "textSha256": "b03fbf48a96748841525bbe35ab715ae9a23cba75506cfc601c0fc6fdb903df6",
+      "section": "Total vitamin C concentrations in salads are higher for market gardening farms from the cooperative and under organic production",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:b1f3b20fbecc8f6a9b9e97fd552ab362d1e183aa52567d235757e8dc97eee09b",
+      "text": "Five grams of fresh material were extracted using a 6% (w/w) metaphosphoric acid solution containing 1 mM disodium EDTA, ensuring enzymatic inhibition and chelation of metal ions that could catalyze AA oxidation. Samples were homogenized, sonicated, centrifuged at 5,000 g for 3 min at 4 °C, and the supernatant collected. Two additional extractions were performed, after which supernatants were combined, adjusted to a final volume of 25 mL with ultrapure water, and filtered through a 0.22 μm membrane prior to HPLC analysis.",
+      "textSha256": "b1f3b20fbecc8f6a9b9e97fd552ab362d1e183aa52567d235757e8dc97eee09b",
+      "section": "Extraction process",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:b2268eb44cc4b67299c61bf9812a2fbc0d84187529057b1c928dc9341bc09689",
+      "text": "We posit that supermarkets involve extended storage durations and earlier harvests at lower maturity stages [28,29], all of which may reduce vitamin C content [11,20,23,30,31]. This aligns for example with a previous study reporting higher AA concentrations in farmers’ markets compared to retail outlets for potatoes and tomatoes [12]. In addition, an initial study revealed that small and medium-scale market gardeners do not sell to supermarkets in Coeur de Condroz due to inadequate pricing [27]. Building on this, we hypothesize that differences in vitamin C content may also arise from producer types: small- and medium-scale market gardeners do not have the same practices than large-scale producers supplying supermarkets. For instance, small and medium market gardeners cultivate a diverse range of varieties, including many wild types, unlike large-scale producers [32].",
+      "textSha256": "b2268eb44cc4b67299c61bf9812a2fbc0d84187529057b1c928dc9341bc09689",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:b62f3a1de3e70cd3bafa572a255f8a06cca1fd82dd4c2bada3519be824d27454",
+      "text": "While our results provide context-specific insights into the vitamin C content of salads and tomatoes from one short food supply chain associated with the market gardeners’ cooperative and from one type of longer supermarket-based food chain in the Coeur de Condroz territory, they should be viewed as a foundation for future research. Such research could confirm our findings for a broader range of nutrients and phytochemicals, vegetable types, geographical regions, production systems, and supply chain types. Furthermore, our results highlight the need for further studies designed to better explain these differences, by accounting for the impact of crop varieties, the characterization of harvesting and post-harvest handling practices, and the role of management practices.",
+      "textSha256": "b62f3a1de3e70cd3bafa572a255f8a06cca1fd82dd4c2bada3519be824d27454",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:b9b6cce67539bacdaf8df7cd8fed931167e4df63a32d766468244e1aeb47f248",
+      "text": "ples (i.e., on biodiversity, crop rotation; [36,57]). This may explain the low values observed for tomatoes in our study and exemplify well the necessity to look at both the production systems and the type of food chain from where vegetables are produced. However, it is important to note that our study was not designed to specifically test the conventionalization hypothesis, and further research is needed to confirm these findings and characterize the holistic environmental and health impacts of conventionalized organic production systems [54,55]. Furthermore, while the observed differences supporting this hypothesis were significant for tomatoes, they did not reach significance for salads, despite a similar trend being observed.",
+      "textSha256": "b9b6cce67539bacdaf8df7cd8fed931167e4df63a32d766468244e1aeb47f248",
+      "section": "Supply chain type seems to outweigh production system in driving vitamin C content: Possible effect of conventionalization of organic farming.",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:c498e156592eb27776f88576866ec6515c1550b2172fbbd14aeeeba28c8c5d27",
+      "text": "Because the interaction between production type and supply chain type is significant, interpretation of the main effects should be made with caution. The pattern of estimated means across production and supply chain types is similar to that observed for total vitamin C in salad. However, the only statistically significant difference is between supply chain types, with market gardening farms showing 1.20-fold higher vitamin C concentrations than supermarkets (p-value<0.1; Fig 3 and S8 Table).",
+      "textSha256": "c498e156592eb27776f88576866ec6515c1550b2172fbbd14aeeeba28c8c5d27",
+      "section": "Total vitamin C concentrations in tomatoes are higher for market gardening farms from the cooperative, with a contrasting effect of production type between the two supply chain types",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:c90d2d78fa97d14cf4bd33ff0bc5b19eaea551ba91738b5783ed779d5ce748d8",
+      "text": "Evidence points that the adoption of sustainable and healthy diets represents a high-certainty opportunity to mitigate the environmental impacts of food systems while simultaneously improving human health outcomes [1,2]. Among the core recommendations for sustainable and healthy diets, a high intake of fruits and vegetables is consistently emphasized [3–6]. Beyond their contribution to dietary diversity, fruits and vegetables are major sources of essential micronutrients, including vitamin C, which plays a central role in human health [7,8].",
+      "textSha256": "c90d2d78fa97d14cf4bd33ff0bc5b19eaea551ba91738b5783ed779d5ce748d8",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:c983c954dedb323b34d071364dcfb98861b72323ec01fd20d359c12ea0ffda81",
+      "text": "using the Holm method (All data and R code are publicly available on GitHub: biotnicolas/paper_vitC_2026).",
+      "textSha256": "c983c954dedb323b34d071364dcfb98861b72323ec01fd20d359c12ea0ffda81",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:cca3ea815bafc666ac1a756f4d93f46873177d7011c0235d88e47af8a6646e76",
+      "text": "eld sites or experimental interventions. In total, 156 tomatoes and 132 salads were collected.",
+      "textSha256": "cca3ea815bafc666ac1a756f4d93f46873177d7011c0235d88e47af8a6646e76",
+      "section": "Sampling procedure",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:cd090558fc74829cdbe5814bb7216438868ae4093f116106cc83fcaa968242af",
+      "text": "The estimated mean of total vitamin C concentration in salads is 1.97 times higher in the organic production system than in the conventional one and market gardening farms have an estimated mean of total vitamin C concentration 2.65 times higher than the estimated mean of vitamin C for supermarkets (Fig 1 and S4 Table). The difference between sampling weeks was not statistically significant.",
+      "textSha256": "cd090558fc74829cdbe5814bb7216438868ae4093f116106cc83fcaa968242af",
+      "section": "Total vitamin C concentrations in salads are higher for market gardening farms from the cooperative and under organic production",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:d0a59012df0dba6bebafc3e1b32ddecece5b7d60783a155d1cf7755a45698e81",
+      "text": "Unlike humans, plants are able to synthetize AA through different pathways [8,19]. Ascorbate is known to play a multitude of roles in plants, serving as an antioxidant, enzyme cofactor, electron donor, stress tolerance agent, and photoprotectant [8,19].",
+      "textSha256": "d0a59012df0dba6bebafc3e1b32ddecece5b7d60783a155d1cf7755a45698e81",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:d4f5d65956d9e890a4dce18ba4518511ded27edbd1a0fc0037653cb871d75542",
+      "text": "Three methodological considerations should be noted. First, supermarket samples were treated as separate observations when both organic and conventional products were available within the same store, under the assumption that they originate from distinct supply chains and production systems. Second, varietal differences were not controlled for, despite their known influence on vitamin C content. While standard round tomatoes were targeted, this type was not consistently available from all market gardeners, and varietal information was not systematically accessible for either supermarkets or farm samples. Third, supply chain comparisons are presented in the results using sourcing locations (market gardening farms versus supermarkets) rather than directly using supply chain labels (short versus long). This choice is justified by the structure of the study design, in which each sourcing location belongs to one type of supply chain: market gardening farms to short food supply chains via the producers’ cooperative, and supermarkets to long, supermarket-based supply chains. Using location-based categories therefore ensures consistency with the empirical data while maintaining a transpare",
+      "textSha256": "d4f5d65956d9e890a4dce18ba4518511ded27edbd1a0fc0037653cb871d75542",
+      "section": "Sampling procedure",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:d8e5812bd8f1fcec26674de8b0b6c798769f63261aa8010c688bef161910005c",
+      "text": "Statistical analyses were performed using R (version 4.5.2) in RStudio (version 2025.09.2 + 418). Linear mixed-effects models were used to analyze vitamin C concentrations as a function of supply chain type (market gardening farms versus supermarkets), production type (organic versus conventional), and sampling week (fixed effects), with location and lot included as random effects. The lot-level random intercept (location x week) accounts for the dependence among composite samples from the same location and week. In addition, organic and conventional vegetables sold within the same physical supermarket were treated as coming from two distinct locations in the model, as they were assumed to originate from distinct supply chains. Separate models were constructed for tomatoes and salads, and for samples analyzed with or without DTT, resulting in four distinct models. Model assumptions were verified, and log-transformation was applied. Fixed effects were tested using ANOVA with Kenward-Roger degrees of freedom, random effects were assessed using likelihood ratio tests, and pairwise comparisons of estimated marginal means were conducted using the emmeans package, with p-values adjusted ",
+      "textSha256": "d8e5812bd8f1fcec26674de8b0b6c798769f63261aa8010c688bef161910005c",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:e730eaeda08a89459bba712a10ee84050852356da184a4b1c3368eacfd2d3e57",
+      "text": "For salads, although having similar AA content across treatments, salads grown under organic production standards have higher total vitamin C content, and therefore higher DHA content. Higher DHA concentration indicates a shift in the redox state of vitamin C toward its oxidized form and could therefore be the result of a more oxidized environment [18]. This align with the hypothesis that in organic systems plants may produce more vitamin C due to a perceived higher (oxidative) stress, i.e., a preparatory exposure that enhances their vitamin C production compared to plants grown in more controlled and less challenging environments [8,10,35].",
+      "textSha256": "e730eaeda08a89459bba712a10ee84050852356da184a4b1c3368eacfd2d3e57",
+      "section": "Higher DHA content in organic salads suggests oxidative stress as a driver of total vitamin C differences",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:e9d89ce2776000e3ebd13c08f38d3aa667175e01b76834074887d74b2f95a935",
+      "text": "Vitamin C occurs naturally in two biologically active and interconvertible forms: L-ascorbic acid (AA) and its oxidized form, L-dehydroascorbic acid (DHA) [8,11]. Both forms contribute to total vitamin C intake, as DHA can be reduced back to AA in the human body. However, the efficiency of this conversion depends on the tissue type and the oxidative status of the organism. In most horticultural crops, DHA represents less than 10% of total vitamin C at harvest, but its proportion tends to increase during storage as a result of oxidative processes [17,18]. Consequently, both forms must be considered when assessing the nutritional quality of fresh produce [17].",
+      "textSha256": "e9d89ce2776000e3ebd13c08f38d3aa667175e01b76834074887d74b2f95a935",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:eb357ef4e459f7ad036910e1010e8290bb72776cf67293c6944e2e15c79f3855",
+      "text": "As mentioned earlier, the present study is part of a broader participatory action research process initiated in 2021 which aims at analyzing the viability and development pathways of the market gardening short supply chain at the territorial scale of Coeur de Condroz. The research adopts a normative-empowerment approach [37], using participation to strengthen the capacity and viability of small- and medium-scale market gardeners. The Cœur de Condroz territory comprises seven rural municipalities in the Condroz and Famenne agricultural regions of southern Belgium (63,089 inhabitants; 625 km2; [38,39]). Vegetable production is limited, covering 632 ha out of 33,042 ha of cultivated land [40]. This territory represents a coherent unit with shared policies, market conditions, and socio-economic dynamics, allowing the research to produce locally relevant insights while contributing to broader discussions on market gardening viability.",
+      "textSha256": "eb357ef4e459f7ad036910e1010e8290bb72776cf67293c6944e2e15c79f3855",
+      "section": "Context of the research: Participatory action research process in Coeur de Condroz",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:ec7a054b79faa253e925ff3fd9800b5bed8e213edca6cba18cd4d0b8bf66dd9e",
+      "text": "ld in supermarkets, in order to avoid climatic effects. This means that vegetables from both the cooperative and supermarkets can be considered local depending on the definition, as both are sourced in Belgium [41]. However, “local” is an ambiguous concept, encompassing not only geographical proximity but also relational proximity (e.g., trust, close relationships between actors) and proximity in values (e.g., traceability, freshness, quality; [41–44]). Because these dimensions may differ between supply chain types, two products that are local in geographical terms may still differ according to their supply chain type. We therefore expect vegetables from the short chain (the market gardeners’ cooperative) and from the long chain (supermarkets) to differ in vitamin C content, despite their similar geographical origin.",
+      "textSha256": "ec7a054b79faa253e925ff3fd9800b5bed8e213edca6cba18cd4d0b8bf66dd9e",
+      "section": "Sampling procedure",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:f37abeee1921d15d300d7c805a00609b99210646770707554edeab28218b1e43",
+      "text": "Within the framework of the Walloon government’s call for projects “Supporting the relocation of food in Wallonia”, funding was allocated to support two local action groups and a peasant seed network in establishing a local food policy council. These groups have since merged into one unique, called “GAL Cœur de Condroz” (https://coeurdecondroz.be/), and recently designated as regional natural park. In Belgium, regional natural park aim at promoting sustainable territorial development, including biodiversity, socio-economic development, land-use planning, and sustainable agriculture. Within this context, the local action group facilitated the creation of “Maraîchers en Condroz”, a cooperative of small- and medium-scale diversified market gardeners (in organic and conventional production systems) to improve local vegetable supply (https://maraichersencondroz.be/). This initiative addresses a key challenge identified in the diagnostic phase of the research: difficulties for small- and medium-scale market gardeners to sell to institutions and retailers due to quantity requirements and logistic constraints [27].",
+      "textSha256": "f37abeee1921d15d300d7c805a00609b99210646770707554edeab28218b1e43",
+      "section": "Context of the research: Participatory action research process in Coeur de Condroz",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:f4fc203c255056a3df803e2e01021d933a359590907a8c69bfde1a1e59e00c98",
+      "text": "As observed for salad, the lot-level random intercept (location x sampling week) is highly significant (p-value<0.001) for total vitamin C concentration in tomatoes (AA + DHA). However, in contrast to salad, the analysis of variance for tomatoes shows no significant effect of sampling week or production type on total vitamin C concentration (S7 Table). Instead, results show a significant effect of the type of supply chain (p-value<0.1) and the interaction between the type of production and the type of supply chain on the vitamin C concentration (p-value<0.05; S7 Table).",
+      "textSha256": "f4fc203c255056a3df803e2e01021d933a359590907a8c69bfde1a1e59e00c98",
+      "section": "Total vitamin C concentrations in tomatoes are higher for market gardening farms from the cooperative, with a contrasting effect of production type between the two supply chain types",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:f62e133c709c07895d05744c38e346b53d2ea2d7a75acccb460d83e6c4b21c31",
+      "text": "It should be noted, however, that these comparisons are not supported by statistical analysis, as it was not the primary focus of this study. Nonetheless, these observations remain valuable for discussing the potential economic implications of different nutrient contents in vegetables.",
+      "textSha256": "f62e133c709c07895d05744c38e346b53d2ea2d7a75acccb460d83e6c4b21c31",
+      "section": "Daily intake of vitamin C appears cheaper to achieve with salads and tomatoes from market gardening farms (short chain) than from supermarkets (long chain)",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0351599:febb1897eef5e3c9fe672ff96f8e1c4ff4c3fb433d839fa58b01054536e1567b",
+      "text": "Although our study only looked at the vitamin C, several studies have reported similar trends, mainly when comparing organic and conventional farming systems, for other phytochemicals, such as antioxidants, carotenoids, flavonoids, and phenolic compounds [10,48,62,63]. However, although many studies point the health benefits linked to higher antioxidant content in organic products [10,62–64], evidence regarding other nutrients remain debated [60,61]. The genetic dilution effect which might explain part of the difference between supply chain types has also been highlighted in modern fruits and vegetables for protein, minerals (Fe, Zn, Ca, Mg, P, and K), fibers, vitamin B, polyphenols, lignans, phytosterols, phytoestrogens, and phycocyanins [65].",
+      "textSha256": "febb1897eef5e3c9fe672ff96f8e1c4ff4c3fb433d839fa58b01054536e1567b",
+      "section": "Limitations and implications for research and society",
+      "source": {
+        "pmcid": "PMC13851104",
+        "doi": "10.1371/journal.pone.0351599",
+        "url": "https://doi.org/10.1371/journal.pone.0351599",
+        "title": "Vitamin C in salads and tomatoes is higher in a short food supply chain than in supermarkets, while organic production’s influence varies with crop and supply chain: A Belgian case study",
+        "authors": [
+          "Nicolas Biot",
+          "Rio Dallemagne",
+          "Emeline Dierge",
+          "Nicolas Dendoncker",
+          "Guillaume Lobet"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13851104/fullTextXML",
+        "retrievalSha256": "ba3cecf6ca06810a42cf0b772947f0f1f5d0f0a702474efef6d1ce45afef0fe6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

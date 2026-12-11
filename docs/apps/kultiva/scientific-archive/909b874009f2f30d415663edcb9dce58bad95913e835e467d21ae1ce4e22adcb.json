@@ -1,0 +1,1437 @@
+{
+  "source": {
+    "pmcid": "PMC13796134",
+    "doi": "10.1093/jee/toag207",
+    "url": "https://doi.org/10.1093/jee/toag207",
+    "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+    "authors": [
+      "Rabia Ali",
+      "Mamta Rai",
+      "Rajendra Regmi",
+      "Sanjana Akter",
+      "Fazila Yousuf",
+      "Syed Zulfiqar M Rizvi",
+      "Bishwo Mainali"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+    "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+  },
+  "fragments": [
+    {
+      "id": "10.1093/jee/toag207:0652f2adacb610a31b0423c764345ab6eb83da8b955b05fe94f21a1984c5a09f",
+      "text": "nce was low, pest suppression was still achieved. These results emphasize that, although competition can negatively impact individual parasitoid emergence, the overall effect on host suppression can be positive. These findings suggest that interspecific competition between the parasitoids is not necessarily detrimental to host suppression under laboratory conditions and may, under some circumstances, contribute to enhanced suppression of FAW eggs, consistent with studies reporting improved suppression following combined parasitoid activity against FAW (Xie et al. 2022, Yuan et al. 2024). Specifically, Xie et al. (2022) reported the highest parasitism (84.4%) when both parasitoid species T. remus and Trichogramma chilonis attacked the same FAW egg mass, outperforming individual species treatments (66.7% for T. remus, 52.2% for Tr. chilonis).",
+      "textSha256": "0652f2adacb610a31b0423c764345ab6eb83da8b955b05fe94f21a1984c5a09f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:07659290364088b1668f84e04037db711c96094d20f148cb48dddcfb3d3f5b65",
+      "text": "Both parasitoid species successfully emerged from the same egg patches under sequential release conditions at egg densities of 10, 50, and 100, indicating that host sharing and multiparasitism may occurred between T. remus and Tr. pretiosum. In contrast, Carneiro and Fernandes (2012) reported no multiparasitism between these species at 100 FAW egg density, concluding that the first parasitoid monopolized available hosts. However, a field survey in Brazil demonstrated the coexistence of T. remus, Tr. pretiosum, and Tr. atopovirilia on eggs of FAW (Bezerra Dasilva et al. 2015). More recently, laboratory studies have reported emergence of both T remus and Trichogramma species from the same FAW egg masses under competitive and combined-release scenarios, demonstrating that sequential or simultaneous exploitation of the same host patch by both parasitoids can occur despite interspecific interactions (Sampaio et al. 2024, Sutil et al. 2026). Similar intrinsic interactions and multiparasitism among parasitoids are well documented between closely related species. Similar intrinsic interactions and multiparasitism among parasitoids are well-documented between closely related species pairs, ",
+      "textSha256": "07659290364088b1668f84e04037db711c96094d20f148cb48dddcfb3d3f5b65",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:0a09c4afb39859a352008aa4116417aacc8031c53f0916e9ebe3968534475963",
+      "text": "istently outcompetes another regardless of sequence, have been previously documented (Cusumano et al. 2011).",
+      "textSha256": "0a09c4afb39859a352008aa4116417aacc8031c53f0916e9ebe3968534475963",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:117c8f87c718fd5ee79f9e79b52ab0cfe52408844caa209bf3e6815b8aa8de29",
+      "text": "Trichogramma pretiosum was sourced from commercial suppliers Bugs for Bugs (Mundubbera, Queensland, Australia) and kept in a chamber (Steridium Chambers Model—irc-rh-813) under controlled conditions of 25 ± 1 °C, RH = 65 ± 5%, and photophase of 14 h until the emergence of adults. Eclosed adults of Tr. pretiosum were provided with wet cotton and honey streaked at the side walls of falcon tubes. After emergence male and female were kept in the tubes for breeding. Before conducting any experiment, 4 to 5 generations of Tr. pretiosum were reared on FAW eggs to remove any discrepancies between parasitoid species reared on different host species. For experiments newly emerged male and female Tr. pretiosum were allowed to mate in breeding tubes at least for 24 h and 2 to 3 d old adult females were used for the experiment.",
+      "textSha256": "117c8f87c718fd5ee79f9e79b52ab0cfe52408844caa209bf3e6815b8aa8de29",
+      "section": "Materials and Methods",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:173960505a8db1f0d9c5012cfabca4cc9b37c371e34a817bbc3a63222d46967a",
+      "text": "Telenomus remus was acquired from the Department of Primary Industries Gatton Research Facility, Queensland, originally collected from FAW egg masses from sweet corn plants in Middle Point, Northern Territory. T. remus were multiplied on FAW eggs as described for Tr. pretiosum rearing. T. remus was reared in a growth chamber under controlled conditions of 25 ± 1 °C, RH = 65 ± 5% in 50 ml conical centrifuge tubes provided with honey streaked on walls for a food source.",
+      "textSha256": "173960505a8db1f0d9c5012cfabca4cc9b37c371e34a817bbc3a63222d46967a",
+      "section": "Materials and Methods",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:1cdf5862eb83fa03c254ccdf618ebbd88f3ccd76bf7ea2bd26843b1bfab90e51",
+      "text": "At the 10-egg density, the first parasitoid was allowed to oviposit for 3 h before removal, after which the second parasitoid was introduced for 24 h. At the 50- and 100-egg densities, the first parasitoid was allowed a 24 h oviposition period before introduction of the second parasitoid for 24 h. The shorter interval at the 10-egg density was selected to minimise advanced embryonic development and potential time-mediated advantages of the first parasitoid while still allowing sufficient time for oviposition by both species. Preliminary observations indicated that T. remus typically completed oviposition within approximately 30 to 45 min at this density, whereas Tr. pretiosum generally required approximately 1 to 1.5 h. Therefore, a 3 h exposure period was considered sufficient to allow oviposition by both species while limiting excessive temporal advantage of the first parasitoid. This design also provided the second parasitoid sufficient opportunity to parasitize host eggs previously exposed to the first parasitoid, allowing assessment of whether multiparasitism could occur under sequential release conditions or whether the first parasitoid effectively monopolized the host eggs.",
+      "textSha256": "1cdf5862eb83fa03c254ccdf618ebbd88f3ccd76bf7ea2bd26843b1bfab90e51",
+      "section": "Laboratory Bioassay",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:2319c02f4e8db78dcad9ad4af751a5a84f11011d7da1483cba67dba59009430c",
+      "text": "In isolated (control) treatments, emergence was significantly affected by host egg density (χ2 = 309.50, df = 2, P < 0.001), parasitoid species (χ2 = 295.51, df = 1, P < 0.001), and their interaction (χ2 = 122.77, df = 2, P < 0.001). When only Tr. pretiosum was introduced, emergence rates were 86.66% ± 2.61, 75.30% ± 2.68, and 42.42% ± 2.31 at densities 10, 50, and 100, respectively. In contrast, isolated T. remus emergence was 75.60%, 81.30%, and 74.55% at the corresponding densities (Fig. 1b).",
+      "textSha256": "2319c02f4e8db78dcad9ad4af751a5a84f11011d7da1483cba67dba59009430c",
+      "section": "Combined Emergence Under Sequential Treatments and Isolated Controls",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:24adfde30d791c595beb88424f1c489bb53f39cf4fad670720c3294ce85b5d2c",
+      "text": "After parasitoid exposure, egg batches were incubated individually in plastic vials at 25 ± 1 °C, 60 ± 5% RH, and a 16 h : 8 h (L: D) photoperiod until adult emergence. Emergence was monitored daily, and developmental time (egg-to-adult, days) was recorded. Emergence proportion was calculated as the number of adult parasitoids emerged divided by the total number of FAW eggs in each batch.",
+      "textSha256": "24adfde30d791c595beb88424f1c489bb53f39cf4fad670720c3294ce85b5d2c",
+      "section": "Laboratory Bioassay",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:2698b416a62bc06036560ca9eb96e5d0bba3f9a95a1d244937cb45d3ffcd1641",
+      "text": "y to the shorter interval of 3 h between sequential exposure used in 10-egg treatment of primary assay. Rather, they suggest that extending the interval between parasitoid exposures was insufficient to confer a clear competitive advantage to T. remus at low host egg density. However, Strand (1986) reported contrasting results in which T. heliothidis outcompeted Tr. pretiosum in Heliothis virescens, highlighting that competitive superiority during intrinsic competition can vary among parasitoid species and host systems.",
+      "textSha256": "2698b416a62bc06036560ca9eb96e5d0bba3f9a95a1d244937cb45d3ffcd1641",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:2886f546385827364a6229c84d456b1f024d8cae75ef8d2925a729288ab640c6",
+      "text": "Under the Tri–Tel sequence (Tr. pretiosum first), density was not significant (χ2 = 4.29, df = 2, P = 0.117), whereas species (χ2 = 84.86, df = 1, P < 0.001) and the density × species interaction (χ2 = 534.83, df = 2, P < 0.001) were significant. At density 10, Tr. pretiosum emergence (6.04 ± 0.78) exceeded that of T. remus (2.78 ± 0.71). Similarly, at density 50, Tr. pretiosum produced more offspring (33.26 ± 1.95) than T. remus (10.91 ± 1.24). However, at density 100, T. remus emergence (54.50 ± 3.38) was higher than that of Tr. pretiosum (39.13 ± 3.04; Fig. 2b). At the 10-egg density tested with a 24 h sequential interval, emergence was significantly influenced by sequence, species, and their interaction (all P < 0.05; Supplementary Table S1). In the Tel–Tri sequence, emergence did not differ between T. remus and Tr. pretiosum, whereas under the Tri–Tel sequence, Tr. pretiosum showed significantly higher emergence than T. remus (Supple­mentary Fig. S1).",
+      "textSha256": "2886f546385827364a6229c84d456b1f024d8cae75ef8d2925a729288ab640c6",
+      "section": "Species-Specific Emergence in Sequential Release",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:38b9ba97bed19569eef08c3526071bcee496fbc177cd6ada9c58c50cd55ae5c3",
+      "text": "The aim of the experiment was to investigate the outcome of interspecific competition between T. remus and Tr. pretiosum under sequential parasitism at varying host egg densities to investigate how host egg density and parasitism sequence influence competitive outcomes under controlled laboratory conditions.",
+      "textSha256": "38b9ba97bed19569eef08c3526071bcee496fbc177cd6ada9c58c50cd55ae5c3",
+      "section": "Laboratory Bioassay",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:3f7724f905c5cdb1273a055e12e37cbd86500e0943f2dcfa643ec24c462b2e52",
+      "text": "Host egg density significantly influenced male proportion in both parasitoid species, whereas the density × sequence interaction was not significant for either species. For T. remus, density had a strong effect (χ2 = 35.39, df = 2, P < 0.001), and sequence also showed a significant main effect (χ2 = 5.18, df = 1, P = 0.023), but the interaction term was not significant (χ2 = 0.25, df = 2, P = 0.882). Within the Tel–Tri sequence, male proportion was lowest at 50 eggs (0.21 ± 0.02) and significantly lower than both 10 eggs (0.41 ± 0.08) and 100 eggs (0.30 ± 0.01), which did not differ from each other. A similar density-dependent pattern was observed in the Tri–Tel sequence, where male proportion was highest at 10 eggs (0.40 ± 0.06), intermediate at 100 eggs (0.26 ± 0.01), and lowest at 50 eggs (0.17 ± 0.02). Despite these within-sequence density effects, male proportion did not differ significantly between sequences at any given density (Fig. 4a).",
+      "textSha256": "3f7724f905c5cdb1273a055e12e37cbd86500e0943f2dcfa643ec24c462b2e52",
+      "section": "Male Proportion",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:45b978b229a4d3ab8da48b25085467027f03426ebc8023da0c738dc4d4420f57",
+      "text": "Fresh (<24 h old) FAW egg masses laid on paper were used to prepare experimental patches of 10, 50, or 100 eggs. Because the objective of this study was to specifically evaluate effects of sequential parasitism, experimental patches were standardized to a single layer of eggs to minimize potential confounding effects associated with multilayered egg masses and to ensure similar host accessibility across treatments. Target densities were obtained by removing excess eggs from larger egg masses and, where necessary, by removing upper egg layers from multilayered masses. This approach retained the natural patch structure while standardizing egg number across replicates. Removal of upper layers also removed most scales, and any remaining scales likely to interfere with parasitoid access were gently removed where necessary by camel hairbrush. Experimental treatments involved sequential exposure of each egg mass to 2 parasitoid species in 60 mm Petri dish, according to the following protocol: (i) a mated T. remus female introduced first, followed by a mated Tr. pretiosum female (Tel-Tri sequence); or (ii) a mated Tr. pretiosum female introduced first, followed by a mated T. remus female (",
+      "textSha256": "45b978b229a4d3ab8da48b25085467027f03426ebc8023da0c738dc4d4420f57",
+      "section": "Laboratory Bioassay",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:4692a2ce0ba0a346beb4275d6569366e6a9b97e602782b6af501edfab26991ba",
+      "text": "To determine whether competitive outcomes at the 10-egg density were influenced by the shorter interval, a supplementary assay was conducted in which the 10-egg density was tested using a 24 h interval between parasitoid exposures, matching the interval used at the 50- and 100-egg densities. This supplementary experiment consisted of 10 replicates per sequence and was analyzed separately to evaluate the consistency of competition outcomes across exposure intervals.",
+      "textSha256": "4692a2ce0ba0a346beb4275d6569366e6a9b97e602782b6af501edfab26991ba",
+      "section": "Laboratory Bioassay",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:5017681a3ddc95a8c2a4684f72ea9a4cf3d09721063706136ae1e01e05271b0e",
+      "text": "Significance of model terms was assessed using analysis of deviance with χ2 tests. Where significant effects were detected, post hoc pairwise comparisons were performed using estimated marginal means (emmeans) with Tukey adjustment for multiple comparisons. All statistical analyses were performed in R version 4.4.3.",
+      "textSha256": "5017681a3ddc95a8c2a4684f72ea9a4cf3d09721063706136ae1e01e05271b0e",
+      "section": "Statistical Analysis",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:5550f27526ceef7494b9868dc458c6a156f750e79d397f6d11189c61fb3d06eb",
+      "text": "Sex ratio data revealed density-dependent patterns in both species. In both T. remus and Tr. pretiosum, male proportion tended to be higher at lower host densities. This pattern is broadly consistent with theoretical expectations derived from local mate competition models, which predict that females should produce only enough sons to fertilize daughters within a patch (Hamilton 1967). Strand (1988) noted that when mating occurs locally and a single male can fertilize all daughters, the expected male proportion approximates the reciprocal of the number of hosts per patch. Although this prediction is conditional and empirical sex ratios often deviate from the exact theoretical expectation, it predicts a general decline in male proportion with increasing brood size. Consistent with this expectation, several parasitoid systems have reported shifts in sex allocation in response to host patch size (Waage 1982, Waage and Lane 1984). In addition, low host density may increase the likelihood of superparasitism, potentially influencing sex allocation through maternal decisions or through differential mortality during larval competition (Suzuki et al. 1984, van Dijken and Waage 1987). Importa",
+      "textSha256": "5550f27526ceef7494b9868dc458c6a156f750e79d397f6d11189c61fb3d06eb",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:5726fafd036115799a02bcb54edbd3ee8c87c4283fb5c6cddd14ce500e3852b0",
+      "text": "From this investigation, we aim to identify which species is overall more competitive under varying densities and release sequences, clarify under which conditions (density, sequence) the weaker species can still succeed, and ultimately, how these insights could be leveraged to optimize parasitoid releases for effective biological control. Of note, sequential parasitism information is critical for developing biological control deployment strategies, including decisions around co-release potential, release timing, and species compatibility. By addressing these questions, our study contributes mechanistic insight into how ecological context determines the success of solitary T. remus (Gerling 1972)and gregarious Tr. pretiosum (Ruberson and Kring 1993) egg parasitoids. This understanding is essential for designing effective, economically viable, and ecologically sustainable parasitoid release strategies for FAW management.",
+      "textSha256": "5726fafd036115799a02bcb54edbd3ee8c87c4283fb5c6cddd14ce500e3852b0",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:5829532fc46dc04a9effe7971f879abd1e79e1bf0bd96b63a95cb685e0551251",
+      "text": "When analyzed separately within each species (density × sequence model), emergence was significantly affected by density, sequence, and their interaction (T. remus: density χ2 = 297.82, df = 2, P < 0.001; sequence χ2 = 61.10, df = 1, P < 0.001; interaction χ2 = 166.74, df = 2, P < 0.001; Tr. pretiosum: density χ2 = 467.52, df = 2, P < 0.001; sequence χ2 = 903.83, df = 1, P < 0.001; interaction χ2 = 139.20, df = 2, P < 0.001).",
+      "textSha256": "5829532fc46dc04a9effe7971f879abd1e79e1bf0bd96b63a95cb685e0551251",
+      "section": "Species-Specific Emergence in Sequential Release",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:645c557ec0999d18d1de1b104b00e770e6c5225e6f1e66dcb0596d3f46c33680",
+      "text": "Both parasitoids were able to parasitize host eggs patches previously parasitized by the other species; however, emergence differed significantly between species across host densities within each parasitization sequence. Under the Tel–Tri sequence (T. remus first), competitive interaction revealed significant effects of density (χ2 = 19.85, df = 2, P < 0.001), species (χ2 = 886.95, df = 1, P < 0.001), and a significant density × species interaction (χ2 = 506.74, df = 2, P < 0.001). At density 10, significantly more Tr. pretiosum emerged (6.52 ± 0.63) than T. remus (1.56 ± 0.46). In contrast, at densities 50 and 100, T. remus emergence (24.59 ± 1.76 and 53.40 ± 4.63, respectively) exceeded that of Tr. pretiosum (9.21 ± 1.35 and 9.90 ± 1.80, respectively; Fig. 2a).",
+      "textSha256": "645c557ec0999d18d1de1b104b00e770e6c5225e6f1e66dcb0596d3f46c33680",
+      "section": "Species-Specific Emergence in Sequential Release",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:69609f8e0633bfeec5a5d130adc5fb92906b865ca748561a65fdad398bc5eff8",
+      "text": "The combined emergence of parasitoid offspring was significantly influenced by the sequence of parasitoid introduction (χ2 = 504.77, df = 1, P < 0.001), host egg density (χ2 = 24.32, df = 2, P < 0.001), and their interaction (χ2 = 17.96, df = 2, P < 0.001). When Tr. pretiosum parasitized FAW eggs first (Tri–Tel), the combined emergence of both parasitoid species was significantly higher at egg densities of 50 and 100 compared with treatments in which T. remus was introduced first (Tel–Tri). At density 10, combined emergence did not differ significantly between introduction sequences (Fig. 1a).",
+      "textSha256": "69609f8e0633bfeec5a5d130adc5fb92906b865ca748561a65fdad398bc5eff8",
+      "section": "Combined Emergence Under Sequential Treatments and Isolated Controls",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:6ef69fa4f0f3db747be4206514ec7eb97fd7655f6a0accf6e77fda23e647f975",
+      "text": "Development time (egg to adult, days) was analyzed separately for each species using GLMs with a Gamma error distribution and log link function. Host egg density, parasitization sequence, and their interaction were included as fixed effects.",
+      "textSha256": "6ef69fa4f0f3db747be4206514ec7eb97fd7655f6a0accf6e77fda23e647f975",
+      "section": "Statistical Analysis",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:7385c14ff85bf00e9ae962ab86c76d5d00258530b6be8cfb73006b71bb345350",
+      "text": "To evaluate competitive emergence of both parasitoid species separately under sequential release, 2-way GLMs with binomial distribution were performed within each order of parasitization (Tel–Tri and Tri–Tel), including host egg density, species, and their interaction as fixed factors. In addition, to examine density- and sequence-dependent responses within each parasitoid species, separate 2-way GLMs were conducted for each species including host egg density, parasitization sequence, and their interaction as fixed effects.",
+      "textSha256": "7385c14ff85bf00e9ae962ab86c76d5d00258530b6be8cfb73006b71bb345350",
+      "section": "Statistical Analysis",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:74c56525c5bcda150526671394a63b2104303c79f97fbb15b3d26b83e6139126",
+      "text": "Tri-Tel sequence); (iii) T. remus or Tr. pretiosum mated female introduced singly as a control.",
+      "textSha256": "74c56525c5bcda150526671394a63b2104303c79f97fbb15b3d26b83e6139126",
+      "section": "Laboratory Bioassay",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:7b13842648c3e16b2a78338652f6602e014741246ffec2f7c12d07649e9104f5",
+      "text": "To evaluate the effects of parasitization sequence and host egg density on the combined emergence of both species, data were analyzed using generalized linear models (GLMs) with a binomial error distribution and logit link function, including host egg density, parasitization sequence, and their interaction as predictors. For isolated (control) releases, emergence was analyzed using a 2-way GLM with host egg density, species, and their interaction as fixed effects under a binomial distribution.",
+      "textSha256": "7b13842648c3e16b2a78338652f6602e014741246ffec2f7c12d07649e9104f5",
+      "section": "Statistical Analysis",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:845a98d942f662870bfd559d967726728e4db9f52891f270036e10adc09ae658",
+      "text": "In our previous study, we found that both species are capable of multiparasitism under simultaneous-release conditions, and that the outcomes are structurally influenced by host egg density. T. remus performed better at higher densities, likely due to its greater reproductive output and ability to parasitize the inner layers of FAW egg masses. In contrast, Tr. pretiosum demonstrated intrinsic superiority at lower densities, as supported by embryonic observations showing suppression of T. remus development by Tr. pretiosum (Ali et al. 202x). However, in natural environments and inundative biological control releases, parasitoids frequently encounter host eggs that have been previously parasitized by another species, making the sequence of parasitism an important factor influencing competition outcomes. Since the oviposition sequence also plays a key role in interspecific competition, especially in intrinsic competition, it is essential to examine these dynamics under sequential-release conditions (De Moraes and Mescher 2005, Xu et al. 2013). An egg that is first parasitized by one species may be less suitable for a later-arriving competitor due to the developmental head start of the",
+      "textSha256": "845a98d942f662870bfd559d967726728e4db9f52891f270036e10adc09ae658",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:86753570c045aea9f0d97e29cdcf8fcbd5e6845f5c3f30cf0d9a8f0dbee66355",
+      "text": "ble and has been widely used in augmentative programs, but due to its inability to parasitize the inner layers of superposed FAW egg masses and its lower parasitizing capacity compared to T. remus, its effectiveness against FAW is limited (Pinto and Fernandes 2020).",
+      "textSha256": "86753570c045aea9f0d97e29cdcf8fcbd5e6845f5c3f30cf0d9a8f0dbee66355",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:86b69fbb5d8bbe3feb5ce1a2350d9c3c8305ccf70622ad2cc3593acf7d39ccdc",
+      "text": "The fall armyworm (Spodoptera frugiperda (J.E. Smith); Lepidoptera: Noctuidae, FAW) is a highly invasive and destructive pest that has emerged as a major global agricultural threat (Kenis et al. 2023). Originally from the Americas, it has quickly spread to Africa, Asia, and Australia and is known to attack more than 350 plant species, including major crops like maize, rice, sorghum, soybean, and cotton (Montezano et al. 2018). Management of FAW has become increasingly challenging because of the development of resistance to various insecticides, the cryptic feeding habit of larvae, the migratory behavior of adults, and its ability to disperse over long distances (Carvalho et al. 2013, Westbrook et al. 2016, Lira et al. 2020). Given the constraints and limitations associated with the use of chemical pesticides, there is an urgent need to explore more sustainable and environmentally friendly control options, such as biological control.",
+      "textSha256": "86b69fbb5d8bbe3feb5ce1a2350d9c3c8305ccf70622ad2cc3593acf7d39ccdc",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:88f7995ef3889cc551cb5f358ecad31385a3e1afe81cdacbdfd92024ef01a333",
+      "text": "In Tr. pretiosum, male proportion was also significantly affected by host density (χ2 = 9.71, df = 2, P = 0.008), whereas sequence showed only a marginal effect (χ2 = 3.53, df = 1, P = 0.060), and the interaction was not significant (χ2 = 2.44, df = 2, P = 0.296). Within the Tel–Tri sequence, male proportion increased with decreasing density, being highest at 10 eggs (0.36 ± 0.03), intermediate at 50 eggs (0.27 ± 0.03), and lowest at 100 eggs (0.22 ± 0.03), with 10 eggs significantly exceeding 100 eggs. In contrast, within the Tri–Tel sequence, male proportion did not differ among densities. As observed for T. remus, no significant differences were detected between sequences within any density level (Fig. 4b).",
+      "textSha256": "88f7995ef3889cc551cb5f358ecad31385a3e1afe81cdacbdfd92024ef01a333",
+      "section": "Male Proportion",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:8b1bc3a4666ede4adfdb8eb50be914ec9fa5651a7adae7fe31d0cf95f5e2291c",
+      "text": " parasitoid species, overall host suppression remained high in our laboratory experiments. In several treatments, combined parasitoid activity resulted in greater suppression of FAW eggs than single-species treatments, indicating that interspecific competition was not necessarily detrimental to host mortality under the experimental conditions of this study. However, further studies are required to determine whether similar outcomes occur under more complex field conditions and to evaluate release strategies for sustainable management of FAW.",
+      "textSha256": "8b1bc3a4666ede4adfdb8eb50be914ec9fa5651a7adae7fe31d0cf95f5e2291c",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:97063a340dbfa15961b7595bb5d16ad4931daf8e184a89a30c346aaccde027fe",
+      "text": "From a biological control perspective, these findings have important implications. The superior performance of Tr. pretiosum at low host egg density suggests a competitive advantage under conditions of limited host availability. However, despite its success at low host densities, its lower reproductive capacity and tendency to leave patches incompletely parasitized may reduce its effectiveness when larger egg masses are available. In contrast, T. remus demonstrated greater reproductive efficiency and patch exploitation at higher host egg densities and consistently outcompeted Tr. pretiosum at the 100-egg density irrespective of sequence. The observed pattern highlights the potential advantage of T. remus in exploiting large egg masses and reducing the likelihood of host escape (Carneiro et al. 2012). Conversely, sole releases of Trichogramma at high densities resulted in incomplete parasitism in the present study, allowing some FAW larvae to emerge. Similar limitations associated with lower reproductive capacity and incomplete exploitation of large egg masses have been reported previously (Dong et al. 2021, Li et al. 2023). Despite the competitive interactions observed between both",
+      "textSha256": "97063a340dbfa15961b7595bb5d16ad4931daf8e184a89a30c346aaccde027fe",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:a222ad0c44532e57de4c0d75eba99729315209563935c6cfe5c4d078619238be",
+      "text": "iated with shorter development times than the reverse sequence.",
+      "textSha256": "a222ad0c44532e57de4c0d75eba99729315209563935c6cfe5c4d078619238be",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:a33c314df0555bd05b3452dd57d87005a895c5e415268674fb5334955808f68d",
+      "text": " first species’ offspring (de Queiroz et al. 2021). Consequently, being the first invader of a host often confers a fitness advantage. However, this is not absolute; if the second species have superior competitive abilities for example through physiological suppression or more aggressive immature stages, it may overcome the initial occupant (Cabello et al. 2011, Cusumano et al. 2011, 2012b, Konopka et al. 2017). In addition, the strength and outcome of sequence effects may depend on host egg density and local host availability. At low host egg density, intrinsic competitive differences may outweigh or reduce sequence effects, whereas under larger host patches, sequence effects may interact with differences in patch exploitation, reproductive capacity and host availability to alter competitive outcomes. Thus, host egg density may modify the extent to which oviposition sequence influences competition at the patch level (Xu et al. 2013, Wang et al. 2025). Given the economic importance of FAW and the need to refine biological control strategies, it is critical to understand how both parasitism sequence and host egg density influence the performance and interactions of T. remus and Tr. ",
+      "textSha256": "a33c314df0555bd05b3452dd57d87005a895c5e415268674fb5334955808f68d",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:abbb2c638acfde2985c5c8a04a47fcfddf0dc4a335ab8f0e82f32bbda765ce21",
+      "text": "For Tr. pretiosum, development time was significantly influenced by egg density (χ2 = 0.0723, df = 2, P < 0.001), parasitization sequence (χ2 = 0.0077, df = 1, P = 0.022), and their interaction (χ2 = 0.1481, df = 2, P < 0.001). At density 10 3 h interval, offspring developed significantly faster in the Tel–Tri sequence (8.46 ± 0.07 d) than in the Tri–Tel sequence (9.13 ± 0.08 d). In contrast, at densities 50 and 100, development time was significantly longer in the Tel–Tri sequence (9.57 ± 0.08 and 9.52 ± 0.08 d, respectively) compared with the Tri–Tel sequence (9.03 ± 0.07 and 8.76 ± 0.08 d), indicating a density-dependent sequence effect (Fig. 3b).",
+      "textSha256": "abbb2c638acfde2985c5c8a04a47fcfddf0dc4a335ab8f0e82f32bbda765ce21",
+      "section": "Developmental Time",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:b3af93d80d1fc4ab1b23ca0067967ba9f4d19ac539bf79784a75502d25d02c51",
+      "text": "Developmental time patterns provided additional insight into the consequences of parasitism sequence and host egg density on parasitoid performance. Our results revealed sequence-dependent differences in parasitoid development times, particularly in Tr. pretiosum, T. remus was less sensitive to the sequence of parasitization or density effects. At 10 eggs with a 3 h interval, Tr. pretiosum developed faster when ovipositing second (Tel–Tri) than when it oviposited first (Tri–Tel). One possible explanation is that differences in host use and intraspecific competition among offspring influenced development time under low host availability, as reported in other Trichogramma spp. (van Dijken and Waage 1987, Godfray 1994). At higher host egg densities, development time for both species was generally shorter when Tr. pretiosum parasitized first (Tri–Tel) and longer when T. remus parasitized first (Tel–Tri). These differences indicate that parasitism sequence continued to influence developmental outcomes even when host availability was greater. Overall, development time results indicate that parasitism sequence influenced developmental performance, with the Tri–Tel sequence generally assoc",
+      "textSha256": "b3af93d80d1fc4ab1b23ca0067967ba9f4d19ac539bf79784a75502d25d02c51",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:b8c29c8a8ab87a72aabae5372683a69ff6c59f54cbb493e9075f508e6fb8cd88",
+      "text": "Egg parasitoids play a crucial role in integrated pest management (IPM) of FAW by attacking the pest at its earliest stage, before crop damage begins, making them ideal candidates for augmentative biological control (Parra and Coelho 2019, Bueno et al. 2023). Among the FAW egg parasitoids, Telenomus remus Nixon (Hymenoptera: Scelionidae) and Trichogramma pretiosum Riley (Hymenoptera: Trichogrammatidae) have received the most attention due to their efficacy, adaptability, and broad applicability (Colmenarez et al. 2022, Kenis et al. 2023). T. remus, a solitary parasitoid with strong host-searching ability and high fecundity, has demonstrated remarkable parasitism rates, even on egg masses with superposed layers (Bueno et al. 2010, Pomari et al. 2013, Pomari-Fernandes et al. 2018, Dong et al. 2021). Large-scale releases in Latin America have achieved over 90% parasitism and its use as a part of IPM practices reduced insecticide use by up to 80% (Ferrer 2001, Colmenarez et al. 2022). However, cost-effective mass production of T. remus still remains a challenge for large-scale implementation (Vieira et al. 2017, Colmenarez et al. 2022). In contrast, Tr. pretiosum is commercially availa",
+      "textSha256": "b8c29c8a8ab87a72aabae5372683a69ff6c59f54cbb493e9075f508e6fb8cd88",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:bbc88c11910e57bc44eaae5408cb163a6f419f095ec9539bedbab3ac82a7385b",
+      "text": "ntly, sequence did not significantly alter sex ratio within densities, indicating that competitive interactions influenced offspring number and development but did not disrupt primary sex allocation decisions. Similar stability of sex allocation despite competitive context has been reported in other parasitoid systems (Luo et al. 2018, Cusumano et al. 2022). These findings suggest that sex allocation in both parasitoids was influenced primarily by host egg density rather than by parasitism sequence or interspecific competitive interactions. Overall, development time responses demonstrate that sequential competition not only altered which species emerged but also influenced the development of surviving offspring. In contrast, sex allocation remained largely unaffected by parasitization sequence, indicating that while interspecific competition reshaped emergence and developmental dynamics, primary sex allocation strategies were predominantly governed by host egg density rather than competitive order.",
+      "textSha256": "bbc88c11910e57bc44eaae5408cb163a6f419f095ec9539bedbab3ac82a7385b",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:c9373ea88d4adc760f61e2b689038607d481edbc7062805146bbd03474b96c1a",
+      "text": "Sex ratio (proportion of males) was analyzed separately for each parasitoid species using GLMs with a binomial error distribution and logit link function. Host egg density, parasitization sequence, and their interaction were included as fixed effects. Interaction terms were not significant; therefore, simple effects were explored using estimated marginal means (emmeans), and pairwise comparisons were adjusted using Tukey’s method.",
+      "textSha256": "c9373ea88d4adc760f61e2b689038607d481edbc7062805146bbd03474b96c1a",
+      "section": "Statistical Analysis",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:cc6fd8fe89d58b98754f80317d240d06a7692043b523d1efbe1b12fb4d961747",
+      "text": "For T. remus, development time in competition was significantly affected by parasitization sequence (χ2 = 0.0124, df = 1, P = 0.024) and by the interaction between sequence and egg density (χ2 = 0.0216, df = 2, P = 0.011), whereas the main effect of density was not significant (χ2 = 0.0128, df = 2, P = 0.070). Because the interaction was significant, sequence effects varied across densities. At densities 10 and 50, development time did not differ significantly between sequences (11.9 ± 0.18 vs. 11.9 ± 0.16 d at density 10; 12.2 ± 0.11 vs. 12.2 ± 0.13 d at density 50). However, at density 100, offspring developed significantly faster in the Tri–Tel sequence (11.6 ± 0.13 d) than in the Tel–Tri sequence (12.3 ± 0.13 d; Fig. 3a).",
+      "textSha256": "cc6fd8fe89d58b98754f80317d240d06a7692043b523d1efbe1b12fb4d961747",
+      "section": "Developmental Time",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:cf0e76a5bad3a98aafedd88260004d385fd35b2c5a57ad63fba02014757c9c94",
+      "text": "Given these species-specific trade-offs, choosing one parasitoid species over the other based solely on commercial availability or past field success may not yield optimal outcomes. Instead, it is essential to compare their competitive performance directly and determine which species is more effective. Biological control programs should consider interactions among parasitoid guilds, since competitive effects among them may alter the reproductive success of each parasitoid species and thus affect host mortality (Follett et al. 2000). This is particularly important when planning future large-scale use or commercialization of either species. Therefore, understanding interspecific competition among parasitoid species is crucial for selecting appropriate biological control agents for release. Studies are needed to investigate the dynamics of competitive interactions among parasitoids and how competition could influence pest suppression (Mackauer 1990, Collier et al. 2002).",
+      "textSha256": "cf0e76a5bad3a98aafedd88260004d385fd35b2c5a57ad63fba02014757c9c94",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:d22920bf5b7e1f11c3cb5d82bfa8a338937f9d7700dbd7419fb9493b9856c0e5",
+      "text": "pretiosum. Carneiro and Fernandes (2012) reported no multiparasitism under sequential release at high egg density, suggesting complete host monopolization by the first parasitoid. However, competitive outcomes among egg parasitoids vary with factors such as host density, parasitoid species, and the timing of host exploitation (Wang et al. 2025). These differences underscore the importance of investigating the combined effects of the sequence of parasitism and host density on competitive outcomes.",
+      "textSha256": "d22920bf5b7e1f11c3cb5d82bfa8a338937f9d7700dbd7419fb9493b9856c0e5",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:d30370437536a8e5d0bc72f6777e2105bf53dc265639466b7c47c7c92855c98f",
+      "text": "Intrinsic competition inevitably arises when multiple endoparasitoid species parasitize the same host, typically resulting in the successful emergence of only one species (De Moraes and Mescher 2005, Harvey et al. 2009). In our study, at the lowest host egg density tested (10 eggs), Tr. pretiosum consistently dominated, irrespective of the release sequence indicating a strong intrinsic competitive advantage over T. remus under low host availability. Previous studies have also indicated that when a gregarious parasitoid species like Trichogramma is competitively superior, it can successfully exclude solitary competitors within shared hosts (Subba Rao and Chacko 1961). Importantly, the supplementary 24 h interval assay at 10 eggs demonstrated that extending the interval between parasitoid exposure to FAW eggs from 3 h to 24 h did not result in clear dominance of T. remus when released first. Despite a 24 h head start, T. remus did not significantly outperform Tr. pretiosum in the Tel–Tri sequence, whereas Tr. pretiosum remained dominant when it parasitised first. These findings indicate that the competitive advantage of Tr. pretiosum at low host egg density cannot be attributed solel",
+      "textSha256": "d30370437536a8e5d0bc72f6777e2105bf53dc265639466b7c47c7c92855c98f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:d97ba3402074abb0d9abcfdb9e2b56bc6dcaf505302a052128287ab0f2b9f88f",
+      "text": "An important consideration in parasitoid competition studies is how interspecific interactions influence overall host suppression. Although our experiments were conducted under laboratory conditions, combined parasitoid performance can provide insights into how competition may influence host mortality and pest suppression in the field. Multiple parasitoid species can have lower (Force 1974) or higher (Heinz and Nelson 1996) effect than expected on the host population in terms of host mortality. In our study total combine emergence of both parasitoids T. remus and Tr. pretiosum was consistently higher when Tr. pretiosum was first to oviposit (Tri-Tel) at 50 eggs and 100 eggs host densities compared to the reverse sequence when T. remus was first to oviposite (Tel-Tri). While Tri-Tel outperformed both single-species controls, Tel-Tri only showed marginal improvement at low density and did not exceed controls at higher densities. However Importantly, even in Tel-Tri treatments where emergence was lower, no FAW larvae hatched in contrast to the Tr. pretiosum control oviposition at egg 50 and 100 where larvae of FAW hatched from unparasitised eggs, indicating that, although adult emerge",
+      "textSha256": "d97ba3402074abb0d9abcfdb9e2b56bc6dcaf505302a052128287ab0f2b9f88f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:ea22ed92b92a0103c0e3af4e07c56777f846d8d35a44ce79effa3e7208ee2037",
+      "text": "Competition can occur at several levels. First, the 2 species may compete for access to host eggs (extrinsic or exploitation competition; Harvey et al. 2013). Additionally, they may engage in multiparasitism, where both species lay eggs in the same host egg. Because the resources in a single host egg can normally support the complete development of only one parasitoid species offspring (Godfray 1994), multiparasitism sets the stage for intrinsic competition among the developing offspring. Typically, one competitor will dominate the host and eliminate the other(s) inside the egg. Such intrinsic competition can effectively reduce the progeny of one or both species, undermining the overall biological control outcome (Cusumano et al. 2012a). In addition, competition outcomes are not simply win-or-lose events, because even the surviving parasitoid may incur fitness costs, including altered development, reduced body size or sex ratio, which may influence biological control efficacy (Harvey et al. 2009).",
+      "textSha256": "ea22ed92b92a0103c0e3af4e07c56777f846d8d35a44ce79effa3e7208ee2037",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:eb9e7295e8a9bcaebe6c68409c0546b42add568f6b21d295af4969ca94a147c0",
+      "text": "such as Tr. pretiosum and Chelonus insularis (Ables et al. 1981), T. remus and Chelonus insularis (Earl and Graham 1984), and Tr. brassicae with Chelonus oculator (Cabello et al. 2011), emphasizing the ecological relevance of multiparasitism even in sequential-release scenarios.",
+      "textSha256": "eb9e7295e8a9bcaebe6c68409c0546b42add568f6b21d295af4969ca94a147c0",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:f066d041adde85448e06a8e9c9863eaeaa2dd9d629d5742215cc78e5f61b8675",
+      "text": "At intermediate host egg density (50 eggs), parasitism sequence became an important determinant of competitive outcome. When Tr. pretiosum parasitized first (Tri–Tel), it produced significantly higher emergence than T. remus. In contrast, when T. remus parasitized first (Tel–Tri), it produced significantly higher emergence than Tr. pretiosum. These results indicate that neither species consistently dominated at this density and that competitive outcomes were strongly influenced by the order of parasitism. This pattern suggests that, at intermediate host egg density, the competitive advantage of Tr. pretiosum and the greater reproductive capacity of T. remus were more evenly balanced, allowing parasitism sequence to play a greater role in determining competitive outcomes. At the highest density (100 eggs), the trend reversed, with T. remus consistently dominated, regardless of sequence. This shift likely reflects its higher reproductive capacity and more thorough exploitation of large egg masses, while Tr. pretiosum, with its lower fecundity, left many host eggs unexploited (Dong et al. 2021, Li et al. 2023). These asymmetrical competitive outcomes, where one parasitoid species cons",
+      "textSha256": "f066d041adde85448e06a8e9c9863eaeaa2dd9d629d5742215cc78e5f61b8675",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:f49d11bda243ba587e8e4522f18eebcfdcd54d65cd4a3a03e80918b90ddb5f43",
+      "text": "The fall armyworm (FAW) population used in this experiment was established at the Department of Applied Bioscience, Macquarie University, originally obtained from the CSIRO-established colony. The colony was reared on an artificial diet prepared by following the protocol of Apirajkamol et al. (2023) at a temperature of 25 ± 1 °C, and relative humidity (RH) of 65 ± 5%. After hatching first- and second-instar larvae were reared in a container with the artificial diet for food source. While beyond the third instar, larvae were shifted individually to small Petri dishes (60 mm) until they pupate. Male and female pupae were sorted and kept separately in cages. After the emergence of the moth male and females were shifted to oviposition cages to maintain optimum sex ratio and population size. The moths were fed with a 10%, v/v honey solution and kept under controlled conditions (25 ± 1 °C, 65 ± 5% RH, 14 h photophase). The eggs were collected within 24 h of oviposition to use for rearing of parasitoids and for each experimental setup.",
+      "textSha256": "f49d11bda243ba587e8e4522f18eebcfdcd54d65cd4a3a03e80918b90ddb5f43",
+      "section": "Materials and Methods",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1093/jee/toag207:fc001440cf6078b4368b0b3216f9a61c3206b59915066415d0f76736b23e6c22",
+      "text": "Our results demonstrate that competitive interactions between T. remus and Tr. pretiosum were strongly influenced by host egg density and, to a lesser extent, by parasitism sequence. Competitive outcomes shifted across host egg densities, with Tr. pretiosum dominating at low density, sequence effects becoming most evident at intermediate density, and T. remus dominating at high density.",
+      "textSha256": "fc001440cf6078b4368b0b3216f9a61c3206b59915066415d0f76736b23e6c22",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13796134",
+        "doi": "10.1093/jee/toag207",
+        "url": "https://doi.org/10.1093/jee/toag207",
+        "title": "Competitive asymmetry between Telenomus remus and Trichogramma pretiosum (Hymenoptera: Scelionidae, Trichogrammatidae) persists under sequential parasitism of fall armyworm",
+        "authors": [
+          "Rabia Ali",
+          "Mamta Rai",
+          "Rajendra Regmi",
+          "Sanjana Akter",
+          "Fazila Yousuf",
+          "Syed Zulfiqar M Rizvi",
+          "Bishwo Mainali"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "1fce37a25fc685231b387ced01c6ca20a398cecb42722a9813ba8b30b8c9727a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13796134&retmode=xml",
+        "retrievalSha256": "68b9e32b6aac1a30713632f0319d77cfc7d4912c8d658ecb28f91cc82396dafb"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

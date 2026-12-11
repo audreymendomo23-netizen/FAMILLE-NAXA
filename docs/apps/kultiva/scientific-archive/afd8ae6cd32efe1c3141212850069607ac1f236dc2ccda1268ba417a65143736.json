@@ -1,0 +1,451 @@
+{
+  "source": {
+    "pmcid": "PMC7144293",
+    "doi": "10.1080/16549716.2020.1734735",
+    "title": "Raising awareness of antimicrobial resistance in rural aquaculture practice in Bangladesh through digital communications: a pilot study",
+    "authors": [
+      "Kelly Thornber",
+      "Doina Huso",
+      "Muhammad Meezanur Rahman",
+      "Himangsu Biswas",
+      "Mohammad Habibur Rahman",
+      "Eric Brum",
+      "Charles R. Tyler"
+    ],
+    "license": "http://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "733de9d7e0bd11f27ed136a26dfaec4bf89a557df3ef30e813f3874fec2524cd",
+    "retrievalSha256": "19a3a41437006596d530078481059b195bf9be17e87ce00377353824d26a8d2f",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7144293&retmode=xml",
+    "reportSha256": "ebe3320f685b8a25dd515674e7be772c869a5aa4055b7e6562c05732a832b8b7",
+    "run": "48735744459",
+    "sha": "e23cea374c9370c3c78ecd1957672c74d5d266cc",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.1080/16549716.2020.1734735:160068bb23ee59ff3d99567fbd6414a6a59afb5f959bcdf29d9a9ad93c5b936d",
+      "text": "erials and better disseminate them across regions that face similar problems. This is particularly relevant for the global aquaculture industry, with 89% of production occurring in countries neighbouring Bangladesh who face similar borderless challenges from climate change, disease and environmental pollution [20].",
+      "textSha256": "160068bb23ee59ff3d99567fbd6414a6a59afb5f959bcdf29d9a9ad93c5b936d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7144293",
+        "doi": "10.1080/16549716.2020.1734735",
+        "url": "https://doi.org/10.1080/16549716.2020.1734735",
+        "title": "Raising awareness of antimicrobial resistance in rural aquaculture practice in Bangladesh through digital communications: a pilot study",
+        "authors": [
+          "Kelly Thornber",
+          "Doina Huso",
+          "Muhammad Meezanur Rahman",
+          "Himangsu Biswas",
+          "Mohammad Habibur Rahman",
+          "Eric Brum",
+          "Charles R. Tyler"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "733de9d7e0bd11f27ed136a26dfaec4bf89a557df3ef30e813f3874fec2524cd",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7144293&retmode=xml",
+        "retrievalSha256": "19a3a41437006596d530078481059b195bf9be17e87ce00377353824d26a8d2f"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/16549716.2020.1734735:2afb2a7bf4135082eb5776666e344df6bba6c07aa7d4d6bf9c9d4a2917b72c51",
+      "text": "The international AMR community now acknowledges that, for maximal effect, large-scale awareness campaigns should be integrated within industry-wide AMR behavioural policy strategies [4,17]. Our preliminary data suggest that, by rapidly and effectively engaging rural aquaculture communities, digital communications could effectively support this. Despite high initial costs in creating digital materials, their dissemination is relatively low cost and low maintenance compared to traditional print-based materials. Further, digital materials can be easily edited and high levels of interest can be sustained over time by linking the digital materials to other ongoing relevant social media campaigns (e.g. public health campaigns, aquaculture industry campaigns) and progressively releasing additional materials (e.g. other AMR videos, stories, etc.) to build the campaign and increase the reach. As an example, our animation was used alongside other digital materials during AMR awareness week (18–24 November 2019), which led to an additional 1214 new viewers in those 6 days alone.",
+      "textSha256": "2afb2a7bf4135082eb5776666e344df6bba6c07aa7d4d6bf9c9d4a2917b72c51",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7144293",
+        "doi": "10.1080/16549716.2020.1734735",
+        "url": "https://doi.org/10.1080/16549716.2020.1734735",
+        "title": "Raising awareness of antimicrobial resistance in rural aquaculture practice in Bangladesh through digital communications: a pilot study",
+        "authors": [
+          "Kelly Thornber",
+          "Doina Huso",
+          "Muhammad Meezanur Rahman",
+          "Himangsu Biswas",
+          "Mohammad Habibur Rahman",
+          "Eric Brum",
+          "Charles R. Tyler"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "733de9d7e0bd11f27ed136a26dfaec4bf89a557df3ef30e813f3874fec2524cd",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7144293&retmode=xml",
+        "retrievalSha256": "19a3a41437006596d530078481059b195bf9be17e87ce00377353824d26a8d2f"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/16549716.2020.1734735:2cad58ed9bcfe72dbbd42314345f383853ec88c896616aaef6c0303b6b400419",
+      "text": "South East Asia has been identified as the global area posing the greatest risk to AMR dissemination [8]. In this region, aquaculture is a major food production industry that supplies both domestic and international markets. The global aquaculture industry poses a significant and largely unrecognised risk to global AMR dissemination due to the widespread and indiscriminate use of antibiotics, high levels of disease, poor biosecurity and a lack of wastewater treatment, all exacerbated by the industry’s direct interconnectivity with both land and aqueous environments [9]. Thus, aquaculture communities are a key future target for international AMR awareness campaigns. In this pilot project, we sought to evaluate the scope for digital animation to rapidly and effectively communicate AMR messages to aquaculture farmers in Bangladesh, where aquaculture accounts for 3.57% of GDP, provides around half of the Bangladesh population’s dietary animal protein, and sustains the lives of 17 million people (10% of the population) [10]. There is much capacity for digital dissemination of AMR materials in Bangladesh since in recent years the Bangladesh Government has invested in creating an extensiv",
+      "textSha256": "2cad58ed9bcfe72dbbd42314345f383853ec88c896616aaef6c0303b6b400419",
+      "section": "Background",
+      "source": {
+        "pmcid": "PMC7144293",
+        "doi": "10.1080/16549716.2020.1734735",
+        "url": "https://doi.org/10.1080/16549716.2020.1734735",
+        "title": "Raising awareness of antimicrobial resistance in rural aquaculture practice in Bangladesh through digital communications: a pilot study",
+        "authors": [
+          "Kelly Thornber",
+          "Doina Huso",
+          "Muhammad Meezanur Rahman",
+          "Himangsu Biswas",
+          "Mohammad Habibur Rahman",
+          "Eric Brum",
+          "Charles R. Tyler"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "733de9d7e0bd11f27ed136a26dfaec4bf89a557df3ef30e813f3874fec2524cd",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7144293&retmode=xml",
+        "retrievalSha256": "19a3a41437006596d530078481059b195bf9be17e87ce00377353824d26a8d2f"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/16549716.2020.1734735:4b040475da6b2abfc5ca5e2b77b1aafb3aa8bb49826f2928a2b3eaed8cdc63bd",
+      "text": "This study supports others that have shown an urgent need for more research into the most appropriate content of AMR awareness campaigns, to ensure that they achieve their intention to effect behavioural changes [18,19]. Future studies should assess to what extent these digital materials impact on behaviours associated with usage. The farmers we questioned in the field cited the same important take-home messages irrespective of whether they felt that they had understood the content (Figure 2(b)); therefore, if the level of uptake is also similar this questions whether inclusion of the complex scientific basis of AMR in awareness campaigns is necessary.",
+      "textSha256": "4b040475da6b2abfc5ca5e2b77b1aafb3aa8bb49826f2928a2b3eaed8cdc63bd",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7144293",
+        "doi": "10.1080/16549716.2020.1734735",
+        "url": "https://doi.org/10.1080/16549716.2020.1734735",
+        "title": "Raising awareness of antimicrobial resistance in rural aquaculture practice in Bangladesh through digital communications: a pilot study",
+        "authors": [
+          "Kelly Thornber",
+          "Doina Huso",
+          "Muhammad Meezanur Rahman",
+          "Himangsu Biswas",
+          "Mohammad Habibur Rahman",
+          "Eric Brum",
+          "Charles R. Tyler"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "733de9d7e0bd11f27ed136a26dfaec4bf89a557df3ef30e813f3874fec2524cd",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7144293&retmode=xml",
+        "retrievalSha256": "19a3a41437006596d530078481059b195bf9be17e87ce00377353824d26a8d2f"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/16549716.2020.1734735:6d6752825a4140c837ec16cdf34f9281b7e53704d5bd25c1336c8c99eec94041",
+      "text": "er can provide engaging materials for maximal accessibility, and can illustrate the underlying microscopic-scale concepts of AMR much more easily than through the use of traditional print-based material with diagrams and photos. Importantly, these digital materials can also be distributed to large audiences quickly and at low cost, through social media. Many LMICs have rapidly growing internet networks, giving access to rural communities that traditionally have been time-consuming and costly to reach.",
+      "textSha256": "6d6752825a4140c837ec16cdf34f9281b7e53704d5bd25c1336c8c99eec94041",
+      "section": "Background",
+      "source": {
+        "pmcid": "PMC7144293",
+        "doi": "10.1080/16549716.2020.1734735",
+        "url": "https://doi.org/10.1080/16549716.2020.1734735",
+        "title": "Raising awareness of antimicrobial resistance in rural aquaculture practice in Bangladesh through digital communications: a pilot study",
+        "authors": [
+          "Kelly Thornber",
+          "Doina Huso",
+          "Muhammad Meezanur Rahman",
+          "Himangsu Biswas",
+          "Mohammad Habibur Rahman",
+          "Eric Brum",
+          "Charles R. Tyler"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "733de9d7e0bd11f27ed136a26dfaec4bf89a557df3ef30e813f3874fec2524cd",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7144293&retmode=xml",
+        "retrievalSha256": "19a3a41437006596d530078481059b195bf9be17e87ce00377353824d26a8d2f"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/16549716.2020.1734735:75792bc9fdd48d8d8c5f08f5e674ee0ca6aaeac96e10c7896cdcd365e5332f00",
+      "text": "Consultation with a wide range of industry stakeholders suggested a need to include general educational messages on the science underlying bacteria, disease, antibiotics and AMR since awareness levels of these topics were believed to be generally low (Table 1). Community-specific messages were also required, including the need for better pond management and biosecurity, as well as specific messages on antibiotic application to ponds. An important discussion point raised was whether to include messages that are realistic for farmers to achieve, such as ‘mix antibiotics with feed’, versus those which are more idealistic but less feasible at the moment, such as ‘seek diagnosis before treating’, which is impractical as most farmers in Bangladesh currently have low levels of access to diagnostic facilities and advice from Fisheries Officers. Despite farmers’ limited access to Fisheries Officers, it was agreed that the animation should support the Bangladesh Government’s plans to improve this service and so farmers should be encouraged to contact Fisheries Officers; however, the animation would promote best practice amongst Fisheries Officers, for example, by depicting them taking the ti",
+      "textSha256": "75792bc9fdd48d8d8c5f08f5e674ee0ca6aaeac96e10c7896cdcd365e5332f00",
+      "section": "Determining the most appropriate AMR messages to convey to aquaculture farmers",
+      "source": {
+        "pmcid": "PMC7144293",
+        "doi": "10.1080/16549716.2020.1734735",
+        "url": "https://doi.org/10.1080/16549716.2020.1734735",
+        "title": "Raising awareness of antimicrobial resistance in rural aquaculture practice in Bangladesh through digital communications: a pilot study",
+        "authors": [
+          "Kelly Thornber",
+          "Doina Huso",
+          "Muhammad Meezanur Rahman",
+          "Himangsu Biswas",
+          "Mohammad Habibur Rahman",
+          "Eric Brum",
+          "Charles R. Tyler"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "733de9d7e0bd11f27ed136a26dfaec4bf89a557df3ef30e813f3874fec2524cd",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7144293&retmode=xml",
+        "retrievalSha256": "19a3a41437006596d530078481059b195bf9be17e87ce00377353824d26a8d2f"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "fisheries": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/16549716.2020.1734735:99792f3c8bf804288858656a709a00dfcf298158ffa13eb985595ba1c33c4d52",
+      "text": "An important limitation of our study was that Facebook does not disclose information on viewer’s profiles; therefore, we could not identify whether the 17,614 views were by people within the Bangladesh aquaculture industry. This could be addressed in future studies by linking a survey to the animation or by creating a closed Facebook group made up of the WorldFish followers based in Bangladesh, which would allow us to extract user information and be more specific in our campaign targeting. If we are successful in validating social media as a viable route for communication with aquaculture communities, then the potential impact of digital communications is considerable: interactive communication materials could be used for two-way dialogue with audiences that are very difficult to otherwise reach, allowing them to engage with industry and academic stakeholders. Accessible online courses tailored to these rural communities could also offer unprecedented access to resources that have previously been restricted due to financial, social, cultural or geographic constraints, and these could easily be translated into different languages, allowing international organisations to leverage mat",
+      "textSha256": "99792f3c8bf804288858656a709a00dfcf298158ffa13eb985595ba1c33c4d52",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC7144293",
+        "doi": "10.1080/16549716.2020.1734735",
+        "url": "https://doi.org/10.1080/16549716.2020.1734735",
+        "title": "Raising awareness of antimicrobial resistance in rural aquaculture practice in Bangladesh through digital communications: a pilot study",
+        "authors": [
+          "Kelly Thornber",
+          "Doina Huso",
+          "Muhammad Meezanur Rahman",
+          "Himangsu Biswas",
+          "Mohammad Habibur Rahman",
+          "Eric Brum",
+          "Charles R. Tyler"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "733de9d7e0bd11f27ed136a26dfaec4bf89a557df3ef30e813f3874fec2524cd",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7144293&retmode=xml",
+        "retrievalSha256": "19a3a41437006596d530078481059b195bf9be17e87ce00377353824d26a8d2f"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/16549716.2020.1734735:bf9a7d6cfb0091d8c151337bc861fbcf45f2d572495708afe0883388fa930f4d",
+      "text": "e and rapidly growing 4 G internet network: in December 2019 there were over 99 million internet subscribers (60% of the population), 94 million (57% of the population) of which accessed the internet through a mobile phone. Mobile internet usage is growing rapidly, with an average of 10 million new users per year between December 2016 and December 2019 [11].",
+      "textSha256": "bf9a7d6cfb0091d8c151337bc861fbcf45f2d572495708afe0883388fa930f4d",
+      "section": "Background",
+      "source": {
+        "pmcid": "PMC7144293",
+        "doi": "10.1080/16549716.2020.1734735",
+        "url": "https://doi.org/10.1080/16549716.2020.1734735",
+        "title": "Raising awareness of antimicrobial resistance in rural aquaculture practice in Bangladesh through digital communications: a pilot study",
+        "authors": [
+          "Kelly Thornber",
+          "Doina Huso",
+          "Muhammad Meezanur Rahman",
+          "Himangsu Biswas",
+          "Mohammad Habibur Rahman",
+          "Eric Brum",
+          "Charles R. Tyler"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "733de9d7e0bd11f27ed136a26dfaec4bf89a557df3ef30e813f3874fec2524cd",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7144293&retmode=xml",
+        "retrievalSha256": "19a3a41437006596d530078481059b195bf9be17e87ce00377353824d26a8d2f"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/16549716.2020.1734735:c8b29d9281f23b2681ff0aa78c943093d8e9f40241d0544754804ba73fde0e51",
+      "text": "me to sit with farmers and discuss the issue properly before advising on treatment, rather than rushing. Consultation with community engagement practitioners also identified the need to reinforce positive general messages about aquaculture farming, to emphasise the economic benefits of prudent antibiotic usage to farmers and to make it clear that these drugs are needed in some circumstances (Table 1).",
+      "textSha256": "c8b29d9281f23b2681ff0aa78c943093d8e9f40241d0544754804ba73fde0e51",
+      "section": "Determining the most appropriate AMR messages to convey to aquaculture farmers",
+      "source": {
+        "pmcid": "PMC7144293",
+        "doi": "10.1080/16549716.2020.1734735",
+        "url": "https://doi.org/10.1080/16549716.2020.1734735",
+        "title": "Raising awareness of antimicrobial resistance in rural aquaculture practice in Bangladesh through digital communications: a pilot study",
+        "authors": [
+          "Kelly Thornber",
+          "Doina Huso",
+          "Muhammad Meezanur Rahman",
+          "Himangsu Biswas",
+          "Mohammad Habibur Rahman",
+          "Eric Brum",
+          "Charles R. Tyler"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "733de9d7e0bd11f27ed136a26dfaec4bf89a557df3ef30e813f3874fec2524cd",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7144293&retmode=xml",
+        "retrievalSha256": "19a3a41437006596d530078481059b195bf9be17e87ce00377353824d26a8d2f"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/16549716.2020.1734735:d2e863eef8177991ecb8767f87fd4ede4d02457452e0ea889f49aa49e0408ba8",
+      "text": "In May 2019 we visited 36 aquaculture farms (shrimp, fish-shrimp or fish-shrimp-vegetation) in two of the major aquaculture-producing districts of Bangladesh, Khulna (20 farmers) and Bagherat (16 farmers), to seek feedback on the animation. Before showing farmers the animation, we collected preliminary information on their behaviour, in terms of access/use of medicines and levels of awareness of AMR. The majority of people surveyed (83%) were male, and most of the farms were extensive (97%), small-medium sized (total pond area less than 20,000 m2; 92%), and farmed a combination of shrimp, prawn and fish species (91%) (Supplementary Information). Farmers were then shown the animation on a tablet, and feedback was collected through a questionnaire. All data were collected using the SurveyMonkey app.",
+      "textSha256": "d2e863eef8177991ecb8767f87fd4ede4d02457452e0ea889f49aa49e0408ba8",
+      "section": "Field testing",
+      "source": {
+        "pmcid": "PMC7144293",
+        "doi": "10.1080/16549716.2020.1734735",
+        "url": "https://doi.org/10.1080/16549716.2020.1734735",
+        "title": "Raising awareness of antimicrobial resistance in rural aquaculture practice in Bangladesh through digital communications: a pilot study",
+        "authors": [
+          "Kelly Thornber",
+          "Doina Huso",
+          "Muhammad Meezanur Rahman",
+          "Himangsu Biswas",
+          "Mohammad Habibur Rahman",
+          "Eric Brum",
+          "Charles R. Tyler"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "733de9d7e0bd11f27ed136a26dfaec4bf89a557df3ef30e813f3874fec2524cd",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7144293&retmode=xml",
+        "retrievalSha256": "19a3a41437006596d530078481059b195bf9be17e87ce00377353824d26a8d2f"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/16549716.2020.1734735:dc13d4604b1a366d7581055af3497146df74a28735302d73dca281600c47fd8f",
+      "text": "On 30 May 2019, the animation was released via the WorldFish Bangladesh Facebook channels. Within Bangladesh, Facebook is the most widely used social media platform, and between this date and 5 December 2019, the Facebook page containing the Bangla version of the animation was viewed 17,614 times. On 1 June 2019, a targeted email marketing campaign press release (https://www.worldfishcenter.org/news-media/multimedia) with information on the animation and links to the English/Bangla version of the animation was also distributed to 364 people at 185 organisations, including media outlets, Bangladesh Government, aquaculture-related businesses, non-governmental organisations, donor organisations and educational institutions. An English version of the animation was posted on the WorldFish and CGIAR (WorldFish parental organisation) global twitter accounts with 97,900 impressions (the number of twitter feeds it was displayed in) and 11,200 views.",
+      "textSha256": "dc13d4604b1a366d7581055af3497146df74a28735302d73dca281600c47fd8f",
+      "section": "Social media campaign",
+      "source": {
+        "pmcid": "PMC7144293",
+        "doi": "10.1080/16549716.2020.1734735",
+        "url": "https://doi.org/10.1080/16549716.2020.1734735",
+        "title": "Raising awareness of antimicrobial resistance in rural aquaculture practice in Bangladesh through digital communications: a pilot study",
+        "authors": [
+          "Kelly Thornber",
+          "Doina Huso",
+          "Muhammad Meezanur Rahman",
+          "Himangsu Biswas",
+          "Mohammad Habibur Rahman",
+          "Eric Brum",
+          "Charles R. Tyler"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "733de9d7e0bd11f27ed136a26dfaec4bf89a557df3ef30e813f3874fec2524cd",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7144293&retmode=xml",
+        "retrievalSha256": "19a3a41437006596d530078481059b195bf9be17e87ce00377353824d26a8d2f"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/16549716.2020.1734735:e812fc1d3e43f3165d79287cd5d4ecdd79fd7df92fd23dc89b36db6f19e7a893",
+      "text": "The overuse of antibiotics in animals in low- and middle-income countries (LMICs) is a serious issue that is contributing to the increasing global burden of antimicrobial resistance (AMR) [1,2]. Although improving awareness and understanding of AMR is a key strategic objective of the World Health Organisation’s (WHO) global AMR action plan [3], most large-scale awareness campaigns have been focused on addressing the overuse of antibiotics in humans only and have been carried out in high-income countries, where the issues needing to be addressed can differ from those in LMICs [4,5]. Large-scale health awareness campaigns in LMICs have traditionally involved radio/TV mass media, printed materials and interpersonal communication strategies [6], which can be challenging due to the substantial associated costs [7] and geographical isolation of communities. Previous AMR awareness campaigns have also cited communicating the complexity of the social and scientific issues underpinning AMR to people with limited educational background as a barrier to successful implementation [4]. To this end, digital communication technologies offer much scope: static or animated graphics with audio voiceov",
+      "textSha256": "e812fc1d3e43f3165d79287cd5d4ecdd79fd7df92fd23dc89b36db6f19e7a893",
+      "section": "Background",
+      "source": {
+        "pmcid": "PMC7144293",
+        "doi": "10.1080/16549716.2020.1734735",
+        "url": "https://doi.org/10.1080/16549716.2020.1734735",
+        "title": "Raising awareness of antimicrobial resistance in rural aquaculture practice in Bangladesh through digital communications: a pilot study",
+        "authors": [
+          "Kelly Thornber",
+          "Doina Huso",
+          "Muhammad Meezanur Rahman",
+          "Himangsu Biswas",
+          "Mohammad Habibur Rahman",
+          "Eric Brum",
+          "Charles R. Tyler"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "733de9d7e0bd11f27ed136a26dfaec4bf89a557df3ef30e813f3874fec2524cd",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7144293&retmode=xml",
+        "retrievalSha256": "19a3a41437006596d530078481059b195bf9be17e87ce00377353824d26a8d2f"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/16549716.2020.1734735:fe3318d76610fa4e8f42be49226097757b0eb274705499fce786910578c81f31",
+      "text": "This pilot study demonstrates the potential for digital media as an effective tool for the rapid and widespread communication of AMR messages to rural Bangladesh aquaculture farmers and could be used to target other rural LMIC communities in Bangladesh and beyond, who are similarly challenging to reach. Importantly, our data also support the urgent need for more research into the most appropriate content for digital AMR awareness campaigns, since with the enormous audiences involved it is imperative to ensure that they are as effective as possible in achieving their intended outcome.",
+      "textSha256": "fe3318d76610fa4e8f42be49226097757b0eb274705499fce786910578c81f31",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC7144293",
+        "doi": "10.1080/16549716.2020.1734735",
+        "url": "https://doi.org/10.1080/16549716.2020.1734735",
+        "title": "Raising awareness of antimicrobial resistance in rural aquaculture practice in Bangladesh through digital communications: a pilot study",
+        "authors": [
+          "Kelly Thornber",
+          "Doina Huso",
+          "Muhammad Meezanur Rahman",
+          "Himangsu Biswas",
+          "Mohammad Habibur Rahman",
+          "Eric Brum",
+          "Charles R. Tyler"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "733de9d7e0bd11f27ed136a26dfaec4bf89a557df3ef30e813f3874fec2524cd",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7144293&retmode=xml",
+        "retrievalSha256": "19a3a41437006596d530078481059b195bf9be17e87ce00377353824d26a8d2f"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/16549716.2020.1734735:fe98c109780049a9b60e11e51cd8e94ac4d5edd9c0cbb555b97c54b9b43fcd60",
+      "text": "Prior to being shown the animation, none of farmers claimed to have heard of ‘antibiotic resistance’ or ‘drug resistance’, and after viewing 97% said that it would change the way they use antibiotics in the future (35/36; with one ‘maybe’). We did not question whether this was an increase or decrease in usage, since it is difficult to obtain reliable information on shrimp farmers’ use of antibiotics due to the growing pressure within the industry to reduce antibiotic usage in line with export antibiotic residue checks [9]. Thus, although the majority of farmers (86%) stated that they did not know which treatments they used contained antibiotics, we cannot be certain about the accuracy of these figures. However, our data support other studies indicating that farm shops play a major role in the advice (74%) and sales (100%) of chemical treatments, including antibiotics, and therefore should be a key target to address antibiotic sales and usage in future AMR action plans [12,14].",
+      "textSha256": "fe98c109780049a9b60e11e51cd8e94ac4d5edd9c0cbb555b97c54b9b43fcd60",
+      "section": "Engaging fish farming communities with AMR messages through digital media",
+      "source": {
+        "pmcid": "PMC7144293",
+        "doi": "10.1080/16549716.2020.1734735",
+        "url": "https://doi.org/10.1080/16549716.2020.1734735",
+        "title": "Raising awareness of antimicrobial resistance in rural aquaculture practice in Bangladesh through digital communications: a pilot study",
+        "authors": [
+          "Kelly Thornber",
+          "Doina Huso",
+          "Muhammad Meezanur Rahman",
+          "Himangsu Biswas",
+          "Mohammad Habibur Rahman",
+          "Eric Brum",
+          "Charles R. Tyler"
+        ],
+        "license": "http://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "733de9d7e0bd11f27ed136a26dfaec4bf89a557df3ef30e813f3874fec2524cd",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7144293&retmode=xml",
+        "retrievalSha256": "19a3a41437006596d530078481059b195bf9be17e87ce00377353824d26a8d2f"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

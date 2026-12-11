@@ -1,0 +1,2076 @@
+{
+  "source": {
+    "pmcid": "PMC11702946",
+    "doi": "10.1080/21645698.2024.2423987",
+    "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+    "authors": [
+      "Ufuoma Akpojotor",
+      "Olubusayo Oluwole",
+      "Olaniyi Oyatomi",
+      "Rajneesh Paliwal",
+      "Michael Abberton"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+    "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+    "reportSha256": "d61fa0fd0cc88561c648215d92d129d8ca78ae2f4bda7eb2a9f7691163ef6c2a",
+    "run": "48735744459",
+    "sha": "e23cea374c9370c3c78ecd1957672c74d5d266cc",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.1080/21645698.2024.2423987:02ab172537a99665e4daadd2751720243fb89782b7f2e69bdba3e2df947e5b2f",
+      "text": "maturity, and photoperiod sensitivity, as well as the development of a variety that combines both abiotic and biotic stresses, should be the focus of the breeding program for Lablab. In addition, the assembly and annotation of a more complete reference genome should be targeted.14",
+      "textSha256": "02ab172537a99665e4daadd2751720243fb89782b7f2e69bdba3e2df947e5b2f",
+      "section": "Hyacinth Bean (Lablab Purpureus L. Sweet)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:03cb9b83fda12b24a9d624f226e6d4893051a45d212af0d03d5fd0c397b82e4a",
+      "text": "the use of techniques such as Marker-Assisted Selection and genome-wide association mapping depends on accurate phenotypic data, the use of high-throughput phenotypic techniques on orphan crops can lead to the accurate detection of markers underlying phenotypic traits.",
+      "textSha256": "03cb9b83fda12b24a9d624f226e6d4893051a45d212af0d03d5fd0c397b82e4a",
+      "section": "High-throughput phenotyping",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:0417fccf70f144ccfe367bf40249c0ef58a7ed2802bb700baa39c710f4868609",
+      "text": " Vigna aconitifolia using PacBio High-Fidelity reads and Hi-C sequencing data, with a total size of 409 Mb and contig N50 of more than 30Mb. The genome was also annotated for repeat sequences and they found out that the moth bean genome comprises about 54% of repetitive sequences, and predicted 36950 protein-coding genes. The identification of these genes can lead to the rapid genetic improvement of this crop.",
+      "textSha256": "0417fccf70f144ccfe367bf40249c0ef58a7ed2802bb700baa39c710f4868609",
+      "section": "Whole genome sequencing",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:073e4314825381d2f623590b6aa45fca7974e3bfb728082fca2ffacc9847ea36",
+      "text": "al Agriculture (CIAT), African Orphan Crops Consortium (AOCC), and some other international agencies are making significant efforts, more organizations need to intensify their efforts toward continued research and development on these crops.5,12 The objective of this review is to underscore research and developmental strategies as well as suggest pre-breeding programs that can be carried out in the genebanks to accelerate the improvement of orphan crops. These methods may help fast-track the improvement of orphan crops without affecting their valuable traits.",
+      "textSha256": "073e4314825381d2f623590b6aa45fca7974e3bfb728082fca2ffacc9847ea36",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:132786813645ba734803d3f827f1adf37a4b19e79b6fe883616f45034651c53c",
+      "text": "can contribute to their rapid improvement.",
+      "textSha256": "132786813645ba734803d3f827f1adf37a4b19e79b6fe883616f45034651c53c",
+      "section": "Research strategies for improvement",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:1f8bb2cf4fc6487f2a240e44175a1fdfa92f8d027f680a693fbb6fa9fe7386ca",
+      "text": "ves, product diversification, and consumer awareness offers vital insights for improving and commercialization of other orphan crops.158",
+      "textSha256": "1f8bb2cf4fc6487f2a240e44175a1fdfa92f8d027f680a693fbb6fa9fe7386ca",
+      "section": "Chickpea (Cicer Arietinum L.)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:21f7b37bc2f873ce9f2b7eeca62b28d93072391c9df0c94b18e7036661efd74c",
+      "text": "Furthermore, the promotion of Bambara groundnut’s nutritional profile, which includes high protein, fiber, and micronutrient content, has driven increased consumer demand and commercialization efforts. Local and regional value chains have been developed, providing smallholder farmers with better market access and income opportunities.160",
+      "textSha256": "21f7b37bc2f873ce9f2b7eeca62b28d93072391c9df0c94b18e7036661efd74c",
+      "section": "Bambara Groundnut (Vigna Subterranea)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:2a7513970167cf9a0006eec75e19f8233416fb49c12dc19546d0d6c5fbd407a1",
+      "text": "Genome-wide association studies (GWAS) are a crucial marker-trait association (MTA) study for accelerating crop improvement.98 This method identifies Quantitative Trait Loci (QTLs) from high-density SNP maps that are linked to phenotypic traits in crops. These SNPs can be used to identify the genetic basis of adaptive traits in orphan crops and can be designed and used for Marker Assisted Breeding. Candidate genes of desired traits obtained from orphan crops using GWAS can be used to improve the crop using a genetic modification-type approach.2 While thousands of these methods have been reported for staple crops, GWAS of orphan crops is still in its early stages.2 For instance, there is little or no record of Genome-Wide Association studies for winged bean. However, it has been carried out on some orphan crops for some traits. By employing DArTseq SNP for a Genome-Wide Association Study, Quantitative Trait Loci (QTL) that could be useful for the improvement of the protein, oil, and starch contents of African Yam Bean were identified by Oluwole et al. and Olomitutu et al.36,37",
+      "textSha256": "2a7513970167cf9a0006eec75e19f8233416fb49c12dc19546d0d6c5fbd407a1",
+      "section": "Genome-wide association studies (GWAS)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:36fcf68ccae2ecaadf263e342491a08eb93a33ba51515f4b02cd3f575a7671a9",
+      "text": "In the late 1990s, the International Center for Agricultural Research in the Dry Areas (ICARDA) developed the first participatory action research projects for plant breeding in Morocco, Syria, and Tunisia. These projects were initiated due to the low yield of staple crops, high malnutrition, and famine risk in these regions, where conventional breeding methods failed to address farmers’ needs. Decentralized and participatory plant breeding (PPB) proved effective by involving farmers from the beginning, ensuring crops suited to local contexts and farmers’ knowledge.128 Farmers’ involvement in selection hastened the adoption of new varieties.131",
+      "textSha256": "36fcf68ccae2ecaadf263e342491a08eb93a33ba51515f4b02cd3f575a7671a9",
+      "section": "Collaborative efforts",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:3d255b96f97145bda0b7a48396e4dfe9fa31b8393fcfdc7b137a32d7d6ff71e9",
+      "text": "Most genebanks conserve a large proportion of minor, neglected, and orphan crops that lack sufficient genomic resources but are repositories of valuable traits for breeders.137,138 The initial step for genebanks to hasten orphan crop improvement involves comprehensive and precise genotype-to-phenotype mapping for each accession.136,139 This genetic characterization provides insights into traits such as tolerance to biotic and abiotic stresses, disease resistance, yield potential, improved nutritional profiles, and unique phytochemical compounds, enabling informed decisions in breeding programs (FAO, 2015). Multi-location trials are essential to assess accession performance across diverse environmental conditions. This enables genebanks to identify superior genotypes with desirable agronomic and quality traits, informing the selection of parental breeding lines and the development of pre-breeding populations.77",
+      "textSha256": "3d255b96f97145bda0b7a48396e4dfe9fa31b8393fcfdc7b137a32d7d6ff71e9",
+      "section": "Role of the genebanks",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:41a0db573d91d693d5166dd49efdfeb514429d716779758efa3f5120732986f0",
+      "text": "ndustries can significantly boost production and farmer incomes.192 Policies that encourage investment in agricultural research and development are also essential for the sustained growth of these crops.188",
+      "textSha256": "41a0db573d91d693d5166dd49efdfeb514429d716779758efa3f5120732986f0",
+      "section": "Lesson learned from successful intervention",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:41bb1b7893eb7241e550581c131a576116cffe218a8956ece4d237e071c1bd2b",
+      "text": "This is a grain legume of African origin that grows well in diverse environmental conditions and is extremely resistant to drought. As a result, it is commonly grown throughout Asia and Africa’s tropical and subtropical climates. It was confirmed that domesticated Lablab had dual origin: the widely distributed four-seeded type and the locally confined (to Ethiopia) two-seeded type are genetically distinct from one other, and domestication processes have occurred in both of these groups.13,14 Described an inclusive African-led project to generate a high-quality reference genome for lablab, a versatile and climate-resilient crop. In addition to highlighting some intriguing and significant aspects of the lablab genome, as well as its domestication and population diversity, the chromosome-scale assembly of Lablab improves upon the prior assembly in a number of ways.15,16 Identified 22 and 2567 SSR markers, some of which were used in the population genetics that clearly showed a distinction between the 2-seeded and 4-seeded pod.17 The use of molecular markers for the breeding of this crop is still in its early stages. The identification of single gene traits such as bruchid resistance, ",
+      "textSha256": "41bb1b7893eb7241e550581c131a576116cffe218a8956ece4d237e071c1bd2b",
+      "section": "Hyacinth Bean (Lablab Purpureus L. Sweet)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "drought": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:4360f8391826124386f3fc8f06b05ed9a18fef9fd8d87ab752e05ec175d62eca",
+      "text": "Samineni et al.104 developed a protocol for increasing the number of generation cycles per year in chickpeas using speed breeding. Their results showed encouraging implications for breeding programs as they were able to produce 7, 6.2, and 6 generations per year in early-, medium-, and late-maturing accessions. This makes for rapid progression toward homozygosity, development of mapping populations, and reduction in time, space, and resources in cultivar development. This technology is important for methods like genomic selection as it reduces the time it takes to generate one breeding cycle.78 Plant breeders and plant molecular geneticists can use the speed breeding technique to quicken the genetic variety present in wild relatives of these orphan legumes, introducing top variants that will be widely accepted and cultivated by farmers.",
+      "textSha256": "4360f8391826124386f3fc8f06b05ed9a18fef9fd8d87ab752e05ec175d62eca",
+      "section": "Speed breeding",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:46a0b567e9955f0b976b02ee43edb1331786cb62535a6a5dc0896fbfe6c8b075",
+      "text": "increased the number of generations grown per year of these crops.103",
+      "textSha256": "46a0b567e9955f0b976b02ee43edb1331786cb62535a6a5dc0896fbfe6c8b075",
+      "section": "Speed breeding",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:47133fae7de87aacf7d676b45113f85b8ceb2a64ea5b217b0bcc2c2f1e769a3c",
+      "text": "The successful transformation of orphan crops into valuable staples points to the importance of targeted breeding programs, international collaboration, market development strategies, supportive government policies, and genomic research. Fast-tracking the improvement of orphan crops to improve desirable traits is more important than ever before. With the advent of new technologies and strategies, the hastening of orphan crop improvement should be possible and feasible. Modern technologies such as speed breeding and CRISPR/Cas9 in an integrative approach with genomic selection and other high-throughput methods could accelerate the breeding cycle of orphan crops. This will enable the development of new varieties with novel traits with more than one cultivation cycle per year. Still, with the various efforts being made worldwide, our expectation is that these crops will contribute immensely to the food and nutritional security of most households and may likely become staple crops for the world in the not-so-distant future.",
+      "textSha256": "47133fae7de87aacf7d676b45113f85b8ceb2a64ea5b217b0bcc2c2f1e769a3c",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:48cde0a059dae33d5e28b7794aa0474556f89f928c3f8a9a9bf191a1081526c9",
+      "text": "The cultivation and conservation of orphan crops contribute significantly to biodiversity maintenance, food and nutritional security, and the livelihoods of small-scale farmers by offering diverse income opportunities.79 Genebanks conserve plant genetic resources, including wild relatives or landraces of orphan crop species that possess wide genetic diversity and are reservoirs of useful genes.81 These genes have occasionally been instrumental in improving elite species. For instance, dwarfing genes from East Asian rice and wheat landraces were successfully introgressed into elite rice and wheat during the Green Revolution. Additionally, Ethiopian landrace barley contains mlo alleles, conferring broad-spectrum resistance to powdery mildew, which have been introgressed into elite barley.136",
+      "textSha256": "48cde0a059dae33d5e28b7794aa0474556f89f928c3f8a9a9bf191a1081526c9",
+      "section": "Role of the genebanks",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:4a0857d51bd2fe9702e52d2a24cc7e937a7ee679d42ae46d87ee0d5f676ebfe0",
+      "text": "Zhang et al.85 demonstrated that under active field conditions images extracted from multispectral cameras to estimate canopy area, percentage of canopy area, and vegetation indices and images from a thermal camera used to estimate mean canopy temperature can be used for monitoring Ascochyta blight disease severity in chickpea. They concluded that real-time information about traits acquired from high-throughput phenotyping techniques can assist efficient, accurate, and timely decision-making for crop improvement. In addition, a high-throughput phenotyping protocol to screen lentil accessions for salt tolerance was developed by Dissanayake et al.86 This protocol can be used to screen a large number of lentil accessions in field conditions for salt tolerance. The use of spectroscopic technique FT-MIR coupled with attenuated total internal reflectance sampling interface to develop multivariate models for total protein concentration in chickpea (Cicer arietinum L.], dry pea (Pisum sativum L.), and lentil [Lens culinaris Medik) was demonstrated by Madurapperumage et al.87 They found out that FT-MIR spectroscopy can quantify protein traits quickly and easily in orphan pulse crops. Since ",
+      "textSha256": "4a0857d51bd2fe9702e52d2a24cc7e937a7ee679d42ae46d87ee0d5f676ebfe0",
+      "section": "High-throughput phenotyping",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:4f00d9512ed56892149f8a5911ae92cb97e632632d029960ec0fd9b387dd1e21",
+      "text": "Linking orphan crop breeding to market and value chain development offers considerable potential for their development, and PPB programs could prove useful for hastening the improvement and commercialization of orphan crops.134 A flow chart summarizing research and developmental strategies for hastening orphan crop improvement is presented in Fig. 1.",
+      "textSha256": "4f00d9512ed56892149f8a5911ae92cb97e632632d029960ec0fd9b387dd1e21",
+      "section": "Collaborative efforts",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:4fdbbc07f87ae484d20e25ecbbb3ac3723fb2a5b758f862da724564ba5cfd78d",
+      "text": "Cassava is widely cultivated for its starchy, tuberous roots, and to a lesser extent, leaves.164 It has been a basic food for smallholder farmers in sub-Saharan Africa since the 1950s. In the 1970s, breeding programs for cassava started, and cassava has moved from being a basic foodstuff to a cash crop.165 The improvement and commercialization of cassava can be attributed to the development and dissemination of improved varieties through initiatives like the Cassava: Adding Value for Africa (CAVA) project and the work of IITA, International Center for Tropical Agriculture (CIAT) and national agricultural research institutes like National Root Crops Research Institute (NRCRI).166 They developed the first wave of cassava mosaic virus disease (CMD) and cassava bacterial blight-resistant (CBB-resistant) Tropical Manihot Selection (TMS) varieties.167 Although conventional breeding was first used to improve cassava the development of improved varieties for disease resistance, enhanced nutritional value (provitamin A-rich cassava), improved yield, and stress tolerance (drought resistance) was sped up by the use of advanced biotechnology tools like genetic engineering, gene editing, and ma",
+      "textSha256": "4fdbbc07f87ae484d20e25ecbbb3ac3723fb2a5b758f862da724564ba5cfd78d",
+      "section": "Cassava (Manihot Esculenta)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "drought": 1,
+        "disease": 1,
+        "tropical": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:50dcd8db685eaa3036d98af788164822ddf6c58ee5135fc4ca593f8ec4419ea7",
+      "text": "rition security. They may also help in ensuring the sustainability of food systems in the face of climate change.4",
+      "textSha256": "50dcd8db685eaa3036d98af788164822ddf6c58ee5135fc4ca593f8ec4419ea7",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:515f17202b7a3f84b8426463ec7a6290e1e19279a11d64174027d6ff6f959038",
+      "text": "Strengthening all stages of the value chain from production to consumption and ensuring efficient processing, marketing, and distribution are important to place orphan crop products on supermarket shelves. Value addition is another strategy that can be employed to enhance the acceptability of orphan crops. This process involves economically enhancing the value of a product by altering its characteristics to align with marketplace preferences.122 In India, adding value to millet nearly tripled farmer incomes and generated new employment opportunities, particularly for women.120 Establishing robust market linkages between producers and various markets, including local, regional, and international ones, is crucial for commercializing orphan crops. This involves conducting market studies to identify potential markets and consumer preferences for orphan crop products and establishing efficient supply chains to connect farmers with these markets and ensure timely product delivery.7",
+      "textSha256": "515f17202b7a3f84b8426463ec7a6290e1e19279a11d64174027d6ff6f959038",
+      "section": "Market development",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:567f0b2a6332bf4a1acab049148f4c3b8a410d74e8c6280f78805710ab3e259e",
+      "text": "Various national and international research, funding agencies, and policy institutions, such as Consultative Group for International Agricultural Research (CGIAR), which comprises of institutes like the International Crops Research Institute for the Semi-Arid Tropics (ICRISAT), International Center for Tropical Agriculture (CIAT), International Institute of Tropical Agriculture (IITA), International Maize and Wheat Improvement Center (CIMMYT), International Food Policy Research Institute (IFPRI) and International Potatoes Center (CIP), Biodiversity International, African Orphan Crops Consortium (AOCC), Global Crop Diversity Trust, Svalbard Global Seed Vault, Crops for the Future (CFF), Food and Agriculture Organization (FAO), and the National Agricultural Research Systems (NARS) such as the Indian Council of Agricultural Research (ICAR), Kenya Agricultural and Livestock Research Organization (KALRO), Ethiopian Institute of Agricultural Research (EIAR) and National Root Crops Research Institute (NRCRI), Bill & Melinda Gates Foundation, McKnight Foundation, and Biotechnology and Biological Sciences Research and International Fund for Agricultural Development (IFAD) are actively worki",
+      "textSha256": "567f0b2a6332bf4a1acab049148f4c3b8a410d74e8c6280f78805710ab3e259e",
+      "section": "Policy and institutional support",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:56e789d7002e4d6a64d5ae8cd8a00e3bff4ebb2af2dfe96a229db6eb96b69a13",
+      "text": "The CRISPR/Cas9 technology is also the only Site-Specific Nuclease (SSN) to allow efficient multiplexing – a method for simultaneously targeting multiple genes/alleles by multiple using gRNAs. Multiplexing with CRISPR/Cas has been demonstrated in major crops such as soybean 113 and maize 114 as well as in some orphan crops such as Eggplant,115 foxtail millet 116 and Chickpea.117 In addition, by utilizing CRISPR/Cas9 single- and multi-gene knockout systems to target SiALS and SiACC genes in foxtail millet protoplasts,116 developed a homozygous herbicide-tolerant mutant plant using the Cytosine Based Editor to target SiALS gene. Furthermore, Badhan et al.117 demonstrated the knockout of 4-coumarate ligase (4CL) and Reveille 7 (RVE7) genes in the chickpea protoplast using DNA-free CRISPR/Cas9 editing. High-efficiency editing was achieved for the RVE7 gene in vivo compared to the 4CL gene. This reveals that CRISPR/Cas9 can be used to target agronomically important traits in chickpea.",
+      "textSha256": "56e789d7002e4d6a64d5ae8cd8a00e3bff4ebb2af2dfe96a229db6eb96b69a13",
+      "section": "CRISPR/Cas",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:5f698e0bdf5ff8404a9eae148623ccd8898ee097ab23b4c07ff0bb92df9826fb",
+      "text": "PPB method has been especially useful for maize growers in the USA and Portugal and farmers’ input was central to the success of the program. The US project was an equal partnership between farmers and researchers from the start, while the Portuguese project began with researchers who later sought farmer collaboration. In the US, the ‘Who gets kissed?’ project was initiated by an organic vegetable grower and a scientist from a nonprofit research institute, later joined by a public sector university plant breeder. The project aimed to develop an open-pollinated sweet maize variety under organic systems. Farmers and researchers collaboratively evaluated quality, making the breeding process more social than traditional methods. They completed five cycles of selection and, in 2014, released the variety ‘Who Gets Kissed?’ allowing regional breeding projects to adapt it to local conditions.132",
+      "textSha256": "5f698e0bdf5ff8404a9eae148623ccd8898ee097ab23b4c07ff0bb92df9826fb",
+      "section": "Collaborative efforts",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:5fe4aeb7f6ac48175d9f881dc9a1be3a7603eb764527caa2c587642efd133d2b",
+      "text": "ps via conventional breeding, Genome-Wide Association Studies (GWAS), modern biotechnology, and computational technology will also hasten orphan crop improvement for wide acceptability and utilization.74",
+      "textSha256": "5fe4aeb7f6ac48175d9f881dc9a1be3a7603eb764527caa2c587642efd133d2b",
+      "section": "Research strategies for improvement",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:611aefa380f7b2fc97b38063d3db289c4d854ce61153ae4aec1ce7495fc423f6",
+      "text": "Genebanks should aim to provide comprehensive knowledge of germplasm accessions, their relationships, descriptive characters, and optimal evaluation methods. They should adopt genotypic-based plant identification to establish well-resolved phylogenetic relationships between cultivated species and their Crop Wild Relatives, aiding gene discovery and defining strategies for crop improvement.137 Additionally, core collections based on genetic variation and specific traits should be developed for orphan crops to enhance their use in improvement programs. High-throughput phenotyping combined with genotyping should be employed to study functional genetic variation and discover markers for economically important traits efficiently.138 Allele mining, including methods like eGWAS, should be applied to all orphan crops to uncover alleles for climate resilience, prioritizing their conservation and use in breeding resilient crops. This information from genebanks serves as a foundation for breeders to expedite orphan crop improvement efforts.137",
+      "textSha256": "611aefa380f7b2fc97b38063d3db289c4d854ce61153ae4aec1ce7495fc423f6",
+      "section": "Role of the genebanks",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:62830f7de17bcde02fef2ca726f24f56b0f6c20c5e421efb43ca466df6ffe01c",
+      "text": "In Peru and Bolivia, IFAD funded a project to enhance the use of orphan crops, focusing on the case of Andean grains (quinoa, cañahua, and amaranth). Improved varieties of quinoa, cañahua, and amaranth were developed and disseminated using methods, including the PPB method. The project had a positive impact on the production, conservation, and income generation of Andean grains.123",
+      "textSha256": "62830f7de17bcde02fef2ca726f24f56b0f6c20c5e421efb43ca466df6ffe01c",
+      "section": "Collaborative efforts",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:65c70ede0fadaf10c439ed326eb49d92ef8e8af8c7e9676a1a8332a684d24af5",
+      "text": "Clustered regularly interspaced short palindromic repeats (CRISPR)/CRISPR-associated proteins (Cas) is the most straightforward, adaptable, and precise strategy for genetic manipulation in plants. Genetic manipulation such as gene knockout, promoter editing, gene knock-in, base editing, and prime editing using the CRISPR/Cas9-assisted gene editing technology has been applied to major crops with success rates some of which include Medicago truncatula and soybean,105 cowpea,106 rice,107 cassava,108 wheat,109 tomatoes,110 and alfalfa.111 CRISPR/Cas9-assisted gene editing technology has also been applied to some orphan crops with a success rate. Phytoene desaturase (PDS) knockout has been achieved in the first application of CRISPR in foxtail millet (Setaria italica) protoplasts. This indicates that the technology can be used to improve millet.112",
+      "textSha256": "65c70ede0fadaf10c439ed326eb49d92ef8e8af8c7e9676a1a8332a684d24af5",
+      "section": "CRISPR/Cas",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:6607fb147c594bf3d446a27f063087a186e0fa833a71e0515ed795944a1c2c69",
+      "text": "tions such as bean common mosaic virus (BCMV) which limit the yield of AYB;40 (iii) mutation in AYB.41–43",
+      "textSha256": "6607fb147c594bf3d446a27f063087a186e0fa833a71e0515ed795944a1c2c69",
+      "section": "African Yam Bean (Sphenostylis Stenocarpa (Hochst. Ex A. Rich))",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:7182b6e7d69ea6ee1be9dcf796da36cde5bdbd13204de7185bfb8528f11d2d68",
+      "text": "Before its genetic and genomic resources were available in 2005, chickpea – currently ranked as the second most significant legume in the world – was considered an orphan crop.150,151 Chickpeas are generally grown by rural farmers in dry and semi-arid regions. However, due to their nutritional benefits, socioeconomic importance, and ability to adapt to a variety of climatic conditions, chickpea popularity has increased.152 Furthermore, through scientific research, production techniques, marketing tactics, value addition, and international collaboration, this native crop has developed into a global crop.153 In recent times, scientific research has made it possible for chickpeas to undergo substantial genetic advancements, which have led to improvements in their nutritional quality, disease resistance, and productivity.154 Organizations such as the ICRISAT, ICARDA, and National Agricultural Research Centers, with funding from organizations such as the FAO, IFAD, and Bill and Melinda Gates Foundation, managed breeding programs that led to the development of improved varieties, which aided its commercialization.150",
+      "textSha256": "7182b6e7d69ea6ee1be9dcf796da36cde5bdbd13204de7185bfb8528f11d2d68",
+      "section": "Chickpea (Cicer Arietinum L.)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:7257a481b94e0dade936f8160b592474a0c2fab18f3ae73c18bac3235d690fe0",
+      "text": "There is growing global interest in new foods and products that can enhance health and nutrition. This trend presents an opportunity to develop markets for non-staple crops, potentially benefiting impoverished communities.120 Market, commercialization, and demand limitations are key aspects in promoting any orphan crop. These limitations are often due to the stigma of food of the poor that often accompanies these traditional crops in any country. Promoting the nutritional benefits of orphan crops through consumer education, organizing cooking demonstrations and workshops to showcase their versatility, and developing clear labeling and certification standards can build consumer trust and increase preference for these crops, thereby boosting their production.121 Popularizing consumption and enhancing market image through partnerships with food companies can address these challenges, as demonstrated by Andean grains. For example, a partnership with the Bolivian coffee shop chain “Alexander Coffee” promoted these grains through marketing campaigns and innovative food recipes, directly linking farmers to the chain for raw material supply.122 New food products incorporating Andean grains",
+      "textSha256": "7257a481b94e0dade936f8160b592474a0c2fab18f3ae73c18bac3235d690fe0",
+      "section": "Market development",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:7a4485934d748b0bbbb3cc55a0a39b70423904317c944340f2791a31187a5e79",
+      "text": "Collaborative efforts among international and national research institutions for the development and improvement of orphan crops are instrumental. Such collaborations facilitate the sharing of knowledge, resources, and technologies, resulting in significant advancements in crop improvement.191 These partnerships are vital for conducting comprehensive research, developing superior germplasm, and ensuring that improved varieties reach farmers. Market development strategies are crucial for the commercial success of orphan crops. Developing market-specific traits, such as gluten-free properties or enhanced nutritional content, can open new commercial opportunities and increase the value of these crops.18 International recognition and marketing campaigns can elevate the status of these crops, facilitating their entry into global markets. Additionally, creating local and regional value chains can enhance market access and income opportunities for smallholder farmers.92 Supportive government policies and investments play a crucial role in the commercialization and market development of orphan crops. Government-backed programs that promote these crops as cash crops and support processing i",
+      "textSha256": "7a4485934d748b0bbbb3cc55a0a39b70423904317c944340f2791a31187a5e79",
+      "section": "Lesson learned from successful intervention",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:7bfae486a9f6aa0e7aafdb540b37f7c470271eb54d5fe0ba9ee7c8fca118c9b1",
+      "text": "Zombi pea, an orphan legume is the least known of the domesticated Vigna spp. It is known to be of African origin and it exists in two forms (i.e. seeds and tubers (storage roots). Zombi pea is also grown in Southeast Asia, Australia, and India.24,25 It is believed that the tuber type originated in Asia, whereas the seed type originated in Africa.25 Compared to sweet potatoes and tapioca, the protein content of Zombi pea tubers was found to be up to eight times higher. The Vigna vexillata tuber is one of the domesticated Vigna species that has received the least attention in terms of genetic resource research, particularly in India. Despite their worth, collections from Africa have drawn greater interest than those from Southeast Asia, which includes India.26 The genetics of domestication traits in zombi pea were investigated using QTL analysis.25,27 Other QTLs detected in Zombi pea include those for salt tolerance,28 and bruchid resistance.29 More QTLs for abiotic and biotic stresses need to be identified to initiate marker-assisted selection for breeding programs.",
+      "textSha256": "7bfae486a9f6aa0e7aafdb540b37f7c470271eb54d5fe0ba9ee7c8fca118c9b1",
+      "section": "Zombi Pea (Vigna Vexillata (L.] A. Rich)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:7fa36b045a5c5ad55d47ad56b7947d480d023cb8fd02523574d3a8465fae5e91",
+      "text": "These are effective methods for hastening orphan crop improvement since the techniques do not require biosafety regulations as they are free of transgenes. TILLING is a reverse genetic technique that uses traditional mutagenesis followed by high-throughput mutation detection. It is applied to the induced mutagenized population while Eco-TILLING is applied to the natural population.95 Eco-TILLING was used to identify single nucleotide polymorphisms (SNPs) and small insertions/deletions (INDELS) in a collection of mung bean accessions. A total of 157 DNA polymorphisms in the collection were discovered in the collection of limited diversity.96 Desi and Kabuli chickpea accessions are known to have low genetic polymorphism. However, employing eco-TILLING found approximately 31% phenotypic variation for 100 seed weights.97 TILLING and Eco-TILLING have been applied to very few orphan crops to access their diversity but are yet to be used on several orphan crops in inducing mutagenized populations for their improvement.",
+      "textSha256": "7fa36b045a5c5ad55d47ad56b7947d480d023cb8fd02523574d3a8465fae5e91",
+      "section": "TILLING (Targeting induced local lesions in genomes) and Eco-TILLING",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:8328215e4fa6fb65b0ce7c6620744f4de7d9470289431a850cf977d9d4645a40",
+      "text": "Approximately 1% of accessions conserved in different global germplasm repositories have been exploited for crop improvements. The use of plant genetic resources for developing new varieties has not changed much since 2006, according to reports from the FAO.135 Few success stories have been reported regarding the use of alleles from traditional landraces in elite breeding programs,136 likely due to the lack of knowledge regarding the potential usefulness of conserved germplasm and the capacity to identify and transfer useful alleles to improved varieties.137",
+      "textSha256": "8328215e4fa6fb65b0ce7c6620744f4de7d9470289431a850cf977d9d4645a40",
+      "section": "Role of the genebanks",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:8a71641fcea636fa62ec6ed65aa094f53c2fe4042205bd1b80b8d8a128661ae1",
+      "text": "This method of breeding is extensively utilized in staple crops and has begun to be employed in some of the orphan crops including barley,88 cassava,89 pearl millets,90 peanuts,91 and some perennial plants.92 The development of molecular markers was once a time-consuming and labor-intensive process. However, the advent of next-generation sequencing (NGS) has enabled the development of large-scale molecular markers, including microsatellite or simple sequence repeat (SSR), insertion-deletions (InDels), and single nucleotide polymorphisms (SNP), this has also made the turnaround time for crop improvement faster.92 The identification of molecular markers underpinning phenotypic traits through studies such as GWAS, and bi-parental QTL explains the genetic basis of such traits making the manipulation of the trait faster and easier thereby enabling the development of new varieties via marker-assisted breeding. 93",
+      "textSha256": "8a71641fcea636fa62ec6ed65aa094f53c2fe4042205bd1b80b8d8a128661ae1",
+      "section": "Marker assisted breeding",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "cassava": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:8d7eecfd1a8abc253443421dee6a85914dd2d07dca3af91b5c58bc7ba7b66bd0",
+      "text": "PPB has also been implemented in developing countries where farmers with limited resources grow their crops in marginal lands of remote regions. It is also implemented in areas where the technology transfer or adoption of modern cultivars is low (as farmers are not comfortable with taking the risk of replacing their well-known and reliable traditional varieties with new varieties) or where modern cultivars are not available, this is the case for orphan crops.134",
+      "textSha256": "8d7eecfd1a8abc253443421dee6a85914dd2d07dca3af91b5c58bc7ba7b66bd0",
+      "section": "Collaborative efforts",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:8ee3bda343203af26a972c9363983d3bd4164461496a16343713bbb6ccb8708e",
+      "text": "African yam bean (AYB) is a neglected legume that can also contribute toward alleviating food insecurity in sub-Saharan Africa.30 It is grown mainly for the nutritious seeds in western Africa while the tubers are utilized in eastern and central Africa. It is also a source of animal feed.31 AYB is consumed by some hypertensive, diabetic patients who have cardiovascular diseases in Nigeria.32 The low amount of sodium present in AYB seeds makes them suitable for consumption among hypertensive patients. Also, AYB is the right choice for diabetic patients because the rate of digestion is prolonged, avoiding the accumulation of sugar in the blood.33 The ability of African yam bean to be used during inter-cropping is of great benefit because it establishes nitrogen fixation in the soil.34,35 Reported that the lectins extracted from African yam bean are insecticidal. Recent findings revealed SNP alleles associated with some nutritional traits and seed size traits have been identified in AYB.36,37 Other studies recently carried out on AYB include (i) further studies to identify genetic diversity among some AYB accessions toward crop improvement;36,38,39 (ii) identification of diseases/infec",
+      "textSha256": "8ee3bda343203af26a972c9363983d3bd4164461496a16343713bbb6ccb8708e",
+      "section": "African Yam Bean (Sphenostylis Stenocarpa (Hochst. Ex A. Rich))",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:8eec99a121dd5424300e8e6be00e57d533b673a7b8948e0167b415b9dc4bf6af",
+      "text": "Once regarded as a traditional ‘peasant food,’ quinoa has remarkably evolved into a globally traded commodity. This transformation is mainly due to its status as a ‘superfood,’ celebrated for its exceptional nutritional content and adaptability to diverse growing conditions. Its superior nutritional qualities and the growing demand for healthy, gluten-free foods have been key drivers of its worldwide popularity. However, local quinoa varieties typically have low yields and are prone to lodging, shattering, and pest infestations.146 In response to the high demand for quinoa, research initiatives have aimed at enhancing yield, disease resistance, and processing characteristics, leading to the release of improved varieties.147 Furthermore, the commercialization of quinoa has been greatly influenced by genetic advancements, market development strategies, and the establishment of international supply chains. For example, the United Nations’ declaration of 2013 as the “International Year of Quinoa” significantly raised global awareness about the crop’s nutritional and cultural importance. This initiative, along with marketing campaigns, improved agronomic practices, and international tra",
+      "textSha256": "8eec99a121dd5424300e8e6be00e57d533b673a7b8948e0167b415b9dc4bf6af",
+      "section": "Quinoa (Chenopodium Quinoa)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:8f9192dfa35826063a0dd3db85367dee2b6905ddc89b447348f63da854a80840",
+      "text": "also been instrumental in promoting their adoption as a commercial crop.176",
+      "textSha256": "8f9192dfa35826063a0dd3db85367dee2b6905ddc89b447348f63da854a80840",
+      "section": "Sweet Potatoes (Ipomoea Batatas)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:912b877409dd4accbfb2d6ce033557d3d273b4b4e19530cb0107554709bdf93c",
+      "text": "Next-generation sequencing (NGS), which allows for the sequencing of the whole genome of many crops and their wild relatives, is an efficient way to facilitate the domestication of desired genes in orphan crops, thereby hastening their improvement.78 Over the years, as scientific research has shifted focus to orphan crops, whole genome sequences of some orphan crops have been carried out. Genome sequencing has enabled the identification of upstream regulatory elements of genes and the fine-tuning of the expression of target genes, and all these are possible due to the advent of NGS approaches. These approaches have made it possible to quickly identify target genes and manipulate such genes to bring about new improved crop varieties in a shorter period. A number of orphan crops’ whole genome has been sequenced (Table 1). Zhang et al.94 sequenced the genome of foxtail millet and reported that around 1500 genes are unique to this crop, where about 580 genes were marked as ‘response to water.’ Reannotation of these genes provided insights into their classification, wherein a few stress-responsive genes were characterized at a genome-wide level.,65 developed a de novo genome assembly of",
+      "textSha256": "912b877409dd4accbfb2d6ce033557d3d273b4b4e19530cb0107554709bdf93c",
+      "section": "Whole genome sequencing",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:91354235b5a60f55b3d6c52160c0897c8d7128c1571a726b23ce8f2d5bff8ece",
+      "text": "rker-assisted selection.168 Cassava, being a household staple food and the high demand for industrial starch products increased its awareness and commercialization.169 In the highest cassava-producing nation, Nigeria, cassava commercialization and market promotion programs were implemented between 2002 and 2008.170 This program, backed up with government policies saw to the development and distribution of cassava varieties resistant to cassava mosaic disease (CMD), promoting investment into cassava micro-processing and supporting small and large-scale processing industries. Value-added products such as High-Quality Cassava Flour (HQCF), starch, glucose syrup, and ethanol were produced by small and micro-scale processors increasing the production of cassava by 10 million tonnes in the six years of implementation.165",
+      "textSha256": "91354235b5a60f55b3d6c52160c0897c8d7128c1571a726b23ce8f2d5bff8ece",
+      "section": "Cassava (Manihot Esculenta)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:97d5b621104b662ff626c08757f336af045c2a1d4db9f28c3693dc51fc2183bc",
+      "text": "Agricultural policies and institutions play a crucial role in crop development by providing support, guidance, and resources to farmers and agribusinesses. These policies and institutions help promote sustainable agricultural practices, enhancing research and development, and ensuring the availability of necessary resources for crop production.124 For instance, national agricultural research systems in the developing world have been instrumental in the development and diffusion of modern crop varieties, contributing significantly to the Green Revolutions observed across various food crops such as wheat, rice, maize, and others.125 The United Nations General Assembly (UNGA) conventions have identified several developmental strategies to transform production systems, including: increasing research investments to explore the climate resilience and nutritional characteristics of underused and orphan crop species; providing greater support for their inclusion in food security policies and programs; encouraging their use to diversify farming systems and create more biodiverse landscapes and healthier ecosystems; and upgrading their value chains and markets to ensure their sustainable use",
+      "textSha256": "97d5b621104b662ff626c08757f336af045c2a1d4db9f28c3693dc51fc2183bc",
+      "section": "Policy and institutional support",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:9aa7f197d91488a3a8fbb371f049f6ee952aefbc859890842692876be868f6b3",
+      "text": "weet potatoes.184 New bioinformatics tools and pipelines have been developed to facilitate genetic and genomic research in the complex hexaploid sweet potato.185 The Ipomoea batatas genome browser, the Ipomoea Genome Hub, and the Sweet potato GARDEN are databases that provide access to the sweet potato genome, RNA-seq data, and other genomic resources.177",
+      "textSha256": "9aa7f197d91488a3a8fbb371f049f6ee952aefbc859890842692876be868f6b3",
+      "section": "Sweet Potatoes (Ipomoea Batatas)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:9c1616f8349ccd0eda25944482e88c7aeebbc7dcb80d8e1ef5682b46da82bbfc",
+      "text": "Targeted efforts on improving yield, disease resistance, and market appeal are crucial for the success of these crops.189 The use of advanced breeding techniques, such as marker-assisted selection, molecular breeding, and interspecific hybridization could be used to develop superior varieties that can overcome obstacles like pests, diseases, poor soil quality, and suboptimal agronomic practices, which often hinder the productivity and appeal of orphan crops. These advancements have accelerated breeding efforts and improved crop performance, making these crops more competitive in the market.190",
+      "textSha256": "9c1616f8349ccd0eda25944482e88c7aeebbc7dcb80d8e1ef5682b46da82bbfc",
+      "section": "Lesson learned from successful intervention",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:9eccc34fa43ce45b6f829a830c9f6dc8dadcc88c85f9648bb514bf5b4d089a1c",
+      "text": "Recent collaborative efforts among international and national research institutions in India, several African countries, Nepal, and Sri Lanka – such as ICAR, KALRO, NaSARRI, EIAR, ICRISAT, and ICARDA – have focused on developing new and improved finger millet cultivars. This global collaboration has resulted in the registration of 143 advanced cultivars by ICRISAT, which now benefits farmers in Kenya and India, with reported yields of up to 10 tons per hectare. These advancements are not just improving farmer incomes and health but also contribute to the shared mission of sustainable agriculture.144 The recent completion of finger millet genome sequencing is a significant milestone in enhancing future breeding and improvement efforts.145",
+      "textSha256": "9eccc34fa43ce45b6f829a830c9f6dc8dadcc88c85f9648bb514bf5b4d089a1c",
+      "section": "Finger Millet (Eleusine Coracana)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:a186ec3f4e6d92dbb24870551a5e2ee90d82404d630b5475cad078ffa694f094",
+      "text": "In the Netherlands, farmer-breeders worked closely with commercial breeding companies for collaborative potato breeding. The model was successful and contributed significantly to developing a diverse portfolio of potato varieties for the national and international markets.133",
+      "textSha256": "a186ec3f4e6d92dbb24870551a5e2ee90d82404d630b5475cad078ffa694f094",
+      "section": "Collaborative efforts",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:a410baa2f168c9d51abc2e8aa5ccaa77a391db9742a33c3936884ea34c486d01",
+      "text": "Research attention is shifting toward orphan crops as a result of a renewed awareness of their potential as nutrient-dense, adaptable to a variety of food systems, and tolerant of suboptimal growing conditions.5 The potential orphan crops possess has made them important in ensuring food and nutritional security as well as agricultural sustainability. They are well suited for sustainable agriculture since they are more resilient to biotic and abiotic stressors and make better use of water and soil nutrients. The climate resilience traits some orphan crops possess have made them significant in ensuring the continued production of food in these climate-changing times.6 Due to their nutritious nature, they have the potential to improve nutritional security and their inclusion to complement major crops in diet and farming practices ensure food system and agricultural diversification. Additionally, some of them contribute to sustainable and healthy diets as they possess medicinal properties, exemplifying functional foods, thereby highlighting their value in transforming food systems.7 Furthermore, they can strengthen the economies of emerging nations because they require low input to cul",
+      "textSha256": "a410baa2f168c9d51abc2e8aa5ccaa77a391db9742a33c3936884ea34c486d01",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:a680b80333deb37133f4eddfb1ec589e488653b600421a2bc29788f8a464d0b1",
+      "text": "Bread wheat (Triticum aestivum) has numerous participatory breeding (PPB) projects, often stemming from farmers’ needs for organic and artisanal bread-making varieties. Key motivations include unmet farmer needs, genotype-by-environment interactions, and logistics. PPB projects involve decentralized selection and addressing issues like Fusarium and pre-harvest sprouting, with farmers and researchers collaborating. Successful projects show that farmer-developed varieties can yield equivalent to modern varieties with added desirable traits and more excellent stability. Market acceptance is crucial for farmers, who often focus on value-added production through local mills and bakeries.132",
+      "textSha256": "a680b80333deb37133f4eddfb1ec589e488653b600421a2bc29788f8a464d0b1",
+      "section": "Collaborative efforts",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:abe8bd3edc0ae81e1464cce83adc4fd06f43664dd48971276a7ba5c807b959d4",
+      "text": "Presently, there are over 200 improved varieties of chickpea151 and the adoption of these improved varieties has significantly increased the income of chickpea farmers thereby reducing household poverty.155 The availability of draft genome assemblies, comprehensive genetic and physical maps, a vast number of SSR and SNP markers, millions of SNPs, and various high-throughput and low-cost marker genotyping platforms of chickpea has led to the development of superior lines. These lines exhibit enhanced drought tolerance, and resistance to Fusarium wilt and Ascochyta blight, making their way to both farmers’ fields and markets.151 Chickpea is now being cultivated in over 57 countries with India, Australia, Canada, Turkey, and Mexico being the top producers and exporters.156 Consumers increasing demand for plant-based proteins, awareness of the nutritional benefits of chickpea and the utilization of chickpea protein to produce several chickpea-based products such as hummus, chickpea flour, milk, butter, and snacks have also significantly influenced the extent of its market reach.157 The advancement of chickpeas from local staple food to a widely cultivated crop through breeding initiati",
+      "textSha256": "abe8bd3edc0ae81e1464cce83adc4fd06f43664dd48971276a7ba5c807b959d4",
+      "section": "Chickpea (Cicer Arietinum L.)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:ad11cf129b1d2aa08964f91bfeead44f5729190c52c82282076ad8dd1a85a26a",
+      "text": "In addition, in mung bean, Genotype-by-Sequencing GWAS identified 116 SNPs in 61 protein-coding genes. Sixteen of these protein-coding genes have been found to enhance phosphorous uptake and utilization efficiency. Six of these genes showed high expression in the root, shoot apical meristem and leaf. The SNPs in three of these genes have been validated using a Sanger sequencing approach.99 Also, on mungbean, Xu et al.100 identified 19 QTLs containing 32 SNPs that were significantly associated with alkali tolerance on nine chromosomes at the germination stage. Using GWAS, Uba et al.98 identified a total of 27 significant marker-trait associations (MTAs) for seed color, days to flowering, days to maturity, terminal leaf length, terminal leaf width, number of seed per pod, pod width in Bambara groundnut. A total of 17 candidate genes were identified, varying in number for different traits for the above-mentioned traits. Marker-trait association analysis in moth bean revealed 29 potential genomic regions for the trait days to 50% flowering.101",
+      "textSha256": "ad11cf129b1d2aa08964f91bfeead44f5729190c52c82282076ad8dd1a85a26a",
+      "section": "Genome-wide association studies (GWAS)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:b48eca53ef3d22164b194996ba2cee27e46d01a2741dfeab90904fb63c527834",
+      "text": " were developed, and their nutritional benefits were promoted to increase consumption and inclusion in government programs.123",
+      "textSha256": "b48eca53ef3d22164b194996ba2cee27e46d01a2741dfeab90904fb63c527834",
+      "section": "Market development",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:bc0f089349801fc0b0f7dd89f8a8ef2637e9c956a181c6303947c274b11aad21",
+      "text": "Bambara groundnut, native to sub-Saharan Africa, has gained recognition for its nutritional value, drought tolerance, ability to improve soil fertility through nitrogen fixation, and potential for sustainable agriculture.159,160 Though an orphan crop, through collaborative efforts, bambara groundnut has experienced a remarkable transformation over the years.159 The success of Bambara groundnut improvement can be attributed to the establishment of the International Bambara Groundnut Network (BAMNET), a global consortium of researchers, breeders, and development organizations.161 BAMNET has played a crucial role in the genetic characterization, evaluation, and improvement of Bambara groundnut germplasm, leading to the development of enhanced yield potential, pod characteristics, and drought-tolerant, and nutritionally superior varieties making them more suitable for mechanized harvesting and processing.162 Commercialization efforts have focused on promoting its nutritious attributes in both local and international markets, contributing to enhanced food security and income generation for smallholder farmers.163",
+      "textSha256": "bc0f089349801fc0b0f7dd89f8a8ef2637e9c956a181c6303947c274b11aad21",
+      "section": "Bambara Groundnut (Vigna Subterranea)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:bce612153223ec5b0a5676c116d2c75535620cb6eb956252b8da1a28daad43e5",
+      "text": "The timing of the release of genotypes to farmers has a considerable impact on breeding. In conventional breeding, the breeding cycle takes roughly three to seven years, while the yield, disease, and quality tests take about four years, and the variety release takes an additional one to three years. Long-term improvements are made to a single gene or variety. As a result, a technique known as “speed breeding” has been devised, which involves altering day-light and duration in order to abbreviate the life cycle.102 It also enables rapid generation advancement by growing plant populations under controlled photoperiod and temperature regimes to hasten their growth and development. It can play a role in the rapid development of improved crop varieties supporting the cultivation, production, and utilization of orphan crops at a large scale. Using this technology, there was a significant reduction in the time taken for anthesis to occur in spring wheat (Triticum aestivum), durum wheat (Triticum durum), barley (Hordeum vulgare), Chickpea (Cicer arietinum), and canola (Brassica napus) planted in a temperature-controlled glasshouse fitted with high-pressure sodium lamps. This significantly ",
+      "textSha256": "bce612153223ec5b0a5676c116d2c75535620cb6eb956252b8da1a28daad43e5",
+      "section": "Speed breeding",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:bd1eaea4b9bce8e288ce823c77d9c1cd4205e286bbb0b23713705d4b6f126e22",
+      "text": "The journey of sweet potatoes from being an orphan crop to a staple crop is a remarkable success story, especially in regions like Africa and Asia. Initially regarded as a poor farmer’s crop, orange-fleshed sweet potatoes (OFSP) have gained recognition for their nutritional benefits, particularly in combating Vitamin A deficiency.172 While their strong flavor and high sweetness levels initially posed challenges to their popularity, concerted efforts in breeding, agronomy, and nutritional advocacy have played a significant role in overcoming these challenges.173 Breeding efforts focusing on enhancing β‐carotene, dry matter, and sugar content may have enhanced the transformation of sweet potatoes into a staple crop.174 Additionally, the development of value-added food products and the realization of sweet potatoes’ health benefits, such as low glycemic index and suitability for diabetics, have further solidified sweet potato’s position as a staple crop with significant importance and potential for diverse applications.175 Furthermore, efforts to increase awareness, investment in crop improvement, improve postharvest management, and expand market demand for sweet potato products have ",
+      "textSha256": "bd1eaea4b9bce8e288ce823c77d9c1cd4205e286bbb0b23713705d4b6f126e22",
+      "section": "Sweet Potatoes (Ipomoea Batatas)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:c288d806bf4078ef2d93156fbc24aece6deccad8da7f5dfecaad568bfc192f52",
+      "text": "ng to identify best management practices and provide financial support for orphan crops.5",
+      "textSha256": "c288d806bf4078ef2d93156fbc24aece6deccad8da7f5dfecaad568bfc192f52",
+      "section": "Policy and institutional support",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:c31b13d420b11f178e40475cc21b89fd40b2855196b18768addee5e90b9687a2",
+      "text": "atures from the images. This high-throughput phenotyping tool can be used to collect phenotypic data from large orphan cereal populations, causing a transformation in their genetic improvement.83 More so Großkinsky et al.,84 in combining multi-omics and advanced phenotyping discussed how these techniques can facilitate the generation of climate-smart Camelina sativa (camelina, gold-of-pleasure, false flax) – an orphan oilseed crop.",
+      "textSha256": "c31b13d420b11f178e40475cc21b89fd40b2855196b18768addee5e90b9687a2",
+      "section": "High-throughput phenotyping",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:c745de7fe6c25d08b33530942e8a022853a918b9b54bbe10719fca9ca865ab2b",
+      "text": "Finger millet, a staple food in East Africa and South Asia, exemplifies successful efforts in improving and commercializing orphan crops.120 It is known for its climate resilience against drought and is valued for its nutritional properties and health benefits. Despite these advantages, the cultivation area of minor millets like finger millet declined globally, with an annual production hovering around 3 million tonnes due to challenges such as pests, diseases, striga weed, poor soil quality, suboptimal agronomic practices, and inadequate product development strategies.120,140",
+      "textSha256": "c745de7fe6c25d08b33530942e8a022853a918b9b54bbe10719fca9ca865ab2b",
+      "section": "Finger Millet (Eleusine Coracana)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:c763ad23fbf42f81f9967bdbbf8ba3f16abf25242ad4d9a1b2cb47f888d5fb07",
+      "text": "In terms of genomics, a genome sequencing initiative was officially launched in 2012. By 2015, the initial reference genome for the wild diploid sweet potato relative, Ipomoea trifida, was published, followed by the release of the sweet potato reference genome in 2017.177 Over the past few decades, traditional breeding and molecular breeding approaches have been widely applied to sweet potatoes and have resulted in the development of many new cultivars with improved yield, nutrient content, pest resistance, and other quality factors.178 Molecular breeding strategies, including marker-assisted selection and genomic selection, are being explored for sweet potato improvement. Numerous quantitative trait loci (QTLs) using biparental179,180 and GWAS181,182 have been identified for agronomic trait, quality traits, and biotic resistance in sweet potato Moreover, advanced genomic methods like CRISPR-Cas9 (clustered regularly interspaced short palindromic repeats-CRISPR-associated protein 9)-mediated mutagenesis via genome editing has also been used to develop improved varieties on starch quality.183 Methods like genomic selection (GS) have also been applied to accelerate genetic gains in s",
+      "textSha256": "c763ad23fbf42f81f9967bdbbf8ba3f16abf25242ad4d9a1b2cb47f888d5fb07",
+      "section": "Sweet Potatoes (Ipomoea Batatas)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "pest": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:d19852e59fa5d42df423a9b1df12d5e34b5a0fa7b0a683885efacb76af7da666",
+      "text": "This involves the sharing of knowledge, resources, and technologies between countries, international organizations, governments, research institutions, and the private sector to tackle common challenges in crop improvement. Models such as Participatory Plant Breeding (PPB) could be utilized to facilitate the smooth collaboration between stakeholders. This breeding model involves farmers, government, private companies, research institutes, consumers, and other stakeholders in breeding improved crop varieties and ensuring that new varieties meet the needs and preferences of all those involved.128 This comprises sharing knowledge, making decisions, and pooling resources throughout the entire process of breeding crops, from initial planning to product launch. By understanding the needs and preferences of these groups, developers can create crop varieties that meet market demands with high adoption rates, improve farmers’ livelihoods, and contribute to food security.129 The PPB approach integrates biological, psychological, and social dimensions, proving effective in promoting food sovereignty.130",
+      "textSha256": "d19852e59fa5d42df423a9b1df12d5e34b5a0fa7b0a683885efacb76af7da666",
+      "section": "Collaborative efforts",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:d3cc0e91b2b28e894dc10429ddc8139582e7d134cc37db1075fc90ba51ec8c9f",
+      "text": "The success of this technology in these crops shows promise for its application in other orphan crops to target traits beneficial to farmers and consumers. However, in-depth bioinformatic, genomic, and transcriptomic information, and optimization methods for the transformation and regeneration of orphan crops are important for their improvement as the technology relies on characterized functional genes and efficient transformation and regeneration protocols.118 Therefore, information from studies such as whole genome sequencing, QTL, GWAS, marker-assisted selection, genetic transformation, and regeneration in orphan crops is crucial.74 Advantageously, the genome of some orphan crops such as African yam bean and Adzuki bean is being sequenced, and that finger millet assembled by the AOCCC119 and the genome of pigeon pea has been sequenced by Varshney et al.62 and white fonio millet by Wang et al.73 Information obtained from these sequences can be used to acquire genomic targets for designing gRNAs for CRISPR/Cas gene editing in these crops. As demonstrated in major crops and some orphan crops, improvement of orphan crops using the CRISPR/Cas technology is achievable.118",
+      "textSha256": "d3cc0e91b2b28e894dc10429ddc8139582e7d134cc37db1075fc90ba51ec8c9f",
+      "section": "CRISPR/Cas",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:df2311ebc3d16d6e90f98b498d5bf02e9088ca4103824b2b7f41dfed76459431",
+      "text": "Over the years a variety of high-throughput phenomics methods have been used for phenotyping trait-specific characters including growth, phenology, physiology, disease incidence, insect damage, and drought tolerance in major crops, this has accelerated the period between breeding cycles in these crops.80 This can also be replicated in orphan crops to provide the same advantage 81 since it is evident that orphan crops will need more efficient phenotyping to dissect important traits they possess. Not only does high-throughput phenotyping hasten the breeding cycle it also enables the fast and accurate measurements of many important traits in model and non-model plant species. For example, the use of high-throughput phenotyping of field-grown cassava in the ongoing ‘cassava source-sink project’ will hopefully overcome some of the limitations of single-trait engineering which will lead to the rapid enhancement of cassava as an orphan crop.82 In addition, images of more than one thousand sorghum (Sorghum bicolor) panicles from 272 genotypes comprising a subset of the Sorghum Association Panel were used to create a phenotyping pipeline that extracted unidimensional and multidimensional fe",
+      "textSha256": "df2311ebc3d16d6e90f98b498d5bf02e9088ca4103824b2b7f41dfed76459431",
+      "section": "High-throughput phenotyping",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "drought": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:df692699b6af579138ef8b3008e15a39ca019391ff5541dbcfedd8930ed4446f",
+      "text": "de agreements, facilitated quinoa’s entry into global markets.148 Moreover, the commercialization of quinoa has had notable socioeconomic impacts both in the Andean region and globally. For smallholder farmers in the Andes, the increased demand for quinoa has resulted in higher incomes and improved livelihoods.149",
+      "textSha256": "df692699b6af579138ef8b3008e15a39ca019391ff5541dbcfedd8930ed4446f",
+      "section": "Quinoa (Chenopodium Quinoa)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:e09c25f45851bf0e362eaab174c5fc0cec253c335738420bc56be34fa1c2f9b9",
+      "text": "With the exponentially growing population rate and the lack of available arable land, humanity is facing enormous challenges that have resulted in food security being threatened.1 Due to the limited number of stable crops and their ability to withstand climate change, scientists and breeders have shifted focus to looking at alternative methods of ensuring future food security. Breeders have discovered germplasm (local landraces or crop wild relatives) with advantageous traits and have introduced the adaptive alleles into superior varieties. Despite significant efforts and numerous breakthroughs in developing climate-resilient crops, yields have begun to plateau due to the adverse effects of extreme weather conditions in some years and some regions of the world.2 Neglected, orphan, underutilized, or opportunity crops offer an important connection in the ongoing problem of food security. These scientifically ignored crops are specially adapted to the local environmental circumstances, are used as part of local meals, and have contributed to the economic stability of farmers.3 They serve as a large gene pool for advancing crops in the future and are crucial to the world’s food and nut",
+      "textSha256": "e09c25f45851bf0e362eaab174c5fc0cec253c335738420bc56be34fa1c2f9b9",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:e274cedfbbd6ebbd98ec47daaa531472ccb52337fc339ac26f9200cafeb69136",
+      "text": "Winged bean is cultivated mainly for its pods, seeds, and tubers. It is one of those crops that has benefited from selective breeding by creating lines that are less photoperiod-vulnerable.18 All parts of the plant are highly nutritious and it serves as a substitute for soybean in the tropics because it can thrive in areas where the cultivation of soybean is difficult. In addition, its protein content is comparable to that of soybean.19,20 This crop is however faced with the problem of low yield. In recent times, the de novo transcriptome of winged bean was generated by Vatanparast et al.21 They identified Single Sequence Repeats (SSR) and Single Nucleotide Polymorphism (SNP) that can provide new resources for gene discovery and marker development. 18 SSR markers have also been validated for genetic diversity in winged bean by Wong et al.22 Further identification of trait-specific markers was studied by Chankaew et al.23 using linkage mapping. They discovered 31 QTLs controlling pod length, pod color, pod anthocyanin content, flower color, and seed color in winged bean. Despite the information obtained from these studies and several others, there is still a lack of trait-specific m",
+      "textSha256": "e274cedfbbd6ebbd98ec47daaa531472ccb52337fc339ac26f9200cafeb69136",
+      "section": "Winged Bean (Psophocarpus Tetragonolobus (L.) DC.)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "tropical": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:e4d1a27bdfc5ee2c091298140dbdbaf9ed2a05480f142c676fa11a991e6c82f2",
+      "text": "There are ongoing efforts to see orphan crops together with major crops in the global food basket. However, there is a need for more strategies that can speed up the improvement of orphan crops to remove the inherent natural barrier that causes them to stay orphan not just from conventional plant breeders alone, but also from biochemists, plant geneticists, botanists, and traditional farmers.74 The use of high-throughput phenotyping such as Ground Based Imaging, Unmanned Aerial Vehicle (UAV) imaging, and satellite imaging has shown promises in increasing the speed of genetic gain by the precise measurements of desired traits among thousands of field-grown plants within a short period of time.75 The development of core collections is another strategy for accelerating improvement in orphan crops as it serves the objective of supplying data required to enhance the utilization of genetic resources in any crop improvement program.76 It eliminates the time it takes breeders to estimate genetic variability, evaluate germplasm, and select parents for crop improvement, and also the development of a core collection allows for target allele mining.77 Exploring the genomics of these orphan cro",
+      "textSha256": "e4d1a27bdfc5ee2c091298140dbdbaf9ed2a05480f142c676fa11a991e6c82f2",
+      "section": "Research strategies for improvement",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:e6b7981999e53ff6ed9143313472509b852475caba134e8483be3d336d23c522",
+      "text": "Specialized breeding initiatives are needed to identify these crops and their potential cultivars and ensure their commercial viability. Orphan crops are seldom taken into consideration in industrialized nations where breeding programs run by private businesses predominate over public ones, due to the ongoing high research interest in major crops and their widespread distribution, minor crops and their related indigenous knowledge are lost, and the development of true-breeding, high-yielding cultivars of potential significance for global food systems are slowed down by this lack of investment.9,10 However, if all these hurdles are overcome, the inclusion of orphan crops in our food system can help double food production by 2050, diversify and build a climate-resilient food system, and improve the diet of the populace as well as the income of small farm owners.6,11 To achieve continued research and development on orphan crops, the collection of both ex-situ and in-situ germplasm is vital, followed by their exhaustive characterization. Although bodies like the International Institute of Tropical Agriculture (IITA), Alliance of Bioversity International, International Center for Tropic",
+      "textSha256": "e6b7981999e53ff6ed9143313472509b852475caba134e8483be3d336d23c522",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:e7ad73b6cfcda218c34e60bc1f2696ffedaa2aadd7778f72766bd0cb01708742",
+      "text": "Participatory Plant Breeding (PPB) was implemented for Pearl millet (Pennisetum glaucum) and sorghum (Sorghum bicolor), both considered orphan crops, by ICRISAT in Mali, Niger, and Burkina Faso to develop new varieties through farmer participation. Participatory variety evaluation trials allowed farmers to test and select promising varieties, leading to better yield performance and early maturity. Furthermore, seed production and commercialization were facilitated through collaboration with farmer organizations, seed fairs, and emerging private seed enterprises, ensuring the availability of improved crop varieties in the market.123",
+      "textSha256": "e7ad73b6cfcda218c34e60bc1f2696ffedaa2aadd7778f72766bd0cb01708742",
+      "section": "Collaborative efforts",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:eb33fdc44389de8c5f8b75c09cfecd90a0791843479653d872e798be8f703867",
+      "text": "The successful transformation of some orphan crops into commercially viable and widely cultivated staples provides valuable lessons that can guide the future commercialization of other potential orphan crops.186 These lessons emphasize the importance of leveraging targeted research for consumer/framer preference, climate resilience, fostering collaborative efforts, developing markets, recognizing socioeconomic impacts, enacting supportive government policies, and integrating genomic research and breeding efforts.187 Climate resilience and nutritional value are critical factors in the success of orphan crops. Highlighting these attributes can significantly enhance the adoption and cultivation of such crops.188 For instance, crops with inherent drought resistance and high nutritional value have a better chance of being integrated into farming systems and diets. Promoting these benefits can drive consumer interest and farmer adoption, providing a strong foundation for further development and commercialization.",
+      "textSha256": "eb33fdc44389de8c5f8b75c09cfecd90a0791843479653d872e798be8f703867",
+      "section": "Lesson learned from successful intervention",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:eba2aae758a38e8ef07f11478fc2284066847ac920017c10d25289aab5f785e7",
+      "text": "Breeding programs of finger millet prioritized enhancing yield potential, disease resistance, and market appeal 141 and through targeted breeding and genomic tools integration, improved finger millet varieties have been developed to meet yield and dietary requirements, resist diseases, and attract commercial interest in gluten-free and functional food markets.142 Interspecific hybridization involving Indian and African germplasm has further enhanced yield and disease resistance while transgenic varieties have been developed for resistance against leaf blast disease, drought, and salinity stress.143",
+      "textSha256": "eba2aae758a38e8ef07f11478fc2284066847ac920017c10d25289aab5f785e7",
+      "section": "Finger Millet (Eleusine Coracana)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "drought": 1,
+        "disease": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:ec7b59d98ba513a55648eef276d26c9e94cd94a3dc02c447203c871cf986c816",
+      "text": "tivate therefore, are a good source of income for small and marginal farmholders.8",
+      "textSha256": "ec7b59d98ba513a55648eef276d26c9e94cd94a3dc02c447203c871cf986c816",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:f295bcdb97726d5bdf334c184752448a0cb7a1058f45dedb21ca30283a4bbf98",
+      "text": "Several newly developed technologies and breeding strategies that enable the swift identification and selection of genes underlying desirable traits thereby shortening the time for selection can be applied to fast-track the improvement of orphan crops.78 Modern technologies in genomics and gene editing like the Clustered Regularly Interspaced Short Palindromic Repeats (CRISPR/Cas system), Transcription Activator-Like Effector Nucleases. (TALENs) and Zinc-Finger Nucleases (ZFNs) can be used to enhance the productivity of orphan crops. However, these techniques rely on the sequenced information of the crop. Sequencing the genomes of different orphan crops with tools such as Genotype by Sequencing (GBS) and Single Nucleotide Polymorphism (SNP) will provide the information needed to use these modern technologies to hasten crop improvement. Genes identified from sequencing can then be designed for enhancement using these modern technologies.79 Domestication of orphan crops is another method for hastening their improvement. This can lead to the faster improvement and utilization of the crops. Overall, the use of all of these methods in a well-structured breeding program for orphan crops ",
+      "textSha256": "f295bcdb97726d5bdf334c184752448a0cb7a1058f45dedb21ca30283a4bbf98",
+      "section": "Research strategies for improvement",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:f61f077415c6549c6c0f1414186a2c4fde511e529a48964b95dc231839ac5588",
+      "text": "Intensive capacity-building efforts should be implemented to train farmers on the nutritional benefits, best cultivation practices, and marketing of orphan crops. This includes producing quality seeds, managing pests and diseases, and improving harvest and post-harvest methods. Additionally, these efforts should enhance farmers’ skills in novel food preparations, transformation processes, nutrition, food safety, and marketing.122 Training farmers in storage technologies to minimize post-harvest loss, as well as in processing technologies to convert orphan crops into value-added products, can enhance their marketability and shelf life. This, in turn, can accelerate the integration of orphan crops into the food system.123 To support orphan crop development, it is essential to enhance the capacity of local research institutions through training, funding, and partnerships with international research organizations. Facilitating knowledge exchange among stakeholders through conferences, workshops, and publications, along with investing in research facilities, laboratories, and processing plants, will further strengthen infrastructure and support the overall development of orphan crops.8",
+      "textSha256": "f61f077415c6549c6c0f1414186a2c4fde511e529a48964b95dc231839ac5588",
+      "section": "Capacity building",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:f735c54a3f31e8b5141abbc0369323629cec54d8b55e8df5067f3df39093ca45",
+      "text": "arkers and improved varieties for yield.",
+      "textSha256": "f735c54a3f31e8b5141abbc0369323629cec54d8b55e8df5067f3df39093ca45",
+      "section": "Winged Bean (Psophocarpus Tetragonolobus (L.) DC.)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1080/21645698.2024.2423987:fcead37222711a6503e41b4ef6b9e715d4724178857d80f759f5dec8c6f769a9",
+      "text": "The genomic scientific community shifted its focus to cassava, and in 2009, the cassava reference genome was made public. Cassava was one of the first “orphan” crop genomes to be sequenced. Multiple cassava genome assemblies have been generated, and Single Nucleotide Polymorphism (SNP) has been used to generate a genetic map for cassava. Several transcriptomic data have also been generated and used for gene discovery, trait mapping, and genome editing.171 Advanced genomic tools like CRISPR/Cas9 have been completed to increase the yield of cassava, including disease resistance, herbicide tolerance, rapid flowering, and reduced cyanide content leaves and roots.78",
+      "textSha256": "fcead37222711a6503e41b4ef6b9e715d4724178857d80f759f5dec8c6f769a9",
+      "section": "Cassava (Manihot Esculenta)",
+      "source": {
+        "pmcid": "PMC11702946",
+        "doi": "10.1080/21645698.2024.2423987",
+        "url": "https://doi.org/10.1080/21645698.2024.2423987",
+        "title": "Research and developmental strategies to hasten the improvement of orphan crops",
+        "authors": [
+          "Ufuoma Akpojotor",
+          "Olubusayo Oluwole",
+          "Olaniyi Oyatomi",
+          "Rajneesh Paliwal",
+          "Michael Abberton"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "134b52b5aad206a68d8a7b410ccfea7b3da3f618f3fae8bdb863f1a431f61f29",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11702946&retmode=xml",
+        "retrievalSha256": "205f5dbd1ef80db8f812098f35a0ede4cabaf2b8cdcc2add0f36b96c0498ac1a"
+      },
+      "conceptVector": {
+        "cassava": 1,
+        "disease": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

@@ -1,0 +1,940 @@
+{
+  "source": {
+    "pmcid": "PMC8081336",
+    "doi": "10.1371/journal.pntd.0009228",
+    "url": "https://doi.org/10.1371/journal.pntd.0009228",
+    "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+    "authors": [
+      "Ansgar Schulz",
+      "Yahya Barry",
+      "Franziska Stoek",
+      "Aliou Ba",
+      "Jana Schulz",
+      "Mohamed L. Haki",
+      "Miriam A. Sas",
+      "Baba A. Doumbia",
+      "Peter Kirkland",
+      "Mohamed Y. Bah",
+      "Martin Eiden",
+      "Martin H. Groschup"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+    "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pntd.0009228:038984f01a77c52a25a5cd9827601d30244d74368c11c7c07d27a426dde58082",
+      "text": "Moreover, we observed that older animals were more likely to be positive than younger animals (Table 3 and Fig 2A). A more detailed statistical analysis revealed a significant effect of age and species on the CCHFV status of the investigated animals, whereas sex had no influence. The region was another reason of random variability. Table 4 shows the comparison of the different age and species categories regarding their influence on the CCHFV antibody status. All other age categories were clearly different from group A (0–2 years). In addition, the second youngest age group B (3–4 years) differed almost from all others with one exception. There was no difference between B and the three next older cohorts C (5–6 years), D (7–10 years) and E (>10 years). When considering the species, there were no significant seroprevalence differences between goats and sheep nor between cattle and camels.",
+      "textSha256": "038984f01a77c52a25a5cd9827601d30244d74368c11c7c07d27a426dde58082",
+      "section": "Serological and statistical findings in cattle, goats, and sheep and camels",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:3d961d7947e55c77441e3fe1b65c1a0bf6ababb6882938374e21aae49992153c",
+      "text": "Least-squares means were used for summarizing the effects of factors age and species. All analysis were performed in R (version 3.6.0 (2019-04-26)—\"Planting of a Tree\" [25] using the package lsmeans [26].",
+      "textSha256": "3d961d7947e55c77441e3fe1b65c1a0bf6ababb6882938374e21aae49992153c",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:40580570c3daa9c0d0fd43b0ee89f64557e2bf63dba2a8323d5c53757fa3667a",
+      "text": " μl/well washing buffer (PBS-Tween 0.1%). To obtain a detectable signal, a rabbit anti-goat-HRP (Southern Biotech, Birmingham, USA) conjugate in ratio 1:3,000 (100 μl/well) was used and incubated for 1h at 37°C. Finally, the plate was washed again and 100 μl/well TMB solution (Bio-Rad, Hercules, USA) was added. After 10 min of incubation time the reaction was stopped with 100 μl 1M H2SO4 and measured with a Tecan plate reader Infinite 200 PRO (Tecan, Männedorf, Switzerland) at 450 nm against the reference wavelength of 620 nm. In order to exclude possible strong background reactions of the sera, which could falsify the result, a corrected OD (optical density) value was used (OD (av.) antigen-OD (av.) no antigen). The corrected OD value of the sample (R-sample) divided by the corrected OD value of the positive control (R-positive) gave the final result (fR) and was expressed as a percentage (fR = [R-sample/R-positive] * 100). The camel-specific in-house CCHFV IgG ELISA was validated using 42 camel sera from Australia as negative controls. According to the WHO (27 October 2019), Australia is officially free of CCHFV (https://www.who.int/emergencies/diseases/crimean-congo-haemorrhagic",
+      "textSha256": "40580570c3daa9c0d0fd43b0ee89f64557e2bf63dba2a8323d5c53757fa3667a",
+      "section": "Establishment of a camel-specific in-house IgG CCHFV ELISA",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:54ed5d0395df2f52338670be6f8da96088ca1ab92b24b66aa0203d4b04acdc8a",
+      "text": "Sheep and goats represent an important source of meat in Mauritania and are therefore slaughtered at an early age, while cattle and camels are often used as dual-purpose breeds. These species are both kept for dairy farming and sent to the slaughterhouse only when milk yields decrease. For meat production, primarily young animals are slaughtered. Due to the fact that female camels produce the largest amount of milk between the 6th and 8th parity (i.e. 10–12 years of age) [37], they reach a high average age and are often slaughtered late at the age of 18–20 years when milk yields start to decrease gradually. This might explain why most of the camels in this study were older than 10 years. However, age effects alone cannot explain prevalence differences between large and small ruminants in young, as well as in old age groups. Therefore, differences in husbandry systems may also play a role in terms of CCHFV seroprevalence. It was shown for cattle [13] and small ruminants [38] that nomadic grazing will significantly increase seroprevalences due to higher tick exposition risks compared to stationary trough feeding systems. Vegetation, lack of tick treatment and the absence of poultry (",
+      "textSha256": "54ed5d0395df2f52338670be6f8da96088ca1ab92b24b66aa0203d4b04acdc8a",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "poultry": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:556986f01c0fd827da6da40b01d6ef2128f9b46b2fe7eb16309b7e754e8d7712",
+      "text": "hould take the most important risk factors (age, collection site, tick infestation and husbandry system) into account to clarify the role of camelids in the CCHFV transmission and maintenance cycles.",
+      "textSha256": "556986f01c0fd827da6da40b01d6ef2128f9b46b2fe7eb16309b7e754e8d7712",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:63c08b970eae5a9a9de05a8cd9e6f3c008c20daba9ad632569d8fc408acd490d",
+      "text": "In general, serological testing for CCHFV antibodies can be considered as a challenging issue. As there are many different factors influencing the assay, findings should be interpreted carefully. Besides cross-reactivity with other Orthonairoviruses, one of the major challenges is posed by the large genetic variability linked to the geographical distribution of the virus [27]. Currently, there is no serological assay available, which can cover this broad range of genetic diversity in terms of antigenic components used in one single test. Therefore, it has to be emphasized that our in-house assays utilized antigens from Eurasian CCHFV strains.",
+      "textSha256": "63c08b970eae5a9a9de05a8cd9e6f3c008c20daba9ad632569d8fc408acd490d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:650cadf0bd9af953eb2dc4eb525b33b1c86f89f908cad414fdb8fc8a3129aab3",
+      "text": "Mauritania, located in West Africa south of the Western Sahara, has a size of 1,030,000 km2 and is one of the most sparsely populated countries in Africa due to the prevalent Saharan landscape. It is dominated by a very dry, hot and windy climate. Notable amounts of rainfall in terms of a rainy season occur only in the most southern border regions of the country, which extend to the Sahel. Livestock farming is mainly practiced in the form of nomadic pastoralism and semi-extensive husbandry. Solely stationary, irrigated agricultural practices/stable housing systems do not play a major role and are only rarely practiced. For this reason, breeding of cattle less adapted to drought and hot climate is mainly found in the south of the country, while small ruminants and camels are also kept in the northern regions [17,18]. The country itself is divided into 13 different regions, which are subdivided in 44 departments. In 2015, serum samples were taken from cattle (n = 201), sheep (n = 247), goats (n = 233) and camels (n = 247) from 11 out of 13 regions (Fig 1 and Table 1). Samples from the capital region Nouakchott originated from a large abattoir that is connected with one of the most im",
+      "textSha256": "650cadf0bd9af953eb2dc4eb525b33b1c86f89f908cad414fdb8fc8a3129aab3",
+      "section": "Sampling sites and serum sample collection",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "drought": 1,
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:718678e781e25f6f13866f7b49776639a1451bec1abab1d379fd1a21f1b6defb",
+      "text": "All samples were tested according to a flow chart [22] combining different ELISA and IFA test systems. The sera from cattle, sheep and goats were assayed (twice in case of a positive result) with the respective species-specific in-house CCHFV IgG ELISA system [23,24]. Positive findings were tested during a second test run with adapted commercial ELISAs (Vector Best, Novosibirsk, Russia) to confirm the results. In case of divergent results, an adapted commercial IFA (Euroimmun, Lübeck, Germany) was used to obtain a final result. The diagnostic approach for the camel sera is described above.",
+      "textSha256": "718678e781e25f6f13866f7b49776639a1451bec1abab1d379fd1a21f1b6defb",
+      "section": "Serological investigation of cattle, sheep, goats and camels by in-house CCHFV IgG ELISA",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:7699acbfcc6a2df6bc3b0bfdc2f0ac11602f85070418464bd7456111dab5eaca",
+      "text": "A camel-specific CCHFV IgG ELISA was developed using His-tagged recombinant N-Protein of CCHFV-strain Kosovo Hoti (Accession no. DQ133507) as antigen. The same protein was used as the antigenic component in the other in-house assays for cattle, sheep and goats described in the section below. Half of the 96-Well F-Bottom microplates (Greiner Bio-One, Kremsmünster, Austria) were coated with 100 μl coating buffer (1x PBS; BSA 1%; pH 9) containing 0.2 μg of the antigen, whereas for the second half the antigen was omitted. The plates were incubated over night at 4°C and afterwards blocked for 1 h at 37°C with 200 μl blocking buffer (IDvet, Grabels, France). Serum samples were diluted 1:80 in serum dilution buffer (IDvet DB no. 11) and 50 μl of the dilution was applied twice each to the wells with antigen and the wells without antigen. The plates were then incubated for 1 h at 37°C and washed three times with 250 μl/well washing buffer (PBS-Tween 0.1%). The unlabeled goat- anti-lama IgG conjugate (Southern Biotech, Birmingham, USA) was diluted 1:1,500 in dilution buffer (IDvet DB no. 3), added (100 μl/well) and incubated for 1 h at 37°C. Afterwards plates were washed three times with 250",
+      "textSha256": "7699acbfcc6a2df6bc3b0bfdc2f0ac11602f85070418464bd7456111dab5eaca",
+      "section": "Establishment of a camel-specific in-house IgG CCHFV ELISA",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:92b5672ed856bd4a23d87fe794cc1ba08bb23c026952ae60cccdbe0ee9c47f33",
+      "text": "thout any or only minimal reactivity to E. coli antigens itself. In addition, 12 camel sera originating from German zoos were tested negative (S1 Table).",
+      "textSha256": "92b5672ed856bd4a23d87fe794cc1ba08bb23c026952ae60cccdbe0ee9c47f33",
+      "section": "Validation of the new camel-specific in-house IgG CCHFV ELISA",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:99e8815a9279329b62003d6537486c6710636a0cadbe5da717c892408d766cc7",
+      "text": "CCHFV infection studies in cattle, sheep and equids revealed that all examined species develop a short-term viremia [3]. Animal infection trials in sheep demonstrated IgG antibody titers that persisted up to 30 respectively 40 days post- infection [33,34]. On the other hand, antibody persistence of up to 256 days post infection (African hedgehog) and 512 days post infection (Cape ground squirrel) was observed in wild mammals [35]. In humans, IgG antibodies were detected up to 5 years after recovery from a CCHFV infection [36]. Unfortunately, there are no experimental data for camelids to date. Therefore, more long-term CCHFV infection studies of livestock animals are necessary to improve our understanding of the humoral and cellular immunological memory in host species.",
+      "textSha256": "99e8815a9279329b62003d6537486c6710636a0cadbe5da717c892408d766cc7",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:a49364e0ed7ee94bd1c6ec9dab97ca64eccef8c67dac0454df495687ae2ac720",
+      "text": "irst human case of CCHF in Mauritania was described in 1983 [8], triggering a first serological study for CCHFV antibodies in humans, cattle and rodents [9]. The first larger serological study was conducted by Gonzalez, LeGuenno [10] in sheep a prevalence of 18% was obtained. Another albeit much smaller study on sheep and goats in 2003 revealed a similar prevalence [11]. In 2013, in a first comprehensive study, cattle were tested solely for CCHFV IgG antibodies and a surprisingly high seropravalence of 67% was observed [12]. Investigations of cattle in Sudan [13] showed that collection site, age, husbandry system and tick infestation are the biggest risk factors for CCHFV seroprevalence. In addition, an age-related increase in CCHFV IgG antibody prevalence was already also observed in sheep [14] and cattle [13,15,16]. Therefore, this current study in Mauritania focused on potential risk factors (like age, species, sex and region) to reveal their impact on CCHFV seroprevalence rates in different livestock species. It provides a comprehensive overview of the current CCHFV IgG antibody circulation in Mauritania. We used already established tests for cattle, sheep and goats (in-house/a",
+      "textSha256": "a49364e0ed7ee94bd1c6ec9dab97ca64eccef8c67dac0454df495687ae2ac720",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:aa61c0057cd3c7d1c49977211e1318eeda447b7379f43df94750dcb306040845",
+      "text": "fever/Global_CCHFRisk_2017.jpg?ua=1). There were no field samples from Mauritanian camels available that could be considered as confirmed positive. Thus, to calculate a cut-off for the new camel-specific in-house IgG ELISA, the mean X and standard deviation SD of the corrected OD values of the negative controls were calculated and cut-off values were determined using the formula CutOff = a∙X+f∙SD, with a and f arbitrarily defined multipliers [19]. The repeatability of the test was evaluated using the Bland-Altman statistics [20,21]. To verify whether the ELISA is able to detect specific reactions in camelid sera against CCHFV IgG antibodies, an alpaca was immunized under laboratory conditions with the same recombinant N-Protein of CCHFV-strain Kosovo Hoti used for ELISA. Blood samples, including day 0, were collected after immunization and tested in the ELISA. The Kosovo-Hoti N-protein was expressed in an E. coli vector. In order to exclude an unspecific immune reaction of the alpaca against possible E. coli contamination, the samples were tested twice. In the first approach, the N-protein was coated as described before, in the second approach the plates were covered with an E. col",
+      "textSha256": "aa61c0057cd3c7d1c49977211e1318eeda447b7379f43df94750dcb306040845",
+      "section": "Establishment of a camel-specific in-house IgG CCHFV ELISA",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:ac5be2e0f81b92577a5efa4a5988bb23ca59aa208a729954ef80198dcca38e63",
+      "text": "It is clear that the steady rise of antibody prevalences with increasing age in all species can be due to an additive effect. However, hardly any experimental data are available on the CCHFV antibody persistence in livestock and wildlife, determining the extent of this effect. Obviously, higher age coincides with a greater chance of exposure to CCHFV-positive ticks in endemic regions and thus becoming infected with the virus.",
+      "textSha256": "ac5be2e0f81b92577a5efa4a5988bb23ca59aa208a729954ef80198dcca38e63",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:b11bd5d9945fe195e94eff5fbac49f9d8e0347e6761d393f42106629469c5705",
+      "text": "i lysate (Table 2). Additionally, 12 serum samples from German zoo animals (Bactrian camel and dromedary) were used as negative controls to validate the newly developed ELISA.",
+      "textSha256": "b11bd5d9945fe195e94eff5fbac49f9d8e0347e6761d393f42106629469c5705",
+      "section": "Establishment of a camel-specific in-house IgG CCHFV ELISA",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:bb3014943edf2f3492971d214359b9c4fa5e6a5e055e961c2a9a590f4a16c310",
+      "text": "The samples were taken by ONARDEL (Office National de Recherche et de Développement de l’Elevage) in order to fulfill its governmental mandate to conduct livestock animal monitoring and surveillance programs for veterinary and zoonotic pathogens following all relevant national as well as international regulations and according to fundamental ethical principles.",
+      "textSha256": "bb3014943edf2f3492971d214359b9c4fa5e6a5e055e961c2a9a590f4a16c310",
+      "section": "Ethics statement",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:bfc04e39ce6158f7eef3de110da60200a19eee3c4b697e4701bbf1160c908d6a",
+      "text": "This study revealed considerable prevalence differences between animal species (Table 1 and Fig 2B). Cattle samples showed a seroprevalence of 68.66% with regional differences ranging from 50 to 95%. 16% of sheep (ranging from 0 to 50%) and 15% of goats (ranging from 0 to 37%) were positive. The prevalence of camels (81%), however, was even higher than in cattle. In total, thirty-two inconclusive sera from cattle (8/13), goats (1/13), and sheep (0/6) were additionally tested in the IFA, of which nine were finally considered positive.",
+      "textSha256": "bfc04e39ce6158f7eef3de110da60200a19eee3c4b697e4701bbf1160c908d6a",
+      "section": "Serological and statistical findings in cattle, goats, and sheep and camels",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:c2653900f5f35d53d77a43fa13860a208130d6584803396cc7db4ae3a32d051d",
+      "text": "Crimean-Congo hemorrhagic fever virus (CCHFV) is one of the most widespread zoonotic arthropod-borne viruses distributed in many parts of Africa, Europe and Asia [1,2]. It belongs to the family of Nairoviridae in the genus of Orthonairovirus. Many livestock species like cattle, goats, sheep or camels can become infected with this virus and even develop viremia, but still do not showing clinical symptoms [3]. Humans can be infected by contact to infectious blood, tissue or other body fluids from viremic animals or patients. Nevertheless, most virus infections are caused by bites of infected Hyalomma ticks, which are the main reservoir and transmission vector of CCHFV [4]. In contrast to animals, infected people can suffer from severe symptoms, including hemorrhagic fever with case fatality rates ranging from 5% in Turkey [5] and up to 80% in China [6]. Livestock farming plays an important role for the income of the local population in Mauritania and represents an integral part of the Mauritanian economy [7]. The close contact between farmers and their animals, as well as insufficient medical or veterinary care in rural areas, bears a serious health risk for humans and animals. The f",
+      "textSha256": "c2653900f5f35d53d77a43fa13860a208130d6584803396cc7db4ae3a32d051d",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:c326cc63a46b6db7f717b438021b92b22f35552cbac011a1aec147bcfd6aea1e",
+      "text": "portant livestock markets in this region. Within the regions, one to a maximum of three different flocks from local farmers were sampled. Considering the relatively small size of the sampled flocks, we decided to consolidate the animals region-wise. The sampling region \"Nouakchott\" constitutes an exception, since the samples were taken in the most important slaughterhouse/livestock market. Livestock from all over the country were driven up to this market/slaughter house. Given the large size of the country and the lack of infrastructure especially in rural the areas, it was not feasible to take samples from all species in each region. Besides, political conflicts in the border regions and the partly limited compliance of livestock owners also impaired the sampling framework. Therefore, a “convenience sampling” was performed. For 873 of 928 samples, the age and sex of the sampled animals were available.",
+      "textSha256": "c326cc63a46b6db7f717b438021b92b22f35552cbac011a1aec147bcfd6aea1e",
+      "section": "Sampling sites and serum sample collection",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:c9755620b327246774913bda231e601c3f2f72173f1e26b8c6bb52967af9ba58",
+      "text": "dapted commercial assays) as well as a newly developed camel-IgG specific ELISA. Emphasis was particularly laid on previously understudied species in Mauritania (CCHFV infections in camels and goats).",
+      "textSha256": "c9755620b327246774913bda231e601c3f2f72173f1e26b8c6bb52967af9ba58",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:dac8d39460e78662e87cc77a6ce4a52827b2fe21aa2513439a4a207c2de30297",
+      "text": "which pick ticks) are also considered as potential risk factors [38]. In general, the husbandry of camels in Mauritania differs from the small ruminants. Camels are extensively kept and spend almost their entire live grazing in the bushlands. In contrast, sheep and goats are bred semi-extensively and spend less time on the pasture. They also receive more frequently veterinary treatment (antiparasitics etc.) than camels. Although there is no detailed information on the treatment of the sampled animals available, these parameters may also account for higher CCHFV prevalences in cattle and camels compared to sheep and goats of same age groups as well as for the deviating serological findings among the different regions.",
+      "textSha256": "dac8d39460e78662e87cc77a6ce4a52827b2fe21aa2513439a4a207c2de30297",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:e1973e7b100b09c684e1b3d69fada98cb418ac6af1421fdb12f4ff9b22e38fc6",
+      "text": "The aim of the study was to reveal factors, which have a decisive impact on the CCHFV seroprevalences in different livestock species. For this purpose, several established diagnostic assays for serological IgG detection in cattle, sheep and goats were used. Since there was no diagnostic assay readily available for camels, a new camel-specific in-house ELISA was developed. With two exceptions, all negative reference sera were clearly negative. Two serological reactors from camels from Australia may either be non-specific immune responses or represent cross-reactions to other orthonairoviruses circulating in Australia. An importation history for these camels from endemic regions to Australia could be excluded. Furthermore, the detection of a distinct immune response of the immunized alpaca from the 14th day post immunization onwards supports the validity of the ELISA in terms of specific reactions (Table 2).",
+      "textSha256": "e1973e7b100b09c684e1b3d69fada98cb418ac6af1421fdb12f4ff9b22e38fc6",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:e806f964caff9849cf9af8fb6c46f9a29b54f15d3482fc99046c9421918318c9",
+      "text": "The effects of age, species and sex on the CCHFV status were estimated using a generalized linear mixed-effects model (GLMM). The variables age, species and sex were considered as fixed effects. Including region as random regional effect with variance σregion2 led to the mixed model: log(π1−π)=β0+β1∙age+β2∙species+β3∙sex+b∙region(1) where π indicated the probability of an animal to be CCHFV positive. βi and b were the regression coefficients. Model reduction was performed as the variable sex did not show a significant effect. This led to the final model: log(π1−π)=β0+β1∙age+β2∙species+b∙region(2)",
+      "textSha256": "e806f964caff9849cf9af8fb6c46f9a29b54f15d3482fc99046c9421918318c9",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:f030ac2f3668d510f078b96b0fbd576cbea42a4d355d2af46f1d15513576c971",
+      "text": "Forty-two Australian negative camel sera were used for the calculation and validation of the cut-off. Two cut-off values were calculated to define a range of inconclusive results. The upper cut-off value (a = 1, f = 2) was set to 19.96% and samples above this value were considered to be CCHFV positive. The lower cut-off value (a = 1, f = 1) was 10.45% and samples below this value were considered as negative. Samples showing OD values between these two cut-off values were considered to be inconclusive. Bland-Altman analysis [20] indicated good repeatability of the assay. However, two of the Australian sera showed a clear positive reaction in the ELISA. In the second test run, both were positive again, but deviated strongly from the first run. The rest of the samples showed no significant deviation in their values upon repetition. Since no positive reference field sera existed, a serum of an immunized alpaca was used as reference. On days 0, 4 and 7 post immunization, no specific reaction was detected by the ELISA. All sera collected after the 14th day post immunization were highly positive indicating that the ELISA is able to detect a specific seroconversion in camelids (Table 2) wi",
+      "textSha256": "f030ac2f3668d510f078b96b0fbd576cbea42a4d355d2af46f1d15513576c971",
+      "section": "Validation of the new camel-specific in-house IgG CCHFV ELISA",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:f4ea1ba8f7939b1a18facc5df1950ed92eecb2f12f328277f5225c80c5ebb810",
+      "text": "Age and species dependent CCHFV antibody prevalences were observed for cattle and camels, as well as for sheep and goats (Fig 2 and Table 3). Significantly higher CCHFV antibody prevalences were found in young age groups (0–2 years) of cattle and camels (37% /25%) compared to sheep and goats (8% /8%). Moreover, antibody prevalences rised in the older age groups (3–4 years and older) in all species. However, cattle and camels reached more than 80% CCHFV antibody prevalences while sheep and goats of the corresponding ages remained at about 20% respectively. Interestingly, the average age of tested cattle in Hodh el Chargui (7.24 years), which had a high prevalence of 95%, was also considerably higher than the overall average age of all examined bovines (5.84 years; Tables 1 and 3). Our findings correlate well with previous observations of age-depended seroprevalences in sheep [14] and cattle [13,15,16]. Furthermore, it could be shown that the age also has a significant influence on CCHFV seroprevalences in goats and camels (Table 3 and Fig 2A).",
+      "textSha256": "f4ea1ba8f7939b1a18facc5df1950ed92eecb2f12f328277f5225c80c5ebb810",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pntd.0009228:f67b83a434b8a15476ec702fea415da0fef7f75ff28cf5b2972b1f9730ae37a7",
+      "text": "This study provides an updated overview of the CCHFV-IgG antibody circulation in the four major livestock species in Mauritania. Using the same assay as Sas, Mertens (12), almost an identical prevalence (69% compared to 67%) was found in cattle. The seroprevalence found in sheep (16%) deviated only slightly from older data (18.3%) of Gonzalez, LeGuenno (10). Previously, only 27 goat samples have been investigated in Mauritania within a human case report study of Nabeth, Cheikh (11), detecting three positive animals (11.1%). In this study, we detected a prevalence of 15% among 233 tested goats and thus could confirm these findings. To our knowledge, camels were never screened for CCHFV-specific antibodies in Mauritania before. Only a limited number of CCHFV seroprevalence studies in camels have been carried out so far [28], with recent findings indicating prevalences of 5.3% in Iran [29], 10.5–14.4% in Niger [30], 21.3% in Sudan [31] and 67% in the United Arab Emirates [32] respectively. Using the newly established camel-specific ELISA, this study revealed a surprisingly high proportion of positive animals (81%). More detailed surveillance data on camels are therefore needed which s",
+      "textSha256": "f67b83a434b8a15476ec702fea415da0fef7f75ff28cf5b2972b1f9730ae37a7",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC8081336",
+        "doi": "10.1371/journal.pntd.0009228",
+        "url": "https://doi.org/10.1371/journal.pntd.0009228",
+        "title": "Crimean-Congo hemorrhagic fever virus antibody prevalence in Mauritanian livestock (cattle, goats, sheep and camels) is stratified by the animal’s age",
+        "authors": [
+          "Ansgar Schulz",
+          "Yahya Barry",
+          "Franziska Stoek",
+          "Aliou Ba",
+          "Jana Schulz",
+          "Mohamed L. Haki",
+          "Miriam A. Sas",
+          "Baba A. Doumbia",
+          "Peter Kirkland",
+          "Mohamed Y. Bah",
+          "Martin Eiden",
+          "Martin H. Groschup"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8081336/fullTextXML",
+        "retrievalSha256": "384c06409ef7e78aec534fd65974b793f3fa43a9fb4d67c094161032fbcb2801"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

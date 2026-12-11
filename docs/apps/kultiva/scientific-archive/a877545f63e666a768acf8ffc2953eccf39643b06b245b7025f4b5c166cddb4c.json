@@ -1,0 +1,1744 @@
+{
+  "source": {
+    "pmcid": "PMC13847835",
+    "doi": "10.3389/fpls.2026.1998121",
+    "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+    "authors": [
+      "Mengting Hu",
+      "Huijuan Tian",
+      "Ying Hao",
+      "Shuqi Ding",
+      "Wentao Du",
+      "Lei Zhang",
+      "Dan Zhang"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+    "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+    "reportSha256": "645013310917a076115aad5405cc949c1d4e3dfa6a810be5ef497138c08de3e8",
+    "run": "48733385404",
+    "sha": "d745ca6426456d4c4f246eab37ed2c5dd379d831",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fpls.2026.1998121:0130baa3e303722730bbdb273f30fe339cfbdd70f3580320a2336f0468414b9b",
+      "text": "OriginPro 2025 was used for differential comparison analysis and plotting of phenotypic and physiological traits to visualize trait-change trends across different cultivars and treatments. Multivariate analysis of variance (MANOVA) and post-hoc comparison (P < 0.05) were conducted using DPS 7.05 software to evaluate the effects of cultivar, time, concentration, and their interactions. Venn diagrams and DEG-comparison graphs were generated using Origin 2024. GO and KEGG enrichment plots were drawn via the Wei Sheng Xin online platform (https://www.bioinformatics.com.cn/) (Tang et al., 2023). The top 30 most significant GO terms were plotted (All terms were plotted if fewer than 30 were available). KEGG pathways with Q < 0.05 were regarded as significantly enriched. The top 20 significant pathways were plotted (All pathways were plotted if fewer than 20 were available). WGCNA analysis was performed on the BIC website (https://www.bic.ac.cn/BIC/#/). TPM values were adopted for analysis. Genes with TPM = 0 across all treatments were filtered out, and 21,189 genes were log2-normalized prior to WGCNA computation. Origin 2024 was used to generate plots for qRT-PCR validation, comparing qR",
+      "textSha256": "0130baa3e303722730bbdb273f30fe339cfbdd70f3580320a2336f0468414b9b",
+      "section": "Data analysis",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:01d0b848d7f029376639b5ab8ca66c8e3274a593fd20769fa0945efb3aac2b2c",
+      "text": " cycle to replenish gluconeogenesis—is weakened under alkaline stress; consequently, plants may rely more heavily on the glycolytic pathway for energy at the transcriptional level (Kumari et al., 2025). Despite prominent transcriptional changes in glycolysis-pathway genes, most TCA-cycle genes lacked drastic transcriptional shifts. This implies that the TCA cycle is mainly modulated at substrate availability, protein translation, and enzyme activity levels rather than purely at the transcriptional level. Such transcriptional response patterns of carbon metabolic pathways form an important metabolic foundation for maize adaptation to NaHCO3-induced alkali stress (Xu et al., 2021).",
+      "textSha256": "01d0b848d7f029376639b5ab8ca66c8e3274a593fd20769fa0945efb3aac2b2c",
+      "section": "Metabolic reprogramming of glycolysis/gluconeogenesis TCA cycle participates in maize alkali-stress responses",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:0320ed60e9364ea08e0769395b55290e92c8179e2282214e69bbc03bad6ab834",
+      "text": "Stabilization of the photosynthetic system is essential for plant survival under stress. Photosystem I reaction center subunit IVA (Zm00001d019518), a core component of the photosystem-I electron-transport chain, mitigates oxidative damage to photosynthetic apparatuses. In studies using Alkaligrass as the experimental material, Na2CO3 alkaline stress treatment for 24 hours was followed by phosphoproteomic analysis of its chloroplasts. The results revealed that psaD and psaE provide docking sites for ferredoxin; and the induction of psaE protein accumulation and enhanced phosphorylation under alkaline stress contributes to stabilizing the PSI complex, thereby protecting it from photodamage and activating the cyclic electron transport chain surrounding PSI (Suo et al., 2020). He et al. overexpressed the maize-derived genes ZmNdhl1 and ZmNdhl2 in rice. Mechanistic studies demonstrated that expression of ZmNdhl1/2 enhanced cyclic electron transport activity, mitigated damage to linear electron transport, reduced oxidative damage to the PSI reaction center and plastidic plastocyanin, and decreased damage to electron transport on the PSI receptor side (He et al., 2024). Collectively, und",
+      "textSha256": "0320ed60e9364ea08e0769395b55290e92c8179e2282214e69bbc03bad6ab834",
+      "section": "Functional interpretation of core genes involved in maize alkali stress responses (metabolism and photosynthesis-related)",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:045454917db2e4cb6ebd5ed79535cfaf0db9ad143c22d386355c4f3a2a8563c5",
+      "text": "Maize (Zea mays L.) is one of the most widely grown cereal crops worldwide and serves as a vital grain, forage, and industrial raw-material crop, possessing strategic significance for national food security (Li et al., 2023). During their growth and development, plants encounter diverse abiotic stresses, including drought, low temperature, high temperature, heavy-metal toxicity, and salinity, which severely constrain normal plant performance. Soil salinization acts as a major constraint on agricultural and grassland productivity globally and poses severe challenges to plant growth and yield formation (Tarolli et al., 2024). More than 1 billion hm² of global soils are salt-affected, and the salinized land area continues to expand (Ivushkin et al., 2019). Soil salinization severely limits crop growth, hinders agricultural economic development, and further threatens ecosystem stability (Giri and Varma, 2019; Huang et al., 2022). Numerous studies focus on salt stress, but understanding of alkali stress (especially high-pH and carbonate stress) remains relatively incomplete. Most existing studies target model plants, and systematic dissection of regulatory networks in major crops such a",
+      "textSha256": "045454917db2e4cb6ebd5ed79535cfaf0db9ad143c22d386355c4f3a2a8563c5",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1,
+        "drought": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:08b11c46b495dcfa927efaa5c8ae20b0c15f57e3b5414a5576b613a745fe8d61",
+      "text": "Chlorophyll a and b play vital roles in photosynthesis. Reduced photosynthetic pigment contents decrease photosynthetic efficiency and energy supply for plant growth (Kim et al., 2025). High pH environments under alkaline stress reduce or inactivate chlorophyll biosynthesis-related enzymes and influence leaf chlorophyll contents. In this study, chlorophyll a+b contents of the two germplasms decreased to varying degrees relative to the corresponding controls with prolonged alkali stress, indicating that alkali stress inhibited chlorophyll synthesis in leaves (Shen et al., 2024). Elevated salt concentrations induce ion toxicity, disrupt membrane systems, and increase membrane permeability, resulting in higher relative electrolyte leakage in plant tissues (Ghalati et al., 2020; Iftikhar and Shah, 2025). Relative electrolyte leakage increased in all tested cultivars under alkali stress in this work (Wang et al., 2025a). Elevated antioxidant enzyme activities and enhanced antioxidant capacity enable plants scavenge excess ROS and mitigate oxidative damage caused by saline-alkali stress. Alkali stress induced overall increases in antioxidant enzyme activities, but response patterns diffe",
+      "textSha256": "08b11c46b495dcfa927efaa5c8ae20b0c15f57e3b5414a5576b613a745fe8d61",
+      "section": "Physiological responses of maize seedlings under alkali stress",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:08e15ddd6485d2424f318ee05913ac5bc74af340631aba9d2ee42d8ea80f1aed",
+      "text": "To explore relationships between DEGs and maize-leaf alkali tolerance, gene-ontology (GO) enrichment analysis was conducted for each comparison group (Figure 4). DEGs from both genotypes under alkali stress were significantly enriched in three major categories: biological process, cellular component, and molecular function. DEGs of Genotype A were significantly enriched in signal transduction (GO:0007165), plastid (GO:0009536), chloroplast (GO:0009507), and translation (GO:0006412). DEGs of Genotype B were significantly enriched in translation (GO:0006412), signal transduction (GO:0007165), plastid (GO:0009536), chloroplast (GO:0009507), nucleolus (GO:0005730), RNA binding (GO:0003723), and mitochondrion (GO:0005739). GO-term enrichment exhibited temporal dynamic changes with prolonged alkali-stress treatment, and obvious differences existed in enriched terms and gene counts between the two genotypes. These findings indicated that alkali stress broadly disrupted cellular signal perception, protein synthesis-modification, and chloroplast-organelle functions, and genetic differentiation existed in cellular response modes between the two genotypes.",
+      "textSha256": "08e15ddd6485d2424f318ee05913ac5bc74af340631aba9d2ee42d8ea80f1aed",
+      "section": "GO enrichment analysis of DEGs",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:0f42446d6f81eb6073fdc6dda39e8559e7d1401ea4056349ab8b1b004afe88b4",
+      "text": "Collectively, under this treatment condition, maize accomplished carbon-metabolic reprogramming mainly through transcriptional regulation of glycolysis/gluconeogenesis, and the TCA cycle maintained overall transcriptional homeostasis. The pckA-mediated carbon back-flow from the TCA cycle toward gluconeogenesis was transcriptionally suppressed.",
+      "textSha256": "0f42446d6f81eb6073fdc6dda39e8559e7d1401ea4056349ab8b1b004afe88b4",
+      "section": "Gene-expression changes in Glycolysis/Gluconeogenesis and Citrate cycle pathways",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:10e9be730dac803f2055dcb54c4baa3c1d8887c5c0f11e5fcf4a2295d4c0c302",
+      "text": "Eight candidate DEGs consistently upregulated or downregulated in both Genotype A and Genotype B under alkali stress were selected: Zm00001d012591, Zm00001d021288, Zm00001d027363, Zm00001d029814, Zm00001d034017, Zm00001d038751, Zm00001d046184, and Zm00001d049267. qRT-PCR assays were performed to validate transcriptome-sequencing reliability (Figure 8). Relative-expression patterns of these eight genes in both maize cultivars under alkali stress were largely consistent with RNA-seq transcriptome data, confirming the reliability of transcriptome data and providing valuable references for subsequent gene screening and validation work.",
+      "textSha256": "10e9be730dac803f2055dcb54c4baa3c1d8887c5c0f11e5fcf4a2295d4c0c302",
+      "section": "Validation of eight differentially expressed genes",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:187ec57923ac02ac2e643ae66bcfe0b786011d55dac6b8ba7360f61c24f5bf80",
+      "text": "Natural alkaline salts in saline-alkali soils are sodium bicarbonate (NaHCO3) and sodium carbonate (Na2CO3), characterized by high salt concentration and high pH. Accordingly, they trigger multiple forms of damages, including osmotic stress, ion toxicity, and disruption of antioxidant systems, thereby impairing plant physiology, metabolism, and growth (Yang, 2008). Under alkali stress, plants display reduced root activity, restricted leaf expansion, lower biomass and yield, and in severe cases, increased mortality (Rehman et al., 2019). Under alkali-stress threats, plants suffer physiological drought caused by impaired water absorption and photosynthetic capacity, which further inhibits growth. Physiological damages include reduced photosynthetic efficiency, disrupted antioxidant systems, and impaired cell-membrane integrity. High-pH conditions under alkali stress reduce or even inactivate enzymes related to chlorophyll biosynthesis, affecting leaf chlorophyll contents (Agathokleous et al., 2020). This further triggers massive accumulation of reactive oxygen species (ROS) in chloroplasts, resulting in chloroplast swelling, loosened or disintegrated grana, and impaired photosyntheti",
+      "textSha256": "187ec57923ac02ac2e643ae66bcfe0b786011d55dac6b8ba7360f61c24f5bf80",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "drought": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:1a3add0a434d18b44f0fcb8a30bb38c1ea4fc697a10a57f066da1f5c89503469",
+      "text": "Carbon metabolism constitutes the core of plant energy supply and carbon skeleton biosynthesis. Glycolysis/gluconeogenesis and the TCA cycle coordinately regulate substance-energy allocation under adverse stress conditions (Bao et al., 2025). In this study, pathway visualization analysis for glycolysis/gluconeogenesis (ko00010) and the TCA cycle (ko00020) revealed dramatic transcriptional reprogramming in glycolysis/gluconeogenesis under alkali stress, while most TCA-cycle genes exhibited only minor fluctuations and maintained relative transcriptional homeostasis. Downregulation of pyruvate-dehydrogenase-complex genes repressed pyruvate-to-acetyl-CoA conversion and reduced substrate supply toward the TCA cycle. pckA, the hub gene linking the TCA cycle and gluconeogenesis, was downregulated, leading to transcriptional suppression of carbon back-flow from the TCA-cycle intermediate oxaloacetate to gluconeogenesis. Under stress conditions, gluconeogenesis synthesizes glucose from non-sugar precursors to sustain basal cellular carbon supply. The downregulation of pckA transcription suggested that the transcriptional regulatory pathway in maize—utilizing intermediate products of the TCA",
+      "textSha256": "1a3add0a434d18b44f0fcb8a30bb38c1ea4fc697a10a57f066da1f5c89503469",
+      "section": "Metabolic reprogramming of glycolysis/gluconeogenesis TCA cycle participates in maize alkali-stress responses",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:1f3ae742a52576e43869cb0e9938eea80da1f47930ca974dd2e237a6b9516a50",
+      "text": "t genetic background determines seedling alkali stress tolerance (Li et al., 2022; Wang et al., 2025a), and screening alkali-tolerant germplasm resources constitutes the foundation for alkali tolerance breeding. Our results verified the negative impacts of alkali stress on maize growth and development, and growth suppression becomes more severe with elevated alkali concentration and prolonged stress duration.",
+      "textSha256": "1f3ae742a52576e43869cb0e9938eea80da1f47930ca974dd2e237a6b9516a50",
+      "section": "Alkali stress inhibits seedling morphogenesis in maize",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:2642f5078b5d02acd190120b22dfd979316d0a858e47290ed2921826374f6a44",
+      "text": "The alkali-tolerant cultivar Liangyu 99 and the alkali-sensitive cultivar Kenyu 90 were treated with 80 mM NaHCO3. Leaf samples were collected at 0 h (CK), 12 h, 24 h, 36 h, and 48 h, referring to previous studies with increased sampling time points (Li et al., 2025; Zhang, 2024). Each treatment contained three biological replicates. Centrifuge tubes for sampling were pre-cooled and numbered (Table 2). Leaf-sampling procedures were completed rapidly to prevent warming of leaf tissues by body heat. Harvested samples were immediately frozen in liquid nitrogen, transferred to -80 °C storage within 30 min, and shipped on dry ice to Wuhan Genoseq Technology Co., Ltd. (http://www.genoseq.cn/).",
+      "textSha256": "2642f5078b5d02acd190120b22dfd979316d0a858e47290ed2921826374f6a44",
+      "section": "Transcriptome sequencing of maize leaves",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:2ef5d480e5f7584dab694c709a959b08e88c3542dc8df37893821cfca3108657",
+      "text": "y itself remains transcriptionally stable overall. WGCNA analysis identified five core candidate genes participating in antioxidation, signal transduction, and photosynthetic system homeostasis. qRT-PCR validation confirmed the reliability of transcriptome sequencing data.",
+      "textSha256": "2ef5d480e5f7584dab694c709a959b08e88c3542dc8df37893821cfca3108657",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:30f2790960b0f8ffdef57a9001fed3cbb408bf3847895013876b28518e9ba409",
+      "text": "Over the past decade, with rapid advances in crop genome sequencing, transformation-system optimization, and multi-omics technologies (transcriptomics, proteomics, metabolomics, and epigenomics), mining and functional validation of salinity-alkalinity-tolerance-related genes in crop germplasm resources have been accelerated (Liu et al., 2025). Specific pathways responding to alkali stress in maize, such as transcriptional regulation of photosynthesis-related genes, plant-hormone signal transduction, phenylpropanoid biosynthesis, and alkali-stress-specific signaling networks, remain under preliminary exploration (Zhang et al., 2023). Under alkaline stress, certain genes involved in stress perception, signal transduction, and defense mechanisms are up regulated or downregulated to promote or suppress corresponding protein expression (Yang et al., 2024). For instance, elevated organic-acid concentrations and enhanced metabolic energy are regarded as potential core regulatory factors in maize responses to neutral-salt and alkaline-salt stress. They can maintain cellular ion homeostasis and effectively counteract negative cellular effects induced by high-pH environments under alkaline-s",
+      "textSha256": "30f2790960b0f8ffdef57a9001fed3cbb408bf3847895013876b28518e9ba409",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:36a9ec097255a4bce977bea1492a102a4a047d3d346727e0500490dea300af21",
+      "text": "When seedlings reached the two-leaf-one-heart stage (seedling stage), 0 mM (CK) and 80 mM NaHCO3 were applied in half-strength Hoagland nutrient solution (Wang et al., 2021), with three replicates for each treatment. Morphological and physiological indices, including plant height, leaf area, biomass, chlorophyll a+b content, relative electrolyte leakage, and antioxidant-enzyme (SOD, POD, and CAT) activities, were measured at 3 d, 5 d, and 7 d after treatment.",
+      "textSha256": "36a9ec097255a4bce977bea1492a102a4a047d3d346727e0500490dea300af21",
+      "section": "Experimental design",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:3c87a89679b39a3ae4c1abc6164f330b561d3c935e48317c58f437a6696b48b3",
+      "text": "asis for maize seedlings to cope with alkali stress.",
+      "textSha256": "3c87a89679b39a3ae4c1abc6164f330b561d3c935e48317c58f437a6696b48b3",
+      "section": "Correlation analysis between phenotypic and physiological indices under NaHCO3 stress",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:4a0038f8394053d25d6649ad5b414d41e83e2cff7d437e88c2077afc4664d761",
+      "text": "anges in TCA cycle intermediates and fluxes under alkali stress. Cumulative evidence suggests that enhancing TCA cycle efficiency via genetic improvement or microbial inoculation, together with the reinforcement of the antioxidant defense system, represents a feasible strategy with potential to improve the alkali tolerance of maize (Yang and Guo, 2023; Ming et al., 2022).",
+      "textSha256": "4a0038f8394053d25d6649ad5b414d41e83e2cff7d437e88c2077afc4664d761",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:4f0b8630c69629fc17f13602fbb0c14d7d8cfa00bc828c9b53caf9471261239d",
+      "text": "Alkali stress markedly impaired seedling growth and development. Changes in plant height, leaf area, and above-ground and underground fresh and dry weights directly reflected differential responses of distinct maize genotypes to alkali stress. Under 80 mM alkali stress, plant morphology and biomass accumulation changed significantly with the extension of stress duration (3 d, 5 d, and 7 d) (P < 0.05, P < 0.01). Figure 1 illustrates the relative magnitude of change for each phenotypic indicator under 80 mM alkali stress relative to the CK control. Combined with the results of multiple comparisons (Table 3), plant height, leaf area, and above-ground and underground fresh and dry weights in the CK group increased continuously with incubation time, indicating normal plant growth. In contrast, 80 mM alkali stress significantly inhibited these growth indicators. At the same time point, plant height, leaf area, and above-ground and underground fresh and dry weights in the alkali-stressed group were significantly lower than those of CK, and the inhibitory effect intensified with prolonged stress duration. According to the relative variation range, the inhibitory magnitude of alkali stress ",
+      "textSha256": "4f0b8630c69629fc17f13602fbb0c14d7d8cfa00bc828c9b53caf9471261239d",
+      "section": "Differences in morphological indices among six maize cultivars under NaHCO3 stress",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:50cd7358869a2be4953641a6a476667cd8d75488a8e8d0b1b4e7993f2d0d6c82",
+      "text": "High-throughput omics technologies have been widely applied to investigate plant alkali-stress-response mechanisms (Yu et al., 2025a; Choure et al., 2026). In this study, leaf transcriptomes of Liangyu 99 (alkali-tolerant) and Kenyu 90 (alkali-sensitive) under alkali stress were analyzed. DEG quantities varied across stress-treatment time points for both cultivars, demonstrating that alkali stress triggers extensive transcriptomic reprogramming in maize leaves. GO enrichment illustrated that DEGs were significantly enriched in cellular-component terms for chloroplasts, plastids, and mitochondria, as well as biological-process terms for translation and signal transduction and molecular-function terms for RNA-binding. This indicated that alkali stress first impairs structural and functional integrity of organelles, such as chloroplasts, disturbs protein-translation processes, and simultaneously activates intracellular stress-signal perception and transduction networks (Michael et al., 2025). KEGG enrichment revealed shared response pathways in both genotypes, including photosynthesis-antenna proteins, carbon fixation in photosynthetic organisms, and nitrogen metabolism, which represe",
+      "textSha256": "50cd7358869a2be4953641a6a476667cd8d75488a8e8d0b1b4e7993f2d0d6c82",
+      "section": "Specific regulation of cellular components and molecular functions during maize alkali-stress responses",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:5a194ea48b956e956fbffefd2800071b3dae9029c5ac461a7a96ee017ce74974",
+      "text": "alt stress (Guo et al., 2017). Under high-pH stress in cotton, genes related to ion-homeostasis maintenance and starch-sucrose metabolism are significantly up-regulated. These genes further activate plant hormone signal-transduction pathways and increase key-enzyme activities to help plants resist ion-toxicity damages (Zhang et al., 2018). During plant responses to alkali stress, reprogramming of carbon metabolism represents one of the key adaptive strategies. Under alkaline salt stress, high pH markedly inhibits photosynthesis, nitrogen metabolism, glycolysis, and the production of sugars and amino acids (Guo et al., 2017). A study in which the alkali-tolerant inbred line “Zheng 58” and alkali-sensitive inbred line “Chang 7-2” were used as materials revealed distinctly different gene expression response patterns between the two lines. Among the specifically upregulated differentially expressed genes (DEGs) in “Zheng 58”, the glycolysis/gluconeogenesis pathway was significantly enriched (Dong et al., 2025). This difference suggested that alkali-sensitive materials can also activate basic stress responses, but they are deficient in higher-level adaptive regulation involving metaboli",
+      "textSha256": "5a194ea48b956e956fbffefd2800071b3dae9029c5ac461a7a96ee017ce74974",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:5c77f1dc6b651fae656356dde7ab9058dbda21591b53868f9d3c0d9082ffbe58",
+      "text": " POD activity of alkali-sensitive cultivars decreased at 7 d of stress. SOD and CAT illustrated the greatest variation. As the alkali stress duration increased, SOD and CAT activities of A1 and B1 both increased. Among them, B1 had a small increase in SOD activity, but CAT activity increased sharply under each treatment; A1 illustrated the opposite pattern, suggesting that distinct antioxidant response strategies were adopted for the two cultivars.",
+      "textSha256": "5c77f1dc6b651fae656356dde7ab9058dbda21591b53868f9d3c0d9082ffbe58",
+      "section": "Physiological-index changes of six maize cultivars under NaHCO3 stress",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:5e5913d7f319e238cc88b5b2c82a837db6e305298cfc637f39323959c8912dd0",
+      "text": "Maize seedlings are particularly sensitive to saline-alkali stress (Liu et al., 2021; Maimaiti et al., 2025). In this study, three alkali-tolerant and three alkali-sensitive maize cultivars were used as experimental materials to systematically explore phenotypic and physiological-metabolic characteristics of maize seedlings under saline-alkali stress. On this basis, representative alkali-tolerant (Liangyu 99) and alkali-sensitive (Kenyu 90) cultivars were selected for transcriptome-sequencing analysis. This work aims to clarify key characteristics and molecular-regulatory mechanisms of maize responding to saline-alkali stress and further reveal core mechanisms of alkali-stress tolerance. This research provides important theoretical significance for understanding adaptation and protective mechanisms of maize under saline-alkali stress.",
+      "textSha256": "5e5913d7f319e238cc88b5b2c82a837db6e305298cfc637f39323959c8912dd0",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:5ea4dfbddaf34f1f38214fb0ce85cea4685674e8e4c38a4805506ac103f4c1bb",
+      "text": "on plant height and leaf area continuously increased as the stress duration extended from 3 d to 7 d, and the relative reduction in above-ground and underground biomass also expanded with the increase of stress duration. These results suggested that the damage of alkali stress to plant morphogenesis and biomass accumulation exhibits a time-cumulative effect. In terms of biomass allocation, the changing trends of above-ground and underground dry weights were consistent with those of fresh weights.",
+      "textSha256": "5ea4dfbddaf34f1f38214fb0ce85cea4685674e8e4c38a4805506ac103f4c1bb",
+      "section": "Differences in morphological indices among six maize cultivars under NaHCO3 stress",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:66b56c2ebeea8a0a452a18db7c5996d2f54892e0367f81715e9123c2475a6c3c",
+      "text": "Eight DEGs consistently upregulated or downregulated in both cultivars under alkali stress were selected for validation of transcriptome results. Primers were designed using Primer 5.0 (Supplementary Table 2). RNA samples returned by the sequencing company were quantified by NanoDrop and reverse-transcribed to generate cDNA. Reaction systems are shown in Supplementary Table 3. Gene-specific primers were designed using Primer 5 software and commercially synthesized. The ZmAct2-qRT gene was used as the reference gene. The qRT-PCR assay was performed with ChamQ SYBR qPCR Master Mix on the QuantStudio™ 5 Real-Time Fluorescent Quantitative PCR System. The total reaction volume was 10 μL. The amplification program consisted of an initial denaturation at 95 °C for 30 s, followed by 40 cycles of 95 °C for 10 s and 60 °C for 30 s. The melting curve was analyzed over a temperature range from 60 °C to 95 °C. The amplification efficiency of all primer pairs was verified, and both amplification curves and melting curves met the quality control criteria for qPCR. The relative expression level of each gene was calculated using the 2-△△Ct method. Three biological replicates and three technical rep",
+      "textSha256": "66b56c2ebeea8a0a452a18db7c5996d2f54892e0367f81715e9123c2475a6c3c",
+      "section": "qRT-PCR validation",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:6a2674b6ae1f051c8b0e44f02a8427880a4ead678d040f0a5d9174f9424ea380",
+      "text": "red substantially between alkali-tolerant and alkali-sensitive cultivars. Alkali-tolerant cultivars exhibited larger-magnitude increases in antioxidant-enzyme activities and could activate antioxidant defenses more rapidly. In contrast, alkali-sensitive cultivars displayed limited enzyme-activity elevation and inferior ROS-scavenging capacity, accompanied by more severe cell-membrane damage. Correlation analysis results further confirmed significant associations between cell membrane damage levels and antioxidant enzyme activities. Maize seedlings alleviated alkali-stress-triggered oxidative injuries by enhancing SOD, POD and CAT activities. Superior activation capacity of antioxidant systems represents a key physiological characteristic of alkali-tolerant maize cultivars.",
+      "textSha256": "6a2674b6ae1f051c8b0e44f02a8427880a4ead678d040f0a5d9174f9424ea380",
+      "section": "Physiological responses of maize seedlings under alkali stress",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:79131ee2e2c03f470706249ba57c339b164833d38ccdd4daad8135df222711d7",
+      "text": "ility, and alleviate membrane lipid peroxidation injury. The transcriptional expression profiles and biological functions of the hub genes require further validation in subsequent studies.",
+      "textSha256": "79131ee2e2c03f470706249ba57c339b164833d38ccdd4daad8135df222711d7",
+      "section": "WGCNA analysis of maize seedlings under alkali stress",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:86b20663766550831397c04cd5d1ba56d1921a9fe9f1d39090978d5a5b847b7c",
+      "text": "Experiments were carried out from June to August 2023 in the Key Laboratory of Genetic Improvement and Efficient Production for Specialty Crops in Arid Southern Xinjiang. A sand-culture system was employed using plastic pots (top diameter: 26.5 cm, bottom diameter: 19.7 cm, height: 21 cm) filled with fine river sand (particle size: 1–3 mm). Thirty-six seeds of each maize cultivar were surface-sterilized using 10% sodium hypochlorite. Twelve seeds were sown in each pot, and three pots served as biological replicates for each treatment.",
+      "textSha256": "86b20663766550831397c04cd5d1ba56d1921a9fe9f1d39090978d5a5b847b7c",
+      "section": "Experimental design",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:8898c9e908859432dea81e7d0af4856e8c9d20db16ed26489ffc274d15c06929",
+      "text": "During comprehensive dissection of alkali stress response mechanisms in the two maize cultivars, five core genes were identified, mainly participating in metabolic regulation and photosynthesis-related biological processes. These findings were consistent with GO and KEGG enrichment results, illustrating that these genes and pathways jointly mediate alkali-stress responses in maize. GDP-L-galactose phosphorylase1 (Zm00001d035337) acts as a key node for ascorbic acid biosynthesis. It synthesizes antioxidant substances to scavenge cellular ROS and directly counteracts alkali-stress-provoked oxidative damage, consistent with previous abiotic-stress-response studies on ascorbic acid synthesis-related genes (Fan et al., 2025). Inositol-pentakisphosphate 2-kinase (Zm00001d001974) is engaged in inositol phosphate metabolism and drives signal transduction and substance metabolism network adaptation to alkali stress via phosphorylation modification. The downregulation of pckA transcription suggested that the transcriptional regulatory pathway in maize—utilizing intermediate products of the TCA cycle to replenish gluconeogenesis—is weakened under alkaline stress; consequently, plants may rely",
+      "textSha256": "8898c9e908859432dea81e7d0af4856e8c9d20db16ed26489ffc274d15c06929",
+      "section": "Functional interpretation of core genes involved in maize alkali stress responses (metabolism and photosynthesis-related)",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:88fb0e52c27781ec8a732eb5d8b46a1f6ecc40173ce6c27e3843fde684ba8066",
+      "text": "Correlation analysis was performed for seedling-growth traits and physiological indices (Figure 2F). Plant-growth indices, including plant height, leaf area, and above-ground and underground fresh weights, were significantly positively correlated with chlorophyll a+b content, implying that higher chlorophyll content corresponded to better seedling growth. Relative electrolyte leakage was extremely significantly negatively correlated with SOD activity: Higher membrane-damage degrees coincided with lower SOD activity. Significant correlations were detected among POD, SOD, and CAT, indicating coordinated participation of antioxidant enzymes in stress responses. Correlations existed between growth traits and antioxidant-enzyme activities, demonstrating that seedling-growth performance under stress was closely associated with membrane-damage status and antioxidant-defense capability. The antioxidant system alleviated membrane injury via ROS scavenging and thus supported normal seedling growth. Correlations among different indices further illustrated that cell-membrane stability, photosynthetic-pigment levels, and antioxidant-enzyme activities collectively constituted the physiological b",
+      "textSha256": "88fb0e52c27781ec8a732eb5d8b46a1f6ecc40173ce6c27e3843fde684ba8066",
+      "section": "Correlation analysis between phenotypic and physiological indices under NaHCO3 stress",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:8c80a5982614e364f0eac2aa16448ff2a47b832305cf5eca9113347de55b02b9",
+      "text": "ch comparison group were counted (Figures 3E, F). Massive upregulated and downregulated DEGs were detected in both genotypes under alkali stress, and DEG quantities varied greatly across stress durations. Genotype B exhibits a greater number of differentially expressed genes than Genotype A. For Genotype A, the minimum number of DEGs (47 upregulated, 415 downregulated) occurred at 24 h, and the maximum DEG count (4,616 upregulated, 5,836 downregulated) occurred at 12 h. For Genotype B, the fewest DEGs (586 upregulated, 669 downregulated) appeared at 24 h (more numerous than in A), and the largest DEG set (5,587 upregulated, 6,717 downregulated) was observed at 36 h. These findings indicated that alkali-tolerant cultivars can rapidly initiate a large-scale transcriptional response in the early stages of stress, whereas the transcriptional activation in alkali-sensitive cultivars exhibits a pronounced temporal delay; consequently, there is a significant divergence in the timing of their transcriptional responses. DEG trends remained relatively stable across time points, and the number of upregulated genes exceeded that of downregulated genes in A vs B.",
+      "textSha256": "8c80a5982614e364f0eac2aa16448ff2a47b832305cf5eca9113347de55b02b9",
+      "section": "Comparison of DEGs in maize under NaHCO3 stress",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:9845f0c337f8ac650cbfef4ad260d0f60c7aed3ea54c30062566c636142c7e6c",
+      "text": "Based on KEGG enrichment results, pathway visualization analysis was conducted for gene-expression patterns of the Glycolysis/Gluconeogenesis and Citrate-cycle pathways (Figure 6). The results revealed substantial transcriptional alterations in the glycolysis/gluconeogenesis pathway, while overall gene-expression levels in the TCA cycle remained relatively stable. In the glycolysis/gluconeogenesis pathway, glyceraldehyde-3-phosphate-dehydrogenase-encoding genes GAPDH and gapN were upregulated; the pyruvate-kinase gene PK was upregulated, whereas pyruvate phosphate dikinase gene ppdK was markedly downregulated. Genes encoding pyruvate-dehydrogenase complex subunits PDHA/PDHB and DLAT were significantly downregulated, indicating transcriptional repression of pyruvate-to-acetyl-CoA conversion. The phosphoenolpyruvate carboxykinase gene pckA acts as a critical connecting gene bridging the TCA cycle and glycolysis/gluconeogenesis. It catalyzes conversion of the TCA-cycle intermediate oxaloacetate into phosphoenolpyruvate, which flows into the gluconeogenesis pathway. This gene was downregulated. The acetyl-CoA-synthetase gene ACSS1_2 was also downregulated, weakening substrate replenish",
+      "textSha256": "9845f0c337f8ac650cbfef4ad260d0f60c7aed3ea54c30062566c636142c7e6c",
+      "section": "Gene-expression changes in Glycolysis/Gluconeogenesis and Citrate cycle pathways",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:992ae0b25268620cf021756cba749af02e32f916647dbd1cbc4ce065ad88afe3",
+      "text": "er alkali-stress conditions, for the two maize cultivars, metabolic reprogramming (ascorbic acid biosynthesis, inositol phosphate metabolism) and photosystem protection (stable electron transport, thylakoid membrane homeostasis) were adopted as core strategies. Core genes drive downstream pathway responses to adapt to adverse environments (Aljuaid et al., 2022). This study provides valuable genetic resources for dissecting maize alkali-stress-tolerance molecular mechanisms and lays a theoretical foundation for precise mining and utilization of genes in alkali tolerance breeding. Further research, including genetic-transformation assays (gene overexpression or knockout), is required to validate the biological functions of these candidate genes.",
+      "textSha256": "992ae0b25268620cf021756cba749af02e32f916647dbd1cbc4ce065ad88afe3",
+      "section": "Functional interpretation of core genes involved in maize alkali stress responses (metabolism and photosynthesis-related)",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:9b5377b4300a0637cc811e371193385a556eec29c19fa40b817077228adcd137",
+      "text": "This study clarifies phenotypic-physiological and transcriptomic-response differences between alkali-tolerant and alkali-sensitive maize cultivars, identifies key pathways and core genes responding to maize-seedling alkali stress, and provides a theoretical basis and genetic resources for alkali-tolerant germplasm innovation and molecular breeding in maize. It should be noted that the transcriptomic analyses utilized only the pre-treatment (0 h) samples as controls in this study, without collecting parallel non-stress samples at the 12 h, 24 h, 36 h, and 48 h time points. The time-dependent fluctuations in baseline gene expression driven by plant circadian rhythms and growth and development processes may be confounded with the transcriptional changes induced by alkaline stress, potentially introducing interference into the identification of differentially expressed genes.",
+      "textSha256": "9b5377b4300a0637cc811e371193385a556eec29c19fa40b817077228adcd137",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:9bb21a70ce358a88702717831bf21dfb8a88bfde5c81ab4f12b40d6c100e7b66",
+      "text": "Plants encounter diverse biotic and abiotic stresses during growth and development (Zeng et al., 2024; Yang et al., 2023). Alkaline salt stress represents a typical abiotic stress. The effects of alkaline stress on plant growth are first and most directly manifested at the level of morphogenesis. This study confirmed that 80 mM NaHCO3 alkali stress significantly inhibited plant height growth, leaf area expansion, and above-ground-underground biomass accumulation in maize seedlings, and inhibitory effects became more severe with prolonged stress duration (Liu et al., 2010). Under identical alkali stress conditions, reductions in plant height and biomass of the alkali-tolerant cultivar Liangyu 99 were markedly smaller than those of the alkali-sensitive cultivar Kenyu 90, indicating that alkali-tolerant germplasm can maintain relatively stable growth status under alkali stress. Growth inhibition under alkali stress partly originates from high-pH-triggered cell-membrane damages in roots, which impairs water and mineral nutrient uptake and restricts above-ground biomass accumulation (Fatima et al., 2021). Significant phenotypic differences observed among maize genotypes demonstrated tha",
+      "textSha256": "9bb21a70ce358a88702717831bf21dfb8a88bfde5c81ab4f12b40d6c100e7b66",
+      "section": "Alkali stress inhibits seedling morphogenesis in maize",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:9bdc2efd3f278931214da60520df374c4c10af44a8cedb79888e66aa57c055ef",
+      "text": "nt basal conserved pathways for maize to cope with alkali stress (Fu et al., 2018; Wang et al., 2025b). Genotype-specific pathway enrichment indicated divergent metabolic reprogramming strategies between tolerant and sensitive materials. The alkali-sensitive genotype comprehensively activated carbohydrate metabolism, lipid metabolism, and MAPK signal pathways at early stress stages, whereas activation of these pathways was delayed until mid-to-late stress stages in the alkali-tolerant genotype. Such temporal differences in pathway activation may contribute to genotypic divergence in alkali-stress tolerance (Fu et al., 2018).",
+      "textSha256": "9bdc2efd3f278931214da60520df374c4c10af44a8cedb79888e66aa57c055ef",
+      "section": "Specific regulation of cellular components and molecular functions during maize alkali-stress responses",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:9f483979aa7f5a642b90fe4e5766c97e1e18392bf52761e3ee478a403f596d67",
+      "text": "This experiment was based on previous work reported by Tian et al (Tian et al., 2024). Three alkali-tolerant maize cultivars (A1, A2, and A3) and three alkali-sensitive maize cultivars (B1, B2, and B3) were used to examine morphological and physiological changes under an 80 mM NaHCO3 stress. Variety codes and corresponding names are shown in Table 1.",
+      "textSha256": "9f483979aa7f5a642b90fe4e5766c97e1e18392bf52761e3ee478a403f596d67",
+      "section": "Plant materials and stress-concentration selection",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:a1a36b0e592ec081d35665ac3e364f73326a3c225643b3be19c563a9e0108e59",
+      "text": "c capacity (Soliman et al., 2011, 2012). As signaling molecules, ROS modulate multiple biological processes in plants. Under high-pH stress, cellular ROS homeostasis is disrupted. Massive generation and accumulation of superoxide anion (O2-), hydrogen peroxide (H2O2), hydroxyl radical (·OH), and singlet oxygen (¹O2) break the dynamic equilibrium between ROS generation and scavenging (Apel and Hirt, 2004), further triggering membrane lipid peroxidation, impairing cell-membrane structural integrity, and increasing membrane permeability. Ultimately, massive leakage of intracellular electrolytes (e.g., K+ and Ca²+) occurs and exerts irreversible negative impacts on cellular physiological functions (Berlett and Stadtman, 1997; Guo et al., 2024). Reinforcing the intracellular antioxidant defense system constitutes the core mechanism for ROS scavenging. The enzymatic antioxidant system relies on superoxide dismutase (SOD, which dismutates O2- into H2O2), catalase (CAT, which specifically decomposes H2O2 into H2O and O2), and peroxidase (POD, which mediates H2O2 scavenging via electron donors). Their synergistic effects efficiently neutralize excess intracellular ROS, restrain oxidative da",
+      "textSha256": "a1a36b0e592ec081d35665ac3e364f73326a3c225643b3be19c563a9e0108e59",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:aa18ed3c87e569df44d9c4cd9e14a41f678358c005a2e977ee921e99ac28410a",
+      "text": "Illumina HiSeq sequencing generated a total of 309.73 Gb of clean data, with an average of 10.32 Gb per sample. Clean reads were mapped to the Zea mays AGPv4 reference genome, with an average mapping rate of 88.54 %. The average GC content across samples was 43.17 %. Q20 values of all samples exceeded 99 %, and Q30 values were higher than 96 % (Supplementary Table 1).",
+      "textSha256": "aa18ed3c87e569df44d9c4cd9e14a41f678358c005a2e977ee921e99ac28410a",
+      "section": "Analysis of transcriptome-sequencing data",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:ae9cbd61b7fdf92e1905bddcc96efe66d271c6813c479a1b891684e3e1dcf41f",
+      "text": "In terms of cultivar comparison, plant height decreased sharply at 7 d of stress. Among all cultivars, A1 exhibited the smallest reduction during the stress period. The leaf area of A3, B1, and B2 illustrated mild declines, while A1 had the minimum reduction in the leaf area under alkali stress at 3 d. A1, A3, and B2 displayed the smallest reduction in above-ground fresh weight, and A2 and B1 had the slightest decrease in underground fresh weight; and A1 illustrated a relatively obvious decline at 5 d of alkali stress. A1 had the smallest variation in above-ground dry weight and above-ground fresh weight, whereas B1 illustrated the opposite trend. Overall, alkali-sensitive cultivars B1–B3 suffered more severe growth inhibition. Alkali-tolerant cultivars A1–A3 maintained relatively stable growth under alkali stress, with significantly less growth suppression than alkali-sensitive cultivars. Among them, A1 exhibited low reduction magnitudes in plant height and biomass indicators at most time points, indicating the weakest growth inhibition caused by alkali stress. Although B1 had a small variation in underground fresh weight, most other indicators were strongly inhibited, so it was i",
+      "textSha256": "ae9cbd61b7fdf92e1905bddcc96efe66d271c6813c479a1b891684e3e1dcf41f",
+      "section": "Differences in morphological indices among six maize cultivars under NaHCO3 stress",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:baf1b9c0d8ebce8f9a02be013081e521fe48358bc8cec71991a3b3c83d5009b8",
+      "text": "reveal that saline-alkali stress induces transcriptional and metabolic alterations in multiple energy metabolism pathways, including the TCA cycle (Qian et al., 2023). Such acceleration of energy metabolism is essential for plants to maintain basic survival under alkali stress. In addition, the mechanism by which alkaline stress induces ROS production via triggering the TCA cycle has been verified in bacteria: Delftia acidovorans secretes ammonia to create an alkaline environment, which triggers ROS accumulation through the TCA cycle and thereby inhibits the growth of Staphylococcus epidermidis (Ohkubo et al., 2021). Similarly, in plants, ROS production triggered by alkali stress is also associated with excessive activation of the TCA cycle (Liu et al., 2026). In maize seedlings, saline-alkali stress significantly increases the O2- production rate and H2O2 content (with average increases of 119.33% and 98.04%, respectively), suggesting that accelerated TCA cycle activity may concurrently enhance ROS leakage from the electron transport chain (Yang et al., 2025). For maize seedlings, more refined metabolomic studies are required in the future to comprehensively map the panorama of ch",
+      "textSha256": "baf1b9c0d8ebce8f9a02be013081e521fe48358bc8cec71991a3b3c83d5009b8",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:cc0cc66c98d91131d8cddece6ad18e045a2d7d56b6acd69e5195ac21c04e3f77",
+      "text": "ment of acetyl-CoA synthesized from acetate. Most genes in the TCA-cycle pathway exhibited only minor expression fluctuations, including citrate synthase (CS), aconitase (ACO), isocitrate dehydrogenase (IDH3), α-ketoglutarate-dehydrogenase complex (OGDH), succinyl-CoA synthetase (LSC1/LSC2), and succinate dehydrogenase (SDHA/SDHB/SDHC). Only ATP-citrate lyase (ACLY) was upregulated in some samples. Although obvious transcriptional reprogramming occurred in upstream glycolysis/gluconeogenesis and down-regulation of pyruvate-dehydrogenase-complex genes repressed acetyl-CoA production, the TCA cycle was not strongly transcriptionally activated or repressed. Carbon-flow interaction analysis illustrated that pyruvate derived from glycolysis was converted to acetyl-CoA by the pyruvate-dehydrogenase complex and fed into the TCA cycle. Oxaloacetate, an intermediate metabolite of the TCA cycle, could be converted into phosphoenolpyruvate via pckA-mediated reactions and incorporated into glycolysis/gluconeogenesis pathways, enabling translocation and redistribution of carbon skeletons between the two pathways.",
+      "textSha256": "cc0cc66c98d91131d8cddece6ad18e045a2d7d56b6acd69e5195ac21c04e3f77",
+      "section": "Gene-expression changes in Glycolysis/Gluconeogenesis and Citrate cycle pathways",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:cc92ee5e2fc693a74c468e5501a95e15833380e615b33bf82d7662fbe2194df7",
+      "text": "KEGG enrichment analysis was performed to further reveal functions of DEGs in alkali-stress responses (Figure 5; Supplementary Table). Pathways commonly enriched in both genotypes throughout alkali-stress exposure included Photosynthesis-antenna proteins (ko00196), Glyoxylate and dicarboxylate metabolism (ko00630), Carbon fixation in photosynthetic organisms (ko00710) and Nitrogen metabolism (ko00910). This indicates that the above pathways serve as shared fundamental responsive pathways for maize in response to alkali stress, independent of genotypic differences and stress duration. Combined with the analytical results of chlorophyll a+b content in the two genotypes, both germplasms exhibited a declining trend in chlorophyll a+b content under alkali stress, which is consistent with the transcriptional evidence of continuous enrichment of the photosynthesis-antenna proteins and carbon fixation in photosynthetic organisms pathways. At 12 h and 36 h of alkali stress, Genotype A uniquely exhibited enrichment of Arachidonic acid metabolism (ko00590), Betalain biosynthesis (ko00965), and Glycosphingolipid biosynthesis-globo and isoglobo series (ko00603). Genotype B uniquely enriched C5-",
+      "textSha256": "cc92ee5e2fc693a74c468e5501a95e15833380e615b33bf82d7662fbe2194df7",
+      "section": "KEGG enrichment analysis of DEGs",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:ce808526f628ce7091ee8493011eb85590b70568dc8174e7dfc124258555d19c",
+      "text": "noid biosynthesis (ko00940), Carotenoid biosynthesis (ko00906)), as well as signal-regulatory pathways (MAPK signaling pathway-plant (ko04016), Brassinosteroid biosynthesis (ko00905)). This indicated obvious temporal differences in stress-response activation between the two genotypes: Genotype B comprehensively activated carbohydrate, lipid, secondary-metabolite, and MAPK-signal pathways at early stress stages, whereas activation of these pathways in Genotype A was delayed and occurred mainly at mid-to-late stress stages.",
+      "textSha256": "ce808526f628ce7091ee8493011eb85590b70568dc8174e7dfc124258555d19c",
+      "section": "KEGG enrichment analysis of DEGs",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:d3e92255b74f6942d5794d1a65ab31e5bd35b81ddbf93aa171b8a2487e88deec",
+      "text": "c reprogramming of carbon. Therefore, gluconeogenesis-related genes can serve as potential targets for alkali-tolerant breeding. In fact, multiple candidate genes significantly associated with alkali stress tolerance have been identified in maize, such as Zm00001d014707 and Zm00001d041548. These genes may exert alkali tolerance functions by participating in metabolic regulatory networks, including gluconeogenesis (Yu et al., 2025b). In recent years, a growing number of studies have shown that the TCA cycle is not passively damaged under saline-alkali stress; instead, it is significantly activated or remodeled as a key metabolic pathway actively regulated by plants (Ohkubo et al., 2021; Ai et al., 2026). Numerous studies have consistently demonstrated that the TCA cycle is generally enhanced under alkali stress, and its core purpose is to supply energy and carbon skeletons for plants by accelerating organic acid metabolism. Studies on cotton (Gossypium) have revealed that both the TCA cycle and glycolysis pathway in leaves and roots are significantly strengthened under alkali stress to provide energy required for vital activities (Guo et al., 2022). Studies on maize (Zea mays) also ",
+      "textSha256": "d3e92255b74f6942d5794d1a65ab31e5bd35b81ddbf93aa171b8a2487e88deec",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:d583244b5c29a65984f314d7fabdbacc38162caec929c33e84577fd2cb7b6216",
+      "text": "licates were set for each sample to guarantee the reliability of the results.",
+      "textSha256": "d583244b5c29a65984f314d7fabdbacc38162caec929c33e84577fd2cb7b6216",
+      "section": "qRT-PCR validation",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:d9c6abde0f3d5a8c7d0a683b5fbd6aebd34976cb307d1024ae653a09995cf350",
+      "text": "NaHCO3-derived alkali stress markedly inhibited the growth of maize seedlings, reducing plant height, leaf area, and biomass, decreasing chlorophyll a+b content, and exacerbating cell membrane damage. Compared with alkali-sensitive cultivars, alkali-tolerant maize germplasm possesses higher SOD, POD, and CAT antioxidant enzyme activities to scavenge reactive oxygen species, mitigate oxidative damage, and maintain superior growth status. The alkali-tolerant cultivar Liangyu 99 (A) and alkali-sensitive cultivar Kenyu 90 (B) exhibited obvious differences in transcriptomic-response timing and DEG quantity under alkali stress. The alkali-sensitive variety generated more DEGs and illustrated delayed stress responses, whereas the alkali-tolerant variety initiated transcriptomic reprogramming at earlier stages. DEGs induced by alkali stress were largely enriched in terms for organelle function, protein translation, and signal transduction. The glycolysis-gluconeogenesis pathway undergoes significant transcriptional reprogramming; specifically, pckA-mediated replenishment of gluconeogenic carbon flux from the TCA cycle is suppressed at the transcriptional level, whereas the TCA cycle pathwa",
+      "textSha256": "d9c6abde0f3d5a8c7d0a683b5fbd6aebd34976cb307d1024ae653a09995cf350",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:dbc8b7093f96e95b1e60465e94a3da39745eeb894c76ca4020b27f10dc4b62f2",
+      "text": "MAPK14 isoform X1 (Zm00001d006790) participates in maize growth development processes, including apoptotic cell clearance and tissue remodeling. GDP-L-galactose phosphorylase1 (Zm00001d035337) functions in Vitamin C (ascorbic acid, AsA) biosynthesis. Under alkali stress, it scavenges cellular ROS and protects plant cells from oxidative damage. Inositol-pentakisphosphate 2-kinase (Zm00001d001974) is involved in inositol phosphate metabolism and catalyzes phosphorylation modification reactions of inositol phosphates, representing an important component mediating signal transduction and substance-metabolism physiological processes in maize. Photosystem I reaction center subunit IVA (Zm00001d019518) is a key component of the photosystem-I electron-transport chain. Under alkali stress, it stabilizes electron transport, prevents chain interruption and excessive ROS accumulation, and mitigates oxidative damage to photosynthetic apparatuses. CURVATURE THYLAKOID 1B (Zm00001d021370) modulates chloroplast thylakoid membrane architecture. Under alkali stress, it potentially regulates membrane lipid metabolism genes to promote unsaturated fatty acid synthesis, enhance membrane fluidity and stab",
+      "textSha256": "dbc8b7093f96e95b1e60465e94a3da39745eeb894c76ca4020b27f10dc4b62f2",
+      "section": "WGCNA analysis of maize seedlings under alkali stress",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:dfa9c22371753718f546c0d706f8c5949809ba00fc5a6fb3b9536acc72b9f31f",
+      "text": "dentified as a cultivar with high alkali sensitivity.",
+      "textSha256": "dfa9c22371753718f546c0d706f8c5949809ba00fc5a6fb3b9536acc72b9f31f",
+      "section": "Differences in morphological indices among six maize cultivars under NaHCO3 stress",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:e0d6966a7824080dd6a2acf1e14e8faecdfaf997ba719b0534b262783917391a",
+      "text": "RNA quality was assessed by NanoDrop for RNA purity (OD260/280), concentration, and nucleic-acid absorption profiles; and an Agilent 2100 Bioanalyzer was used to accurately evaluate RNA integrity. After quality qualification, libraries were constructed and quality was checked before paired-end 150 bp (PE150) sequencing on the Illumina HiSeq platform. Detailed sample information is listed in Table 2.",
+      "textSha256": "e0d6966a7824080dd6a2acf1e14e8faecdfaf997ba719b0534b262783917391a",
+      "section": "Transcriptome sequencing of maize leaves",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:e0e29e8123a52fd1b81640ed967f71c3c016580b26797f8f83a4d9fb54c03c49",
+      "text": "Physiological indicators mirror the alkali-responsive capacity of maize seedlings. Relative electrical conductivity acts as a key marker for cell membrane injury. In the CK group, relative electrical conductivity stayed low and stable across all sampling times. Under 80 mM alkali stress, relative electrical conductivity increased markedly and rose progressively with stress duration, peaking at 7 d, which reveals that longer alkali exposure aggravates cell membrane damage (Figure 2A). Chlorophyll contents of all cultivars under CK remained at high levels, with no significant difference at most time points (Figure 2B). Under 80 mM alkali stress, chlorophyll contents declined in all cultivars relative to their parallel controls. Overall, chlorophyll a+b exhibited a moderate decrease at 3 d, followed by a more prominent reduction at 5 d and 7 d. With the extension of alkali stress duration, the activities of antioxidant enzymes generally illustrated an increasing trend. The antioxidant capacity of alkali-tolerant cultivars presented larger variation magnitudes compared with alkali-sensitive cultivars (Figures 2C–E). POD activity of alkali-tolerant cultivars generally increased, whereas",
+      "textSha256": "e0e29e8123a52fd1b81640ed967f71c3c016580b26797f8f83a4d9fb54c03c49",
+      "section": "Physiological-index changes of six maize cultivars under NaHCO3 stress",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:e46e3ef38112ee740f2480a0e2c33fb052312b93febe853ee306a72114ba14cc",
+      "text": " more heavily on the glycolytic pathway for energy at the transcriptional level (Chen et al., 2015). Research in rice salt stress responses has demonstrated that inositol phosphate metabolism-related genes regulate osmotic balance through signal transduction (Deng et al., 2019).",
+      "textSha256": "e46e3ef38112ee740f2480a0e2c33fb052312b93febe853ee306a72114ba14cc",
+      "section": "Functional interpretation of core genes involved in maize alkali stress responses (metabolism and photosynthesis-related)",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:e5d51854f43ac91c135cd5cc2d4bd5d42b16d78e246b484c3d70deca164d391f",
+      "text": "Branched dibasic acid metabolism (ko00660) and Riboflavin metabolism (ko00740) at 48 h of alkali stress. Early alkali stress disrupts photosynthesis and carbon-nitrogen metabolic pathways. The progressive accumulation of these transcriptional disruptions suggests a potential reduction in photosynthetic capacity.",
+      "textSha256": "e5d51854f43ac91c135cd5cc2d4bd5d42b16d78e246b484c3d70deca164d391f",
+      "section": "KEGG enrichment analysis of DEGs",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:ec9b0043d5368293614b5025b7ca430f134926f824134a80e594fc9fbf8e99bc",
+      "text": "Based on phenotypic-physiological comparisons and alkali-tolerance screening results, the alkali-tolerant cultivar Liangyu 99 (A) and alkali-sensitive cultivar Kenyu 90 (B) were selected for leaf-transcriptome analysis. The PCA results revealed genotype-and-time-dependent clustering patterns (Figure 3A): Samples from the same material at different stress durations exhibited distinct separation, and samples from alkali-tolerant and sensitive materials clustered separately; samples from different time points illustrated temporal shifts as stress duration increased; and biological replicates in each group clustered tightly, demonstrating good intra-group reproducibility. These findings indicated significant genotype-dependent differences in gene expression profiles between the two materials, confirming the reliability of the sequencing data and its suitability for subsequent differential gene analysis. Venn diagrams were constructed for DEGs of each genotype across different alkali-stress durations (Figures 3B–D). A large number of genotype-specific DEGs and partial common DEGs were identified at each stress-treatment time point. The numbers of upregulated and downregulated DEGs in ea",
+      "textSha256": "ec9b0043d5368293614b5025b7ca430f134926f824134a80e594fc9fbf8e99bc",
+      "section": "Comparison of DEGs in maize under NaHCO3 stress",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:ec9df364090e869e4b51b9fdc9051969ef502082902745d623575016113d9e19",
+      "text": "Weighted gene co-expression network analysis (WGCNA) was applied to construct gene co-expression networks, identify key modules, and visualize critical modules to dissect complex gene-regulatory relationships. Fifty hub genes forming highly interconnected networks were screened out, suggesting their multifunctional roles in coordinating stress responses. Hub genes in the network were mainly associated with metabolism (Figure 7A), gene expression regulation (Figure 7B), and photosynthesis (Figure 7C). Five core genes with high connectivity were ultimately identified using the MCODE plugin in Cytoscape, highlighting their essential roles during stress exposure.",
+      "textSha256": "ec9df364090e869e4b51b9fdc9051969ef502082902745d623575016113d9e19",
+      "section": "WGCNA analysis of maize seedlings under alkali stress",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:f256544bebb1aa0e39f7ca1058e9ca1d6b5db0fafe1f7f84ec77cff540345a1b",
+      "text": "mages such as membrane lipid peroxidation, maintain cellular redox homeostasis (e.g., intact organelle structure and functional metabolic pathways), and ultimately enhance plant tolerance under adverse conditions.",
+      "textSha256": "f256544bebb1aa0e39f7ca1058e9ca1d6b5db0fafe1f7f84ec77cff540345a1b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:f96d2bf6300bcfedf60e61b67ebb95ff5731c110b3a6151f53a451fb8d1ff3ab",
+      "text": "The relative electrolyte leakage of leaves was measured according to the previously published protocol (Liu, 2023). Chlorophyll pigments were extracted via the ethanol method. Absorbance values were recorded at 470 nm, 649 nm, and 665 nm for calculating chlorophyll a+b concentrations (Zhang et al., 2021). Commercial assay kits (Solarbio, Beijing, China) were used to measure POD and CAT activities. Approximately 0.1 g leaf tissue was homogenized in 1 mL extraction solution under ice-bath conditions and centrifuged at 8,000 xg, 4 °C for 10 min, and supernatants were immediately assayed according to kit instructions. SOD activity was measured using kits supplied by Addis Biotechnology Co., Ltd., Jiangsu, China. About 0.1 g leaf tissue was homogenized in 1 mL extraction solution under ice-bath conditions and centrifuged at 12,000 rpm, 4 °C for 10 min, and supernatants were subjected to subsequent detection following kit protocols.",
+      "textSha256": "f96d2bf6300bcfedf60e61b67ebb95ff5731c110b3a6151f53a451fb8d1ff3ab",
+      "section": "Physiological indices",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.1998121:fdc471d492ebd250afed40f2e888f15f575a60491eec0aa2ca42f0731424136e",
+      "text": "Given the small number of DEGs at 24 h, multiple pathways involved in metabolism and biosynthesis were significantly co-enriched in both genotypes at 12 h, 36 h, and 48 h of alkali stress, totaling 21 pathways, including Citrate cycle (TCA cycle) (ko00020), Galactose metabolism (ko00052), Ascorbate and aldarate metabolism (ko00053), Phenylalanine, tyrosine and tryptophan biosynthesis (ko00400), and Flavonoid biosynthesis (ko00941). This indicated that both genotypes, irrespective of alkali-tolerance level, activated conserved response networks for carbon metabolism, antioxidant metabolism, and secondary metabolite biosynthesis through metabolic reprogramming at early, middle, and late stages of stress to cope with alkali stress-induced damages. Moreover, several pathways were significantly enriched in Genotype B at most time points (except 24 h in Genotype A), including carbohydrate-metabolism pathways (Glycolysis/Gluconeogenesis (ko00010), Pentose phosphate pathway (ko00030), Starch and sucrose metabolism (ko00500)), lipid-metabolism pathways (Linoleic acid metabolism (ko00591), and alpha-Linolenic acid metabolism (ko00592)), secondary-metabolite-biosynthesis pathways (Phenylpropa",
+      "textSha256": "fdc471d492ebd250afed40f2e888f15f575a60491eec0aa2ca42f0731424136e",
+      "section": "KEGG enrichment analysis of DEGs",
+      "source": {
+        "pmcid": "PMC13847835",
+        "doi": "10.3389/fpls.2026.1998121",
+        "url": "https://doi.org/10.3389/fpls.2026.1998121",
+        "title": "Transcriptomic analysis of physiological responses and key metabolic pathways in maize seedlings under NaHCO3 stress",
+        "authors": [
+          "Mengting Hu",
+          "Huijuan Tian",
+          "Ying Hao",
+          "Shuqi Ding",
+          "Wentao Du",
+          "Lei Zhang",
+          "Dan Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "672e6dea750095179a214568a5b21a08c43fb47514151a66915ceed9a463888e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847835&retmode=xml",
+        "retrievalSha256": "1ae199c9b29ca5e77bb22fff71ea53c91ce9872cc71715b6d0b23cc2770a8b0a"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

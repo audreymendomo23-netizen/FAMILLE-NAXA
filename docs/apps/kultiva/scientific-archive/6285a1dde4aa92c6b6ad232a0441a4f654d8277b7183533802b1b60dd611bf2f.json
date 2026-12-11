@@ -1,0 +1,1418 @@
+{
+  "source": {
+    "pmcid": "PMC13824310",
+    "doi": "10.3389/fmicb.2026.1967866",
+    "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+    "authors": [
+      "Ya Zhou",
+      "Zhuoqi Ying",
+      "Xianlin He",
+      "Xiaoshu Xue",
+      "Guo Tang",
+      "Jiaqi Zhang",
+      "Chi Zhang",
+      "Wei Zhou",
+      "Erlong Wang"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+    "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+    "reportSha256": "51ab7008166c3f65467676b8f88532afa5a8055defa864b79cfc9035433eca6d",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fmicb.2026.1967866:0a2bd92f4efe412eca652a736009add559e9c191a46ec295962ae5238b286b1d",
+      "text": "ining functions were all downregulated (Figure 4B, Bacterial function description is shown in Supplementary Table S1). Overall, these predicted functional profiles suggest that the intestinal microbiota of the RY group may have a potentially more favorable phenotype. However, these predictions are inferred from 16S rDNA data and require validation by direct measurements such as metagenomics, metatranscriptomics, or targeted metabolite quantification.",
+      "textSha256": "0a2bd92f4efe412eca652a736009add559e9c191a46ec295962ae5238b286b1d",
+      "section": "Functional prediction analysis of gut microbiota",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:1b12c753bf8179186c3cc6c0182b8b25beb4bee08a3277891dcfee569a71bea2",
+      "text": "The acquired LC–MS data were transformed into the open mzXML format, and then performed by the XCMS implemented in R software for data processing, including peak alignment, retention time correction, and peak area extraction. The SIMCA-P software (14.1 Version, Umetrics AB, Sweden) was used to perform multivariate statistical analysis, including principal component analysis (PCA), and supervised orthogonal partial least squares discriminant analysis (OPLS-DA). The actual OPLS-DA model performance was R2Y = 0.995 and Q2 = 0.987. A permutation test (n = 200) was performed, and the Q2 intercept was −0.6272, indicating that the model was not overfitted. Significantly different metabolites were screened via variable importance in projection (VIP) values in the OPLS-DA model (>1) and p-value < 0.05 for univariate comparison. Mev software was adopted for heat map drawing and hierarchical cluster analysis. Finally, the open access databases, KEGG and HMDB, were utilized to conduct enrichment analysis and network construction of related metabolic pathways. The corresponding graphs and heatmaps were drawn using the OmicStudio tools at https://www.omicstudio.cn/tool.",
+      "textSha256": "1b12c753bf8179186c3cc6c0182b8b25beb4bee08a3277891dcfee569a71bea2",
+      "section": "Metabonomic analysis based on liquid chromatography-mass spectrum (LC/MS)",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:2558ff42fda0db2b46283cfd99d7d56a4431421194ccd28ade03ef8875cc255e",
+      "text": "After nearly 3-month culture trial, 6 yellow catfish were randomly collected from each group to measure their body weight and body length. The results showed that the body weight, body length and condition factor of yellow catfish in the TY group were significantly higher than those in the RY group (Figure 1, p < 0.05). The effect sizes were large (Cohen’s d > 0.8 for all three indices).",
+      "textSha256": "2558ff42fda0db2b46283cfd99d7d56a4431421194ccd28ade03ef8875cc255e",
+      "section": "Growth performance",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:2e0bd242dc0a1e5812c810cad02f943ed21ade26962b6ef3a26d60918a7ecbf6",
+      "text": "etabolites using the data of significantly differential genus-level microbiota and differential secondary metabolites. A scaled heatmap was constructed for the correlation matrix using the default clustering method. All analyses were performed using SPSS 25.0 (Chicago, IL, United States).",
+      "textSha256": "2e0bd242dc0a1e5812c810cad02f943ed21ade26962b6ef3a26d60918a7ecbf6",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:3b2423451db2fe6f95ea8987ed2d21935d2a1e67547751efa52b2005682786f1",
+      "text": "For quality control, a pooled QC sample was prepared by mixing equal volumes of all experimental samples. QC samples were injected at regular intervals (every 10 samples) throughout the analytical run to monitor instrument stability. The injection order of experimental samples was randomized. QC-based robust LOESS signal correction was fitted to the QC data with respect to the order of injection to minimize signal intensity drift over time. In addition, the relative standard deviations (SD) of the metabolic features were calculated across all QC samples, and those with SD > 30% were removed. The group datasets were normalized before analysis. Data normalization was performed on all samples using the probabilistic quotient normalization algorithm. Then, QC-robust spline batch correction was performed using QC samples. The p value was analyzed by student t-tests, which was then adjusted for multiple tests using an FDR (Benjamini-Hochberg) for the different metabolite selection.",
+      "textSha256": "3b2423451db2fe6f95ea8987ed2d21935d2a1e67547751efa52b2005682786f1",
+      "section": "Metabolomics data processing",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:3fb8ccb82b68c05de26e34213aecceb37079a8ba0a9c2af5e63138131b5c9f0c",
+      "text": "The acquired LC–MS data pretreatment was performed using XCMS software. Raw data files were converted into mzXML format and then processed using the XCMS, CAMERA and metaX toolbox included in R software. Each ion was identified by the comprehensive information of retention time and m/z. The intensity of each peak was recorded and a three-dimensional matrix containing arbitrarily assigned peak indices (retention time-m/z pairs), sample names (observations) and ion intensity information (variables) was generated. Then the information was matched to the in-house and public database. For metabolite annotation, MS1 data were matched against the KEGG and HMDB databases with a mass tolerance of 10 ppm. MS2 spectra were matched against in-house, MassBank, HMDB, and LipidBlast databases with an MS1 tolerance of 0.01 Da, an MS2 tolerance of 0.05 Da, and an identification score cutoff of 75%. Adducts considered included [M + H]+, [M + Na]+, [M + K]+, and [M + NH4]+ in positive ion mode, and [M − H]+, [M + NH4 − 2H]+, [M + 2Cl]2−, and [2M − 3H]3− in negative ion mode. Metabolite annotations should be considered putative, as authentic standards were not used for confirmation.",
+      "textSha256": "3fb8ccb82b68c05de26e34213aecceb37079a8ba0a9c2af5e63138131b5c9f0c",
+      "section": "Metabolomics data processing",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:47828275b7adcb4b145be0afeb9f55166db6ce69851224483831aae9f157b17f",
+      "text": "estinal flora (Guanglun et al., 2022; Jianjun et al., 2024). In summary, both the aquaculture environment and bait can influence the liver metabolism and gut microbiota, which may in turn affect muscle quality of yellow catfish.",
+      "textSha256": "47828275b7adcb4b145be0afeb9f55166db6ce69851224483831aae9f157b17f",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:494520b22539675c3af49e3aac10cd902c75e5d9fb7dfe4e414089e1e15cbf0a",
+      "text": " is a well-established ecological farming model that has been widely implemented in many regions and for multiple fish species, with documented benefits for muscle quality, intestinal health, and metabolic regulation. The results of the present study are consistent with this broader body of evidence and support the potential for further application of RFFM in yellow catfish production. Future studies across multiple sites, seasons, and size classes will help refine practical recommendations.",
+      "textSha256": "494520b22539675c3af49e3aac10cd902c75e5d9fb7dfe4e414089e1e15cbf0a",
+      "section": "RFFM is associated with changes in hepatic metabolic profiles of yellow catfish",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:551028775a4eb9704b3679f09025df4761e0b291b4c11025473a2fd3a28a1b90",
+      "text": " intestinal differential flora and hepatic differential metabolites, which was consistent with previous reports (Wang et al., 2022). Plesiomonas and Pseudomonas were positively correlated with various amino acids and negatively correlated with glycerophospholipids, whereas beneficial bacteria such as Clostridium and Cetobacterium exhibited the opposite trends. These correlations are consistent with a potential involvement of the gut–liver axis, but they do not establish causality. Because both taxa and metabolites were preselected based on group differences, and multiple-testing correction was not applied to the correlation matrix, these correlations should be considered exploratory.",
+      "textSha256": "551028775a4eb9704b3679f09025df4761e0b291b4c11025473a2fd3a28a1b90",
+      "section": "RFFM is associated with changes in hepatic metabolic profiles of yellow catfish",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:5728e16ac451cc143b5c63b7068cbcbda6588d52302767e3cb41df8881814ea0",
+      "text": "tly, we used the changes in the KEGG pathway metabolites to analyze the relationship between metabolic pathways. The results showed that the yellow catfish liver in the RY group was down-regulated by L-Aspartate in Biosynthesis of amino acids and L-Arginine in Monobactam biosynthesis and Arginine biosynthesis. However, LysoPC 14:0, LysoPC 18:3, LysoPC 20:5, and LysoPE 20:2 was up-regulated in Glycerophospholipid metabolism.",
+      "textSha256": "5728e16ac451cc143b5c63b7068cbcbda6588d52302767e3cb41df8881814ea0",
+      "section": "Metabolic pathway analysis of differential metabolites",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:60a770fa22d0ac151d4b718d9b6f27735071f11f54c692486a5f2d6ea3eb0695",
+      "text": "The trials were divided into a rice-fish symbiosis farmed mode group (RY group) and a pond culture mode group (TY group). At the end of the experiment, six healthy fish were sampled from each group: i.e., two fish were randomly collected from each of the three independent rice fields or ponds. After anesthesia with MS-222, muscles, intestinal contents, and livers were collected and stored in liquid nitrogen for subsequent analysis. Environmental variables such as temperature, dissolved oxygen, ammonia/ammonium, nitrite, and pH were not systematically measured during the experiment. Rice-field management practices, including irrigation, pesticide and fertilizer use, and field drying, were also not systematically recorded. These are acknowledged as major limitations of the present study.",
+      "textSha256": "60a770fa22d0ac151d4b718d9b6f27735071f11f54c692486a5f2d6ea3eb0695",
+      "section": "Fish and sampling",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "irrigation": 1,
+        "aquaculture": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:65e5833e870bb70b503f3ddd8b869785194a0d3259955c44634c385f7f8883f8",
+      "text": "The liver is the core organ for material metabolism and energy conversion in fish (Weil et al., 2013). Metabolomic results in the present study showed that the hepatic metabolic profiles of the RY group and TY group were clearly separated, and a total of 2099 differential metabolites were identified, indicating that the culture pattern is associated with distinct physiological status at the metabolic level. KEGG enrichment analysis revealed that the differential metabolites were mainly enriched in pathways including amino acid biosynthesis, glycerophospholipid metabolism, and purine metabolism. Furthermore, in the liver of the RY group, amino acids such as L-arginine, L-aspartate, and methionine were downregulated, whereas glycerophospholipid metabolites including LysoPC 14:0 and LysoPC 18:3 were significantly upregulated. Glycerophospholipids are essential components of cell membranes (Lamari et al., 2025), their upregulation may be associated with cell membrane fluidity and stress adaptation; however, these properties were not directly measured, enabling adaptation to the dynamic changes in the paddy field ecosystem. Correlation analysis confirmed significant associations between",
+      "textSha256": "65e5833e870bb70b503f3ddd8b869785194a0d3259955c44634c385f7f8883f8",
+      "section": "RFFM is associated with changes in hepatic metabolic profiles of yellow catfish",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:6b430d8bb070023b88c4ef86a642acb91fe3c257e09d6011a2fa7c40dc852fc7",
+      "text": "Chromatographic separation was performed using an ultra-performance liquid chromatography (UPLC) system (SCIEX, UK). Liver tissue (100 mg) was ground in liquid nitrogen and extracted with 120 μL of precooled 50% methanol. The mixture was vortexed for 1 min, incubated at room temperature for 10 min, and stored at −20 °C overnight to precipitate proteins. After centrifugation at 4,000 g for 20 min at 4 °C, the supernatant was collected for LC–MS analysis. Internal standards were added to the extraction solution according to the standard protocol of the commercial service provider. Pooled QC samples were prepared by combining equal volumes of all sample extracts. A QC sample was injected every 10 samples throughout the analytical run, and mass accuracy was calibrated every 20 samples. An ACQUITY UPLC T3 column (100 mm*2.1 mm, 1.8 μm, Waters, UK) was used for the reversed-phase separation. The mobile phase consisted of solvent A (water, 0.1% formic acid) and solvent B (Acetonitrile, 0.1% formic acid) was introduced for the metabolite’s separation. The gradient elution conditions were as follows: 0–0.5 min, 5% solvent B; 0.5–7 min, 5–100% solvent B; 7–8 min 100% solvent B; 8–8.1 min 100",
+      "textSha256": "6b430d8bb070023b88c4ef86a642acb91fe3c257e09d6011a2fa7c40dc852fc7",
+      "section": "Metabonomic analysis based on liquid chromatography-mass spectrum (LC/MS)",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:7be75b6ac3f5417cd7dfcf668ba45ea9ddb7638237cd709fc53152116eb21740",
+      "text": "al metabolites were screened, with 1,335 down-regulated and 764 up-regulated (Figure 5C). Overall, the metabolites between the two groups were significantly different.",
+      "textSha256": "7be75b6ac3f5417cd7dfcf668ba45ea9ddb7638237cd709fc53152116eb21740",
+      "section": "Raw data processing and principal component analysis of samples",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:7ffbed3c91f4b267ee99920192e886eebf0281f8978658c1648827f90ee4b874",
+      "text": "Several limitations should be acknowledged. First, and most importantly, environmental variables such as temperature, dissolved oxygen, ammonia/ammonium, nitrite, and pH were not systematically measured during the experiment. Rice-field and pond systems differ intrinsically in their water environment, and these unmeasured factors may have contributed to the observed differences in muscle quality, intestinal microbiota, and liver metabolism. In addition, the estimated effective stocking density was comparable based on ditch area, but fish were not physically restricted to the ditch, and actual habitat use and natural food availability were not measured. Therefore, the initial assumption that the two systems were consistent except for farming mode cannot be supported. The results of this study should be interpreted as associations between RFFM and these differences within this specific sampling context, rather than as an isolated effect of farming mode. Second, this study was conducted at a single location over a single culture season with one initial body size, and production performance, welfare indicators, and economic returns were not evaluated. Nevertheless, rice-fish co-culture",
+      "textSha256": "7ffbed3c91f4b267ee99920192e886eebf0281f8978658c1648827f90ee4b874",
+      "section": "RFFM is associated with changes in hepatic metabolic profiles of yellow catfish",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:83efd771d3fc0777059f7b0192dfeac4234406047c5b178e7c2f0904918c798f",
+      "text": "domonas were decreased (Ji et al., 2022; Ye et al., 2016). Firmicutes and Cetobacterium have been reported to be associated with short-chain fatty acid production, bile acid metabolism, and nutrient utilization (Francisco et al., 2016; Turnbaugh et al., 2009). However, these functional attributes were not directly measured in the present study, and strain-level identification was not performed. Therefore, their potential beneficial roles remain hypothetical and require further validation. Therefore, the potential beneficial roles of these taxa remain hypothetical and require further validation. Functional prediction revealed that the relative abundances of aerobic, facultatively anaerobic, and potentially pathogenic phenotypes were significantly lower in the RY group, whereas the proportions of anaerobic and Gram-positive phenotypes were elevated. These predicted findings suggest that the RFFM may be associated with a more favorable functional structure of intestinal microbiota, and a lower abundance of potentially pathogenic taxa.",
+      "textSha256": "83efd771d3fc0777059f7b0192dfeac4234406047c5b178e7c2f0904918c798f",
+      "section": "RFFM optimizes the intestinal biological functional structure of yellow catfish",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:8c7ecb5adac3b7a12c0b564eca469f76771841038bc9eda13c7f6a4f700b484a",
+      "text": "To explore the effect of RFFM on the metabolism of yellow catfish, we further analyzed the metabolic profiles of the livers in two groups. The results of principal component analysis (PCA) showed that the samples in the RY and TY groups were clustered together, and the two groups were completely separated, indicating that the two modes affected the liver metabolic profile of yellow catfish at the metabolic level (Figure 5A). The supervised OPLS-DA model between the RY and TY groups was validated by a permutation test (n = 200). The R2 intercept was 0.9886 and the Q2 intercept was −0.6272 (Figure 5B). A negative Q2 intercept indicates that the original model is not overfitted and that the group separation is statistically valid. Furthermore, LC–MS was used to analyze the composition of metabolites in the yellow catfish liver of two groups in positive and negative ion modes, and a total of 17,279 peaks were collected (10,307 positive ions and 6,972 negative ions). Meanwhile, differential metabolites were screened based on Variable important for the projection (VIP) > 1, fold change (FC) > 2 or FC < 0.5, p < 0.05 in the OPLS-DA model. The results showed that a total of 2099 differenti",
+      "textSha256": "8c7ecb5adac3b7a12c0b564eca469f76771841038bc9eda13c7f6a4f700b484a",
+      "section": "Raw data processing and principal component analysis of samples",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:a07caab99b717913dbd4629e917431646a9532dd1c8510713b69174d855fff7b",
+      "text": "The rice-fish symbiosis is an ecological planting and breeding model that has been widely implemented around the world (Lu and Li, 2006). Rice-fish functional mode (RFFM) is an important technical pattern of rice-fish co-culture, which involves feeding fish in rice fields during the rice growth period (Ling et al., 2022). Studies have shown that RFFM has been reported to be associated with improvements muscle nutrition, liver metabolism, and intestinal microbiota diversity in fish. For example, Yang et al. showed that RFFM can increase the content of essential amino acids in loach muscles (Yang et al., 2017). The RFFM could significantly increase the content of TUAA, Monounsaturated fatty acid (MUFA) and regulate liver metabolism in tilapia muscle (Wang et al., 2022). Furthermore, the intestinal flora diversity of tilapia in rice-fish symbiosis was higher than in pond culture (Zhu et al., 2024). However, the effects of RFFM on yellow catfish muscle nutrition, liver metabolism and gut microbiota remain limited.",
+      "textSha256": "a07caab99b717913dbd4629e917431646a9532dd1c8510713b69174d855fff7b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:a4a10421a72355de26ebaf09b99317c43967213cbcd36b73de3ef15021aad194",
+      "text": "DNA from different samples was extracted using the E.Z.N.A. ®Stool DNA Kit (D4015, Omega, Inc., USA) according to manufacturer’s instructions. The reagent which was designed to uncover DNA from trace amounts of sample had been shown to be effective for the preparation of DNA of most bacteria. Nuclear-free water was used for blank. The total DNA was eluted in 50 μL of Elution buffer and stored at −80 °C until measurement using PCR by LC-Bio Technology Co., Ltd. (Hang Zhou, China). The PCR products were purified by AMPure XT beads (Beckman Coulter Genomics, Danvers, MA, USA) and quantified by Qubit (Invitrogen, USA). The amplicon pools were prepared for sequencing, the size and quantity of the amplicon library were assessed using Agilent 2,100 Bioanalyzer (Agilent, USA) and Library Quantification Kit for Illumina (Kapa Biosciences, Woburn, MA, USA), respectively. The libraries were sequenced on NovaSeq PE250 platform.",
+      "textSha256": "a4a10421a72355de26ebaf09b99317c43967213cbcd36b73de3ef15021aad194",
+      "section": "16S rDNA microbial community analysis",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:a5dff08651328bd09a8612b8df39f93a5e74e84a7cfd7b04a98733b6e043d484",
+      "text": "The yellow catfish is widely distributed in Asia. In the past decade, yellow catfish has become the main characteristic fish in China due to the development of high-density pond culture mode (Luo et al., 2011). Because of its delicious muscle taste and no intermuscular spines, it is deeply loved by consumers (Dong et al., 2017). At present, the main culture mode of yellow catfish is pond culture (Jia et al., 2017). However, high-density pond culture has a negative impact on the muscle quality of yellow catfish (Xiong et al., 2021; Zeng et al., 2010). As consumer demand for high quality yellow catfish increases, it is critical for the global aquaculture industry to explore healthy yellow catfish farming mode. In this study, muscle trophic analysis, liver metabolomics analysis and gut bacteria analysis were carried out on rice-fish symbiosis farmed mode and pond culture mode, to provide a theoretical reference for rice-fish symbiosis farmed yellow catfish.",
+      "textSha256": "a5dff08651328bd09a8612b8df39f93a5e74e84a7cfd7b04a98733b6e043d484",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:a80fcdfa0a84970546563453c8bc5d7cb0a708b5e10274f36d94229dbcd048d8",
+      "text": "To investigate the intestinal microbiota structure of yellow catfish under two modes, we used 16S rDNA sequencing technology to analyze the intestinal contents of the two groups of yellow catfish. The results showed that the RY group had 231 OTUs, and the TY group had 166 OTUs, and the two groups have a total of 102 OTUs (Figure 2A). Subsequently, Figure 2B shows the PCA analysis results of the two groups. Meanwhile, the Chao1, Shannon, Simpson, and Observed_Otus indexes of the RY group were all significantly higher than those of the TY group (p < 0.05, Figure 2C). The above results indicate that the intestinal microbiota diversity of the RY group of yellow catfish was higher than that of the TY group.",
+      "textSha256": "a80fcdfa0a84970546563453c8bc5d7cb0a708b5e10274f36d94229dbcd048d8",
+      "section": "Analysis of intestinal microbiota diversity",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:aef4e599db7dd3a3103454beed55457a839fbd9691ef8bb99e75a61d951717b4",
+      "text": "The experiment was conducted in Chongqing City, China. Three adjacent rice fields and three adjacent ponds were selected in the same area. However, environmental variables such as temperature, dissolved oxygen, ammonia/ammonium, nitrite, and pH were not systematically measured, and other environmental differences cannot be excluded. Yellow catfish (Pelteobagrus fulvidraco) fingerlings were purchased from a local hatchery, identical in age, size, and strain (initial body weight = 0.63 ± 0.05 g). The fish were randomly allocated to the three rice fields and three ponds. Each rice field had a total area of 1,000 m2 (40 m × 25 m). A peripheral ditch was excavated as an inverted trapezoid, and its actual bottom area was less than 10% of the total rice-field area. Fish were not physically restricted to the ditch; however, the water depth in the rice-field area was extremely shallow (only slightly above the dorsal fin of the fish), so the effective water body available for fish was mainly concentrated in the ditch. Each rice field was stocked with 2,250 fish, corresponding to an estimated effective density of approximately 2,250 fish per 100 m2 of ditch area. Each pond had a total area of",
+      "textSha256": "aef4e599db7dd3a3103454beed55457a839fbd9691ef8bb99e75a61d951717b4",
+      "section": "Fish and sampling",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:b2887e525c3ec62676568a81b4519c55caa1873b24ff7e8a2994b043a5f40f22",
+      "text": "To explore the biological metabolic pathways affecting the liver of yellow catfish farmed in two modes, we performed KEGG metabolic pathway enrichment analysis of the differential metabolites in the RY group and the TY group. Among them, 61 metabolites were enriched into metabolic pathways. Besides, the cluster analysis results showed that 25 differential metabolites were down-regulated and 36 were up-regulated, respectively (Figure 6A). Meanwhile, the KEGG metabolic pathway enrichment results showed that the top 10 metabolic pathways with the largest number of differential metabolites were beta-alanine metabolism (2 metabolites), Pyrimidine metabolism, Arginine biosynthesis (2 metabolites), Cysteine and methionine metabolism (3 metabolites), and Monobactam biosynthesis (3 metabolites), Purine metabolism (3 metabolites), Phenylalanine metabolism (4 metabolites), 2-Oxocarboxylic acid metabolism (4 metabolites), Glycerophospholipid metabolism (5 metabolites), Biosynthesis of amino acids (7 metabolites) (Figure 6B). Among these differential metabolites, we screened 13 significantly different metabolites based on the top 10 metabolic pathways involved in enrichment (Table 3). Subsequen",
+      "textSha256": "b2887e525c3ec62676568a81b4519c55caa1873b24ff7e8a2994b043a5f40f22",
+      "section": "Metabolic pathway analysis of differential metabolites",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:be58957fad2a818c402efdfdd151cfdb621771cdfd520afda3de6088b598d2aa",
+      "text": "–5% solvent B; 8.1–10 min 5% solvent B, the flow rate was 0.4 mL/min. The column temperature was maintained at 35 °C. The TripleTOF 5,600 Plus system equipped with an electrospray ionization (ESI) positive and negative ion mode was used to detect metabolites eluted from the column. The ESI source operation parameters were set as follows: source temperature is 650 °C; ion spray voltage is −4.5 kV (negative) and 5.5 kV (positive), and ion source gas I (GSI), gas II (GSII) and curtain gas (CUR) was 60, 60 and 30 PSI, respectively.",
+      "textSha256": "be58957fad2a818c402efdfdd151cfdb621771cdfd520afda3de6088b598d2aa",
+      "section": "Metabonomic analysis based on liquid chromatography-mass spectrum (LC/MS)",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:c353dc62b7572977ee4df276be135cbd276b30238ab5a4330af99605c7429736",
+      "text": " As an n-3 polyunsaturated fatty acid, DHA plays vital roles in human cardiovascular health and neural development (Horrocks and Yeo, 1999; Sérot et al., 2001). The higher DHA level suggests that RFFM may be associated with a more favorable fatty acid composition; however, edible value was not directly evaluated. Natural diets in the paddy field are rich in precursors of unsaturated fatty acids (Li et al., 2021), which can be transferred through the food chain and accumulated in fish muscle, potentially contributing to the better fatty acid quality observed in the RY group.",
+      "textSha256": "c353dc62b7572977ee4df276be135cbd276b30238ab5a4330af99605c7429736",
+      "section": "RFFM improves muscle quality of yellow catfish",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:c4233b423fea822b62a7ff6e673ca0c54608e31e15b792d2f7be3684251b9853",
+      "text": "To observe the composition of intestinal microbial species in the two groups of yellow catfish, we further analyzed the composition of the intestinal microbiota at the phylum and genus levels of the two groups. The results showed that at the phylum level, the top 5 dominant bacteria were Firmicutes, Proteobacteria, Fusobacteria, Cyanobacteria, and Actinobacteria (Figure 3A). Among them, the abundances of Firmicutes and Fusobacteria were higher in the RY group than in the TY group. Meanwhile, Cetobacterium, Clostridium, Candidatus, Plesiomonas and Pseudomonas were the top 5 dominant bacteria at genus level (Figure 3B). Besides, we also screened the differential genera bacteria of yellow catfish in two groups. Figure 3C lists the top 10 differential genera bacteriaCompared with the TY group, the abundances of Cetobacterium, Actinomycetales_unclassified, Clostridium, and Clostridium_sensu_stricto_1 were significantly higher in the RY group, whereas the abundances of Plesiomonas and Pseudomonas showed opposite trends (Figure 3C, p < 0.05).",
+      "textSha256": "c4233b423fea822b62a7ff6e673ca0c54608e31e15b792d2f7be3684251b9853",
+      "section": "Analysis of intestinal microbiota composition",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:c7b720dee8ef2122bd563457d1c2fb98a25c9a174bb6b3d097d87c1d68917617",
+      "text": "Intestinal microbiota are key players in host digestion and absorption, immune homeostasis, and metabolic regulation (Mann et al., 2024). The 16S rDNA sequencing results in this study showed that the OTU number and α-diversity indices (Chao1, Shannon, etc.) of intestinal microbiota in the RY group were significantly higher than those in the TY group (p < 0.05), indicating that the RFFM markedly is associated with higher intestinal microbial diversity of yellow catfish. High microbial diversity is generally positively correlated with host health, and can enhance intestinal nutrient decomposition, absorption capacity, and disease resistance. Furthermore, in terms of community composition, the relative abundances of Firmicutes and Fusobacteria were higher in the RY group, which were consistent with the research report of Zheng et al. (2021). At the genus level, the abundances of taxa such as Cetobacterium and Clostridium, which have been reported in other studies to be associated with short-chain fatty acid production, bile acid metabolism, and nutrient utilization (Wang et al., 2021), were significantly increased. While the abundances of potential opportunistic pathogens such as Pseu",
+      "textSha256": "c7b720dee8ef2122bd563457d1c2fb98a25c9a174bb6b3d097d87c1d68917617",
+      "section": "RFFM optimizes the intestinal biological functional structure of yellow catfish",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:ce4ca8347208b3bf6b9737cbf328944b348f15797360e93b54331e14ee2259d3",
+      "text": "In this specific sampling context, the rice-fish symbiosis farmed mode (RFFM) was associated with higher muscle nutritional quality of yellow catfish and higher contents of essential amino acids, umami amino acids, and functional fatty acids such as DHA. Meanwhile, RFFM was associated with higher predicted intestinal microbial diversity and differences in predicted microbial community structure, including lower predicted abundance of potential pathogens. However, intestinal health was not directly measured, and these predicted associations require further validation. Furthermore, RFFM was associated with changes in hepatic amino acid and lipid metabolism pathways. The correlations between intestinal microbiota and hepatic metabolites are consistent with a potential involvement of the gut–liver axis, but these correlations are exploratory and further studies are needed to confirm causality. In conclusion, in this specific sampling context, the rice-fish symbiosis farmed mode was associated with differences in muscle nutritional quality, intestinal microbiota, and metabolic profiles in yellow catfish. However, environmental variables and natural food availability were not systematica",
+      "textSha256": "ce4ca8347208b3bf6b9737cbf328944b348f15797360e93b54331e14ee2259d3",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:d4e0c0f5740e9034feda1219db22ce903d9307a21b94322d2bdb2347e51ae7ad",
+      "text": "Quality filtering of the raw reads was performed under specific filtering conditions to obtain high-quality clean tags according to fqtrim (v0.94). Chimeric sequences were filtered using Vsearch software (v2.3.4). After dereplication, sequences were clustered into operational taxonomic units (OTUs) at a 97% similarity threshold using Vsearch (v2.3.4). Representative sequences were selected for each OTU, and an OTU table was generated. Alpha diversity and beta diversity were calculated by normalizing to the same number of sequences randomly. According to the SILVA (release 132) classifier, OTU abundance was normalized using the relative abundance of each sample. Alpha diversity was assessed using four indices (Chao1, Shannon, Simpson, and Observed_OTUs) calculated with QIIME2. For alpha diversity indices, the Shapiro–Wilk test was used to assess normality, and Levene’s test was used to assess homogeneity of variance. When assumptions were met, one-way ANOVA followed by Tukey’s HSD test was used; otherwise, the Kruskal-Wallis test followed by Dunn’s multiple comparison test was used.",
+      "textSha256": "d4e0c0f5740e9034feda1219db22ce903d9307a21b94322d2bdb2347e51ae7ad",
+      "section": "16S rDNA data analysis",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:d5f2e8e6ddf022b058f6e0dc37a73f29b81a6923762df2b2a5da9c89b0ca5a44",
+      "text": "We further analyzed the fatty acid composition of yellow catfish muscle. The results showed that a total of 9 fatty acids were detected (Table 2). Among them, Oleic acid (C18:1) content is the highest, and Myristic acid (C14:0) content is the lowest. The relative percentages of eicosenoic acid (C20:1), linolenic acid (C18:3n-3), and docosahexaenoic acid (DHA) among total fatty acids were higher in the RY group than in the TY group (p < 0.05).",
+      "textSha256": "d5f2e8e6ddf022b058f6e0dc37a73f29b81a6923762df2b2a5da9c89b0ca5a44",
+      "section": "Fatty acid contents",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:d74a2f4901e40b7278ec5cddd84d74694bb22ee53ee14763aded531fe449940e",
+      "text": "lly measured, and fish were not physically restricted to the ditch. Therefore, these associations cannot be attributed solely to farming mode. Further studies with systematic environmental monitoring and controlled designs are needed to validate the potential of RFFM for producing high-quality yellow catfish.",
+      "textSha256": "d74a2f4901e40b7278ec5cddd84d74694bb22ee53ee14763aded531fe449940e",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:e1b34a64d377b9f286e867da6786b97fa751ad2970aa20d7806bbce3e998c61b",
+      "text": "The amino acid and fatty acid compositions and nutritional quality of muscle were determined according to previous studies (Liulan et al., 2021). Briefly, freeze-dried muscle samples were ground to a fine powder and homogenized with deionized water. After centrifugation at 9000 g for 20 min, the supernatant was collected and mixed with sulfosalicylic acid at a ratio of 300:900 (v/v). After standing for 30 min, the supernatant obtained after centrifugation (12,000 g for 10 min) was used to determine the component and content of amino acid by automatic amino acid analyzer (LA8080, Hitachi, Japan). The fatty acids compositions were separated and identified by gas chromatograph after methyl esterification, and the relative content of each fatty acid was quantitatively measured by the area normalization method. Amino acid contents were calculated on a dry-weight basis and expressed as g/100 g dry muscle. Fatty acid composition was determined by gas chromatography after methyl esterification and is reported as relative percentage of total fatty acids using area normalization. Muscle moisture, crude protein, and crude lipid were not measured.",
+      "textSha256": "e1b34a64d377b9f286e867da6786b97fa751ad2970aa20d7806bbce3e998c61b",
+      "section": "Determination of muscle nutrients",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:e434c346e93ba33c50209742ae2fc147e88d30fe5b514883c5cf94cd582d53f9",
+      "text": "Data are presented as mean ± standard deviation (SD). Normality of data distribution was assessed using the Shapiro–Wilk test, and homogeneity of variance was evaluated using Levene’s test. When assumptions were met, one-way analysis of variance (ANOVA) followed by Tukey’s HSD post-hoc test was used to evaluate between-group differences. When assumptions were violated, the Kruskal-Wallis test followed by Dunn’s multiple comparison test was used as a non-parametric alternative. Given the small sample size (n = 6 per group), non-parametric tests were also considered. For alpha diversity indices, the same assumption checks were performed, and either one-way ANOVA or the Kruskal-Wallis test was used accordingly. For differential taxa analysis, the Mann–Whitney U test was used for two-group comparisons, and the Kruskal-Wallis test was used for multi-group comparisons. For the main endpoints (growth performance and muscle nutritional composition), effect sizes were calculated as Cohen’s d with 95% confidence intervals (95% CIs). A p-value < 0.05 was considered statistically significant. Spearman’s correlation analysis was conducted to analyze the relationship between the microbiota and m",
+      "textSha256": "e434c346e93ba33c50209742ae2fc147e88d30fe5b514883c5cf94cd582d53f9",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:e82737b9083443c333e8e2d321dda93deb99a2de9b05268150102d1a9c93d23c",
+      "text": "The gut microbiota has been reported to be associated with host metabolism. To explore potential associations between gut microbiota and host metabolism, we conducted bacterial phenotype prediction analysis (BugBase) and bacterial functional abundance prediction analysis (PICRUSt2). These analyses provide predicted functional potential based on 16S rDNA data and do not represent directly measured microbial functions. The predicted relative abundance of bacteria with the phenotypes Aerobic, Facultatively Anaerobic, Forms Biofilms, Gram Negative, and Potentially Pathogenic was lower in the RY group than in the TY group (Figure 4A, p < 0.05). However, the trends of Anaerobic and Gram Positive were opposite between the two groups. In addition, we further used the PICRUSt2 software to predict bacterial functional abundance from the Pfam database (https://www.ebi.ac.uk/interpro/entry/pfam/), MetaCyc database (https://metacyc.org/), and COG database (https://www.ncbi.nlm.nih.gov/research/cog). Compared to the TY group, the RY group showed upregulated predicted functional abundances of ASPASN-PWY, COG0168, COG0595, COG0765, and COG1464, while the predicted functional abundances of the rema",
+      "textSha256": "e82737b9083443c333e8e2d321dda93deb99a2de9b05268150102d1a9c93d23c",
+      "section": "Functional prediction analysis of gut microbiota",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:efbd6a13714f8cbf00e04d2c53906369a7d011a3ff468bbfd4fdfb3d087036ff",
+      "text": "Beta diversity was calculated by QIIME2 based on Bray-Curtis distances, and the graphs were drawn using R package (v3.5.2). Principal coordinate analysis (PCoA) and non-metric multidimensional scaling (NMDS) were used for visualization. The significance of group separation was tested using permutational multivariate analysis of variance (PERMANOVA, adonis) with 999 permutations. For differential taxa analysis at the genus level, the Mann–Whitney U test was used for two-group comparisons, and p-values were adjusted for multiple testing using the Benjamini-Hochberg false discovery rate (FDR) method. A p-value < 0.05 was considered statistically significant. Blast was used for sequence alignment, and representative OTU sequences were annotated with the SILVA database. Other diagrams were implemented using the R package.",
+      "textSha256": "efbd6a13714f8cbf00e04d2c53906369a7d011a3ff468bbfd4fdfb3d087036ff",
+      "section": "16S rDNA data analysis",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:f21573e5edffd8e43b76fd19eea72fc2ce1b5515a4df804d2bf761f4cb006f48",
+      "text": "Research shows that the gut microbiota and the liver are connected through the ‘gut-liver axis’ (Mann et al., 2024). Therefore, we conducted Spearman’s correlation analysis between differential metabolites and differential bacterial genera to explore potential associations between gut microbiota and liver metabolism in yellow catfish under the two modes. The results showed that Plesiomonas and Pseudomonas were significantly positively correlated with L-Arginine, L-Aspartate, Citrulline, L-Tyrosine, Methionine, Inosine, and Xanthosine, and significantly negatively correlated with D-Ribulose 5-phosphate, LysoPC 14:0, LysoPC 18:3, LysoPC 20:5, and LysoPE 20:2 (p < 0.05). However, the other four differential bacterial genera showed the opposite trend of association (Figure 7).",
+      "textSha256": "f21573e5edffd8e43b76fd19eea72fc2ce1b5515a4df804d2bf761f4cb006f48",
+      "section": "Correlation analysis between differential bacteria and differential metabolites",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:f5bd77141bda783b025fd90fe048d6e6bcabdad1b0433f2354818fc5bf347673",
+      "text": "As an ecological farming model, rice-fish co-culture has been widely reported to improve muscle quality, intestinal microbiota, and host metabolism in fish (Yang et al., 2017; Zhu et al., 2024). However, studies on rice-fish symbiosis farmed mode (RFFM) for yellow catfish (Pelteobagrus fulvidraco) remain limited. This study investigated the effects of rice-fish symbiosis farmed mode (RY group) and conventional pond culture (TY group) on muscle nutritional composition, intestinal microbial community structure, and liver metabolic phenotype in yellow catfish. The results showed that RFFM was associated with differences in muscle nutritional composition, predicted intestinal functional structure, and hepatic metabolic profiles of yellow catfish.",
+      "textSha256": "f5bd77141bda783b025fd90fe048d6e6bcabdad1b0433f2354818fc5bf347673",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:f67f6bdc2f417e15199c125b65e1905ac29cec9531f60a04a77b75744ce39ba3",
+      "text": "The amino acid and fatty acid profiles in muscle are core indicators for evaluating fish flesh quality (Fuentes et al., 2010). The results of muscle amino acid detection showed that 17 amino acids and 9 fatty acids were detected in the yellow catfish muscle of both groups, which was consistent with the findings of the previous study (Shao et al., 2018). On a dry-weight basis, the contents of 13 amino acids, TAA, TEAA, and TUAA were higher in the RY group than in the TY group (p < 0.05), suggesting that RFFM may be associated with higher nutritional density and flavor potential. However, because muscle moisture, crude protein, and crude lipid were not measured, this finding should be interpreted as an association within this sampling context rather than definitive evidence of improved muscle quality. Elevated essential amino acid contents have been associated with higher nutritional value, while umami amino acids (e.g., glutamic acid, aspartic acid) have been associated with taste (Guo et al., 2020; Kasumyan, 2016). For fatty acids, the contents of eicosenoic acid (C20:1), linolenic acid (C18:3n-3), and docosahexaenoic acid (DHA) in the RY group were significantly higher (p < 0.05).",
+      "textSha256": "f67f6bdc2f417e15199c125b65e1905ac29cec9531f60a04a77b75744ce39ba3",
+      "section": "RFFM improves muscle quality of yellow catfish",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:f6999d6950c01cf0617d270e909566c568dbeedca3990f4519462bb5ad305e14",
+      "text": " approximately 1,000 m2 and was stocked with 22,500 fish, corresponding to a density of 2,250 fish per 100 m2. Thus, the estimated effective stocking density was comparable based on ditch area; however, fish were not physically restricted to the ditch, and actual habitat use and natural food availability were not measured. The culture period lasted from May 27 to September 20. During the experiment, fish in both groups were fed the same commercial feed twice daily at a feeding rate of 3–5% body weight.",
+      "textSha256": "f6999d6950c01cf0617d270e909566c568dbeedca3990f4519462bb5ad305e14",
+      "section": "Fish and sampling",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:f95a4cabad229b76a9ac230676c738f8a5b987872297260562115b73f9b2fd00",
+      "text": "Muscle nutrient composition is an important indicator to evaluate the muscle quality of fish. Therefore, we analyzed the effect of RFFM on muscle quality of yellow catfish by analyzing the composition of amino acid and fatty acid. The results showed that 17 amino acids were detected in the muscles of both groups (Table 1). On a dry-weight basis, the contents of Asp, Thr, Ser, Glu, Ala, Val, Met, Ile, Leu, Phe, Lys, His and Arg in the RY group were significantly higher than those in the TY group (p < 0.05). Similarly, TAA, TEAA, and TUAA were higher in the RY group (p < 0.05). Because muscle moisture, crude protein, and crude lipid were not measured, these results should be interpreted as differences in dry-weight nutrient density rather than definitive evidence of improved muscle quality.”",
+      "textSha256": "f95a4cabad229b76a9ac230676c738f8a5b987872297260562115b73f9b2fd00",
+      "section": "Amino acid contents",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:fcf8a618755833f7fb57a5ca049ff5364b74d9d64ac58e45e16e86c565acbad0",
+      "text": "The liver is an important gland and digestive and metabolic organ of fish, which has the physiological function of secreting bile and participating in metabolism, and it can reflect the nutritional status of the body. However, fish liver metabolism is closely related to the aquaculture environment and bait (Sun et al., 2019; Yuan et al., 2024). Studies have shown that yellow catfish can meet the body’s energy requirements by regulating liver metabolic pathways under hypoxic conditions (Wang et al., 2024). Furthermore, excessive dietary carbohydrates can lead to impaired lipid synthesis in the liver of yellow catfish (Yang et al., 2020). Similar results showed that supplementing the diet with L-carnitine increased the lipid content of yellow catfish by altering lipid metabolism (Jia-Lang et al., 2014). Nevertheless, dietary magnesium can reduce lipid accumulation in the liver of yellow catfish (Wei et al., 2017). Besides, ammonia stress induced a reduction in intestinal flora diversity and changed the amino acid composition of muscles in yellow catfish (Shidong et al., 2021). Meanwhile, different feeds also affect the nutritional composition of fish muscles, liver metabolism and int",
+      "textSha256": "fcf8a618755833f7fb57a5ca049ff5364b74d9d64ac58e45e16e86c565acbad0",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1967866:fed2f1ac389704958737ca61b3be167e0100bb3c1bffd55e7f84475c104fbe1c",
+      "text": "The supervised PLS-DA was conducted using metaX to identify more specific differences between the groups. To evaluate whether the supervised model was overfitted, a permutation test (n = 200) was performed, and the R2 and Q2 intercepts were calculated. A negative Q2 intercept indicates that the model is not overfitted and is statistically valid. The VIP cut-off value was set as 1.0 to select important features.",
+      "textSha256": "fed2f1ac389704958737ca61b3be167e0100bb3c1bffd55e7f84475c104fbe1c",
+      "section": "Metabolomics data processing",
+      "source": {
+        "pmcid": "PMC13824310",
+        "doi": "10.3389/fmicb.2026.1967866",
+        "url": "https://doi.org/10.3389/fmicb.2026.1967866",
+        "title": "Rice-fish symbiosis farmed mode enhances muscle quality of yellow catfish (Pelteobagrus fulvidraco): integrated analysis from the microbiome and metabolome data",
+        "authors": [
+          "Ya Zhou",
+          "Zhuoqi Ying",
+          "Xianlin He",
+          "Xiaoshu Xue",
+          "Guo Tang",
+          "Jiaqi Zhang",
+          "Chi Zhang",
+          "Wei Zhou",
+          "Erlong Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0f01ceec4d1df8dbfb57d2c8d33cb6deaf16fdc8ad6ca80b3602bcc310eec370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824310&retmode=xml",
+        "retrievalSha256": "d3edaee40fdae27785effc2373acbff4c5be553dfe5fb6d604361dd3cdc7886b"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "source": {
+    "pmcid": "PMC13823505",
+    "doi": "10.3389/fpls.2026.2022210",
+    "title": "Editorial: Women in plant pathogen interactions: 2025",
+    "authors": [
+      "Artemis Rumbou",
+      "Anuradha Singh",
+      "Kadriye Caglayan"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "01c6f6dc95a889eeaadf272c35cc59998c78a35a10bb3452ba2fd356f0f0cbf5",
+    "retrievalSha256": "24f90346b5bedcac1c112df6587d727b9a07e1446bc926b7971e71eab8ef279b",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823505&retmode=xml",
+    "reportSha256": "a8a2e3b4f64660ca5486f030c52909e11f3c5d9a3aba17bd55a099303ae497aa",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fpls.2026.2022210:1cff956c28317bfa11eeb97c4512db7f9c335e2cdea1fb6cdca40c6fd0429d09",
+      "text": "Collectively, these contributions exemplify how contemporary plant pathology increasingly transcends simple descriptions of host–pathogen interactions to embrace integrated understanding of multicomponent biological pathosystems. Plant holobionts interact simultaneously with complex microbiota that include both pathogens and beneficial organisms, while cellular defence networks and environmental conditions collectively influence disease development. This Research Topic also fulfills its broader objective of increasing the visibility of women researchers and geographically diverse research teams. Scientific diversity extends beyond representation; it expands the range of research questions, investigated pathosystems, methodological approaches, and agricultural problems addressed. Contributions from European and Asian research groups underscore the global nature of plant-health challenges and the value of international collaboration.",
+      "textSha256": "1cff956c28317bfa11eeb97c4512db7f9c335e2cdea1fb6cdca40c6fd0429d09",
+      "section": "Integrative perspectives on plant pathosystems",
+      "source": {
+        "pmcid": "PMC13823505",
+        "doi": "10.3389/fpls.2026.2022210",
+        "url": "https://doi.org/10.3389/fpls.2026.2022210",
+        "title": "Editorial: Women in plant pathogen interactions: 2025",
+        "authors": [
+          "Artemis Rumbou",
+          "Anuradha Singh",
+          "Kadriye Caglayan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "01c6f6dc95a889eeaadf272c35cc59998c78a35a10bb3452ba2fd356f0f0cbf5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823505&retmode=xml",
+        "retrievalSha256": "24f90346b5bedcac1c112df6587d727b9a07e1446bc926b7971e71eab8ef279b"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2022210:61540e8510b023abb535dc5328cbfd34300a5592bb03fd5cfbec75bac5db8e88",
+      "text": "Jaksa-Czotter et al. addressed a fundamental question in plant virology: the relationship between viral genetic variation and symptom development. Focusing on grapevine Pinot gris virus (GPGV), which causes leaf mottling and deformation yet is frequently detected in asymptomatic plants, the authors compared movement and coat proteins from symptomatic and asymptomatic variants. Both variants displayed viral suppressor of RNA silencing activity, indicating that this property alone cannot explain phenotypic differences. These findings reinforce the concept that GPGV symptom expression results from complex interactions between viral genotype and host genetic background, rather than a single viral determinant.",
+      "textSha256": "61540e8510b023abb535dc5328cbfd34300a5592bb03fd5cfbec75bac5db8e88",
+      "section": "Viral genetics and symptom expression",
+      "source": {
+        "pmcid": "PMC13823505",
+        "doi": "10.3389/fpls.2026.2022210",
+        "url": "https://doi.org/10.3389/fpls.2026.2022210",
+        "title": "Editorial: Women in plant pathogen interactions: 2025",
+        "authors": [
+          "Artemis Rumbou",
+          "Anuradha Singh",
+          "Kadriye Caglayan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "01c6f6dc95a889eeaadf272c35cc59998c78a35a10bb3452ba2fd356f0f0cbf5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823505&retmode=xml",
+        "retrievalSha256": "24f90346b5bedcac1c112df6587d727b9a07e1446bc926b7971e71eab8ef279b"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2022210:6748ae95257c89e282f4bb305caa4a8d738d1f1b12fc2a3f97dbb8e8ecebcf8b",
+      "text": "A second contribution addresses an understudied dimension of plant virology: the pollen-associated virome (Nouri et al.). Through collaboration between Humboldt-Universität zu Berlin and the National Institute of Biology in Ljubljana, metatranscriptomic approaches characterized viruses and virus-like sequences in birch pollen. The findings demonstrate that the pollen virome represents a distinct ecological component of the overall tree virome, rather than merely reflecting viruses present in vegetative tissues. Importantly, the study illustrates the value of integrating untargeted high-throughput sequencing with targeted molecular assays, while clarifying the distinction between virus detection and inference of viral transmission.",
+      "textSha256": "6748ae95257c89e282f4bb305caa4a8d738d1f1b12fc2a3f97dbb8e8ecebcf8b",
+      "section": "Viral ecology: the pollen-associated virome",
+      "source": {
+        "pmcid": "PMC13823505",
+        "doi": "10.3389/fpls.2026.2022210",
+        "url": "https://doi.org/10.3389/fpls.2026.2022210",
+        "title": "Editorial: Women in plant pathogen interactions: 2025",
+        "authors": [
+          "Artemis Rumbou",
+          "Anuradha Singh",
+          "Kadriye Caglayan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "01c6f6dc95a889eeaadf272c35cc59998c78a35a10bb3452ba2fd356f0f0cbf5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823505&retmode=xml",
+        "retrievalSha256": "24f90346b5bedcac1c112df6587d727b9a07e1446bc926b7971e71eab8ef279b"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2022210:8ec01a1a2bdaa622a54b63046ecd6dd253d4954661c6e538156f12ed334c49ca",
+      "text": "A significant portion of this collection addresses plant virology. Beris et al. investigated interactions between genetically diverse plant viruses and the plant growth-promoting rhizobacterium Bacillus amyloliquefaciens MBI600 (Serifel®), bringing together two Greek laboratories—the Benaki Phytopathological Institute and Aristotle University of Thessaloniki. By examining four economically important viruses (tomato spotted wilt virus, potato virus Y, tomato yellow leaf curl virus, and cucumber mosaic virus), the authors demonstrated that MBI600 exhibits strong antiviral activity against some pathogens but not others. Transcriptomic analyses revealed distinct systemic host responses associated with antiviral efficacy, underscoring that microbial biocontrol effectiveness depends on specific microorganism–host–virus combinations. These mechanistic insights are essential for transitioning microbial biocontrol from empirical application toward targeted strategies for viral disease management.",
+      "textSha256": "8ec01a1a2bdaa622a54b63046ecd6dd253d4954661c6e538156f12ed334c49ca",
+      "section": "Plant viruses and beneficial microorganisms",
+      "source": {
+        "pmcid": "PMC13823505",
+        "doi": "10.3389/fpls.2026.2022210",
+        "url": "https://doi.org/10.3389/fpls.2026.2022210",
+        "title": "Editorial: Women in plant pathogen interactions: 2025",
+        "authors": [
+          "Artemis Rumbou",
+          "Anuradha Singh",
+          "Kadriye Caglayan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "01c6f6dc95a889eeaadf272c35cc59998c78a35a10bb3452ba2fd356f0f0cbf5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823505&retmode=xml",
+        "retrievalSha256": "24f90346b5bedcac1c112df6587d727b9a07e1446bc926b7971e71eab8ef279b"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2022210:9122bc71f1d8d49b5c122ccd8d8cb483e27c3455f54d5e6cb2855849cef5dc3b",
+      "text": "Plant–pathogen interactions represent a highly dynamic research field that integrates molecular plant pathology, metagenomics, microbiome science, host defense mechanisms, disease epidemiology, and crop protection. The Research Topic “Women in Plant Pathogen Interactions: 2025” was established to advance our understanding of plant–pathogen interactions while increasing the visibility of women scientists, early-career researchers, and scientists from underrepresented geographical and professional backgrounds.",
+      "textSha256": "9122bc71f1d8d49b5c122ccd8d8cb483e27c3455f54d5e6cb2855849cef5dc3b",
+      "section": "Body",
+      "source": {
+        "pmcid": "PMC13823505",
+        "doi": "10.3389/fpls.2026.2022210",
+        "url": "https://doi.org/10.3389/fpls.2026.2022210",
+        "title": "Editorial: Women in plant pathogen interactions: 2025",
+        "authors": [
+          "Artemis Rumbou",
+          "Anuradha Singh",
+          "Kadriye Caglayan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "01c6f6dc95a889eeaadf272c35cc59998c78a35a10bb3452ba2fd356f0f0cbf5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823505&retmode=xml",
+        "retrievalSha256": "24f90346b5bedcac1c112df6587d727b9a07e1446bc926b7971e71eab8ef279b"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2022210:b26da42ea8b5b6309b8483db9a0ccbc7430fd4e6c108b8a625e1a7bbd6edf84b",
+      "text": "The articles presented in “Women in Plant Pathogen Interactions: 2025” provide both a snapshot of current advances and insights into future directions for the discipline. Creating inclusive research environments in which scientists of different genders, career stages, disciplines, and geographical backgrounds can contribute fully to plant pathology is essential for addressing contemporary challenges.",
+      "textSha256": "b26da42ea8b5b6309b8483db9a0ccbc7430fd4e6c108b8a625e1a7bbd6edf84b",
+      "section": "Conclusions and future perspectives",
+      "source": {
+        "pmcid": "PMC13823505",
+        "doi": "10.3389/fpls.2026.2022210",
+        "url": "https://doi.org/10.3389/fpls.2026.2022210",
+        "title": "Editorial: Women in plant pathogen interactions: 2025",
+        "authors": [
+          "Artemis Rumbou",
+          "Anuradha Singh",
+          "Kadriye Caglayan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "01c6f6dc95a889eeaadf272c35cc59998c78a35a10bb3452ba2fd356f0f0cbf5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823505&retmode=xml",
+        "retrievalSha256": "24f90346b5bedcac1c112df6587d727b9a07e1446bc926b7971e71eab8ef279b"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2022210:db082640e02dd26347836da46b1deb3c3cfc8e6bf1371aba0daf2894003e3705",
+      "text": "We gratefully acknowledge all authors, reviewers, and editors who contributed to this Research Topic. Their collaborative efforts demonstrate the value of a supportive international scientific community. We hope this collection will stimulate further collaborations and inspire research advancing our understanding of plant disease while translating this knowledge into resilient, sustainable plant-production systems.",
+      "textSha256": "db082640e02dd26347836da46b1deb3c3cfc8e6bf1371aba0daf2894003e3705",
+      "section": "Conclusions and future perspectives",
+      "source": {
+        "pmcid": "PMC13823505",
+        "doi": "10.3389/fpls.2026.2022210",
+        "url": "https://doi.org/10.3389/fpls.2026.2022210",
+        "title": "Editorial: Women in plant pathogen interactions: 2025",
+        "authors": [
+          "Artemis Rumbou",
+          "Anuradha Singh",
+          "Kadriye Caglayan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "01c6f6dc95a889eeaadf272c35cc59998c78a35a10bb3452ba2fd356f0f0cbf5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823505&retmode=xml",
+        "retrievalSha256": "24f90346b5bedcac1c112df6587d727b9a07e1446bc926b7971e71eab8ef279b"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2022210:e2c1611b24f484868ba474d162420323191bffde754ff1c2a84e13caa80ee53a",
+      "text": "Arvy et al. expanded the conceptual scope of plant–pathogen interactions through a comprehensive review of lipid droplets at the interface between plant defense and pathogen exploitation. Lipid droplets are increasingly recognized as dynamic organelles involved in lipid metabolism, cellular signaling, organelle communication, and stress responses. The review synthesizes evidence demonstrating that lipid droplets participate in plant defense while simultaneously being exploited by pathogens for replication, movement, and the formation of replication compartments. This duality highlights how cellular structures function both as components of host immunity and as resources manipulated by pathogens. The authors identify critical knowledge gaps and emphasize the potential of lipidomics, advanced imaging, proteomics, and genetic approaches for elucidating these processes.",
+      "textSha256": "e2c1611b24f484868ba474d162420323191bffde754ff1c2a84e13caa80ee53a",
+      "section": "Lipid droplets at the crossroads of plant defense and pathogen exploitation",
+      "source": {
+        "pmcid": "PMC13823505",
+        "doi": "10.3389/fpls.2026.2022210",
+        "url": "https://doi.org/10.3389/fpls.2026.2022210",
+        "title": "Editorial: Women in plant pathogen interactions: 2025",
+        "authors": [
+          "Artemis Rumbou",
+          "Anuradha Singh",
+          "Kadriye Caglayan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "01c6f6dc95a889eeaadf272c35cc59998c78a35a10bb3452ba2fd356f0f0cbf5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823505&retmode=xml",
+        "retrievalSha256": "24f90346b5bedcac1c112df6587d727b9a07e1446bc926b7971e71eab8ef279b"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2022210:e50e14d398c139aaef6d638d0fc369de109d3624deb6fdc59a79185b9b035103",
+      "text": "Although four contributions focus on plant virology, the collection also encompasses fungal plant pathology. Nuangmek et al. from the University of Phayao and Chiang Mai University (Thailand) investigated postharvest anthracnose and fruit rot of Indian jujube in northern Thailand. Through morphological and molecular identification combined with pathogenicity testing, the authors identified Colletotrichum fructicola and C. siamense as causal agents of anthracnose and Fusarium weifangense as a causal agent of fruit rot. Fungicide-response profiling directly linked pathogen identification to disease-management considerations. The study reports the first occurrence of C. fructicola and C. siamense causing anthracnose on Indian jujube in Thailand and the first worldwide report of F. weifangense causing fruit rot in this crop.",
+      "textSha256": "e50e14d398c139aaef6d638d0fc369de109d3624deb6fdc59a79185b9b035103",
+      "section": "Fungal pathology and postharvest disease management",
+      "source": {
+        "pmcid": "PMC13823505",
+        "doi": "10.3389/fpls.2026.2022210",
+        "url": "https://doi.org/10.3389/fpls.2026.2022210",
+        "title": "Editorial: Women in plant pathogen interactions: 2025",
+        "authors": [
+          "Artemis Rumbou",
+          "Anuradha Singh",
+          "Kadriye Caglayan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "01c6f6dc95a889eeaadf272c35cc59998c78a35a10bb3452ba2fd356f0f0cbf5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823505&retmode=xml",
+        "retrievalSha256": "24f90346b5bedcac1c112df6587d727b9a07e1446bc926b7971e71eab8ef279b"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2022210:f9e7c09c3cc5acd70008a81da13e63f877675ba704aaf1fd285e3a8d948ca007",
+      "text": "This collection comprises five articles spanning key areas of contemporary plant pathology: antiviral activity mediated by plant growth-promoting bacteria, characterization of pollen-associated viromes, virus–host molecular interactions, lipid-droplet biology during infection, and identification of fungal pathogens responsible for postharvest diseases. The research represents collaborative efforts from institutions across Greece, Germany, Slovenia, Hungary, France, and Thailand. To date, the Research Topic has generated approximately 14,000 topic views, over 9,500 article views, and 2,500 downloads, reflecting substantial community interest.",
+      "textSha256": "f9e7c09c3cc5acd70008a81da13e63f877675ba704aaf1fd285e3a8d948ca007",
+      "section": "Body",
+      "source": {
+        "pmcid": "PMC13823505",
+        "doi": "10.3389/fpls.2026.2022210",
+        "url": "https://doi.org/10.3389/fpls.2026.2022210",
+        "title": "Editorial: Women in plant pathogen interactions: 2025",
+        "authors": [
+          "Artemis Rumbou",
+          "Anuradha Singh",
+          "Kadriye Caglayan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "01c6f6dc95a889eeaadf272c35cc59998c78a35a10bb3452ba2fd356f0f0cbf5",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13823505&retmode=xml",
+        "retrievalSha256": "24f90346b5bedcac1c112df6587d727b9a07e1446bc926b7971e71eab8ef279b"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

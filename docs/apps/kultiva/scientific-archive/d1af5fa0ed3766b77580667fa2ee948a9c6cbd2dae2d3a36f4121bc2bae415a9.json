@@ -1,0 +1,1687 @@
+{
+  "source": {
+    "pmcid": "PMC13807515",
+    "doi": "10.3390/plants15223568",
+    "url": "https://doi.org/10.3390/plants15223568",
+    "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+    "authors": [
+      "Sofía N. Chasco",
+      "Norberto F. Gariglio",
+      "Gisela M. Seimandi",
+      "Gustavo A. Martínez",
+      "Carlos A. Bouzo",
+      "Marcos G. Derita",
+      "Verónica E. Ruiz"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+    "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+  },
+  "fragments": [
+    {
+      "id": "10.3390/plants15223568:037fdfffa4ed89e0744b517be125420d11952535571a18df2355751d4187a3da",
+      "text": "In addition, it is relevant to mention that in Argentina, strawberries are not washed or disinfected after harvest and before packaging, in contrast to other fruit handling. These practices are avoided because humidity affects strawberry firmness. Hence, the fungal natural inoculum load present in the crop field is not eliminated or reduced, which represents the main cause of postharvest decay.",
+      "textSha256": "037fdfffa4ed89e0744b517be125420d11952535571a18df2355751d4187a3da",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:038681d17ac16e9ede99d991e435e410aaebee813787b446d706aafa7a7e1a8b",
+      "text": "b: range of variation between yellow and blue in the spectrum.",
+      "textSha256": "038681d17ac16e9ede99d991e435e410aaebee813787b446d706aafa7a7e1a8b",
+      "section": "4.5. Fruit Variable Determinations",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:05fb5c6fa02a81a042bf1573498cb7c8c7dcc02520ae473132b1741da86181ec",
+      "text": "a: range of variation between red and green in the spectrum.",
+      "textSha256": "05fb5c6fa02a81a042bf1573498cb7c8c7dcc02520ae473132b1741da86181ec",
+      "section": "4.5. Fruit Variable Determinations",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:07c181a77c8ed231b026fda1c23428132e2bcd06110ca8f2968d551558b2c9a9",
+      "text": "For the fresh weight, an analytical scale (PREC EHB—200, Shenzhen, China) was used.",
+      "textSha256": "07c181a77c8ed231b026fda1c23428132e2bcd06110ca8f2968d551558b2c9a9",
+      "section": "4.5. Fruit Variable Determinations",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:0f0914dc8d55b5ded228f6ff049105d34858ec95d40f4fa3904513460c64d78d",
+      "text": "Immediately after harvest, fruits were taken to the laboratory, and the fruit postharvest quality variables were determined: fresh weight, color index, firmness and flavor variables (total soluble solids and acidity).",
+      "textSha256": "0f0914dc8d55b5ded228f6ff049105d34858ec95d40f4fa3904513460c64d78d",
+      "section": "4.5. Fruit Variable Determinations",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:16ba33e0dd226a7b7d196e3941e197b206ca84a2ecffd8301adcf9b3f383f606",
+      "text": "In order to evaluate the potential direct lethal effect of PHIK on conidia, an in vitro test was performed. Isolation of the fungus B. cinerea was carried out from infected plant material showing symptoms of disease, and the isolates were identified at the UNR’s Mycology Reference Center (CEREMIC). The strains were kept in Potato Glucose Agar (PGA) tubes at 4 °C and repicked every 15 days to prevent eventual pleomorphization. From these peals, conidia suspensions were prepared, according to the guidelines of the Clinical & Laboratory Standards Institute (CLSI) [53], adjusted to 104 colony-forming units per mL (CFU mL−1).",
+      "textSha256": "16ba33e0dd226a7b7d196e3941e197b206ca84a2ecffd8301adcf9b3f383f606",
+      "section": "4.7. Evaluation of the Direct Effect of PHIK on B. cinerea (In Vitro)",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:2184f4e3cd36eea2582d090aeda9001c513024c91272cea068099c04185f3be8",
+      "text": "In addition, higher phenolic and anthocyanin content could be part of the cause of a higher antioxidant capacity (Figure 6), due to the scavenging of free radicals and other reactive oxygen species (ROS), acting as a natural chemical defense against biological stress, preserving the cellular structure [34,35]. Our work did not evaluate ROS content. Future studies should be done to determine whether the higher antioxidant capacity is correlated with a reduction in ROS content.",
+      "textSha256": "2184f4e3cd36eea2582d090aeda9001c513024c91272cea068099c04185f3be8",
+      "section": "3. Discussion",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:255123b6f5ab06324955a68fb7644d260f068e514a76964fe8fbedd91cc7c0f9",
+      "text": "Strawberry is the most important fine fruit worldwide. It is a soft tissue fruit, characterized by a fast loss of firmness; hence, it presents a high susceptibility to physical damage and to gray mold development, which leads to a short shelf life [6]. This rapid deterioration represents a relevant problem for the fresh produce market, since postharvest economic losses are high [10]. In Argentina, the harvested fruit is not washed or disinfected before packaging, which is a disadvantage during postharvest storage, since the load of fungal inoculum coming from the field is not removed, and this increases the risk of decay. Furthermore, most retail sectors have no suitable storage facilities to keep the produce at low-temperature conditions.",
+      "textSha256": "255123b6f5ab06324955a68fb7644d260f068e514a76964fe8fbedd91cc7c0f9",
+      "section": "3. Discussion",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:28ed8f1b7a17bc2b1b3b24ab4305d7e1eb1a436d43626725c4582b8b48b23897",
+      "text": "ld equipment is high-cost and not easily affordable for the retail sector. The main postharvest fungal pathogen of strawberries is Botrytis cinerea, which causes gray mold [12,13,14]. B. cinerea can infect strawberries using two strategies, either via the flowers, which is the most common infection route, or via natural openings (stomata, small wounds) of the mature fruit [15]. After flower infection, B. cinerea remains quiescent, and symptoms develop only when the environmental conditions for the fungus are optimal [16], which commonly occurs during the postharvest stage.",
+      "textSha256": "28ed8f1b7a17bc2b1b3b24ab4305d7e1eb1a436d43626725c4582b8b48b23897",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:363d63d34f5f5e9d4e21c73bf3e9d9f5ca0329e609d888e05bae4581b2150066",
+      "text": "Table 2 shows that PHIK 12 mM has a direct effect on B. cinerea in vitro, as it totally inhibits this fungal growth. Figure 9 is an illustrative picture of the results of in vitro experiments.",
+      "textSha256": "363d63d34f5f5e9d4e21c73bf3e9d9f5ca0329e609d888e05bae4581b2150066",
+      "section": "2.6. In Vitro B. cinerea Incidence",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:39fb2457005acbb13f490b365c6af3db4d86e5c675ba4e084e4777fd0a96baf4",
+      "text": "Several reports indicate that the use of phosphites (PHIs), which are non-phytotoxic compounds, is effective in the control of fungal diseases in different horticultural and fruit crops [19,20,21,22,23]. According to different authors, PHIs can act directly on the causal fungal agent and indirectly by activating mechanisms that would stimulate the production of phytoalexins of a phenolic nature in plant tissues [24,25], which are used to defend against the pathogen’s attack.",
+      "textSha256": "39fb2457005acbb13f490b365c6af3db4d86e5c675ba4e084e4777fd0a96baf4",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:3b4a96c783291c728941402299fbfcb4995996c7529d892d938f92426517ca86",
+      "text": "Anthocyanin content was determined by direct reading of absorbances of the extracts at 540 nm and calculated according to Abdel-Aal et al.’s description [51]. The anthocyanin content was expressed as µg of cyanidin per mg of FW. The total phenolic compound content [47] and the antioxidant capacity [48] were determined just as described in Section 4.3. Total phenolic compound content was expressed as µg equivalents of gallic acid per mg of FW. The antioxidant capacity was expressed as the percentage of discoloration of the ABTS+ reagent (the more discolored, the more antioxidant capacity). The ascorbic acid determination was carried out using the 2,6-dichloroindophenol reagent and following the protocol described by Klein and Perry [52], reading absorbances at 515 nm. The ascorbic acid content was expressed as mg per mg of FW.",
+      "textSha256": "3b4a96c783291c728941402299fbfcb4995996c7529d892d938f92426517ca86",
+      "section": "4.5. Fruit Variable Determinations",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:45e6d79babef9701e41ec5c2f5a2d4eb602693f3a6a1a6c99f6a012105db7941",
+      "text": "Samples of leaves were taken on days 1, 15, and 30 after the second application of the treatment. For this, the youngest fully expanded leaf on the primary crown was selected for sampling. The material was immediately frozen at −20 °C (for no more than seven days) for biochemical determinations (chlorophyll content, total phenolic compound content, and antioxidant capacity). All the determinations were carried out from ethanolic leaf extracts. The extracts were obtained (using a scalpel and tweezers) from 0.25 g of tissue (from the terminal leaflet) and exposed to 2 mL of ethanol (99°) in hermetically sealed hemolysis tubes for 24 h, in darkness, at 25 °C.",
+      "textSha256": "45e6d79babef9701e41ec5c2f5a2d4eb602693f3a6a1a6c99f6a012105db7941",
+      "section": "4.3. Leaf Biochemical Variables Determinations",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:466d83b91d6d91a86552a6f31ba7b0f06fc42b94927447eece0d01df77486a60",
+      "text": "The plants were treated two times by spraying 12 mM PHIK aqueous solution (450 mL 100 L−1) at different stages: (1) when 100% of the plants had open primer flowers (around 120 d after transplanting) and (2) when 100% of the plants had fruits with 75% of the surface colored (around 35 d after first application). Untreated plants were kept as the Control. The concentration was chosen following the regional field recommendations. The number of applications was defined considering previous preliminary work in which we determined it effective to reduce B. cinerea natural incidence [45]. No other antifungal treatment was applied to the plants.",
+      "textSha256": "466d83b91d6d91a86552a6f31ba7b0f06fc42b94927447eece0d01df77486a60",
+      "section": "4.2. Treatments",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:470a6ef312c19836dc1d7ac26168048e5d81d774ccf4dc5953a034c40f808583",
+      "text": "For all the exposures in the Section 3, we can conclude that the preharvest spraying treatment with PHIK is a promising alternative for the postharvest control of B. cinerea, since it is environmentally friendly, easy to implement, affordable, and riskless for human health. In addition, it improves the fruit quality at harvest and the nutraceutical properties of the produce. Future analysis should be done to complete the understanding of the signaling pathway between PHIK foliar application and the increase of the synthesis of phenolic compounds and antioxidant capacity in fruit, as well as the direct mechanism by which PHIK inhibits fungal growth.",
+      "textSha256": "470a6ef312c19836dc1d7ac26168048e5d81d774ccf4dc5953a034c40f808583",
+      "section": "5. Conclusions",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:4861395c1c06cedc1124ca2a36ff2a3ffbcbfcbda12c23bed017ea5d954bc230",
+      "text": "For each treatment, fruit samples were taken and stored at −20 °C (for no more than seven days) until the biochemical determinations. The biochemical measurements were anthocyanin content, total phenolic compound content, antioxidant capacity, and ascorbic acid content.",
+      "textSha256": "4861395c1c06cedc1124ca2a36ff2a3ffbcbfcbda12c23bed017ea5d954bc230",
+      "section": "4.5. Fruit Variable Determinations",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:4b6eaf2badbcbc9d72a7fb9bf18877bed7df92f2c7b64490b830c2e7cb35cdbc",
+      "text": "Figure 6 shows the anthocyanin content (A), phenolic compound content (B), antioxidant capacity (C), and ascorbic acid content (D) in fruit harvested from plants under the analyzed treatments. Significant increases were observed in the anthocyanin and phenolic compound contents and the antioxidant capacity in fruit from plants treated with PHIK compared to fruit from Control plants. There were no significant differences between treatments for the ascorbic acid content.",
+      "textSha256": "4b6eaf2badbcbc9d72a7fb9bf18877bed7df92f2c7b64490b830c2e7cb35cdbc",
+      "section": "Anthocyanin Content, Phenolic Content, Antioxidant Capacity and Ascorbic Acid Content",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:4eee942aee99d588e1f81688e5ef11ee41f9b9b5dda66b8d24d19d5f4d90b822",
+      "text": "In addition, this study reveals that two applications of PHIK (12 mM) increased the total dry matter of the plant (Table 1 and Figure 3) but were not enough to increase the yield and the number of fruits per plant (Figure 2). Other studies demonstrated the biostimulant effect of PHIK [42]. Preliminary results of our group showed that PHIK (12 mM) applied eight times throughout the crop stage can improve the photosynthesis rate and some biometric variables [43], like yield. According to Moor et al. [39], PHI fertilization does not affect strawberry plant growth and has no advantages in terms of yield increase compared to traditional Pi fertilization, but they demonstrate that soaking plants in PHI fertilizer solution before planting can be effective in activating plant defense mechanisms, since fruit ascorbic acid and anthocyanin content increased.",
+      "textSha256": "4eee942aee99d588e1f81688e5ef11ee41f9b9b5dda66b8d24d19d5f4d90b822",
+      "section": "3. Discussion",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:4eeeeb2ae9de9dc0a0381cf5693382806f0b584f90cd58e8de5b21940164ce22",
+      "text": "Currently, potassium phosphite (PHIK) is widely marketed in formulations recommended as fertilizers [25]. However, its application as a plant protector against B. cinerea is little known and scarcely studied.",
+      "textSha256": "4eeeeb2ae9de9dc0a0381cf5693382806f0b584f90cd58e8de5b21940164ce22",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:592830917f4bebf22f0eabd81a61010ead2d54e713131d70835b1b1818e39715",
+      "text": "Figure 5A shows the result of the TSS content, expressed as a percentage. No significant differences were detected between fruit from plants under Control and PHIK treatments. Figure 5B shows the results of acidity of fresh fruit. It is observed that acidity values measured in fruit from plants treated with PHIK were significantly lower compared to fruit from control plants. Figure 5C shows the result of the TSS/acidity ratio. The PHIK treatment presents a significantly higher ratio compared to the Control treatment.",
+      "textSha256": "592830917f4bebf22f0eabd81a61010ead2d54e713131d70835b1b1818e39715",
+      "section": "2.3.2. Fruit Total Soluble Solids, Acidity and Ratio",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:5b33fe961f4f5bf493ef7cbe572991652fb07f4778dc6eafa1795a8617501582",
+      "text": "The firmness was measured with a Turoni’s durometer BC-TR53215TP (Forlì, Italy), which was determined as the opposition force (0–100 Shore units) offered by the surface of the fruit in elastic modulus, measured as a percentage in relation to the maximum hardness measured by the equipment.",
+      "textSha256": "5b33fe961f4f5bf493ef7cbe572991652fb07f4778dc6eafa1795a8617501582",
+      "section": "4.5. Fruit Variable Determinations",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:6002dbcc26640368017d5ea8924b0b6a169f5af01f074997d7a572801093c0d7",
+      "text": "Figure 2A shows the yield of plants for the studied treatments in the total productive cycle. Figure 2B shows number of fruits harvested per plant in the total productive cycle for the studied treatments.",
+      "textSha256": "6002dbcc26640368017d5ea8924b0b6a169f5af01f074997d7a572801093c0d7",
+      "section": "2.2.1. Crop Yield and Number of Fruits per Plant",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:61d8cecaf376fcbd255b576e507df2f929759f33fc095ddf2fbcc7312be22bbe",
+      "text": "Moreover, in our work it was observed that several fruit quality variables were enhanced at harvest, such as color, firmness (Figure 4) and the TSS/acidity ratio (Figure 5) which affects organoleptic features (the balance between sweetness and acidity defines flavor), and some plant natural defenses variables, such as anthocyanins, phenolic compounds and antioxidant capacity (Figure 6), increasing fruit nutraceutical properties [28,29,30] which are considered very important for human health. Better fruit quality at harvest represents an advantage for postharvest conservation.",
+      "textSha256": "61d8cecaf376fcbd255b576e507df2f929759f33fc095ddf2fbcc7312be22bbe",
+      "section": "3. Discussion",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:62bc591bd2a5d2b9edabe73874f146e1851ef7d417a39015b95204792e33f65f",
+      "text": "Viable B. cinerea conidia were subjected to PHIK 12 mM in PGA medium in Petri dishes. In addition, a positive control was prepared, consisting of viable conidia growing in PGA (Control treatment). A negative control was performed, including a commercial synthetic fungicide in the PGA medium (Carbendazim). The incidence of B. cinerea colonies was determined after six days of pitting 5 µL of conidia suspension onto the médium while kept at 16 °C in an electrical cooler.",
+      "textSha256": "62bc591bd2a5d2b9edabe73874f146e1851ef7d417a39015b95204792e33f65f",
+      "section": "4.7. Evaluation of the Direct Effect of PHIK on B. cinerea (In Vitro)",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:68f234be490b079d6bff7e434e4e17f737dfe8f9aff286134074823a43ffc2a6",
+      "text": "Figure 1A shows the chlorophyll content of leaves from plants under the different treatments studied. In both treatments, chlorophyll content remained stable throughout the 30-day assay. Figure 1B shows the leaves’ phenolic compounds content from the different treatments studied. The Control treatment showed an increasing trend, while the PHIK treatment remained stable between day 1 and 15, and then the content increased through day 30, but there was no significant difference between day 1 and day 30. Figure 1C shows the level of antioxidant capacity in leaves from plants under the treatments studied. The antioxidant capacity remained stable in the Control treatment throughout the 30 days; meanwhile, the PHIK treatment stayed steady between day 1 and 15, and then it increased the capacity through day 30, but there was no significant difference between day 1 and day 30.",
+      "textSha256": "68f234be490b079d6bff7e434e4e17f737dfe8f9aff286134074823a43ffc2a6",
+      "section": "Chlorophyll Content, Phenolic Compounds and Antioxidant Capacity",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:729edbb3e485d45c4408be9388ac4db3d579e95bd5c1dc648d1e2ba4b0222f4b",
+      "text": "Figure 7 shows the natural incidence of the postharvest pathogen B. cinerea in fruit from the different treatments studied. It can be observed that the fruit harvested from plants under PHIK treatment presents a significant reduction in pathogen incidence, compared to the control. Figure 8 is an illustrative picture of the results of natural incidence experiments.",
+      "textSha256": "729edbb3e485d45c4408be9388ac4db3d579e95bd5c1dc648d1e2ba4b0222f4b",
+      "section": "2.5. Natural Incidence of Postharvest B. cinerea in Fruit",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:746d763ec30c2dac4f437cc478677975c5538b3e51acfe084b314db8fab7d80d",
+      "text": "Conventional methods to control this disease consist of field foliar applications of synthetic fungicides. The intensive use of these substances leads to the appearance of resistant strains [17], which is a severe problem for producers. Besides, the excessive use of such agrochemicals represents a potential risk to human health and impacts on agroecosystems [18]. Moreover, it should be highlighted that consumers are currently becoming more aware of this problem, and they are more selective regarding produce, choosing those free of toxic residues and eco-friendly production foods. For all these reasons, it becomes essential to search for non-harmful alternatives to totally or partially control these postharvest fungal pathogens.",
+      "textSha256": "746d763ec30c2dac4f437cc478677975c5538b3e51acfe084b314db8fab7d80d",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:7a624dc57a696f9f45889c5b5766a5770a3e1776d5013f2e55b2122678ce11ed",
+      "text": "Likely, the CI increase in fruit from PHIK-treated plants compared to Control plants (Figure 4), in agreement with [29], is the result of a higher anthocyanin content (Figure 6), since these compounds provide reddish color to the fruit tissues [30].",
+      "textSha256": "7a624dc57a696f9f45889c5b5766a5770a3e1776d5013f2e55b2122678ce11ed",
+      "section": "3. Discussion",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:8271949416f403f2888db1c72c5aa12c23df48f5b8996ca8ef8d9456afdbea35",
+      "text": "According to several authors, PHIK was shown to be an inducer of phytoalexin synthesis by stimulating the PAL (phenylalanine ammonia-lyase) enzyme, which is key in the production of phenol-like compounds, lignins, suberins, and compounds derived from cinnamic acid, such as flavonoids (including anthocyanins), in different crops, apple, coffee, and lemon balm [36,37,38]. Little is known about the effect of PHIK on strawberry quality [39,40] in these terms. Therefore, the present work presents relevant data, considering that similar recent works did not lead to conclusive results on the effect of PHIK on the strawberry crop and fruit [29].",
+      "textSha256": "8271949416f403f2888db1c72c5aa12c23df48f5b8996ca8ef8d9456afdbea35",
+      "section": "3. Discussion",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:8808d5f1017e86780e3981456c89efb9a00a04c2bfbfb284d5fc29916de01859",
+      "text": "Figure 4B shows the results obtained for the CI of fresh fruits harvested from plants under the studied treatments. The resulting CI of the fruit harvested from plants treated with PHIK was significantly higher compared to the control fruit. Figure 4C shows the results of the fresh fruit firmness. A significant increase in firmness was observed in fruit from plants under PHIK treatment compared to those from plants under control treatment.",
+      "textSha256": "8808d5f1017e86780e3981456c89efb9a00a04c2bfbfb284d5fc29916de01859",
+      "section": "2.3.1. Fresh Weight, Color Index (CI) and Firmness",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:900ac49fd2317d83edb484d1458d534fa50ba2dc2363c7c697e123f486bbab65",
+      "text": "In the field, a completely randomized block experimental design was followed, with three repetitions (parcels) per treatment and 35 plants per repetition. The experiments were carried out during three consecutive crop seasons. Each laboratory measurement (except natural fungal incidence) was made in triplicate (three repetitions), every season, with n = 5 per repetition. An ANOVA was carried out using Infostat software 2020 for all the variables [54]. Significant differences between the means were estimated using the LSD test, at p < 0.01. As similar results were obtained in the three seasons, a mean of the results from the three seasons was obtained for all the variables presented. For the leaf biochemical determinations analysis, an adjustment of the data to a linear mixed model was performed and the comparisons of the means were made among the days of the measurements and among the treatments. A multifactorial model was fitted. For natural incidence experiments, ten fruits were evaluated per treatment, performed in quintuplicate, every season. Different letters in the graphics and the tables indicate statistically significant differences.",
+      "textSha256": "900ac49fd2317d83edb484d1458d534fa50ba2dc2363c7c697e123f486bbab65",
+      "section": "4.8. Experimental Design and Statistical Analysis",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:904b2b6949de8d68537c9e0f009b7efa97e3384254deb618c8bfeb4179c9beda",
+      "text": "It is important to highlight that postharvest conservation can be reinforced from preharvest stage care, as part of the good practices for integrated crop management.",
+      "textSha256": "904b2b6949de8d68537c9e0f009b7efa97e3384254deb618c8bfeb4179c9beda",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:95d317e0c57129e95191f9a5bd721c55a8169dbfd24f8e803804dca00a67610c",
+      "text": "Additional benefits, in nutraceutical terms, resulted from the application of the studied treatment, which leads to a value-added fruit, since, as it was previously mentioned above, strawberries from PHIK-treated plants presented higher levels of phenolic compounds (anthocyanins included). Phenolic compounds are capable of promoting the reduction of the risk of cardiovascular disease and oncological conditions in humans, which strengthens the immune system, due to their high antioxidant capacity. Anthocyanins are highly recommended in daily diets to prevent deterioration of tissues and to reduce aging [28,41].",
+      "textSha256": "95d317e0c57129e95191f9a5bd721c55a8169dbfd24f8e803804dca00a67610c",
+      "section": "3. Discussion",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:aef555e3432e20af48c47d3552b3ae4dc485438e2fdbe2d8e5d517f15b519e08",
+      "text": "For all the fruit determinations, healthy primer fruits, homogeneous in color coverage (80% of surface) and shape, were sampled.",
+      "textSha256": "aef555e3432e20af48c47d3552b3ae4dc485438e2fdbe2d8e5d517f15b519e08",
+      "section": "4.5. Fruit Variable Determinations",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:b32dd605387d22afdb8424fbb69cf288aa3c99088021ffff9fe5c5c2979d7e5b",
+      "text": "The strawberry is a non-climacteric fruit characterized by a soft texture. During the maturation process, its firmness decreases markedly [6]; hence, ripening overlaps with the senescence stage. Firmness determines the deterioration of the fruit during the postharvest period, since excessive softening increases susceptibility to physical damage and fungal pathogens, limiting its useful life as fresh fruit [7,8]. When the incidence of damage is high, economic losses increase. Postharvest losses worldwide are due to rapid quality decline during storage [9], which is estimated at around 40% per year [10]; hence, special attention should be paid to these aspects in order to extend its shelf life. According to Onwude et al. [11], the situations that lead to losses in the storage, packaging, and retail stages of this fruit are linked to maintenance problems of the cold chain or absence/insufficiency of the low temperatures required for preservation. These problems are frequent in developing and underdeveloped countries. Lack of suitable storage facilities in the retail market is the most common situation in Argentina. It is relevant to develop solutions in this economic context, since co",
+      "textSha256": "b32dd605387d22afdb8424fbb69cf288aa3c99088021ffff9fe5c5c2979d7e5b",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:b54a0bc48c7adc54f2160ad5ff6f71a18c56e5a4c6777c430e5df1a4035129a9",
+      "text": "For natural incidence determinations, healthy primer fruits, homogeneous in color coverage (80% of surface) and shape, were sampled.",
+      "textSha256": "b54a0bc48c7adc54f2160ad5ff6f71a18c56e5a4c6777c430e5df1a4035129a9",
+      "section": "4.6. Evaluation of the Effects of Phosphite on the Natural Incidence of Postharvest Fungal Diseases by B. cinerea",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:bae56f03ac9c67cf6de0d66ee4446bf051dde708adedb23c3571dd6cfa8c4ba5",
+      "text": "L: luminosity or brightness (where 0 is black and 100 is white).",
+      "textSha256": "bae56f03ac9c67cf6de0d66ee4446bf051dde708adedb23c3571dd6cfa8c4ba5",
+      "section": "4.5. Fruit Variable Determinations",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:bd33aff9d1242b16bd2ceb10810da613c827b38ad95b4ab43f819b79d0596319",
+      "text": "For the chlorophyll content determinations, the Lichtenthaler method (1997) [46] was followed through direct measurements of absorbances at 649 nm and 664 nm in a spectrophotometer (Huanghua Faithful Instrument Co. Ltd., FV-1000, Huanghua, China). The chlorophyll content was expressed as mg per mg of FW. Total phenolic compound content was determined using the Folin–Ciocalteu reagent according to Singleton et al. [47]. protocol, with spectrophotometer measurement (Faithful FV-1000, China) of absorbances at 765 nm (Faithful FV-1000, China). The total phenolic compound content was expressed as µg equivalents of gallic acid per mg of FW. The antioxidant capacity was determined using the chromogenic 2,2′-azino-bis (3-ethylbenzothiazoline-6-sulphonate cation radical (ABTS+). The antioxidant capacity was determined as ABTS+ consumption (solution discoloration) by reading the decrease in absorbance at 734 nm on a spectrophotometer (Faithful FV-1000, China). The antioxidant capacity was expressed as the percentage of discoloration of the ABTS+ reagent (the more discolored, the more antioxidant capacity) [48].",
+      "textSha256": "bd33aff9d1242b16bd2ceb10810da613c827b38ad95b4ab43f819b79d0596319",
+      "section": "4.3. Leaf Biochemical Variables Determinations",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:bd99bbdac9a90f6bfc3d5914f650887c0f71f4bec4c7e42dd5c3082ffe22a38a",
+      "text": "PHIs have a high degree of solubility and mobility; they are rapidly absorbed by plants and translocated via xylem and phloem when applied to leaves [26].",
+      "textSha256": "bd99bbdac9a90f6bfc3d5914f650887c0f71f4bec4c7e42dd5c3082ffe22a38a",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:be3f2bedcf025ec5643c72f63a6beece1527f14e2609f56bb720ae67d20be989",
+      "text": "All the determinations were carried out from ethanolic fruit extracts, using a spectrophotometer (Faithful FV-1000, China). The extracts were obtained (using a scalpel and tweezers) from 0.2 g of tissue (from the middle part of each fruit) and exposed to 2 mL of ethanol (99°) in hermetically sealed hemolysis tubes for 24 h, in darkness, at 25 °C.",
+      "textSha256": "be3f2bedcf025ec5643c72f63a6beece1527f14e2609f56bb720ae67d20be989",
+      "section": "4.5. Fruit Variable Determinations",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:c09d1301b829633cb22d3607f2093fa94afc268b5eb0b2df266e149df1b88830",
+      "text": "The experiments were carried out in a Coronda field (RN 11, km 424, Santa Fe province), during three consecutive crop seasons. The Camino Real cultivar of Fragaria × ananassa (Duchesne ex Weston) was used for our study. Seedlings were obtained from the commercial plant nursery “Plantas del sur del Sur” (Neuquén city, Argentina). The plants were transplanted to 80 m long and 60 cm wide raised beds with an east-to-west orientation, in a double row per each raised bed, with 0.30 m of distance between plants. The loins were covered by micro-tunnels to protect plants from winter frost events, especially occurring during the night. The soil corresponded to the Coronda series, with PI 41, Frankish Psammetic Hapludalf, with no antifungal application. Watering was carried out by a drip system with an irrigation tape on each raised bed.",
+      "textSha256": "c09d1301b829633cb22d3607f2093fa94afc268b5eb0b2df266e149df1b88830",
+      "section": "4.1. Plant Material",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "irrigation": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:c1011320c0bb55b2ab41421171a7704ef68c2a336ca9c8b6a94d507f2b2b859c",
+      "text": "At harvest, when 80% of the fruit surface was colored, the following variables were evaluated: the crop yield (total fruit FW per plant), the total number of fruits produced per plant, and the whole plant dry matter (and its partitioning percentage into aerial and root portions).",
+      "textSha256": "c1011320c0bb55b2ab41421171a7704ef68c2a336ca9c8b6a94d507f2b2b859c",
+      "section": "4.4. Plant Productivity Variable Determinations",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:c638d73d7787579e88de05ec6c20cc91a5ff3d2ff556fb464d955c2b4c124a33",
+      "text": "Table 1 shows the results obtained for the total plant dry matter and its partitioning into the aerial portion and the root portion of plants grown under the studied treatments. The treatment with PHIK shows a significant increase in the total dry matter compared to Control. No significant differences were found between Control and PHIK plants regarding the partitioning percentage into the aerial and root portions. Figure 3 shows Control and PHIK-treated plants in the raised beds before extracting them for dry matter determinations.",
+      "textSha256": "c638d73d7787579e88de05ec6c20cc91a5ff3d2ff556fb464d955c2b4c124a33",
+      "section": "2.2.2. Plant Dry Matter",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:c703186fa399fb18442bd6d88e711c49d000ba83a1de9e4b0126fdbaaadb161b",
+      "text": "It was decided to assess natural incidence, since incidence by inoculation proved to be excessively intense and unrepresentative of natural infection conditions, considering fungal inoculum is always present in the field and that, traditionally, strawberries are not washed for packaging. For the natural incidence determination, harvested fruits from both Control and PHIK plants were stored in isolated and sealed plastic boxes at 16 °C in an electrical cooler, at a relative humidity (RH) of 90%. After 6 days, the incidence of B. cinerea was determined according to the following equation:Natural incidence = (Number of rotten fruit/Total number of fruit) × 100",
+      "textSha256": "c703186fa399fb18442bd6d88e711c49d000ba83a1de9e4b0126fdbaaadb161b",
+      "section": "4.6. Evaluation of the Effects of Phosphite on the Natural Incidence of Postharvest Fungal Diseases by B. cinerea",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:c7c7a726a93144fa6c16bbc5e61b4d6c496c1375fdb16a2f49058eff4126eaf7",
+      "text": "It is noteworthy that the results obtained in the in vitro evaluation of PHIK antifungal activity (Table 2 and Figure 9) showed that this compound can act directly on the pathogen. These results are in agreement with Hussein et al. [27]. There is a possibility that our treatment could act both by increasing antioxidant capacity (given by phenolics) and by direct contact with the fungus. Studies on antioxidant capacity should be completed, evaluating enzymes of the fruit cell antioxidant system, such as catalases (CAT), peroxidases (POD), and superoxide dismutase (SOD), and the antimicrobial mechanism of action of PHIK on B. cinerea.",
+      "textSha256": "c7c7a726a93144fa6c16bbc5e61b4d6c496c1375fdb16a2f49058eff4126eaf7",
+      "section": "3. Discussion",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:ccca1dd4e00eae8dc235fe9c8dbe6ca1b287b8f46c014d7704258964a6f9e78d",
+      "text": "It is interesting to highlight that PHIK increased phenolic compounds and antioxidant capacity compared to the Control treatment only in fruit, but significant differences were not observed between treatments for these variables in the leaf (Figure 1) during the 30 days after the last application. At the same time, levels of chlorophyll (Figure 1) were not significantly different between treatments during the same period, in agreement with Moor et al. [39]. More and deeper studies are necessary to identify the systemic and cellular signaling pathways between foliar PHIK applications and fruit phenolic compound synthesis, including anthocyanins.",
+      "textSha256": "ccca1dd4e00eae8dc235fe9c8dbe6ca1b287b8f46c014d7704258964a6f9e78d",
+      "section": "3. Discussion",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:d02d8fe3372b23b0a0b81eed925cc5146b9b24795e9523111b728c48425352c9",
+      "text": "Figure 4A shows the average fruit FW for the treatments studied. No significant differences were observed between the Control and PHIK treatments for the mentioned variables.",
+      "textSha256": "d02d8fe3372b23b0a0b81eed925cc5146b9b24795e9523111b728c48425352c9",
+      "section": "2.3.1. Fresh Weight, Color Index (CI) and Firmness",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:d71a19b63686f853c6de8d2e355af518437de6b8b85902ee5796c1234d9eec11",
+      "text": "It is noticeable that firmness (Figure 4) at the same color coverage was higher in fruit from PHIK-treated plants at harvest. This increase could be one of the main reasons why the pathogen incidence was reduced, considering the tissue barrier is critical for the fungal rot development in fruits and vegetables. Some authors reported that the indirect action of the PHI ion includes the stimulation of structural and biochemical defense mechanisms in plants, such as the deposition of lignin, suberin or pectin cell walls of the tissues [31,32] or direct effect by lipidic peroxidation on the pathogen cell membranes [33], which improves the resistance to several fungal diseases.",
+      "textSha256": "d71a19b63686f853c6de8d2e355af518437de6b8b85902ee5796c1234d9eec11",
+      "section": "3. Discussion",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:ddb66dbd46dfa67610709eedad1dd1edba68da61107b9a55899f312b47b1fa3a",
+      "text": "The variables related to flavor were determined from juice, obtained by blending and filtering the fruit, according to AOAC [50]. The total soluble solids content (TSS) was measured with a digital refractometer (Hanna Instruments, Nușfalău, Romania), and the acidity was measured by citric acid titration, using NaOH 0.1N as base and phenolphthalein pH indicator. Then, the TSS/acidity ratio was calculated.",
+      "textSha256": "ddb66dbd46dfa67610709eedad1dd1edba68da61107b9a55899f312b47b1fa3a",
+      "section": "4.5. Fruit Variable Determinations",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:e52cf6d81250f713530b8cd221dd1d820b5ee99618f3ff7e14b8ef3e8c15e06e",
+      "text": "For all the reasons stated above, this work aims to evaluate the effect of the preharvest foliar application of PHIK on strawberry crop on postharvest fruit conservation and B. cinerea postharvest incidence.",
+      "textSha256": "e52cf6d81250f713530b8cd221dd1d820b5ee99618f3ff7e14b8ef3e8c15e06e",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:e7a904a6c5ad0874dd7c55e337a642389f7d12e6c66ab34fc74d127dac0d405e",
+      "text": "Worldwide, strawberry is one of the most economically important berry crops and the leading fine fruit in terms of global production and commercial value, followed by blueberry, since it is one of the favorite fruits of consumers in many regions of the world [1]. In the Southern Hemisphere, Argentina is one of the most important producers [2,3,4]. This crop is one of the most relevant horticultural activities in Santa Fe province, which is among the most important producers of this fine fruit in Argentina, along with Buenos Aires and Tucumán provinces [5].",
+      "textSha256": "e7a904a6c5ad0874dd7c55e337a642389f7d12e6c66ab34fc74d127dac0d405e",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:e9c578853324474cce453ab5ee60e682bd8deb900a97c236cb13a36f5be0538b",
+      "text": "As observed, some studies reveal the enhancement of the fruit quality by fertilizing strawberry crops with PHIs. Nevertheless, our work is a relevant contribution to connect preharvest PHIK treatment with the reduction of the postharvest incidence of the gray mold produced by B. cinerea. At the same time, we observed an improvement in fruit quality at harvest with this method, representing an eco-friendly and affordable option, compatible with a chemical-residue-free food profile, since it was reported to have low environmental toxicity and poses minimal risk to animals and humans [44].",
+      "textSha256": "e9c578853324474cce453ab5ee60e682bd8deb900a97c236cb13a36f5be0538b",
+      "section": "3. Discussion",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:ef35b35eca095cf6315cb913a6e9acb32d5fd490675ad6b0147a96c5d6d7f5dd",
+      "text": "a treatment with salicylic acid (SA) after 6 days of storage.",
+      "textSha256": "ef35b35eca095cf6315cb913a6e9acb32d5fd490675ad6b0147a96c5d6d7f5dd",
+      "section": "3. Discussion",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:efa75a04eaccf84ed2ff379d9c412ecf309b821729e9939bb4844fa633687b60",
+      "text": "PHIK is a harmless salt, commonly recommended as a plant invigorator and as an antifungal agent for strawberry root diseases and other crops [19,20,21]. Its usage is widely extended in Argentina, but little is known about its application to control gray mold, which is the most important strawberry pathogen, especially during shelf life. Because it is a product already included in the cultural management of strawberry crops, and it is a low-cost chemical, it was considered a good candidate to be assessed. Hence, based on what was exposed, in this work we studied the effect of two preharvest foliar applications of PHIK (12 mM) on the strawberry crop (in flower and fruit stages), in order to evaluate the effect of this method on fruit quality at harvest and in the control of the postharvest pathogen B. cinerea. The assays we carried out demonstrated that PHIK treatment significantly reduced B. cinerea postharvest natural incidence after 6 days of storage (Figure 7). Our results are in agreement with Hussein et al. [27], who concluded that treating strawberry plants with PHIK at concentrations of 500 mg/L produced the greatest reduction of gray mold incidence (around 12%), followed by ",
+      "textSha256": "efa75a04eaccf84ed2ff379d9c412ecf309b821729e9939bb4844fa633687b60",
+      "section": "3. Discussion",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/plants15223568:f369fb261995614da5b09c8d49d10bad31f23e9fe5e03841294d19d7053c4e71",
+      "text": "The color index was calculated from the L, a, and b variables obtained using a colorimeter (Minolta, Sakai, Japan), according to the Hunter color scale [49] and the following equation:Color index = (1000 × a)/(L × b) where",
+      "textSha256": "f369fb261995614da5b09c8d49d10bad31f23e9fe5e03841294d19d7053c4e71",
+      "section": "4.5. Fruit Variable Determinations",
+      "source": {
+        "pmcid": "PMC13807515",
+        "doi": "10.3390/plants15223568",
+        "url": "https://doi.org/10.3390/plants15223568",
+        "title": "Preharvest Application of Potassium Phosphite Improves Strawberry Fruit Quality and Reduces Postharvest B. cinerea Incidence",
+        "authors": [
+          "Sofía N. Chasco",
+          "Norberto F. Gariglio",
+          "Gisela M. Seimandi",
+          "Gustavo A. Martínez",
+          "Carlos A. Bouzo",
+          "Marcos G. Derita",
+          "Verónica E. Ruiz"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "68e24b8517d6b2c116e54c3557aa5c12a20e30793b2359e9c4fa58a83924d92f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13807515&retmode=xml",
+        "retrievalSha256": "135c1cbf7a89274bcdd8c1da4d630af05a2ddc9c84bd394b88aa63d8c15b31b5"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

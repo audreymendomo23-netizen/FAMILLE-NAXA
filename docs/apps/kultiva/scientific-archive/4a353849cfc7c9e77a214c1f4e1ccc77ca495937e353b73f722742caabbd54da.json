@@ -1,0 +1,1054 @@
+{
+  "source": {
+    "pmcid": "PMC13851097",
+    "doi": "10.5194/aab-69-781-2026",
+    "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+    "authors": [
+      "Shreyasi Singh",
+      "Aneet Kour",
+      "Kondaka Sri Rajaravindra",
+      "Lawrence Leslie Leo Prince",
+      "Ullengala Rajkumar",
+      "Subodh Kumar",
+      "Rudra Nath Chatterjee"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+    "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+    "reportSha256": "5b716ab44d7ca4f171285d2a6e0d37330f2423141c33a3d7c51fad086270c452",
+    "run": "48728382378",
+    "sha": "c7a15d304031e4aa682889a9158c08d823d41c34",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.5194/aab-69-781-2026:03659796e6bd871a902b6844e302b81a13c07c28ede835424518a03e6055bc84",
+      "text": "White Leghorn has been the pivot of commercial layer breeding throughout the world. The breed has revolutionized egg production, with many strains laying more than 300 eggs in a year (Lieboldt et al., 2015). Also, from a developing-country perspective, White Leghorn has significantly boosted the incomes of farmers and strengthened the overall protein energy scenario (Kour et al., 2024b). In India, White Leghorn strains were imported during the 1970s under an All India Coordinated Research Project on Poultry Breeding (AICRP-PB), with the aim of developing commercial layer crosses for widespread dissemination (Kour et al., 2025). Accordingly, the breeding programme included intense selection for egg numbers in order to develop high-yielding lines and subsequent crossing to develop layer varieties (Haunshi et al., 2016; Rajkumar et al., 2018).",
+      "textSha256": "03659796e6bd871a902b6844e302b81a13c07c28ede835424518a03e6055bc84",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:09a2ef1aa0974dbfa506cee14ffa0f2bc52fbeba777ca46f02f5c479ece96b75",
+      "text": "Genetic parameters for egg quality traits were estimated by combining IWH and IWI populations using a Bayesian approach in our study (Table 4). The posterior additive genetic heritability estimates were moderate for most of the traits, indicating a reasonable potential for genetic improvement through selection. Traits such as egg width ( h2=0.35 ± 0.12), albumin width ( h2=0.35 ± 0.12), and albumin weight ( h2=0.35 ± 0.11) exhibited higher estimates, whereas the rest of the traits except yolk height showed moderate estimates. Yolk height showed very low heritability ( h2=0.05 ± 0.04), suggesting limited genetic control.",
+      "textSha256": "09a2ef1aa0974dbfa506cee14ffa0f2bc52fbeba777ca46f02f5c479ece96b75",
+      "section": "Heritability estimation",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:1ffeef70056a923d17b421903daf2f8a00d9e1f57f3b5c2925ba7bffd98322c8",
+      "text": "With the rising focus on sustainability, poultry breeding goals are not just restricted to egg numbers or body weight but have been widened to include health, livability, conformation, and welfare traits (Neeteson-van Nieuwenhoven et al., 2013). In this context, egg size, quality and other production traits (besides egg numbers) could be important indicators of a layer bird's efficiency and robustness (Avendaño et al., 2012; Eggen, 2012). Getachew et al. (2026) similarly concluded that egg number followed by body weight, age at first egg, and survival rate may be the most important traits to be included in the index for selecting genetic merit. Thus, multiple selection criteria in the form of an index (with appropriate weightages assigned to each trait) may be a sustainable strategy for layer breeding (Amer and Byrne, 2019).",
+      "textSha256": "1ffeef70056a923d17b421903daf2f8a00d9e1f57f3b5c2925ba7bffd98322c8",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:2cfbd3969f1ab7d96235eae8616dce2545b96b6d2fe20d97ef20d0906e9fae61",
+      "text": "IWH (Indian White Leghorn strain H) is one of the high egg-yielding lines evolved under AICRP-PB presently maintained at ICAR-Directorate of Poultry Research, Hyderabad. The line has been under long-term selection for higher egg numbers up to 64 weeks of age based on the Osborne index (Kour et al., 2024a). The present study was conceived to estimate the genetic parameters for a number of economic traits in the IWH line prior to pursuing an index-based selection and breeding strategy in future.",
+      "textSha256": "2cfbd3969f1ab7d96235eae8616dce2545b96b6d2fe20d97ef20d0906e9fae61",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:41a12d2750211263afc44d3b28d211ee1506bfb625dfa10c4180f5b714533acd",
+      "text": "The Haugh unit (HU), a measure of albumin quality, showed weak and inconsistent correlations with egg production, ranging from - 0.08 to 0.76. Interestingly, the trait showed very high positive genetic correlation with EP64 (0.76), thus making it a good candidate for consideration in the index. Genetic association of the trait with egg weight was favourable at 28 weeks (0.46), indicating that larger eggs tend to have higher albumin quality at early laying stages. The environmental correlations for HU were generally low, suggesting that non-genetic factors contribute little to these relationships. Yolk height (YH) was consistently and negatively correlated with egg production across ages ( - 0.32 to - 0.73), suggesting that hens producing eggs with higher yolk heights may have reduced laying performance. Yolk weight (YW) and yolk diameter (YD) also exhibited weak and variable correlations with egg numbers but showed strong positive correlations with egg weight.",
+      "textSha256": "41a12d2750211263afc44d3b28d211ee1506bfb625dfa10c4180f5b714533acd",
+      "section": "Genetic correlation between the traits",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:4253b72bdd8e34d2f9a2c0ad0736b707e0c60fd3ab8cdd245d43836af32cb82a",
+      "text": "ty interval for the genetic parameters for each trait (Kour et al., 2024a). In order to attain convergence, a Gibbs chain was run for 200 000 iterations, with 20 000 as the burn-in and 20 as the thinning interval. (Co-)variance, additive genetic heritability, and genetic correlations between the traits were obtained using the abovementioned models for the traits considered.",
+      "textSha256": "4253b72bdd8e34d2f9a2c0ad0736b707e0c60fd3ab8cdd245d43836af32cb82a",
+      "section": "Genetic parameter estimation",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:4533a9567cc958b289d95ca59f94b1ddc6700ab75d75de8d9c656b543bf50dab",
+      "text": "To summarize, our findings emphasize the need for balanced breeding goals by optimizing egg number, egg size, and internal egg quality simultaneously. Accordingly, EW40, BW40, BW52, albumin height, and Haugh unit can serve as important predictors of the sustainable production in layer birds along with late egg number traits (EP64 and EP72). However, determining the relative economic value of the traits and deducing the overall genetic merit could be the next important steps for finalizing the traits and calculating index scores in the White Leghorn population.",
+      "textSha256": "4533a9567cc958b289d95ca59f94b1ddc6700ab75d75de8d9c656b543bf50dab",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:5b6370e8eb4e300191c85255ba992451b6a263fa9e61e2175350f2b868f24d91",
+      "text": "The recorded trait values were normalized, and outliers lying beyond the mean ± 3 SD were excluded from the dataset. Least-squares means were derived by performing Best Linear Unbiased Estimation (BLUE) using IBM-SPSS Statistics v27 (IBM Corp., Armonk, NY, USA) on the available datasets.",
+      "textSha256": "5b6370e8eb4e300191c85255ba992451b6a263fa9e61e2175350f2b868f24d91",
+      "section": "Genetic parameter estimation",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:5e684251860e8341a5b2f990e31d4275b13d13e050ed938afa16588d7ccfbc5f",
+      "text": "The least-squares means (LSMs) of production traits for four generations and three hatches of IWH birds revealed that significant differences existed between generations and hatches for multiple traits. The overall LSM for ASM, BW4, BW16, BW20, BW40, and BW52 was 137.10 ± 8.33 d, 151.28 ± 43.17, 977.30 ± 119.14, 1173.36 ± 138.64, and 1490.56 ± 177.47 and 1513.42 ± 190.23 g, respectively. There was a fluctuating trend across the generations, with the second generation reporting higher values for almost all of the traits. BW4, BW16, and BW20 were significantly influenced by both generation and hatch ( p<0.01 ), whereas BW40 and BW52 remained relatively stable across generations, suggesting reduced selection pressure or genetic stabilization at later ages. The egg weights at 28, 40, and 52 weeks varied significantly across generations ( p< 0.01) but showed no significant hatch effect. The overall least-squares means for EW28, EW40, and EW52 for IWH was 47.13 ± 0.31, 51.32 ± 0.34, and 54.00 ± 0.40 g, respectively, showing the expected increase in egg weight with advancing age. The overall least-squares means for egg production showed a progressive increase with advancing age, ranging f",
+      "textSha256": "5e684251860e8341a5b2f990e31d4275b13d13e050ed938afa16588d7ccfbc5f",
+      "section": "Least-squares means",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:5ef611e3d4c0d1930e759d5e1482ad73f68ef3e8f64095b13b292f2b4ade3a05",
+      "text": "rom 26.37 ± 6.56 eggs at 24 weeks to 275.78 ± 31.55 eggs at 72 weeks. Significant differences ( p<0.01 ) were observed across generations for all of the production periods. The least-squares means for the production and egg quality traits have been provided in Tables S1–S2 in the Supplement. As far as the egg quality traits were concerned, line had a significant influence on all of the traits except albumin width. For the majority of the traits, higher estimates were reported for the IWI line, although both of the lines have been selected for the same trait viz. EP64 over past several generations. The least-squares means for the egg quality traits have been presented in Table S3 in the Supplement.",
+      "textSha256": "5ef611e3d4c0d1930e759d5e1482ad73f68ef3e8f64095b13b292f2b4ade3a05",
+      "section": "Least-squares means",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:637a06ae61ecff598944608abfddd0574d635c77276c9c48b26da205bbba3a56",
+      "text": " weeks, and 0.55 ± 0.06 at 52 weeks). The estimates of variance and additive genetic heritability for the egg production traits are presented in Table 3.",
+      "textSha256": "637a06ae61ecff598944608abfddd0574d635c77276c9c48b26da205bbba3a56",
+      "section": "Heritability estimation",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:64c298cc912fdf8b2a3d2f74c2521a90024a427464d93e7d4c998b19a3f4b27e",
+      "text": "EP64, the primary selection criterion in the IWH population, was found to have low heritability estimates (0.09 ± 0.05) owing to long-term selection (Bulmer, 1971). Selecting for the same trait across several generations (without introducing external variation) causes the fixation of the segregating genes related to the trait and brings about a slower or reduced response in the population under selection. This indicates that the additive genetic variance for the trait is very low and that the population has reached a selection plateau or is near to the selection limits for the trait. Consequently, there is very little scope of genetic improvement for the trait with continued selection (Falconer and Mackay, 1996). In this scenario, genetic variation from outside the farm can be introduced, which may disrupt the genetic gains made over the years. Another possible option is to give due consideration to the related traits like body weight, egg weight, and egg quality, which possess strong correlations with egg numbers and can facilitate selection for higher egg production (Bain et al., 2016; Kour et al., 2025). In our study, it was found that EW40 had very strong negative correlations,",
+      "textSha256": "64c298cc912fdf8b2a3d2f74c2521a90024a427464d93e7d4c998b19a3f4b27e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:6999c22e67567cf59ff12e7a035b6c73087d695976bb64e1ed0f16093ac83ead",
+      "text": "However, with the changing realities reinforced by several factors including rising rural incomes, consumer health preferences, and sustainability concerns in the commercial poultry breeding, it is important to revisit the existing selection criteria in the layer breeds. Furthermore, since higher egg numbers literally translate into deteriorating egg quality (Bain et al., 2016) and thinner and weaker shells (Fu et al., 2024), breeding solely for egg numbers is neither economical nor sustainable. Therefore, the layer-breeding goals can be broadened to incorporate reproduction, internal and external egg quality, and other parameters alongside production traits in the selection criteria (Miglior et al., 2005).",
+      "textSha256": "6999c22e67567cf59ff12e7a035b6c73087d695976bb64e1ed0f16093ac83ead",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:6de25ade6138303fc388a5ab9dcb22a7cb4c575d45b079c62ae0bd805765e4f9",
+      "text": "d a moderate positive correlation with yolk height (0.30). However, it had negative correlations with albumin length ( - 0.83), albumin width ( - 0.56), and yolk diameter ( - 0.31), indicating that eggs with larger external dimensions may not always exhibit superior albumen quality. Yolk diameter also had a strong positive correlation with yolk weight (0.89), indicating that yolk size and weight are closely associated. These traits further showed moderate positive correlations with egg width (0.21–0.56), highlighting their contribution to the overall egg size.",
+      "textSha256": "6de25ade6138303fc388a5ab9dcb22a7cb4c575d45b079c62ae0bd805765e4f9",
+      "section": "Genetic correlation between the traits",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:6f76c1ed3ba45afdabffc2c9032fbbe240eef1a8a2809442550579b35caab3dc",
+      "text": "Genetic correlation was determined between egg quality traits at 40 weeks and egg production traits (Table 10). Albumin height (AH) showed positive genetic correlations with early egg numbers and egg weight, particularly with EP28 and EW28 (0.44 and 0.47, respectively). This indicates that hens at 28 weeks of age with higher albumin height might also be laying heavier and a greater number of eggs. Interestingly, the trait showed high positive genetic correlations with EP64 (0.78) and EP72 (0.70), indicating that it may be a reliable predictor of egg numbers in later ages. AL displayed strong positive genetic correlations with egg production during mid-lay (0.65 with EP32 and 0.49 with EP36) and negative association with EP72 ( - 0.57), while its association with egg weight was consistently favourable (0.15 with EW28 and 0.66 with EW40). In contrast, AWD showed strong negative correlations with egg production across ages ( - 0.64 to - 0.86), indicating an antagonistic relationship, but maintained positive associations with egg weight, especially at 40 weeks (0.71). AWT followed a similar trend, with weak or negative correlations with egg numbers but strong favourable correlations wi",
+      "textSha256": "6f76c1ed3ba45afdabffc2c9032fbbe240eef1a8a2809442550579b35caab3dc",
+      "section": "Genetic correlation between the traits",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:84c1ce33ecf4fd23dbed8214e5e24f61e77902acf507d07e4472772b7dafac0d",
+      "text": "The present study intended to estimate the genetic parameters in a number of economic traits in a selected population of White Leghorn. Based on our findings, traits like egg weight at 40 weeks (EW40), body weight at 40 (BW40) and 52 weeks (BW52), albumin height (AH), and Haugh unit (HU) possessed moderate to high heritability and showed high genetic correlation with the late egg number traits like EP64 and EP72. Therefore, all of the aforementioned traits could be the potential candidates for construction of a layer selection index in the future.",
+      "textSha256": "84c1ce33ecf4fd23dbed8214e5e24f61e77902acf507d07e4472772b7dafac0d",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:9cb696d099563a3ac243b31aa902c2cb509ef48b3739c521a6dcbae6e093e5ca",
+      "text": "The internal egg quality traits included (i) albumin height, (ii) albumin length, (iii) albumin weight, (iv) albumin width, (v) Haugh unit, (vi) yolk height, (vii) yolk diameter, and (viii) yolk weight. As these traits are less influenced by short-term variation, these were recorded based on a single observation only. After cracking the egg and carefully releasing the internal contents onto a clean, grease-free marble surface, albumin length, albumin width, and yolk diameter were measured using vernier callipers. Albumin height and Haugh unit were measured using and albumin height gauge (AMES), while yolk height was measured with a tripod micrometre. Albumin and yolk weights were recorded using an electronic weighing balance after carefully separating the rest of the components. The data structure of external and internal egg quality traits has been presented in Table 2.",
+      "textSha256": "9cb696d099563a3ac243b31aa902c2cb509ef48b3739c521a6dcbae6e093e5ca",
+      "section": "Data and traits",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:a51f8db63af1dac1b66c74f7029dd442d387fc1ac627be8d1715d4da3af3f784",
+      "text": "Genetic parameters for egg quality traits were estimated based on a single generation of data (2025) of IWH and IWI (Indian White Leghorn strain I) lines combined. The IWI line of White Leghorn has also been subjected to long-term selection for enhanced egg production up to 64 weeks of age and is kept under the same environmental conditions on the farm. Therefore, the egg quality parameters of both of these lines were combined to increase the sample size for genetic estimation. A Bayesian framework was employed, fitting line and hatch as fixed effects in the following animal model: 2 Yijkl=µ+Linei+Hatchj+Birdk+eijkl, where, Yijkl denotes the observed phenotype for the k th bird from the i th line and j th hatch, µ denotes the mean, Line i denotes the fixed effect of the i th genetic line, Hatch j denotes the fixed effect of the j th hatch, Birdk denotes the random effect of the k th bird, and eijkl denotes the random residual effect. GIBBSF90 + and POSTGIBBSF90 programmes from the BLUPF90 family of programmes were executed to obtain the marginal posterior distribution for each parameter in the model and to estimate the posterior mean, standard deviation, and highest posterior densi",
+      "textSha256": "a51f8db63af1dac1b66c74f7029dd442d387fc1ac627be8d1715d4da3af3f784",
+      "section": "Genetic parameter estimation",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:a75cffebfdee214fc7d6d1c22806c088e437ca86a706cf5e0e051a793fa66f87",
+      "text": "The correlations between external and internal egg quality traits have been depicted in Table 9. Very strong positive correlations were observed between several internal egg quality traits. Albumin height showed a very strong positive correlation with Haugh unit (0.99), confirming that Haugh unit is predominantly determined by albumin quality. Albumin width showed positive correlations with egg dimensions (0.59 with egg length and egg weight) but negative associations with Haugh unit ( - 0.56) and yolk height ( - 0.35). Albumin weight was positively associated with egg length (0.63), egg width (0.29), and yolk dimensions, indicating its role in determining the overall egg size. Egg length showed positive correlations with egg width (0.29), yolk diameter (0.31), and yolk weight (0.19), indicating that longer eggs tend to be heavier and contain larger yolks. Egg width was positively correlated with albumin weight (0.36), egg length (0.38), yolk diameter (0.21), and especially yolk weight (0.56), demonstrating that egg size is determined by both albumin and yolk components. Haugh unit reflects albumen quality and was highly correlated with albumin height (0.99), as expected, and showe",
+      "textSha256": "a75cffebfdee214fc7d6d1c22806c088e437ca86a706cf5e0e051a793fa66f87",
+      "section": "Genetic correlation between the traits",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:ab631543d08028d2c4b2ce5756e92b95772ba912e28453d3b86fec72a77fa81b",
+      "text": "Egg quality traits were recorded at 40 weeks of age and were classified into two categories: external and internal egg quality traits. The external egg quality traits included (i) egg length and (ii) egg width. These parameters were recorded consecutively over 3 d in a week repeatedly and were averaged to obtain the final estimate. Egg dimensions were measured using vernier calipers (Mitutoyo, precision: 0.01 mm), with egg width being defined as the maximum diameter at the equator and egg length being defined as the maximum distance from the narrow to the blunt end.",
+      "textSha256": "ab631543d08028d2c4b2ce5756e92b95772ba912e28453d3b86fec72a77fa81b",
+      "section": "Data and traits",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:ab953e9f6fc5e6d0833dbb3bc8d1e9536051eec8010dc41cc9c2c0834284a2fa",
+      "text": "weak correlation between early (EP24) and late laying numbers (EP64, EP72) indicated that early egg numbers are not reliable predictors of persistency of lay. Egg weight traits showed strong positive correlations, suggesting that selection at an early stage is possible (Table 6). Positive and very high correlations among the egg weight traits (0.89–0.94) indicate that egg size is highly consistent across ages, and improvement at one age would directly benefit other stages. Thus, while selection for higher egg production would be effective, it needs to be balanced with a consideration of egg weight to avoid undesirable reductions in egg size.",
+      "textSha256": "ab953e9f6fc5e6d0833dbb3bc8d1e9536051eec8010dc41cc9c2c0834284a2fa",
+      "section": "Genetic correlation between the traits",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:aba8376f51b38783e6c8ce1595d0767881b49590730746e27838e7f8f3753963",
+      "text": "Wing bands were put on the chicks immediately after hatching, and the birds were housed in a deep litter system until they reached 16 weeks of age. A layer starter diet including maize and soyabean meal comprising 18 % crude protein and 2800 kcal kg−1 ME was fed ad libitum from birth until 6 weeks of age. Sexing was performed at 6 weeks of age, and male and female birds were separated. The layer growth ration comprising 18 % crude protein and 2700 kcal kg−1 ME was provided from 6 to 16 weeks of age. Subsequently, birds were transferred into individual cages after 16 weeks, and a layer breeder ration comprising of 16.5 % crude protein, 2650 kcal kg−1 ME, and 3.5 % calcium was provided. In the cages, birds were provided daily with 8 h of daylight and 7 h of artificial light. During summers, temperature in the layer cage house was maintained by the sprinklers installed on rooftops. Birds were vaccinated as per the protocol: Marek's disease (day 1); New Castle Disease, Lasota (day 6 and day 28); Infectious Bursal Disease (day 14 and day 24); Fowl Pox (day 42); New Castle Disease, R2B (day 65); Infectious Coryza (day 84); and Triple killed vaccine (Infectious Bursal Disease, Infectious ",
+      "textSha256": "aba8376f51b38783e6c8ce1595d0767881b49590730746e27838e7f8f3753963",
+      "section": "Rearing and management of birds",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "disease": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:b199e287f2ade5566479de975f77e9e9314c5bcf185551aa5ea78ab4185b6064",
+      "text": "owed a high positive correlation with BW at mid to late growth stages (0.68 with BW at 16 weeks, 0.62 with BW at 20 weeks, and 0.56 with BW at 52 weeks), further emphasizing that body development during rearing and early lay plays an important role in determining egg size at later stages. Body weights recorded at successive ages were highly correlated, with the strongest relationship observed between BW at 40 and 52 weeks (0.96), followed by BW at 16 and 20 weeks (0.96). These results demonstrate the highly strong genetic correlation between the body weights across time trajectory. Overall, the findings highlight that, while body weight at early ages shows inconsistent relationships with egg weight, the body weight achieved during rearing and later growth stages has a clear positive influence on egg size.",
+      "textSha256": "b199e287f2ade5566479de975f77e9e9314c5bcf185551aa5ea78ab4185b6064",
+      "section": "Genetic correlation between the traits",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:b58d7fa37419db0d07b89b37c9be16a0cfc29bfddd2cf46d5d47f3451a003ef1",
+      "text": " particularly with later egg numbers (EW40–EP52: - 0.84; EW40–EP64: - 0.79; EW40–EP72: - 0.81). Therefore, EW40 could be an important trait to be included in the layer selection index. The traits BW40 and BW52 showed a high negative correlation with EP72 (BW40–EP72: - 0.60; BW52–EP72: - 0.38). This is interesting considering the fact that there was a high positive correlation between BW40–EW40 (0.60) and BW52–EW52 (0.61). The positive relationship between egg size and body weight has been widely reported and has physiological underpinnings (Niknafs et al., 2012; Lin et al., 2016). Thus, egg weight at 40 weeks and body weight at 40 or 52 weeks are some of the important traits to be considered when assigning weightages in the layer selection index. Kour et al. (2025) reported for similar lines that multivariate models comprising EP64, EW40, and BW52 significantly improved the genetic estimates of the traits and the accuracy thereof. Similarly, Kassa et al. (2025) reported that egg numbers can be improved by incorporating egg weight and body weight in native chickens of Ethiopia. Furthermore, multi-trait selection is crucial for balanced improvement of chicken populations even when in",
+      "textSha256": "b58d7fa37419db0d07b89b37c9be16a0cfc29bfddd2cf46d5d47f3451a003ef1",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:b6ffcd2f7aedeb26dfada3aeb099436a17c54ba294d114badab90220a7eb3262",
+      "text": "For egg production traits, genetic parameters were obtained with the average information restricted maximum likelihood (AI-REML) algorithm using AIREMLF90 from the BLUPF90 family of programmes (Misztal et al., 2002). The default convergence criteria of 1×10-12 was used. Generation and hatch were fitted as the fixed effects, and the following animal model was used: 1 Yijkl=µ+Geni+Hatchj+Birdk+eijkl, where Yijkl denotes the observed phenotype for the k th bird from the i th generation and j th hatch, µ denotes the mean, Gen i denotes the fixed effect of the i th generation, Hatch j denotes the fixed effect of the j th hatch, Bird k denotes the random effect of the k th bird, and eijkl denotes the random residual effect",
+      "textSha256": "b6ffcd2f7aedeb26dfada3aeb099436a17c54ba294d114badab90220a7eb3262",
+      "section": "Genetic parameter estimation",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:b8c714acb3b39aa97dfa06bd7a4dfd2a1187ad99ebdfb6eec006ec9981182f28",
+      "text": "th egg weight (0.60 with EW28 and 0.75 with EW40). Egg length (EL) was positively correlated with early egg numbers (0.52 with EP24) but showed a negative relationship at later ages ( - 0.64 with EP72), indicating that longer eggs may be associated with reduced persistency. However, EL showed favourable correlations with egg weight (0.64 with EW28 and 0.53 with EW40), reinforcing its role as an important determinant of egg size. Egg width (EWD) showed very strong positive correlations with egg weight across ages (0.61 with EW28 and 0.86 with EW40), reflecting consistency of this trait throughout the laying cycle. However, it displayed strong negative correlations with egg numbers till 40 weeks of age (EWD–EP28: - 0.86; EWD–EP32: - 0.71; EWD–EP36: - 0.58; EWD–EP40: - 0.79), and, thereafter, positive genetic correlation existed with EP52 (0.19), EP64 (0.06), and EP72 (0.43).",
+      "textSha256": "b8c714acb3b39aa97dfa06bd7a4dfd2a1187ad99ebdfb6eec006ec9981182f28",
+      "section": "Genetic correlation between the traits",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:c78f7f83852fb7e12e6da35c1ca20233d297e747b49c533f91c864443ce59f94",
+      "text": "tegrated pedigree and genomic information is used (Lan et al., 2025). Incorporation of egg weight and body weight traits (after assigning proper weightages) into the index will significantly improve the breeding-value estimates for lowly heritable later egg number traits (i.e EP64 and EP72) (Rajkumar et al., 2023). Additionally, internal egg quality traits like albumin height and Haugh unit were found to have very high positive genetic correlations with EP64 (0.78 and 0.76, respectively) and EP72 (0.70 and 0.69, respectively). Since the estimation of Haugh unit is dependent on albumin height, both the traits are known to be highly correlated (Silversides and Villeneuve, 1994; Sari et al., 2016). Oketch et al. (2026) also reported that Haugh unit and albumin height were strongly positively correlated without being distinctly correlated with other egg quality parameters. There is a decline in the albumen quality at later laying ages due to the reduction in antioxidant capacity, deterioration in magnum health, and downregulation of candidate genes at the molecular level (Chang et al., 2024). Thus, a negative correlation exists between egg production and albumin height at late laying s",
+      "textSha256": "c78f7f83852fb7e12e6da35c1ca20233d297e747b49c533f91c864443ce59f94",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:c7aef6c5c796786d1c5c5e859a2e45b6a2efb6435d599270b7d9b8329536ee1d",
+      "text": "The dataset belonged to four consecutive and discrete generations of IWH (2020–2025) and comprised 1824 female birds sired by 140 males and 419 females. The traits important for layer-breeding programme were recorded over the generations and included (i) age at sexual maturity (ASM); (ii) body weight at 4 (BW4), 16 (BW16), 20 (BW20), 40 (BW40), and 52 (BW52) weeks of age; (iii) egg weight at 28 (EW28), 40 (EW40), and 52 (EW52) weeks of age; and (iv) egg production up to 24 (EP24), 28 (EP28), 32 (EP32), 40(EP40), 52 (EP52), 64 (EP64), and 72 (EP72) weeks of age. The complete data structure of these traits has been presented in Table 1.",
+      "textSha256": "c7aef6c5c796786d1c5c5e859a2e45b6a2efb6435d599270b7d9b8329536ee1d",
+      "section": "Data and traits",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:d0d07542fa2576d65f5af79f33f82548c993dcd5a7606f8fc9e2998e8cfb3600",
+      "text": "Bronchitis and New Castle Disease inactivated) (16th week and 45th week).",
+      "textSha256": "d0d07542fa2576d65f5af79f33f82548c993dcd5a7606f8fc9e2998e8cfb3600",
+      "section": "Rearing and management of birds",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:ddea95802dbdc23ceb9f404b636964fe9403337c4459eb6cf4a9d6ea724e37f7",
+      "text": "A selection index optimally combines the genetic and economic weights of numerous traits to maximize the overall breeding merit (Mrode and Thompson, 2005). It is particularly effective in the situations when fitness (like egg size and egg quality) and productivity traits (like egg numbers) are acting antagonistically (Sánchez-Molano et al., 2016). Therefore, for determining weightages to be assigned to the traits in layers, it is crucial to estimate the genetic variance and covariances between a number of traits (Hazel, 1943). Since selection index approach factors in heritability and genetic correlations between the traits considered, this study reported the same for a number of economic traits in a White Leghorn population.",
+      "textSha256": "ddea95802dbdc23ceb9f404b636964fe9403337c4459eb6cf4a9d6ea724e37f7",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:dfdc5fe50246221b91490742b84bc63bcbcadb57938dc18880994734a9498169",
+      "text": "The genetic ( rG ) and environmental ( rE ) correlations between ASM, egg number, and body weight traits have been depicted in Table 5. A strong negative genetic correlation was observed between ASM and early egg production traits (EP24, EP28, and EP32; rG=-0.56 to - 0.84), implying that earlier sexual maturity is associated with higher egg numbers in early laying periods. Strong positive correlations between BW4 and ASM were seen, suggesting that a higher juvenile body weight is related to early sexual maturity. On the other hand, egg numbers exhibited negative genetic correlations with body weight at later ages, particularly with BW40 and BW52 (e.g. EP72 and BW40, rG=-0.60 ), reflecting the trade-off between body weight and egg number. Collectively, these results highlight the antagonistic relationship between growth and reproduction traits, with early sexual maturity favouring egg production, while a higher body weight at later stages tends to reduce it. The egg number traits across different ages showed high positive genetic correlations ( rG=0.63 to 0.96). However, the correlation was highest between consecutive production periods and decreased as the intervals increased. The ",
+      "textSha256": "dfdc5fe50246221b91490742b84bc63bcbcadb57938dc18880994734a9498169",
+      "section": "Genetic correlation between the traits",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:e642fa0ef984235baf82312b788b1d9131a549fae5b4a74541dba40f0a4a72f9",
+      "text": "Table 7 depicts the genetic and environmental correlation between egg numbers and egg weight traits. The genetic correlation between egg number and egg weight was predominantly negative, with values ranging from low ( - 0.31 between EP28 and EW52) to strong ( - 0.84 between EP52 and EW40; - 0.81 between EP72 and EW40). This inverse relationship highlights a genetic antagonism between production and egg size, implying that an increase in egg number is often accompanied by a reduction in egg weight. The genetic correlations between egg weight (EW) and body weight (BW) at different ages (Table 8) provide valuable information on the physiological relationship between growth and reproductive traits. The relationship between egg weight and body weight varied depending on the age at measurement. EW at 28 weeks was positively associated with BW at later ages (EW28–BW16: 0.45; EW28–BW20: 0.46; and EW28–BW40: 0.64) suggesting that heavier birds tend to lay larger eggs at the onset of lay. However, EW at 40 weeks exhibited a negative correlation with BW at 4 weeks ( - 0.32), implying that early growth does not necessarily translate into heavier eggs later in life. Similarly, EW at 52 weeks sh",
+      "textSha256": "e642fa0ef984235baf82312b788b1d9131a549fae5b4a74541dba40f0a4a72f9",
+      "section": "Genetic correlation between the traits",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:f0feacabf43a0ac8cce9f25a0ce23364d8ac0fb1b31a9b47f768c6fe610b5c83",
+      "text": "tages (Dinesh et al., 2022). However, since we tried to find the genetic correlation between albumin quality at peak production period (i.e. around 40 weeks) and late egg production (EP64 and EP72), positive values indicate that superior albumin height and, consequently, Haugh unit during early to peak phases translate to better production performance at older stages (Ma et al., 2025). This may be due to the fact that better egg quality increases egg hardiness and leads to higher hatching rates, thus increasing the overall egg numbers. Thus, albumin height and/or Haugh unit traits at peak production stage (with medium to high heritability estimates) can serve as reliable predictors for selecting birds with higher productivity at later ages.",
+      "textSha256": "f0feacabf43a0ac8cce9f25a0ce23364d8ac0fb1b31a9b47f768c6fe610b5c83",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:f77d5110a97bada03ca84f63a00ef22030a00539469bdf3a02fd8faf90502c43",
+      "text": "Index-based breeding strategy hinges on determining an optimum combination of traits to maximize genetic gains and selection response (Chomchuen et al., 2022; Miyumo et al., 2024). In this context, genetic parameters like heritability and genetic correlation coefficients for the set of traits being considered can crucially influence the index parameters and the overall genetic merit of an individual (Falconer and Mackay, 1996). Therefore, estimation of the genetic parameters for all of the major economic traits is a pre-requisite before going for index-based selection (https://www.fao.org/4/y5843e/y5843e08.htm, last access: 20 January 2026).",
+      "textSha256": "f77d5110a97bada03ca84f63a00ef22030a00539469bdf3a02fd8faf90502c43",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:f992748d11b5d0bd1b4f6dc7cd785db6d1417559012ea35da1314f81b294b5e8",
+      "text": "The additive genetic heritability estimates were moderate to high for body weight and egg weight traits. ASM reported a moderate heritability (0.18 ± 0.04), suggesting that environmental factors may play a predominant role in determining the onset of lay. At 4 weeks of age, body weight was highly heritable (0.56 ± 0.09), indicating effective scope for selection at early growth stages. Body weights at 16 and 20 weeks had comparatively lower estimates (0.30 ± 0.04 and 0.29 ± 0.04), but heritability increased again at later ages, with 40 weeks (0.51 ± 0.05) and 52 weeks (0.46 ± 0.05) showing moderate to high values. Egg production traits were generally low in heritability. Early laying traits (24–32 weeks) had slightly higher h2 values (0.18–0.21) compared to middle (40–52 weeks; 0.14 ± 0.04 and 0.17 ± 0.06, respectively) and late production periods (64–72 weeks; 0.09 ± 0.05 and 0.06 ± 0.04, respectively). The heritability estimates for the primary selection trait viz. EP64 and EP72 were significantly low owing to selection pressure over several generations (for EP64). Egg weight (EW) showed moderate to high heritability, increasing with age (0.27 ± 0.05 at 28 weeks, 0.32 ± 0.05 at 40",
+      "textSha256": "f992748d11b5d0bd1b4f6dc7cd785db6d1417559012ea35da1314f81b294b5e8",
+      "section": "Heritability estimation",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.5194/aab-69-781-2026:fe567f8b1f7a123f0d1bc989f11c7d96b5d785da57df8df804c9dbcd02abf680",
+      "text": "The present study was carried out in an IWH strain of White Leghorn maintained at the Experimental Research Farm of ICAR-Directorate of Poultry Research (ICAR-DPR), Hyderabad (geographical coordinates 17°23′ N and 78°28′ E). Higher egg production up to 64 weeks of age is the selection criteria for the population over the last 10 generations. Pedigreed mating using full sib design is being implemented by maintaining 50 sires and 250 dams, with a mating ratio of 1:5 for regeneration.",
+      "textSha256": "fe567f8b1f7a123f0d1bc989f11c7d96b5d785da57df8df804c9dbcd02abf680",
+      "section": "Experimental design",
+      "source": {
+        "pmcid": "PMC13851097",
+        "doi": "10.5194/aab-69-781-2026",
+        "url": "https://doi.org/10.5194/aab-69-781-2026",
+        "title": "Genetic parameter estimation for constructing layer selection index in Indian White Leghorns",
+        "authors": [
+          "Shreyasi Singh",
+          "Aneet Kour",
+          "Kondaka Sri Rajaravindra",
+          "Lawrence Leslie Leo Prince",
+          "Ullengala Rajkumar",
+          "Subodh Kumar",
+          "Rudra Nath Chatterjee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "c123f85a2b5a92e7554e451d38288406bf17fcf934f55fb955a9e3817b44f343",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851097&retmode=xml",
+        "retrievalSha256": "bcf2487936f1e274d69d1c3f5378c5c32663e0bb134a5bb1dcae993a0b8afbd1"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

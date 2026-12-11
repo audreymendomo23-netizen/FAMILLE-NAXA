@@ -1,0 +1,1367 @@
+{
+  "source": {
+    "pmcid": "PMC13849314",
+    "doi": "10.1002/pld3.70221",
+    "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+    "authors": [
+      "Mustafa Akcay",
+      "Merve Simsek Geyik",
+      "Ozkan Kaya"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+    "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+    "reportSha256": "e7143cd156502999647433445f7010665bb421680175e95e311417df2748e08a",
+    "run": "48733385404",
+    "sha": "d745ca6426456d4c4f246eab37ed2c5dd379d831",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.1002/pld3.70221:04125901ca5822d184253d81b79694b2d606b969961ddf951ddae17dff267359",
+      "text": "Residual normality was examined with the Shapiro–Wilk test and homogeneity of variances with Bartlett's test (Bartlett 1937; Shapiro and Wilk 1965); Bartlett's test is reported for the traits for which treatment‐specific variances were available, and the Shapiro–Wilk test for those for which replicate‐level residuals were retained (Table S3). Treatment effects were evaluated by one‐way analysis of variance across the six treatment combinations, followed by Tukey's honestly significant difference test at p < 0.05 (Tukey 1949); compact letter displays were constructed from the maximal cliques of the nonsignificance graph (Piepho 2004), and all pairwise comparisons are listed in Table S5. Because the design was factorial, a two‐way analysis of variance additionally partitioned the treatment variation into the Cu (OH)2 main effect, the salicylic acid main effect, and their interaction, with partial eta squared reported as the effect size. For the two traits that departed from variance homogeneity, Welch's analysis of variance with the Games–Howell procedure was applied as a sensitivity check; it did not alter the main conclusions (the lowest seedling length at 40 mg L−1 and by far the ",
+      "textSha256": "04125901ca5822d184253d81b79694b2d606b969961ddf951ddae17dff267359",
+      "section": "Statistical Analysis",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:0d7be3682a1094ddfc0088bc1cc439ebc4a70885bf968ee73f1178658807a222",
+      "text": "l electrophoresis. First‐strand cDNA was synthesized from 1 μg of total RNA with the RevertAid First Strand cDNA Synthesis Kit (Thermo Scientific, Cat. 01275918) at 65°C for 5 min, 45°C for 60 min, and 70°C for 5 min. Mature miR393 and miR398 were reverse‐transcribed using miRNA‐specific stem‐loop primers designed according to Chen et al. (2005); the reference small nuclear RNA U6 was reverse‐transcribed with its gene‐specific reverse primer (Table 1). All primer sequences are listed in Table 1 and were verified for specificity with NCBI Primer‐BLAST. Quantitative PCR was performed on an Applied Biosystems StepOnePlus platform (Cat. 720012158) using HOT FIREPol EvaGreen qPCR Mix (Solis BioDyne) in a final volume of 20 μL, with an initial activation step of 15 min at 95°C followed by 40 cycles of 95°C for 15 s, 58°C for 20 s, and 72°C for 20 s. The pooled sample of each treatment was run in three technical replicates, and no‐template and no‐reverse‐transcriptase controls were included on every plate. Reaction specificity was confirmed by melt‐curve dissociation analysis, and amplification efficiencies determined from 5‐point tenfold dilution series were between 95% and 105% for all ",
+      "textSha256": "0d7be3682a1094ddfc0088bc1cc439ebc4a70885bf968ee73f1178658807a222",
+      "section": "RNA Extraction, cDNA Synthesis, and RT‐qPCR",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:0fe79ce40f1792f6ada6b4f167f7af7bc5ab1cfc8f364b1dd508aab444e6161d",
+      "text": "Catalase (CAT, EC 1.11.1.6) activity was determined from the rate of H2O2 decomposition following Nakano and Asada (1981) and Gong et al. (2001). Fresh leaf tissue (0.5 g) was homogenized in 5 mL of ice‐cold extraction buffer containing 0.1‐M potassium phosphate (KH2PO4, pH 7.0), 1‐mM ethylenediaminetetraacetic acid, and 1% (w/v) polyvinylpyrrolidone. The homogenates were centrifuged at 15,000×g for 15 min at 4°C and the supernatants used as the crude enzyme extract. The reaction mixture consisted of 25 μL of enzyme extract, 1.75 mL of 103‐mM potassium phosphate buffer and 1.5 mL of 40 mM H2O2. The decrease in absorbance at 240 nm was monitored for 3 min at 30 s intervals against a blank containing buffer instead of enzyme extract, and activity was calculated using an extinction coefficient of 39.4 M−1 cm−1. One unit of CAT activity was defined as the amount of enzyme decomposing 1 μmol of H2O2 per minute. Soluble protein concentration in the same extracts was determined by the method of Bradford (1976) using bovine serum albumin as the standard, and CAT activity is expressed as U mg−1 protein.",
+      "textSha256": "0fe79ce40f1792f6ada6b4f167f7af7bc5ab1cfc8f364b1dd508aab444e6161d",
+      "section": "Catalase Activity and Soluble Protein Content",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:12b6b872f547d911a01f814dc1f365ad00bfd581741084adfec736ab89ada42c",
+      "text": " under conditions different from those used here, so these data do not substitute for characterization of the present suspensions; this limitation is considered in Sections 3.1.1 and 3.6. Salicylic acid (≥ 99%, pharma grade) was dissolved directly in distilled water to give a 1‐mM solution; the pH of all working solutions was 6.0. The experiment was arranged as a 3 × 2 factorial in a completely randomized design, combining three Cu (OH)2 concentrations (0, 5, and 40 mg L−1) with two salicylic acid levels (0 and 1 mM). This produced the six treatment combinations T1–T6 illustrated in Figure 1B and listed in Table S1. Control plants (T1) received an equal volume of distilled water without any chemical additive. Treatments began on Day 29, immediately after the 28‐day vegetative period, and were applied seven times at 2‐day intervals over 13 days (Figure 1A). On Days 1, 5, 9, and 13, each solution was applied simultaneously as a soil drench and as a foliar spray; on Days 3, 7, and 11, it was delivered as a soil drench only, targeted at the root zone. The two concentrations were chosen to bracket a stimulatory and a phytotoxic exposure on the basis of published dose–response data for C",
+      "textSha256": "12b6b872f547d911a01f814dc1f365ad00bfd581741084adfec736ab89ada42c",
+      "section": "Nanopesticide Formulation and Salicylic Acid Treatments",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:1b71c87aa3b5583a51b8c6deae6774e98720328c689b3f36c839a4ab83b6ac07",
+      "text": "u (OH)2 nanopesticide, in which lower exposures elicited adaptive or stimulatory responses whereas exposures an order of magnitude higher reduced chlorophyll and growth (Zhao, Hu, et al. 2017). Both are far below the spray‐tank concentrations used in agricultural practice, where Kocide 3000 is applied to beans as a foliar protectant at 0.5–1.25 lb. of product per acre (approximately 0.56–1.40 kg ha−1; Kocide 3000 product label, EPA Reg. No. 91411‐2‐70051), that is, in the g L−1 range at usual carrier volumes. They were intended to approximate residue‐level exposure of seedlings and the root zone (through drift, wash‐off, and repeated applications) rather than to reproduce the spray itself, and the combined soil‐drench and foliar regime was adopted to reproduce this dual root and shoot exposure. Because repeated soil drenching differs from the purely foliar use of Kocide 3000 in the field, the agricultural relevance of the results is discussed with this difference in mind (Section 3.4). Each plant received 30 mL of solution per drench, and foliar applications were delivered with a hand sprayer until run‐off (approximately 10 mL per plant). Over the seven applications, each plant thu",
+      "textSha256": "1b71c87aa3b5583a51b8c6deae6774e98720328c689b3f36c839a4ab83b6ac07",
+      "section": "Nanopesticide Formulation and Salicylic Acid Treatments",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:217b0c5bd1733f225b3fab4f543041ad23a1d4809c5fee3879c9912a10b71ba6",
+      "text": "ylic acid‐dependent defense are expected to be most pronounced (Heil et al. 2000). Whether the growth reduction under low‐dose Cu (OH)2 plus salicylic acid was accompanied by activation of defense‐related genes was not determined here. Quantifying salicylic acid‐responsive markers such as PR1 and PR2, together with the auxin‐responsive targets of miR393, in this treatment would test the hypothesis directly and is a priority for follow‐up work.",
+      "textSha256": "217b0c5bd1733f225b3fab4f543041ad23a1d4809c5fee3879c9912a10b71ba6",
+      "section": "A Growth–Defense Trade‐Off Under Mild Exposure",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:238a458815421348dd0254f46c498163b2209213e279b2f871f65614c0d4a6f1",
+      "text": "af dry weight (by 47.11%) relative to the control (Table S6); the dry‐matter reduction is specific to the combination with low‐dose Cu (OH)2 and is therefore an interaction effect. We propose that, when superimposed on a mild copper stimulus, salicylic acid shifts the plants toward a putative defense‐oriented state in which assimilate is reallocated away from structural growth without the protective return that this state would provide under stress; an alternative, not mutually exclusive explanation is that salicylic acid modifies Cu uptake or partitioning, or auxin‐dependent growth, specifically in the presence of copper. Two further observations are compatible with this reading. First, catalase activity in this treatment was the lowest recorded, indicating that the reduction in biomass was not accompanied by, and therefore cannot be attributed to, an enzymatic scavenging burden. Second, this treatment showed the highest abundance of miR393 and a high abundance of miR398 under both normalization approaches, consistent with regulatory activation whereas growth was restrained, although these data come from one pooled sample per treatment and miR398 was similarly elevated under salic",
+      "textSha256": "238a458815421348dd0254f46c498163b2209213e279b2f871f65614c0d4a6f1",
+      "section": "A Growth–Defense Trade‐Off Under Mild Exposure",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:24a18a025b12650c86bd19e6a6d06b9e59fd154f31b8c5480f80481ecdcb41ec",
+      "text": "aluated with geNorm; Vandesompele et al. 2002), independent biological replication, and quantification of the TIR1/AFB and CSD transcripts themselves are required before causal roles can be assigned to either microRNA in this system.",
+      "textSha256": "24a18a025b12650c86bd19e6a6d06b9e59fd154f31b8c5480f80481ecdcb41ec",
+      "section": "Expression of miR393 and miR398",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:292fd6051feac93efaffeb4c95885dac29f61754287d61d76e0c3193bf86f005",
+      "text": "Seedling length was measured from the substrate surface to the apical tip of the shoot and root length from the root collar to the tip of the primary root, both recorded in centimeters. The numbers of leaves and lateral branches per plant were determined by manual counting. Plants were then separated into roots, stems, and leaves; roots were rinsed with distilled water to remove adhering substrate; and all organs were blotted dry and weighed on an analytical balance (± 0.0001 g) to obtain fresh weights. Root and leaf samples were subsequently oven‐dried at 65°C to constant weight and reweighed to obtain dry weights.",
+      "textSha256": "292fd6051feac93efaffeb4c95885dac29f61754287d61d76e0c3193bf86f005",
+      "section": "Morphological Traits and Biomass Accumulation",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:298efc89cc36ac15f167a2b4f4e56dab8c9ed4ec81df8ecff2b39d14d08c2742",
+      "text": "ic acid restrained dry matter accumulation under mild exposure while restoring root fresh weight and pigment contents under severe exposure could provide a means to understand growth–defense balance in other crops.",
+      "textSha256": "298efc89cc36ac15f167a2b4f4e56dab8c9ed4ec81df8ecff2b39d14d08c2742",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:2bf576719085cf5d3b58f064d4ad51390f4ae0f9bbe82dbd0bd3b17590b19443",
+      "text": "ple, from which RNA was extracted; one pooled biological sample per treatment was therefore analyzed, in three technical PCR replicates (Section 2.8). Leaf samples were snap‐frozen in liquid nitrogen immediately after harvest and stored at −80°C until analysis. The complete analytical workflow is summarized in Figure 1C.",
+      "textSha256": "2bf576719085cf5d3b58f064d4ad51390f4ae0f9bbe82dbd0bd3b17590b19443",
+      "section": "Nanopesticide Formulation and Salicylic Acid Treatments",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:2cd5e29d92d398ca7ac09d7df6585609715b1d7b049a095ab6bf8e01f5d80a86",
+      "text": "erminant of whether a nanopesticide formulation behaves as an agronomic input or as a contaminant. The mitigation achieved with salicylic acid, though considerable, was partial, and the trade‐off observed under mild exposure indicates that its routine coapplication would not be uniformly advantageous. The limitations noted throughout, namely, the absence of tissue copper quantification and of physicochemical characterization of the working suspensions, the lack of ionic Cu and bulk Cu (OH)2 controls, a single antioxidant enzyme, one end‐point sampling, a seedling‐stage growth‐chamber experiment without pathogen challenge, and RT‐qPCR data obtained from one pooled sample per treatment and normalized to a single unvalidated reference, define the boundaries within which these conclusions hold and the experiments that would be needed to extend them.",
+      "textSha256": "2cd5e29d92d398ca7ac09d7df6585609715b1d7b049a095ab6bf8e01f5d80a86",
+      "section": "Integrative Assessment of Treatment Performance",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:346bb18e9b1c0918fd97afa8b4878100d90441b9c753d08abe6ae534299974f8",
+      "text": "A commercial Cu (OH)2 nanopesticide formulation (Kocide 3000, DuPont, Wilmington, DE, United States; 46.1% copper hydroxide, equivalent to 30% metallic Cu, according to the product label) was used as the copper source. Kocide 3000 consists of Cu (OH)2 nanosheets held in an organic binder matrix (Zhao, Huang, et al. 2017); because dissolved and particulate Cu were not separated in this study, it is referred to throughout as the Cu (OH)2 nanopesticide formulation, and the responses are attributed to the formulation as applied. Working suspensions containing 5 and 40 mg L−1 Cu (OH)2 (10.8 and 86.8 mg L−1 of the formulated product, corresponding to 3.3 and 26.1 mg L−1 elemental Cu) were prepared in distilled water immediately before each application and dispersed by ultrasonication for 30 min to limit aggregation. All concentrations in this paper are expressed as Cu (OH)2. The hydrodynamic diameter, zeta potential, and dissolved Cu fraction of the working suspensions were not determined; the aqueous behavior of Kocide 3000, including aggregation and rapid release of dissolved Cu, has been characterized previously (Adeleye et al. 2014; Vencalek et al. 2016; Keller et al. 2017), although",
+      "textSha256": "346bb18e9b1c0918fd97afa8b4878100d90441b9c753d08abe6ae534299974f8",
+      "section": "Nanopesticide Formulation and Salicylic Acid Treatments",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:35e2fd2e655d9312bf783420a872c72231f86fd020f3722fa1e52af3f20081f8",
+      "text": ", however, the response of a grain legume to a Cu (OH)2 nanopesticide formulation applied across a dose range spanning both stimulatory and phytotoxic concentrations has not been reported. Copper is an essential micronutrient of photosynthetic electron transport and of several metalloenzymes, so that both deficiency and excess are deleterious. This represents a narrow window of sufficiency within which copper‐based formulations must operate if they are to act as agronomic inputs rather than as contaminants (Kah et al. 2018; Wu et al. 2025). Above that window, copper‐based nanomaterials impair root development, degrade photosynthetic pigments, and provoke membrane lipid peroxidation across diverse species (Gopalakrishnan Nair et al. 2014; Peng et al. 2017; Mosa et al. 2018; Azhar et al. 2020; Shah et al. 2023), which plants counter through antioxidant systems in which catalase serves as a principal sink for hydrogen peroxide (Willekens et al. 1997; Bidi et al. 2021).",
+      "textSha256": "35e2fd2e655d9312bf783420a872c72231f86fd020f3722fa1e52af3f20081f8",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:38ba006b4f505c4c20c4cabe075295e954cfec3fa86d37d1e9d590aabddb2802",
+      "text": "ndance. They disagreed elsewhere: The marked suppression of both microRNAs by low‐dose Cu (OH)2 alone (to 0.10‐ and 0.21‐fold, compared with 0.80‐ and 1.66‐fold without normalization), the decrease in miR393 under salicylic acid alone, the near‐control values under 40 mg L−1 Cu (OH)2 alone (3.48‐ and 3.34‐fold without normalization), and the values below the control in the high‐dose combination appeared only after U6 normalization. Only the elevated abundance of both microRNAs in the low‐dose combination, and of miR398 under salicylic acid alone, was observed under both calculations, and even these results are not validated: With identical RNA input, a five‐cycle range in U6 implies that either U6 abundance or the efficiency of small‐RNA recovery and reverse transcription varied among samples, and the very large nonnormalized fold changes in Treatments 4 and 5 (Table S12) suggest that technical variation contributed. The miRNA data should therefore be regarded as preliminary, and the interpretations offered above as provisional. Validation of reference genes under the present conditions (e.g., stable miRNA references identified in legumes; Kulcheski et al. 2010; Liu et al. 2016; ev",
+      "textSha256": "38ba006b4f505c4c20c4cabe075295e954cfec3fa86d37d1e9d590aabddb2802",
+      "section": "Expression of miR393 and miR398",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:3aa03ddb0170ad32b7da3dd2a19843f433c15bfd08ac5cdf385e4dd3e369cbea",
+      "text": "Total RNA, including the small RNA fraction, was extracted from frozen leaf tissue by a reagent‐based procedure without spin columns (Ma et al. 2015). Leaf tissue (0.2 g) was homogenized in 1 mL of TRI Reagent (Zymo Research, Cat. R2050‐1‐200) and incubated for 5 min at 25°C. Phase separation was induced by adding 200 μL of chloroform (Merck, Cat. 102445.2500), mixing vigorously and standing for 5 min at 25°C, followed by centrifugation at 15,000×g for 15 min at 4°C. The upper aqueous phase was transferred to a fresh tube, and nucleic acids were precipitated with 250 μL of isopropanol (Tekkim, Cat. TK.090250.05001) for 10 min at 25°C. After centrifugation at 15,000×g for 10 min at 4°C, the pellet was washed with 1 mL of prechilled 70% ethanol (Merck, Cat. 100983.2511), recovered at 7500×g for 5 min at 4°C, air‐dried, and dissolved in 40 μL of nuclease‐free water. RNA concentration and purity were assessed spectrophotometrically (Thermo Scientific Multiskan SkyHigh, Cat. A51119700); only samples with A260/A280 ratios between 1.8 and 2.1 were used. Residual genomic DNA was removed by DNase I treatment as specified by the manufacturer, and RNA integrity was verified by 1.2% agarose ge",
+      "textSha256": "3aa03ddb0170ad32b7da3dd2a19843f433c15bfd08ac5cdf385e4dd3e369cbea",
+      "section": "RNA Extraction, cDNA Synthesis, and RT‐qPCR",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:4f519f1c4f1456ae6b40a4c50e92c29e191cdc76e9a0e377d8e8fa5035fac6fa",
+      "text": "assays. Relative expression was calculated by the 2−ΔΔCt method with U6 as the reference (Livak and Schmittgen 2001) and normalized to the control treatment. U6 small nuclear RNA was chosen because it is an abundant small noncoding RNA that is coextracted and reverse‐transcribed together with mature miRNAs and is widely used as a normalizer in plant stem‐loop RT‐qPCR; however, its stability under the present Cu and salicylic acid treatments was not validated against alternative references, as recommended by Livak and Schmittgen (2001) and the MIQE guidelines (Bustin et al. 2009). To evaluate the influence of normalization, relative abundance was therefore also calculated without reference normalization from the target Ct values as 2(Ct, control − Ct, treatment), which is meaningful here because an identical amount of RNA (1 μg) entered every reverse‐transcription reaction (Figure 2C and Table S12).",
+      "textSha256": "4f519f1c4f1456ae6b40a4c50e92c29e191cdc76e9a0e377d8e8fa5035fac6fa",
+      "section": "RNA Extraction, cDNA Synthesis, and RT‐qPCR",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:4fe731c636d6e34b4625fa997827dc99ad91c34bdd1e886d48b534d2a7c5c4f8",
+      "text": "sed proportionally more than the chlorophylls (27.63% vs. 13.19%), which shifted the carotenoid‐to‐total‐chlorophyll ratio from 0.149 in the control to 0.168. Because carotenoids act both as accessory pigments and as nonenzymatic quenchers of singlet oxygen, we interpret this modest but consistent shift as an early photoprotective adjustment accompanying mild copper exposure rather than as a simple consequence of enhanced pigment biosynthesis. We note that this inference is based on pigment stoichiometry alone; chlorophyll fluorescence parameters, which would test it directly, were not measured here.",
+      "textSha256": "4fe731c636d6e34b4625fa997827dc99ad91c34bdd1e886d48b534d2a7c5c4f8",
+      "section": "Photosynthetic Pigments",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:572dd6a7d3f5e82a50f666bfaf86a97f9544b35cfa3a3c243a2cfbd48e3fa096",
+      "text": "ylic acid alone was therefore not maintained under high‐dose Cu, and the mitigation observed at that dose cannot be attributed to sustained CAT induction; other antioxidant components, reduced Cu uptake or increased Cu sequestration, may be involved but were not measured (Figure 6).",
+      "textSha256": "572dd6a7d3f5e82a50f666bfaf86a97f9544b35cfa3a3c243a2cfbd48e3fa096",
+      "section": "Catalase Activity",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:64718472ac55fba73dd25970037d42c9fdd2430a9f58e52ab2677d04e4ad4147",
+      "text": "Malondialdehyde and hydrogen peroxide contents tracked the growth data closely. The high dose raised H2O2 by 58.49% and MDA by 29.75% above the control, whereas the low dose lowered them by 13.84% and 33.88%, respectively (Figure 4E,F and Tables 2 and S6); of the two low‐dose decreases, only that in MDA was significant in the pairwise comparison with the control (p = 0.002 vs. p = 0.187 for H2O2; Table S5). Across the six treatment means, MDA was strongly and negatively correlated with every growth, biomass, and pigment trait examined (r = −0.78 to −0.97, significant for 11 of these 13 traits), and H2O2 was most tightly associated with chlorophyll a (r = −0.947, p = 0.004) (Figure 5C and Tables S10 and S11). Similar increases in reactive oxygen species and membrane damage under excess copper have been reported in Brassica napus (Nair and Chung 2017), Brassica juncea (Rao and Shekhawat 2016), Cucumis sativus (Mosa et al. 2018), Oryza sativa (Shaw and Hossain 2013; Yang et al. 2020), and Arabidopsis thaliana (Nair and Chung 2014; Azhar et al. 2020). The reduction of MDA below the control value at 5 mg L−1, accompanied by a nonsignificant decrease in H2O2, is the more interesting obse",
+      "textSha256": "64718472ac55fba73dd25970037d42c9fdd2430a9f58e52ab2677d04e4ad4147",
+      "section": "Lipid Peroxidation and Hydrogen Peroxide Accumulation",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:678085566865400b67aa71efce53474a92f378ff877289837dfbc97a6c73fa4e",
+      "text": "rvation, because it cannot be explained by a simple dose–damage relationship. Mild copper exposure evidently did not merely fail to injure the seedlings; it left them with measurably less lipid peroxidation than untreated plants. Two explanations are compatible with our data. Controlled, low‐amplitude ROS signaling may have preactivated scavenging capacity before any damage accrued (Mittler 2002, 2006), or improved copper nutrition may have enhanced the function of copper‐dependent components of the antioxidant system. These possibilities are not mutually exclusive, and the present dataset does not discriminate between them; resolving this would require a time‐course of ROS accumulation during the treatment period rather than the single end‐point measurement made here.",
+      "textSha256": "678085566865400b67aa71efce53474a92f378ff877289837dfbc97a6c73fa4e",
+      "section": "Lipid Peroxidation and Hydrogen Peroxide Accumulation",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:709227771b1977d2ca64983cc8b156a0861c540c3300c405ab5ebc392ef8864a",
+      "text": "ng from mitigation at the phytotoxic dose to growth restraint at the stimulatory dose, and it identifies the traits, root fresh weight, and photosynthetic pigments, through which the effect is principally expressed. We would suggest that this dose‐conditional behavior is a general feature of biostimulant action that is routinely obscured when treatments are compared only against an untreated control.",
+      "textSha256": "709227771b1977d2ca64983cc8b156a0861c540c3300c405ab5ebc392ef8864a",
+      "section": "Salicylic Acid Acts as a Dose‐Conditional Modifier Rather Than an Additive Amendment",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:70eae28717b0d364bc09bae5fd8d14085471216f9cdae43972d08e09f21b4b3e",
+      "text": "Catalase responded in a manner that was, at first inspection, difficult to reconcile with the oxidative markers. High‐dose Cu (OH)2 increased mean CAT activity by 45.24%, a direction consistent with an induced scavenging response (Karimi et al. 2012; Azooz et al. 2012; Lala 2020), although this increase was not significant (p = 0.858; Table S5). Salicylic acid applied alone, however, raised CAT activity by 661.90%, by far the largest single effect recorded in this study (Figure 4G and Table 2), even though plants in this treatment were under no imposed stress and showed H2O2 levels statistically indistinguishable from the control (0.0553 vs. 0.0530 μmol g−1 FW). Catalase activity was, accordingly, poorly correlated with the remaining traits across treatments (r = −0.18 to 0.71 with the other 15 traits, not significant in any case, smallest p = 0.114; Tables S10 and S11). We interpret this dissociation as evidence that the CAT response reports antioxidant preparedness rather than realized oxidative load. A large induction in the absence of oxidative injury is most economically explained as priming, and the alternative reading, that is, elevated CAT reflects greater damage, is contra",
+      "textSha256": "70eae28717b0d364bc09bae5fd8d14085471216f9cdae43972d08e09f21b4b3e",
+      "section": "Catalase Activity",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:7166ab7e60c394a9a69e7b41675ba7b0f67a1bab2d630b2b935e25c7bf4d31aa",
+      "text": "ard the microRNA and biomass results in this treatment as compatible with, though not evidence for, a shift from a growth‐oriented to a defense‐oriented regulatory state when salicylic acid is superimposed on a mild copper stimulus, in keeping with reported crosstalk between salicylic acid signaling and auxin‐related pathways (Wang et al. 2007; Jiang et al. 2022). This association is not, however, specific to the low‐dose combination: without normalization, both microRNAs were also strongly elevated under salicylic acid alone, where growth was enhanced (Table S12). Under the high dose, by contrast, both microRNAs remained at or below the control level irrespective of salicylic acid after U6 normalization, which, if confirmed, may indicate that severe oxidative conditions interfere with microRNA biogenesis, processing or stability (Gielen et al. 2012; Jatan and Lata 2019), although we have no direct evidence for this. These molecular data carry important qualifications. First, RNA was extracted from one pooled sample per treatment, prepared from equal amounts of leaf tissue of the three biological replicates, and the three PCR replicates of this sample are technical rather than biol",
+      "textSha256": "7166ab7e60c394a9a69e7b41675ba7b0f67a1bab2d630b2b935e25c7bf4d31aa",
+      "section": "Expression of miR393 and miR398",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:739674506f5450d7b3a24d45730e766a9c800752d5afd282d85caee92ac000d9",
+      "text": "Lipid peroxidation was estimated from the malondialdehyde (MDA) content according to Ananieva et al. (2004). Fresh leaf tissue (0.2 g, W) was ground in liquid nitrogen and extracted with 2 mL (V) of 5% (w/v) trichloroacetic acid. The homogenates were centrifuged at 10,000×g for 15 min at 4°C. An aliquot of 500 μL of the supernatant was mixed with 500 μL of 1% (w/v) thiobarbituric acid, incubated at 95°C for 30 min, and cooled immediately on ice. After equilibration to room temperature, absorbance was recorded at 440, 532, and 600 nm. MDA content was calculated as follows: MDAμmolg−1FW=A532−A600−A440−A600×0.0571/157000×106×V/1000/W where 157,000 M−1 cm−1 is the molar extinction coefficient of the MDA–thiobarbituric acid complex and the factor 0.0571 corrects for interference by soluble sugars. Results are expressed as μmol g−1 FW.",
+      "textSha256": "739674506f5450d7b3a24d45730e766a9c800752d5afd282d85caee92ac000d9",
+      "section": "Lipid Peroxidation (Malondialdehyde Content)",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:740288a57c5d6e3140cb1064bd12c2c7ac625f207a5fa0b43d03cc0a6cb2948f",
+      "text": "the Cu (OH)2 main effect was significant for every one of them (Tables 2 and S2). A biphasic response detected in a single trait can plausibly be dismissed as sampling variation; a biphasic response reproduced across nine structurally and functionally distinct traits is considerably harder to attribute to chance. On this basis, we regard the low‐dose stimulation reported here as a hormetic response rather than an artifact of trait selection. Growth promotion by copper‐based nanomaterials at low concentrations has been reported previously in wheat (Jin et al. 2011), rice (Lu et al. 2026), and tomato (Wu et al. 2025), and phytotoxicity at higher concentrations has been documented in lettuce (Trujillo‐Reyes et al. 2014), melon (Shah et al. 2023), and rice (Peng et al. 2017). Our data extend these observations to common bean and, more usefully, place both arms of the response within a single experiment on the same genotype under identical conditions, which removes the between‐study variation that ordinarily confounds such comparisons. The beneficial arm is readily reconciled with the essential role of copper in plastocyanin‐mediated photosynthetic electron transport and in several meta",
+      "textSha256": "740288a57c5d6e3140cb1064bd12c2c7ac625f207a5fa0b43d03cc0a6cb2948f",
+      "section": "Growth and Biomass Accumulation",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:76adb4d8395913532452e9e6f534ace41ceb430500b7f23dd3b260e2d3782995",
+      "text": "Because most of the 16 traits (all except CAT activity) were strongly intercorrelated (Figure 5C), we examined whether they organized the treatments in a consistent way. Principal component analysis of the standardized treatment means placed 77.2% of the total variance on the first component and 90.4% on the first two (Figure 5B). The first component separated the treatments almost exactly along the axis of physiological performance, with 40 mg L−1 Cu (OH)2 at one extreme and the low‐dose and salicylic acid treatments at the other, and the loadings of MDA and H2O2 opposed those of every growth and pigment trait. Hierarchical clustering of the trait profiles recovered the same structure independently, grouping the oxidative markers apart from the growth, biomass, and pigment traits (Figure 5A). That two unsupervised methods converge on the same interpretation as the univariate analysis lends the overall picture a degree of robustness that no single trait could provide. Ranking the treatments by a composite tolerance score computed across all 16 traits (Chen et al. 2012) gave 5 mg L−1 Cu (OH)2 (0.881) and salicylic acid alone (0.872) as the best performing treatments, followed by the",
+      "textSha256": "76adb4d8395913532452e9e6f534ace41ceb430500b7f23dd3b260e2d3782995",
+      "section": "Integrative Assessment of Treatment Performance",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:83316b8e3b5cf106ef93e89fb3eb6923190b98a4c9e70dd56a7866fe4e850c9f",
+      "text": "The two Cu (OH)2 concentrations did not simply differ in the magnitude of their effect; they acted in opposite directions. Relative to the control, 5 mg L−1 Cu (OH)2 increased seedling length by 18.65% and root length by 26.23%, whereas 40 mg L−1 reduced the same traits by 15.54% and 21.31%, respectively (Figure 3A,B and Tables 2 and S6). Neither low‐dose increase was significant on its own in the pairwise comparison with the control (Tukey's test, p = 0.127 and 0.058; Table S5), so the stimulation is inferred from the consistency of the pattern across traits rather than from these two traits alone. The divergence was even more pronounced for biomass: Root fresh weight rose by 33.97% under the low dose but fell by 44.05% under the high dose, and root dry weight followed the same pattern with a 54.61% loss at 40 mg L−1 (Figure 3E,H and Table S6). Leaf number, the most severely affected morphological trait, was almost halved by the high dose (5.00 vs. 9.00 leaves per plant; Figure 3D). What we consider more informative than any individual value is the consistency of the pattern. All nine growth and biomass traits examined shifted in the same direction at each dose (Figure 3A–I), and ",
+      "textSha256": "83316b8e3b5cf106ef93e89fb3eb6923190b98a4c9e70dd56a7866fe4e850c9f",
+      "section": "Growth and Biomass Accumulation",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:83345adc347389386997fa132b534382e6a9bcd6ca74eb29726ddc7cc88b499d",
+      "text": " with the role attributed to the miR393–auxin module in root plasticity under mild stress (Ding et al. 2013; Jiang et al. 2022). miR398 negatively regulates the Cu/Zn superoxide dismutases CSD1 and CSD2 as well as plastocyanin and COX5b (Jones‐Rhoades and Bartel 2004; Sunkar et al. 2006; Trindade et al. 2010; Zhu et al. 2011), and its suppression under the same treatment would be consistent with the reduced MDA content recorded there. miR398 is, moreover, a copper‐responsive microRNA whose transcription is activated by SPL7 under copper limitation and repressed when copper is sufficient (Yamasaki et al. 2007, 2009; Abdel‐Ghany and Pilon 2008), so a decrease under additional copper supply would also be expected on nutritional grounds alone. Taken together, the U6‐normalized low‐dose profile would be internally coherent (both microRNAs down, growth up, and lipid peroxidation down), but, as shown below, it is not robust to the normalization strategy. The combined low‐dose treatment is harder to accommodate. A 7.06‐fold induction of miR393 should, on the reasoning above, restrict auxin signaling and hence growth, and this is what the dry weight data show (Section 3.4). We therefore reg",
+      "textSha256": "83345adc347389386997fa132b534382e6a9bcd6ca74eb29726ddc7cc88b499d",
+      "section": "Expression of miR393 and miR398",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:846bc43bfa9c63b50039b652944e31eeeb18beba5b0c812b0b7107676a46b291",
+      "text": "Common bean ( Phaseolus vulgaris L.) is a widely cultivated annual legume of Fabaceae grown across tropical, subtropical, and temperate regions, where it supplies protein, dietary fiber, and minerals to much of the world population (Didinger and Thompson 2021; Escobedo et al. 2023). It is produced largely on soils that receive repeated agrochemical inputs and are progressively enriched in trace metals (Emamverdian et al. 2015; Rashid et al. 2023). A major component of crop performance under such conditions is the capacity to restrict the accumulation of reactive oxygen species once metal loading exceeds cellular demand (Anjum et al. 2015), which occurs as a consequence of disturbed redox homeostasis (Mittler 2002, 2006). Therefore, determining the concentration at which a metal‐based input becomes injurious and the means by which its effects may be counteracted is crucial for understanding the tolerance of a crop to copper‐based formulations.",
+      "textSha256": "846bc43bfa9c63b50039b652944e31eeeb18beba5b0c812b0b7107676a46b291",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {
+        "tropical": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:8ca6eb0dbbbcbff935ff7cff385cee3cd440607e8cf79c279b91f6e5661395a7",
+      "text": "The proposed trade‐off is consistent with a substantial literature on the growth costs of salicylic acid‐dependent defense. Activation of the salicylic acid pathway diverts resources and signaling capacity from growth (Huot et al. 2014; Karasov et al. 2017): Induction of salicylic acid‐dependent resistance with the functional analog benzothiadiazole reduced growth and seed set in wheat, most strongly under nitrogen limitation (Heil et al. 2000), and in Arabidopsis directly induced defense carried clear fitness costs, whereas priming of the same defenses was much less costly (van Hulten et al. 2006). Salicylic acid also represses auxin signaling, including expression of the auxin receptor gene TIR1 (Wang et al. 2007), and influences root meristem patterning through auxin distribution in a concentration‐dependent manner (Pasternak et al. 2019), so that the same exogenous concentration can promote or restrain growth depending on the physiological context (Rivas‐San Vicente and Plasencia 2011). Because the plants received no fertilizer, part of the low‐dose stimulation may also reflect correction of a marginal Cu or nutrient limitation, a condition under which the growth costs of salic",
+      "textSha256": "8ca6eb0dbbbcbff935ff7cff385cee3cd440607e8cf79c279b91f6e5661395a7",
+      "section": "A Growth–Defense Trade‐Off Under Mild Exposure",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:8f77c6621b0ddfb5291e3f820edb51e54ec31c670176ff2179452870d40bc128",
+      "text": "Chlorophyll a (Chl a), chlorophyll b (Chl b), total chlorophyll (Chl a + b), and total carotenoids (Car) were determined spectrophotometrically following Lichtenthaler and Wellburn (1983). Fresh leaf tissue (0.2 g, W) was homogenized in 15 mL (V) of 100% acetone under cold, dim conditions. The homogenates were centrifuged at 5000×g for 10 min at 4°C and the supernatants used directly for pigment determination. Absorbance was read at 662, 645, and 470 nm against a 100% acetone blank using a UV–Vis spectrophotometer. Pigment contents were calculated with the coefficients given by Lichtenthaler and Wellburn (1983) for 100% acetone: Chla=11.75×A662−2.35×A645×V/1000×W Chlb=18.61×A645−3.96×A662×V/1000×W Chla+b=Chla+Chlb Car=1000×A470−2.27×11.75×A662−2.35×A645−81.4×18.61×A645−3.96×A662×V/1000×W×227 where A662, A645, and A470 are the absorbance values at the respective wavelengths, V is the final volume of the acetone extract (mL), and W is the fresh weight of the leaf sample (g). All pigment contents are expressed as mg g−1 fresh weight (FW).",
+      "textSha256": "8f77c6621b0ddfb5291e3f820edb51e54ec31c670176ff2179452870d40bc128",
+      "section": "Photosynthetic Pigment Contents",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:91c3c2b750576321539f0656b4fac4b2d98605084e2e60980d4a1a21b3683d2d",
+      "text": "ogical replicates; no inferential test could therefore legitimately be applied, and the fold changes in Figure 2A are reported descriptively (Table S7). Second, U6 was chosen as the reference because it is an abundant small noncoding RNA that is coextracted and reverse‐transcribed with mature miRNAs and is widely used for this purpose in plants, but its stability was not validated under the present treatments, as recommended by Livak and Schmittgen (2001) and the MIQE guidelines (Bustin et al. 2009). Its quantification cycle varied by approximately five cycles (15.45–20.44) across treatments (Figure 2B), and reference‐gene evaluations in other species have shown that U6 stability depends on the tissue and on the stress applied (Kou et al. 2012; Luo et al. 2018). We therefore compared the U6‐normalized values with values calculated from the target Ct alone, a comparison that is justified only because identical amounts of RNA entered every reverse‐transcription reaction (Figure 2C and Table S12). The two approaches agreed in identifying the low‐dose combination (Treatment 5) as the treatment with the highest miR393 abundance and Treatments 4 and 5 as those with the highest miR398 abu",
+      "textSha256": "91c3c2b750576321539f0656b4fac4b2d98605084e2e60980d4a1a21b3683d2d",
+      "section": "Expression of miR393 and miR398",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:925305000424b1ba3289c45b6dfc77aaab612fae091b29a6a0b5e3362b7eea96",
+      "text": " low‐dose combination (0.639), the untreated control (0.523), the high‐dose combination (0.422), and 40 mg L−1 Cu (OH)2 (0.008) (Figure 8A and Table S8). Two features of this ranking are worth drawing out. First, salicylic acid raised the composite score of severely stressed plants from 0.008 to 0.422 without restoring it to the control level (Figure 8C), which indicates substantial but incomplete mitigation and argues against presenting salicylic acid as a remedy for excessive application of the nanopesticide formulation. Second, the low‐dose combination scored below low‐dose Cu (OH)2 alone, consistent with the trade‐off discussed in Section 3.4. Read as a whole, the results describe a system in which the biological outcome of applying the Cu (OH)2 nanopesticide formulation is governed by dose and in which the contribution of salicylic acid is governed by the dose it accompanies (Figure 6). This has a practical consequence that we think is worth stating plainly. Because the same compound stimulated growth at 5 mg L−1 and caused substantial injury at 40 mg L−1 in the same species under the same conditions, application rate is not a secondary operational detail but the principal det",
+      "textSha256": "925305000424b1ba3289c45b6dfc77aaab612fae091b29a6a0b5e3362b7eea96",
+      "section": "Integrative Assessment of Treatment Performance",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:92ac0352096446f34dfa9462c8be6816a647c981f4ee38bd294f6c3080326007",
+      "text": "The present study was conducted on growth‐chamber‐grown seedlings of a widely cultivated grain legume ( P. vulgaris ) exposed to a low and a high concentration of the Cu (OH)2 nanopesticide formulation, alone or with exogenous salicylic acid, in a complete two‐factor factorial design. Morphological, biochemical, and RT‐qPCR measurements were used to address the following questions: (1) Does the Cu (OH)2 nanopesticide formulation elicit a biphasic, dose‐dependent response in growth, biomass, and photosynthetic pigments, and is that response reproduced across traits rather than confined to individual ones? (2) Is the protective action of salicylic acid additive, or is it conditional on the copper dose it accompanies? And (3) do miR393 and miR398 respond coherently with the physiological outcome? Factorial analysis of variance, together with multivariate integration and composite scoring of all measured traits, was used to elucidate the putative relationship between exposure dose and salicylic acid action and to propose a mechanism for dose‐dependent mitigation in common bean.",
+      "textSha256": "92ac0352096446f34dfa9462c8be6816a647c981f4ee38bd294f6c3080326007",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:a2120b45dc4a35c52babe71d57862fd1b7cacf7f7138456694dfc6338b3e1abe",
+      "text": "s received approximately 250 mL of solution (210 mL by drench and about 40 mL by spray), corresponding to about 1.25 and 10 mg Cu (OH)2 (0.8 and 6.5 mg Cu) per plant at 5 and 40 mg L−1, respectively; because most of this volume reached the substrate, root‐zone exposure predominated, and the contributions of the foliar and root routes cannot be separated. All plants were harvested 24 h after the seventh application. An experimental unit was defined as a single plant. Morphological traits were recorded on five independent plants per treatment (n = 5). Of these five plants, three were selected at random and partitioned into organs for fresh‐ and dry‐weight determination (biomass, n = 3; one plant per replicate). Leaf material for pigment and biochemical analyses was collected from nine further plants per treatment that were not used for morphological or biomass measurements: The youngest fully expanded leaves of three plants were pooled to form each of three independent biological replicates (n = 3), and each assay was performed separately on every replicate. For RT‐qPCR, equal amounts of leaf tissue from the three biological replicates of a treatment were combined into one pooled sam",
+      "textSha256": "a2120b45dc4a35c52babe71d57862fd1b7cacf7f7138456694dfc6338b3e1abe",
+      "section": "Nanopesticide Formulation and Salicylic Acid Treatments",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:a3763a5b2fcf30f6474eccf7bf1ea1ee2350010ba69cf8fd50e648483b1b8103",
+      "text": "All authors have read the manuscript and consent to its publication.",
+      "textSha256": "a3763a5b2fcf30f6474eccf7bf1ea1ee2350010ba69cf8fd50e648483b1b8103",
+      "section": "Consent",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:a5fc552281abbc20d64b0a2582f71255a5adb8959755868717a3e165893adda2",
+      "text": "The two Cu (OH)2 concentrations examined here produced opposite outcomes in the same genotype under identical conditions. In fact, an eightfold increase in dose reversed the direction of every growth, biomass, and pigment response measured, which places the boundary between stimulation and injury within a narrow interval. Because dissolved and particulate Cu were not distinguished, these conclusions apply to the formulation as applied rather than to its nanoscale fraction specifically. It may be possible to apply the dose‐conditional framework developed here to other field crops such as maize, wheat, tomato, and cucumber. Although these crops are treated with the same class of formulations, they differ from common bean in rooting habit and canopy architecture, so the position of their own sufficiency window remains to be established. Identifying simple physiological indicators that mark the transition from stimulation to injury would help keep application rates within the beneficial range. Common bean provides a convenient model for this purpose because its organs are large and easily separated and, therefore, more readily analyzed individually. In addition, determining why salicyl",
+      "textSha256": "a5fc552281abbc20d64b0a2582f71255a5adb8959755868717a3e165893adda2",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:aade72783c7cb3e88926ac2519d91d7ab6792b25315d4e7a4ad7d62c51f14c0d",
+      "text": "Common bean ( P. vulgaris L., cv. Sinbo) seeds obtained from Arzuman Seed Co. (Türkiye) were used throughout the study. Seeds were surface‐sterilized in 5% (v/v) sodium hypochlorite for 5 min, rinsed three times with sterile distilled water and air‐dried at room temperature. Sterilized seeds were sown at a depth of 1.5 cm in plastic seedling trays (30‐cell trays; one seed per cell) filled with a peat‐rich growth substrate (a commercial peat and perlite mixture, 3:1, v/v) and transferred to a controlled‐environment growth chamber. Seedlings were grown for 28 days under a 26°C/22°C (day/night) temperature regime, a 16/8 h light/dark photoperiod, 50% relative humidity, and a light intensity of approximately 9000 lx at canopy height. Throughout this vegetative period, the plants were irrigated with distilled water only and received no fertilizer. Trays were rerandomized within the chamber every 2 days to eliminate positional effects. The uniform 28‐day‐old seedlings obtained at the end of this period constituted the starting material for the chemical treatments (Figure 1A).",
+      "textSha256": "aade72783c7cb3e88926ac2519d91d7ab6792b25315d4e7a4ad7d62c51f14c0d",
+      "section": "Plant Material and Growth Conditions",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:aae4a39598ce8f72b08a774d911f09e0fa7b107bde69ea00d76512560476329e",
+      "text": "Hydrogen peroxide (H2O2) was quantified by the titanium sulfate method of Hu et al. (2005). Fresh leaf tissue (0.5 g, W) was homogenized in 10 mL (V) of ice‐cold 100% acetone and centrifuged at 12,000×g for 15 min at 4°C. An aliquot of 1.5 mL of the supernatant was mixed with 0.15 mL of 5% titanium sulfate (Ti [SO42]) and 0.3 mL of 19% ammonium hydroxide, and the resulting titanium–peroxide complex was collected by centrifugation at 10,000×g for 10 min. The pellet was washed with cold acetone and dissolved in 3 mL of 2‐M sulfuric acid, and absorbance was measured at 415 nm. H2O2 concentrations were read from a calibration curve prepared with known H2O2 standards over the range 0–50 μmol L−1 and are expressed as μmol g−1 FW.",
+      "textSha256": "aae4a39598ce8f72b08a774d911f09e0fa7b107bde69ea00d76512560476329e",
+      "section": "Hydrogen Peroxide Content",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:befde2715b13f1d28bff1e814c9421fff4ea7fa71b2d23a3087906ce190aea92",
+      "text": "highest CAT activity under salicylic acid alone), although some individual pairwise contrasts differed (Games and Howell 1976; Table S4). Treatment means were further standardized and subjected to principal component analysis, hierarchical clustering, and Pearson correlation analysis, and a composite tolerance score was calculated as the mean membership function value across all traits, with malondialdehyde and hydrogen peroxide inverted so that higher scores denote a more favorable physiological state (Chen et al. 2012). Because a single pooled sample per treatment was available for the RT‐qPCR assays, these data are reported descriptively and were not subjected to inferential testing; correlations involving the microRNAs are likewise interpreted descriptively, because they rest on one pooled sample per treatment and both microRNAs were normalized to the same reference. Analyses were carried out in Python 3.11 using NumPy and SciPy (Harris et al. 2020; Virtanen et al. 2020).",
+      "textSha256": "befde2715b13f1d28bff1e814c9421fff4ea7fa71b2d23a3087906ce190aea92",
+      "section": "Statistical Analysis",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:c436ad924617365cf206b30b76144512ac07702000b051e980b0eaa7a41771d9",
+      "text": "oli et al. 2020; Faizan et al. 2021; Yan et al. 2023), with the alleviation of copper toxicity by salicylic acid previously reported in common bean (Zengin 2014), and with its established function in regulating ROS homeostasis (Song et al. 2014; Wang et al. 2014; Poór 2020; Kaya et al. 2023). Our results agree with those of Zengin (2014) for growth, chlorophyll and malondialdehyde, but differ for carotenoids, which increased under copper stress in that study and decreased by 42.65% under 40 mg L−1 Cu (OH)2 here. That study addressed the alleviation of copper toxicity and was not designed to contrast a stimulatory with a phytotoxic copper dose, so the dose‐conditional behavior of salicylic acid reported here, protective at a phytotoxic dose but growth‐restraining at a stimulatory one, is the principal new contribution; because no ionic Cu control was included here, however, differences between the two studies cannot be attributed to the copper formulation as such. What the factorial design adds is quantitative: Rather than reporting that salicylic acid “improved” performance, it establishes that the effect of salicylic acid on copper‐affected traits depends on the copper dose, rangi",
+      "textSha256": "c436ad924617365cf206b30b76144512ac07702000b051e980b0eaa7a41771d9",
+      "section": "Salicylic Acid Acts as a Dose‐Conditional Modifier Rather Than an Additive Amendment",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:c4c1720c726c4a8f07b2d1d760be585f1a82744facaca6f5b642774ec5297062",
+      "text": "dicted by the MDA and H2O2 data for the same plants. This distinction matters because antioxidant enzyme activity is frequently reported as though it were a direct index of tolerance. Our results argue against that equivalence and in the same direction as the caution voiced by Willekens et al. (1997): The plants with the highest CAT activity were not those with the lowest oxidative burden, and the treatment with the lowest H2O2 content (5 mg L−1 Cu (OH)2 + SA, H2O2 = 0.0410 μmol g−1 FW) had the lowest CAT activity of all (0.0023 U mg−1 protein). Conceivably, plants under a low oxidative load simply do not need to sustain a costly enzymatic scavenging system. We recognize that catalase was the only antioxidant enzyme assayed here and that a fuller picture would require superoxide dismutase, ascorbate peroxidase, and guaiacol peroxidase to be measured alongside it (Bidi et al. 2021; Sachdev and Ahmad 2021). It should also be noted that adding salicylic acid to 40 mg L−1 Cu (OH)2 did not raise CAT activity above that of the nanopesticide formulation alone (0.0059 vs. 0.0061 U mg−1 protein; p = 1.000), although H2O2 was 43.65% lower (Tables S5 and S6). The strong CAT induction by salic",
+      "textSha256": "c4c1720c726c4a8f07b2d1d760be585f1a82744facaca6f5b642774ec5297062",
+      "section": "Catalase Activity",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:c55d7fb36ab5ad6b7ab634ebaf0a96f693cdbb4264ae498ef49829407cdee626",
+      "text": "d 95.8% of the loss in root fresh weight, 96.0% of the loss in chlorophyll a, and 85.4% of the loss in total chlorophyll, and it returned H2O2 slightly beyond the control level (118.3%) (Figure 8B and Table S9). At 5 mg L−1, the index has a different meaning, because the deviation induced by Cu (OH)2 was itself favorable (growth and pigments above, MDA below the control); positive values there indicate that salicylic acid reversed the stimulation rather than repaired injury, for several traits beyond the control level (root dry weight 310%, stem fresh weight 154%, leaf dry weight 144%, and leaf number 133%; of these, only root dry weight differed significantly from the control; Figure 8B and Tables S5 and S9). Under mild exposure, therefore, salicylic acid did not provide protection but canceled the low‐dose stimulation, and for dry matter more than canceled it (Section 3.4). The protective capacity of salicylic acid against copper injury, in other words, was expressed where there was injury to repair. This finding is consistent with the general protective role of salicylic acid reported under abiotic and metal stress, alone or combined with nanoparticles (Mozafari et al. 2018; Abd",
+      "textSha256": "c55d7fb36ab5ad6b7ab634ebaf0a96f693cdbb4264ae498ef49829407cdee626",
+      "section": "Salicylic Acid Acts as a Dose‐Conditional Modifier Rather Than an Additive Amendment",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:c86f0aa65788ad539f3716092db4093d5f5eabc2af69ac873e116f0b965333c7",
+      "text": "One result runs counter to the expectation that salicylic acid is uniformly beneficial and, in our view, is among the more instructive findings of this study. At 5 mg L−1 Cu (OH)2, adding salicylic acid did not enhance the hormetic response but attenuated it. Root dry weight fell from 0.0985 g under low‐dose Cu (OH)2 alone to 0.0418 g when salicylic acid was included, and leaf dry weight fell from 0.1343 to 0.0827 g, in both cases to values below the untreated control (significantly so for root dry weight, p = 0.011, but not for leaf dry weight, p = 0.843; Figure 3H,I and Tables 2 and S5). Seedling length, root length, and branch number were nevertheless fully maintained (45.60 cm, 16.00 cm, and 6.00, respectively), and total chlorophyll remained 7.09% above the control. The dissociation between preserved organ dimensions and reduced dry matter accumulation is difficult to explain by injury, particularly because this treatment also recorded the lowest H2O2 content of the entire experiment and an MDA content close to the control. Nor can it be a generic cost of salicylic acid application, because salicylic acid alone increased root and leaf fresh weight (by 65.05% and 88.26%) and le",
+      "textSha256": "c86f0aa65788ad539f3716092db4093d5f5eabc2af69ac873e116f0b965333c7",
+      "section": "A Growth–Defense Trade‐Off Under Mild Exposure",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:cdfafe583e547fe97d27ad289ebefc671ab22449875ffd99211ceadd6f222dae",
+      "text": "These findings also bear on the agricultural use of the formulation. Kocide 3000 is applied to beans as a foliar protectant against bacterial and fungal diseases such as common blight, halo blight and brown spot, at spray‐tank concentrations far above those used here, so the 5 and 40 mg L−1 treatments represent residue‐level exposures of seedlings and the root zone rather than the spray itself (Section 2.2). Under such conditions, the present data suggest that coapplication of salicylic acid would be beneficial where residues reach phytotoxic levels but could carry a biomass cost where exposure is mild and no other stress is present. In the field, however, the balance may differ: Under pathogen pressure, the defense activation associated with salicylic acid could provide a protective return that offsets its growth cost, as predicted by growth–defense theory (Huot et al. 2014; Karasov et al. 2017), and a seedling‐stage growth‐chamber experiment in a peat‐based substrate without pathogen challenge cannot capture this. Field or pathogen‐challenge experiments, with Cu exposure quantified in soil and tissue, are therefore needed before recommendations on salicylic acid coapplication can",
+      "textSha256": "cdfafe583e547fe97d27ad289ebefc671ab22449875ffd99211ceadd6f222dae",
+      "section": "A Growth–Defense Trade‐Off Under Mild Exposure",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:d376f945df2d50953750ff899c606dc5f6f99cb9c9f538c3b0d5fe1d80fcbc2d",
+      "text": "lloenzymes, whereas the toxic arm is consistent with the disruption of cell division, elongation, and nutrient uptake described for excess copper (Trujillo‐Reyes et al. 2014; Anjum et al. 2015). It should be emphasized, however, that tissue copper concentrations were not determined in the present study. Our interpretation therefore rests on the physiological and biochemical response profile rather than on demonstrated uptake, and the relative contributions of intact nanoparticles and dissolved Cu2+ ions to the observed effects remain unresolved (Keller et al. 2017; Zhao, Huang, et al. 2017; Zhao, Hu, Huang, Fulton, et al. 2017). Kocide 3000 releases dissolved Cu rapidly in aqueous media (Adeleye et al. 2014; Vencalek et al. 2016), and toxicity of Cu‐based nanomaterials is largely driven by dissolution (Keller et al. 2017). Because neither an ionic Cu control (e.g., CuSO4 at equivalent Cu) nor a bulk Cu (OH)2 control was included, and the size, zeta potential, and dissolved Cu fraction of the working suspensions were not characterized, the responses reported here are attributed to the formulation as applied, not specifically to its nanoscale fraction.",
+      "textSha256": "d376f945df2d50953750ff899c606dc5f6f99cb9c9f538c3b0d5fe1d80fcbc2d",
+      "section": "Growth and Biomass Accumulation",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:d45406ae136eee82271ed5c0964af106abc5b94f23c12828ebe1c1641a0e4668",
+      "text": "Plant responses to Cu (OH)2 nanopesticide formulations have now been examined in several crops. Foliar exposure of lettuce, spinach, cucumber, and basil altered antioxidant metabolism, defense‐ and detoxification‐related gene expression, nutrient composition, and copper translocation (Zhao et al. 2016; Zhao, Huang, et al. 2017; Zhao, Hu, Huang, Fulton, et al. 2017; Tan et al. 2018); in maize, a lower and a tenfold higher exposure produced opposite changes in antioxidant gene expression, and only the higher exposure reduced chlorophyll and biomass (Zhao, Hu, et al. 2017), whereas cucumber and maize differed markedly in their metabolic responses (Zhao et al. 2018). Cu (OH)2 nanowires impaired seed vigor and root growth of lettuce (Yan et al. 2022), repeated field‐realistic applications affected soil enzyme activities more than plant biomass (Simonin et al. 2018), and nanoscale copper hydroxide has been reported to activate immune resistance in rice (Lu et al. 2026). Several of these studies attributed a substantial part of the response to dissolved Cu2+ released from the formulation (Zhao, Huang, et al. 2017; Zhao, Hu, Huang, Fulton, et al. 2017; Keller et al. 2017). To our knowledge",
+      "textSha256": "d45406ae136eee82271ed5c0964af106abc5b94f23c12828ebe1c1641a0e4668",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:d7700ad61b46a0920eae0c55282103028862752725c6e90b480e670710b45e75",
+      "text": "The factorial structure of the experiment allows the central question to be addressed directly: Does salicylic acid confer a fixed benefit, or does its effect depend on the severity of the copper stress? The data answer it clearly. The Cu × SA interaction was significant for 12 of the 16 traits measured, with partial eta squared values between 0.27 and 0.97 (Table S2 and Figure 7G) and in every case where it was significant the interaction term accounted for more variance than the salicylic acid main effect alone. Salicylic acid therefore cannot be described as an additive amendment; its action is contingent on the copper dose it accompanies (Figure 7A–G). The direction of that contingency is clear from the interaction plots. Under phytotoxic exposure, adding salicylic acid to 40 mg L−1 Cu (OH)2 raised root fresh weight by 75.43%, total chlorophyll by 66.23%, and leaf number by 56.00% (the last not significant in the pairwise comparison, p = 0.287; Table S5), while lowering H2O2 by 43.65% and MDA by 19.11% relative to the nanopesticide formulation alone (Table S6). Expressed as the proportion of the copper‐induced deviation from the control that was reversed, salicylic acid restore",
+      "textSha256": "d7700ad61b46a0920eae0c55282103028862752725c6e90b480e670710b45e75",
+      "section": "Salicylic Acid Acts as a Dose‐Conditional Modifier Rather Than an Additive Amendment",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "text": "The authors declare no conflicts of interest.",
+      "textSha256": "d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "section": "Conflicts of Interest",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:d8981f6ef386e75b4a898e8be5d664c7bdade4c47f1fedd0f7f429d7aaf30350",
+      "text": "ylic acid alone, where growth was enhanced (Section 3.5). We emphasize that carbon partitioning was not measured directly and that this interpretation, although consistent with the measured variables, remains a hypothesis that would need labeled‐carbon or nonstructural carbohydrate data to test properly.",
+      "textSha256": "d8981f6ef386e75b4a898e8be5d664c7bdade4c47f1fedd0f7f429d7aaf30350",
+      "section": "A Growth–Defense Trade‐Off Under Mild Exposure",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:db768f49a717628aa2c0c24d907bc2356374c71a9bd8fabafa7d02651221687b",
+      "text": "Pigment contents mirrored the growth response with unusual fidelity. Low‐dose Cu (OH)2 raised chlorophyll a, chlorophyll b, total chlorophyll, and carotenoids by 14.40%, 10.91%, 13.19%, and 27.63%, respectively, whereas the high dose reduced the same pigments by 43.84%, 43.34%, 43.67%, and 42.65% (Figure 4A–D; Tables 2 and S6). The near‐identical magnitude of the losses across all four pigments is itself informative: A selective effect on one pigment class would point to a targeted biosynthetic lesion, whereas a proportional decline in all of them is more readily explained by a general loss of chloroplast integrity. Comparable reductions following high‐dose CuO or Cu nanoparticle exposure have been reported by Mosa et al. (2018), Gopalakrishnan Nair et al. (2014), Singh et al. (2017), and Yang et al. (2020) and have been attributed to disturbed mineral balance and oxidative damage to thylakoid membranes (Shah et al. 2023). Conversely, the low‐dose stimulation agrees with the increases in chlorophyll reported for Cu (OH)2 nanopesticide in basil (Tan et al. 2018) and cucumber (Zhao, Hu, Huang, Fulton, et al. 2017). Carotenoids deserve separate comment. Under the low dose, they increa",
+      "textSha256": "db768f49a717628aa2c0c24d907bc2356374c71a9bd8fabafa7d02651221687b",
+      "section": "Photosynthetic Pigments",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:dfe26b48291e99fe26db1e1bd610fc7b5f432b4a86294c76a78c13fa1cce07c9",
+      "text": "Relative abundance of both microRNAs varied markedly among treatments (Figure 2A). Low‐dose Cu (OH)2 reduced miR393 and miR398 to 0.10‐ and 0.21‐fold of the control, the high dose returned both to near‐control values (0.90‐ and 0.86‐fold), salicylic acid alone lowered miR393 to 0.44‐fold while raising miR398 to 2.83‐fold, and the combination of salicylic acid with low‐dose Cu (OH)2 produced the highest values recorded for both (7.06‐ and 5.43‐fold). Under the combination with the high dose, both fell below the control (0.38‐ and 0.51‐fold). The two microRNAs also covaried across treatments (r = 0.888; Table S10); however, because both were normalized to the same U6 values, part of this association may reflect shared normalization error rather than a common upstream signal, and it is not interpreted further. miR393 targets the auxin receptors TIR1, AFB1, AFB2, and AFB3 (Navarro et al. 2006; Wang et al. 2018), so its apparent suppression under low‐dose Cu (OH)2 would be expected to relieve posttranscriptional repression of auxin perception and thereby favor cell division and elongation. That expectation aligns with the enhanced root and shoot growth measured in the same treatment and",
+      "textSha256": "dfe26b48291e99fe26db1e1bd610fc7b5f432b4a86294c76a78c13fa1cce07c9",
+      "section": "Expression of miR393 and miR398",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:f65ff29f39cd509761259b4348c24b25c35e6768da5c4cbc9971ef428f380911",
+      "text": "Exogenous salicylic acid regulates this antioxidant network and has alleviated abiotic and metal stress, alone or combined with nanoparticles, in several species (Mozafari et al. 2018; Abdoli et al. 2020; Faizan et al. 2021). In common bean, exogenous salicylic acid alleviated copper‐induced reductions in growth and chlorophyll content and the accompanying rise in malondialdehyde (Zengin 2014); the present study extends this observation to a commercial Cu (OH)2 nanopesticide formulation and, through a factorial design that includes a stimulatory as well as a phytotoxic dose, asks whether the effect of salicylic acid depends on the copper dose it accompanies. Antioxidant adjustment is also regulated posttranscriptionally by microRNAs, notably miR393, which targets the auxin receptors TIR1 and AFB, and the copper‐responsive miR398, which targets the copper/zinc superoxide dismutase. Previous research has extensively investigated these stress‐sensitive microRNAs (Sunkar and Zhu 2004; Sunkar et al. 2006; Navarro et al. 2006; Trindade et al. 2010), but the presumptive relationship of their abundance with the physiological outcome of nanopesticide exposure, and its modulation by salicyli",
+      "textSha256": "f65ff29f39cd509761259b4348c24b25c35e6768da5c4cbc9971ef428f380911",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/pld3.70221:fd919a5be0c8484e0a3eb0eddb8fb63bd776e6007d70e77d8fcd7cb9952911e1",
+      "text": "Mustafa Akcay: conceptualization, methodology, experimental design, investigation, supervision, project administration, writing – original draft, writing – review and editing. Merve Simsek Geyik: investigation, data collection, formal analysis, validation, writing – original draft, writing – review and editing. Ozkan Kaya: formal analysis, data curation, visualization, supervision, writing – review and editing. All authors read and approved the final version of the manuscript and agree to be accountable for all aspects of the work.",
+      "textSha256": "fd919a5be0c8484e0a3eb0eddb8fb63bd776e6007d70e77d8fcd7cb9952911e1",
+      "section": "Author Contributions",
+      "source": {
+        "pmcid": "PMC13849314",
+        "doi": "10.1002/pld3.70221",
+        "url": "https://doi.org/10.1002/pld3.70221",
+        "title": "Dose‐Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid",
+        "authors": [
+          "Mustafa Akcay",
+          "Merve Simsek Geyik",
+          "Ozkan Kaya"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849314/fullTextXML",
+        "retrievalSha256": "e970d309f296005dc1968c428fce6a24706905d3e3dc45d6a07e2b3427bc0df6"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

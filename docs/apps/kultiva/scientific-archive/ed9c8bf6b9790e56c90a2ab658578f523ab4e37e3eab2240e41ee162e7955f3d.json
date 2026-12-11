@@ -1,0 +1,1245 @@
+{
+  "source": {
+    "pmcid": "PMC13849827",
+    "doi": "10.1186/s12870-026-09975-9",
+    "url": "https://doi.org/10.1186/s12870-026-09975-9",
+    "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+    "authors": [
+      "Haiyan Teng",
+      "Ziying Liu",
+      "Ruijun Wang",
+      "Xiuli Shen",
+      "Junling Li"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+    "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+  },
+  "fragments": [
+    {
+      "id": "10.1186/s12870-026-09975-9:024fa19ab23420409a154f5af750175ec32ff09be5a52017a1527ccfa8577b57",
+      "text": "To examine the expression of the three target genes in OGC-pYL1305 plants, four homozygous transgenic lines were subjected to drought stress. Leaf samples were collected at three time points for subsequent transcriptional and protein analysis.",
+      "textSha256": "024fa19ab23420409a154f5af750175ec32ff09be5a52017a1527ccfa8577b57",
+      "section": "Gene expression and tolerance of OGC plants under drought stress",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:09fec45b50f3d3b306b0db08a29b937874c8e77c0cac4288be920668605816b2",
+      "text": "In this study, we constructed a stress-inducible GOC photorespiratory bypass in rice. This system employs three drought-inducible promoters (pOsLEA3-1, pOshox24, and pRab21) [21–23] to drive the expression of the rice enzymes GLO, OxO, and CAT, respectively. The bypass is designed to reduce photorespiration and enhance CO2 release within chloroplasts specifically under drought and osmotic stress, without impairing normal plant growth, thereby circumventing the yield penalties linked to constitutive GOC and GCGT expression [11, 12, 24].",
+      "textSha256": "09fec45b50f3d3b306b0db08a29b937874c8e77c0cac4288be920668605816b2",
+      "section": "Background",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "drought": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:1915154453b19e86431872157a3c252e0f4f0d0314f55071452481e617b1694c",
+      "text": "Consistent with this interpretation, we also found that constitutively expressed GOC plants exhibited reduced drought tolerance compared with wild type plants under the same stress regime (Fig. S2), suggesting that this negative effect on stress tolerance may not be specific to the inducible system.",
+      "textSha256": "1915154453b19e86431872157a3c252e0f4f0d0314f55071452481e617b1694c",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:1c1d2d3bbf2c4eba5705ee0158923593895270827110cd4d1133034f2276a930",
+      "text": "To verify the expression coordination between each inducible promoter and the rc2 sequence, transient expression vectors were constructed by inserting the gfp sequence downstream of each inducible promoter-rc2 cassette using restriction digestion and ligation methods.",
+      "textSha256": "1c1d2d3bbf2c4eba5705ee0158923593895270827110cd4d1133034f2276a930",
+      "section": "Plasmid construction and generation of transgenic rice plants",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:1e5c1e206ffad33d24554a5b4f776a9cfdbe119d47b3f27dfe185a5ed35fd8f0",
+      "text": "Although the growth and seed setting of plants harboring the inducible GOC bypass (named OGC bypass to avoid confusion) were not significantly affected, the transgenic plants showed no substantial increase in the corresponding proteins or enzymatic activities under stress conditions, despite a significant elevation in the transcription of all three transgenes. Consequently, they did not exhibit enhanced stress tolerance. These results indicate that, despite successful transcription, a previously overlooked bottleneck exists at the level of translation or chloroplast localization of the engineered proteins under stress. Crucially, our study underscores the necessity of protein-level verification when designing complex metabolic pathways for stress conditions, and provides new insights into the regulation of protein synthesis and localization under abiotic stress.",
+      "textSha256": "1e5c1e206ffad33d24554a5b4f776a9cfdbe119d47b3f27dfe185a5ed35fd8f0",
+      "section": "Background",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:218d2148a9d89febcc58f243fa308d825a55ec9f081acb2614e175b2db2c1059",
+      "text": "Drought stress is the main abiotic cause of crop yield loss worldwide [16, 17]. Drought stress leads to a gradual decrease in stomatal conductance, accompanied by a reduction in photosynthetic CO2 assimilation. Moreover, as drought often co-occurs with high light intensity and high temperature, the light reaction can be enhanced. This leads to increased O2 release and elevated photorespiration [18–20]. Although previously constructed photorespiratory bypasses have successfully enhanced chloroplastic CO2 supply under normal conditions, the target genes in these pathways were all driven by constitutive promoters, lacking spatiotemporal specificity and stress responsiveness. Therefore, it remains unknown whether it is possible to establish a stress-inducible bypass to increase CO2 supply under abiotic stress such as drought, thereby improving plant stress tolerance.",
+      "textSha256": "218d2148a9d89febcc58f243fa308d825a55ec9f081acb2614e175b2db2c1059",
+      "section": "Background",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "drought": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:23175ee93d85b0cd7a7e679835813ecb415236fed18361e2b346f7c34bd9a2d0",
+      "text": "er 100 µM ABA or 15% PEG-6000, with samples collected at designated intervals. All drought, ABA, and short-term PEG treatments were conducted in a growth chamber (Percival E-41HO, Percival Scientific, Inc., Iowa, USA) under a 12-h light/12-h dark cycle (30 °C/25°C), 60% relative humidity, and a photosynthetic photon flux density of 600 µmol m⁻² s⁻¹. Long-term (70-day) PEG treatment was performed under greenhouse conditions as mentioned above. For one group, three-week-old seedlings were treated with 15% PEG-6000 for 70 days until the end of the grain-filling stage, and for another group, following an initial 30-day PEG treatment, seedlings were transferred to and maintained in PEG-free Kimura B solution for an additional 40 days.",
+      "textSha256": "23175ee93d85b0cd7a7e679835813ecb415236fed18361e2b346f7c34bd9a2d0",
+      "section": "Plant cultivation and stress treatments",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:277bb7b689020209670be353895ebc66145522ff591f5eef7df420e6c24fb4fa",
+      "text": "Total soluble protein was extracted by homogenizing drought-treated rice leaves (100 mg) in 1 mL of phosphate buffer (50 mM, pH 7.4). The homogenate was centrifuged, and the supernatant was collected for western blot analysis and enzyme activity assays. Equal amounts of protein (15 µg) were loaded and separated by SDS-PAGE. Blots were probed with a monoclonal anti-His antibody (Abmart) for OsGLO3 and OsCATC, and with a rabbit polyclonal antibody for OsOxO3, followed by an alkaline phosphatase-conjugated secondary antibody (Abmart) for signal detection. Enzyme activities (GLO, OxO, CAT) were assayed as described by Xu et al. [31], Li et al. [32], and Azevedo et al. [33], respectively. The total protein concentration in the extracts was quantified using the Bradford method.",
+      "textSha256": "277bb7b689020209670be353895ebc66145522ff591f5eef7df420e6c24fb4fa",
+      "section": "Western blot and enzymatic activity assays",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:3733f8e95fa75380a4039d1ac995f224889ba08c265dd6bad9063c078d5a3b29",
+      "text": "Total RNA was extracted from drought treated rice leaves using mRNA Purification Kit (Takara) and cDNA was synthesized with oligo (dT) primers. The cDNA was then diluted and used as a template for target gene amplification or Real time PCR analysis. Gene expression was quantified using the 2−△△Ct method [30], with the expression level of OsActin1 (Os03g0718100) serving as the reference gene. Primers used for real time PCR are listed in Table S1.",
+      "textSha256": "3733f8e95fa75380a4039d1ac995f224889ba08c265dd6bad9063c078d5a3b29",
+      "section": "RNA extraction and real time PCR analysis",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:39d62e4035c1b6e83030762d0a1972de6359416596c2210bd415e87f9930b499",
+      "text": "Under drought stress, three of the four OGC lines showed coordinated and strong induction of the target genes. The mRNA abundance of each target gene reached levels tens of times higher than that of the OsActin1 control, driven by their respective inducible promoters (Fig. 2A). This induction pattern is consistent with the performance of these constructs in single-gene transformation assays reported in our previous work [23], demonstrating that these three promoters maintain their stress responsiveness and reversibility even when used in a tightly linked multi-gene context. However, despite a substantial increase in transcript levels, protein accumulation and enzymatic activities of the three target enzymes did not significantly increase under drought, ABA, or osmotic stress (Figs. 2B-C, 3 and 4A-B). For instance, the OxO activity in OGC plants under various stresses was only approximately one-tenth of that in pOshox24-OsOxO3 plants.",
+      "textSha256": "39d62e4035c1b6e83030762d0a1972de6359416596c2210bd415e87f9930b499",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:3a322fc2a005a30b48d7ee48edcd8a55f8b179d02d32769d7b2a89ca01951f41",
+      "text": "Due to the successful construction of the constitutive GOC photorespiratory bypass in rice [11], we developed a stress-inducible version by using three stress-inducible promoters to drive target gene expression (Fig. 1A), coupled with an optimized RC2 signal peptide [25] for targeted protein localization.",
+      "textSha256": "3a322fc2a005a30b48d7ee48edcd8a55f8b179d02d32769d7b2a89ca01951f41",
+      "section": "Construction of the inducible bypass in rice",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:3a375e09b05e9d0f75221c25cc462ba98c002fe29fc3c0d3a9a2745493f5c5f7",
+      "text": "The striking discrepancy between transcript levels and protein/enzyme activities for transgenes targeted to the chloroplast reveals a previously underappreciated bottleneck in inducible expression systems for organelle-targeted proteins: stress conditions themselves may specifically disrupt post-translational import mechanisms, or the stressed state may not support the synthesis of sufficiently high quantities of multiple foreign proteins. Thus, despite successful transcription, proteins cannot be effectively localized to the chloroplast. This finding provides important guidance for engineering stress-responsive organelle-targeted proteins: transcriptional induction alone is an unreliable proxy for successful protein delivery, and protein-level verification under the actual stress regime must be an essential step in the evaluation pipeline, rather than assumed from qPCR data alone. Furthermore, when designing multi-gene inducible systems, the translational capacity of stressed cells and the potential stress-induced blockade of chloroplast import should be considered as critical limiting factors.",
+      "textSha256": "3a375e09b05e9d0f75221c25cc462ba98c002fe29fc3c0d3a9a2745493f5c5f7",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:43902bc1d4cb9e962a48459a8a106f1ed61e19a6e5b08e124c4cb1b22112d058",
+      "text": "Since the three inducible promoters can be induced by ABA to a high level [23], we carried out 100 μm ABA treatment to further verify the activities of GLO, OxO and CAT at various time points. Enzyme assays revealed no increase in the activities of GLO and CAT (except OxO) relative to the wild type, activities of GLO and CAT were in fact significantly reduced at 48 h and 72 h time points (Fig. 3).",
+      "textSha256": "43902bc1d4cb9e962a48459a8a106f1ed61e19a6e5b08e124c4cb1b22112d058",
+      "section": "Activities of the target enzymes under ABA treatment",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:49a61202186f9ebbf1a90863a78d67f5a860cebb48119109f4008b37aaece1f4",
+      "text": "In Arabidopsis, drought and other stresses can actively inhibit the import of photosynthesis-related proteins through the CHLORAD system, which involves the coordinated action of SP1, SP2, CDC48, and the 26 S proteasome to degrade TOC complexes on the chloroplast outer envelope membrane, thereby reducing ROS damage [44–46]. We analyzed the transcription of Ossp1, the rice homolog of SP1, and found that Ossp1 expression was significantly induced by drought [47], consistent with the inducible responsiveness of SP1 in Arabidopsis [48]. Moreover, Ossp1 CRISPR/Cas9 knockout rice seedlings exhibited severe growth retardation—including dwarfism, reduced chlorophyll content, absence of tillering, and extremely low seed set [49]—suggesting that Ossp1 plays an essential role in rice chloroplast function and development. Based on these observations, we hypothesize that drought and other stresses activate a similar CHLORAD-like “gate-closing” mechanism in rice, preventing a large proportion of precursor proteins translated in the cytoplasm from entering the chloroplast, whereupon they are degraded by cytoplasmic quality control systems. This may establish a “futile cycle” (transcription → tran",
+      "textSha256": "49a61202186f9ebbf1a90863a78d67f5a860cebb48119109f4008b37aaece1f4",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:5ae9a4e3c3e5ec8387c04bb210593e5c9bbc8d61bc70b50a87bf78dfd5c8b181",
+      "text": "Three drought inducible promoters pOshox24 (1613 bp, Os02g0649300), pRab21 (1558 bp, Os11g0454300) and pOsLEA3-1 (1962 bp, Os05g0542500) were amplified by PCR from rice genomic DNA. The coding sequences of glycolate oxidase (OsGLO3, Os04g0623500), oxalate oxidase (OsOxO3, Os03g0693900), and catalase (OsCATC, Os03g0131200) were amplified from rice leaf cDNA. For OsCATC and OsGLO3, the intrinsic peroxisomal targeting sequences were replaced with a 6×His-tag sequence during the amplification. A modified rice Rubisco small subunit transit peptide RC2 [25] was used to mediate chloroplast localization of target proteins. The purified PCR products were digested with restriction enzymes and ligated sequentially to the MCS of plasmid pYL322-Donor I or pYL322-Donor II, respectively. Then the expression cassettes of pOshox24-rc2-OsOxO3, pOsLEA3-1-rc2-OsGLO3 and pRab21-rc2-OsCATC were sequentially assembled into the acceptor vector pYL1305 by exploiting the Cre/loxP recombination system [26]. The final multigene vector, designated OGC-pYL1305, was introduced into rice embryonic calli via Agrobacterium-mediated transformation [27, 28]. By treating transformant seedlings of the T2 generation wit",
+      "textSha256": "5ae9a4e3c3e5ec8387c04bb210593e5c9bbc8d61bc70b50a87bf78dfd5c8b181",
+      "section": "Plasmid construction and generation of transgenic rice plants",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:609e211bb40b1dafc13ca9b71540e7d53508d28d5170f1d3d802123d281d4ed6",
+      "text": "We measured the soluble sugar and proline contents following treatment with 15% PEG-6000. No significant differences were found in the soluble sugar content of OGC5-1-2 or in the soluble sugar and proline contents of OGC13-4-6 compared to the wild type (Fig. 5A, B). The proline content in OGC5-1-2 remained unchanged after PEG treatment. Consequently, it was higher than that in the wild type before treatment but lower after treatment.",
+      "textSha256": "609e211bb40b1dafc13ca9b71540e7d53508d28d5170f1d3d802123d281d4ed6",
+      "section": "Metabolites and membrane integrity under mild osmotic stress",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:62778cc7e80d5a7f756ec5d8ea332e1ed358cda4868c0bb84beace02ff0829f9",
+      "text": "Phosphoglycolate is produced by Rubisco (ribulose-1,5-bisphosphate carboxylase/oxygenase) when O2 substitutes for CO2 in the first reaction of photosynthetic carbon fixation. The primary function of photorespiration is to recycle this toxic compound back to phosphoglycerate, which is then used to regenerate RuBP via the Calvin-Benson cycle [1, 2]. This process involves the release of CO2, resulting in a net loss of 25–30% of fixed carbon in C3 plants [3, 4]. To enhance photosynthetic efficiency, several photorespiratory bypasses have been successfully established in Arabidopsis thaliana [5, 6], potato [7, 8], Camelina sativa [9], tobacco [10] and rice [11–15]. These modifications have been shown to improve plant photosynthetic efficiency and biomass accumulation.",
+      "textSha256": "62778cc7e80d5a7f756ec5d8ea332e1ed358cda4868c0bb84beace02ff0829f9",
+      "section": "Background",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:6779888a07736986331653dfb82dde1b6bc8c6e4471cac6d44a14cbe9ebb89e0",
+      "text": "h hygromycin B for one week, homozygous lines were selected based on their segregation ratio.",
+      "textSha256": "6779888a07736986331653dfb82dde1b6bc8c6e4471cac6d44a14cbe9ebb89e0",
+      "section": "Plasmid construction and generation of transgenic rice plants",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:6b2ce0372b78216808966011aa045f08bfea3be189671d50df3885f8103bcfd8",
+      "text": "Prior to the construction of the multi-gene vector, we confirmed the coordinated expression of the inducible promoters and the rc2 sequence by using a transient assay. After transforming rice protoplasts with plasmids carrying the inducible promoter-rc2-gfp cassettes and treating them with ABA, we examined GFP expression and localization. The results showed that the promoters coordinated well with the rc2 sequence: all three effectively drove gfp expression, and the GFP was correctly targeted to chloroplasts, similar to the control with the p35S promoter (Fig. 1B).",
+      "textSha256": "6b2ce0372b78216808966011aa045f08bfea3be189671d50df3885f8103bcfd8",
+      "section": "Construction of the inducible bypass in rice",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:73069b34fc86c69794b3038bd3e07b2c4aff5796a7c70f0acb6cf6bb508e90ac",
+      "text": "Primers used for fragment amplification and vector construction are listed in Table S1.",
+      "textSha256": "73069b34fc86c69794b3038bd3e07b2c4aff5796a7c70f0acb6cf6bb508e90ac",
+      "section": "Plasmid construction and generation of transgenic rice plants",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:73a4b92f1cee3b79257597117b69e1bede7b0f43a785c3fbf99859fa58beff3a",
+      "text": "All data analysis was performed using IBM SPSS Statistics. SigmaPlot was used to generate the statistical figures.",
+      "textSha256": "73a4b92f1cee3b79257597117b69e1bede7b0f43a785c3fbf99859fa58beff3a",
+      "section": "Metabolites profiling",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:7ccb9824c133a99ed75d90832cc445dd74b91d639b0eaf47b4739ff67709817b",
+      "text": "Shen et al. [11] constructed a GOC photorespiratory bypass in rice chloroplasts. This bypass consisted of three rice enzymes: glycolate oxidase (GLO), oxalate oxidase (OxO), and catalase (CAT), all expressed under the control of the constitutive p35S or pUbi promoters. This modification improved the photosynthetic productivity of the transgenic plants. Similarly, a modified, constitutively expressed GOC bypass was constructed in potato, which also led to a significant increase in per-plant yield [8]. These studies demonstrate that the GOC pathway is an effective and widely applicable photorespiratory bypass across diverse plant species.",
+      "textSha256": "7ccb9824c133a99ed75d90832cc445dd74b91d639b0eaf47b4739ff67709817b",
+      "section": "Background",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:863dee6d3bfbf8ea539ba3e7a6296d82d0b1e0c2e32c66e019601fec667d2ace",
+      "text": "Furthermore, although our previous work showed that single-gene transformation promoter-OsOxO3 achieved high OxO enzyme activity upon stress induction [23]—due to less resource consumption compared to multi-gene expression—OGC multi-gene plants likely suffer from insufficient translational capacity upon induction, leading to reduced synthesis of the target proteins. Similar resource trade-offs have been reported by Liang et al. [50] and Kasuga et al. [51, 52], who ultimately alleviated the growth retardation caused by constitutive expression by using inducible promoters.",
+      "textSha256": "863dee6d3bfbf8ea539ba3e7a6296d82d0b1e0c2e32c66e019601fec667d2ace",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:8ff3523b1ea310bd8c4783a3e342ba39e49b365503667ec8c8a70d692624d719",
+      "text": "Rice protoplasts were isolated from the leaf sheaths of 10-day-old seedlings following the method described by Zhang et al. [29]. The protoplasts were transfected with plasmids carrying the inducible promoter-rc2-gfp cassette and then cultured in WI solution supplemented with 100 µM ABA for 18 h. GFP fluorescence was observed using a confocal laser scanning microscope (Carl Zeiss LSM7 DUO; 780&7Live, Jena, Germany). Protoplasts expressing the p35S promoter-rc2-gfp cassette and cultured in the absence of ABA served as the control.",
+      "textSha256": "8ff3523b1ea310bd8c4783a3e342ba39e49b365503667ec8c8a70d692624d719",
+      "section": "Subcellular localization",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:999f7a0db9ee2f3460f8f21c31db84ceec104847fb5486c2157986dd1bd9cc61",
+      "text": "The tolerance of OGC plant under mild osmotic stress was also evaluated using long-term PEG treatments. As shown in Fig. 4C, both transgenic lines OGC5-1-2 and OGC13-4-6 displayed growth comparable to that of the wild type under both long-term continuous treatment (70 d) and 30 days PEG following 40 days recovery conditions, with no improvement in mild osmotic stress tolerance.",
+      "textSha256": "999f7a0db9ee2f3460f8f21c31db84ceec104847fb5486c2157986dd1bd9cc61",
+      "section": "Activities of the target enzymes and tolerance under mild osmotic stress",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:9c6ec0e44f1afdf6550d3ba670b820af306a64fba9b4bad2d14508ccbddc22d6",
+      "text": "Enzyme activity assays revealed that: under control conditions, the activities of the three enzymes in OGC plants were comparable to or lower than those in the wild type. And under drought conditions, the GLO and OxO activities in lines OGC5-1-2, 9-1-6, and 13-4-6 were slightly elevated compared to the wild type, while no increase in CAT activity was observed in any of the four lines (Fig. 2B).",
+      "textSha256": "9c6ec0e44f1afdf6550d3ba670b820af306a64fba9b4bad2d14508ccbddc22d6",
+      "section": "Gene expression and tolerance of OGC plants under drought stress",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:a23f94e958604eaff724a1f70be1333ea6e7fb3866da7bc9fa5cfb41ee265b8b",
+      "text": "The differential activity responses of the three enzymes under stress may be attributed to several factors. First, GLO and CAT exhibited considerable basal activities under normal conditions, whereas OsOxO homologs showed no detectable background expression. Second, the three inducible promoters displayed slightly different responsiveness to stress, resulting in variable transcript levels of the target genes. Third, the intrinsic catalytic properties of the three enzymes differ; thus, even with comparable protein accumulation, their activities would not be expected to change in perfect parallel [8, 11].",
+      "textSha256": "a23f94e958604eaff724a1f70be1333ea6e7fb3866da7bc9fa5cfb41ee265b8b",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:a99902c3ae2febbc775597301bf4735794dc6577dbb34cce89e7deb35d7791f9",
+      "text": "Well-germinated rice seeds were planted in rubber basins (bottom/top diameter: 19/25 cm; height: 12 cm) containing a soil-sand mixture (1:1, v/v) with a soil depth of 4.5 cm for drought treatments or cultured in Kimura B solution for ABA or PEG-6000 treatments. For transcriptional, western blot and enzymatic analyses under drought stress, water was withheld from three-week-old seedlings. Leaf samples were collected at three time points: under control conditions, after all leaves were completely rolled for 16 h (CLR-16 h), and following 48 h of rewatering (Rewatered for 48 h). These time points were selected based on our previous time-course analysis, in which the transcription of all three stress-inducible promoters reached peak levels at CLR-16 h, while enzyme activity continued to increase from CLR-16 h to 48 h after rewatering [23]. For severe drought treatment, water was withheld from three-week-old seedlings until all leaves were fully desiccated and leaf sheaths showed wilting. Water was then restored, and recovery was monitored for one week. For ABA or short-term PEG treatments, three-week-old hydroponically grown seedlings were treated with Kimura B solution containing eith",
+      "textSha256": "a99902c3ae2febbc775597301bf4735794dc6577dbb34cce89e7deb35d7791f9",
+      "section": "Plant cultivation and stress treatments",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:aa040461afb3fc4b7e705b22f484a156be7cdebceb8889771dfcffd8f52073b5",
+      "text": "Under normal growth conditions, OGC plants did not exhibit significant phenotypic differences from wild type plants (Fig. 1C). Notably, phenotypes observed in constitutively expressed GOC transgenic plants, such as increased biomass and altered leaf color [8, 11], were absent in the OGC lines. Furthermore, the OGC plants showed no growth retardation (Fig. 1C-G), indicating that the inducible photorespiratory bypass does not affect plant growth in the absence of stress, which aligns with our design objective.",
+      "textSha256": "aa040461afb3fc4b7e705b22f484a156be7cdebceb8889771dfcffd8f52073b5",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:ad76ea60eb63aedce1ad086e286c246e3a03b14384fab56c49d9f357168c83a8",
+      "text": "The transcriptional analysis showed that (Fig. 2A): under control conditions, no basal expression was detected for OsGLO3 (pOsLEA3-1-driven) or OsOxO3 (pOshox24-driven), while OsCATC (pRab21-driven) exhibited low basal expression in addition to its endogenous expression. Under drought stress, with the exception of line OGC1-1-5, the other three lines (OGC5-1-2, OGC9-1-6, and OGC13-4-6) showed high induction of OsGLO3, OsCATC, and OsOxO3. At the peak of stress (CLR-16 h), mRNA levels for all three genes rose to dozens of times the level of OsActin1, and returning to lower levels after rewatering.",
+      "textSha256": "ad76ea60eb63aedce1ad086e286c246e3a03b14384fab56c49d9f357168c83a8",
+      "section": "Gene expression and tolerance of OGC plants under drought stress",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:b892b5106949f2cbe43de516631a8c4cfc8410463dc2a311ecf55537a36e0ea6",
+      "text": "Protein expression at the peak of stress (CLR-16 h) was assessed by Western blot analysis following SDS-PAGE, using an anti-His antibody for GLO and CAT and a polyclonal antibody for OxO. For CAT and GLO, faint bands were detected in lines OGC5-1-2 and OGC13-4-6, while no bands were observed in lines OGC1-1-5 and OGC9-1-6(Fig. 2C). For OxO, a previously characterized stress-inducible promoter-OsOxO3 line (pOshox24-OsOxO3-19-2-1) [23] serving as the positive control and treated with the same drought treatment, no OxO hybridization signals were obtained in any of the four OGC lines.",
+      "textSha256": "b892b5106949f2cbe43de516631a8c4cfc8410463dc2a311ecf55537a36e0ea6",
+      "section": "Gene expression and tolerance of OGC plants under drought stress",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:c5c23b0bd5398b8d8d323ea478358099d4acd1ce87d8cf939581f8a11f9f8732",
+      "text": "Abiotic stresses such as drought can enhance photorespiration, leading to an increased loss of carbon fixed by photosynthesis [38]. Building upon successful developments in rice photorespiratory bypass engineering [11] and the characterization of drought-inducible promoters [23], we constructed a stress-inducible GOC photorespiratory bypass in rice. This system was designed to elevate intracellular CO2 concentration under drought and other abiotic stresses (Fig. 1A).",
+      "textSha256": "c5c23b0bd5398b8d8d323ea478358099d4acd1ce87d8cf939581f8a11f9f8732",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:c5fc9a28def6de3144dbbbabfae8e0e5bf4b8e39067555f0df89217d73a787cf",
+      "text": "For the measurement of soluble sugars and proline, the whole plant (excluding roots) was sampled. For other analyses, the second leaf from the top of seedlings or the flag leaf from grain-filling plants was collected.",
+      "textSha256": "c5fc9a28def6de3144dbbbabfae8e0e5bf4b8e39067555f0df89217d73a787cf",
+      "section": "Plant cultivation and stress treatments",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:d00b4ddd623b2c9eafdd593bab722ca93734699bed51df96b63fd0dec2b6acdd",
+      "text": "Given the high levels of target gene mRNA detected in OGC plants (Fig. 2A), transcriptional gene silencing caused by DNA methylation or T‑DNA insertion [39, 40] is unlikely. Similarly, co-suppression [41–43] between the transgenes and endogenous homologs is also unlikely, given the high mRNA levels and the fact that OsGLO3 and OsOxO3 show no detectable basal expression (Fig. 2A).",
+      "textSha256": "d00b4ddd623b2c9eafdd593bab722ca93734699bed51df96b63fd0dec2b6acdd",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:d083e4e9bc4d083aae09a2a7998a0fe6d2af06368c865779fb3f59d31b1097d8",
+      "text": "By utilizing Cre/loxP homologous recombination technology, a multi-gene expression vector (OGC-pYL1305) containing three target genes, OsOxO3, OsGLO3, and OsCATC, was constructed. In this vector, the expression of OsOxO3, OsGLO3, and OsCATC is driven by the inducible promoters pOshox24, pOsLEA3-1, and pRab21, respectively (Fig. S1). After transforming the multi-gene vector into rice via Agrobacterium-mediated transformation, homozygous screening was performed using hygromycin B selection, resulting in the isolation of several homozygous lines. Under normal growth conditions, the homozygous lines exhibited similar growth phenotypes to the wild type (wt) in the field (Fig. 1C). While some lines showed variations in plant height, only one line (OGC5-1-2) displayed a reduced seed-setting rate compared to wt. No significant differences were observed in leaf length, tiller number, or seed-setting rate among the other lines relative to wt (Fig. 1D-G).",
+      "textSha256": "d083e4e9bc4d083aae09a2a7998a0fe6d2af06368c865779fb3f59d31b1097d8",
+      "section": "Construction of the inducible bypass in rice",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:d402ea7562172e94b2bdbfadc11300ab96d6955c01c55321a3040e2f60280e46",
+      "text": "For phenotypic evaluation under normal conditions, well-germinated transgenic and wild type (wt) rice seeds (Zhonghua11; Oryza sativa L. subsp. japonica Kato) were planted in Kimura B solution and maintained them in a greenhouse (average temperature: 30/25°C (day/night), photoperiod of 14 h day/10 h night, relative humidity 60–80%, and 600–1000 µmol m− 2 s− 1 of photosynthetically active radiation) for three weeks. The seedlings were then transplanted into paddy fields to complete their growth.",
+      "textSha256": "d402ea7562172e94b2bdbfadc11300ab96d6955c01c55321a3040e2f60280e46",
+      "section": "Plant cultivation and stress treatments",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:d4f5ecdb7dd08d71f7bb3f7104a9a30fdcb9c7fa32eebf9b5d06b63c4c774620",
+      "text": "To assess the physiological impact of osmotic stress on cellular integrity, we measured electrolyte leakage (EL) as an indicator of membrane damage. Following treatment with 15% PEG-6000, EL values peaked at 6 h (Fig. 5C). At this time point, EL reached 11% for OGC5-1-2 and 20% for OGC13-4-6, compared to only 7% for the wild type. The EL for OGC13-4-6 was significantly higher than that of the wild type at both 6 and 12 h, indicating greater membrane damage under osmotic stress.",
+      "textSha256": "d4f5ecdb7dd08d71f7bb3f7104a9a30fdcb9c7fa32eebf9b5d06b63c4c774620",
+      "section": "Metabolites and membrane integrity under mild osmotic stress",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:dc42a238dae2895e1775a58d14badc22507ed74a04fe5e886b9cff6e322a9bba",
+      "text": "We simulated mild osmotic stress using 15% PEG-6000 [36, 37] and subjected the OGC plants to both short-term (144 h) and long-term (70 d) treatments. Enzyme activity analysis revealed that under both short-term and long-term PEG treatments, only the activity of OxO increased, while the activities of GLO and CAT showed no difference compared to the wild type (Fig. 4A, B).",
+      "textSha256": "dc42a238dae2895e1775a58d14badc22507ed74a04fe5e886b9cff6e322a9bba",
+      "section": "Activities of the target enzymes and tolerance under mild osmotic stress",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:e289ba88aa9ff346edaea87d63eda4fd2648869a613a4f203b1f73e7b08a1d39",
+      "text": "Taken together, the insufficient synthesis of the target enzymes under stress, or failed import into chloroplasts followed by degradation, or a combination of both, consumes lots of resources and diverts energy from endogenous stress defenses, causing net tolerance to decrease rather than increase (Figs. 2D, 4C and 5).",
+      "textSha256": "e289ba88aa9ff346edaea87d63eda4fd2648869a613a4f203b1f73e7b08a1d39",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:e7b0708f2fee9854a27af189f542f8edd481578a3a6660421a4bca76e84ca3a5",
+      "text": "slation → degradation) that consumes large amounts of ATP and amino acids while potentially diverting resources from other stress‑response pathways. Therefore, although we used an optimized chloroplast targeting signal peptide RC2 with higher import efficiency [25] and validated its cooperative expression with each inducible promoter in rice protoplasts (Fig. 1B), chloroplast import of the target protein under stress conditions still could not be achieved.",
+      "textSha256": "e7b0708f2fee9854a27af189f542f8edd481578a3a6660421a4bca76e84ca3a5",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:f54523b0cce2cbade318b4f901134e8c5404546bdeeb4abc558cce3464f2d968",
+      "text": "Soluble sugar extraction involved boiling 100 mg of chopped, PEG-treated rice tissues twice in a water bath (30 min each). The extracts were then assayed with phenol-sulfuric acid, and absorbance was read at 490 nm against a glucose standard curve. Proline was extracted from 500 mg of tissue by homogenization in 5 ml of 3% sulfosalicylic acid and a 10 min boiling water bath, with quantification following Bates et al. [34]. Electrolyte leakage (EL) from PEG-treated leaves was evaluated via conductivity measurement, and the EL value was calculated according to the formula: EL = (ECi/ECt - Ci/Ct) × 100% [35] (ECi: the electrical conductivity of the treated sample; ECt: the electrical conductivity of the treated sample after boiling, Ci: the electrical conductivity of the control sample; Ct: the electrical conductivity of the control sample after boiling.)",
+      "textSha256": "f54523b0cce2cbade318b4f901134e8c5404546bdeeb4abc558cce3464f2d968",
+      "section": "Metabolites profiling",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:f5babac1b2c68494fd7afc7257a7e27d5b5e6162d431182ba10624e7947b79f2",
+      "text": "To test the drought tolerance of OGC plants, severe drought treatment and rehydration were applied to three-week-old OGC seedlings. The recovery status was observed for one week after rehydration, and the results showed that all the four OGC transgenic lines exhibited weaker recovery capabilities compared to the wild type plants after severe drought treatment (Fig. 2D). We also subjected two constitutively expressed GOC lines (seeds were kindly provided by Professor Peng Xinxiang’s group at South China Agricultural University) to the same drought and rewatering treatment, and the results showed that these lines also exhibited lower drought tolerance than the wild type plants (Fig. S2).",
+      "textSha256": "f5babac1b2c68494fd7afc7257a7e27d5b5e6162d431182ba10624e7947b79f2",
+      "section": "Gene expression and tolerance of OGC plants under drought stress",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12870-026-09975-9:f994d748be56a60c9c756af2130c89a439d15f2aa488cac75d41f685ed02beb9",
+      "text": "We acknowledge as a limitation that photosynthetic parameters (e.g., net photosynthetic rate, stomatal conductance, intercellular CO₂, and chlorophyll fluorescence) were not measured under stress. Since the inducible GOC bypass did not produce detectable protein accumulation or elevated enzyme activities, we considered that such measurements would not provide meaningful interpretation regarding bypass function. Our conclusions are therefore drawn from protein/enzyme activity and stress phenotyping, which directly report the functional status of the engineered pathway. We also acknowledge that, because the transgenic materials were no longer available, direct molecular confirmation of full-length transgene cassette integration (e.g., full-cassette sequencing or Southern blot) could not be performed; therefore, the evidence supporting cassette integrity is indirect.",
+      "textSha256": "f994d748be56a60c9c756af2130c89a439d15f2aa488cac75d41f685ed02beb9",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849827",
+        "doi": "10.1186/s12870-026-09975-9",
+        "url": "https://doi.org/10.1186/s12870-026-09975-9",
+        "title": "Transcript-protein decoupling of chloroplast targeted enzymes in a stress inducible GOC photorespiratory bypass in rice",
+        "authors": [
+          "Haiyan Teng",
+          "Ziying Liu",
+          "Ruijun Wang",
+          "Xiuli Shen",
+          "Junling Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebc50b06a3577711b2724d527427df8cb816f50890df527ed0dc90c9f46f063c",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849827&retmode=xml",
+        "retrievalSha256": "97b7c2a4a15fcff3ef88f73dd419681ebed1e0c433ed9e7c206a6bdcc697cbd8"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

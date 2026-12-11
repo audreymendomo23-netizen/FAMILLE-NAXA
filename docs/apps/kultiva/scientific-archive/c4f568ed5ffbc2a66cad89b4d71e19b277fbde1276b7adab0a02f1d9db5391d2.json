@@ -1,0 +1,1534 @@
+{
+  "source": {
+    "pmcid": "PMC13844611",
+    "doi": "10.3389/fpls.2026.2004797",
+    "url": "https://doi.org/10.3389/fpls.2026.2004797",
+    "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+    "authors": [
+      "Ganggang Zhang",
+      "Yuxin Jiang",
+      "Yang Wang",
+      "Jingyang Feng",
+      "Xueying Huo",
+      "Gongqiao Zhang"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+    "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fpls.2026.2004797:018bd9953543a373d9980277113888bac384668df0ef0136cc5e9f9f60be5b56",
+      "text": "In the inner (structural) model, path coefficients with absolute values > 0.2 were considered meaningful, and their significance was tested using bootstrapping with 1000 resamples (* P < 0.05, ** P < 0.01, *** P < 0.001). Direct, indirect, and total effects were further decomposed to quantify the relative contributions of each pathway through which the overstory influences seedling traits. Model performance was evaluated using the coefficients of determination (R2) of the endogenous latent variables (R2 > 0.75 indicating strong explanatory power) and the goodness-of-fit (GoF) statistic (GoF > 0.7 = excellent; 0.5-0.7 = acceptable; < 0.5 = model refinement required).",
+      "textSha256": "018bd9953543a373d9980277113888bac384668df0ef0136cc5e9f9f60be5b56",
+      "section": "Data analysis and modeling construction",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:0576d4a76772a0fb958770659c4c106c5b2478c95623ff7775ddb9c9c60031ac",
+      "text": "rub = -0.259) indicating that overstory effects on seedling functional trait variation are transmitted primarily through soil-mediated processes rather than through direct overstory effects or understory mediation under contrasting aspects. These findings support an overstory-driven, aboveground-belowground framework for understanding seedling functional trait variation in semiarid plantations and suggest that coordinating stand-structure regulation with soil management may represent a promising, though untested, option for facilitating seedling establishment. Further multi-site and manipulative studies, including direct monitoring of seedling establishment and survival, are needed to test the generality of this soil-mediated pathway and to link it to demographic outcomes.",
+      "textSha256": "0576d4a76772a0fb958770659c4c106c5b2478c95623ff7775ddb9c9c60031ac",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:0613c7000f9e1c3848b39ffedb3b78e7ea56e59dab775376357c5188f8c07ea7",
+      "text": "A partial least squares path model (PLS-PM) was constructed using the plspm package in R version 4.5.2 (Latan and Noonan, 2017; Sanchez et al., 2025; R Core Team, 2026) to test the hypothesized relationships among overstory structure, understory vegetation, soil properties, and seedling functional traits. The model comprised five latent variables (i.e., Overstory, Shrub, Herb, Soil, and Seedling). All specified as reflective (Mode A) constructs. According to the a priori hypotheses, overstory structure directly affects the shrub layer, herb layer, soil properties, and seedling traits; the shrub and herb layers influence soil properties and seedling traits; and soil properties directly affect seedling traits.",
+      "textSha256": "0613c7000f9e1c3848b39ffedb3b78e7ea56e59dab775376357c5188f8c07ea7",
+      "section": "Data analysis and modeling construction",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:13c2f840502f196cb7d0ac024456e939a0e11d94c495883466f2426869d6544f",
+      "text": "Soil acted as the critical mediating pathway linking overstory structure to seedling trait variation under contrasting aspects. In these semiarid rocky mountains, soil resource limitation likely constitutes a more pressing bottleneck than light availability (Puettmann and Ammer, 2007; Liang and Wei, 2021; Wang et al., 2022). The strong direct effect on seedling traits (β = -0.839, P < 0.01; R2 = 0.762) aligns with the resource acquisition-conservation trade-off framework (Wright et al., 2004; Reich, 2014): seedlings are particularly sensitive to soil chemistry because their shallow, underdeveloped root systems poorly buffer spatial variability in these resource-poor soils. Crucially, the non-significant direct overstory pathway (β = 0.123, P > 0.05; Figure 7) does not diminish the importance of stand structure, whose total effect on seedling traits reached 0.613, but redefines its role from a direct environmental filter to a shaper of soil properties: complex canopies alter litter inputs, decomposition microenvironments, and microbial or mycorrhizal activity, thereby reshaping soil chemistry (total effect on Soil, −0.740) and indirectly driving adaptive shifts in seedling traits (t",
+      "textSha256": "13c2f840502f196cb7d0ac024456e939a0e11d94c495883466f2426869d6544f",
+      "section": "The soil-mediated effect of overstory structure on seedling traits",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:173b38bfccdd1abc7b47aeab93d5a8166ac168b9e5dd7b13b0579503b9dcef06",
+      "text": "Soil water content (SWC) was determined gravimetrically by oven-drying at 105°C to constant mass. Soil pH was measured using a pH meter in a 1: 2.5 (soil: water) suspension. Soil organic carbon (SOC), total phosphorus (TP), and total nitrogen (TN) were determined using the potassium dichromate volumetric, molybdenum-antimony resistance colorimetric, and Kjeldahl methods, respectively. Available phosphorus (AP) was determined by NaHCO3 extraction and the molybdenum blue colorimetric method. Soil ammonium nitrogen (NH4+−N) and nitrate nitrogen (NO3–−N) were extracted with KCl and quantified using a continuous-flow analyzer (Auto Analyzer 3, SEAL Analytical, Germany).",
+      "textSha256": "173b38bfccdd1abc7b47aeab93d5a8166ac168b9e5dd7b13b0579503b9dcef06",
+      "section": "Measurement and calculation of indicators",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:1ee112ae97cac67b1abba1159ca016fadd5eb5abd307d886acccac14cc0f0583",
+      "text": "otal indirect effect, β = 0.490, approximately fourfold the direct effect; Figure 7) (Augusto et al., 2002; Prescott, 2010; Freschet et al., 2012; Bardgett and van der Putten, 2014). Where soil resources are the primary bottleneck, direct benefits of canopy light regulation remain secondary until soil constraints are alleviated, supporting the soil-mediated cascade as the dominant pathway.",
+      "textSha256": "1ee112ae97cac67b1abba1159ca016fadd5eb5abd307d886acccac14cc0f0583",
+      "section": "The soil-mediated effect of overstory structure on seedling traits",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:23bdfaec432a7ac1e413d9b38417101c2c10ecf35d4ae6c23623a37d9f330bf8",
+      "text": "hieving nature-based sustainable development goals and delivering multiple social and environmental benefits.",
+      "textSha256": "23bdfaec432a7ac1e413d9b38417101c2c10ecf35d4ae6c23623a37d9f330bf8",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:26724d1c21cbb359da35c2a6a2de0a5ee34d6313461a45498f5777be52d21fe4",
+      "text": "ent forest area in the Taihang Mountains (Wang et al., 2023). Previous studies on oak regeneration in the Taihang Mountains have primarily focused on rodent-mediated seed dispersal (Yu et al., 2023), natural regeneration among different forests (Yang et al., 2014), and natural regeneration characteristics (Hu et al., 2025). However, few studies have explored the relationships between seedling functional traits and environmental conditions, particularly overstory structural diversity, in rocky mountainous regions.",
+      "textSha256": "26724d1c21cbb359da35c2a6a2de0a5ee34d6313461a45498f5777be52d21fe4",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:27506361fd81c25f8093f1e30993d3017106ce95a498d141caa27c7cd0ac1080",
+      "text": "Overstory structure of oak forest had significant positive direct effects on the shrub layer (β = 0.569, P < 0.05) and herb layer (β = 0.622, P < 0.05) (Figure 7) in semiarid mountainous regions, meaning increased overstory structural complexity was associated with better-developed understory vegetation. Rather than merely intensifying below-canopy light competition, complex overstories appeared to promote understory establishment by buffering radiation and temperature extremes, reducing soil evaporation, and increasing litter cover, thereby creating favorable microhabitats (Breshears et al., 1997; Díaz-Calafat et al., 2023; Ullah et al., 2024). This aligns with the stress-gradient hypothesis and nurse effects, whereby facilitation exceeds competition under dominant drought stress (Bertness and Callaway, 1994; Al-Namazi and Bonser, 2020), and with the enhancement of environmental heterogeneity and niche availability by structural complexity (Forrester and Bauhus, 2016).",
+      "textSha256": "27506361fd81c25f8093f1e30993d3017106ce95a498d141caa27c7cd0ac1080",
+      "section": "Overstory structure drives understory vegetation and soil properties",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:2c1a9a3fd35f772c30f78e0d3bc344404b4a06333cdceee702336f8aae15d7ea",
+      "text": "Because overstory structure influenced seedling traits mainly through the soil-mediated pathway (Figure 7), our results suggest that plantation management in the rocky Taihang Mountains may benefit from shifting from traditional light regulation toward an aboveground–belowground coupled paradigm. However, this paradigm remains to be tested in the field. Such a shift is consistent with plant–soil feedback theory (van der Putten et al., 2013; Bardgett and van der Putten, 2014; Liang and Wei, 2021; Wang et al., 2022). Accordingly, the interventions outlined below are proposed as potential management options inferred from the observed pathways, rather than proven prescriptions. First, enhancing overstory structural complexity through moderate thinning, retention of small-diameter trees, and enrichment planting of native broadleaved species remains essential. However, we suggest that the primary goal of these interventions may shift from increasing understory light to optimizing soil properties, specifically, improving the availability rather than the stocks of soil phosphorus across the observed surface-soil pH range. By diversifying litter inputs and regulating decomposition, structur",
+      "textSha256": "2c1a9a3fd35f772c30f78e0d3bc344404b4a06333cdceee702336f8aae15d7ea",
+      "section": "Implications for the ecological management of plantations",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:3785e4bf63dc8ab35f2b55f9285fb0129dd4cabd24c3bb6c57a1d335568397f4",
+      "text": "The two gradients were thus coupled rather than antagonistic: overstory structure shifted seedlings toward acquisitive features indirectly by lowering soil pH and TP, whereas the soil gradient shifted them toward conservative features through phosphorus constraint (β = -0.839, P < 0.01)–and because overstory structure negatively affected soil properties (total effect on Soil, -0.740; Figure 7), its influence was expressed mainly through this soil-mediated pathway (indirect effect, 0.490, versus a non-significant direct effect of 0.123). The coordinated trait variation therefore represents an adaptive balance between resource capture and tissue conservation along the leaf economics spectrum, governed by the aboveground–belowground cascade (Reich, 2014; Shen et al., 2019; Feng et al., 2022). Notably, this cascade was expressed aboveground but not belowground: root C, N, and C:N ratios showed no significant differences between aspects, consistent with the greater phenotypic plasticity of leaves than of root tissues along resource gradients, the latter being buffered by stoichiometric homeostasis (Sterner and Elser, 2002).",
+      "textSha256": "3785e4bf63dc8ab35f2b55f9285fb0129dd4cabd24c3bb6c57a1d335568397f4",
+      "section": "Overstory and soil drive divergent seedling trait trade-offs",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:3acc3dd44fccd09325914addfd62688cd459ead3df9c887992a1d87ad8c50484",
+      "text": "Spearman’s rank correlation analysis revealed that OH and OM were significantly and positively correlated with LN (both P < 0.001), LA (P < 0.05) and LW (P < 0.05), whereas pH and TP exhibited significant negative correlations with LN (P < 0.001 and P < 0.05, respectively), LA (P < 0.05 and P < 0.01, respectively) and LW (P < 0.01 and P < 0.05, respectively) (Figure 6). In addition, CV, OJ, HN and HC were positively correlated with LN (all P < 0.05), and TP was negatively correlated with LP (P < 0.05). In contrast, OH and OM (both P < 0.01), as well as OJ (P < 0.05), were negatively correlated with LCN, whereas pH (P < 0.001) and TP (P < 0.01) were positively correlated with LCN. Notably, LL showed no significant correlation with any of the measured environmental factors. Consistent with the correlation results, RF analysis identified pH and TP as the most important predictors of LCN, LN, LA and LW, followed by OH and OM, whereas LP and LL were relatively insensitive to environmental variation.",
+      "textSha256": "3acc3dd44fccd09325914addfd62688cd459ead3df9c887992a1d87ad8c50484",
+      "section": "Variable importance and correlation for seedlings",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:44d1ffa4415d4484395a9bd6e7399ad1d2ade4a6ef136d556361b211524cc3e2",
+      "text": "Overstory mingling (OM) was significantly higher on shady slopes than on sunny slopes (P < 0.001). In contrast, crowding (OC), uniform angle index (OW), and dominance (OU) did not differ significantly between the two slope aspects (all P > 0.05). Overall, shady-slope stands showed greater species mingling.",
+      "textSha256": "44d1ffa4415d4484395a9bd6e7399ad1d2ade4a6ef136d556361b211524cc3e2",
+      "section": "Structural diversity of the overstory",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:4b3b5e6738a2e9827c8cd0d7e40aa0c6b1d5fe6e779a3e739655b9d62171e1fa",
+      "text": "ent in nitrogen-rich photosynthetic tissue than in structural tissue (Wright et al., 2004; Reich, 2014). Because SLA and LDMC were not quantified, light acclimation and nutrient-driven acquisitiveness cannot be fully disentangled here, and the strategy assignment should be viewed as tentative.",
+      "textSha256": "4b3b5e6738a2e9827c8cd0d7e40aa0c6b1d5fe6e779a3e739655b9d62171e1fa",
+      "section": "Overstory and soil drive divergent seedling trait trade-offs",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:4ca338f092c5e884ab52e440a37342f9b47e515b00376d98b19407a3ea2799de",
+      "text": "miarid rocky plantations, accounting for 82% of the total stand area.",
+      "textSha256": "4ca338f092c5e884ab52e440a37342f9b47e515b00376d98b19407a3ea2799de",
+      "section": "Study sites",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:4f594241bfa120f5c5ded3579479b986f1d90a68c99be71278d8aa5ddf597104",
+      "text": "The Henan Xiaolangdi National Field Scientific Observation and Research Station for Forest Ecosystem is located in the southern piedmont of the Taihang Mountains in the middle Yellow River reaches, China (Figure 1). Situated at the transition between China’s second and third geomorphic steps, the Taihang Mountains form an important watershed between the Loess Plateau and the North China Plain, regulating runoff, conserving soil, and shielding the densely populated North China Plain from dust storms and flooding (i.e., serving as a vital ecological barrier in central China and a key node in China’s national ecological security pattern). It has a warm-temperate continental monsoon climate, with a mean annual temperature of 14.6°C and mean annual precipitation of 860 mm, and an elevation ranging from 211 to 451 m. Dominated by brown soils and leached cinnamon soils developed from weathered limestone parent material, the local soils feature poor structure, high gravel content, strong stoniness, and low water-holding capacity. The vegetation is dominated by warm-temperate deciduous broad-leaved forests and mixed conifer-broadleaf forests. Q. variabilis acts as the dominant species in se",
+      "textSha256": "4f594241bfa120f5c5ded3579479b986f1d90a68c99be71278d8aa5ddf597104",
+      "section": "Study sites",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:53aaf8c2be6e23dd5ebdbc9c698d12ad839a7ff0ea851cb0e28e3dae4e48e7fc",
+      "text": "Several limitations qualify these findings and define priorities for future work. First, the single-time observational design cannot resolve temporal lags and feedbacks among overstory structure, soil dynamics, and seedling responses. In addition, slope aspect was not explicitly modeled, although observed aspect contrasts were consistent with the overstory-to-soil pathway. Therefore, long-term permanent plots across contrasting topographies with repeated measurements and aspect-explicit analyses would help verify causal directions and boundary conditions (Guo and Gifford, 2002; Punchi-Manage et al., 2013; Eisenhauer et al., 2015; Thorson et al., 2024). Second, understory effects were represented as linear paths, whereas they are often nonlinear and stage-dependent—the divergent total effects of shrubs (-0.259) and herbs (0.230) hint at such regulation. Thus, nonlinear or threshold-detection approaches could locate the facilitation-competition tipping point (Mallik, 2003; Nilsson and Wardle, 2005). Third, the soil construct, restricted to pH and TP for parsimony, omits soil water content, likely coupled with phosphorus availability in this semi-arid terrain, as well as microbial com",
+      "textSha256": "53aaf8c2be6e23dd5ebdbc9c698d12ad839a7ff0ea851cb0e28e3dae4e48e7fc",
+      "section": "Limitations and future directions",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:67f22bbbd0e88feb09ad52ce4e4d762e8484c9346c03b81b70b49f788f5b19d4",
+      "text": "Forest structural diversity is a fundamental metric for characterizing the stand composition and spatial configuration, reflecting the richness and evenness of multiple structural attributes. For the overstory layer, it was characterized by three dimensions (Hui et al., 2019; Zhao and Hui, 2020): species composition diversity, tree size differentiation diversity (Pearson, 1895; Lou et al., 2019) (Table 1). Species diversity indices were calculated for the shrub and herb layers. Canopy openness (CL) was extracted from fisheye images using GLA software (developed by Dr. Charles D. Canham, Cary Institute of Ecosystem Studies).",
+      "textSha256": "67f22bbbd0e88feb09ad52ce4e4d762e8484c9346c03b81b70b49f788f5b19d4",
+      "section": "Measurement and calculation of indicators",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:6978ebfa539526eb92b384b897dff53fcf942147179421a6c5f520f3f70cacfb",
+      "text": "The PLS-PM showed good overall fit (GoF = 0.649) (Figure 7a), and explained 32.4%, 48.3%, 57.3%, and 76.2% of the variation in the Shrub, Herb, Soil, and Seedling latent variables, respectively (R2 = 0.324, 0.483, 0.573, and 0.762).",
+      "textSha256": "6978ebfa539526eb92b384b897dff53fcf942147179421a6c5f520f3f70cacfb",
+      "section": "Multidimensional path relationships based on PLS-PM",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:6bf014c2507f4b6015e1bc2ae8f677abc01c5b4e07c1044254f11976ac07eba2",
+      "text": "In August 2025, soil samples were collected from the 0–20 cm layer using a soil auger as the understory vegetation survey and thoroughly mixed to form one composite sample within each plot. After visible roots and stones were removed, each composite sample was sealed, labeled, and transported to the laboratory. One subsample was air-dried and passed through a 2-mm sieve for the determination of soil physicochemical properties, and the other was stored at 4°C for the determination of inorganic nitrogen (NH4+−N and NO3–−N).",
+      "textSha256": "6bf014c2507f4b6015e1bc2ae8f677abc01c5b4e07c1044254f11976ac07eba2",
+      "section": "Plot establishment and field survey",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:6cf22a7cbffa5fae78b1650b992d45ff417a94048461641c41e9b39dde3e6786",
+      "text": "munities and mycorrhizal activity (van der Putten et al., 2013; Wagg et al., 2014; Feng et al., 2023). Hence, incorporating explicit mechanistic variables (e.g., enzyme activity, mycorrhizal associations) would clarify the hydro-biochemical pathways mediating regeneration (van der Heijden et al., 2008; Bardgett and van der Putten, 2014). Fourth, the structure-soil linkage lacks direct experimental validation. Accordingly, manipulative experiments with thinning intensities, gap sizes, and factorial litter treatments (removal, doubling, replacement) are needed to confirm management relevance and test whether aspect-specific responses follow the gradients inferred here (Dupuy and Chazdon, 2008; Czacharowski and Bolibok, 2025).",
+      "textSha256": "6cf22a7cbffa5fae78b1650b992d45ff417a94048461641c41e9b39dde3e6786",
+      "section": "Limitations and future directions",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:6ec1be4afdb4c4ea2db21b9f3ba89f288ce8661c3a71a62d180a8bee36659d10",
+      "text": "al interventions would be expected to alleviate potential phosphorus limitation by sustaining organic-phosphorus cycling, buffering soil moisture, and supporting mycorrhizal mobilization of phosphorus rather than to raise total phosphorus (Gamfeldt et al., 2013; Thompson et al., 2014; Forrester and Bauhus, 2016). Second, understory vegetation may warrant dynamic regulation rather than uniform removal: although it lacks a direct effect on seedlings in our model (Figure 7), it appears to assist the overstory in regulating the soil microenvironment. We therefore propose that competitive shrubs could be moderately controlled during early regeneration, whereas moderate cover should be retained after establishment to stabilize the soil surface and sustain nutrient cycling (Mallik, 2003; Nilsson and Wardle, 2005; Bardgett and van der Putten, 2014). Most crucially, soil management should be prioritized as the key actionable mediator: because the high-pH, high-TP end of the soil gradient coincides with lower soil water content (Figure 4), where constrained moisture limits phosphate diffusion and root uptake and near-neutral to mildly alkaline pH favors calcium-bound phosphorus sorption, so ",
+      "textSha256": "6ec1be4afdb4c4ea2db21b9f3ba89f288ce8661c3a71a62d180a8bee36659d10",
+      "section": "Implications for the ecological management of plantations",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:775392482556e1bad2847029f29ef3dbe36e7d754b18ace35fa1553d9276dffb",
+      "text": "Statistical analyses were performed using IBM SPSS Statistics 27.0 (IBM Corp., USA), with the plot as the unit of analysis (n = 8 per slope aspect). Normality of data distributions was assessed using the Shapiro-Wilk test and graphical diagnostics. Welch’s independent-samples t-tests were used as the primary method for comparing means between the sunny- and shady-slope stands; for variables showing marked skewness or potential outliers, Mann-Whitney U tests were additionally performed to verify the robustness of the results. All tests were two-tailed, with significance set at α = 0.05.",
+      "textSha256": "775392482556e1bad2847029f29ef3dbe36e7d754b18ace35fa1553d9276dffb",
+      "section": "Data analysis and modeling construction",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:7779b88bd19c81407fa33c09ea5ff72dc4db346d6cb5da935638a776a5519006",
+      "text": "Conversely, along the soil gradient (increasing pH and TP), seedlings shifted toward a resource-conservative strategy (lower LN and LA; Soil to Seedling, β = -0.839, P < 0.01; R2 = 0.762; Figure 7), reflecting reduced phosphorus availability in alkaline calcareous soils, where phosphate readily precipitates with calcium so that higher TP does not translate into plant-available phosphorus (Leytem and Mikkelsen, 2005). Under this constraint, seedlings appear to invest less in nitrogen- and phosphorus-rich photosynthetic machinery (lower LN and LP) and relatively more in structural, low-nutrient leaf tissue (higher LCN) (Wu et al., 2020; Chen et al., 2024).",
+      "textSha256": "7779b88bd19c81407fa33c09ea5ff72dc4db346d6cb5da935638a776a5519006",
+      "section": "Overstory and soil drive divergent seedling trait trade-offs",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:804fd28df5c33c0a5010f1853314e41d908cafb439e011f98269bc136295d6ad",
+      "text": "Spearman’s rank correlation analysis was performed to examine correlations among overstory structure, understory vegetation, soil, and seedling traits, with P values adjusted for multiple comparisons using the Bonferroni method. Analyses were performed in R version 4.5.2 using the psych package for correlation computation and the ggplot2 package for visualization. Additionally, a Random Forest (RF) regression analysis was constructed using the randomForest package to evaluate the importance of the predictor variables in predicting the seedling traits (response variables). The model was parameterized with ntree = 1000 and mtry = 5 (the default value of p/3 for regression). The percent increase in mean squared error (%IncMSE) was used as the variable importance metric. Instead of a traditional K-fold cross-validation, the inherent Out-Of-Bag (OOB) sampling mechanism of the RF algorithm was utilized to validate model robustness, from which model performance statistics, including the OOB error, explained variance (R2), and root mean square error (RMSE), were derived.",
+      "textSha256": "804fd28df5c33c0a5010f1853314e41d908cafb439e011f98269bc136295d6ad",
+      "section": "Data analysis and modeling construction",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:82569ed10eb0d7a50667da00a152d19a948306d32ac625c555c40c5042dda220",
+      "text": "Semiarid rocky mountain ecosystems are typically characterized by shallow, gravel-rich soils with limited water-retention capacity, while the composition, weathering state, and fracture network of the underlying bedrock regulate subsurface water storage and nutrient supply, thereby mediating the effects of slope aspect on forest structure and seedling regeneration (Hahm et al., 2014; Måren et al., 2015; Rempe and Dietrich, 2018). The Taihang Mountains, one of the most representative rocky mountain regions in northern China, are characterized by shallow soils and high erosion sensitivity (Zhang et al., 2024), and human activities have caused substantial ecosystem degradation there (Gong et al., 2022; Liu et al., 2022), making the region a national priority for biodiversity conservation and forestry ecological engineering (Feng et al., 2023). Since the 1950s, afforestation projects, notably the GGP, have progressively improved the regional ecological environment. Quercus variabilis is particularly suitable for vegetation reconstruction in ecologically fragile areas such as the Taihang Mountains and the Loess Plateau (Yang et al., 2014; Yu et al., 2023), accounting for 82% of the curr",
+      "textSha256": "82569ed10eb0d7a50667da00a152d19a948306d32ac625c555c40c5042dda220",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:84167dbb07154acff16bbe6aa2e4d5910dbd0a3540848ff091a7ef90f10b8802",
+      "text": "Among the direct paths to seedling traits, only soil properties had a significant effect (β = -0.839, P < 0.01), whereas the direct effects of overstory structure (β = 0.123), the shrub layer (β = -0.286), and the herb layer (β = 0.046) were non-significant (all P > 0.05).",
+      "textSha256": "84167dbb07154acff16bbe6aa2e4d5910dbd0a3540848ff091a7ef90f10b8802",
+      "section": "Multidimensional path relationships based on PLS-PM",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:90f5c4a0a7042cd9418718ef7d12da0821e8df69c406d4eb157d72956b12ccd1",
+      "text": "effects on seedling functional traits. Three hypotheses were tested: (1) overstory structural complexity directly affects understory vegetation, soil properties and seedling functional traits; (2) soil properties directly constrain seedling functional traits; and (3) overstory structure exerts a cascading effect along the vertical vegetation hierarchy, altering understory vegetation and soil properties and thereby regulating seedling functional traits. The study aims to clarify the characteristics of forest structural diversity and the mechanisms of seedling functional trait variation in mountain forests under the GGP, and to support biodiversity conservation and scientific forest management.",
+      "textSha256": "90f5c4a0a7042cd9418718ef7d12da0821e8df69c406d4eb157d72956b12ccd1",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:929110b6f5ec7dd6c6366804ffff33423b019a5cdcfd14e911b167eb128e3de6",
+      "text": "Overall, overstory structure regulated seedling functional traits predominantly through an indirect, soil-mediated pathway rather than through direct effects or via understory vegetation. The composite seedling trait gradient was strongly and negatively governed by soil properties (mainly pH and TP), whereas the shrub and herb layers acted primarily as conduits for, rather than independent regulators of, the overstory effect. These results underscore the overstory-soil-seedling linkage as the key pathway regulating forest regeneration.",
+      "textSha256": "929110b6f5ec7dd6c6366804ffff33423b019a5cdcfd14e911b167eb128e3de6",
+      "section": "Multidimensional path relationships based on PLS-PM",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:99144ca43517bd9226d70268da98fd4846b607e76238636adf1e8c3c7d4be57e",
+      "text": "All naturally regenerated seedlings (seedling height ≤ 1.3 m) within each plot were surveyed for basal diameter, seedling height, crown width, and number of main branches. Within nested quadrats, 25 vigorous seedlings with well-developed stems were randomly selected from each of three age classes (2, 4, and 6 years old), yielding 75 seedlings in total. The selected seedlings were excavated intact to preserve full root system integrity. Adhering soil was carefully removed from roots to minimize damage to root architecture. All harvested seedlings were labeled, bagged, and transported to the laboratory for further analyses.",
+      "textSha256": "99144ca43517bd9226d70268da98fd4846b607e76238636adf1e8c3c7d4be57e",
+      "section": "Plot establishment and field survey",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:a2f8e48688732555c93044cea0b19df1303ad583083ffd9842f4a5eb4c231abe",
+      "text": "ion success (Wang et al., 2022; Duan et al., 2025). Although forest seedling regeneration has been extensively studied (Puettmann and Ammer, 2007; Liu, 2025; Ta et al., 2025), the relative contributions of overstory structural complexity and soil conditions to seedling regeneration remain poorly understood in mountain forests. Most studies focus on the combined effects of stand structure and site conditions using conventional seedling indicators (e.g., seedling density, height, and basal diameter) (Long et al., 2021), and therefore cannot separate the regulatory effects of overstory structural complexity from those of soil conditions. Consequently, its independent regulatory effects remain largely unquantified. Clarifying how overstory structural complexity regulates seedling functional traits can therefore enrich mountain forest regeneration theories and provide scientific support for ecological restoration and ecosystem resilience enhancement.",
+      "textSha256": "a2f8e48688732555c93044cea0b19df1303ad583083ffd9842f4a5eb4c231abe",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:ad16b9d9a352035825a9185d95c45fefc189371e6a7f14a2a344e47aa4fd38f2",
+      "text": "Nevertheless, overstory structure exerted the strongest total effect on seedling traits (0.613; Figure 7b), comprising a non-significant direct effect (0.123) and a substantial indirect effect (0.490). This latter was mediated almost entirely by the overstory-to-soil-to-seedling chain, whereas the components mediated by the understory layers were minor and largely offsetting. The understory layers were far less influential overall: the herb layer had a total effect of only 0.230 (direct 0.046; indirect 0.183), and the shrub layer a negative total effect of -0.259 (direct -0.286; indirect 0.027).",
+      "textSha256": "ad16b9d9a352035825a9185d95c45fefc189371e6a7f14a2a344e47aa4fd38f2",
+      "section": "Multidimensional path relationships based on PLS-PM",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:ae8dfbc15fb5a9715b4c7b9179715392be831bfc3a6b950c409f452ca4135a28",
+      "text": "Sunny-slope soils had significantly higher pH (P < 0.001), total phosphorus (TP; P < 0.01; Mann-Whitney U test) and ammonium nitrogen (NH4+−N, P < 0.001), but lower soil water content (SWC; P < 0.05), than shady-slope soils (Figure 4). Soil organic carbon (SOC), total nitrogen (TN) and nitrate nitrogen (NO3–−N) did not differ significantly between the two slope aspects (all P > 0.05).",
+      "textSha256": "ae8dfbc15fb5a9715b4c7b9179715392be831bfc3a6b950c409f452ca4135a28",
+      "section": "Soil physicochemical properties",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:b040a405d432692058c069168d4de89cd6ad435c9fd0a607f89681b688b6d994",
+      "text": "Forest regeneration underpins vegetation restoration, forest stability, and long-term plantation sustainability (Puettmann and Ammer, 2007; Ta et al., 2025). Seedling regeneration is a continuous ecological process encompassing seed dispersal, germination, survival, and establishment (Grossnickle, 2018; Yu et al., 2023), and is jointly regulated by biotic and abiotic factors (Wright et al., 2005). Overstory stand structure is multidimensional, encompassing tree species composition and mixing, tree size differentiation, and the spatial distribution of individual trees (Pretzsch, 1997; Hui et al., 1999; Pommerening, 2002). For example, stand density, canopy structure, and gap dynamics can alter interspecific relationships in the understory (Johnson et al., 2021) and modify understory light, temperature, humidity, and nutrient availability (Liu, 2025), thereby influencing seedling establishment and community succession. Understory vegetation exerts dual effects on regeneration through both resource competition (Haritika and Negi, 2025) and soil condition improvement. Soil physicochemical properties and nutrient heterogeneity are fundamental constraints on seedling growth and regenerat",
+      "textSha256": "b040a405d432692058c069168d4de89cd6ad435c9fd0a607f89681b688b6d994",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:bb32af573775360cbb66b7e377b79d144a2cd5e8cd6bc1dade5b0bd26629fb2c",
+      "text": "In the outer (measurement) model, indicator reliability was evaluated using factor loadings and communality thresholds of > 0.7 and > 0.5, respectively. Unidimensionality of each indicator block was verified using three criteria: (i) Cronbach’s alpha > 0.7, indicating good internal consistency; (ii) Dillon-Goldstein’s rho > 0.7, indicating that the latent variable adequately captures the shared variance of its indicators; and (iii) a first eigenvalue > 1 accompanied by a second eigenvalue < 1. Based on these criteria, each latent variable was initially represented by the following manifest variables: Overstory by five stand-structure indicators (OH, OJ, OT, CV, and OM); Shrub by SH and SJ; Herb by HC and HN; Soil by pH, TP and AP; and Seedling by six functional traits, namely LL, LW, LA, LP, LN, and LCN. Upon re-evaluation of the outer model, AP was excluded from the Soil block owing to its relatively low loading and its failure to satisfy the unidimensionality requirements.",
+      "textSha256": "bb32af573775360cbb66b7e377b79d144a2cd5e8cd6bc1dade5b0bd26629fb2c",
+      "section": "Data analysis and modeling construction",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:be7482b5eeebd00ea3866f7327b82e419e057cbe1558ec44d735a868ab5f6677",
+      "text": "Seedlings on shady slopes had significantly greater leaf width (LW; P < 0.01) and leaf area (LA; P < 0.05), whereas leaf length (LL), leaf perimeter (LP), and leaf length-to-width ratio (LR) did not differ significantly between aspects (Figure 5). Leaf nitrogen content (LN) was significantly higher and leaf carbon-to-nitrogen ratio (LCN) significantly lower in shady-slope seedlings (both P < 0.001), whereas leaf carbon content (LC), root carbon content (RC), root nitrogen content (RN), and root carbon-to-nitrogen ratio (RCN) did not differ significantly. Overall, shady-slope seedlings produced broader leaves with higher leaf nitrogen concentrations.",
+      "textSha256": "be7482b5eeebd00ea3866f7327b82e419e057cbe1558ec44d735a868ab5f6677",
+      "section": "Seedling functional trait characteristics",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:ceff0ec99b7713449cfb9877801e72c5ffd886a927e5b6eb1b6370e71b60e8b2",
+      "text": "that high TP does not translate into plant-available phosphorus, practices aimed at improving nutrient availability by maintaining litter layers, increasing organic matter inputs, and favoring microbial and mycorrhizal activity may be preferable to relying solely on external amendments, which are prone to sorption by calcium compounds and iron/aluminum oxides across this pH range (Leytem and Mikkelsen, 2005; Prescott, 2010; Bardgett and van der Putten, 2014; Wu et al., 2020; Bürli et al., 2026). We emphasize that these interventions were not directly tested in this study, they represent hypotheses derived from our structural equation modeling and should be validated through manipulative field experiments before operational application.",
+      "textSha256": "ceff0ec99b7713449cfb9877801e72c5ffd886a927e5b6eb1b6370e71b60e8b2",
+      "section": "Implications for the ecological management of plantations",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:d41a2fc388d28ab35e0c1653d015f77fae60e0928ed63ca69d21022388f7225b",
+      "text": "This study revealed that shady-slope stands had more complex overstory structure and more developed understory vegetation, and their seedlings exhibited larger leaves, higher leaf N concentration, and a lower leaf C: N ratio; soils in sunny-slope stands, in turn, were higher in pH and TP. Soil properties, particularly pH and total phosphorus (TP), were the core predictors of variation in seedling functional traits, as consistently identified by both random forest (%IncMSE = 9.5 and 9.0) and Spearman correlation analyses. Overstory structural complexity was positively associated with understory development (β = 0.569 and 0.622 for the shrub and herb layers, respectively, P < 0.05) but negatively associated with soil pH and TP (β = -0.590, P < 0.05), and soil was the only significant direct predictor of seedling traits (β = -0.839, P < 0.01; R2 = 0.762). Accordingly, the strongest total effect of overstory structure on seedling traits (0.613) was realized mainly through the indirect overstory–soil–seedling pathway (indirect effect = 0.490 versus a non-significant direct effect of 0.123), whereas the understory layers contributed only minor and opposing total effects (herb = 0.230; sh",
+      "textSha256": "d41a2fc388d28ab35e0c1653d015f77fae60e0928ed63ca69d21022388f7225b",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:d7dee6cbebc381215e402c59c09c5ab885117e132b2b3c83d4b98c81537b6f2b",
+      "text": "Understory vegetation was surveyed using five nested quadrat sets located at the four corners and the center of each plot, each consisting of a 5 m × 5 m quadrat for shrubs and a 1 m × 1 m quadrat for herbs. In each quadrat, species composition, plant height, coverage (proportion of ground area covered), abundance (number of individuals per species), and litter thickness were recorded.",
+      "textSha256": "d7dee6cbebc381215e402c59c09c5ab885117e132b2b3c83d4b98c81537b6f2b",
+      "section": "Plot establishment and field survey",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:ddb53fcdd3d4239162939e3e55ce9eb66dc6800c241b107ce0f6a2ccc3f9b1e2",
+      "text": "Shady-slope stands had significantly higher Shannon-Wiener diversity (OH; P < 0.001), Pielou evenness (OJ; P < 0.05), and Margalef richness (OMa; P < 0.05) than sunny-slope stands (Figure 2), indicating that shady-slope stands supported a more diverse and evenly structured plant community.",
+      "textSha256": "ddb53fcdd3d4239162939e3e55ce9eb66dc6800c241b107ce0f6a2ccc3f9b1e2",
+      "section": "Structural diversity of the overstory",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:ddd6193226597c814c99b20b7c4aacc089f015e4203a75563c4df691770390e3",
+      "text": "Seedling leaf morphological traits (e.g., leaf area) were determined using a handheld laser leaf area meter (CI-203, CID Bio-Science, Inc., USA). Seedling roots and leaves were oven-dried at 70°C to constant mass, and the dry mass of each organ was recorded. The dried samples were then ground and sieved, and carbon and nitrogen concentrations were determined by dry combustion using an elemental analyzer (FlashSmart, Thermo Fisher Scientific Inc., USA). Leaf and root carbon content (LC, RC), nitrogen content (LN, RN), and carbon-to-nitrogen ratio (LCN, RCN) were calculated on a dry-mass basis (g kg–1).",
+      "textSha256": "ddd6193226597c814c99b20b7c4aacc089f015e4203a75563c4df691770390e3",
+      "section": "Measurement and calculation of indicators",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:de91784817313e5517a2cbdabd51edddebe8632c075654e0be08813877117f28",
+      "text": "In this study, Q. variabilis plantations established for ecological restoration in the rocky Taihang Mountains were examined. Slope aspect is a main topographic factor controlling the spatial distribution of solar energy, water balance, and temperature, thereby shaping vegetation composition and ecological processes (Halim and Normaniza, 2015). In semiarid northern China, north-facing slopes, hereafter referred to as shady slopes, receive only 35% of the annual direct solar radiation of south-facing slopes, hereafter referred to as sunny slopes, so topography-controlled soil water confines natural forests largely to shady slopes (Liu et al., 2012), while water deficit increasingly constrains vegetation productivity across China (Sun et al., 2025). As the paired stands share similar elevation, bedrock, plantation origin, and management history, slope aspect constitutes their principal environmental contrast, providing a natural experiment for testing our hypotheses under contrasting water-energy conditions. Spearman’s rank correlation analysis, random forest (RF) and partial least squares path modeling (PLS-PM) were applied to quantify the magnitude and pathways of stand structural ",
+      "textSha256": "de91784817313e5517a2cbdabd51edddebe8632c075654e0be08813877117f28",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:e3a047b345cfd87f8743f88e655a7bef1b15bec80eadf2579b9c901f07127250",
+      "text": "Mountains occupy approximately 25% of the global land surface (Rahbek et al., 2019), acting as vital wildlife refuges, biodiversity hotspots, and ecological corridors that underpin ecosystem function and stability (Hoorn et al., 2013). Nevertheless, mountain forest landscapes are facing intensifying threats from climate change, land-use transformation, resource extraction, unsustainable tourism, and fragmented governance (Majlingova, 2025). In China, a predominantly mountainous country where mountains cover 65% of the land area (Jiang et al., 2025), mountainous regions sustain over 90% of the country’s natural ecosystem subtypes and provide habitats for over 80% of its wildlife. Globally, an estimated 78 Mha of montane forest was lost between 2001 and 2018, driven primarily by commodity forestry, wildfire, shifting cultivation, and commercial agriculture (He et al., 2023), whereas permanent land-use conversion and urban expansion contribute to forest loss, while climate warming may further increase wildfire exposure in montane forests (Curtis et al., 2018; van Vliet, 2019; Alizadeh et al., 2021). Against this backdrop, large-scale forest restoration has become a key strategy for ac",
+      "textSha256": "e3a047b345cfd87f8743f88e655a7bef1b15bec80eadf2579b9c901f07127250",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:e825025021f451ef116c3416c1cb6fdd08c8611ed0c49331d7d253a34e38d295",
+      "text": "Conversely, overstory structural complexity exerted a significant negative effect on the composite soil gradient dominated by pH and TP (Figure 7), indicating lower pH and TP beneath complex canopies. This negative link may arise from coupled litter–microbe–soil processes: oak litter rich in lignin, tannins, and phenolics decomposes slowly (Hobbie et al., 2006; Wang et al., 2015, Wang et al., 2016; Lin et al., 2018; Costa et al., 2019; Du et al., 2024; Wang et al., 2024), releasing organic acids and returning few base cations, thereby weakening soil buffering capacity (Reich et al., 2005; Zhao et al., 2022); long-term leaching of calcium and magnesium acidifies surface soils, whereas under the alkaline conditions maintained by the semi-arid climate and calcareous parent material of the Taihang Mountains, sparingly soluble Ca-bound phosphorus accumulates, decoupling high TP from plant-available phosphorus (Augusto et al., 2002; Prescott, 2010; Freschet et al., 2012). Microbial processing reinforces this cascade via nutrient mineralization, phosphorus reshuffling between organic and mineral pools, and acid generation (Bardgett and van der Putten, 2014; Fujii, 2014). Although slope as",
+      "textSha256": "e825025021f451ef116c3416c1cb6fdd08c8611ed0c49331d7d253a34e38d295",
+      "section": "Overstory structure drives understory vegetation and soil properties",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:e9290513cf5d3b2b730b995f9437d172aabea4874d5e2ffa0abc9ac3fc836aac",
+      "text": "The tree size differentiation index (OT; P < 0.05) and the coefficient of variation of DBH (CV; P < 0.01) were also significantly higher in shady-slope stands, whereas neither the Simpson index (DT) nor the Shannon index (HT) based on DBH differentiation differed significantly between the two slope aspects (P > 0.05). Overall, tree size heterogeneity was greater on shady slopes, while diameter-distribution diversity was similar between aspects.",
+      "textSha256": "e9290513cf5d3b2b730b995f9437d172aabea4874d5e2ffa0abc9ac3fc836aac",
+      "section": "Structural diversity of the overstory",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:e96464961c5c23fbeef754ec77524ec7dd89023bde88fde8d923a1cc74d628e3",
+      "text": "Shrub density (SN), herb coverage (HC), and herb density (HN) were significantly higher in shady-slope stands than in sunny-slope stands (all P < 0.05; Figure 3). However, the species diversity of the shrub layer (SH, SJ, and SMa, respectively) and herb layer (HH, HJ, and HMa, respectively) did not differ significantly between the two slope aspects (all P > 0.05).",
+      "textSha256": "e96464961c5c23fbeef754ec77524ec7dd89023bde88fde8d923a1cc74d628e3",
+      "section": "Structural diversity of the understory",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:eff51ff9eb88825215490d87806c17bf0cc91b11f4a9d776cdcbe39956e37e62",
+      "text": "pect was not explicitly included in the PLS-PM, the aspect contrasts observed in our stands are consistent with this pathway: shady-slope stands had more complex canopies (higher OM, OT, and CV; Figure 2), denser understory vegetation (higher shrub density, herb coverage, and herb density; Figure 3), and higher soil water content (Figure 4), favoring decomposition-derived acidification and base-cation leaching, whereas sunny-slope soils had higher pH, TP, and NH4+−N but lower SWC (Figure 4), where moisture limitation suppresses acidification and the calcareous substrate sustains high pH together with Ca-bound phosphorus fixation. Overstory structure thus regulates understory microhabitats through physical buffering while shaping soil chemistry through biogeochemical cascades.",
+      "textSha256": "eff51ff9eb88825215490d87806c17bf0cc91b11f4a9d776cdcbe39956e37e62",
+      "section": "Overstory structure drives understory vegetation and soil properties",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:f493ad99e766adf142c06b9a7e947cb8abddd128d74491348e87eadc792c000c",
+      "text": "Overstory structure had significant positive direct effects on the shrub layer (β = 0.569, P < 0.05) and herb layer (β = 0.622, P < 0.05), but a significant negative direct effect on soil properties (β = -0.590, P < 0.05). In contrast, the effects of the shrub layer on the herb layer (β = 0.117) and of the herb layer on soil properties (β = -0.218) were weak and non-significant (P > 0.05).",
+      "textSha256": "f493ad99e766adf142c06b9a7e947cb8abddd128d74491348e87eadc792c000c",
+      "section": "Multidimensional path relationships based on PLS-PM",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:f801ee78cc2099b0f18f4e4199bbb48513c98a3b73c7154f9851bf4e4000cf15",
+      "text": "Since 1999, China has implemented a series of large-scale forest restoration programs, most notably the Grain for Green Program (GGP) (Wang et al., 2017; Peng et al., 2019), which has mitigated soil erosion and promoted vegetation recovery across the Yellow River Basin and Loess Plateau (Zhao et al., 2018). Although afforestation of degraded landscapes is costly (Crouzeilles et al., 2017), it remains a critical approach to mitigating biodiversity loss and enhancing carbon sequestration (Fu et al., 2023). While these projects have enabled China to have the world’s largest plantation area, existing plantations are constrained by simple species composition (Wang et al., 2021), poor natural regeneration, soil degradation, and nutrient limitations (Cheng et al., 2024), which restrict the coordinated improvement of production and ecological benefits. Furthermore, forest structure and quality over time exert stronger influences on forest productivity and biodiversity than mere increases in forest coverage (Wang et al., 2025). Assessing mountain forest regeneration is therefore essential for formulating future biodiversity conservation and ecological restoration strategies.",
+      "textSha256": "f801ee78cc2099b0f18f4e4199bbb48513c98a3b73c7154f9851bf4e4000cf15",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:f998c2458a5faedea9dc72e4d639a754f2c10c117218d696930e9fc494d7dfe0",
+      "text": "A random forest regression model was used to assess the predictive importance of each predictor variable for the response metric, and permutation importance (%IncMSE) was adopted to quantify variable contribution (Figure 6). The random forest results showed that five variables had positive %IncMSE values. Among them, pH and TP exhibited the highest importance, with %IncMSE reaching 9.5 and 9.0, respectively, followed by OM (6.2) and OH (5.7), while OJ (0.1) showed an extremely weak contribution. The %IncMSE of the remaining six variables ranged from -2.9 to -0.1, suggesting that these variables contributed little to predicting the seedling traits; permuting their values did not increase, and even reduced, the model prediction error. Based on the permutation importance results, pH and TP are the core predictors driving variations in the seedling traits.",
+      "textSha256": "f998c2458a5faedea9dc72e4d639a754f2c10c117218d696930e9fc494d7dfe0",
+      "section": "Variable importance and correlation for seedlings",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:f9a2c7630a30eaf5ba7dc5e6bc5a791b1b6e67828c7e76631c67b4d0fb8d8042",
+      "text": "Seedling leaf functional traits reflect how carbon acquisition and structural investment are balanced under environmental constraints (Wright et al., 2004; Reich, 2014). Seedlings beneath complex canopies exhibited a resource-acquisitive strategy (higher LN and LA but lower LCN); notably, this shift was expressed mainly through the soil-mediated cascade (indirect effect, 0.490) rather than through a direct canopy effect (β = 0.123, P > 0.05), although the total effect of overstory structure remained substantial (0.613; Figure 7). Plausibly complex canopies (i.e., the shady-slope stand) reduce mean understory light while increasing microhabitat heterogeneity, making efficient interception of diffuse light and sunflecks critical (Breshears et al., 1997; Díaz-Calafat et al., 2023). Under such conditions, however, larger LA is also a classic shade-acclimation response that maximizes light capture per unit investment (Givnish, 1988), and thus cannot by itself be taken as diagnostic of an acquisitive strategy. This interpretation rests more firmly on the coordinated chemical traits, that is, higher LN maintaining photosynthetic capacity and lower LCN reflecting relatively greater investm",
+      "textSha256": "f9a2c7630a30eaf5ba7dc5e6bc5a791b1b6e67828c7e76631c67b4d0fb8d8042",
+      "section": "Overstory and soil drive divergent seedling trait trade-offs",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2004797:fef79c193232e2c9d01bcb84859dcb3240db81c4f05e34ab00ebf310dd6e50dd",
+      "text": "Sixteen 25 m × 25 m plots were established in 40-year-old plantations that had received no management interventions (e.g., thinning, pruning, or fertilization), with eight located on sunny slopes (southwest-facing) and eight on shady slopes (northeast-facing), with adjacent plots spaced approximately 100 m apart to minimize spatial autocorrelation. A 2-m-wide buffer zone was established around each plot to minimize edge effects. Within each plot, all trees (with a diameter at breast height (DBH) ≥ 5 cm) were geolocated using a compact handheld real-time kinematic global navigation satellite system (RTK-GNSS) receiver integrated inertial navigation (T5Pro; Shanghai Huace Navigation Technology Ltd., China), and all coordinates were referenced to the China Geodetic Coordinate System 2000 (CGCS2000). For each tree, DBH, height, crown width, height to crown base, and other structural attributes were measured and recorded (Supplementary Table S1).",
+      "textSha256": "fef79c193232e2c9d01bcb84859dcb3240db81c4f05e34ab00ebf310dd6e50dd",
+      "section": "Plot establishment and field survey",
+      "source": {
+        "pmcid": "PMC13844611",
+        "doi": "10.3389/fpls.2026.2004797",
+        "url": "https://doi.org/10.3389/fpls.2026.2004797",
+        "title": "Overstory structure drives seedling traits via soil mediation: implications for plantation regeneration in semiarid rocky mountain restoration",
+        "authors": [
+          "Ganggang Zhang",
+          "Yuxin Jiang",
+          "Yang Wang",
+          "Jingyang Feng",
+          "Xueying Huo",
+          "Gongqiao Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2b5df2589b673fa85a5ba57d30f5a64899ce85f9d74f8c94d8e22a7183a6396",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844611&retmode=xml",
+        "retrievalSha256": "201cfb0254bef64cc5b3d4ffdb9b6ef6b0c15e63d64a961dfa3061d4a6a730cf"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

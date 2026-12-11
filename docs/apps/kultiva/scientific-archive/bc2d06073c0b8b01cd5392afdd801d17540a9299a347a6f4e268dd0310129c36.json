@@ -1,0 +1,1734 @@
+{
+  "source": {
+    "pmcid": "PMC13815935",
+    "doi": "10.1155/av/5819732",
+    "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+    "authors": [
+      "María de los Ángeles Bivian Hernández",
+      "Jonatan Carmen Rangel Nuñez",
+      "Robert Daniel Pienaar",
+      "Elisabeth A. Herniou",
+      "Ma. Cristina Del Rincón Castro"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+    "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+    "reportSha256": "a8a2e3b4f64660ca5486f030c52909e11f3c5d9a3aba17bd55a099303ae497aa",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.1155/av/5819732:057b7e91a970b702e667d230790ff57ea2c4971f04dc58eb46b1601a2cdb47ae",
+      "text": "As the fall armyworm continues to spread globally, there is a need to search for alternatives that are environmentally friendly, safe for humans and nontarget insects, and highly effective in controlling this pest. Biological control represents a promising strategy, as it poses minimal risk to human health, is generally environmentally safe, and carries a low risk of resistance development [9]. These biocontrol agents are often classified into predators, parasitoids, and entomopathogenic microorganisms; the latter group includes baculoviruses. Members of the family Baculoviridae are viruses isolated from different insect orders, including Lepidoptera, Hymenoptera, and Diptera. These viruses possess double‐stranded circular DNA genomes ranging from 80 to 180 kilobase pairs (kbp), encoding between 80 and 190 genes [10]. They have a protein matrix occluding the rod‐shaped enveloped virions, called occlusion bodies (OBs), which are composed mainly of a highly conserved protein, termed polyhedrin for the nucleopolyhedroviruses (NPVs) and granulin for granuloviruses (GVs). The initial classification of baculoviruses was based on OB morphology. A subsequent classification, based on a set ",
+      "textSha256": "057b7e91a970b702e667d230790ff57ea2c4971f04dc58eb46b1601a2cdb47ae",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:05ed8af161ed1ec643bab3272263a8352f4d5d53df91fb9c9dee7c27358d8a8c",
+      "text": "The scripts used in this study have been deposited in Zenodo and are publicly available at https://doi.org/10.5281/zenodo.23407966.",
+      "textSha256": "05ed8af161ed1ec643bab3272263a8352f4d5d53df91fb9c9dee7c27358d8a8c",
+      "section": "2.5. Phylogeny Between Baculovirus Isolates",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:07b9b698e33b89a7f28990917bba33b2c8e7a073733217eb23a33fe8d2ff8c87",
+      "text": "Text files containing the commands used for read mapping and genome assembly, including those for SPAdes and Trimmomatic, have been deposited in Zenodo and are publicly available at https://doi.org/10.5281/zenodo.23407966.",
+      "textSha256": "07b9b698e33b89a7f28990917bba33b2c8e7a073733217eb23a33fe8d2ff8c87",
+      "section": "2.3. Sequencing and Genome Assembly",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:0939cc6b03d746007307f8e9bcec0bbda5ffbf874c94fea9a74b51c10e9c2ab9",
+      "text": "hese results are shown in Supporting Table S8.",
+      "textSha256": "0939cc6b03d746007307f8e9bcec0bbda5ffbf874c94fea9a74b51c10e9c2ab9",
+      "section": "3.5. Phylogeny of A. spofrugiperdae Isolates and B. spofrugiperdae Isolate",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:0aad5cce7d5c736abc9155ac06f821d4fd3fb6e18d36b3e66f10be5ad857df02",
+      "text": "Whole‐genome sequencing was performed using Illumina technology on a NovaSeq 6000 system with S4 flow cell and a PE150 XP configuration, by Eurofins Genomics GmbH (Ebersberg, Germany). Sequence read quality control was performed using FASTQC v0.11.9 [23], and trimming and removal of poor‐quality reads were carried out with Trimmomatic v0.39 [24] using default parameters.",
+      "textSha256": "0aad5cce7d5c736abc9155ac06f821d4fd3fb6e18d36b3e66f10be5ad857df02",
+      "section": "2.3. Sequencing and Genome Assembly",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:0b9cde6c569a1aa494f80a56c3242ee9a0d78b5d09284d88be0c63dda639d923",
+      "text": "A. spofrugiperdae isolates were isolated from infected S. frugiperda larvae or soil samples collected from countries in the Americas: SfMNPV‐Ar (Argentina), SfMNPV‐Fx (United States), and SfMNPV‐Ho (Honduras). These three isolates were donated by Dr. Trevor Williams (INECOL Xalapa, Veracruz). SfMNPV‐Sin, SfMNPV‐An1, and SfGV‐An1 were isolated from México, and the last two isolates (SfMNPV‐An1 and SfGV‐An1) were donated by Dr. Claudio Ríos Velasco (Centro de Investigación en Alimentación y Desarrollo, A.C. Unidad Cuauhtémoc). The A. spofrugiperdae isolates SfMNPV‐Ar, SfMNPV‐Fx, SfMNPV‐Ho, SfMNPV‐Sin, and B. spofrugiperdae isolate SfGV‐An1 were previously characterized, and their median lethal concentrations (LC50) were established previously [19–22].",
+      "textSha256": "0b9cde6c569a1aa494f80a56c3242ee9a0d78b5d09284d88be0c63dda639d923",
+      "section": "2.1. Virus Isolates",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:1a6f71d2f6e558039e49964126983886c00fa42cadc75a53938ea18d38cfbb36",
+      "text": "ere constructed in RStudio (v 2023.12.1 + 402) using the ggplot2 package (v 3.5.1). Protein homologies were identified using the HHpred web server The predicted proteins encoded by SfGV‐An1 were analyzed for homology to proteins from other entomopathogenic viruses using the HHpred web server [40, 41]. To identify simple nucleotide polymorphisms (SNPs) and insertions/deletions (indels) at both the nucleotide and amino acid levels within the ORFs, sequence alignments were performed using Molecular Evolutionary Genetic Analysis Software (MEGA 11, v11.0.13). Additionally, early promoters were searched for in the genomes using the sequences TATAWAW/TATAWTW 120–150 bp upstream of each start codon and the early‐promoter motif CAKT 20‐40 bp downstream of each putative TATA box. Searches for late promoters were based on the detection of the DTAAG motif 120‐150 bp upstream of start codons [37].",
+      "textSha256": "1a6f71d2f6e558039e49964126983886c00fa42cadc75a53938ea18d38cfbb36",
+      "section": "2.4. DNA Sequence Analysis",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:1ab770104cbf2366e1e6dfd30d59100b32dfa24be9978a6421fd1ab6e25cd567",
+      "text": "To estimate the phylogenetic relationship among A. spofrugiperdae isolates SfMNPV‐Sin, SfMNPV‐Fx, SfMNPV‐Ar, SfMNPV‐Ho, SfMNPV‐An1, and B. spofrugiperdae isolate SfGV‐An1, and other baculoviruses (72 Alphabaculovirus, 25 Betabaculovirus, and 1 Gammabaculovirus). The amino acid sequences of the 38 baculovirus core genes were aligned individually using the ClustalW algorithm with default parameters [42] implemented in MEGA11 (v 11.0.13). The resulting alignments were then concatenated to generate a combined dataset for phylogenetic analysis. NeleNPV, available in the NCBI database (ncbi.nlm.nih.gov/genomes/Genomes), was used as an outgroup. The evolutionary relationships among the 98 baculoviruses were inferred using the maximum likelihood method implemented in IQ‐TREE 2 (v2.3.3) [43]. The best‐fitting model was Q.insect + F + I + G4, with an AICc value of 2,707,247.616, BIC of 2,708,971.6, and log‐likelihood (‐LnL) of ‐1,356,470.172. The analysis included 1000 ultra‐fast bootstrap replicates (‐bb 1000) and an SH‐aLRT branch test (‐aLRT 1000) [44, 45]. Phylogenetic trees were visualized using FigTree v1.4.4 (tree.bio.ed.ac.uk/software/figtree/). Kimura 2‐parameter (K2P) distances [46",
+      "textSha256": "1ab770104cbf2366e1e6dfd30d59100b32dfa24be9978a6421fd1ab6e25cd567",
+      "section": "2.5. Phylogeny Between Baculovirus Isolates",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:234d62b4aea33d39a07ad510fb3f3d04697bb32b978e87d9af82d8f1f59b1af9",
+      "text": "In this study, a comparative genomic analysis was carried out based on ANI among the five baculovirus A. spofrugiperdae baculovirus isolates, revealing values greater than 99% (Supporting Table S5). Similar identity conservation percentages have been reported for other baculovirus, including Spodoptera litura nucleopolyhedrovirus (SpltNPV) and Chrysodeixis includens nucleopolyhedrovirus (ChinNPV), and this genomic diversity is associated with single‐nucleotide polymorphisms [52, 53]. Previous research has classified these isolates into fast‐acting and slow‐acting, attributing this distinction to the presence of indels within a specific group of ORFs [18]. In the laboratory´s collection of isolates, were identified differences in the protein profiles of OBs and ODV among seven baculovirus isolates from S. frugiperda (SfMNPV‐Ar, SfMNPV‐Fx, SfMNPV‐Ho, SfMNPV‐Sin, SfMNPV‐An1, SfMNPV‐An2, and SfMNPV‐Gto). The isolates, SfMNPV‐Ar and SfMNPV‐Gto, had 9 and 11 proteins, respectively, compared with the isolates SfMNPV‐Sin (17 proteins) and SfMNPV‐An1 (21 proteins). In the same study, variations in chitinase activity among the isolates were observed, suggesting that this enzyme may function ",
+      "textSha256": "234d62b4aea33d39a07ad510fb3f3d04697bb32b978e87d9af82d8f1f59b1af9",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:237dfd0dea9c3a414642e1577c681ea180f5c42420b5a930769c4fd216b8dbb0",
+      "text": "The genome sizes of SfMNPV‐Sin, SfMNPV‐Ho, and SfMNPV‐Fx were very similar, 134,254, 134,253, and 134,250 bp, respectively. The genome of SfMNPV‐Ar was slightly smaller at 134,239 bp, whereas SfMNPV‐An1 possessed the smallest genome among the Alphabaculovirus isolates with 132,899 bp. In contrast, the Betabaculovirus SfGV‐An1 had a genome size of 141,087 bp. The polyhedrin and granulin genes were designated as the first ORFs. The remaining ORFs were sequentially numbered, and the transcriptional orientation of all genes in each genome was determined. SfMNPV‐An1 (Supporting Table S4), SfMNPV‐Ar (Supporting Table S4), and SfMNPV‐Fx (Supporting Table S4) each encoded 145 ORFs, with 74 transcribed in the polyhedrin gene direction and 71 in the opposite orientation. The SfMNPV‐Ho genome encoded 147 ORFs, with 77 transcribed in the forward direction and 70 in the reverse direction (Supporting Table S4). In SfMNPV‐Sin, 144 ORFs were identified, with 75 transcribed in the polyhedrin direction and 69 in the opposite direction (Supporting Table S4). Finally, the granulovirus SfGV‐An1 encoded 150 ORFs, of which 83 were transcribed in the forward orientation (relative to granulin) and 67 in th",
+      "textSha256": "237dfd0dea9c3a414642e1577c681ea180f5c42420b5a930769c4fd216b8dbb0",
+      "section": "3.1. Properties of A. spofrugiperdae and B. spofrugiperdae Genomes",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:2687a4f5f9d2ffc3decce0f473d85a2516ed70fe0b2dada73546dd0ea89c5367",
+      "text": "Using MEGA v12.1.2 [49], we performed a basic dN/dS analysis to determine if any of the core genes underwent some form of selection between the SfMNPV and SfGV isolates. Each core gene was aligned independently using MUSCLE (by codon) with the default parameters. For each gene alignment, we then performed a codon‐based Z‐test selection using default settings: the Nei–Gojobori method for the substitution model, and gaps/missing data was assumed as pairwise deletion. Each Z‐test selection was repeated using positive selection and purifying selection as testing hypotheses.",
+      "textSha256": "2687a4f5f9d2ffc3decce0f473d85a2516ed70fe0b2dada73546dd0ea89c5367",
+      "section": "2.5.1. Evolutionary Selection Pressure of Baculovirus Core Genes",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:29ca0b5858bd36acef82461dbcacf0f5605afebd42e183f34719c5f5d9fc2321",
+      "text": "f SfMNPV‐An1, SfMNPV‐Ar, SfMNPV‐Fx, SfMNPV‐Ho, SfMNPV‐Sin, and SfGV‐An1 provides valuable insights into the molecular and genetic mechanisms underlying isolate diversity and offers a basis for optimizing their use as bioinsecticides against Spodoptera frugiperda. Nevertheless, proteomic and transcriptomic analyses will be necessary to determine whether the observed genomic modifications influence phenotypic behavior and contribute to differences in virulence under laboratory and field conditions.",
+      "textSha256": "29ca0b5858bd36acef82461dbcacf0f5605afebd42e183f34719c5f5d9fc2321",
+      "section": "5. Conclusions",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:29e932b212ca86bbd7f94d444a1c012e44145c2887cd5a0168d01c7a8bf3833b",
+      "text": "Finally, three assembly strategies were generated for each isolate: a de novo approach, reference‐guided de novo approach, and a reference‐based mapping approach. The de novo and reference‐guided assemblies were compared, and these revealed high nucleotide identities of 97.30%, 98.10%, 98.20%, 98.40%, 99.90%, and 99.90% for the respective isolates (Supporting Table S3). The results revealed a minor fraction of ambiguous nucleotide positions, which could be associated with intrasolate genetic variability.",
+      "textSha256": "29e932b212ca86bbd7f94d444a1c012e44145c2887cd5a0168d01c7a8bf3833b",
+      "section": "3.1. Properties of A. spofrugiperdae and B. spofrugiperdae Genomes",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:2d325e7a03d1451d05684b8bce0d793a243c9cc971a303494566f92bc9f1f11f",
+      "text": "Genome sequences of two SfGV isolates are currently available in the NCBI database: SfGV‐VG008 and SfGV‐Ar. The genome of the SfGV‐An1 isolate analyzed in this study was compared with these genomes. A total of 59 of the 150 ORFs found in SfGV‐An1 exhibited identities below 99% when compared with SfGV‐VG008 and SfGV‐Ar. As with the NPVs, these divergent ORFs were categorized according to their putative function into proteins associated with ODV and BV, proteins involved in viral infection, apoptosis‐related proteins, proteins of unknown function, and hypothetical proteins (Figure 3). The most substantial divergence was observed in hypothetical proteins, while 20%–22% of the divergent ORFs were related to structural proteins of ODV and BV. A much smaller proportion of the variation was associated with apoptosis‐related genes (2%). The complete list of variable ORFs (< 99%) and their respective identity percentages is presented in Supporting Table S4. As with the Alphabaculovirus, the divergent ORFs in SfGV‐An1 retained similar functional annotations; however, the degree of sequence variation was greater in the Betabaculovirus group relative to their homologs SfGV‐VG008 and SfGV‐Ar. I",
+      "textSha256": "2d325e7a03d1451d05684b8bce0d793a243c9cc971a303494566f92bc9f1f11f",
+      "section": "3.3. ID Percentage in the B. spofrugiperdae Isolate SfGV‐An1",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:346727fdc4776bf981f53f33b6eedc7d8bf8cfae186971112b26e742fae0cd5a",
+      "text": "r, and 14 ORFs in SfMNPV‐An1. Notably, the promoter type of several ORFs ‐including orf-5, odv-e56, lef-1, orf-25, gp37, orf-43, orf-58, pif-4, p26a, pif-6, orf-103, orf-132, and p74-varied between late and early promoters among the analyzed genomes in this study. Additionally, across the five isolates (SfMNPV‐Ar, SfMNPV‐Sin, SfMNPV‐Ho, SfMNPV‐An1, and SfMNPV‐Fx), between 51 and 57 ORFs showed the presence of an initiator sequence or a TATA box. Details of these analyses are provided in Supporting Table S4. In the SfGV‐An1 genome, four ORFs were associated with early promoters and 39 with late promoters (Supporting Table S4).",
+      "textSha256": "346727fdc4776bf981f53f33b6eedc7d8bf8cfae186971112b26e742fae0cd5a",
+      "section": "3.1. Properties of A. spofrugiperdae and B. spofrugiperdae Genomes",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:37bd3cb0a46c0085a7c7a01294958fd389233bf6850f14b319395b8b0729a694",
+      "text": "The proteins found in this work exclusively in ODV that had indels or amino acid modifications are HOAR, ODV‐E66, PIF‐4, and VP91. PIF‐4 is part of the ODV envelope infectivity complex [70]. However, this protein only showed two amino acid changes in SfMNPV‐Sin and SfMNPV‐An1, whereas, in VP91 and ODV‐E66A, deletions of four amino acids, NNDN and EPEP, were detected, respectively. These deletions were identified in the isolates SfMNPV‐Sin and SfMNPV‐Ar, as well as substitutions across the five isolates. The second copy of ODV‐E66B also had an insertion of three amino acids in SfMNPV‐An1 and SfMNPV‐Ho. The VP91 protein is essential for nucleocapsid assembly, oral infectivity, and OB morphogenesis. ODV‐E66 degrades the larval peritrophic membrane to facilitate baculovirus oral infection [71, 72]. Three indels were identified in the HOAR amino acid sequence among the five A. spofrugiperdae isolates. However, the effect of its presence in these isolates needs to be determined experimentally.",
+      "textSha256": "37bd3cb0a46c0085a7c7a01294958fd389233bf6850f14b319395b8b0729a694",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:39574eba10b8c94e82e8cb04e32813976acbf195e4fea495f805734bb9602f10",
+      "text": "The funding body was not involved in the study design, data acquisition or analysis, the decision to publish, or the preparation of this manuscript.",
+      "textSha256": "39574eba10b8c94e82e8cb04e32813976acbf195e4fea495f805734bb9602f10",
+      "section": "Disclosure",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:3b8c1c111788def6fb0097ace42ebf26575479363480658964e7a17d9f371db2",
+      "text": "SfMNPV and SfGV were done separately, only using the isolates that were used for the phylogenetic trees (excluding the NeleNPV). MEGA12 will give an average outlook on any possible selection. Evidence consistent with purifying selection was detected for 31 genes (81.6%) in SfMNPVs and 28 genes (73.7%) in SfGVs, with 26 genes showing this pattern in both groups. But this will not be sufficient to examine the exact regions under selection. Only if the gene overall has likely undergone some selection.",
+      "textSha256": "3b8c1c111788def6fb0097ace42ebf26575479363480658964e7a17d9f371db2",
+      "section": "3.5. Phylogeny of A. spofrugiperdae Isolates and B. spofrugiperdae Isolate",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:3ce0b9b88755d0cdbc4cf6854ec6f88d4095a44c3d004e8d6b999a24344fac4a",
+      "text": "on, presented indels, whereas LEF‐7 only displayed amino acid modifications. Furthermore, proteins involved in DNA transcription and host manipulation exhibited amino acid changes. Finally, eight proteins with unknown functions presented indels and simple nucleotide substitutions, as summarized in Supporting Table S6.",
+      "textSha256": "3ce0b9b88755d0cdbc4cf6854ec6f88d4095a44c3d004e8d6b999a24344fac4a",
+      "section": "3.2. Identity Among A. spofrugiperdae Isolates",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:4acd83c1ceaf318271ec0c545e1efefdf88e060712b32ced3f88d628d6ddaf0a",
+      "text": "Several proteins, for example, the LEF‐3 and LEF‐2 proteins, showed indels. LEF‐3 had an indel in the least virulent isolate (SfMNPV‐Sin) and the second most virulent (SfMNPV‐Ho), whereas an indel was found in LEF‐2 in the least virulent isolates. These two genes encode proteins involved in DNA replication, transcription, and late/very‐late gene expression. In AcMNPV, lef-2 mutation does not impair DNA replication but compromises very‐late transcription [55, 56]. Deletions in lef-3 disrupt essential structures required for protein–protein interactions and DNA replication, and lef-3 mutants show reduced DNA‐binding [57, 58]. In this work, another protein with the largest indel (10 amino acids) was RR‐1; this ORFs is involved in the catalysis of ribonucleotides to deoxyribonucleotides for DNA synthesis [59]. The indel was detected in the SfMNPV‐An1 isolate, and another indel at position 92 was identified in SfMNPV‐An1 and SfMNPV‐Ho. Similarly, PP31 exhibited an insertion at position 142 in SfMNPV‐Fx, isolate and five amino acid changes among the five isolates. The PP31 protein interacts with IE‐1 and LEF‐3 in the virogenic stroma; three basic amino acid regions are necessary for its ",
+      "textSha256": "4acd83c1ceaf318271ec0c545e1efefdf88e060712b32ced3f88d628d6ddaf0a",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:4c649b8aa34ab20f8659bef48ef7a9c204a3b72c4c46f38c634679bc687747ec",
+      "text": "María de los Ángeles Bivian Hernández: conceptualization, methodology, software, validation, formal analysis, investigation, data curation, writing–original draft preparation, and writing–review and editing. Jonatan Carmen Rangel Nuñez: methodology, visualization, and investigation. Robert Daniel Pienaar: software, data curation, formal analysis, and methodology. Elisabeth A. Herniou: resources, supervision, and funding acquisition. Ma. Cristina Del Rincón Castro: validation, conceptualization, validation, writing–original draft preparation, writing–review and editing, resources, supervision, and funding acquisition.",
+      "textSha256": "4c649b8aa34ab20f8659bef48ef7a9c204a3b72c4c46f38c634679bc687747ec",
+      "section": "Author Contributions",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:4e4c338e7187581f87cba5a792e22ad8595bc5f33dc30030f04eea71a6c2ec80",
+      "text": "The fall armyworm, Spodoptera frugiperda (Lepidoptera: Noctuidae) (Smith, 1797), is considered a native pest of the Americas. However, in recent years, it has been reported in Asia, Africa, New Zealand, India, China, and Australia [1, 2]. This polyphagous pest affects approximately 353 plant species across 76 families of significant economic importance, causing losses of up to $40 million and damaging 480,000 ha of corn crops [3, 4]. Broad‐spectrum chemical insecticides have been the primary means of control for this pest, but their use has raised concerns regarding human health and environmental safety. Moreover, S. frugiperda has developed resistance to many of these chemical compounds [5, 6]. Another alternative for controlling S. frugiperda has been transgenic maize expressing Bacillus thuringiensis (Bt) Cry toxins; however, these Bt crops have also been reported to induce insect resistance [7, 8].",
+      "textSha256": "4e4c338e7187581f87cba5a792e22ad8595bc5f33dc30030f04eea71a6c2ec80",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:59a17ff4718fbea8460ba7ce0a39754c6c00254204710b1f6ca06ee8345fe17f",
+      "text": "We performed a progressive Mauve full‐genome alignment of the de novo assemblies using Mauve v2.4.0 [32]. Of the three de novo assembly pipelines, SPAdes provided the higher number of more‐complete assemblies. Thus, we simply used the SPAdes assemblies solely to verify if there was any structural reorganization of genes using de novo assemblies, and if this would conflict with the gene organization of the mapping‐based assemblies. Using the SPAdes assemblies and mapping assemblies directly, we compared the assembly metrics for the two different assemblies produced using QUAST v5.3.0 [33] on the Galaxy platform [34] on the Galaxy platform and non‐QUAST metrics that were supplemented by Geneious Prime sequence metrics.",
+      "textSha256": "59a17ff4718fbea8460ba7ce0a39754c6c00254204710b1f6ca06ee8345fe17f",
+      "section": "2.3. Sequencing and Genome Assembly",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:5ca0ee18b23ca6d5f72ea4cb18ed74c878649a547c8a1b183acda7f52f25cda0",
+      "text": "This research was funded by LE Studium, grant No. 2019‐2001‐222‐Y19‐F11, and Secretaría de Ciencia, Humanidades, Tecnología e Innovación (SECIHTI), grant No. 140615.",
+      "textSha256": "5ca0ee18b23ca6d5f72ea4cb18ed74c878649a547c8a1b183acda7f52f25cda0",
+      "section": "Funding",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:679f4cc7063c6f7c1775d82248bdfe1e73ce6a5f1fa50b02dba8b4c013aa6261",
+      "text": "Baculoviruses were amplified in S. frugiperda larvae and purified following the protocols described [19, 20]. OB and virions were further purified using sucrose density gradients ultracentrifugation, and DNA was extracted with phenol:chloroform:isoamyl alcohol [20]. DNA concentration was quantified using Nanodrop Lite spectrophotometer (Thermo Scientific), and its integrity was assessed by electrophoresis on a 1% agarose gel in a Mini‐Sub cell GT system (Bio‐Rad). Electrophoresis was performed at 90 V for 35 min using a PowerPac Basic Power Supply (Bio‐Rad) with 1X TAE buffer (Tris‐HCl 2 M, acetic acid 1 M, and EDTA 0.5 M, pH 8). DNA was stained with GelRed (Biotum, Probiotec) and visualized under UV transillumination using a Gel Doc EZ Imager (Bio‐Rad).",
+      "textSha256": "679f4cc7063c6f7c1775d82248bdfe1e73ce6a5f1fa50b02dba8b4c013aa6261",
+      "section": "2.2. Virus Propagation and Viral DNA Extraction",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:6a2939cdc2524ce9dcfb6e8a4a26d6567c8c5238d494f87970f6155413e49727",
+      "text": "Six baculovirus genomes isolated from S. frugiperda were sequenced, annotated, analyzed, and comparatively characterized. Five of these isolates (SfMNPV‐An1, SfMNPV‐Sin, SfMNPV‐Ar, SfMNPV‐Fx, SfMNPV‐Ho) belong to the genus Alphabaculovirus spofrugiperdae, whereas a single isolate, SfGV‐An1, belongs to the genus Betabaculovirus spofrugiperdae. These viruses were isolated from Mexico (Coahuila and Sinaloa), the United States, Argentina, and Honduras, and had been previously characterized and exhibited substantial variation in virulence [19, 20].",
+      "textSha256": "6a2939cdc2524ce9dcfb6e8a4a26d6567c8c5238d494f87970f6155413e49727",
+      "section": "3.1. Properties of A. spofrugiperdae and B. spofrugiperdae Genomes",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:740cdf6b4988b9e4c1c68f5a6cd8b31d6c62afa94f16c4798e00214c7ed1abab",
+      "text": "Average nucleotide identity (ANI) between genomes was calculated using the FastANI program (Galaxy Version 1.3) [35]. To identify the ORFs in the five SfNPV isolates, the command‐line software Prokka (Rapid Annotation of Prokaryotic Genomes v1.14) was used with standard parameters, except for the ‐‐kingdom parameter responsible for annotation selection, which was specified as “viruses” [36]. The criteria applied for ORFs identification were (a) the start codon must be methionine; (b) each ORFs must be at least 150 nucleotides in length (equivalent to 50 amino acids); and (c) the overlap between adjacent ORFs must not exceed 25 nucleotides [37]. Gene orthology and gene presence/absence were assessed using reciprocal BLAST searches [38] in Proksee [39]. This platform was also used to generate circular genome maps and determine the percentage amino acid identity between the predicted ORFs of the A. spofrugiperdae isolates such as, SfMNPV‐3AP2 (NC_009011), SfMNPV‐19 (EU258200), SfMNPV‐ColA (KF891883), SfMNPV‐NicB (HM595733), SfMNPV‐NicG (JF899325), SfMNPV‐281 (MK503923), SfMNPV‐459 (MK503924), SfMNPV‐1197 (MK503925)—the percentage amino acid identity was visualized as heatmaps. These w",
+      "textSha256": "740cdf6b4988b9e4c1c68f5a6cd8b31d6c62afa94f16c4798e00214c7ed1abab",
+      "section": "2.4. DNA Sequence Analysis",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:797d48a4595d1b4d900419d29df7f8a993428b4cbc8e42e693abed6730c5c2e2",
+      "text": "The A. spofrugiperdae isolates SfMNPV‐An1, SfMNPV‐Ar, SfMNPV‐Fx, SfMNPV‐Ho, and SfMNPV‐Sin, together with the B. spofrugiperdae isolate SfGV‐An1, were previously characterized [19–21]. Those were the first indications that the genomes of these isolates might exhibit certain differences and that there might be a connection between these differences and the observed levels of virulence. Genome size comparisons showed that the reference genomes SfMNPV‐NicB, SfMNPV‐1197, and SfMNPV‐19 are similar in length to SfMNPV isolates of this work. On the other hand, a possible new isolate of SfGV‐An1 was identified, which was slightly larger than the reference isolates. SfGV‐VG008 (174 bp) [50], SfGV‐Ar (1275 bp) [51]. Therefore, as a first approximation, there was no significant difference in the size of baculoviruses isolated from S. frugiperda, and this criterion alone cannot be used to differentiate between strains or to correlate with their biological capacity to control S. frugiperda.",
+      "textSha256": "797d48a4595d1b4d900419d29df7f8a993428b4cbc8e42e693abed6730c5c2e2",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:7c352bf81ed87b0bba15bf12d3096266d7b26201cf0824bb4292e7fe7a33bbf7",
+      "text": "Other protein groups have been reported in both BV and ODV phenotypes: the proteins ME53, P40, VP80, P24, and PEP. In the SfMNPV‐Ar and SfMNPV‐Sin isolates, three mutations were identified at positions 137, 257, and 325 of the ME53 protein, where lysine (basic and polar) was replaced by glutamate (acidic and polar); all of these are located within conserved domains, whereas SfMNPV‐Fx had a mutation at position 228. In another work, the presence of ME53 in both ODV and BV was previously analyzed using AcMNPV bacmids containing truncations and internal deletions, demonstrating that these proteins are important in budded virus production [73]. P40 is a protein that interacts with P78/83 to polymerize actin, and it is necessary for nucleocapsid morphogenesis [61]. In this work, for this protein, amino acid changes were observed in SfMNPV‐Ar and SfMNPV‐Sin isolates but could be observed by microcopy imaging (data not presented); these changes did not affect the nucleocapsids of these isolates. In the P94 protein, two indels were detected; the first was at positions 69‐71 in the SfMNPV‐Ho isolate, and the second was an insertion of six amino acids in SfMNPV‐An1. Homologs of this protein ",
+      "textSha256": "7c352bf81ed87b0bba15bf12d3096266d7b26201cf0824bb4292e7fe7a33bbf7",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:7f5da632977730633d674e9f431d315d9c21add6332665d8181b8db627a048f5",
+      "text": "In the five NPVs, duplicated genes such as odv-e66, chtB1, and p26 were identified (Figure 1, purple arrows). Additionally, the SfMNPV‐An1 isolate presented three unique genes: orf-12, orf-41, and orf-42 (Figure 1, pink arrows). Genes orf-24, orf-25, and orf-109 were found in SfMNPV‐Ar, SfMNPV‐Fx, SfMNPV‐Sin, and SfMNPV‐Ho (orf-110) isolates, but were absent in the SfMNPV‐An1 isolate (Figure 1, green arrows). The gene orf-114 in SfMNPV‐Ho and orf-113 in SfMNPV‐Ar, SfMNPV‐Fx, and SfMNPV‐Ho (Figure 1, turquoise arrows) were not detected in the SfMNPV‐Sin isolate. Moreover, the gene bv-ec31 (Figure 1, yellow arrow) was present in the SfMNPV‐Ar, SfMNPV‐Fx, and SfMNPV‐Sin isolates, but it was absent in the SfMNPV‐An1 and SfMNPV‐Ho isolates. Notably, the bv-ec31 gene encodes a structural protein for baculovirus BV, while all other mentioned ORFs are predicted to encode hypothetical proteins. In the genomes of SfMNPV‐Ar and SfMNPV‐Sin, 32 ORFs were identified under the control of late promoters, while 30 ORFs were detected in SfMNPV‐Fx and SfMNPV‐An1, and 31 ORFs in SfMNPV‐Ho. Regarding early promoters, 12 ORFs were identified in SfMNPV‐Sin and SfMNPV‐Fx, 13 ORFs in SfMNPV‐Ho and SfMNPV‐A",
+      "textSha256": "7f5da632977730633d674e9f431d315d9c21add6332665d8181b8db627a048f5",
+      "section": "3.1. Properties of A. spofrugiperdae and B. spofrugiperdae Genomes",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:85d3f32215eaf18d283953b7a639ae5b582d8e3209eab772d18cd1c96caf20a4",
+      "text": "Additional supporting information can be found online in the Supporting Information section.",
+      "textSha256": "85d3f32215eaf18d283953b7a639ae5b582d8e3209eab772d18cd1c96caf20a4",
+      "section": "Supporting Information",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:91de8b096b43d24ef38a838bdc028eab349dc9676798b411ee6f1e6928a1026c",
+      "text": "The virulence levels of these isolates were estimated based on their LC50 values. Among them, the A. spofrugiperdae isolate SfMNPV‐Ar was the most virulent, while A. spofrugiperdae isolates SfMNPV‐Fx, SfMNPV‐Ho, and SfMNPV‐An1 showed intermediate virulence levels, ranking below the A. spofrugiperdae isolate SfMNPV‐ColA. A. spofrugiperdae isolate SfMNPV‐Sin was the least virulent, and B. spofrugiperdae isolate SfGV‐An1 was less virulent than SfGV‐VG008. In the present study, the five Alphabaculovirus genomes and one Betabaculovirus genome of these isolates were sequenced and comparatively analyzed with each other and with other previously reported isolates from the USA, Colombia, Brazil, and Nicaragua. Differences were identified in structural genes associated with occlusion‐derived virions (ODV) and budded virions (BV), as well as in genes involved in oral infection and viral infection. Previous works were cited in which the impact of mutations, insertions, and deletions on these proteins was investigated; however, the present work was limited only to the genomic comparison between the isolates. Therefore, further experimentation will be required to validate these results.",
+      "textSha256": "91de8b096b43d24ef38a838bdc028eab349dc9676798b411ee6f1e6928a1026c",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:97fa3ee6d99513c3b8b326f0b6ebc6754a9d9fda324f149c283d1ca9c7fe5910",
+      "text": "It is worth noting that there is scientific evidence indicating that the modification of a single amino acid or the presence of indels in conserved regions can potentially alter protein stability or function. However, this study did not experimentally evaluate the role these protein modifications might play in the strains under investigation; instead, the potential theoretical effect of such mutations, insertions, or deletions was determined. While further experiments are required to demonstrate that this hypothesized effect is real, testing the specific role of each affected or mutated protein was not the objective of this work.",
+      "textSha256": "97fa3ee6d99513c3b8b326f0b6ebc6754a9d9fda324f149c283d1ca9c7fe5910",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:a8a1273690ed0390fa6ae3adbcfadf7568a36ddcacc87b7a50a3fe934a451db7",
+      "text": "All five genomes from the nucleopolyhedrovirus and the granulovirus contained the 38 core genes conserved among all baculoviruses. These core genes are categorized into functions related to replication, transcription, structure, oral infection, auxiliary, apoptosis inhibition, and other functions, as summarized in Table 1. Among the conserved genes in the Alphabaculovirus genomes, eight are involved in replication, nine are associated with structural proteins, and 12 are linked to auxiliary functions. In the Betabaculovirus genome, five genes are involved in replication, one in transcription, eight in structural functions, and one in auxiliary functions, as presented in Table 1.",
+      "textSha256": "a8a1273690ed0390fa6ae3adbcfadf7568a36ddcacc87b7a50a3fe934a451db7",
+      "section": "3.1. Properties of A. spofrugiperdae and B. spofrugiperdae Genomes",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:b61fbba4a858ba2cb0b78cd2c5c551b110fd389c91ed0c02b6173a05e9ff30dd",
+      "text": "Following this, to see if the reference‐based approaches biased the gene organization of the genomes, we also constructed two separate reference‐free de novo assemblies for each dataset using SPAdes (SPAdes v3.15.2) [30] and Haploflow v1.0 [31].",
+      "textSha256": "b61fbba4a858ba2cb0b78cd2c5c551b110fd389c91ed0c02b6173a05e9ff30dd",
+      "section": "2.3. Sequencing and Genome Assembly",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:b7c36405a565efb3b640f595722b9c0234bd81b011eb96e3d612a581276147d7",
+      "text": "To account for potential NPV and GV reads not being mapped to the reference sequences, we used a reference‐based de novo assembly pipeline by Lischer & Shimizu [27] using the ABySS assembler option (ABySS v2.0.2) [28]. Although the default parameters for the ABySS assembler option were used, KmerGenie v1.7051 [29] was executed separately for each dataset, and KmerGenie estimated that a k‐mer parameter value of 100 would be the optimum lower threshold for these datasets when assembling using ABySS. The Lischer and Shimizu assembly pipeline was performed twice for each dataset, once using SfGV‐VG008 as a reference, and the second using the SfMNPV‐Col genome.",
+      "textSha256": "b7c36405a565efb3b640f595722b9c0234bd81b011eb96e3d612a581276147d7",
+      "section": "2.3. Sequencing and Genome Assembly",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:bbd4a2c827ff66014cb30c4fd2e7c175ab8c2147ef41f4ae1ebca0022dcd9549",
+      "text": "e reverse orientation (Supporting Table S4).",
+      "textSha256": "bbd4a2c827ff66014cb30c4fd2e7c175ab8c2147ef41f4ae1ebca0022dcd9549",
+      "section": "3.1. Properties of A. spofrugiperdae and B. spofrugiperdae Genomes",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:bd672a1fdcbc27b6a3589f464cc92996f61d6d8a6a9d8ee846b501fce2da05e6",
+      "text": "Sequencing of A. spofrugiperdae and B. spofrugiperdae genomic DNAs yielded a total of 7,964,204, 20,085,002, 8,161,820, 13,590,790, 7,976,032, and 7,964,204 reads for SfMNPV‐An1, SfMNPV‐Ar, SfMNPV‐Fx, SfMNPV‐Ho, SfMNPV‐Sin, and SfGV‐An1, respectively (Supporting Table S1). The N50 values were determined for the contigs mapped to the extracted NPVs and granulovirus reference genomes. An N50 value of 28,060 base pairs (bp) was obtained for SfMNPV‐An1, whereas N50 values of 7630 bp, 2251 bp, 1164 bp, and 826 bp were observed for SfMNPV‐Ho, SfMNPV‐Sin, SfMNPV‐Ar, and SfMNPV‐Fx, respectively. For the granulovirus SfGV‐An1, an N50 value of 62,087 bp was obtained (Supporting Table S2). Read coverage depth was calculated by mapping the de novo assembly contigs against their respective reference sequences. The resulting average coverage values for SfMNPV‐Ar, SfMNPV‐Sin, SfMNPV‐Fx, SfMNPV‐An1, SfMNPV‐Ho, and SfGV‐An1 were 15,317.7; 7613.6; 5992.8; 5853.7; 5708.1; and 2325.1, respectively (Supporting Table S2).",
+      "textSha256": "bd672a1fdcbc27b6a3589f464cc92996f61d6d8a6a9d8ee846b501fce2da05e6",
+      "section": "3.1. Properties of A. spofrugiperdae and B. spofrugiperdae Genomes",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:bd86867902401c3e6fa308a5bcc8cf4cc1a03a6ade0863ddf5387ad116711f65",
+      "text": "To perform a reference‐based mapping assembly, sequence reads from each dataset were mapped to two reference sequences using Bowtie2 v2.4.2 [25] and then sorted, filtered, and indexed using samtools v1.9 [26]. The SfMNPV‐Col isolate reference sequence (KF891883.1) was able to provide the largest genome for the mapping results, and the SfGV‐VG008 isolate (NC_026511) for GV mapping. Mapped reads for each reference sequence were also counter‐mapped to the other reference sequence to check for ambiguous read mapping.",
+      "textSha256": "bd86867902401c3e6fa308a5bcc8cf4cc1a03a6ade0863ddf5387ad116711f65",
+      "section": "2.3. Sequencing and Genome Assembly",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:bfa6021dbff08b3036dba718a77bde1dce7eeaaab003a2aec0e9b32262e0da89",
+      "text": "Comparative genomic analyses of the SfMNPV‐An1, SfMNPV‐Ho, SfMNPV‐Sin, SfMNPV‐Fx, and SfMNPV‐Ar isolates showed that nucleotide substitutions, insertions, and deletions affected approximately 45.33% of the encoded amino acid sequences, resulting in changes to one or more codons. Many of these alterations occurred in genes encoding proteins involved in DNA replication, transcription, and late/very‐late gene expression, as well as in structural proteins of ODV or BV, associated with viral entry, egress, and host interaction; the actual effect of these changes on the biology of these baculoviruses will need to be demonstrated in future studies. The most important finding of this study is a possible new isolate of SfGV. The Betabaculovirus SfGV‐An1 which revealed changes in ORFs involved in viral infection and the structural components of ODV and BV when compared with other reference SfGVs. These indels and SNPs suggest that specific genomic alterations may contribute to the phenotypic differences observed among isolates, including variation in virulence and host interactions. However, further experiments are needed to confirm this hypothesis. Therefore, comparative genome sequencing o",
+      "textSha256": "bfa6021dbff08b3036dba718a77bde1dce7eeaaab003a2aec0e9b32262e0da89",
+      "section": "5. Conclusions",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:bfc7945490e3a5031945fd1c72c9afbce4a9d40834d8f4ff2f6c4dfcb332df22",
+      "text": "The phylogenetic analysis was based on the concatenated alignments of amino acid sequences from the 38 baculoviral core genes of various selected genomes. The analysis revealed that SfMNPV‐Ho and SfMNPV‐Sin are grouped with SfMNPV‐NicG and SfMNPV‐19, respectively. However, SfMNPV‐An1, SfMNPV‐Ar, and SfMNPV‐Fx did not cluster with other isolates. However, according to the K2P results, A. spofrugiperdae isolates SfMNPV‐An1, SfMNPV‐Ar, SfMNPV‐Fx, SfMNPV‐Ho, and SfMNPV‐Sin belong to the same species, but differ in the parameters reported for Wennmann et al. 2018 [18, 75].",
+      "textSha256": "bfc7945490e3a5031945fd1c72c9afbce4a9d40834d8f4ff2f6c4dfcb332df22",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:c2e89efeab8b4649fc8d8ba4aceb7d2ba3eff074b8d615c439a2146c23531d04",
+      "text": "Although the genomes exhibited high nucleotide identity, comparative analyses identified amino acid substitutions and indels in 33 proteins. Notably, indels and amino acid changes were found in 10 proteins—LEF‐2, LEF‐4, P40, ME53, LEF‐7, LEF‐3, LEF‐6, V‐UBIQ, GP37, and ChtB2—of the 38 core genes, suggesting that relatively small genetic differences may contribute to the phenotypic diversity observed among isolates. These proteins were classified according to biological functions, including DNA replication and transcription, proteins involved in BV and ODV production, oral infectivity, auxiliary, and host interaction.",
+      "textSha256": "c2e89efeab8b4649fc8d8ba4aceb7d2ba3eff074b8d615c439a2146c23531d04",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:c71d06949782f74121fcafc9d73476ba5630d6ba782d82ed9c621bff10e87eee",
+      "text": "On the other hand, the SfGV‐An1 strain contained five genes with homologs in other viruses (AlphaBaculoviruses, Ascoviruses, Densoviruses, and Iridoviruses). Similarly, SfGV‐Ar harbors genes with homologs in Ascovirus, Densovirus, Entomopoxvirus, and Iridovirus families [37]. This could be interpreted as a possible evolutionary connection between the different types of viruses infecting the same insect host, but this needs to be experimentally tested.",
+      "textSha256": "c71d06949782f74121fcafc9d73476ba5630d6ba782d82ed9c621bff10e87eee",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:ccc23dee9e60d7588c1ef108154c69e38c405545797f4b710849f3deaad781af",
+      "text": "Phylogenetic relationships among 98 selected baculoviruses were inferred based on alignments of 38 conserved amino acid sequences (Figure 5). The A. spofrugiperdae isolates SfMNPV‐An1, SfMNPV‐Ar, SfMNPV‐Fx, SfMNPV‐Ho, and SfMNPV‐Sin were grouped within Alphabaculovirus group II, together with other isolates infecting Spodoptera species. SfMNPV‐Ho clustered with isolates from Nicaragua, whereas SfMNPV‐Sin clustered with isolates from the USA. SfMNPV‐An1, SfMNPV‐Ar, and SfMNPV‐Fx did not cluster with other isolates; however, they were most closely related to isolates from Nicaragua and USA, respectively. In contrast, B. spofrugiperdae isolate SfGV‐An1 was most closely related to isolates from Argentina and Colombia.",
+      "textSha256": "ccc23dee9e60d7588c1ef108154c69e38c405545797f4b710849f3deaad781af",
+      "section": "3.5. Phylogeny of A. spofrugiperdae Isolates and B. spofrugiperdae Isolate",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:cd831c92c057d6586426450abd8d9bdfbd3679c1fd1f9be9e10d042f2e963da4",
+      "text": "] were calculated separately for the 38 core gene nucleotide sequence alignments using the nucleotide distance calculation function of the R package “ape” (Analysis of Phylogenetics and Evolution) [47]. These 38 baculovirus core genes were selected based on the set described by Garavaglia et al. 2012 [48]. The corresponding genes were identified in the Prokka‐annotated genomes by comparing the predicted sequences with the previously described core genes. Substitution rates among sites were set to be uniform. Gaps within the alignment were treated as pairwise deletions. The criteria previously reported were used as the only basis for grouping the baculoviral isolates considered in this study.",
+      "textSha256": "cd831c92c057d6586426450abd8d9bdfbd3679c1fd1f9be9e10d042f2e963da4",
+      "section": "2.5. Phylogeny Between Baculovirus Isolates",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:d21c1332ce5cbb2f66ac4463c9da5bb1bbfcccb7ad1084aa4be710d91f19c9df",
+      "text": "On the other hand, the SfGV‐An1 genome encodes 16 proteins with varying degrees of homology to proteins found in Alphabaculovirus and other entomopathogenic viruses. Nine proteins exhibited homology to Autographa californica nucleopolyhedrovirus (AcMNPV) proteins, including Ac146 (ORF‐9), IE (ORF‐13), Ac29 (ORF‐15), DUF816 (ORF‐41), Ac11 (ORF‐49), Ac76 (ORF‐11), Ac75 (ORF‐112), Ac112 (ORF‐127), and Ac113 (ORF‐131) (Figure 4). Two additional SfGV‐An1 ORFs showed homology to proteins from Orgia pseudotsugata nucleopolyhedrovirus (OpNPV), specifically the 11.7 kDa uncharacterized protein (ORF‐45) and ETM (ORF‐135) (Figure 4). Notably, two SfGV‐An1 proteins exhibited homology to uncharacterized proteins from invertebrate iridescent virus 6 (IIV6) (Figure 4), one protein matched a structural protein from Trichoplusia ni Ascovirus 2c (TnAV‐2c) (ORF‐40) (Figure 4), and two others (ORF‐146 and ORF‐147) showed identity to the nonstructural protein NS3 from Diatraea sacharalis Densovirus (DsDNV) (Figure 4).",
+      "textSha256": "d21c1332ce5cbb2f66ac4463c9da5bb1bbfcccb7ad1084aa4be710d91f19c9df",
+      "section": "3.4. Homologous Genes From B. spofrugiperdae Isolate SfGV‐An1 Genome to Alphabaculovirus Species and Other Entomopathogenic Viruses",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "text": "The authors declare no conflicts of interest.",
+      "textSha256": "d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "section": "Conflicts of Interest",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:d9d734de9ac196b1353b568c69742b713f757395f9ca749a1c302331707d4abc",
+      "text": "The identity percentages of the five NPVs isolated compared to the previously reported isolates ranged from 80% to 98%. Proteins that were absent in both the reference genomes and the genomes analyzed in this study are highlighted in yellow (Figure 2). The divergent proteins were classified into four functional categories: 29% of these proteins corresponded to structural proteins associated with ODV and BV, 22% were involved in viral infection processes, 3% were associated with host manipulation, 2% had unknown functions, and the remaining 44% of the proteins corresponded to hypothetical proteins (Supporting Table 4).",
+      "textSha256": "d9d734de9ac196b1353b568c69742b713f757395f9ca749a1c302331707d4abc",
+      "section": "3.2. Identity Among A. spofrugiperdae Isolates",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:e061229c4e2a84957815de934bd2488c21f4e2e5e38e0012eebf23377b50dd5e",
+      "text": "When the ORFs of the five SfMNPV isolates were compared at the nucleotide and amino acid level, 33 ORFs exhibited identity values ranging from 93% to 98% (Figure 2). Among these, 45.45% corresponded to proteins associated with ODV and BV, 24.24% were proteins involved in the viral replication cycle, 24.24% were hypothetical proteins with unknown functions, and 6% were related to DNA replication, transcription, and host manipulation. The indels and substitutions at the nucleotide level in these ORFs are summarized in Supporting Table S6. These indels and substitutions were analyzed and compared at the amino acid level among the five isolates (SfMNPV‐An1, SfMNPV‐Ar, SfMNPV‐Fx, SfMNPV‐Ho, and SfMNPV‐Sin). The results showed that at least nine proteins associated with ODV and BV—P24, LEF‐2, 38.7k, GP37, Bv‐EC31, PEP/P34, VP80/87, VP91, and LEF‐6—had insertions and deletions (indels) and nucleotide variations that modified their amino acid sequences. The ME53, SOD, P40, CHTB2, PIF‐4, and V‐UBIQ proteins, which are also associated with ODV and BV, exhibited only amino acid modifications. The ODV‐E66A, LEF‐3, P94, ODV‐E66B, PP31, IE‐1, and RR‐1 proteins, which are related to viral infecti",
+      "textSha256": "e061229c4e2a84957815de934bd2488c21f4e2e5e38e0012eebf23377b50dd5e",
+      "section": "3.2. Identity Among A. spofrugiperdae Isolates",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:e3fe95a78e2d2449d25248812f57927d3f57c22e831f8fc8edb6cb83332cf567",
+      "text": "correct nuclear and stromal localization [60, 61]. Another replication‐associated protein with amino acid changes among the five isolates was LEF‐7. These mutations could alter or delete the lef‐7 F‐box sequence, eliminating the ability of these proteins to suppress the DNA damage response [62, 63]. LEF‐4 is an RNA‐polymerase subunit with mRNA‐capping activity [64]. In this protein, a nonpolar amino acid (glycine) was replaced by a polar amino acid (aspartic acid) in both the most virulent (SfMNPV‐Ar) and the least virulent isolates (SfMNPV‐Sin); these changes could affect its structure, function, and stability. However, the biological implications of these sequence variations remain to be determined experimentally.",
+      "textSha256": "e3fe95a78e2d2449d25248812f57927d3f57c22e831f8fc8edb6cb83332cf567",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:e6eb118f0ab67fb92e8393293c883d99b28ac0b6e864bdad8c308a3e6581254a",
+      "text": "differently across these isolates [54]. For this reason, linking the genes in the isolates to the potential proteins detected through genome sequencing is the next experimental step following the work reported here.",
+      "textSha256": "e6eb118f0ab67fb92e8393293c883d99b28ac0b6e864bdad8c308a3e6581254a",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:ed3b9226ad0c791891f879fadc2639c64feaff97aa5bace356cd349da7bf7c64",
+      "text": "Sixteen related proteins from A. spofrugiperdae isolates have only been found in ODV and BV production and dissemination. LEF‐6 and GP37 are present in BV. LEF‐6 showed an insertion at position 80 in the SfMNPV‐Sin isolate, and the most virulent isolates (SfMNPV‐Ar and SfMNPV‐Fx) had a deletion at positions 120‐121. Deletion of the lef-6 gene does not appear to affect viral DNA replication but seems to accelerate late gene transcription [65]. GP37 can enhance host susceptibility [66]; this protein possessed 13 amino acid changes and three indels across the five A. spofrugiperdae isolates. The ChtB2 protein also contributed to BV production; a single amino‐acid substitution affecting its interaction with VP80 impairs cytoplasmic‐to‐nuclear trafficking in HearNPV [67]. Meanwhile, the 38.7k protein is required for efficient nuclear egress of baculovirus progeny [68]; the bv-ec31 gene encodes a structural protein for baculovirus BV, and viral ubiquitin (V‐ubiq) is required for efficient BV production [69]. While the ChtB2 and V‐ubiq proteins showed amino acid changes only in SfMNPV‐Ar and SfMNPV‐Sin, the 38.7k protein and Bv‐ec31 proteins showed indels across all isolates.",
+      "textSha256": "ed3b9226ad0c791891f879fadc2639c64feaff97aa5bace356cd349da7bf7c64",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:ef3374427b64769dc2e4cef47aa5ab10910624901de5b2a187f6a4ff10fe1ca8",
+      "text": "have been identified in Polydnaviruses; its function is to suppress the host immune system [74], but in this work, that activity was not evaluated.",
+      "textSha256": "ef3374427b64769dc2e4cef47aa5ab10910624901de5b2a187f6a4ff10fe1ca8",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:f0189c9f51ba5e7799e84cf3c3ce65f218721f5d948ae19dbafb796c214a1fdf",
+      "text": "n Figure 3, the ORFs with less than 98% identity are highlighted by a color gradient, and those absent in the reference genomes, are shown in yellow.",
+      "textSha256": "f0189c9f51ba5e7799e84cf3c3ce65f218721f5d948ae19dbafb796c214a1fdf",
+      "section": "3.3. ID Percentage in the B. spofrugiperdae Isolate SfGV‐An1",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:f25e8434c7517b3841b3c88ae92372212d3e772d84af45251e8fff21f896bbde",
+      "text": "The predicted proteins encoded by the ORFs of the SfMNPV isolates (SfMNPV‐Ar, SfMNPV‐Fx, SfMNPV‐Sin, SfMNPV‐An1, and SfMNPV‐Ho) showed 98%–99% amino acid sequence identity with those of the reference genomes (SfMNPV‐NicG, SfMNPV‐NicB, SfMNPV‐ColA, SfMNPV‐1197, SfMNPV‐459, SfMNPV‐281, SfMNPV‐19, and SfMNPV‐3AP2) (Figure 2).",
+      "textSha256": "f25e8434c7517b3841b3c88ae92372212d3e772d84af45251e8fff21f896bbde",
+      "section": "3.2. Identity Among A. spofrugiperdae Isolates",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:f29ece619c519cc7b0b6453f2b46fe886bf79ab6ab0f08996600f0f6cd1c98ac",
+      "text": "To further evaluate genetic divergence, pairwise K2P nucleotide distances were calculated based on the concatenated nucleotide sequences of the 38 baculovirus core genes from selected genomes (Supporting Table S7). According to the criteria reported in the literature, baculoviruses with pairwise distances not exceeding 0.015 are considered to belong to the same species, whereas distances of up to 0.050 indicate that they may potentially belong to the same species. The K2P distances obtained in this study (0–0.003) were below the 0.015 threshold, indicating low genetic divergence and supporting the classification of the five SfMNPV isolates analyzed (SfMNPV‐An1, SfMNPV‐Ar, SfMNPV‐Fx, SfMNPV‐Ho, and SfMNPV‐Sin) within the same species as previously reported SfMNPV isolates from Nicaragua, Argentina, and the United States. Similarly, the low K2P distances between SfGV‐An1 and previously reported SfGV isolates from Argentina (0.007) and Colombia (0.006) support their classification within the same species. Additionally, within the 38 core genes, seven in the A. spodofrugiperdae isolates and 10 in the SfGV‐An1 isolate showed no evidence of selective pressure based on the dN/ds method, t",
+      "textSha256": "f29ece619c519cc7b0b6453f2b46fe886bf79ab6ab0f08996600f0f6cd1c98ac",
+      "section": "3.5. Phylogeny of A. spofrugiperdae Isolates and B. spofrugiperdae Isolate",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:f2b9915aef2b62a6e39832f6d9ba5e581b3c5ba2948282a9397086fc2c7ce93f",
+      "text": "of 38 core genes and host range, recognized four genera: Alphabaculovirus (Lepidoptera‐specific NPVs), Betabaculovirus (Lepidoptera‐isolated GVs), Gammabaculovirus (Hymenoptera‐specific NPVs), and Deltabaculovirus (Diptera‐isolated NPVs) [11, 12].",
+      "textSha256": "f2b9915aef2b62a6e39832f6d9ba5e581b3c5ba2948282a9397086fc2c7ce93f",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:f323540d33f875cadd49cf3573acad386966e09e8e149c8bed97e5e2d7af2f32",
+      "text": "Baculoviruses with insecticidal activity against S. frugiperda have been isolated from various regions of the Americas. For example, A. spofrugiperdae isolates SfMNPV‐281, SfMNPV‐459, SfMNPV‐1197, and SfMNPV‐3AP2 were isolated from the USA; A. spofrugiperdae isolates SfMNPV‐NicB and SfMNPV‐NicG from Nicaragua; A. spofrugiperdae isolate SfMNPV‐19 from Brazil; and A. spofrugiperdae isolate SfMNPV‐ColA from Colombia. These isolates have DNA genomes ranging from 128 to 134 kbp, encoding between 140 and 145 genes. Although there is a high degree of variation in median lethal concentration (LC50) values among these isolates, their genome sequences share high nucleotide sequence identity, ranging from 99.14% to 99.93% [13–18]. In previous works by our research group, six baculovirus isolates from S. frugiperda from different regions of the Americas were analyzed: A. spofrugiperdae isolates SfMNPV‐Sin; SfMNPV‐Ar; SfMNPV‐Fx; SfMNPV‐Ho; SfMNPV‐An1 and SfGV‐An1 [19, 20].",
+      "textSha256": "f323540d33f875cadd49cf3573acad386966e09e8e149c8bed97e5e2d7af2f32",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:f7e6af66f86cd93cef5ead07a06f213bb8b8bb41cdd7aa842d825f71a2c28e68",
+      "text": "The genome sequences of A. spofrugiperdae isolates SfMNPV‐An1, SfMNPV‐Sin, SfMNPV‐Ar, SfMNPV‐Fx, SfMNPV‐Ho, and B. spofrugiperdae isolate SfGV‐An1 have been deposited in GenBank under the following accession numbers: SfGV‐An1, PX222933; SfMNPV‐An1, PX222934; SfMNPV‐Ar, PX222935; SfMNPV‐Fx, PX222936; SfMNPV‐Ho, PX222937; and SfMNPV‐Sin, PX222938.",
+      "textSha256": "f7e6af66f86cd93cef5ead07a06f213bb8b8bb41cdd7aa842d825f71a2c28e68",
+      "section": "2.6. Nucleotide Sequence Accession Number",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:fb69ec0440a0a14445a732d6ac3fbd2f5aef8b6c6f990e28ea1ab4599941fe1a",
+      "text": "ANI values ≥ 99% were obtained for the SfMNPV isolates sequenced in this study and those previously reported. The highest ANI values were observed between the SfMNPV‐Ar and SfMNPV‐Sin isolates, as well as between SfMNPV‐An1 and SfMNPV‐Ho. Conversely, the lowest ANI estimates were found between SfMNPV‐An1 and SfMNPV‐Sin, and between SfMNPV‐An1 and SfMNPV‐Ar (Supporting Table S4). Another comparative genomic analysis based on ANI was conducted to assess the genomic identity between the five SfMNPV isolates obtained in this study and eight SfMNPV isolates previously reported in the NCBI database (SfMNPV‐NicG, SfMNPV‐NicB, SfMNPV‐ColA, SfMNPV‐1197, SfMNPV‐459, SfMNPV‐281, SfMNPV‐19, and SfMNPV‐3AP2). As shown in Supporting Table S4, the highest ANI value was observed between the SfMNPV‐Ho and SfMNPV‐NicG isolates (99.9657%), indicating a high level of genomic conservation. Conversely, the lowest ANI estimate was observed between SfMNPV‐An1 and SfMNPV‐459 (99.03%), suggesting a greater degree of divergence between these two isolates. Approximately 32.65%–36.55% of the ORFs showed amino acid sequence variation when the isolates analyzed in this study were compared with previously reporte",
+      "textSha256": "fb69ec0440a0a14445a732d6ac3fbd2f5aef8b6c6f990e28ea1ab4599941fe1a",
+      "section": "3.2. Identity Among A. spofrugiperdae Isolates",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/av/5819732:fddb0825ff1474a2c8f7fd7fc879f10b24a020cfad19904014afe8bb73f57996",
+      "text": "Some of the genome assemblies resulted in multiple scaffolds, depending on the pipeline used and the dataset; hence, the three pipelines were incorporated into this study. When needed, using Geneious Prime (v2021.1‐2022.0.1, https://www.geneious.com, accessed on 23 March 2022), the SfNPV and SfGV SPAdes assemblies were circularized, and their start‐end positions were aligned to the start‐end positions of the SfMNPV‐ColA and SfGV‐VG008 circular genomes. If the resulting SPAdes assemblies for either GV or NPV were multiple scaffolds, then they were mapped to the SfGV‐VG008 or SfMNPV‐ColA sequences to confirm order and placement.",
+      "textSha256": "fddb0825ff1474a2c8f7fd7fc879f10b24a020cfad19904014afe8bb73f57996",
+      "section": "2.3. Sequencing and Genome Assembly",
+      "source": {
+        "pmcid": "PMC13815935",
+        "doi": "10.1155/av/5819732",
+        "url": "https://doi.org/10.1155/av/5819732",
+        "title": "Genomic Comparison of Five Alphabaculovirus and a Newly Characterized Betabaculovirus With Activity Against the Fall Armyworm Spodoptera frugiperda",
+        "authors": [
+          "María de los Ángeles Bivian Hernández",
+          "Jonatan Carmen Rangel Nuñez",
+          "Robert Daniel Pienaar",
+          "Elisabeth A. Herniou",
+          "Ma. Cristina Del Rincón Castro"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "2c04c214a55ef6a62790db76f5332600df29de52358c4c7cc6c79187cd6ebc3f",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13815935&retmode=xml",
+        "retrievalSha256": "9c1c4dd56521c6625f51cead09cc622a6425958ce9dd90ad3dfa28b159c60254"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

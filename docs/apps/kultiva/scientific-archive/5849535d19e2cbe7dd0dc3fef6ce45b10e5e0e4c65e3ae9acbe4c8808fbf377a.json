@@ -1,0 +1,1407 @@
+{
+  "source": {
+    "pmcid": "PMC13848228",
+    "doi": "10.3389/fmicb.2026.1996899",
+    "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+    "authors": [
+      "Shuangrong Yang",
+      "Jianping Fan",
+      "Qiangbin Yang",
+      "Yuanyuan Li",
+      "Ya Cao",
+      "Yaoyang Liu",
+      "Yanlin Li"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+    "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+    "reportSha256": "4ebf28eba2b520482beaa109166ef0fddcae2fe8e2455248e00b9060af72489e",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fmicb.2026.1996899:065b948d6b52a4a4ea8921f8a93dba296d4d3678f463d22c095832b5a5264670",
+      "text": "A total of 32 types of organic acids were detected in the root exudates of five different plants (Lolium perenne, Vicia unijuga, Stellera chamaejasme, Elymus dahuricus, and Dianthus superbus) in the alpine meadow (Table 3). The roots of these five plants secreted 5 (15.63%), 19 (59.38%), 7 (21.88%), 5 (15.63%), and 8 (25.00%) types of organic acids, respectively. Among these, one unique organic acid, succinic acid, was detected in the roots of Lolium perenne, accounting for 90.85% of the total acid content. The roots of Vicia unijuga contained 14 specific organic acids (64.08% of the total acid content), including [(5-METHYL-1,3,4-THIADIAZOL-2-YL)THIO]ACETIC ACID, 1,2-Ethanediylbis(oxy-2,1-ethanediyl) dibutanoate, 2-(2-Carboxyethyl)-4-methyl-5-pentyl-3-furoicacid, 3-Hydroxytetradecanedioic acid, 4-(2,4,5-trimethoxyphenyl)-4-oxobutyric acid, Boc-Asn-Oh, N~2~-(Carboxymethyl) arginine, N-Acetyl-L-glutamic acid, Adipic acid, CAPROYL SARCOSINE, Spiro(5.5)undecane-3,3-dicarboxylic acid, 3,4,5-Trihydroxy-1-cyclohexenecarboxylic acid, Dodecanedioic acid, and Tetradecanedioic acid. Four specific organic acids (52.86% of the total acid content) were detected in the roots of Stellera chamaeja",
+      "textSha256": "065b948d6b52a4a4ea8921f8a93dba296d4d3678f463d22c095832b5a5264670",
+      "section": "Analysis of organic acid components secreted by different plant roots in the alpine meadow",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:0b787b1ee0f8e76614e34f26daf3a1718ce57aee5c83d20c732142920929e4b1",
+      "text": " than that of the blank treatment (one-way ANOVA with LSD test, P < 0.05). The average abundances of nirK and nosZ I genes were highest at a 16-Hydroxyhexadecanoic acid concentration of 5 mg·L−1, with values of 1.61 × 107 copies·g−1 and 7.73 × 106 copies·g−1, respectively.",
+      "textSha256": "0b787b1ee0f8e76614e34f26daf3a1718ce57aee5c83d20c732142920929e4b1",
+      "section": "Effects of different concentrations of 16-Hydroxyhexadecanoic acid on the abundance of nirS, nirK, and nosZ I genes",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:0d03fba904cc65c634209610d35829d39c559de2b8e533920421d519c5c7ec48",
+      "text": "sme, including 16,17-Dihydroxykauran-18-oic acid, 6,7-Dihydroxycoumarin-4-acetic acid, Gibberellin A7, and (±)-Abscisic acid. The roots of Elymus dahuricus contained two specific organic acids (15.70% of the total acid content), namely alpha-Ketoglutaric acid and Palmitic acid. Five specific organic acids (95.77% of the total acid content) were detected in the roots of Dianthus superbus, including Arjungenin, Asiatic acid, GANODERIC ACID C2, Medicagenic acid, and Dehydrocholic acid. These results indicate significant differences in the types of organic acids secreted by the roots of different plants in alpine meadows. In addition, 12-Hydroxystearic acid and 16-Hydroxyhexadecanoic acid were commonly detected in the root exudates of all five typical plants in alpine meadows, indicating that these two acids are widely distributed in the region.",
+      "textSha256": "0d03fba904cc65c634209610d35829d39c559de2b8e533920421d519c5c7ec48",
+      "section": "Analysis of organic acid components secreted by different plant roots in the alpine meadow",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:11ee4b4d156295743953d58840232f9b2aa0bff4f048c27a88fc232a22054395",
+      "text": "ime significantly affected the relative abundance balance of denitrification functional genes (P < 0.05). Future studies should combine these analyses with direct measurements of N2O fluxes to further verify the contribution of changes in the (nirS+nirK)/nosZ I to actual greenhouse gas emissions. Furthermore, it is important to note that nosZ II is another key gene for N2O reduction. Although we attempted to quantify nosZ II in this study, no valid amplification was detected in the alpine meadow soil samples, possibly due to primer limitations or the low abundance of this gene. This suggests that the reported (nirS+nirK)/nosZ I ratios may not fully capture the actual balance between N2O production and reduction, and that the N2O reduction potential of the soil may therefore be underestimated. Accordingly, all ratio changes reported here should be interpreted as genetic-level indicators that reflect only the nosZ I clade, within the limitations of primer coverage.",
+      "textSha256": "11ee4b4d156295743953d58840232f9b2aa0bff4f048c27a88fc232a22054395",
+      "section": "Effects of organic acids and incubation time on the (nirS+nirK)/nosZ I ratio",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:2731290d5cd77ee5feb2b60c877e775a1e9f02162760db15a601f4afafe9eec6",
+      "text": "e also shown that plant root-derived organic acids can indirectly alter the abundances of soil denitrification functional genes by modifying the soil microenvironment, and that organic acids with different molecular structures exert distinct regulatory effects (Li et al., 2023; Zhou et al., 2026). This study revealed that 12-Hydroxystearic acid and 16-Hydroxyhexadecanoic acid, which are secreted by dominant plants in the alpine meadow, significantly altered the abundances of denitrification functional genes in a time-dependent and compound-specific manner. Notably, 12-Hydroxystearic acid exerted a broad suppressive effect on the abundances of nirK, nirS, and nosZ I during the early incubation period (20–60 d). This inhibitory effect had largely disappeared by 100 d, which may reflect microbial community adaptation to the organic acid and its progressive degradation. In contrast, high concentrations of 16-Hydroxyhexadecanoic acid selectively enhanced the abundances of nirS and nosZ I while suppressing nirK at 20 d. These effects subsided by 60 d, whereas a specific increase in nosZ I abundance was observed at 100 d. These dynamic changes suggest that the effects of long-chain hydrox",
+      "textSha256": "2731290d5cd77ee5feb2b60c877e775a1e9f02162760db15a601f4afafe9eec6",
+      "section": "Effects of organic acids in root exudates on the abundances of denitrification functional genes nirS, nirK, and nosZ I",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:2f3aa57fd151bcda41346e4417cf75219cebfdb8a015868300028ca5918eee83",
+      "text": "The collected solutions were transferred to 2-mL centrifuge tubes, followed by the addition of 1 mL of 70% methanol and a 3-mm steel ball. The samples were shaken and homogenized for 3 m at 70 Hz using an automatic rapid sample grinder. After cooling, the samples were subjected to low-temperature ultrasonication at 40 kHz for 10 m. The samples were then centrifuged at 12,000 rpm for 10 m at 4 °C. The resulting supernatants were diluted 2-100-fold with 70% methanol, and 100 μL of the diluted supernatant was mixed with 100 μL of 100 μg·mL−1 internal standard solution (2-chlorophenylalanine). After filtration through a 0.22-μm PTFE membrane, the samples were subjected to LC-MS analysis.",
+      "textSha256": "2f3aa57fd151bcda41346e4417cf75219cebfdb8a015868300028ca5918eee83",
+      "section": "Collection and extraction of root exudates",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:30186f961929de5290d60429d5ac7666a17a81feb47d97fba9073f96af4cd3e0",
+      "text": "rols were included in each batch. Positive results were determined according to these two-step colorimetric criteria and used for MPN calculations.",
+      "textSha256": "30186f961929de5290d60429d5ac7666a17a81feb47d97fba9073f96af4cd3e0",
+      "section": "Determination of culturable denitrifying bacterial abundance in soil",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:319cc31872d20f549dd5c2dc5ac38a492ce323a7c5eb347b533c4c0709f7695b",
+      "text": "As a biological factor, organic acids in plant root exudates play an important role in plant-soil-microorganism interactions. They serve as important signaling substances and carbon sources through which plants regulate microbial community structure and nutrient transformation in rhizosphere soil. Organic acids affect the growth and metabolism of soil microorganisms by altering soil physicochemical conditions and providing available carbon sources (Shafi and Shahid, 2025). At present, numerous studies have shown that organic acids selectively regulate soil microorganisms, and different microbial groups do not necessarily respond consistently. For example, the concentrations of organic acids (acetic acid, citric acid, malic acid, and oxalic acid) in root exudates were positively correlated with the numbers of total microorganisms, fungi, azotobacter, phosphate-solubilizing bacteria, and phosphate-solubilizing fungi (Anandyawati et al., 2017). The addition of wood vinegar to soil can also increase the numbers of soil bacteria and fungi (Lu et al., 2015). The number of soil actinomycetes decreased with increasing concentrations of benzoic acid and p-hydroxybenzoic acid, but first incr",
+      "textSha256": "319cc31872d20f549dd5c2dc5ac38a492ce323a7c5eb347b533c4c0709f7695b",
+      "section": "Effects of organic acids in root exudates on the number of culturable denitrifying bacteria in soil",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:332fec0ca6cb6af6b185ab99559305855e896cd6765d8d041b7c333b3db2f414",
+      "text": "The (nirS+nirK)/nosZ I ratio is widely used as an indirect indicator of the genetic potential for N2O production and reduction, with higher values generally suggesting a greater potential for N2O accumulation. Different organic acid treatments exerted distinct effects on this ratio (Figure 5). Under 12-Hydroxystearic acid treatment, the (nirS+nirK)/nosZ I ratio ranged from 1.15 to 2.63, with the values showing a trend of 100 d > 20 d > 60 d (Figure 5a). After 20 and 60 d of incubation, the (nirS+nirK)/nosZ I ratio did not differ significantly from that of the blank treatment under 12-Hydroxystearic acid treatment (one-way ANOVA with LSD test, P > 0.05). After 100 d of incubation, the (nirS+nirK)/nosZ I ratio under different concentrations of 12-Hydroxystearic acid was significantly lower than that of the blank treatment (3.46) (one-way ANOVA with LSD test, P < 0.05).",
+      "textSha256": "332fec0ca6cb6af6b185ab99559305855e896cd6765d8d041b7c333b3db2f414",
+      "section": "Effects of different concentrations of organic acids on the ratio of (nirS+nirK)/nosZ I",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:3b9ac6a5e77e4e9e8305ac728b57900da20c061b800313510c62f4bd073e7c2a",
+      "text": "Root exudate organic acid profiles were determined for five dominant alpine meadow plant species (Table 3). 12-Hydroxystearic acid and 16-Hydroxyhexadecanoic acid were the only two organic acids detected in all five plant species and were therefore selected as target compounds for the subsequent incubation experiment, which was conducted at four concentration levels. A total of 100 mg of 12-Hydroxystearic acid (sample purity, 95.5%) and 100 mg of 16-Hydroxyhexadecanoic acid (sample purity, 94.4%) were selected for the preparation of different organic acid concentrations. For 12-Hydroxystearic acid, concentrations of 5, 10, 15, and 20 mg·L−1 were designated as A5, A10, A15, and A20, respectively, whereas concentrations of 5, 10, 15, and 20 mg·L−1 of 16-Hydroxyhexadecanoic acid were designated as B5, B10, B15, and B20, respectively. These treatments were added to the screened blank alpine meadow soil. The blank treatment (0 mg·L−1, C) received the same amount of sterile water and was used as the control. All samples were cultured in a constant-temperature incubator at 25 °C. The number of culturable denitrifying bacteria and the abundances of denitrification functional genes were det",
+      "textSha256": "3b9ac6a5e77e4e9e8305ac728b57900da20c061b800313510c62f4bd073e7c2a",
+      "section": "Changes in the number of soil culturable denitrifying bacteria and the abundance of denitrifying functional genes under different organic acid treatments",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:3c3572bea2b0672247db763c3ef19c4027a0b96f15c2e907ebb54d09f059b0f2",
+      "text": "Therefore, in this study, the roots of Lolium perenne, Vicia unijuga, Stellera chamaejasme, Elymus dahuricus, and Dianthus superbus, which are typical dominant plants in Aba Autonomous Prefecture, Sichuan Province, were selected as the study subjects. Plant root exudates were collected using a hydroponic method, and the organic acids in the exudates were separated and identified using high-performance liquid chromatography-mass spectrometry (LC-MS) to determine the key organic acids. The variation in the abundance of soil culturable denitrifying bacteria during different incubation periods (20 d, 60 d, and 100 d) was analyzed through indoor incubation experiments with exogenous organic acid addition. Subsequently, the effects of organic acids in root exudates on the abundance of denitrification functional genes (nirS, nirK, and nosZ I) during different incubation periods were investigated using real-time quantitative PCR (qPCR). Together, these results provide a gene-level baseline for understanding the relationship between root-secreted organic acids and denitrification potential in alpine meadow soils, providing testable hypotheses for future flux-based studies.",
+      "textSha256": "3c3572bea2b0672247db763c3ef19c4027a0b96f15c2e907ebb54d09f059b0f2",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:473a92606b34001675782502e5933799f534c8bd169faeee5ff6ec6c8e892d28",
+      "text": "Total DNA was extracted from soil samples using the E.Z.N.A.TM Mag-Bind Soil DNA Kit (OMEGA) according to the manufacturer's instructions. Briefly, 0.5 g of soil stored at −80 °C was weighed, and DNA was extracted and purified according to the manufacturer's protocol. The abundances of the nirS, nirK, and nosZ I genes in soil were determined by real-time qPCR using an ABI 7,300 real-time PCR system (Applied Biosystems, USA) (Table 2). The 10-μL amplification reaction mixture contained 5.0 μL of 2 × ChamQ SYBR Color qPCR Master Mix, 0.4 μL of 5 μM forward primer (F), 0.4 μL of 5 μM reverse primer (R), 0.2 μL of 50 × ROX Reference Dye I, 3 μL of ddH2O, and 1 μL of DNA template. The copy numbers of nirS, nirK, and nosZ I genes in soil DNA were determined based on the Ct values obtained from the amplification curves and expressed as copies·g−1 soil. Three independent soil samples were collected and analyzed as biological replicates, with DNA extracted independently from each sample. For each biological replicate, three independent PCR reactions were performed on each qPCR plate as technical replicates. The mean Ct value of the three technical replicates was used for subsequent calculat",
+      "textSha256": "473a92606b34001675782502e5933799f534c8bd169faeee5ff6ec6c8e892d28",
+      "section": "Soil total DNA extraction and real-time quantitative PCR",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:482e2693a9ed5cd9087ea8866febb033c39fcef09304129ec3238a3c9854a235",
+      "text": "Under different types and concentrations of organic acid treatments, the abundances of soil denitrification functional genes nirS, nirK, and nosZ I continuously decreased with increasing incubation time (20 d > 60 d > 100 d). From 20 to 60 d, all three functional genes showed a rapid decline. By 100 d, the abundance of each gene under different treatments had decreased to relatively lower levels, and the differences among treatments were significantly reduced (one-way ANOVA with LSD test, P < 0.05) (Figure 2). Among the three genes, the abundance of nirS was the lowest, followed by nosZ I, whereas nirK exhibited a much higher abundance than the other two genes, indicating that nirK was the dominant denitrification functional gene in the soil system.",
+      "textSha256": "482e2693a9ed5cd9087ea8866febb033c39fcef09304129ec3238a3c9854a235",
+      "section": "Time variation of soil denitrification functional gene abundance",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:483511f4ebba7b8e2ebf4754dbbe459ddec482e92ec09203749ebfa29b2bc891",
+      "text": "In this study, 32 organic acids were identified in the root exudates of five dominant alpine meadow plant species, among which 12-Hydroxystearic acid and 16-Hydroxyhexadecanoic acid were identified as key compounds. After the exogenous addition of these two organic acids, the abundance of culturable denitrifying bacteria in the soil initially increased and then decreased with increasing incubation time and organic acid concentration. However, their abundance remained lower than that in the blank control. In contrast, the copy numbers of soil denitrification functional genes (nirS, nirK, and nosZ I) generally decreased with prolonged incubation. The effects of different organic acid concentrations on the copy numbers of these functional genes varied; however, across the different organic acid treatments, gene abundance consistently followed the order of nirK > nosZ I > nirS. Overall, 16-Hydroxyhexadecanoic acid had greater effects on the abundances of culturable denitrifying bacteria and denitrification functional genes than 12-Hydroxystearic acid. In addition, the (nirS+nirK)/nosZ I ratio varied with incubation time, following the order of 100 d > 20 d > 60 d across the organic aci",
+      "textSha256": "483511f4ebba7b8e2ebf4754dbbe459ddec482e92ec09203749ebfa29b2bc891",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:4f37ee376719c24446e8bfbc6e588b0fb227cdd34ba46eba4c34e904a0098e1a",
+      "text": "Under 16-Hydroxyhexadecanoic acid treatment, the (nirS+nirK)/nosZ I ratio ranged from 1.11 to 4.12, with the values also showing a trend of 100 d > 20 d > 60 d (Figure 5b). After 20 d of incubation, the (nirS+nirK)/nosZ I ratio was lowest (1.20) at a 16-Hydroxyhexadecanoic acid concentration of 10 mg·L−1, which was significantly lower than that of the blank treatment (2.09) (one-way ANOVA with LSD test, P < 0.05). After 100 d of incubation, the ratio was lowest (2.13) at a 16-Hydroxyhexadecanoic acid concentration of 5 mg·L−1, which was significantly lower than that of the blank treatment (3.46) and the other concentration treatments (one-way ANOVA with LSD test, P < 0.05). Notably, these ratios reflect changes in the relative abundances of denitrification-related genes at the DNA level. As no direct N2O flux measurements were conducted in this study, the implications for actual N2O emissions remain to be verified.",
+      "textSha256": "4f37ee376719c24446e8bfbc6e588b0fb227cdd34ba46eba4c34e904a0098e1a",
+      "section": "Effects of different concentrations of organic acids on the ratio of (nirS+nirK)/nosZ I",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:4f92119c3e65b5e30d2143c262fb1eee085a84486180285349e29bb97fa5ffcc",
+      "text": "ermined after 20, 60, and 100 d of incubation.",
+      "textSha256": "4f92119c3e65b5e30d2143c262fb1eee085a84486180285349e29bb97fa5ffcc",
+      "section": "Changes in the number of soil culturable denitrifying bacteria and the abundance of denitrifying functional genes under different organic acid treatments",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:5e9cb6d74fa0fb3d1fa8aaf596311fb44e362d899cc03b7f59f760bf2a1758ee",
+      "text": "Organic acid treatments were associated with changes in the abundances of denitrification-related genes nirS, nirK, and nosZ I, suggesting a shift in the genetic potential for soil denitrification. The abundance of these genes is influenced by various factors, including temperature, pH, soil water content, and land use. Previous studies have shown that the abundances of denitrification functional genes vary considerably among different soil types. For example, the abundance of the nirS gene in Swedish primary soils was significantly higher than that of nirK (P < 0.05) (Hallin et al., 2009), whereas the abundance of the nirK gene in American red soils and paddy soils was significantly higher than that of nirS (P < 0.05) (Maul et al., 2019; Yoshida et al., 2009). In this study, the abundance of the nirK gene in the blank soil of the alpine meadow was significantly higher than that of nirS. This difference may be related to the horizontal transfer of nirS and nirK genes and the presence of multiple structural subclasses of proteins encoded by nirK (Jones et al., 2008), which may contribute to the higher environmental abundance and diversity of nirK compared with nirS. Some studies hav",
+      "textSha256": "5e9cb6d74fa0fb3d1fa8aaf596311fb44e362d899cc03b7f59f760bf2a1758ee",
+      "section": "Effects of organic acids in root exudates on the abundances of denitrification functional genes nirS, nirK, and nosZ I",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:6815d9358dc9dbfa8b5fa82a0533f523d8d81e4133abe1f1f9654a1a347f7a80",
+      "text": "The analytical instrument was a Thermo Vanquish-Q Exactive HF liquid chromatography-mass spectrometry (LC-MS) system. The chromatographic conditions were as follows: column temperature, 30 °C; flow rate, 0.3 mL·m−1; mobile phase A, 0.1% formic acid in water; mobile phase B, acetonitrile; injection volume, 2 μL; and autosampler temperature, 4 °C. The mass spectrometric conditions were as follows: an electrospray ionization (ESI) source was used, and data were acquired in both positive and negative ion modes. The MS acquisition modes included full-scan MS (m/z 100–1,500; resolution, 120,000) and data-dependent MS/MS (dd-MS2; TopN = 5; resolution, 60,000). Higher-energy collisional dissociation was used as the collision mode. The ion source parameters were set as follows: heater temperature, 325 °C; sheath gas flow rate, 45 arb; auxiliary gas flow rate, 15 arb; purge gas flow rate, 1 arb; electrospray voltage, 3.5 kV; capillary temperature, 330 °C; and S-Lens RF level, 55%.",
+      "textSha256": "6815d9358dc9dbfa8b5fa82a0533f523d8d81e4133abe1f1f9654a1a347f7a80",
+      "section": "Identification of root exudates by LC-MS",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:6cc20eff33b04d11fb5feae89362217c075aad93d05a4424fabd7b1a3aec270e",
+      "text": "As an important mediator released by plant roots into soil, root exudates play essential regulatory roles in the complex rhizosphere microenvironment involving soil, plants, microorganisms, and surrounding vegetation (Shafi and Shahid, 2025). Organic acids in plant roots can regulate the rhizosphere environment through rhizosphere acidification, metal ion chelation, changes in soil redox potential, and nutrient activation, and are among the most important components of root exudates (Dakora and Phillips, 2002). Previous studies have shown that the composition and ecological functions of root exudates vary significantly among different plant species. For example, maize roots mainly secrete fumaric acid and oxaloacetate (Kraffczyk et al., 1984); Agave plants in arid zones mainly release oxalic acid, tartaric acid, arginine, and methionine (Guadalupe et al., 2023); wetland plants predominantly release acetic acid, citric acid, formic acid, lactic acid, malic acid, and oxalic acid (Krüger et al., 2026); and alpine Lonicera roots primarily exude oxalic acid, lactic acid, and tartaric acid (Xi et al., 2026). In this study, the dominant organic acids in the root exudates of Lolium perenne",
+      "textSha256": "6cc20eff33b04d11fb5feae89362217c075aad93d05a4424fabd7b1a3aec270e",
+      "section": "Differences in organic acid composition and content in root exudates",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:77a1c6004bbea58f107425f4f8857a19bf0c46c2987711bb7acbbe7108f5b90d",
+      "text": "compound-specific and environmentally dependent, rather than following a unidirectional pattern. As an important component of root exudates, organic acids can promote the dissolution of insoluble minerals in soil (Dakora and Phillips, 2002), provide substrates and energy for microbial growth, reduce the toxic effects of heavy metals on soil microorganisms, increase soil microbial abundance, and enhance microbial diversity (Wiesenbauer et al., 2025; Zhu et al., 2025). They can also affect soil microbial enzyme activity, regulate the uptake of limiting soil nutrients by plant roots (Utobo and Tewari, 2015), and alter the microbial community structure in the rhizosphere, thereby affecting N2O production. However, existing research on the effects of organic acids on denitrification remains limited in several respects. First, most studies have focused on short-chain organic acids or mixed exudates, with limited attention to long-chain hydroxy fatty acids (e.g., 12-Hydroxystearic acid and 16-Hydroxyhexadecanoic acid), which are characteristic components of root exudates in alpine meadow plants (Li et al., 2024). Second, previous studies have largely relied on short-term treatments or sin",
+      "textSha256": "77a1c6004bbea58f107425f4f8857a19bf0c46c2987711bb7acbbe7108f5b90d",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:8087f5a40b5b3ef867609ca1310112cf958a3f6efb6593f4518ba3469ea046dd",
+      "text": "The correlations between organic acids and the number of soil culturable denitrifying bacteria and the abundances of denitrification functional genes are shown in Figure 6. At different incubation times, 12-Hydroxystearic acid was significantly negatively correlated with the abundances of nirS (r = −0.83), nirK (r = −0.71), and nosZ I (r = −0.82), whereas 16-Hydroxyhexadecanoic acid was significantly negatively correlated with the abundances of nirS (r = −0.84), nirK (r = −0.82), and nosZ I (r = −0.90). However, neither 12-Hydroxystearic acid nor 16-Hydroxyhexadecanoic acid was significantly correlated with the number of soil culturable denitrifying bacteria under different incubation times and concentration conditions (Pearson correlation analysis, P > 0.05). In addition, neither organic acid was significantly correlated with the abundances of the functional genes under different concentration conditions (Pearson correlation analysis, P > 0.05). These results suggest that 12-Hydroxystearic acid was more closely associated with the number of soil culturable denitrifying bacteria, whereas 16-Hydroxyhexadecanoic acid was more closely associated with the abundances of the denitrificat",
+      "textSha256": "8087f5a40b5b3ef867609ca1310112cf958a3f6efb6593f4518ba3469ea046dd",
+      "section": "Correlation analysis of organic acids with the number of soil culturable denitrifying bacteria and the abundances of denitrification functional genes",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:89583f37ac6f75b4f813ca916a5866bc19e88ded2f9d80e9ea441da4bf43ca7a",
+      "text": "The most probable number (MPN) method was used to determine the abundance of soil culturable denitrifying bacteria (Davidson et al., 1985). Specifically, 1 g of each incubated soil sample was weighed and added to 9 mL of sterile water, corresponding to a 10−1 dilution, and thoroughly mixed by shaking. After standing for 45 m, the suspension was serially diluted tenfold with sterile water to a final dilution of 10−7 under aseptic conditions. Aliquots from the 10−5, 10−6, and 10−7 dilution levels were inoculated into sterilized and cooled denitrifying bacteria culture medium, with three parallel replicates for each sample, and incubated on a shaker at 25 °C for 14 d. After incubation, 200 μL of the culture suspension was transferred onto a white porcelain plate. Griess reagent was added dropwise to detect NO2-, with the development of a red color indicating a positive result (i.e., nitrate reduced to nitrite). For tubes showing no color change, diphenylamine reagent was subsequently added to detect residual NO3-. A blue color indicated the presence of unreduced nitrate (negative), while the absence of a blue color indicated complete nitrate reduction (positive). Sterile negative cont",
+      "textSha256": "89583f37ac6f75b4f813ca916a5866bc19e88ded2f9d80e9ea441da4bf43ca7a",
+      "section": "Determination of culturable denitrifying bacterial abundance in soil",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:8e7d6c8098ad82f4dff601e5c3bf701e984504196e0545033f3a6e832b6ff3fd",
+      "text": "The SPSS Statistics 26 software was used to analyze the significance of the experimental data. One-way analysis of variance (ANOVA) was used to investigate the changes in the number of soil culturable denitrifying bacteria under different concentrations of organic acids. The least significant difference test was used to determine the significance of differences among different types and concentrations of organic acids (α = 0.05). Pearson correlation analysis was used to investigate the correlations between organic acids and the number of soil denitrifying bacteria and the abundances of denitrification functional genes. Origin 2024 software was used to plot the data, and the results are presented as mean ± standard deviation.",
+      "textSha256": "8e7d6c8098ad82f4dff601e5c3bf701e984504196e0545033f3a6e832b6ff3fd",
+      "section": "Data statistics and analysis",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:9a20a96df1dc781796d6855c2528fc14f62f91e4c02b2819e988f44f74461a3e",
+      "text": " occurrence of these fatty acids in previous studies, their hydroxylated derivatives, 12-Hydroxystearic acid and 16-Hydroxyhexadecanoic acid, respectively, were detected in the rhizosphere of all five alpine meadow plant species examined in this study. As fundamental constituents of plant cell membrane lipids, these long-chain fatty acids are direct and abundant products of fatty acid biosynthesis and are passively released into the rhizosphere through normal physiological processes, including root growth, cell turnover, and root cap sloughing (Berhin et al., 2025). Based on this collective evidence, 12-Hydroxystearic acid and 16-Hydroxyhexadecanoic acid were selected as representative long-chain hydroxy fatty acids to investigate their effects on the abundance of denitrification functional genes in this study.",
+      "textSha256": "9a20a96df1dc781796d6855c2528fc14f62f91e4c02b2819e988f44f74461a3e",
+      "section": "Differences in organic acid composition and content in root exudates",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:9c63609a6f94584ee38c95ce110d7f647b921b39d90fa608cf5e08d778e0a583",
+      "text": "After 7 d of hydroponic culture, the roots of the five plant species were carefully washed with deionized water and transferred to collection bottles containing 250 mL of sterile water. Root exudates were collected under natural light. After 6 h of collection, the plants were removed, and the bottle openings were sealed with plastic wrap (Luo et al., 2026).",
+      "textSha256": "9c63609a6f94584ee38c95ce110d7f647b921b39d90fa608cf5e08d778e0a583",
+      "section": "Collection and extraction of root exudates",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:a674f22aa6ab3b60e7326124de95b7449c4a21a5eaaf66d768dacc64437a848c",
+      "text": "The abundances of nirS, nirK, and nosZ I genes in soil treated with different concentrations of 12-Hydroxystearic acid ranged from 2.93 × 105 to 1.37 × 107 copies·g−1, 1.09 × 107 to 8.79 × 107 copies·g−1, and 5.12 × 106 to 5.72 × 107 copies·g−1, respectively, showing a trend of nirK > nosZ I > nirS (Figure 3). After 20 d of incubation, the average abundances of nirS, nirK, and nosZ I were significantly lower than those of the blank treatment (one-way ANOVA with LSD test, P < 0.05). The average abundances of nirS and nirK reached the maximum at a 12-Hydroxystearic acid concentration of 10 mg·L−1, with values of 1.96 × 106 copies·g−1 and 2.30 × 107 copies·g−1, respectively. The average abundance of nosZ I was highest at a concentration of 20 mg·L−1 (1.81 × 107 copies·g−1). After 100 d of incubation, compared with the blank, 12-Hydroxystearic acid treatment had no significant effect on the abundances of soil nirK and nosZ I genes (one-way ANOVA with LSD test, P > 0.05), while the average abundance of the nirS gene fluctuated irregularly with increasing acid concentration.",
+      "textSha256": "a674f22aa6ab3b60e7326124de95b7449c4a21a5eaaf66d768dacc64437a848c",
+      "section": "Effects of different concentrations of 12-Hydroxystearic acid on the abundance of nirS, nirK, and nosZ I genes",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:a7f5fe25f2bb4ee0c526c8cb74dec219fb58e4adfde01981669c2dc0573cce4b",
+      "text": "The numbers of culturable denitrifying bacteria in 27 soil samples were determined using the MPN method, and the results are shown in Table 4. The numbers of denitrifying bacteria in soil treated with different concentrations of 12-Hydroxystearic acid for 20, 60, and 100 d were 5.80 × 105–12.70 × 105 cfu·g−1, 7.07 × 105–13.20 × 105 cfu·g−1, and 0.65 × 105–6.60 × 105 cfu·g−1, respectively. The corresponding numbers in soil treated with different concentrations of 16-Hydroxyhexadecanoic acid for 20, 60, and 100 d were 2.10 × 105–9.23 × 105 cfu·g−1, 6.10 × 105–16.33 × 105 cfu·g−1, and 0.82 × 105–1.84 × 105 cfu·g−1, respectively. In general, the number of culturable denitrifying bacteria in soil treated with 12-Hydroxystearic acid was higher than that in soil treated with 16-Hydroxyhexadecanoic acid. After 20 d of incubation, the number of culturable denitrifying bacteria in soil treated with different concentrations of organic acids was lower than that in the blank treatment (21.00 × 105 cfu·g−1) and reached the maximum at a concentration of 15 mg·L−1, with values of 12.70 × 105 cfu·g−1 and 9.23 × 105 cfu·g−1, respectively. After 60 d of incubation, the number of culturable denitrifyi",
+      "textSha256": "a7f5fe25f2bb4ee0c526c8cb74dec219fb58e4adfde01981669c2dc0573cce4b",
+      "section": "Changes in the number of culturable denitrifying bacteria in soil",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:a912be8d996544149abeaab408e6ce4fd995cce322b9b70a3c55da735bf1eedf",
+      "text": "y fatty acids on denitrification functional genes are not limited to simple suppression. During the early incubation stage (20 d), the selective changes in gene abundances may be related to transient interference by organic acids with cell membrane stability or metal cofactor availability. As incubation time extended, the organic acids may have served as carbon sources for microbial metabolism, potentially driving microbial community succession and coinciding with the relative enrichment of the nosZ I clade at the late stage (100 d). Based on these temporal patterns in gene abundance, it is hypothesized that root-derived organic acids may alter the genetic potential for soil N2O reduction in a time-dependent manner. However, because neither direct N2O fluxes nor denitrification rates were directly measured in this study, this interpretation remains an untested hypothesis. Whether these effects could contribute to negative feedback on greenhouse gas emissions over longer timescales requires validation through future process-based experiments.",
+      "textSha256": "a912be8d996544149abeaab408e6ce4fd995cce322b9b70a3c55da735bf1eedf",
+      "section": "Effects of organic acids in root exudates on the abundances of denitrification functional genes nirS, nirK, and nosZ I",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:adc25a6a5336da05273c548afd2c677de3f368b2d1091c90a94b713de26fb059",
+      "text": "The abundances of nirS, nirK, and nosZ I genes in soil treated with different concentrations of 16-Hydroxyhexadecanoic acid ranged from 2.79 × 105 to 2.11 × 107 copies·g−1, 1.61 × 107 to 1.37 × 108 copies·g−1, and 3.74 × 106 to 1.06 × 108 copies·g−1, respectively, showing a trend of nirK > nosZ I > nirS (Figure 4). After 20 d of incubation, the average abundance of nirK gene first increased and then decreased with increasing acid concentration, reaching the highest value at 15 mg·L−1 (1.37 × 108 copies·g−1). The average abundances of nirS and nosZ I genes were highest at a concentration of 20 mg·L−1, with values of 2.11 × 107 copies·g−1 and 1.06 × 108 copies·g−1, respectively. After 60 d of incubation, 16-Hydroxyhexadecanoic acid treatment had no significant effect on the abundances of soil nirK and nosZ I genes (one-way ANOVA with LSD test, P > 0.05), while the abundance of nirS gene was significantly lower than that of the blank treatment (2.79 × 106 copies·g−1) at a 16-Hydroxyhexadecanoic acid concentration of 10 mg·L−1 (one-way ANOVA with LSD test, P < 0.05), with a value of 1.69 × 106 copies·g−1. After 100 d of incubation, the abundance of the nirS gene was significantly lower",
+      "textSha256": "adc25a6a5336da05273c548afd2c677de3f368b2d1091c90a94b713de26fb059",
+      "section": "Effects of different concentrations of 16-Hydroxyhexadecanoic acid on the abundance of nirS, nirK, and nosZ I genes",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:b61f4f37305c9a3cb0c53b7f37f15b05bc0831105e6e0a4a25cb95f7281a9deb",
+      "text": "tial (Zhang et al., 2022). Therefore, investigating denitrification-related functional genes in alpine meadow soil is important for understanding N2O emissions and can provide a scientific basis for soil nutrient management and N2O emission mitigation.",
+      "textSha256": "b61f4f37305c9a3cb0c53b7f37f15b05bc0831105e6e0a4a25cb95f7281a9deb",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:b9c35a187bf7ebd6a7752817d4ddff744699bf1194bc14a2efc5212aaed0dd5c",
+      "text": "ions, while all statistical analyses were based on the three biological replicates. Melt curve analysis consistently showed a single peak in all experiments, confirming specificity of amplification. The amplification efficiencies for nirS, nirK, and nosZ I were 101.50, 90.90, and 90.35%, respectively, with corresponding R2 values of 0.9939, 0.9992, and 0.9994, indicating reliable quantification across the tested dynamic range.",
+      "textSha256": "b9c35a187bf7ebd6a7752817d4ddff744699bf1194bc14a2efc5212aaed0dd5c",
+      "section": "Soil total DNA extraction and real-time quantitative PCR",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:c8ee93a3f8a8cc9f6bbe3c11f08ad4fb4ac8522e66aeec507ad56b7b8ecf7c84",
+      "text": "gle-timepoint sampling, leaving the temporal dynamics of denitrification functional genes underexplored (Li et al., 2025). Third, whether the effects of organic acid regulation on denitrification functional genes are compound-specific (i.e., different structural isomers producing divergent effects) remains unclear (Wu et al., 2012). Finally, relevant evidence from alpine meadow ecosystems remains particularly scarce.",
+      "textSha256": "c8ee93a3f8a8cc9f6bbe3c11f08ad4fb4ac8522e66aeec507ad56b7b8ecf7c84",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:cd89d95422f4666ea4edf1458f6b7981f328f23bbbe3eafa09f6c8f1025238cf",
+      "text": " their growth and metabolism are highly dependent on soil pH, redox potential, and nitrate availability. In addition to serving as carbon sources, organic acids can also indirectly regulate the denitrification process by acidifying the soil and altering microenvironmental aeration. Therefore, the response patterns of denitrifying bacteria differ fundamentally from those of common bacteria and fungi.",
+      "textSha256": "cd89d95422f4666ea4edf1458f6b7981f328f23bbbe3eafa09f6c8f1025238cf",
+      "section": "Effects of organic acids in root exudates on the number of culturable denitrifying bacteria in soil",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:cea146f379727b727618bfeabb5dd801b42acdf5cacc8207f4c4fe7a2e63fd13",
+      "text": "As an important terrestrial ecosystem widely distributed across continents, the alpine meadow plays a critical role in water conservation and ecological security. China has the largest area of alpine meadow in the world, covering approximately 8.7 × 106 hm2 and accounting for 22.1% of the national grassland area. It is the largest grassland type and an important carbon pool in China, and its N2O emissions contribute 8% to global warming (Shi et al., 2025). N2O is a major greenhouse gas in the atmosphere, alongside carbon dioxide (CO2) and methane (CH4). Its global warming potential is 298 times that of CO2 (Kanter et al., 2013), and it also contributes to atmospheric ozone depletion. Soil denitrification is a key pathway of N2O emission (Kool et al., 2010). The major functional genes involved in this process include nirS and nirK, which encode nitrite reductases, and nosZ, which encodes nitrous oxide reductase, the enzyme responsible for the terminal reduction of N2O to N2. nosZ comprises two distinct clades (I and II). The present study focused on nosZ I, which is responsible for N2O reduction across diverse soil microbial taxa and plays a key role in regulating N2O emission poten",
+      "textSha256": "cea146f379727b727618bfeabb5dd801b42acdf5cacc8207f4c4fe7a2e63fd13",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:d03c9f6bd9e01241ea95e4433065e994a91214f3fda56ba7ac6f70c6e4b87db6",
+      "text": "The (nirS+nirK)/nosZ I ratio is widely used as an indirect indicator of the genetic potential for N2O production and reduction during denitrification. For example, previous studies have shown that combined treatments of arbuscular mycorrhizal fungi, biochar, and plant roots can significantly reduce this ratio (P < 0.05), with these reductions being associated with decreased soil N2O emission fluxes (Wang et al., 2024). However, this correlation between gene ratios and actual N2O fluxes may not hold under all environmental conditions, and direct flux measurements are required to confirm such relationships under specific conditions. In the present study, the (nirS+nirK)/nosZ I ratio exhibited significant temporal variation across treatments (one-way ANOVA with LSD test, P < 0.05). At 100 d, the ratio was significantly higher than at 20 and 60 d (one-way ANOVA with LSD test, P < 0.05), suggesting that the genetic potential for NO2- reduction to NO may have become increasingly dominant over time. This pattern implies a potential increase in the genetic predisposition for N2O accumulation during prolonged incubation, although actual N2O emissions were not measured. Comparisons among tre",
+      "textSha256": "d03c9f6bd9e01241ea95e4433065e994a91214f3fda56ba7ac6f70c6e4b87db6",
+      "section": "Effects of organic acids and incubation time on the (nirS+nirK)/nosZ I ratio",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:d2212fd0bc4bb24baf44814e3249fed3f68748c61493ff47d0326a44fd882c2d",
+      "text": "The five-point sampling method was used to collect 10 clusters of the same constructive species, including Lolium perenne, Vicia unijuga, Stellera chamaejasme, Elymus dahuricus, and Dianthus superbus. The plants were transported to the laboratory together with the surrounding soil. After pretreatment, hydroponic cultivation was performed according to the method described previously (Luo et al., 2026). Given the individual variation in root morphology among plants of the same species and the low exudate volume of individual plants, the root exudates from the 10 clusters were pooled into a single composite sample for each species. The organic acids in these composite root exudates were qualitatively and quantitatively analyzed to identify the key organic acids produced by the five plant species. Based on the in situ concentrations of organic acids, different concentration gradients were prepared and added back to the corresponding in situ soils for incubation at 25 °C, with soil moisture maintained at 60%. The abundance of soil culturable denitrifying bacteria and denitrification functional genes was determined at 20, 60, and 100 d, respectively.",
+      "textSha256": "d2212fd0bc4bb24baf44814e3249fed3f68748c61493ff47d0326a44fd882c2d",
+      "section": "Sample collection and processing",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:d2cc904b94ee3428821606086c0c39999ae969a3dd7c6dcf504b740c82a4be94",
+      "text": "d treatments. The ratio reached its lowest level at 60 d under the treatments of 12-Hydroxystearic acid (20 mg·L−1) and 16-Hydroxyhexadecanoic acid (15 mg·L−1), suggesting that prolonged exposure to organic acids may have altered the relative genetic potential for N2O production and reduction.",
+      "textSha256": "d2cc904b94ee3428821606086c0c39999ae969a3dd7c6dcf504b740c82a4be94",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:d8bf7b9e1a59c417a2b3ee43678745d29ce297d15a1c61864fb007714471b868",
+      "text": "Soil denitrification is regulated by multiple factors, including soil oxygen content, carbon source availability, nitrogen substrate concentration, pH, temperature, and the composition and abundance of denitrifying microbial communities and their functional genes. Plant root exudates serve as critical interface between plants and soil. They not only contribute to rhizosphere nutrient cycling but also regulate soil denitrification through plant-soil interactions. Previous studies have shown that the simulated addition of sugars, amino acids, and organic acids present in root exudates can significantly increase soil denitrification rates (Langarica-Fuentes et al., 2018). Fatty acid amides, such as oleic acid amide and erucic acid acyl, in root exudates have also been shown to significantly affect denitrification under high-nitrogen conditions (Yin et al., 2014). Among 100 plant species, root exudates from 21 species, including those containing certain flavonoids, exhibited significant biological denitrification inhibition, thereby suppressing soil denitrification activity (Li et al., 2025). Collectively, these findings suggest that the effects of root exudates on denitrification are ",
+      "textSha256": "d8bf7b9e1a59c417a2b3ee43678745d29ce297d15a1c61864fb007714471b868",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:dad30c04fb56f8261b0113468c2c670003c2a9ceec04f7ef00ad6db36e2e4161",
+      "text": "eased and then decreased with increasing concentrations of salicylic acid and malic acid. The number of soil fungi decreased with increasing concentrations of benzoic acid, p-hydroxybenzoic acid, salicylic acid, and malic acid, whereas the number of soil bacteria first increased and then decreased with increasing concentrations of salicylic acid and malic acid (Wang et al., 2014). In this study, denitrifying bacteria, as a functionally specialized microbial group, differ from common bacteria in terms of metabolism, enzyme system, acid resistance, and substrate preferences. With increasing concentrations of organic acids (12-Hydroxystearic acid and 16-Hydroxyhexadecanoic acid), the number of soil culturable denitrifying bacteria first increased and then decreased, but generally showed an inhibitory response. This may be because stearic acid and palmitic acid, as long-chain fatty acids, can adsorb on the cell surface of denitrifying bacteria, disrupt cell membrane function, and interfere with energy metabolism (Xi et al., 2023; Zhao et al., 2022), thereby hindering the normal uptake of nutrients. In addition, denitrifying bacteria are a key functional group in the nitrogen cycle, and",
+      "textSha256": "dad30c04fb56f8261b0113468c2c670003c2a9ceec04f7ef00ad6db36e2e4161",
+      "section": "Effects of organic acids in root exudates on the number of culturable denitrifying bacteria in soil",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:db15956103bace141fcc9c4e87ed0296c5f7648b934a23b7b8b4055bf32a43ba",
+      "text": "ng bacteria in soil reached a peak, although inhibition was still observed under different organic acid concentrations. After 100 d of incubation, different concentrations of organic acids first inhibited, then promoted, and subsequently inhibited the number of soil culturable denitrifying bacteria. Compared with the blank, the number of soil culturable denitrifying bacteria treated with 12-Hydroxystearic acid at concentrations of 10 mg·L−1 and 15 mg·L−1 increased by 296.77 and 325.81%, respectively. For 16-Hydroxyhexadecanoic acid, treatment at 10 mg·L−1 increased the number of soil culturable denitrifying bacteria by 18.71% compared with the blank, indicating that different types and concentrations of organic acids affected the number of soil denitrifying bacteria to a certain extent. These effects may interfere with the soil denitrification process.",
+      "textSha256": "db15956103bace141fcc9c4e87ed0296c5f7648b934a23b7b8b4055bf32a43ba",
+      "section": "Changes in the number of culturable denitrifying bacteria in soil",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:db27f7583e0515acbe637ecdce7e89446aa749e7df310e8ebfda7e67f83535bb",
+      "text": "ion functional genes (nirS, nirK, and nosZ I).",
+      "textSha256": "db27f7583e0515acbe637ecdce7e89446aa749e7df310e8ebfda7e67f83535bb",
+      "section": "Correlation analysis of organic acids with the number of soil culturable denitrifying bacteria and the abundances of denitrification functional genes",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:dda8ab0fceac9dfd024a91ea7c97d08f0dd834aad446af4cfe3e186e34d60cf3",
+      "text": "The three main effects of organic acid type, concentration, and incubation time, as well as all second- and third-order interaction effects, had highly significant effects on the abundances of the denitrification functional genes nirS, nirK, and nosZ I (three-way ANOVA, P < 0.001) (Table 5). Among these factors, incubation time had the highest F values (732–960), indicating that time was the primary factor influencing gene expression. However, the response pattern of the number of soil culturable denitrifying bacteria differed significantly, with only concentration (three-way ANOVA, P = 0.002) and incubation time (three-way ANOVA, P < 0.001) showing significant effects. These results indicate that the abundances of denitrification functional genes were more sensitive to environmental factors than the number of soil culturable denitrifying bacteria, with a complex response to multifactorial regulation.",
+      "textSha256": "dda8ab0fceac9dfd024a91ea7c97d08f0dd834aad446af4cfe3e186e34d60cf3",
+      "section": "Three-factor analysis of variance results",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:df4448b9debfaac42fc8b9abd2d64afedca6c8425c2767d17e39afc413775850",
+      "text": "The study area is located in an alpine meadow (E102°25′, N32°23′), Hongyuan County, Aba Autonomous Prefecture, Sichuan Province, at an altitude of 3,776.5 m (Figure 1). The sampling site is located in the transitional zone between mountainous and hilly plateaus. It has a continental plateau cold temperate monsoon climate, characterized by the absence of distinct seasonal changes. The climate is cold in spring and autumn, with a short winter and no distinct summer season. The mean annual temperature is 1.4 °C, with an extreme minimum temperature of −36 °C, an extreme maximum temperature of 26 °C, and an average diurnal temperature range of 16.3 °C. The typical local plant species include Lolium perenne, Vicia unijuga, Stellera chamaejasme, Elymus dahuricus, Dianthus superbus, Alpine Kobresia, Sichuan Kobresia, and Roegneria nutans. These species are perennial herbs with strong cold tolerance (Table 1). Among them, the five most widely distributed and dominant plant species at the sampling site were selected for subsequent experiments.",
+      "textSha256": "df4448b9debfaac42fc8b9abd2d64afedca6c8425c2767d17e39afc413775850",
+      "section": "Overview of the study area",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:e3daad06e485f927ff0025540d5eeef285368e2a4245d03adfab4df3675e89e1",
+      "text": ", Vicia unijuga, Stellera chamaejasme, Elymus dahuricus, and Dianthus superbus in alpine meadows were mainly succinic acid, adipic acid, 6,7-Dihydroxycoumarin-4-acetic acid, ethylmalonic acid, and medicagenic acid. This divergence may reflect the combined influence of plant phylogeny, species identity, and alpine habitat conditions, including low temperatures, soil hypoxia, and distinct nutrient availability. Notably, some identified compounds have documented ecological functions. For example, 6,7-dihydroxycoumarin-4-acetic acid from Stellera chamaejasme belongs to the coumarin class of allelochemicals (Wu et al., 2025), suggesting a potential role in interspecific competition. Similarly, succinic and ethylmalonic acids from forage grasses may contribute to nutrient mobilization or stress responses. However, these functional implications are based on previous literature and were not directly investigated in this study. In addition to these species-specific compounds, stearic and palmitic acids have been reported in the root exudates of various plant species, including peanut, cucumber, and buckwheat (Ankati et al., 2019; Yu and Mastsui, 1994; Jana et al., 2007). Consistent with the",
+      "textSha256": "e3daad06e485f927ff0025540d5eeef285368e2a4245d03adfab4df3675e89e1",
+      "section": "Differences in organic acid composition and content in root exudates",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:f45fbda4d80d36df495f5f43842d845c8681c909604c7b47333629ab364e176e",
+      "text": "atments revealed distinct regulatory effects of the two organic acids. At 20 and 60 d, neither organic acid significantly altered the ratio relative to the blank control. At 100 d, treatments with 12-Hydroxystearic acid resulted in significantly lower ratios than the blank control (one-way ANOVA with LSD test, P < 0.05). A similar effect was observed under low-concentration 16-Hydroxyhexadecanoic acid treatment (one-way ANOVA with LSD test, P < 0.05). Based on these changes in gene ratios, it is hypothesized that long-term exposure to these organic acids may shift the genetic balance toward enhanced N2O reduction potential. However, this remains an untested hypothesis, as neither N2O fluxes nor denitrification rates were directly measured in this study. This difference may be related to the chemical structures of the organic acids and the changes in the rhizosphere/soil microenvironment induced by them. In particular, specific concentrations of 16-Hydroxyhexadecanoic acid may promote changes in the denitrifying bacterial community structure and inhibit the nosZ I-mediated N2O reduction process during long-term incubation. In summary, exogenous organic acid addition and incubation t",
+      "textSha256": "f45fbda4d80d36df495f5f43842d845c8681c909604c7b47333629ab364e176e",
+      "section": "Effects of organic acids and incubation time on the (nirS+nirK)/nosZ I ratio",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1996899:f9522dda762190dd07e27dec6c3697a2fbde588511cdf79e088e1b324c740a12",
+      "text": "Each peak in the total ion chromatogram obtained by LC-MS analysis corresponds to a detected component of the sample, and the corresponding mass spectrum can be obtained from each peak. Peak area is proportional to the content of the corresponding component and can therefore be used for quantitative analysis, whereas the mass spectrum is used for qualitative identification. During the identification of root-exudate components by LC-MS, the components and relative contents were automatically determined and calculated using data-analysis software.",
+      "textSha256": "f9522dda762190dd07e27dec6c3697a2fbde588511cdf79e088e1b324c740a12",
+      "section": "Identification of root exudates by LC-MS",
+      "source": {
+        "pmcid": "PMC13848228",
+        "doi": "10.3389/fmicb.2026.1996899",
+        "url": "https://doi.org/10.3389/fmicb.2026.1996899",
+        "title": "Distribution of organic acids in root exudates of typical plants in alpine meadows and their effects on the abundance of soil denitrification functional genes",
+        "authors": [
+          "Shuangrong Yang",
+          "Jianping Fan",
+          "Qiangbin Yang",
+          "Yuanyuan Li",
+          "Ya Cao",
+          "Yaoyang Liu",
+          "Yanlin Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848228/fullTextXML",
+        "retrievalSha256": "aad1820d4244eb86dc7f6c31dceee1242d0fcf2362a81c53cbf7b0cadbd918a2"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

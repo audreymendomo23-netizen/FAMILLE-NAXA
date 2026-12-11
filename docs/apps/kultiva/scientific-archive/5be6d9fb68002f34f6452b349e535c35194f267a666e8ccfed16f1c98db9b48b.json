@@ -1,0 +1,2240 @@
+{
+  "source": {
+    "pmcid": "PMC13848425",
+    "doi": "10.3389/fpls.2026.2008813",
+    "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+    "authors": [
+      "Helong Yu",
+      "Xilong Yang",
+      "Xuemei Liang",
+      "Haojie Jia",
+      "Xiaodong Zhang",
+      "Xiaokun Qi",
+      "Xiaoru Wan",
+      "Minglai Yang",
+      "Ying Wang"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+    "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+    "reportSha256": "d828314b205dee7c7f7bdd261ab3342a696646496dc4c033af387b0a143a840c",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fpls.2026.2008813:00ed56464d8cebffd91ac666a0c75145fed8880ad1ab12e8815321b326f7b975",
+      "text": "Furthermore, evaluation against manual references on 320 images demonstrated an image-level SSR estimation accuracy of 94.81%, defined as 100% − MAPE, with a MAPE of 5.19%, an MAE of 3.37 percentage points, an RMSE of 4.76 percentage points, and a predictive R2 of 0.764. These findings indicate that DGCA-YOLO26 provides an efficient approach for grain detection, category-specific counting, and quantitative filled-grain percentage estimation under controlled imaging conditions.",
+      "textSha256": "00ed56464d8cebffd91ac666a0c75145fed8880ad1ab12e8815321b326f7b975",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:01714c19a02330cd36a9d640f0752e667c86b753ff621567e028384f66b3e15d",
+      "text": "Guo et al. (2021) proposed an automated SSR estimation method combining RGB image segmentation, YOLOv4-based detection, and a seed-setting rate optimization algorithm. Their method achieved a detection mAP of 83.98% on cropped images and a reported SSR calculation accuracy of 99.43% for ten selected samples. A separate evaluation involving 60 images reported an SSR error of 2.84%. In contrast, DGCA-YOLO26 uses a lightweight detection architecture to identify filled and unfilled grains directly from RGB images of threshed samples, achieving an mAP@0.5 of 97.45% and an image-level SSR estimation accuracy of 94.81% under its specified evaluation protocol. The two methods address related phenotyping objectives but differ in sample preparation, category definitions, and evaluation procedures. Consequently, their reported accuracy values cannot be interpreted as a direct performance ranking.",
+      "textSha256": "01714c19a02330cd36a9d640f0752e667c86b753ff621567e028384f66b3e15d",
+      "section": "Comparison with previous studies",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:01f3f5a19aeda4edc5f5b10099595398450351973ca8a9233ad470274eb2c941",
+      "text": "The counting performance of filled and unfilled grains was further evaluated separately (Table 10). For unfilled grains, DGCA-YOLO26 increased the predictive R2 from 0.707 to 0.867, while reducing MAE from 3.972 to 2.835 grains/image and RMSE from 6.273 to 4.226 grains/image, corresponding to reductions of 28.63% and 32.63%, respectively. For filled grains, the predictive R2 increased from 0.731 to 0.753, while MAE and RMSE decreased from 6.975 and 9.677 to 6.676 and 9.273 grains/image, respectively. These results demonstrate improved category-specific counting performance, particularly for unfilled grains.",
+      "textSha256": "01f3f5a19aeda4edc5f5b10099595398450351973ca8a9233ad470274eb2c941",
+      "section": "Counting consistency and image-level SSR estimation",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:053d32a37f3cb4470092df05b18a3500b1ad1eed5a03bd0b934615dd4e51551e",
+      "text": "To isolate the effect of the box-regression loss, CIoU, EIoU, SIoU, WIoU, Shape-IoU, MPDIoU and the UIoU used in this work were compared, with DGSTGSC, C2CAA, ADown and the hyperparameters of Section 2.3 held fixed (Zheng et al., 2020; Zhang et al., 2022; Gevorgyan, 2022; Tong et al., 2023; Zhang and Zhang, 2023; Ma and Xu, 2023; Luo et al., 2024; Pan et al., 2026). Precision, Recall, mAP@0.5 and mAP@0.5:0.95 were measured on the held-out test set. The confirmation epoch was read from the validation mAP@0.5 curve (Figure 13) as the first window of five consecutive epochs at or above 95%.",
+      "textSha256": "053d32a37f3cb4470092df05b18a3500b1ad1eed5a03bd0b934615dd4e51551e",
+      "section": "Comparative experiments on different bounding box regression loss functions",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:0a3c4f2bcb094fc86e8654ec904d130bb4cf6108cf6a79734cef0481aa6a12f3",
+      "text": "Taken together, these studies indicate that different phenotyping approaches offer distinct advantages depending on the intended application. Methods based on intact panicles reduce destructive sample preparation and preserve morphological information, whereas transmission and thermal imaging provide additional information for grain-filling discrimination. The principal advantage of DGCA-YOLO26 lies in combining a compact detection architecture with conventional RGB imaging and quantitative filled-grain percentage estimation. Under the same experimental conditions, the proposed model reduces computational complexity relative to the YOLO26n baseline while improving category-specific counting performance. These results support its potential as an efficient component of automated rice grain phenotyping workflows. However, because the published methods were not evaluated on a common dataset, no direct claim of superior overall accuracy, throughput, or deployment performance is made.",
+      "textSha256": "0a3c4f2bcb094fc86e8654ec904d130bb4cf6108cf6a79734cef0481aa6a12f3",
+      "section": "Comparison with previous studies",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:145ac871bf06ec878744a24028ad29e2fc0e11fda2c27540a248ec535df6e6f3",
+      "text": "Taken together with Table 5; Figure 11, the comparators are either less accurate or heavier in terms of parameters and GFLOPs, with few achieving a comparable balance between accuracy and computational efficiency. DGCA-YOLO26 achieves the highest Precision and mAP among the compared models while requiring only 1.435 M parameters and 3.0 GFLOPs. Furthermore, it achieves a forward-pass throughput of 86.3 FPS on an NVIDIA GeForce RTX 4060 Ti GPU under FP32 precision with a batch size of 1, excluding preprocessing and postprocessing. These results demonstrate a favorable balance between detection accuracy and computational efficiency, highlighting the model’s potential for automated filled and unfilled rice grain recognition.",
+      "textSha256": "145ac871bf06ec878744a24028ad29e2fc0e11fda2c27540a248ec535df6e6f3",
+      "section": "Visualization of detection results",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:16a27ebf610fc68a83705588c5fb2b8e8bd70b96b21d4589d1f840d4db8495c4",
+      "text": "The standard deviations of Precision, Recall, F1 and mAP@0.5 are all below 0.002, and that of mAP@0.5:0.95 is 0.0025, indicating that the detector is insensitive to how the present set is split. Variation in mAP@0.5:0.95 is slightly larger, it is concentrated in folds that contain heavily overlapping unfilled grains. Mean Precision and Recall are 0.9372 and 0.9022, in line with the single held-out test. Ten-fold results measure split stability and do not replace a stratified test by illumination or occlusion.",
+      "textSha256": "16a27ebf610fc68a83705588c5fb2b8e8bd70b96b21d4589d1f840d4db8495c4",
+      "section": "Performance evaluation via 10-fold cross-validation",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:1e105200c06ad5d7dcb7d868319c3a51b37e020389fe6e32f2e9d7604b3a1b48",
+      "text": "Images were acquired under controlled indoor conditions. The setup is a softbox with a ring light and a fixed phone mount (Figure 2A). High-resolution JPEG frames (4284 × 5712) were captured with an iPhone 15 Pro Max. To increase diversity against a standard white background, shooting distance (5–30 cm), viewpoint (front, side and top), color temperature, light intensity and the angle of the auxiliary light were varied, and grains were arranged from isolated kernels to dense, overlapping clusters. A total of 400 images were obtained, covering different densities, viewpoints and illumination; representative standardized samples are shown in Figure 2B.",
+      "textSha256": "1e105200c06ad5d7dcb7d868319c3a51b37e020389fe6e32f2e9d7604b3a1b48",
+      "section": "Image acquisition",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:23dee9dc4202bc46c57ecc3bf545249a8b69e3d5333ed600565787f360881e4a",
+      "text": "Dense, mutually occluded grains produce many low-quality boxes together with a small set of high-IoU residuals. The CIoU loss of YOLO26n penalizes overlap, center distance and aspect ratio, but weights every positive equally, so coarse matches and fine residuals compete on the same scale; this is poorly matched to the high-IoU localization measured by mAP@0.5:0.95. The regression term is therefore replaced by Unified-IoU (UIoU) (Luo et al., 2024), which keeps CIoU as the geometric kernel and reweights it by box quality and training time.",
+      "textSha256": "23dee9dc4202bc46c57ecc3bf545249a8b69e3d5333ed600565787f360881e4a",
+      "section": "UIoU loss function",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:2a967fd37b8548ab3a962542e16b9ca9e06a1ab489d0633d3c38ece23bf94dab",
+      "text": "where N=2 is the number of classes (filled and unfilled). Both mAP@0.5 and mAP@0.5:0.95 are reported; the latter averages AP over IoU thresholds 0.50,0.55,…,0.95 and is the localization-sensitive metric.",
+      "textSha256": "2a967fd37b8548ab3a962542e16b9ca9e06a1ab489d0633d3c38ece23bf94dab",
+      "section": "Model evaluation metrics",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:2ea1db4b102d7082e419a73c5cc992af88c1ed40d9ee0f43e53a429c3267cf03",
+      "text": "equent rice breeding evaluations (Ashraf et al., 2024; Guo et al., 2021).",
+      "textSha256": "2ea1db4b102d7082e419a73c5cc992af88c1ed40d9ee0f43e53a429c3267cf03",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:30aeadbf3e1481cd359079eaa9d84c00d13478632ad5ed44f6f2957f6040dfc1",
+      "text": "DGCA-YOLO26 was compared with single-stage detectors (SSD, EfficientDet) and lightweight YOLO variants (YOLOv3, YOLOv3-tiny, YOLOv5n-YOLOv13n and YOLO26n) (Yilmaz and Navruz, 2025; Sapkota et al., 2025a). All models were trained and tested with the same split and hyperparameters as in Section 2.3.",
+      "textSha256": "30aeadbf3e1481cd359079eaa9d84c00d13478632ad5ed44f6f2957f6040dfc1",
+      "section": "Performance comparison with mainstream models",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:3258e834345e7fa5220cbc0d67309624f72ad388b1dd9bfefd3cdc759494d07f",
+      "text": "With only 400 source images, repeated appearances of the same material may produce overly optimistic stability estimates. The reported metrics therefore describe performance on the augmented partitions. The images are indoor photographs of threshed, arranged grains and do not include intact panicles under field conditions; direct transfer to field panicles is outside the present evidence. Future work should evaluate the model on unaugmented source photographs and on independently collected intact panicles with retained panicle identities.",
+      "textSha256": "3258e834345e7fa5220cbc0d67309624f72ad388b1dd9bfefd3cdc759494d07f",
+      "section": "Data augmentation",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:380c74d2996d0ea891ab6547bf65bf6d2add2a40866fe5a14dd07fa9a138b2e7",
+      "text": "YOLO26n was selected as the baseline because of its lightweight design, high inference speed, and NMS-free architecture (Chakrabarty, 2026). It remains limited for dense, small and overlapping grains: multi-scale context is weak, and bounding-box regression is not accurate enough for this task. Most of the parameters and computation are concentrated in the C3k2 and C2PSA modules. DGCA-YOLO26 therefore adapts YOLO26n with four integrations of existing components, so as to improve feature representation and small-target detection while reducing model complexity. The overall architecture is shown in Figure 4.",
+      "textSha256": "380c74d2996d0ea891ab6547bf65bf6d2add2a40866fe5a14dd07fa9a138b2e7",
+      "section": "Network architecture",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:39f9b6aded99938bf22f7eccadb2720fc244e4ab4fb5d36d8994d6243ecd461a",
+      "text": "GSConv is introduced as the channel-mixing operator (Figure 5C). It uses two parallel branches: a standard convolution ( k=3, s=1, p=1) and a Ghost convolution realized by DWConv/1×1 convolution. The two maps are concatenated and re-mixed by group channel shuffle, reducing computation relative to dense convolution while keeping cross-channel flow.",
+      "textSha256": "39f9b6aded99938bf22f7eccadb2720fc244e4ab4fb5d36d8994d6243ecd461a",
+      "section": "DGSTGSC feature extraction module",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:41b3d2080e738cb5155b918b3a768420f33e62be36956438b35621ad19dfa1db",
+      "text": "Beyond conventional detection metrics, the proposed model also improved the quantitative estimation of filled and unfilled grain counts. As shown in Table 10, the predictive R2 for filled-grain counting increased from 0.731 to 0.753, while MAE and RMSE decreased from 6.975 to 6.676 grains/image and from 9.677 to 9.273 grains/image, respectively. More substantial improvements were observed for unfilled grains, with predictive R2 increasing from 0.707 to 0.867 and MAE and RMSE decreasing by 28.63% and 32.63%, respectively. These results indicate that the model improvements extend beyond object localization to category-specific counting, particularly for unfilled grains.",
+      "textSha256": "41b3d2080e738cb5155b918b3a768420f33e62be36956438b35621ad19dfa1db",
+      "section": "Principal findings",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:44c6797832a5494e7fd042402098302574d1c9068359c92032812eb9ffdef42f",
+      "text": "Conventional SSR determination generally involves harvesting rice panicles, threshing the grains, distinguishing filled from unfilled grains, and manually counting both categories. Although this procedure provides a direct approach to SSR assessment, it is labor-intensive and time-consuming, particularly when large numbers of samples need to be processed in breeding trials. Moreover, the classification of partially filled grains may introduce observer-dependent variation when consistent assessment criteria are not established. With increasing demands for high-throughput crop phenotyping, computer vision provides an alternative approach for automating grain identification and counting (Yang et al., 2020; Deng et al., 2021; Wu et al., 2020; Farjon et al., 2023; Zu et al., 2025; Jin et al., 2025). However, accurate discrimination remains challenging because rice grains are relatively small, frequently overlap after threshing, and exhibit differences in morphology, color, and visible filling characteristics among cultivars. These challenges highlight the need for an accurate and computationally efficient method for distinguishing filled and unfilled grains under standardized imaging co",
+      "textSha256": "44c6797832a5494e7fd042402098302574d1c9068359c92032812eb9ffdef42f",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:44f0d626253cb246c0a0995d8813557ae3d74cea7def60c112beb1a57b280fe5",
+      "text": "The substitution adds no parameters and no inference FLOPs. Numerical comparisons are reported in the experiments.",
+      "textSha256": "44f0d626253cb246c0a0995d8813557ae3d74cea7def60c112beb1a57b280fe5",
+      "section": "UIoU loss function",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:468ed34496b8e63c1cb64ed6b9692e84debb46624e44cc62e8a869c96232e893",
+      "text": "To extract multi-scale features under a lightweight budget, the DGST block is taken as the base (Figure 5A) (Li et al., 2022; Gong, 2024). DGST comprises 3×3 grouped convolution (GConv), channel shuffle, cross-stage concatenation, a residual connection, and a convolutional feed-forward network (ConvFFN).",
+      "textSha256": "468ed34496b8e63c1cb64ed6b9692e84debb46624e44cc62e8a869c96232e893",
+      "section": "DGSTGSC feature extraction module",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:4fc37a60ba82a902458cf4b8a132a62a9bf29f57dd19ab004756f32da1c1f41c",
+      "text": "This study proposed DGCA-YOLO26, a lightweight detection network for automated identification and counting of filled and unfilled rice grains using smartphone-acquired RGB images. The model achieved an mAP@0.5 of 97.45% and an mAP@0.5:0.95 of 68.23%, with 1.435 million parameters and 3.0 GFLOPs. Compared with YOLO26n, the parameter count and computational complexity were reduced by 39.57% and 42.31%, respectively. The proposed model also improved category-specific counting performance, particularly for unfilled grains, achieving a predictive R2 of 0.867, an MAE of 2.835 grains/image, and an RMSE of 4.226 grains/image.",
+      "textSha256": "4fc37a60ba82a902458cf4b8a132a62a9bf29f57dd19ab004756f32da1c1f41c",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:51429460899bbc712d2ef4bbe2ef4e657ec1a3de513cc59a8b6c37435cf19521",
+      "text": "Previous studies have investigated automatic rice grain phenotyping using different imaging techniques and computational frameworks, with particular emphasis on grain counting, filled/unfilled discrimination, and SSR estimation. However, differences in sample preparation, imaging modalities, evaluation datasets, and measurement endpoints must be considered when comparing their reported results.",
+      "textSha256": "51429460899bbc712d2ef4bbe2ef4e657ec1a3de513cc59a8b6c37435cf19521",
+      "section": "Comparison with previous studies",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:519e34666aa3b10b089127f4ad23a575f088568768c21bfce59b3b4155a73252",
+      "text": "Computational cost is summarized by the number of parameters, GFLOPs at 640 × 640, and frames per second (FPS) measured on the same GPU as training.",
+      "textSha256": "519e34666aa3b10b089127f4ad23a575f088568768c21bfce59b3b4155a73252",
+      "section": "Model evaluation metrics",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:5259b83f30a9f8ddce1ffc962a7b44986c938349099a1200918937548b62e5ed",
+      "text": "Mean mAP@0.5 was 97.23% (sample SD 0.22 percentage points) and mean mAP@0.5:0.95 was 67.82% (sample SD 0.18 percentage points). The corresponding 95% t-intervals for the means were 96.69-97.77% and 67.37-68.26%, respectively. These statistics quantify stochastic variation arising from random initialization and data order on a fixed validation partition; they do not capture uncertainty from biological sampling or acquisition conditions. The single-run result reported in Table 2 remains a separate experiment and is not replaced by any of the three seed runs. To further examine stability under different data partitions, a 10-fold cross-validation was performed (Section 3.6).",
+      "textSha256": "5259b83f30a9f8ddce1ffc962a7b44986c938349099a1200918937548b62e5ed",
+      "section": "Variation across three training seeds",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:542b78c44db3762c14dce076c78fe119a79b54baa6aeffbb090e9cce1cbc14a1",
+      "text": "ADown applies average pooling, splits the channels, downsamples one branch with a strided convolution and the other with max-pooling followed by a 1×1 convolution, and concatenates the two. The pooling branch retains statistics; the convolutional branch retains edges and texture, at a cost no higher than a strided convolution of the same width. Replacing the original downsampling operators in the backbone and in the neck fusion path keeps grain contours available for cross-scale aggregation; the inference resolution and the detection head are unchanged. Numerical comparisons are reported in the experiments.",
+      "textSha256": "542b78c44db3762c14dce076c78fe119a79b54baa6aeffbb090e9cce1cbc14a1",
+      "section": "ADown downsampling module",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:5a09a3b2033b07063b799835bdd186732be237cfc0bba08f75c1d376dad1bf1a",
+      "text": "Other studies have focused on rice grain phenotyping while preserving the natural panicle structure. Lu et al. (2023) integrated visible-light scanning, Faster R-CNN-based detection, and improved Pix2Pix restoration to extract grain counts and morphological traits without threshing. Their method achieved a grain-count R2 of 0.99, MAPE of 1.65%, and RMSE of 4.39 grains per panicle, with approximately 60 s required for imaging and less than 10 s for subsequent image processing and trait extraction. Similarly, Sun et al. (2024) combined YOLOv7-tiny detection, EfficientNetV2-based panicle classification, and regression correction, obtaining a grain-counting accuracy of 92.60% and MAPE of 7.69%. Their method required approximately 0.64 s for computational analysis and a separate 5–6 s for sample preparation and photography. These methods offer the advantage of counting grains without threshing, whereas DGCA-YOLO26 focuses on distinguishing filled and unfilled grains and estimating their proportion after threshing. Therefore, their grain-counting performance cannot be directly compared with the image-level SSR estimation accuracy of the present study.",
+      "textSha256": "5a09a3b2033b07063b799835bdd186732be237cfc0bba08f75c1d376dad1bf1a",
+      "section": "Comparison with previous studies",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:5fe2fac9a81b089c5d1c52c6871d14b858ea515463897a871f3050cdc938beb6",
+      "text": "More importantly, the model-derived filled-grain percentage was evaluated against manual reference measurements. Across 320 evaluated images, DGCA-YOLO26 achieved an image-level seed-setting rate (SSR) estimation accuracy of 94.81%, defined as 100% − MAPE. The corresponding MAPE, MAE, RMSE, and predictive R2 were 5.19%, 3.37 percentage points, 4.76 percentage points, and 0.764, respectively. These results demonstrate the capability of DGCA-YOLO26 to convert grain detection and counting outputs into quantitative estimates of filled-grain proportion. Nevertheless, the reported accuracy is specific to the photographed grain samples and the present evaluation conditions.",
+      "textSha256": "5fe2fac9a81b089c5d1c52c6871d14b858ea515463897a871f3050cdc938beb6",
+      "section": "Principal findings",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:6759733439f1f90180da1ba6d690f8d54fc8b162df1840aa9a5e939e708bf70e",
+      "text": "Grains were annotated in X-AnyLabeling v3.3.3 (CVHub520, 2025; https://github.com/CVHub520/X-AnyLabeling) as filled or unfilled. The same operational rule as in Section 2.1.1 was used: a grain that resisted pressure and kept a plump outline was labeled filled; a grain that collapsed under pressure or was visibly shriveled was labeled unfilled. These labels follow the agronomic distinction used in seed-setting counts, but they were not checked against an independent measurement of endosperm filling. Each grain received one bounding box and one class label.",
+      "textSha256": "6759733439f1f90180da1ba6d690f8d54fc8b162df1840aa9a5e939e708bf70e",
+      "section": "Image annotation",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:6e62ce317e726aa89e72907987ace34d0c625a7b04648c1c30d9a31bc3287cdd",
+      "text": "UIoU attained the highest overall Precision (0.9438), Recall (0.9016), F1 (0.9222) and mAP@0.5 (0.9745); relative to CIoU, mAP@0.5 increased by 1.55 percentage points. For the harder unfilled class, mAP@0.5 reached 0.9568, 2.51 percentage points above CIoU. This epoch was defined on the validation set as the first window of five consecutive epochs with mAP@0.5 ≥ 95%. UIoU reached this target at epoch 41, earlier than the other losses (70–99). Combined with its higher final accuracy, UIoU was selected as the regression loss (Table 6; Figure 13).",
+      "textSha256": "6e62ce317e726aa89e72907987ace34d0c625a7b04648c1c30d9a31bc3287cdd",
+      "section": "Comparative experiments on different bounding box regression loss functions",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:713fc9df9985390614f6757de09934f56a12501e9106a836b29e2699c98a6c81",
+      "text": "Filled and unfilled classes were assigned by pressing the grain together with its external appearance: grains that resisted pressure and retained a plump outline were labeled filled; grains that collapsed or were visibly shriveled were labeled unfilled. Figure 1 shows both classes for each cultivar (left two columns, filled; right two columns, unfilled). No separate physiological measurement of endosperm filling was made, so the labels are operational classes for detection and counting, not a verified measure of grain filling.",
+      "textSha256": "713fc9df9985390614f6757de09934f56a12501e9106a836b29e2699c98a6c81",
+      "section": "Acquisition of rice grains materials",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:726b155d78f9d997adb3a9ce303ec4f11356783d2a903eb96faa1019b31ab419",
+      "text": "Used alone, DGSTGSC reduces parameters and GFLOPs by about 18.7% and 19.2% and raises mAP@0.5 by 1.10 percentage points, that is, a lighter feature block without a loss of accuracy. C2CAA alone increases mAP@0.5 and mAP@0.5:0.95 by about 1.27 and 1.26 percentage points. Replacing CIoU with UIoU raises Recall by 1.48 percentage points. ADown alone reduces parameters and GFLOPs to 1.907 M and 4.2, about 19.7% and 19.2% below the baseline, while mAP@0.5 rises only to 0.9480. Its main contribution is therefore compression of the downsampling path rather than a large accuracy gain by itself.",
+      "textSha256": "726b155d78f9d997adb3a9ce303ec4f11356783d2a903eb96faa1019b31ab419",
+      "section": "Ablation experiment analysis",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:7955294d90fe31e868d9ff70de96c7b28a1b1e00ee752403b606fc2e01fe1d45",
+      "text": "Validation confusion matrices for the ten configurations are shown in Figure 9, from YOLO26n (a) through the single-module and intermediate fusions (b–i) to DGCA-YOLO26 (j). Off-diagonal filled-unfilled confusions decrease as modules are added; the full model has the strongest diagonal and the fewest false positives and false negatives. Partial combinations, including ADown alone, already improve on the baseline to varying degrees. Mutual filled-unfilled confusions are lowest for the full model, consistent with its best scores in Table 4.",
+      "textSha256": "7955294d90fe31e868d9ff70de96c7b28a1b1e00ee752403b606fc2e01fe1d45",
+      "section": "Comparison of confusion matrices for different module combinations",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:8497e9569a3803b19515c45e01677c31855fe6d58445119379e78d5a05d4d8d2",
+      "text": "The 400 original images were randomly split into training, validation, and test sets in an 8:1:1 ratio. Augmentation (Gaussian noise, brightness change, rotation, cropping, and Mosaic; Figure 3) was then applied within each partition, yielding 2,560, 320, and 320 images, respectively (Table 1). These expanded counts consist of transformed or composited copies of the original photographs and do not represent additional independent biological samples.",
+      "textSha256": "8497e9569a3803b19515c45e01677c31855fe6d58445119379e78d5a05d4d8d2",
+      "section": "Data augmentation",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:883c3aa35579fb3ba1e94b4cacff335d4f9a3f56f4c35d6f2a5aea23900072f5",
+      "text": "Nevertheless, the current results apply to photographed samples of pooled, threshed grains rather than independently measured panicles or cultivar-level SSR. The requirements for sample preparation, sensitivity to uncontrolled imaging conditions, potential difficulties with overlapping grains, and unverified mobile-device performance remain important limitations. Future research will focus on source-independent and cultivar-specific validation, improved robustness under variable acquisition conditions, and end-to-end smartphone deployment assessment. These developments will be necessary to establish the suitability of DGCA-YOLO26 for broader rice breeding and high-throughput phenotyping applications.",
+      "textSha256": "883c3aa35579fb3ba1e94b4cacff335d4f9a3f56f4c35d6f2a5aea23900072f5",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:8a37ee3737b9cba660615dd801f6024fe5ef6572c77cea292ef0b1ff320844af",
+      "text": "To assess training-run repeatability, DGCA-YOLO26 was trained three times from scratch with random seeds 0, 1 and 2 under identical settings (150 epochs, same hyperparameters and data partition; deterministic mode disabled). Table 7 reports the formal aggregate metrics obtained from the best checkpoint of each run on the same 320-image validation set.",
+      "textSha256": "8a37ee3737b9cba660615dd801f6024fe5ef6572c77cea292ef0b1ff320844af",
+      "section": "Variation across three training seeds",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:8b327d91553c3477b7acaed044fa7d0dadff67178427749ae51d09c0822e7e4a",
+      "text": "DGSTGSC is obtained by two substitutions on DGST (Figure 5B): (1) the input convolution is replaced by a 1×1 GSConv; (2) both convolutions in ConvFFN are replaced by 1×1 GSConv, forming GSConvFFN. GConv, channel shuffle, concatenation and the residual path are unchanged. DGSTGSC replaces C3k2 at layers 7 and 9 of the YOLO26n backbone and at layers 14, 17 and 20 of the neck.",
+      "textSha256": "8b327d91553c3477b7acaed044fa7d0dadff67178427749ae51d09c0822e7e4a",
+      "section": "DGSTGSC feature extraction module",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:8f866cca0f90131722caa89bc0ad127eaedae55a8f0cb5097a744f8fdae6f14f",
+      "text": "To isolate each component under the protocol of Section 2.3, ten configurations were trained from YOLO26n to the full DGCA-YOLO26 (Table 4).",
+      "textSha256": "8f866cca0f90131722caa89bc0ad127eaedae55a8f0cb5097a744f8fdae6f14f",
+      "section": "Ablation experiment analysis",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:908a2dd8394369c12c8fe345b35f4b6aabec28d6fb1b13d762dcddf95188305a",
+      "text": "Second, the dataset contains rice grains from eight cultivars in Jilin Province, and the model’s generalization to cultivars from other geographical regions remains unverified. Furthermore, although DGCA-YOLO26 has low computational complexity, its actual inference latency, memory consumption, and energy efficiency on smartphones have not yet been evaluated.",
+      "textSha256": "908a2dd8394369c12c8fe345b35f4b6aabec28d6fb1b13d762dcddf95188305a",
+      "section": "Limitations and future directions",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:965a87f606a56386c10e70f8129d35759b165407ce8fbdc9194c2dcc3fde4b60",
+      "text": "DGCA-YOLO26 uses 1.435 M parameters and 3.0 GFLOPs. Inference on the experimental GPU runs at 86.3 FPS, below YOLOv3-tiny (380.4 FPS) but above the 30 FPS reference often cited for agricultural machinery and UAV vision.",
+      "textSha256": "965a87f606a56386c10e70f8129d35759b165407ce8fbdc9194c2dcc3fde4b60",
+      "section": "Quantitative performance comparison",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:99395a1f2a11fd8b0646042436042c331b701e75c3c930e2902d3f393b32eae8",
+      "text": "All models were implemented in PyTorch and trained on a single NVIDIA GeForce RTX 4060 Ti GPU (16 GB). To isolate the effects of architectural modifications, all models, including DGCA-YOLO26, were trained under identical experimental settings. Specifically, the input image resolution was 640 × 640 pixels, the training duration was 150 epochs, and the training batch size was 16. Stochastic gradient descent (SGD) was employed with an initial learning rate of 0.01, momentum of 0.937, and weight decay of 5 × 10-4. Automatic mixed precision (AMP) training was enabled to improve computational efficiency. Mosaic augmentation was applied with a probability of 1.0 and remained enabled throughout training.",
+      "textSha256": "99395a1f2a11fd8b0646042436042c331b701e75c3c930e2902d3f393b32eae8",
+      "section": "Training equipment and parameter settings",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:9b3f1f232278e70cf000528e51482b906adb727fd7b998594234bf3e4d332ca0",
+      "text": "Per-class scores (Table 3) show that the improvement is not confined to the easy class. For the harder unfilled grains, mAP@0.5 increases from 0.9205 to 0.9568, while filled grains remain near ceiling at 0.9921.",
+      "textSha256": "9b3f1f232278e70cf000528e51482b906adb727fd7b998594234bf3e4d332ca0",
+      "section": "Comparative experiments on model improvements",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:9f6f0899db75b00285a41936f37f9c32528eae87b4cc27bea8688b64e439ce1d",
+      "text": "To ensure a fair and reproducible comparison of inference efficiency, all models were benchmarked under identical conditions on an NVIDIA GeForce RTX 4060 Ti GPU (16 GB) using the PyTorch framework with CUDA acceleration. The inference batch size was set to 1, and FP32 precision was used without half-precision acceleration. The input resolution was fixed at 640 × 640 pixels. For each model, 50 warm-up iterations were performed, followed by five independent benchmarking runs, each consisting of 200 forward passes. CUDA synchronization was applied before and after each timed run to ensure accurate measurement of GPU execution time. The FPS was calculated as the number of forward passes divided by the corresponding elapsed time. Only model forward propagation was included in the measurements, excluding image preprocessing and postprocessing. Under these conditions, DGCA-YOLO26 achieved a forward-pass throughput of 86.3 FPS.",
+      "textSha256": "9f6f0899db75b00285a41936f37f9c32528eae87b4cc27bea8688b64e439ce1d",
+      "section": "Quantitative performance comparison",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:a4c86292217ae022e3705d95c60aef7af18e82f7040862e9737ec7d39bb5c727",
+      "text": "To strengthen feature representation in complex scenes, a Cross-Stage Context Anchor Attention (C2CAA) module is constructed from the C2PSA block of YOLO26n (Figure 6A). C2PSA adopts a cross-stage partial topology that preserves gradient flow and feature reuse (Figure 6C). The multi-head self-attention inside each PSABlock is replaced by Context Anchor Attention (CAA) (Cai et al., 2024) (Figure 6B), while the cross-stage connections are left unchanged. CAA applies lightweight positional encoding and channel attention to model spatial–channel dependencies at negligible extra cost. The resulting C2CAA is intended to improve contextual discrimination without departing from the lightweight budget of C2PSA.",
+      "textSha256": "a4c86292217ae022e3705d95c60aef7af18e82f7040862e9737ec7d39bb5c727",
+      "section": "C2CAA attention module",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:a8004e0c6241dc50ef6e2ba210fc5e7499d767c4661fbfcbaf8844e473ba837e",
+      "text": "To further assess seed-setting rate (SSR) estimation performance, the filled-grain percentage was calculated as s = 100F/(F + U), where F and U represent the numbers of filled and unfilled grains, respectively. The model-derived SSR was compared with the corresponding manual reference values. Across 320 test images, DGCA-YOLO26 achieved an SSR estimation accuracy of 94.81%, defined as 100% − MAPE, with a MAPE of 5.19%, an MAE of 3.37 percentage points, an RMSE of 4.76 percentage points, and a predictive R2 of 0.764. These results demonstrate the capability of DGCA-YOLO26 to quantitatively estimate filled-grain percentages from RGB images. Because grains were pooled before imaging, the estimated SSR represents the filled-grain percentage of photographed samples rather than the seed-setting rate of individual panicles or cultivars.",
+      "textSha256": "a8004e0c6241dc50ef6e2ba210fc5e7499d767c4661fbfcbaf8844e473ba837e",
+      "section": "Counting consistency and image-level SSR estimation",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:abac366ac9e10ae680da61513cf5d6c5c65a4eda335486a1e672e033f77d0098",
+      "text": "Overlapping grains yield abundant low-confidence boxes. A standard focal weight (1−p) would let these boxes swamp the gradient, so Focal-inv is used instead: the scaled CIoU is multiplied by the predicted confidence p, and high-confidence boxes drive the late-stage update. The objective is (Equation 3)",
+      "textSha256": "abac366ac9e10ae680da61513cf5d6c5c65a4eda335486a1e672e033f77d0098",
+      "section": "UIoU loss function",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:aef775917bf80cfb6336fe870b1dfbc120bb19876b9db56f8464cc1aff5975ab",
+      "text": "Sun et al. (2023) developed a rice phenotyping method based on red-light LED transmission imaging and an improved YOLOv5 network. Their approach achieved precision and recall values of 95.44% and 95.71%, respectively, for unfilled-grain recognition. Zhou et al. (2023) combined thermal infrared and visible-light imaging with de-ghosting and multi-level nested segmentation, reporting an SSR detection accuracy of 97.66%. These approaches demonstrate the value of specialized imaging modalities for distinguishing filled and unfilled grains. In comparison, DGCA-YOLO26 relies on conventional surface RGB images without requiring transmission illumination or thermal infrared imaging. This reduces dependence on specialized image acquisition equipment, although the proposed workflow still requires threshing and controlled grain presentation. Furthermore, the reported precision, recall, and SSR accuracy values in these studies are not directly interchangeable with the detection mAP or MAPE-derived SSR accuracy reported here.",
+      "textSha256": "aef775917bf80cfb6336fe870b1dfbc120bb19876b9db56f8464cc1aff5975ab",
+      "section": "Comparison with previous studies",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:b2eba4412f3bfb4197736c4048811739a0bf854acbf6b199a1fb6e3bc4d4ee85",
+      "text": "Counting consistency was evaluated by comparing predicted and manually counted grains on the test set (Figure 14). The solid lines represent fitted linear regressions, while the dashed lines indicate perfect agreement ( y=x). Compared with YOLO26n, DGCA-YOLO26 improved the overall grain-counting performance, achieving a regression R2 of 0.9584 and reducing RMSE and MAE from 12.65 and 8.79 to 9.74 and 6.64 grains/image, respectively. The fitted regression slope also moved closer to 1, indicating improved agreement between predicted and manual grain counts.",
+      "textSha256": "b2eba4412f3bfb4197736c4048811739a0bf854acbf6b199a1fb6e3bc4d4ee85",
+      "section": "Counting consistency and image-level SSR estimation",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:bdebe76765b96212e4d7f18a541a08740b19c9093c5bd6eb6b0f014a168f170b",
+      "text": "The first three modifications strengthen channel mixing, contextual attention and box-quality weighting, yet strided convolution remains a low-pass operation. Filled and unfilled grains are separated mainly by contour and texture, i.e., the high-frequency content that is the first to vanish when the map is downsampled. If a full-channel 2×2/3×3 stride-2 convolution is left in place, the details just preserved by DGSTGSC and C2CAA are discarded before the neck. ADown (Wang et al., 2024) is therefore inserted at the backbone and neck downsampling sites, so that resolution reduction and information keeping are decoupled rather than another representation block being stacked.",
+      "textSha256": "bdebe76765b96212e4d7f18a541a08740b19c9093c5bd6eb6b0f014a168f170b",
+      "section": "ADown downsampling module",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:be14f96cbc80279d6e7d9178146c5f219ab846708617e6c604ba9b01ec235b75",
+      "text": "Ten-fold cross-validation was performed after augmentation. Because transformed copies of the same source photograph can fall into different folds, these results describe partition stability within the augmented collection and can overstate generalization. Hyperparameters followed Section 2.3, and each fold was trained and tested independently (Wong and Yeh, 2020). Per-fold scores are listed in Table 8; means and sample standard deviations of the five core metrics are given in Table 9.",
+      "textSha256": "be14f96cbc80279d6e7d9178146c5f219ab846708617e6c604ba9b01ec235b75",
+      "section": "Performance evaluation via 10-fold cross-validation",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:c442fd73775a6c1ca6e5f50aef520847a2b6680554ffdc609fb4e6ff9dccd4f3",
+      "text": "Figure 12 visualizes detections against manual labels, with pink and purple for filled and unfilled ground truth and green and red for the corresponding predictions. SSD, EfficientDet, YOLOv3 and YOLOv3-tiny show frequent misses, box shifts and duplicate boxes in dense clusters. YOLOv5n-YOLOv13n localize more tightly, but class confusions and background false positives remain under strong illumination change and occlusion. YOLO26n is more stable overall, yet still misses or confuses grains along overlapping boundaries. Predictions from DGCA-YOLO26 lie closer to the ground truth, with fewer misses and duplicates in dense and occluded regions.",
+      "textSha256": "c442fd73775a6c1ca6e5f50aef520847a2b6680554ffdc609fb4e6ff9dccd4f3",
+      "section": "Visualization of detection results",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:c69e9f470ae3b30f4f99f34daf7eb15e00d7815fdd618577064cdedaddd4a30b",
+      "text": "Rice (Oryza sativa L.) is one of the most important staple crops worldwide, providing a primary food source for more than half of the global population (Fukagawa and Ziska, 2019; Bandumula, 2018; Asma et al., 2023). Improving rice productivity is essential for global food security and sustainable agricultural development. Rice yield is determined by several agronomic components, including panicle number, grain number per panicle, seed-setting rate (SSR), and grain weight (Xing and Zhang, 2010). Among these components, SSR is an important phenotypic indicator of reproductive performance and yield formation. In this study, SSR is defined as the proportion of filled grains relative to the total number of filled and unfilled grains in a sampled rice grain population. Although closely related, SSR, grain-filling rate, and spikelet fertility describe different aspects of reproductive development. Grain filling involves the accumulation of assimilates during grain development, whereas spikelet fertility is associated with successful reproduction. Therefore, reliable identification and quantification of filled and unfilled grains are essential for the operational assessment of SSR and subs",
+      "textSha256": "c69e9f470ae3b30f4f99f34daf7eb15e00d7815fdd618577064cdedaddd4a30b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:ca880780cf1a2fd5f44ee43f5a473e8a8add83c42a40a7ead4840908a2d6398a",
+      "text": "Two-module combinations are complementary: DGSTGSC+UIoU improves the Recall-mAP trade-off, whereas C2CAA+UIoU raises Precision and keeps a higher mAP@0.5 (0.971). With DGSTGSC, C2CAA and UIoU together, the detector reaches P = 0.9403, R = 0.9026 and mAP@0.5 = 0.9736 at 1.918 M parameters.",
+      "textSha256": "ca880780cf1a2fd5f44ee43f5a473e8a8add83c42a40a7ead4840908a2d6398a",
+      "section": "Ablation experiment analysis",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:cab051ba3ba6a017defde1a1bc93a87cc2292bc54213a63e2294fe5ad938aa54",
+      "text": "where t is the current epoch and T the training length. When r>1(early), boxes are enlarged and coarse, low-IoU matches dominate the gradient, which speeds convergence. When r<1 (late), boxes are shrunk and residuals of high-IoU matches are amplified, which sharpens localization.",
+      "textSha256": "cab051ba3ba6a017defde1a1bc93a87cc2292bc54213a63e2294fe5ad938aa54",
+      "section": "UIoU loss function",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:cb597c4749de7c37da646fb804d72fffe4bfc874ad376b9f985dedd5b40e3d6a",
+      "text": "trate the potential of computer vision for automated rice phenotyping. Nevertheless, differences in grain presentation, imaging equipment, and evaluation objectives make their reported performance difficult to compare directly. In particular, accurate grain localization and counting do not necessarily guarantee accurate SSR estimation, which requires reliable identification of both filled and unfilled grains.",
+      "textSha256": "cb597c4749de7c37da646fb804d72fffe4bfc874ad376b9f985dedd5b40e3d6a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:cf8b4732c08ac7b529e56a56c6aa7da525191dac225c468c62862dd6680eba3c",
+      "text": "Let a box be (cx,cy,w,h). Focal Box scales the prediction Band the ground truth Bgtabout their centres by a factor r(t) (Equation 1):",
+      "textSha256": "cf8b4732c08ac7b529e56a56c6aa7da525191dac225c468c62862dd6680eba3c",
+      "section": "UIoU loss function",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:d8d0facf00ca7ba36ceaa34a5d9774e69dd3f0f55be79c88e1408044d16fd7aa",
+      "text": "Accordingly, this study develops DGCA-YOLO26 as an adaptation of YOLO26n for indoor smartphone images of threshed rice grains. DGSTGSC incorporates GSConv into the existing DGST structure (Li et al., 2022; Gong, 2024), and C2CAA adapts C2PSA using Context Anchor Attention (Cai et al., 2024). The detector also adopts Unified-IoU for box regression and ADown for downsampling (Luo et al., 2024; Wang et al., 2024). The methodological contribution lies in their task-specific adaptation and integration. Using the existing eight-cultivar image collection, we examine detection and computational requirements, compare the recorded training trajectories, and quantify category-specific counts and image-level filled-grain proportions. The evaluation is restricted to the original development protocol, whose source-sharing and biological-sampling limitations are stated explicitly.",
+      "textSha256": "d8d0facf00ca7ba36ceaa34a5d9774e69dd3f0f55be79c88e1408044d16fd7aa",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:da9ff5f0c9c4543c98084e8990d60919ae2c9d027b572481f962e4cdf2bcf1c2",
+      "text": "Model complexity is another consideration for agricultural imaging systems with limited computing resources (Mittal, 2024; Pandey et al., 2026). For smartphone RGB images of threshed rice grains, the design problem is to preserve features relevant to filled/unfilled discrimination while reducing the cost of feature extraction and fusion. Small targets, close spacing, overlap, and similar external appearances motivate joint consideration of feature representation, contextual information, localization, and downsampling. These design objectives do not themselves establish field robustness or execution speed on a mobile device.",
+      "textSha256": "da9ff5f0c9c4543c98084e8990d60919ae2c9d027b572481f962e4cdf2bcf1c2",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:dc72f15f7e89a9a4bb51f0841dca4d220c4741546103e617c7ca58378bfba545",
+      "text": "The scale follows cosine annealing from 2 down to 0.5 (Equation 2),",
+      "textSha256": "dc72f15f7e89a9a4bb51f0841dca4d220c4741546103e617c7ca58378bfba545",
+      "section": "UIoU loss function",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:dcfd152f76c21e4d581c3cd95f994a28e60159ff3701e74fafa82f715161add3",
+      "text": "Future work will focus on evaluating model robustness under varying illumination and grain overlap conditions, conducting independent validation across cultivars and geographical regions, and optimizing the model for smartphone deployment. End-to-end processing time, mobile inference latency, memory consumption, and SSR estimation accuracy will be systematically assessed to determine its feasibility for high-throughput rice phenotyping.",
+      "textSha256": "dcfd152f76c21e4d581c3cd95f994a28e60159ff3701e74fafa82f715161add3",
+      "section": "Limitations and future directions",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:ddb176840daea5fd995217dc0e37c1979c9ee8ee59db27567254c7157469e7ae",
+      "text": "Adding ADown on top of the three-module stack leaves detection essentially unchanged (mAP@0.5 = 0.9745; unfilled mAP@0.5 = 0.9568) while reducing parameters by a further 25.2% to 1.435 M and GFLOPs by 28.6% to 3.0. The four pieces are not interchangeable add-ons: DGSTGSC lightens mid-level features, C2CAA supplies context, UIoU refines localization, and ADown compresses the downsampling path-effective mainly when the accuracy-oriented modules are already in place.",
+      "textSha256": "ddb176840daea5fd995217dc0e37c1979c9ee8ee59db27567254c7157469e7ae",
+      "section": "Ablation experiment analysis",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:e181488e063c2c0527090b8c3bc483bc4af5899eb4f01cab27418a1eca8d613a",
+      "text": "This study developed DGCA-YOLO26, a lightweight object detection network for identifying filled and unfilled rice grains in smartphone-acquired RGB images. By incorporating DGSTGSC, C2CAA, ADown, and UIoU into the YOLO26n framework, the proposed model achieved an mAP@0.5 of 97.45% and an mAP@0.5:0.95 of 68.23%, with only 1.435 million parameters and 3.0 GFLOPs. Compared with the original YOLO26n under the same experimental conditions, the parameter count and computational complexity were reduced by 39.57% and 42.31%, respectively. These findings demonstrate that the proposed architectural modifications achieve an effective balance between detection performance and computational efficiency.",
+      "textSha256": "e181488e063c2c0527090b8c3bc483bc4af5899eb4f01cab27418a1eca8d613a",
+      "section": "Principal findings",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:e3ac6672963bc8bdd471af25547435027d92e723f9ca80a92580e0073b23cb99",
+      "text": "In recent years, the rapid development of deep learning technologies has provided an effective pathway for high-throughput crop phenotyping analysis (Kamilaris and Prenafeta-Boldú, 2018; Jiao et al., 2019; Maheswari et al., 2021; Ali and Zhang, 2024; Sapkota et al., 2025b; Jin et al., 2025; Chen et al., 2025; Jia et al., 2025). Recent advances in image processing and deep learning have promoted automated rice grain detection, counting, and phenotypic analysis. Guo et al. (2021) developed an image segmentation and deep learning approach for identifying filled and empty rice grains and automatically calculating SSR. Zhou et al. (2023) combined thermal infrared and visible-light imaging with a multi-level segmentation strategy to address grain adhesion and support SSR measurement. In related studies focusing on rice grain counting and phenotyping, Lu et al. (2023) proposed a deep learning-based method integrating object detection and image restoration to extract grain traits directly from intact rice panicles. Sun et al. (2024) combined YOLOv7-tiny, EfficientNetV2, and regression modeling to estimate grain numbers in naturally arranged rice panicles. Collectively, these studies demons",
+      "textSha256": "e3ac6672963bc8bdd471af25547435027d92e723f9ca80a92580e0073b23cb99",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:e85cdfd759f2a5e9030e7372fcbe26393e68dd00d4a9a2c818c9f3df811ef6a2",
+      "text": "Despite its promising performance, DGCA-YOLO26 still faces several limitations in practical applications. First, the current workflow requires threshing, grain arrangement, and standardized image acquisition, which may limit overall processing throughput. In addition, variations in illumination, shadows, and complex backgrounds under field conditions may affect detection accuracy. Severe grain adhesion and overlap may also lead to missed detections or counting errors, thereby reducing SSR estimation reliability.",
+      "textSha256": "e85cdfd759f2a5e9030e7372fcbe26393e68dd00d4a9a2c818c9f3df811ef6a2",
+      "section": "Limitations and future directions",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:ebd82e31447de1e3f122ed388e89bd9d178ea3d3cd50fc7f89cd09dc28f6cdc1",
+      "text": "The accuracy gains come with a smaller model: parameters fall by 39.57% to 1.435 M and GFLOPs by 42.31% to 3.0, and inference takes about 1.8 ms (This value represents the average per-image inference time obtained from the Ultralytics framework under batched validation.) per image on the experimental GPU.",
+      "textSha256": "ebd82e31447de1e3f122ed388e89bd9d178ea3d3cd50fc7f89cd09dc28f6cdc1",
+      "section": "Comparative experiments on model improvements",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:ec3e11fae288319cf6779d346acb1b29ba297adbe984fc25b315659aa68a7467",
+      "text": "Quantitative results are given in Table 5 and plotted in Figure 10 (accuracy) and Figure 11 (complexity and throughput). Among the compared models, DGCA-YOLO26 attains a Precision of 0.9438, 5.34 percentage points above YOLO26n. Its mAP@0.5 is 0.9745, 7.65 percentage points above YOLOv13n, and the lead remains at mAP@0.5:0.95 (Table 5). SSD, EfficientDet and several YOLO variants trail on Recall or on localization at high IoU, which matches their lower mAP@0.5:0.95.",
+      "textSha256": "ec3e11fae288319cf6779d346acb1b29ba297adbe984fc25b315659aa68a7467",
+      "section": "Quantitative performance comparison",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:f0af84701af479530b3de1f341753dc160bd8dba00d827d10f333e33389f30e8",
+      "text": "Training curves (Figure 8) show a faster and more stable descent of the box, classification and distribution focal loss (DFL), with Precision, Recall, mAP@0.5 and mAP@0.5:0.95 still rising in later epochs.",
+      "textSha256": "f0af84701af479530b3de1f341753dc160bd8dba00d827d10f333e33389f30e8",
+      "section": "Comparative experiments on model improvements",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:f461e011186a086900e0fe8fc61c3be0090a2e25e8ea7ded030dd486ab6d0b74",
+      "text": "Eight main and specialty rice cultivars from Jilin Province were used: Akita Komachi, Shanlianghui 001, Jihong 6, Jijing 338, Daohuaxiang 2, Xiaolixiang, Jijing 51, and Zhongnongjing 13. Material was collected in 2025 from Gongzhuling, Shulan, Songyuan, Da’an, and Liuhe, then dried, pooled, and threshed. Aliquots of the pooled grain were arranged and photographed, giving 400 original images. These images are views of pooled batches, not 400 independent panicles. Panicle identity and the cultivar of each image were not recorded, so the number of independent biological samples cannot be reconstructed from the image set. Image files and annotated grains are the units used in the analysis.",
+      "textSha256": "f461e011186a086900e0fe8fc61c3be0090a2e25e8ea7ded030dd486ab6d0b74",
+      "section": "Acquisition of rice grains materials",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:f57c66a9b3abff7c57d4f4c925a98a7ddabc171f8f01dbd0783b9719d980412c",
+      "text": "After 150 epochs, DGCA-YOLO26 was evaluated against YOLO26n on the held-out test set. Precision, Recall, F1 and mAP@0.5 increase by 5.34, 1.39, 3.32 and 3.04 percentage points, respectively (Table 2). On the F1–confidence and precision–recall curves (Figure 7), peak F1 rises from 0.89 to 0.93 and mAP@0.5 from 0.944 to 0.974; the gain is concentrated in the high-recall regime, i.e., fewer missed grains at comparable precision.",
+      "textSha256": "f57c66a9b3abff7c57d4f4c925a98a7ddabc171f8f01dbd0783b9719d980412c",
+      "section": "Comparative experiments on model improvements",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:f798cef20d245bafce78d0c3fc1dd2abcddd78664f171385726ba70f15b70e5c",
+      "text": "Counting reliability is assessed per image. Let yi and y^i be the manual and predicted counts of filled or unfilled grains in image i (Equations 9– 11), n the number of images and y¯the mean of {yi}:",
+      "textSha256": "f798cef20d245bafce78d0c3fc1dd2abcddd78664f171385726ba70f15b70e5c",
+      "section": "Model evaluation metrics",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2008813:f7bffeffd19caa13938b26b1c78dafdc2a2240a56d8e9390be29ea02d23100ed",
+      "text": "Detection performance is reported as Precision (P), Recall (R), F1 and mean Average Precision (mAP) (Equations 4– 8). A predicted box is a true positive if its IoU with a same-class ground-truth grain (filled or unfilled) meets the evaluation threshold; unmatched predictions are false positives and unmatched ground-truth boxes are false negatives:",
+      "textSha256": "f7bffeffd19caa13938b26b1c78dafdc2a2240a56d8e9390be29ea02d23100ed",
+      "section": "Model evaluation metrics",
+      "source": {
+        "pmcid": "PMC13848425",
+        "doi": "10.3389/fpls.2026.2008813",
+        "url": "https://doi.org/10.3389/fpls.2026.2008813",
+        "title": "DGCA-YOLO26: a lightweight detection network with dynamic feature extraction and context-aware fusion for rice seed setting rate estimation",
+        "authors": [
+          "Helong Yu",
+          "Xilong Yang",
+          "Xuemei Liang",
+          "Haojie Jia",
+          "Xiaodong Zhang",
+          "Xiaokun Qi",
+          "Xiaoru Wan",
+          "Minglai Yang",
+          "Ying Wang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848425/fullTextXML",
+        "retrievalSha256": "ebbe6be6cf8a94bcfac7ea4834e20717289d47b5240e8404342948b6c930092c"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

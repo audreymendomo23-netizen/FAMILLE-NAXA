@@ -1,0 +1,2073 @@
+{
+  "source": {
+    "pmcid": "PMC13851153",
+    "doi": "10.3389/fgene.2026.1970588",
+    "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+    "authors": [
+      "Rihu Ha",
+      "Nan Li",
+      "Mengyang Pan",
+      "Haijun Chen"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+    "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+    "reportSha256": "5b716ab44d7ca4f171285d2a6e0d37330f2423141c33a3d7c51fad086270c452",
+    "run": "48728382378",
+    "sha": "c7a15d304031e4aa682889a9158c08d823d41c34",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fgene.2026.1970588:00c35cc1219047b4ca3c0f7928d8f812d70c8e69f50df7611bd41a3c231c7a3c",
+      "text": "y of the additional candidates identified here.",
+      "textSha256": "00c35cc1219047b4ca3c0f7928d8f812d70c8e69f50df7611bd41a3c231c7a3c",
+      "section": "Genome-resolved MYB28 and TGG-like candidate differences in AU213 and T84-66",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:019f7619cc4c60811cdcb132197cc0c20f2363af44de54030b8ee919cba334e3",
+      "text": "The annotation-level Pfam screen identified MYB and glycoside hydrolase family 1 (GH1) domains among the clearest T84-66-biased contrasts (Figure 3A). Direct searches with official profile HMMs reproduced the direction in both annotation sets (Figure 3B). Genome alignment resolved six protein-like intact MYB28-like candidates in T84-66 and four in AU213, concordant with the previously reported A02/A09 MYB28 copy number losses in AU213 (Yang et al., 2021). The mapped loci were compared for annotation support and predicted coding integrity.",
+      "textSha256": "019f7619cc4c60811cdcb132197cc0c20f2363af44de54030b8ee919cba334e3",
+      "section": "Genome-resolved MYB28 and TGG-like candidate differences in AU213 and T84-66",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:05096a8a5ff7ed58fbb838067eafd0b7ed25714a69c5c9eb5f45def94d6349aa",
+      "text": "Common analysis of the published AU213 and T84-66 genomes reproduces the previously reported MYB28 copy number direction and identifies differences in TGG-like candidates, CYP79F-B06, and the local predicted NLR content. AU213 primary B chromosomes retain a higher detected intact-Copia density under the tested boundary exclusions, but whether assignment of unplaced contigs would attenuate or eliminate this B-subgenome contrast remains unresolved. Reciprocal-reference analysis defines the structural context of the focal candidates and identifies reference-sensitive summaries. These accession-specific results provide a basis for population and functional investigations.",
+      "textSha256": "05096a8a5ff7ed58fbb838067eafd0b7ed25714a69c5c9eb5f45def94d6349aa",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:12212737f2a2b87dbece3cb279f72b0061621adbae3b20cab7bab0825032e2c9",
+      "text": "We also filtered the permissive raw TGG-like candidate alignments before collapsing loci over a 10 × 7 grid of minimum query coverage (0.50–0.95 in 0.05 steps) and amino-acid identity (0.50–0.80 in 0.05 steps). Protein-like intact status always required coverage ≥0.90, identity ≥0.60, and no frameshift or stop codon. Although the raw search was configured to retain coverage down to 0.50, the lowest observed query coverage was 0.90; coverage rows from 0.50 through 0.90 therefore sampled the same raw hit inventory at a fixed identity, whereas the identity axis supplied the more permissive tests. For each baseline locus with a non-zero AU213–T84-66 difference, microsynteny used immediate windows of ANNEVO genes and one-to-one shared OrthoFinder anchors. The maximum-likelihood classification included 81 focal candidates and five A. thaliana TGG references aligned with MAFFT v7 (Katoh and Standley, 2013); IQ-TREE was run with the selected VT + R3 model and 1,000 ultrafast bootstrap replicates (Hoang et al., 2018; Minh et al., 2020). Full locus, threshold sensitivity, synteny, and tree evidence are presented in Supplementary Figures S2, S3, S12; Supplementary Table S7.",
+      "textSha256": "12212737f2a2b87dbece3cb279f72b0061621adbae3b20cab7bab0825032e2c9",
+      "section": "Genome-resolved candidate-family, pathway-module, and TGG-like candidate analyses",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:13f5e1f4a9ad4bfcb6b2ea1a5835280168f7a1208333316f2fcab44dff58b2ba",
+      "text": "To compare canonical fatty-acid-desaturase copy numbers between AU213 and T84-66, the official PF00487.31 FA_desaturase HMM was searched against all ten proteomes. Each hit was globally compared with nine A. thaliana references. A canonical FAD2 or FAD3 assignment required the relevant reference to be the best match, an amino-acid identity ≥0.75, and a best-to-second identity margin ≥0.05. The canonical FAD2 and FAD3 sets were aligned with MAFFT and analyzed with IQ-TREE using LG + I + G4, BNNI, and 1,000 ultrafast bootstraps. Microsynteny at the A05, B01, and B07 FAD2 loci used 10 genes on either side and one-to-one OrthoFinder links. Reference-guided classification followed the established FAD framework (Okuley et al., 1994; Shanklin and Cahoon, 1998; Supplementary Figure S6; Supplementary Table S14).",
+      "textSha256": "13f5e1f4a9ad4bfcb6b2ea1a5835280168f7a1208333316f2fcab44dff58b2ba",
+      "section": "Canonical FAD2/FAD3 negative control",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:1632706d94e08592c83e9997c8f325e9ff671115cb4bd082e0d8e46a0be5b704",
+      "text": "Genome-based comparisons reproduce the MYB28 copy number direction reported by Yang et al. (2021) and identify additional TGG-like and CYP79F-B06 candidates. The majority of examined pathway families had equal locus totals, suggesting that the observed differences are concentrated in particular components rather than distributed uniformly across the pathway. MAM1 illustrates a further distinction between locus number and predicted coding integrity: total counts were equal, but one AU213 candidate was disrupted.",
+      "textSha256": "1632706d94e08592c83e9997c8f325e9ff671115cb4bd082e0d8e46a0be5b704",
+      "section": "Candidate dosage in the MYB28–TGG and glucosinolate pathways",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:177c92054bdd50583f6250f28d63c72ba3a109ab424b9c69aff9f6e5aa77c6eb",
+      "text": "Local-SV contrasts used exact two-sided sign-flip tests on chromosome-paired values. Spatial association was evaluated with 10,000 chromosome-preserving circular permutations. Predicted full TNL/CNL candidate midpoints were tested against macro-rearranged regions, and macro-SV breakpoints were tested within 10 kb of intact, young, and young-Copia LTRs. Empirical two-sided P values were BH-adjusted within each event layer (Supplementary Figure S9; Supplementary Table S13). B. rapa and B. nigra supplied the primary A- and B-genome ortholog contexts, with B. napus-A and B. carinata-B as the secondary comparisons.",
+      "textSha256": "177c92054bdd50583f6250f28d63c72ba3a109ab424b9c69aff9f6e5aa77c6eb",
+      "section": "Chromosome-matched structural comparison and spatial tests",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:1d34a733e48413588d15f90351bd402e260afea14de919394e09f278d30cf543",
+      "text": "Yang et al. (2021) also highlighted TGA1 on A06 and an HSP20 locus (BjuVB08G46080) on B08. The broad PF00170/bZIP screen could not resolve TGA1-specific dosage. In contrast, genome-first mapping of the reference-defined HSP20 orthogroup OG0011755 recovered one protein-like intact AU213 candidate and three protein-like intact T84-66 candidates (one on A06 and two on B08), with a descriptive pooled ONT T84-66/AU213 CPM ratio of 6.06 (Supplementary Tables S6, S14). This pooled ratio exceeded the descriptive range of the equal-total-locus pathway families but did not establish differential expression. Similar broad PF00011 counts (106 versus 110) indicated that the predicted copy-number difference was localized to OG0011755. Unplaced sequence sensitivity keeps HSP20 as a structural follow-up candidate rather than a whole-family expansion.",
+      "textSha256": "1d34a733e48413588d15f90351bd402e260afea14de919394e09f278d30cf543",
+      "section": "Distinct A/B structural profiles and focal candidates in the accession pair",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:2447df7fd2491759bb2dd8a55c646f7ff13112a8068680afaee09fdf1ae2570b",
+      "text": "Within-assembly spatial tests associated A macrostructure with repeat context rather than with a recent element class alone. Within 10 kb of an intact LTR, 414 AU213-A breakpoints were observed versus the expected 212.3 (1.95-fold, q = 0.0256), and 361 T84-66-A versus the expected 224.3 (1.61-fold, q = 0.0104). B tests and associations with young or young-Copia elements did not pass correction (Supplementary Figure S9; Supplementary Table S13). Full TNL/CNL candidate midpoints showed the opposite pattern: T84-66-A contained zero in macro-rearranged sequences versus 9.66 expected (q = 0.0272); AU213-A showed one versus 9.58 expected but did not pass correction (q = 0.0724). These associations concern macro-rearranged regions; local NLR–PAV comparisons assess a separate scale of variation.",
+      "textSha256": "2447df7fd2491759bb2dd8a55c646f7ff13112a8068680afaee09fdf1ae2570b",
+      "section": "Distinct A/B structural profiles and focal candidates in the accession pair",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:24fdaff3ffd0678e26b86e12cbc2e229abbf66828fa95356f15ec243456dc510",
+      "text": "AU213 was initially used as the coordinate reference because it was slightly more contiguous and contained less unplaced sequence. To prevent A–B homoeologous and ancestral triplication matches from being misclassified as recent SVs, the 18 same-named chromosome pairs A01–A10 and B01–B08 were aligned independently with minimap2 using “-ax asm5 --eqx.” Coordinate-sorted BAM files were analyzed with SyRI v1.7.1 in BAM + CIGAR mode (Goel et al., 2019). Non-overlapping synteny, inversion, intrachromosomal reordering, and unaligned categories were used for macrostructure. Directional insertion/deletion and copy-gain/loss intervals of ≥50 bp defined local AU213-present or T84-66-present sequences. Events on unplaced contigs were excluded.",
+      "textSha256": "24fdaff3ffd0678e26b86e12cbc2e229abbf66828fa95356f15ec243456dc510",
+      "section": "Chromosome-matched structural comparison and spatial tests",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:29017c60308a8ca0ab674fac26b2a35311dc08fb44267f9182815122164b2fa6",
+      "text": "Within the B05 inversion, sequence, coding integrity, and outgroup evidence support retention of an SMO1-like B homoeolog in AU213 and an unresolved or strongly diverged counterpart in T84-66. This sterol-related candidate is distinct from the canonical FAD2/FAD3 families, whose copy numbers were equal between the two accessions under the applied classification criteria.",
+      "textSha256": "29017c60308a8ca0ab674fac26b2a35311dc08fb44267f9182815122164b2fa6",
+      "section": "Candidate homoeolog content within focal B structural variation",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:2b6ddcbf1472051a23fe0b79734a20fbf8a9fa7d06b36188035ca93f8c9d43dc",
+      "text": "Similar overall NLR candidate totals accompanied local differences in predicted content. Reciprocal anchors locate these differences, and the B08 contig result shows that chromosome allocation can substantially alter an apparent copy-number contrast. This is relevant to clustered NLR regions, where duplication, sequence divergence, and assembly difficulty can all affect candidate recovery (Meyers et al., 2003; Jones et al., 2016; Steuernagel et al., 2020).",
+      "textSha256": "2b6ddcbf1472051a23fe0b79734a20fbf8a9fa7d06b36188035ca93f8c9d43dc",
+      "section": "Similar NLR candidate totals coexist with local differences in predicted content",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:2cbe552180d3184f47afcaa9c2b19248f691fe5dfd9077e5b294dda97082bf56",
+      "text": "Polyploidy supplies plant genomes with duplicated genes, regulatory connections, and chromosome segments that can be retained, fractionated, or repurposed during adaptation and domestication (Adams and Wendel, 2005; Lynch and Conery, 2000; Panchy et al., 2016; Wendel et al., 2016). These opportunities are accompanied by analytical complications. Homoeologous copies violate simple diploid expectations, subgenomes can differ in gene retention and expression, and transposable-element-rich regions can undergo lineage-specific structural changes (Flagel and Wendel, 2009; Schnable et al., 2011; Edger et al., 2017; Bird et al., 2018). Consequently, a whole-genome copy-number contrast in an allopolyploid may conflate biological gain or loss with ploidy, annotation quality, and subgenome composition.",
+      "textSha256": "2cbe552180d3184f47afcaa9c2b19248f691fe5dfd9077e5b294dda97082bf56",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:3518c69ec8c7230f471a20c26d39c4ce01b85bd76c71692499c71c9b47eef23f",
+      "text": "ssion and morphotype variation (Alonge et al., 2020; Song et al., 2020; Della Coletta et al., 2021; Li et al., 2024; Zhang et al., 2024); a pairwise comparison cannot reproduce that inference but can prioritize loci for subsequent genotyping.",
+      "textSha256": "3518c69ec8c7230f471a20c26d39c4ce01b85bd76c71692499c71c9b47eef23f",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:370253ed1afa400642fa6e5ff0d033a817201678767bff6e7ae28f90a92b9246",
+      "text": "Multiple-testing corrections used the BH procedure and are reported as q-values. Chromosome-paired analyses emphasize effect sizes and direction counts. Because chromosomes share an evolutionary history and are not biological replicates, Wilcoxon and sign-flip probabilities are exploratory summaries conditional on their testing assumptions. They do not establish population-level differences; non-significance is not evidence of equivalence. Spatial permutations test positional association within the supplied assemblies. Pooled ONT CPM was used descriptively, without differential expression testing, because biological replication and reliable tissue proportions were unavailable.",
+      "textSha256": "370253ed1afa400642fa6e5ff0d033a817201678767bff6e7ae28f90a92b9246",
+      "section": "Statistical scope and reproducibility",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:382f6d0d0d5fa2f5150844117660733f7181e89ac578027cc8560ec75261146b",
+      "text": "We analyzed AU213 (Australian double-low oilseed), T84-66 (tumorous stem mustard, var. tumida), and eight comparator genomes: B. rapa, B. nigra, B. oleracea, B. napus, B. carinata, Raphanus sativus, Sinapis alba, and Arabidopsis thaliana (Supplementary Table S2). These taxa represent the A, B, and C diploid genomes, related allotetraploids, two additional Brassiceae lineages, and an outgroup. The source publications for the exact comparator resources are listed in Supplementary Table S2 (Zhang et al., 2023; Perumal et al., 2020; Guo et al., 2024; Zhao et al., 2024; Song et al., 2021; Xu et al., 2023; Yang et al., 2023; Arabidopsis Genome Initiative, 2000; Lamesch et al., 2012). Both focal assemblies, the PAV catalog, and the focal MYB28 and large-SV observations originated in Yang et al. (2021); these resources were analyzed using the methods below.",
+      "textSha256": "382f6d0d0d5fa2f5150844117660733f7181e89ac578027cc8560ec75261146b",
+      "section": "Genome resources and unified annotation",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:3a0b30e39b6a9052816b8252f9afbe7d23d6d146bbe14e2e0e6012b7130e661d",
+      "text": "Reference-guided analysis extended the comparison to glucosinolate-pathway families beyond MYB28 and TGG. The queries comprised five T84-66 Original-annotation AOP2 reference proteins selected using the gene identifiers reported by Chen et al. (2023), together with A. thaliana MAM1, MAM3, GSL-OH, CYP79F1/F2, and CYP83A1 proteins. The biochemical assays in Chen et al. (2023) used B186-derived AOP2 proteins. Candidates from both focal annotation sets had to pass a forward BLASTP similarity check and a reciprocal best-hit family check against the A. thaliana proteome; competition among related queries was resolved before locus counting. The accepted non-redundant proteins were mapped to both assemblies with Miniprot and classified with the same strict, intact thresholds used for the 12 general priority families. To test cutoff dependence, raw alignments collected at a coverage of ≥0.50 were filtered before locus collapsing over a 7 × 7 grid in which the minimum values for query coverage and identity were 0.50, 0.60, 0.70, 0.80, 0.85, 0.90, and 0.95. Pooled ONT CPM ratios were compared descriptively with those of the five pathway families with an equal total number of genome loci; thei",
+      "textSha256": "3a0b30e39b6a9052816b8252f9afbe7d23d6d146bbe14e2e0e6012b7130e661d",
+      "section": "Genome-resolved candidate-family, pathway-module, and TGG-like candidate analyses",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:3c842b6369eb2da3a1eef1a605e52ab714e6d0552bcaba276f6add10977037aa",
+      "text": "r range provided a descriptive comparison for the focal ratios. Supplementary Table S8 includes the query evidence, 53 baseline genome loci, the threshold grid, and the descriptive CPM comparison.",
+      "textSha256": "3c842b6369eb2da3a1eef1a605e52ab714e6d0552bcaba276f6add10977037aa",
+      "section": "Genome-resolved candidate-family, pathway-module, and TGG-like candidate analyses",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:3e92d0c05c65c648c957600b5b1d3475567953a017e5c36cf86c99462b71a9ea",
+      "text": "The AU213 and T84-66 NLR candidate sequences were mapped bidirectionally with minimap2 using the parameters “-x asm5 -N 10 -c.” Accepted mappings required at least 500 bp of merged query coverage, ≥85% segment-weighted identity, and overlap with, or proximity to, a target NLR candidate within 30 kb. Reciprocal anchors met the same thresholds in both directions. NLR-bearing unanchored contigs were aligned wholesale to the opposite assembly; conservative primary chromosome placement required ≥50% query coverage, ≥90% identity, and a best-to-second alignment-score ratio of ≥1.05.",
+      "textSha256": "3e92d0c05c65c648c957600b5b1d3475567953a017e5c36cf86c99462b71a9ea",
+      "section": "NLR candidate prediction, positional anchoring, and PAV integration",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:4b77ebced3580d26d3cb6e9bbf93f770925f838a6eec54efa97e38e89c85bf53",
+      "text": "To determine whether model reduction preferentially affected weakly supported short predictions, we compared the longest-CDS transcript of every Original focal gene with ANNEVO CDS coordinates on the same chromosome and strand. An Original model was classified as retained only when one Original–ANNEVO pair had ≥80% CDS coverage in both directions. Models that failed this rule but shared ≥30 same-strand CDS bases covering ≥20% of the Original CDS were classified as merged/overlapped, a coordinate category rather than a confirmed gene fusion; all remaining models were unmatched/removed. For Original models with a total CDS length <300 bp or between 300 and 499 bp, we tested separately whether any one annotation-independent StringTie transcript covered ≥80% of the CDS bases and, among multi-CDS models, whether any one transcript recovered every internal coding junction exactly. The primary Oxford Nanopore Technologies (ONT) comparison was strand-agnostic because these reconstructions were treated as unstranded; same-strand-only evidence was used for sensitivity analysis. Correspondence sensitivity used relaxed (reciprocal coverage 0.70, Original coverage 0.10, overlap 20 bp) and strin",
+      "textSha256": "4b77ebced3580d26d3cb6e9bbf93f770925f838a6eec54efa97e38e89c85bf53",
+      "section": "Annotation quality and pooled long-read transcript support",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:4b99e72d76a2625f959d97edf69049aa0301bd34e5e5b782e568f0eb47ea28b2",
+      "text": "The PAV-associated regions and the B07 pair of TNL-like candidates provide targets for receptor and resistance studies. Current evidence includes predicted domain architecture, positional correspondence, and descriptive regional pooled ONT support. Receptor activity remains untested, and the unresolved B07 ancestral state also prevents assigning the interval a gain-or-loss history.",
+      "textSha256": "4b99e72d76a2625f959d97edf69049aa0301bd34e5e5b782e568f0eb47ea28b2",
+      "section": "Similar NLR candidate totals coexist with local differences in predicted content",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:4d4555cef0b755bd32b0aab6c18f7a2501134473587a330c7f46f27b96d12ba7",
+      "text": "NLR-Annotator detected 565 AU213 and 570 T84-66 genomic candidates (Figure 5C). NB-ARC-bearing calls numbered 497 and 492, and predicted full TNL/CNL architectures numbered 296 and 289. Reciprocal mapping recovered 452 positional anchors; 422 retained the same architecture class, and 438 mapped to the same named primary chromosome. Median sequence identity was 99.96%.",
+      "textSha256": "4d4555cef0b755bd32b0aab6c18f7a2501134473587a330c7f46f27b96d12ba7",
+      "section": "Similar total NLR candidate repertoires accompany subgenome and local PAV-associated differences",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:52e3b815f14c7d39157a24a7f54f9a2f5fcdcbf0a8a388c5b4f91203ead75c46",
+      "text": "Accession-matched Oxford Nanopore RNA reads were obtained from SRR14278714 (AU213) and SRR14278836 (T84-66). The SRA Experiment titles describe pooled leaf, stem, root, and bud RNA, whereas the associated BioSample records list tissue as leaf and developmental stage as seedling. Because these public metadata conflict, we treated each run only as an unresolved pooled sample and made no organ-specific inferences. The reads were aligned to their corresponding assemblies with minimap2 v2.30-r1287 using “-ax splice -k14 –secondary=no” (Li, 2018), sorted with samtools v1.22.1 (Li et al., 2009), and assembled without annotation guidance using StringTie v3.0.3 in long-read mode (Shinder et al., 2026). We measured CDS-base and coding junction support. These reads were also used by the source genome study, so the transcript support is not independent of the Original annotation.",
+      "textSha256": "52e3b815f14c7d39157a24a7f54f9a2f5fcdcbf0a8a388c5b4f91203ead75c46",
+      "section": "Annotation quality and pooled long-read transcript support",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:53aa8051ad78b888150ce094840ea691775a811eec8c0f0444eb5add0382889b",
+      "text": "NLR-Annotator v2.1b calls were treated as genomic candidates rather than validated resistance genes (Steuernagel et al., 2020). The architectures were grouped as full TNL/CNL, other NB-ARC-bearing, TIR-only, or other. “Full” or “structurally intact” refers to the predicted NLR domain architecture; the miniprot criteria used for other families do not apply to this classification. Counts and densities were compared in equal-ploidy subgenome contexts. Local clusters required at least two calls with consecutive gaps of ≤200 kb.",
+      "textSha256": "53aa8051ad78b888150ce094840ea691775a811eec8c0f0444eb5add0382889b",
+      "section": "NLR candidate prediction, positional anchoring, and PAV integration",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:5498cd8a68ae99b67d96ec4d01fb5fd475a9f730102ca5c3720fcaf914e43820",
+      "text": "Subgenome allocation and contig placement affected the chromosome-level comparison. The AU213 primary chromosomes contained 222 A and 324 B calls, while the T84-66 chromosomes contained 217 A and 345 B calls (Figure 5A; Supplementary Table S11). Conservative placement of NLR-bearing unanchored contigs added one A and nine B calls to AU213. Before placement, B08 contained 37 total NLR candidates in T84-66 and 27 in AU213, giving a T84-66-minus-AU213 difference of 37–27 = +10. Six predicted full AU213 TNL-like candidates on Contig0642 mapped reciprocally to T84-66 B08 with 75.8% whole-contig coverage and 97.1% identity. Assigning these six candidates to AU213 B08 increased its total from 27 to 33, while T84-66 remained at 37; the adjusted difference was therefore 37 − (27 + 6) = +4 (Figure 5B). For the predicted full TNL/CNL subset, AU213 increased from 19 to 25 candidates, whereas T84-66 remained at 22. Contig placement therefore reduced the total candidate difference and reversed the full architecture comparison at B08 (Figure 5D).",
+      "textSha256": "5498cd8a68ae99b67d96ec4d01fb5fd475a9f730102ca5c3720fcaf914e43820",
+      "section": "Similar total NLR candidate repertoires accompany subgenome and local PAV-associated differences",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:59658283c96ab605bb63942853225a4e9bf13c7a99bf2bc0372da5704b24cc72",
+      "text": "Total interspersed transposable element coverage was similar: 53.38% of the AU213 assembly and 53.82% of the T84-66 assembly, respectively. Primary A chromosomes contained 44.58% and 44.94% transposable element (TE) sequence, whereas B contained 54.51% and 54.76%, respectively (Figure 4A; Supplementary Table S9). Class composition nevertheless differed. AU213 was richer in L1 and Copia coverage, whereas T84-66 contained more unclassified LTR and Mutator sequences. Chromosome-paired differences varied substantially in A but were directionally consistent for several B subgenome classes (Figure 4B).",
+      "textSha256": "59658283c96ab605bb63942853225a4e9bf13c7a99bf2bc0372da5704b24cc72",
+      "section": "Higher detected intact-LTR and Copia densities on AU213 primary B chromosomes",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:59b0920e7936cd8f1addee9158e33ce67e7fb808b6f448e087633de52e3957a2",
+      "text": "Reference reversal preserved A’s lower synteny and higher reordering/unaligned fractions but reversed the aggregate A/B inversion ordering. It also recovered the focal A06, B05, and B07 intervals, making local candidate comparisons less dependent on the selected reference than the global inversion summary. Population studies link some Brassica structural variants to expression and traits (Li et al., 2024; Zhang et al., 2024); the focal intervals provide specific sites at which these relationships could be examined.",
+      "textSha256": "59b0920e7936cd8f1addee9158e33ce67e7fb808b6f448e087633de52e3957a2",
+      "section": "Candidate homoeolog content within focal B structural variation",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:5b912710af26a07741cae90e5e960aefeb1fca37af7d4a5e1a1780886fa3c703",
+      "text": "AU213–T84-66 intact-LTR densities and repeat-class coverage were compared across 10 A or eight B chromosome pairs. We report paired effect sizes and direction counts, with exploratory exact two-sided Wilcoxon tests and BH correction. Intact primary-chromosome elements were also intersected with the published PAV catalog and classified with TEsorter (Zhang et al., 2022) against a shared REXdb-plant library (Neumann et al., 2019). PAV overlap is shown in Supplementary Figure S4, and shared classifications are shown in Supplementary Figure S5; the underlying counts and statistics are provided in Supplementary Table S9.",
+      "textSha256": "5b912710af26a07741cae90e5e960aefeb1fca37af7d4a5e1a1780886fa3c703",
+      "section": "Repeat annotation and intact-LTR comparisons",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:5eb726ff506d2cd8e207960cd7a25fb76081450ada647470e5234de7b11c5c81",
+      "text": "ompare these published loci under uniform mapping criteria.",
+      "textSha256": "5eb726ff506d2cd8e207960cd7a25fb76081450ada647470e5234de7b11c5c81",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:5f4844f53c4ee00d879af4459b00e21630a9d5a5e0883d8868a10feacfaa61e8",
+      "text": "Substitution trees were converted to ultrametric trees with the correlated model in “ape::chronos” (Paradis, 2013). The Arabidopsis–Brassiceae root was fixed at 38.8 Ma, and the S. alba–Raphanus/Brassica split was fixed at 12.54 Ma (Mitsui et al., 2015; Yang et al., 2023). These constraints describe sampled lineage divergence and not the formation of B. juncea. CAFE5 v5.1.0 was fitted using one global birth–death rate and an estimated count-error model (De Bie et al., 2006; Mendes et al., 2020). Families with counts of at least 100 were handled separately. Rapid classification within a fitted tree required a family-wide Benjamini–Hochberg (BH) q < 0.05, a branch p < 0.05, and a non-zero inferred ancestral-to-terminal change. Each initial model was rerun three times at its estimated error rate; a lambda range below 1% indicated numerical convergence, not robustness to all model assumptions. The B and C analyses were repeated without B. carinata. B-terminal interpretations required classification stability with that exclusion, which changed both the taxon composition and the information content. Fit-specific classifications and their overlap do not constitute a direct test between AU",
+      "textSha256": "5f4844f53c4ee00d879af4459b00e21630a9d5a5e0883d8868a10feacfaa61e8",
+      "section": "Whole-genome orthology and equal-ploidy CAFE5 models",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:62cc74e9ab6a6366b873268ae7ce062a46154f8e38bea914da28fb3bf91f184b",
+      "text": "One focal structural case was an 8,512-bp T84-66-present interval on B07 (Figure 6C). It was 95.0% covered by the PAV catalog of Yang et al. (2021) and contained two structurally intact TIR–NB-ARC–LRR candidates with 92.1% and 93.6% pooled ONT span coverage. Reference reversal recovered the same 8,512-bp T84-66 interval exactly as a deletion relative to the T84-66 reference (Supplementary Table S14). MUMmer4 alignment of the same assemblies recovered continuous flanks separated by an approximately 8.1-kb T84-66 sequence gap (Supplementary Figure S10). The B-genome outgroup alignment was fragmented across this NLR-rich region, leaving the ancestral state unresolved. Regional ONT coverage does not establish full-length functional transcripts or resistance activities for either candidate.",
+      "textSha256": "62cc74e9ab6a6366b873268ae7ce062a46154f8e38bea914da28fb3bf91f184b",
+      "section": "Distinct A/B structural profiles and focal candidates in the accession pair",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:6b3df4290dc496b5f064209a73153e0f36377943f8edaeaf986e7f157ac6c19c",
+      "text": "The T84-66 A06:14,807,362–27,520,568 interval, previously supported by Hi-C and long-read data, also fell within the current A06 non-collinear complex (Yang et al., 2021). Using AU213 as the reference, SyRI did not represent it as a 13-Mb DEL: 5.61 Mb (44.1%) was T84-66-side unaligned sequence, and 5.63 Mb (44.3%) was classified as an inversion, with smaller translocation/duplication components (Supplementary Table S12). After reference reversal, the non-syntenic union still covered 98.76% of the interval, compared with 99.08% in the original direction, although the majority of the sequence was then labeled unaligned rather than inverted. Spatial recovery of the non-collinear interval is therefore robust, whereas its decomposition into individual SyRI labels is direction-dependent (Supplementary Table S12).",
+      "textSha256": "6b3df4290dc496b5f064209a73153e0f36377943f8edaeaf986e7f157ac6c19c",
+      "section": "Distinct A/B structural profiles and focal candidates in the accession pair",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:6be019467c6ea7a9a4a7bc87142c065223802fb3dc85ade690d421d4764ad628",
+      "text": "Intact-LTR records showed the clearest assembly-level contrast. AU213-B contained 6,194 intact elements (12.63 Mb−1), compared with 4,874 elements (10.24 Mb−1) in T84-66-B. The median divergence-derived age was 0.269 Myr in AU213-B and 0.479 Myr in T84-66-B (Figure 4C). Young elements ≤0.5 Myr occurred at 7.71 Mb−1 versus 5.22 Mb−1. AU213 was higher on all eight B chromosome pairs, with paired median AU213-minus-T84-66 differences of 2.294 intact and 2.533 young elements Mb−1 (Figure 4D). Assembly continuity, repeat resolution, and sequence placement may contribute to this contrast. The direction persisted at substitution rates of 1.0–1.5 × 10−8, although absolute ages changed (Supplementary Table S9). The AU213-B intact-LTR sequence spanned 45.51 Mb versus 36.78 Mb in T84-66-B. The 8.73-Mb difference corresponds arithmetically to 59.9% of the 14.57-Mb difference in B primary chromosome length, rather than a causal decomposition of genome size.",
+      "textSha256": "6be019467c6ea7a9a4a7bc87142c065223802fb3dc85ade690d421d4764ad628",
+      "section": "Higher detected intact-LTR and Copia densities on AU213 primary B chromosomes",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:6d4ba73f3d443f7fed14cf9e873cbac8825ff41b72849f43d1591c591c7c47b8",
+      "text": "The A08 TGG4/5/6-like component was the most consistent across thresholds. Exact A02/A09 counts varied, and the absence of raw hits below 0.90 query coverage limits what the coverage grid can establish about partial loci. Low pooled ONT support for TGG4/5/6-like candidates provides little evidence for the transcription of the additional candidates. Descriptive pooled-ONT CPM ratios for MYB28-like and TGG1/2-like candidates fell within the equal-total-locus pathway range, whereas CYP79F and HSP20 ratios exceeded it. These ratios do not establish differential expression and may reflect tissue composition; locus-specific expression and biochemical evidence are needed to connect candidate dosage with glucosinolate metabolism.",
+      "textSha256": "6d4ba73f3d443f7fed14cf9e873cbac8825ff41b72849f43d1591c591c7c47b8",
+      "section": "Candidate dosage in the MYB28–TGG and glucosinolate pathways",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:7067cf06f7b9b8315d2d9a0ee69908d441e8cc21d98145af9f49d5fe0570ae79",
+      "text": "Harmonized ANNEVO annotation reduced gene models by 116,235 across the 10 comparative genomes (667,315 to 551,080; 17.4%), while preserving mean conserved-gene recovery and preferentially retaining short predictions with stronger transcript-structure support. This reduction applies to annotated models and does not reflect a demonstrated loss of 116,235 biological genes. Residual ONT support among unmatched models suggests that the removed set contains both weak predictions and potentially valid coding sequences. Gene counts and BUSCOs measure different aspects of annotation quality (Denton et al., 2014; Veeckman et al., 2016; Salzberg, 2019); the B. carinata marker losses illustrate the trade-offs of applying one workflow to heterogeneous genomes.",
+      "textSha256": "7067cf06f7b9b8315d2d9a0ee69908d441e8cc21d98145af9f49d5fe0570ae79",
+      "section": "Annotation and ploidy controls refine the accession pair comparison",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:74d7226d1a4a18d61681f689a5085219e2f7dd9a482846651fd49fe19ebb1c5e",
+      "text": "Whole-genome OrthoFinder assigned 530,174 of 551,080 proteins (96.2%) to 32,351 orthogroups. Of these, 18,073 were represented in all 10 genomes, whereas only 13 were strict single-copy groups, as expected after Brassiceae triplication and allotetraploidy (Supplementary Figure S1; Supplementary Table S4). A naive AABB-versus-diploid median screen labeled approximately 25,000 focal orthogroups as expanded. The magnitude and direction of these apparent expansions followed ploidy and therefore could not be interpreted as evolutionary gains.",
+      "textSha256": "74d7226d1a4a18d61681f689a5085219e2f7dd9a482846651fd49fe19ebb1c5e",
+      "section": "Equal-ploidy gene-family models reveal sensitivity to comparative annotation",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:7568b9228022dc2394bff6a559b66fa22055887cab69e68da766b9913214ae16",
+      "text": "After the 50-kb gap/end exclusions, 4.04% of AU213-B and 4.82% of T84-66-B sequences were masked (Supplementary Table S10). The retained shared-class Copia counts were 2,872 and 1,775, corresponding to 6.103 Mb−1 and 3.919 Mb−1; the young-Copia densities were 4.533 Mb−1 and 2.352 Mb−1. AU213 remained higher on all eight B chromosome pairs for all intact, young, Copia, and young-Copia categories under both exclusion distances. The unplaced sequence contained 1,937 AU213 and 2,503 T84-66 intact LTRs; these loci could not be assigned to A or B. Across all LTR classes, the unmasked primary A+B chromosomes contained 8,532 and 7,134 elements, respectively; including the unplaced sequence gave whole-assembly totals of 10,469 and 9,637, respectively (Supplementary Tables S9–S10). The additional 566 unplaced elements in T84-66 therefore reduced the overall AU213 excess from 1,398 to 832 elements without reversing it. This assembly-wide arithmetic does not provide a corrected B-subgenome Copia density, because the unplaced elements lack A/B assignment and shared REXdb classification. Whether their placement would attenuate or eliminate the B-subgenome Copia excess remains unresolved; the obs",
+      "textSha256": "7568b9228022dc2394bff6a559b66fa22055887cab69e68da766b9913214ae16",
+      "section": "Higher detected intact-LTR and Copia densities on AU213 primary B chromosomes",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:7665b1cbcb76ca4663c4091eabe76ced2d535a71dd4b607d38f3aa3e3d058c0a",
+      "text": "Comparable annotation is also essential. Gene model fragmentation and overprediction inflate family sizes, alter orthogroup boundaries, and create false lineage-specific gains or losses (Denton et al., 2014; Veeckman et al., 2016; Salzberg, 2019; Vuruputoor et al., 2023; Nevers et al., 2025). We combined common reannotation with conserved-marker comparisons and analyzed A, B, and C lineages separately to account for genomic dosage.",
+      "textSha256": "7665b1cbcb76ca4663c4091eabe76ced2d535a71dd4b607d38f3aa3e3d058c0a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:7c8f7545b680882b5cbe9a5da015c9081feba7555415fab6874dd21ad4b04231",
+      "text": "Equal-ploidy A, B, and C datasets removed the whole-AABB dosage mismatch and yielded numerically converged CAFE5 fits (Figure 2; Supplementary Figure S11; Supplementary Table S4). In the paired A trees, 116 families met the rapid-expansion criteria only in the AU213-containing fit and 71 met the criteria only in the T84-66-containing fit; corresponding contraction classifications numbered 305 and 104 (Supplementary Table S5). These are descriptive classifications from separately fitted trees. A family significant in one fit and non-significant in the other is not thereby significantly different between accessions. Forty-five enrichment records passed family-level BH correction, all from the A-lineage fit-specific terminal sets (Supplementary Table S5). The AU213-containing fit highlighted membrane/thylakoid, organic- and amino-acid, sulfur-associated, and aminoacyl-tRNA annotations; the T84-66-containing fit included plant–pathogen interaction and purine metabolism annotations. These are conditional descriptions of model-derived family sets, not demonstrated differences in pathway activity or accession phenotypes.",
+      "textSha256": "7c8f7545b680882b5cbe9a5da015c9081feba7555415fab6874dd21ad4b04231",
+      "section": "Equal-ploidy gene-family models reveal sensitivity to comparative annotation",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:7d4664ddc67a832e5d5885ec87cfcd56a90fcb7162b9f3d64a9901078f4f9b54",
+      "text": "Glucosinolates are especially relevant because they influence defense, flavor, and crop quality. MYB28/HAG1 regulates aliphatic glucosinolate biosynthesis (Sønderby et al., 2007), and its B. juncea homoeologs have experimentally supported, partially partitioned functions (Augustine et al., 2013). MAM/GSL-ELONG and CYP79F/CYP83A enzymes contribute to chain elongation and core formation, and AOP2/GSL-ALK and GSL-OH modify side chains that help determine sinigrin and related profiles (Halkier and Gershenzon, 2006; Sønderby et al., 2010). Five AOP2 proteins cloned from the tumorous stem mustard line B186 can catalyze glucoiberin-to-sinigrin conversion in vitro (Chen et al., 2023). Classical TGG myrosinases then initiate hydrolysis after tissue disruption; TGG1/TGG2 provide much of the above-ground myrosinase activity in Arabidopsis, and multiplex editing of type-I myrosinases in B. juncea has experimentally reduced pungency (Barth and Jander, 2006; Karlson et al., 2022).",
+      "textSha256": "7d4664ddc67a832e5d5885ec87cfcd56a90fcb7162b9f3d64a9901078f4f9b54",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:7f23e67e471e99e5ee53b0d5fd7adbf9f8fbdaa3d32c2075f2a9bdbdd36b47ec",
+      "text": "PAV-concordant intact-LTR density was 0.571 Mb−1 versus 0.305 Mb−1, and the young PAV-concordant subset was 0.443 Mb−1 versus 0.195 Mb−1; all eight B chromosomes again had higher AU213 values (Supplementary Figure S4; Supplementary Table S9). Shared-library classification assigned 3,034 AU213-B and 1,873 T84-66-B intact elements to Copia (6.187 Mb−1 versus 3.936 Mb−1), with a paired median AU213-minus-T84-66 difference of 2.194 Mb−1 and the same direction on all eight B chromosomes. Ty3-retrotransposon density was directionally mixed across the eight pairs (Supplementary Figure S5). Exploratory chromosome-paired P and q values are provided in Supplementary Table S9.",
+      "textSha256": "7f23e67e471e99e5ee53b0d5fd7adbf9f8fbdaa3d32c2075f2a9bdbdd36b47ec",
+      "section": "Higher detected intact-LTR and Copia densities on AU213 primary B chromosomes",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:8671e4227b177ed6f265fb2009772794523f4dccf53fb3d79400ba13d05ddc26",
+      "text": "The reciprocal-reference call set separated robust A/B ordering from direction-sensitive decomposition (Supplementary Figure S14; Supplementary Table S12). In the reference/query-symmetric metric that pooled both physical genome coordinate spans, A remained less syntenic than B (82.245% versus 88.065% with AU213 as reference; 83.375% versus 87.289% after reversal), more reordered (1.054% versus 0.149%; 1.794% versus 0.192%), and more unaligned (7.785% versus 4.280%; 8.244% versus 4.927%). The A/B inversion ordering did not persist: A exceeded B with AU213 as the reference (8.916% versus 7.506%) but fell below B with T84-66 as the reference (6.586% versus 7.592%). The maximum shift among the eight subgenome-by-category fractions was 2.330 percentage points. A’s lower synteny and higher reordering/unaligned fractions persisted in both directions, whereas the inversion-fraction ordering depended on the reference.",
+      "textSha256": "8671e4227b177ed6f265fb2009772794523f4dccf53fb3d79400ba13d05ddc26",
+      "section": "Distinct A/B structural profiles and focal candidates in the accession pair",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:91878d171ba2d85ace139af0f7b8018d90a0b85b6752c4b5308b5f639f6396a7",
+      "text": "Independent accession panels and accession-matched sequence evidence would establish the prevalence and structure of the candidate alleles. Tissue-specific expression, metabolite measurements, and functional studies would then test the proposed metabolic or immune consequences.",
+      "textSha256": "91878d171ba2d85ace139af0f7b8018d90a0b85b6752c4b5308b5f639f6396a7",
+      "section": "Limitations and priorities for validation",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:9792b13bc116a874788e8497b432c6ba9cb3b48d09151809a65ab7602c8b0cc0",
+      "text": "We assessed assembly-boundary effects by excluding every N/n run together with 10 kb or 50 kb on each side, along with the same distance from each sequence end. Intervals were clipped to sequence limits and merged. A complete intact-LTR repeat_region was retained only if its entire interval avoided the mask; densities used the remaining chromosome span. All intact, young (≤0.5 Myr), shared-class Copia, and young Copia elements were summarized by chromosome and subgenome. Unplaced loci were tabulated separately using EDTA classifications because shared REXdb assignments were available only for primary chromosome elements. Descriptive whole-assembly totals summed unmasked primary chromosome and unplaced intact-LTR counts across all classes, without assigning the unplaced elements to A or B. These exclusions test identifiable boundaries; element length and repeats missing without explicit gaps remain potential sources of bias (Supplementary Table S10).",
+      "textSha256": "9792b13bc116a874788e8497b432c6ba9cb3b48d09151809a65ab7602c8b0cc0",
+      "section": "Repeat annotation and intact-LTR comparisons",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:97f35cf6b70c22691a4d1ab9d3c3007d1b5305cd0de04633ea20f2d906e6e6b6",
+      "text": "Higher detected intact-Copia density on AU213 primary B chromosomes adds accession-level detail to earlier descriptions of B-subgenome repeat abundance (Paritosh et al., 2021). The direction persisted under shared classification, substitution-rate variation, and 10-kb/50-kb gap/end exclusions. The larger unplaced intact-LTR pool in T84-66 (2,503 versus 1,937 in AU213) partly offsets the whole-assembly count difference, but its effect on B-subgenome Copia density remains unresolved because these contigs have not been assigned to A or B. We therefore cannot conclude that the Copia excess persists after contig placement; the supported contrast is restricted to the named primary B chromosomes. Neither boundary exclusion nor gene-space completeness establishes equivalent repeat resolution. Missing or collapsed sequence can occur without an explicit gap. The available assemblies therefore differ in their detected intact-Copia content, with biological proliferation and assembly effects still to be separated.",
+      "textSha256": "97f35cf6b70c22691a4d1ab9d3c3007d1b5305cd0de04633ea20f2d906e6e6b6",
+      "section": "Intact-LTR differences remain conditional on the focal assemblies",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:a05925e56e24b5244535690aab8942a5817f04281688f63632594844953c96cd",
+      "text": "For likelihood-based family evolution, proteins on named primary chromosomes were partitioned into equal-ploidy lineage datasets. The A dataset contained A. thaliana, R. sativus, S. alba, B. rapa, the A subgenome of B. napus, and either AU213-A or T84-66-A. The B dataset contained the shared outgroups plus B. nigra, the B subgenome of B. carinata, and either AU213-B or T84-66-B. The C dataset contained B. oleracea and the C subgenomes of B. napus and B. carinata. AU213 and T84-66 were fitted in paired sensitivity trees rather than being assigned an arbitrary within-species divergence time. Population resequencing indicates that A–B homoeologous exchange (HE) occurs in B. juncea but is much less extensive than A–C exchange in B. napus; the largest reported group-level segments were root-mustard-specific B01 replacements by A04/A05 sequences (Wang et al., 2024). A/B partitioning followed primary chromosome labels. Local HE segments were not reassigned because equivalent focal-assembly coordinates were unavailable.",
+      "textSha256": "a05925e56e24b5244535690aab8942a5817f04281688f63632594844953c96cd",
+      "section": "Whole-genome orthology and equal-ploidy CAFE5 models",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:a0dbf9aa862b06848468c17f82c193f2e234c94a99a4e876f59102f6aedcd1d9",
+      "text": "Functional annotations were derived from eggNOG-mapper outputs (Huerta-Cepas et al., 2017; Cantalapiedra et al., 2021). CAFE terminal enrichment treated families, rather than duplicated genes, as statistical units. The background was the intersection of the families tested in the paired AU213 and T84-66 runs (21,136 A families and 21,141 B families; Supplementary Table S5); database-specific annotated subsets are reported with the enrichment results in Supplementary Table S5. One-sided Fisher’s exact tests were BH-corrected within lineage, terminal class, and annotation database.",
+      "textSha256": "a0dbf9aa862b06848468c17f82c193f2e234c94a99a4e876f59102f6aedcd1d9",
+      "section": "Whole-genome orthology and equal-ploidy CAFE5 models",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:a4741754ce7fcf9bd43d6597cf1f0c003d1ab892758ccbb9e3b495766ac0c0ec",
+      "text": "Candidate-content analysis of the previously reported B05 inversion identified a complementary metabolic candidate (Figure 6D). AU213 B05-g4561, a predicted intact FA_hydroxylase/sterol-desaturase-family protein with eggNOG K14423 and C-4 methylsterol oxidase annotations, lay within a 1.746-Mb inversion supported by reverse-orientation MUMmer4 alignments. The reciprocal SyRI call set recovered a 1.746-Mb inversion with complete reciprocal overlap on both AU213 and T84-66 coordinates (Supplementary Table S14). Its closest tested A. thaliana protein was SMO1-1/AT4G12110 (90.5% aligned amino-acid identity), not FAD2 or FAD3. AU213 retained the predicted intact A02 and B05 focal copies, whereas T84-66 retained an A02-like disrupted sequence and no resolved focal B05 copy. B-genome outgroups supported ancestral retention of the B homoeolog in AU213 and loss or marked divergence in T84-66. Descriptive pooled ONT CPM values were 4.122 in AU213 and 0.413 in T84-66; these values provide regional read support without establishing differential expression.",
+      "textSha256": "a4741754ce7fcf9bd43d6597cf1f0c003d1ab892758ccbb9e3b495766ac0c0ec",
+      "section": "Distinct A/B structural profiles and focal candidates in the accession pair",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:a5106185b77cff4817d6e5d4f0dd93bc03bc2b729791ea6fd0899f96097b063f",
+      "text": "Genome mapping of 12 priority families recovered 46 strict loci in each accession, with 44 protein-like intact candidates in AU213 and 43 in T84-66 (Supplementary Table S6). Candidate-count differences and descriptive pooled ONT CPM ratios had the same direction for six families. We examined these patterns further for glucosinolate-related loci without treating their concordance as evidence of differential expression.",
+      "textSha256": "a5106185b77cff4817d6e5d4f0dd93bc03bc2b729791ea6fd0899f96097b063f",
+      "section": "Equal-ploidy gene-family models reveal sensitivity to comparative annotation",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:ab89bf7ac8fbe11de5386e91c29848ac5ef9b3d942d17d109c18172ca2718e38",
+      "text": "213 and T84-66 (Supplementary Tables S4, S5).",
+      "textSha256": "ab89bf7ac8fbe11de5386e91c29848ac5ef9b3d942d17d109c18172ca2718e38",
+      "section": "Whole-genome orthology and equal-ploidy CAFE5 models",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:ac42eba289e4468d333bc78ef23d90148274c38098e6b9a853cf1bbdac2ddb3e",
+      "text": "The LTR-density contrast and the A macro-breakpoint association also concern different signals. A breakpoints were generally associated with intact LTRs, whereas young and young-Copia associations did not pass correction. The spatial result does not specifically implicate recent Copia insertions in the focal rearrangements.",
+      "textSha256": "ac42eba289e4468d333bc78ef23d90148274c38098e6b9a853cf1bbdac2ddb3e",
+      "section": "Intact-LTR differences remain conditional on the focal assemblies",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:b32d9e5ddf5a19486695466a3dc8ca60c8f72ea8b4c0d017921494025dfa7b11",
+      "text": "Other glucosinolate pathway families showed fewer locus count differences (Supplementary Table S8). Both accessions contained five AOP2-like loci meeting the strict and protein-like intact criteria on A02, A03, A09, B05, and B08, with the T84-66 set corresponding to the reference-genome identifiers reported by Chen et al. (2023). That study tested B186-derived proteins, so its assays do not validate the accession-specific sequences analyzed here. The MAM3 (1/1), GSL-OH (4/4), and CYP83A1 (4/4) totals were also unchanged. MAM1 totals were equal (11/11), although one AU213 A02 candidate was disrupted, giving 10 versus 11 protein-like intact candidates. CYP79F was the only baseline total-count difference: one protein-like intact A06 candidate in AU213 versus protein-like intact A06 and B06 candidates in T84-66. The +1 T84-66 difference persisted in all 49 combinations from coverage/identity 0.50/0.50 to 0.95/0.95, excluding the baseline 0.85/0.90 cutoff as its source. Its descriptive pooled ONT T84-66/AU213 CPM ratio was 7.41, above the 0.43–4.42 range of the equal-total-locus comparison families. This pooled measurement does not establish differential expression; the predicted locus-",
+      "textSha256": "b32d9e5ddf5a19486695466a3dc8ca60c8f72ea8b4c0d017921494025dfa7b11",
+      "section": "Genome-resolved MYB28 and TGG-like candidate differences in AU213 and T84-66",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:b5edd82cc551a6faa81b856402b2fdf75bd762ad87841be9968509215040f550",
+      "text": "ies. ANNEVO therefore preferentially retained short Original models with stronger transcript-structure support, while the residual evidence among a substantial minority of unmatched models precludes interpreting all removed predictions as errors.",
+      "textSha256": "b5edd82cc551a6faa81b856402b2fdf75bd762ad87841be9968509215040f550",
+      "section": "Unified annotation reduces short-model abundance while retaining conserved-gene recovery",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:bd9eba41b768ed0a31d1fb2ee7524fd6f1bd68cec7997cd35909ef8e99c84edb",
+      "text": "Coding structures became longer and less fragmented (Figures 1C–E). The median total CDS length increased in every genome by 5.2–35.4%; Original-minus-ANNEVO Cliff’s delta ranged from −0.061 to −0.208, indicating small-to-moderate distributional shifts despite very small rank-test p-values. In the focal accessions, the median CDS length increased from 939 bp to 1,047 bp in AU213 (delta = −0.096) and from 981 bp to 1,047 bp in T84-66 (delta = −0.067). Across all 10 annotations, the fraction of coding models shorter than 300 bp fell from 10.72% to 4.20%, and the fraction shorter than 500 bp fell from 26.64% to 16.32%. Accession-matched ONT reads mapped at 97.4% in AU213% and 97.0% in T84-66. All four coding-structure support metrics were higher for ANNEVO than for Original in both accessions (Figure 1F; Supplementary Table S3).",
+      "textSha256": "bd9eba41b768ed0a31d1fb2ee7524fd6f1bd68cec7997cd35909ef8e99c84edb",
+      "section": "Unified annotation reduces short-model abundance while retaining conserved-gene recovery",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:c0fcd0aeb976fec001eed50832756f10fe012dc2087d26ac84cd0fe99ce07727",
+      "text": "At the baseline thresholds, the three differential regions retained local flanking correspondence. AU213–T84-66 windows contained 13 one-to-one flank anchors at A02, 16 at A09, and 16 at A08; anchor ranks were perfectly monotonic in all three regions (Spearman ρ = 1.00; Supplementary Figure S2; Supplementary Table S7). This supports positional correspondence but does not exclude errors within the candidate loci. Maximum-likelihood classification placed the candidates within the expected A. thaliana TGG reference clades (Supplementary Figure S3). Descriptive pooled ONT T84-66/AU213 CPM ratios for the MYB28-like and TGG1/2-like candidates were 1.89 and 2.40. Across the five pathway families with an equal total genome-locus counts, the T84-66/AU213 CPM ratios ranged from 0.43 to 4.42 (median 1.55; Supplementary Table S8); the focal ratios therefore did not provide evidence of accession-specific regulation. Pooled ONT support for TGG4/5/6-like candidates was low in both samples and does not establish transcription of every additional locus. Experimental myrosinase editing in other tested materials establishes the family’s biological relevance (Karlson et al., 2022), but not the activit",
+      "textSha256": "c0fcd0aeb976fec001eed50832756f10fe012dc2087d26ac84cd0fe99ce07727",
+      "section": "Genome-resolved MYB28 and TGG-like candidate differences in AU213 and T84-66",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:c2e6b1b617b5d2531a0931620e79f796f30f52fdf9d96e34320055458da034bb",
+      "text": "For the 12 priority families, 73 non-redundant ANNEVO and Original proteins were aligned to both the focal assemblies using miniprot (Li, 2023). Overlapping alignments were collapsed into genomic loci. Strict loci required query coverage ≥0.85 and identity ≥0.90; protein-like intact candidates required coverage ≥0.90, identity ≥0.95, and no frameshift or premature stop. Loci were intersected with both annotation sets and primary pooled ONT alignments at a mapping quality ≥20. Counts and pooled counts per million (CPM) were summarized by family; CPM values describe pooled read support and do not establish differential expression because tissues were pooled and biological replicates were unavailable (Supplementary Table S6).",
+      "textSha256": "c2e6b1b617b5d2531a0931620e79f796f30f52fdf9d96e34320055458da034bb",
+      "section": "Genome-resolved candidate-family, pathway-module, and TGG-like candidate analyses",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:c3bc7df68bb44e235e13798177f63a8fab16941098a3854b48673203ce84825b",
+      "text": "GFF records were parsed into gene–transcript–CDS hierarchies. For each coding model, we calculated the genomic span from the first to the last CDS, the total CDS length, and the CDS segment count. Models with a total CDS length below 300 bp or 500 bp were used as fragmentation proxies. The original and ANNEVO distributions were compared within each genome using two-sided Mann–Whitney U tests and Cliff’s delta. BUSCO v6.0.0 was run in protein mode against eudicotyledons_odb12 (2,805 markers), using the same lineage for all 20 proteomes, including the non-Brassica comparators (Manni et al., 2021). Complete, single-copy, duplicated, fragmented, and missing states were recorded, with marker-level transitions examined in B. carinata (Supplementary Table S3).",
+      "textSha256": "c3bc7df68bb44e235e13798177f63a8fab16941098a3854b48673203ce84825b",
+      "section": "Annotation quality and pooled long-read transcript support",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:c74ebd6a8bcfbacf78e6096de9caef414e11e36d8548a6805c0f81f31c08dd30",
+      "text": "gent (reciprocal coverage 0.90, Original coverage 0.30, and overlap 50 bp) rules, while ONT sensitivities varied CDS coverage from 0.70 to 0.90 and required StringTie “longcov ≥2” (Supplementary Figure S13; Supplementary Table S3).",
+      "textSha256": "c74ebd6a8bcfbacf78e6096de9caef414e11e36d8548a6805c0f81f31c08dd30",
+      "section": "Annotation quality and pooled long-read transcript support",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:c8edcf51481568de2570fabcccb94b0e40654b6b65a33c828d986deb349c8f93",
+      "text": "Other genome components may remodel crop traits without changing total gene-family size. Nucleotide-binding leucine-rich repeat receptors (NLRs) form dynamic clusters that undergo duplication, deletion, recombination, and domain restructuring (Michelmore and Meyers, 1998; Meyers et al., 2003; Jones et al., 2016; Baggs et al., 2017; Van de Weyer et al., 2019). A 23-genome B. napus pan-NLRome illustrates the much broader population-scale range against which any two-accession count must be interpreted (Ning et al., 2024). Long terminal repeat (LTR) retrotransposons can alter genome size and recombination context (Feschotte et al., 2002; Vitte and Panaud, 2005; Lisch, 2013; Bennetzen and Wang, 2014); the Varuna assembly previously established a higher abundance of Ty3 retrotransposons in the B. juncea B subgenome than in the A subgenome (Paritosh et al., 2021). More recent B. juncea resources include a gap-free seed-mustard assembly and pan-genome (Zhang et al., 2025), and an independent analysis of TT8/STK seed-quality variation (Qian et al., 2025). These resources provide a broader genomic context for the AU213–T84-66 comparison. Population pan-genomes show that SVs can reshape expre",
+      "textSha256": "c8edcf51481568de2570fabcccb94b0e40654b6b65a33c828d986deb349c8f93",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:cc0cc3aa1fcd2517c4523b3104b1961564228d01386e89448c7cc551849a79b1",
+      "text": "Published PAVs were extracted from Yang et al. (2021). A structurally supported differential NLR candidate was defined as a predicted full TNL/CNL candidate without a reciprocal anchor and with ≥80% of its span covered by a PAV present in the same accession. Calls within 200 kb were grouped, and the local corresponding windows required immediately flanking one-to-one AU213–T84-66 gene anchors that bounded ≤5-Mb intervals in both assemblies. Pooled ONT coverage of candidate intervals at a mapping quality ≥20 supplied descriptive evidence of regional transcription. Candidate intervals, anchors, and contig placements are supplied in Supplementary Table S11.",
+      "textSha256": "cc0cc3aa1fcd2517c4523b3104b1961564228d01386e89448c7cc551849a79b1",
+      "section": "NLR candidate prediction, positional anchoring, and PAV integration",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:cc9720ab668f501e7560cc30cd24be0930f5a70b52751259c13fa4e5602cd150",
+      "text": "All assembly FASTA files and deposited annotations were retained unchanged. “Original” denotes the deposited gene annotation associated with each source genome resource; “ANNEVO” denotes the annotation generated for that same assembly using the common ANNEVO workflow applied in this study (Zhang et al., 2026). The two annotation sets were evaluated in parallel. Downstream proteomes retained the transcript with the longest summed coding sequence (CDS) per gene, preventing alternative isoforms from contributing multiple observations for one annotated gene.",
+      "textSha256": "cc9720ab668f501e7560cc30cd24be0930f5a70b52751259c13fa4e5602cd150",
+      "section": "Genome resources and unified annotation",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:cd945b5ff421d71062ddd7cf5104b2af5a2677daf698886446f68149e3528e60",
+      "text": "The whole-genome orthology comparison also shows how genomic dosage affects apparent family size. Separate A, B, and C datasets reduce the AABB-to-diploid mismatch, although local homoeologous exchange can complicate chromosome-based assignment (Wang et al., 2024). The paired CAFE fits describe terminal-family classifications under alternative accession sampling. A-lineage enrichment provides model-derived candidate sets, while the changes in B classifications after excluding B. carinata limit their biological interpretation.",
+      "textSha256": "cd945b5ff421d71062ddd7cf5104b2af5a2677daf698886446f68149e3528e60",
+      "section": "Annotation and ploidy controls refine the accession pair comparison",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:cdd38d3e994943d54b871bb0229754b156ac154549d8f3139c6d418dfb11ce23",
+      "text": "count difference identifies CYP79F-B06 as a candidate for follow-up alongside the TGG-like repertoire difference. MAM1 permissive total counts varied between grid points, so its 10-versus-11 protein-like intact classification remains definition-sensitive.",
+      "textSha256": "cdd38d3e994943d54b871bb0229754b156ac154549d8f3139c6d418dfb11ce23",
+      "section": "Genome-resolved MYB28 and TGG-like candidate differences in AU213 and T84-66",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:ce89ff8454a6b1fcb894f4159af2ff33445b54479e60726da3c035b22d82d291",
+      "text": "erved density contrast applies to the named primary B chromosomes.",
+      "textSha256": "ce89ff8454a6b1fcb894f4159af2ff33445b54479e60726da3c035b22d82d291",
+      "section": "Higher detected intact-LTR and Copia densities on AU213 primary B chromosomes",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:d1ff27a721725b1dbff504ea332128d448d922c241eff10a814a77a5c092eb06",
+      "text": "PAV integration identified 18 AU213 and 15 T84-66 non-reciprocal full TNL/CNL candidates with ≥80% same-accession PAV coverage (Figure 5C). They grouped into 11 AU213 regions (seven A, four B) and 12 T84-66 regions (four A, eight B) with strict flanking anchors (Supplementary Table S11). Representative regions included two-versus-zero full architectures in AU213 A02, five-versus-three in AU213 B04, five-versus-zero in T84-66 B03, and two-versus-one in T84-66 B07. The 33 cross-pipeline-concordant candidates localize differences in predicted NLR content despite similar overall candidate totals.",
+      "textSha256": "d1ff27a721725b1dbff504ea332128d448d922c241eff10a814a77a5c092eb06",
+      "section": "Similar total NLR candidate repertoires accompany subgenome and local PAV-associated differences",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:d280722829fd721d5d3f2a494407f846636fb3c8bff18e75d83782109800b466",
+      "text": "Reference-direction sensitivity was tested by repeating all 18 chromosome analyses with T84-66 as the reference and AU213 as the query under the same minimap2 and SyRI parameters. Within each call set, overlapping or adjacent class intervals were merged separately using AU213 and T84-66 coordinates. For each subgenome and class, reference/query-symmetric base pairs were the sum of the merged AU213- and T84-66-coordinate spans; fractions divided those values by the pooled four-class sum of synteny (SYN), inversion (INV), reordering (TRANS plus INVTR), and unaligned (NOTAL) spans. DUP and INVDP were retained for local interval comparisons, but were excluded from that denominator. Fractions were compared between call sets, while insertion/deletion labels were allowed to reverse. The published T84-66 A06 interval was evaluated by the union of its non-syntenic classes, while the B05 inversion and the B07 presence/absence event were matched by reciprocal overlap on both physical genome coordinates. Major rearrangements and focal loci were also checked with MUMmer4/nucmer on the same assemblies (Marçais et al., 2018; Supplementary Figures S7, S8, S10, S14; Supplementary Table S12).",
+      "textSha256": "d280722829fd721d5d3f2a494407f846636fb3c8bff18e75d83782109800b466",
+      "section": "Chromosome-matched structural comparison and spatial tests",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:d52a0cb6aec0eb4526628672ca4728dd875f4a610114fb0c61492d582d813f41",
+      "text": "An annotation-level screen compared 4,230 Pfam labels on named A and B chromosomes. Selected contrasts were retested with official Pfam profile HMMs using HMMER (Eddy, 2011; Mistry et al., 2021). TGG-like candidates were recovered with the Glyco_hydro_1 model and classified into the TGG1/2 or TGG4/5/6 clades using A. thaliana references. Because these clades are more divergent than the within-orthogroup priority-family queries, the genome-wide TGG-like candidate scan used its own prespecified miniprot thresholds: query coverage ≥0.85 and amino-acid identity ≥0.60. Hits overlapping by at least 50% of the shorter interval were collapsed, and the best-scoring hit represented each locus. A TGG-like candidate locus was designated protein-like intact when coverage was ≥0.90, identity was ≥0.60, and miniprot reported neither a frameshift nor a stop codon. Loci were partitioned by chromosome, and pooled ONT CPM values were summarized as descriptive read support.",
+      "textSha256": "d52a0cb6aec0eb4526628672ca4728dd875f4a610114fb0c61492d582d813f41",
+      "section": "Genome-resolved candidate-family, pathway-module, and TGG-like candidate analyses",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:d58847cb5be58f9e141fdd8c0e6ed10a318affa8d0582f9bb790df85689185db",
+      "text": "The U-triangle species of Brassica provide a particularly informative setting for resolving these effects. The diploid A, B, and C genomes and their three derived allotetraploids share an ancestral Brassiceae whole-genome triplication, followed by extensive fractionation and rearrangement (Wang et al., 2011; Liu et al., 2014; Chalhoub et al., 2014; Cheng et al., 2018). Brassica juncea (AABB, 2n = 36) arose from A- and B-genome progenitors related to B. rapa and B. nigra. Genome and population studies have revealed subgenome-specific expression, a likely origin in West Asia, and diversification into oilseed, condiment, leaf, stem, and root forms (Yang et al., 2016; Kang et al., 2021). The two focal materials are not generic representatives of these forms: T84-66 is a double-high tumorous stem mustard (var. tumida) with a swollen stem as the edible organ, whereas AU213 is an Australian double-low oilseed accession. Yang et al. (2021) generated both assemblies and the PAV catalog reused here, and, in a 183-accession resequencing panel with glucosinolate phenotyping, they mapped major A02/A09 MYB28 copy-number loci and confirmed their focal structural states with long reads. Here, we c",
+      "textSha256": "d58847cb5be58f9e141fdd8c0e6ed10a318affa8d0582f9bb790df85689185db",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:dac2dcba85406b1b624de274b16d8df89c8cccd687726b76a5c61b409399f84b",
+      "text": "B-lineage classifications were sensitive to the comparative data included. Excluding B. carinata reduced the estimated dataset-level count-error parameter from 9.46–9.76% to 2.86–3.16% and changed numerous fit-specific classifications. These estimates are not measured error rates for B. carinata alone. After requiring classification stability with that exclusion, no B-terminal Gene Ontology (GO) or Kyoto Encyclopedia of Genes and Genomes (KEGG) term remained significant. Thus, the tested B-lineage models did not support stable functional enrichment at the applied thresholds; this does not imply an absence of biological change in the B subgenome. Family classifications, and the B. carinata-exclusion comparisons are provided in Supplementary Table S5.",
+      "textSha256": "dac2dcba85406b1b624de274b16d8df89c8cccd687726b76a5c61b409399f84b",
+      "section": "Equal-ploidy gene-family models reveal sensitivity to comparative annotation",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:ddf94716a02d238408a4c376e5f2cbb7444885548c83eda5baa892ea4095677c",
+      "text": "OrthoFinder v3.1.0 was first run on all 10 ANNEVO proteomes using DIAMOND sequence searches and its standard phylogenetic workflow (Emms and Kelly, 2015; Emms and Kelly, 2019). Whole-genome orthogroup occupancy, assigned-protein fractions, and the rooted proteome tree were retained. Each focal count was compared to the median of the other genome resources, describing the AABB-to-diploid dosage effect (Supplementary Figure S1; Supplementary Table S4).",
+      "textSha256": "ddf94716a02d238408a4c376e5f2cbb7444885548c83eda5baa892ea4095677c",
+      "section": "Whole-genome orthology and equal-ploidy CAFE5 models",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:e1e57adbfe35636c73ac8f013cea3595dcfc08b148dd1c55b348071961d0856b",
+      "text": "A gene model is an annotation-derived prediction; a genomic locus is an interval obtained by collapsing overlapping protein-to-genome alignments. A candidate meets the stated homology or domain criteria. “Protein-like intact” denotes a sequence-based classification that uses coverage, identity, and coding continuity criteria specified for each analysis.",
+      "textSha256": "e1e57adbfe35636c73ac8f013cea3595dcfc08b148dd1c55b348071961d0856b",
+      "section": "Genome-resolved candidate-family, pathway-module, and TGG-like candidate analyses",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:e225c862881f2f585132d9655914d19ac56dc192cb36fedfde4e30a2b3c2f4bb",
+      "text": "The hydrolysis-associated candidates showed broader differences in computational repertoire. ANNEVO contained 38 AU213 and 47 T84-66 TGG-like HMM candidates, whereas the Original annotations contained 36 and 46 candidates (Figure 3C). At the baseline genome alignment thresholds, 51 AU213 and 59 T84-66 TGG-like loci were recovered, of which 42 and 45 met the protein-like intact criteria. The TGG1/2-like totals were 25 and 28, with 19 computationally intact candidates in each accession; The TGG4/5/6-like totals were 26 and 31, with 23 and 26 computationally intact candidates. Thus, the baseline intact-candidate difference arose from TGG4/5/6-like loci. At these thresholds, all eight additional predicted T84-66 loci were on A chromosomes: one TGG1/2-like locus on A02, two on A09, and five TGG4/5/6-like loci on A08 (Figure 3D; Supplementary Table S7). These additional loci are predicted candidates with untested myrosinase activity.",
+      "textSha256": "e225c862881f2f585132d9655914d19ac56dc192cb36fedfde4e30a2b3c2f4bb",
+      "section": "Genome-resolved MYB28 and TGG-like candidate differences in AU213 and T84-66",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:e3b660fc69c3f4b989e746b9d7a80ed94f474d9848d2a4b4bec4a176d0f16d3d",
+      "text": "Matched BUSCO analysis retained high conserved-gene recovery (Figure 1B). The mean complete BUSCO score increased from 95.93% in the Original proteomes to 96.71% after ANNEVO. Focal completeness reached 98.4% in AU213 and 98.5% in T84-66. The principal exception was B. carinata, which decreased from 91.2% to 88.2%. A marker-level comparison showed that 121 originally complete markers became fragmented or were lost, whereas 37 were rescued in the opposite direction, resulting in a net loss of 84 complete markers (Supplementary Table S3). We therefore retained B. carinata for phylogenetic analysis but explicitly tested for gene-family sensitivity to its exclusion.",
+      "textSha256": "e3b660fc69c3f4b989e746b9d7a80ed94f474d9848d2a4b4bec4a176d0f16d3d",
+      "section": "Unified annotation reduces short-model abundance while retaining conserved-gene recovery",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:e74c7a8459940c4a6a6ca90a11afe41bae1064567395ae79a493c7d3984585f0",
+      "text": "Canonical fatty-acid desaturase classification provided a complementary comparison. Both accessions contained three canonical FAD2s, six canonical FAD3s, and 61 noncanonical PF00487 hits. The FAD2 neighborhoods on A05, B01, and B07 retained shared orthogroups and 16–18 one-to-one anchors, without any detected local accession-specific losses or tandem gains (Supplementary Figure S6; Supplementary Table S14). The B05 structural candidate is a focal sterol-related homoeolog; the applied classification did not detect a canonical FAD2/FAD3 copy-number difference between these two accessions.",
+      "textSha256": "e74c7a8459940c4a6a6ca90a11afe41bae1064567395ae79a493c7d3984585f0",
+      "section": "Distinct A/B structural profiles and focal candidates in the accession pair",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:e95f52d7e151323d1cbec1304cd992512f81c9aca53a00a00fbb20359658b595",
+      "text": "Directional local-SV summaries were broadly similar in magnitude (Figure 6B). AU213-present events numbered 3,153 in A and 3,954 in B, affecting 4.003 Mb and 4.400 Mb, respectively. T84-66-present events numbered 3,077 and 3,990, affecting 3.038 Mb and 4.251 Mb. The mean paired AU213-minusT84-66 event density difference was+0.290 Mb−1 in A and −0.332 Mb−1 in B; the affected-sequence difference was +2,352 bp Mb−1 and +51 bp Mb−1, respectively. The exploratory chromosome-paired tests are reported in Supplementary Table S12. The paired chromosome differences did not show a consistent accession-wide direction.",
+      "textSha256": "e95f52d7e151323d1cbec1304cd992512f81c9aca53a00a00fbb20359658b595",
+      "section": "Distinct A/B structural profiles and focal candidates in the accession pair",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:ea69fc5fc37f1a587ce1f63ebbc837447b6e7fc31c911cab5b791cfe34ef2b10",
+      "text": "Original models with a CDS length <500 bp were further classified by their correspondence to ANNEVO (Supplementary Figure S13; Supplementary Table S3). AU213 contained 8,808 retained, 1,678 merged/overlapped, and 12,544 unmatched/removed short models (38.2%, 7.3%, and 54.5% of the total 23,030 short models, respectively); T84-66 contained 8,614 retained, 1,517 merged/overlapped, and 11,391 unmatched/removed short models (40.0%, 7.0%, and 52.9% of the total 21,522 short models, respectively). A single reconstructed ONT transcript covered ≥80% of the Original CDS for 70.9%, 39.7%, and 26.3% of the three classes in AU213 (retained, merged/overlapped, and unmatched/removed, respectively) and 72.0%, 44.4%, and 32.0% of the three classes in T84-66, respectively. Among multi-CDS models, the same transcript recovered every coding junction for 73.6%, 17.8%, and 10.2% of the three classes in AU213 (retained, merged/overlapped, and unmatched/removed, respectively) and 74.8%, 24.1%, and 13.1% of the three classes in T84-66, respectively. The unmatched/removed fraction remained within 54.4–54.6% and 52.8–53.1% across correspondence rules, and the support ordering persisted across ONT sensitivit",
+      "textSha256": "ea69fc5fc37f1a587ce1f63ebbc837447b6e7fc31c911cab5b791cfe34ef2b10",
+      "section": "Unified annotation reduces short-model abundance while retaining conserved-gene recovery",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:ea80db6d6f9c09e9aab1c3d61b32c6c455569dee6d690ee245b9d093883d3528",
+      "text": "We integrate 10 harmonized Brassicaceae annotations with equal-ploidy OrthoFinder/CAFE5 models, genome-based candidate identification, descriptive pooled Oxford Nanopore transcript support, and repeat, NLR, and structural comparisons of AU213 and T84-66. The focal assemblies, PAV catalog, MYB28 loci, and several large SVs originate from Yang et al. (2021). Our analyses examine annotation support, candidate repertoires, intact-LTR relative ages and classes, and the gene content of structural intervals. Supplementary Table S1 distinguishes published observations, their reanalysis, and additional computational results. The comparisons concern these two accessions; the metabolic and immune implications are considered as hypotheses for further testing.",
+      "textSha256": "ea80db6d6f9c09e9aab1c3d61b32c6c455569dee6d690ee245b9d093883d3528",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:ed2ee91a9a1e201a16e573fcb1a3c136d729e9b795396c647a4d24caeaecaf3f",
+      "text": "The 10 deposited annotations contained 667,315 gene units, whereas ANNEVO predicted 551,080, a reduction of 116,235 (17.4%; Figure 1A; Supplementary Table S3). The focal AU213 annotation decreased from 99,904 to 81,285 gene units, and T84-66 decreased from 100,829 to 81,086. Reductions across the comparative panel were heterogeneous, consistent with substantial source-pipeline effects rather than a uniform biological pattern.",
+      "textSha256": "ed2ee91a9a1e201a16e573fcb1a3c136d729e9b795396c647a4d24caeaecaf3f",
+      "section": "Unified annotation reduces short-model abundance while retaining conserved-gene recovery",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:edce3d4d7bd39fbed84816eae4bdecbc05fe280c15e65799a8e0f3c13bc4ae84",
+      "text": "EDTA v2.2.2 annotations, including LTR_retriever calls, were used to summarize repeat classes (Ou and Jiang, 2018; Ou et al., 2019). Overlapping intervals were merged before calculating physical coverage to prevent nested records from inflating sequence span. Primary chromosomes were assigned to A, B, or C, and the focal contrasts used the same-named chromosome pairs. Intact-LTR ages were estimated from paired-LTR identity using the formula T = (1 − I)/(2r), with the widely used r = 1.3 × 10−8 substitutions per site per year (Ma and Bennetzen, 2004). Rates of 1.0 × 10−8 and 1.5 × 10−8 were also applied as a sensitivity range: absolute ages rescaled, but the AU213-B excess of elements ≤0.5 Myr retained the same direction on all eight chromosome pairs (Supplementary Table S9). Ages are comparative indices, not calibrated insertion dates for B. juncea.",
+      "textSha256": "edce3d4d7bd39fbed84816eae4bdecbc05fe280c15e65799a8e0f3c13bc4ae84",
+      "section": "Repeat annotation and intact-LTR comparisons",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:f3a6b06303fc07caa209e534acca0d23f39484fa2a5625961a5f0dee1cf8672f",
+      "text": "Chromosome-matched SyRI analysis showed different proportions of structural classes in A and B (Figure 6A; Supplementary Figures S7, S8). In the original AU213 reference summary, the classified primary chromosome sequence in A was 82.89% syntenic, 8.54% inverted, 1.08% reordered, and 7.48% unaligned. B was more collinear (87.80% syntenic), with 7.52% inverted, 0.15% reordered, and 4.53% unaligned. The A05, B02, and B05 megabase inversions lie within regions already identified as large SVs by Yang et al. (2021); in this study, we quantified their chromosome context and examined their candidate-gene content.",
+      "textSha256": "f3a6b06303fc07caa209e534acca0d23f39484fa2a5625961a5f0dee1cf8672f",
+      "section": "Distinct A/B structural profiles and focal candidates in the accession pair",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:f7e1fa3356b8dad18f73bc4f01240204c0a09d2058e05629a8f148c2fa30b0d7",
+      "text": "The study compares one AU213 and one T84-66 assembly. Their differences cannot be separated from pedigree, breeding history, introgression, or local homoeologous exchange (Kang et al., 2021; Wang et al., 2024). Chromosomes supply genomic units rather than biological replication. Pooled ONT lacks reliable tissue proportions and replication, and the PAV, mapping, and structural analyses reuse the focal assemblies. Other accession resources broaden the context without resolving these focal evidence limitations (Qian et al., 2025; Zhang et al., 2025).",
+      "textSha256": "f7e1fa3356b8dad18f73bc4f01240204c0a09d2058e05629a8f148c2fa30b0d7",
+      "section": "Limitations and priorities for validation",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fgene.2026.1970588:ff65101d837ffb79d6a6695e5b02e084e6176c7e4e2ff36f6942a16876407a86",
+      "text": "The overall excess of predicted TGG-like loci in T84-66 persisted across all 70 filter-before-collapse threshold combinations: +4 to +8 total loci and +2 to +4 protein-like intact candidates (Supplementary Figure S12; Supplementary Table S7). The A subgenome excess remained at +4 to +8 total and +1 to +3 protein-like intact candidates, while the total difference in the B subgenome was only 0 to +1. The TGG4/5/6-like loci supplied the most stable component, with +4 to +5 total and exactly +3 protein-like intact T84-66 candidates across the grid; A08 alone retained +4 to +5 total and +3 protein-like intact candidates. The raw inventory contained no hits with query coverage below 0.90, so the nominally permissive coverage rows did not reveal additional partial loci. The expanded evidence chiefly tests lower identity and more stringent filtering. Exact A02/A09 TGG1/2-like candidate-count differences remained threshold-dependent and should not be interpreted as fixed copy differences without locus-specific validation.",
+      "textSha256": "ff65101d837ffb79d6a6695e5b02e084e6176c7e4e2ff36f6942a16876407a86",
+      "section": "Genome-resolved MYB28 and TGG-like candidate differences in AU213 and T84-66",
+      "source": {
+        "pmcid": "PMC13851153",
+        "doi": "10.3389/fgene.2026.1970588",
+        "url": "https://doi.org/10.3389/fgene.2026.1970588",
+        "title": "A subgenome-resolved reanalysis of the Brassica juncea accessions AU213 and T84-66 identifies differences in predicted gene repertoires and intact LTR content",
+        "authors": [
+          "Rihu Ha",
+          "Nan Li",
+          "Mengyang Pan",
+          "Haijun Chen"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "91d4664392310fd806211e097e1f14abd0e3cf608a292ad1a7e4835d6db79c47",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13851153&retmode=xml",
+        "retrievalSha256": "be26585e4ad04d65225471b605e7d605c50cb89414dc30c3c9577b118ef0b2c0"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

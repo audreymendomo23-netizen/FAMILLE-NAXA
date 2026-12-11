@@ -1,0 +1,1405 @@
+{
+  "source": {
+    "pmcid": "PMC13820912",
+    "doi": "10.1155/anu/4306893",
+    "url": "https://doi.org/10.1155/anu/4306893",
+    "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+    "authors": [
+      "Nguyen Van Nguyen",
+      "Le Hoang",
+      "Tran Van Khanh",
+      "Pham Duy Hai",
+      "Ly Huu Toan",
+      "Simon K. Das",
+      "Rachel C. Neil",
+      "Leo Nankervis"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+    "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+  },
+  "fragments": [
+    {
+      "id": "10.1155/anu/4306893:0a6703aab6170e33a7b3345b5e90786ca134c5bb97fa2b89a5a97cb5485fe5c6",
+      "text": "These ingredient‐level differences were reflected at the diet level, where ADC values for dry matter, protein, and energy progressively declined as CBM increased. Similarly, increased dietary CBM reduced lipid digestibility, presumably due to differences in the fatty acid profile. Although not analyzed in the present study, Pangasius catfish have a notably high saturated fat content, reported as 42.6% of fatty acids [42]. This is consistent with previous studies that have demonstrated poorer digestibility of saturated fatty acids compared to unsaturated fatty acids for Pacific white shrimp [43]. Phosphorus digestibility also declined with increasing CBM inclusion. This is consistent with the elevated concentration of bone‐derived minerals, particularly hydroxyapatite, which is relatively resistant to solubilization under the neutral‐to‐alkaline conditions of shrimp digestive systems [44, 45].",
+      "textSha256": "0a6703aab6170e33a7b3345b5e90786ca134c5bb97fa2b89a5a97cb5485fe5c6",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:11fd0441f050bc6254de0fa846600a965e00daa7998d02d78e0d44c23f9fa700",
+      "text": "The ADCs of dry matter, crude protein, crude lipid, gross energy, and phosphorus were influenced by dietary CBM inclusion (Table 6). Dry matter digestibility ranged from 81.4% in the control diet to 70.2% in the CBM 100% diet, while protein digestibility declined from 89.9% to 83.5% over the same inclusion range. In general, nutrient digestibility decreased progressively as dietary CBM inclusion increased. No significant reductions in dry matter, protein, or lipid digestibility were observed between the control diet and the CBM 20% diet (p > 0.05). The digestibility of essential amino acids followed a similar pattern to crude protein digestibility. Most amino acids were not significantly affected at low inclusion levels (0%–40% CBM), but digestibility declined significantly at higher inclusion levels (>40% CBM) (p < 0.05) (Table 6). Lysine remained highly digestible across all dietary treatments, ranging from 90.4% to 92.3%.",
+      "textSha256": "11fd0441f050bc6254de0fa846600a965e00daa7998d02d78e0d44c23f9fa700",
+      "section": "3.3. ADCs of Experimental Diets",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:14fd0e78a67cbf37028411f176e7e4f3c2d0d95cb470d0c6916331ce54f09aba",
+      "text": "A total of 360 healthy Pacific white shrimp (initial body weight of 1.59 ± 0.05 g) were randomly distributed into 24 glass tanks (100‐L, 15 ppt salinity), with 15 shrimp per tank. Each tank was equipped with continuous aeration and sponge filtration, and the tanks were given a 20% water change every day. During the experimental period, the temperature ranged from 26.5–27.6°C; pH was 7.5–8.0; DO was 6.4–7.0 mg/L; and NH3‐N was less than 0.03 mg/L.",
+      "textSha256": "14fd0e78a67cbf37028411f176e7e4f3c2d0d95cb470d0c6916331ce54f09aba",
+      "section": "2.4.2. Growth Trial",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:154dd5d04b3e7f8d468c251d8fc9ee91f28804a13889042d81613eb3148e3646",
+      "text": "In Pacific white shrimp (L. vannamei), the effects of replacing fish meal with alternative protein sources on growth performance have been extensively investigated [16–23]. In addition to growth studies, several authors have examined the nutrient digestibility of alternative protein sources used for fish meal replacement, including poultry byproduct meal [24] and porcine meat meal [25]. However, comparatively limited information is available on the use of fish byproduct meals as replacements for fish meal in Pacific white shrimp diets. Existing evidence suggests that salmon‐derived byproducts are promising alternatives, with salmon meal completely replacing fish meal and hydrolyzed salmon meal replacing up to 50% of fish meal without compromising shrimp performance [26]. Similarly, Forster et al. [27] reported that fish byproduct meals and hydrolysates could replace 50% of dietary Menhaden fish meal in diets for Pacific white shrimp without adversely impacting growth or feed utilization.",
+      "textSha256": "154dd5d04b3e7f8d468c251d8fc9ee91f28804a13889042d81613eb3148e3646",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "poultry": 1,
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:1865298372594b212c87c028ed49e3d7820332a890ad954405dbe54e5dfdd40d",
+      "text": "ADCs of the test ingredients were calculated as follows by Bureau and Hua [33] and Bureau et al. [34]: ADC %=ADCTD+ADCTD−ADCRD×0.70.3×NutrRD/×NutrING, where ADCTD: apparent digestibility of the nutrients or energy in the TD. ADCRD: apparent digestibility of nutrients or energy in the RD. NutrRD: nutrients or energy concentration in the RD. NutrING: nutrients or the energy concentration in the test ingredient.",
+      "textSha256": "1865298372594b212c87c028ed49e3d7820332a890ad954405dbe54e5dfdd40d",
+      "section": "2.6.1. ADCs",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:1c88d950657f3eec5c4a4e53af389f6280105ce40cf43b086d7be207516bd9e3",
+      "text": " Amino acid composition of fish meals, diets, and feces was analyzed using HPLC (Shimadzu’s High‐Performance Amino Acid Analysis System) following Llames and Fontaine [31] with OPA derivatization and fluorescence detection (excitation = 350 nm; emission = 450 nm). Amino acids were identified by retention time comparison with an 18‐component standard mixture.",
+      "textSha256": "1c88d950657f3eec5c4a4e53af389f6280105ce40cf43b086d7be207516bd9e3",
+      "section": "2.5. Chemical Analysis",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:20bd8506ca3baea1fe39eb8455830cabd379c590034f5fd977f0502a35103f11",
+      "text": "Apparent dry matter digestibility coefficients (ADMD) of different diets were measured using the equation of Cho et al. [32]. ADCs of crude protein, crude lipid, gross energy, phosphorus, and amino acids of the diets were calculated according to Bureau and Hua [33] as follows: ADMD %=100100− % Cr2O3 in feed/% Cr2O3 in feces, ADC %=100100− % Cr2O3 in feed% Cr2O3 in feces×% nutrient in feces% nutrient in feed.",
+      "textSha256": "20bd8506ca3baea1fe39eb8455830cabd379c590034f5fd977f0502a35103f11",
+      "section": "2.6.1. ADCs",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:23d21c8c3ea3038c74c589241a1b2675deba3163a75e13ba1f082ff6f0dcca9d",
+      "text": "In this study, six isoproteic (35% crude protein) and isoenergetic (~17.8 MJ kg−1) experimental diets were formulated for Pacific white shrimp. The basal control diet contained 22% PFM, while the other diets replaced PFM with CBM in 20% increments: 0%, 20%, 40%, 60%, 80%, and 100%. The ingredients and proximate composition of the experimental diets are shown in Table 3.",
+      "textSha256": "23d21c8c3ea3038c74c589241a1b2675deba3163a75e13ba1f082ff6f0dcca9d",
+      "section": "2.2.2. Growth Performance",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:262b4890eda91f463e472ed35d725f53f2ad49c2876c0e685c2f58092f51b121",
+      "text": "Similarly, a total of 360 healthy and uniform‐sized shrimp with an initial body weight of 2.15 ± 0.07 g were randomly divided into six dietary treatments (0%–100% CBM) with four replicates each. Shrimp were stocked at 15 individuals per 100‐L tank containing 15 ppt saline water, and each tank was equipped with continuous aeration and filtration. Shrimp were fed the experimental diets to apparent satiation four times daily (7:30, 11:30, 16:30, and 21:00) for 45 days. Water quality was maintained at 26.7–27.6°C, pH from 7.4 to 8.0, DO from 6.4 to 7.0 mg/L, and NH3‐N < 0.03 mg/L with a 20% daily water exchange. After 7 days of feeding with experimental diets, shrimp feces were collected twice daily (9:30 to 11:00 and 14:00 to 16:00) after the removal of uneaten feed, as described above. The feces were lyophilized, finely ground, and stored at −20°C for chemical analyses.",
+      "textSha256": "262b4890eda91f463e472ed35d725f53f2ad49c2876c0e685c2f58092f51b121",
+      "section": "2.4.3. Digestibility Trial",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:269bad0247043d7a3cfeb87ee22ef2958d6bbe22b333f91a0f544bfc5bd68018",
+      "text": "Reduced growth and poorer FCR of shrimp fed diets containing higher levels of CBM are in accordance with previous studies replacing marine fish meal with alternative raw materials for Pacific white shrimp, which report similar levels of replacement for black soldier fly meal [18], porcine meat meal [25], rice protein concentrate [43], rapeseed meal [46], meat and bone meal [23], and Clostridium protein [47], highlighting the need to better define limiting factors in formulation with alternative raw materials.",
+      "textSha256": "269bad0247043d7a3cfeb87ee22ef2958d6bbe22b333f91a0f544bfc5bd68018",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:27d8e707239a72c5594a943f0013d2b5fe32c9268c7dc609669fb73d2ca6e567",
+      "text": "The research project was funded by IDRC, Canada, through the AQUADAPT Project (Grant 110331001). This work was carried out with the aid of funding from the Government of Canada’s International Climate Finance Initiative and the International Development Research Centre, Ottawa, Canada. The views expressed herein do not necessarily represent those of the IDRC or its Board of Governors.",
+      "textSha256": "27d8e707239a72c5594a943f0013d2b5fe32c9268c7dc609669fb73d2ca6e567",
+      "section": "Funding",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:28dc363e30a6f31c3ff2b4737b68e6a6092b54ca616ce2ebcadf18fbe543da3c",
+      "text": "Despite its lower EAA content, CBM contained a similar concentration of nonessential amino acids, contributing to its value as a protein source. CBM is notably rich in glutamic acid, glycine, aspartic acid, and alanine, which may contribute to palatability [38, 39]. While CBM contains a significant phosphorus content, it also contains a large proportion of calcium. The 1.98:1 Ca:P ratio in CBM is much higher than the 1.28:1 ratio analyzed for PFM, reflecting the high proportion of bone in CBM [10, 30]. While CBM represents a valuable protein source, its EAA and mineral ratios are less ideal than those of premium marine fish meals.",
+      "textSha256": "28dc363e30a6f31c3ff2b4737b68e6a6092b54ca616ce2ebcadf18fbe543da3c",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:30cabc0030b060a0af310c6720beb02deb8b3311db84a44808d6199b8e83d13b",
+      "text": "Shrimp were divided into six dietary treatments (0%–100% CBM) with four replicate tanks and fed to apparent satiation four times per day (8:00, 11:30, 16:30, and 21:00) for 8 weeks. The uneaten feed was collected 90 min after feeding to calculate daily feed intake. Dead and moribund shrimp were removed, weighed, and recorded to calculate the survival rate at the end of the trial. At the end of the feeding trial, shrimp were fasted for 24 h before harvesting. The shrimp in each tank were individually weighed and counted to assess their growth performance. Nine shrimp per tank were randomly sampled and pooled to determine the whole‐body composition.",
+      "textSha256": "30cabc0030b060a0af310c6720beb02deb8b3311db84a44808d6199b8e83d13b",
+      "section": "2.4.2. Growth Trial",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:3373500a942a7e3c3d99554b565727f2120c53d3bb2aa011e3ab383af13baa28",
+      "text": "The present study demonstrates that CBM can partially replace PFM in practical diets for Pacific white shrimp; however, its direct replacement value is constrained by differences in nutrient composition and digestibility. Compared with PFM, CBM contained lower crude protein and EAA concentrations but higher ash and calcium levels. The elevated ash content, likely resulting from the higher proportion of bone material inherent to trimming material, diluted the protein density of the ingredient and decreased its nutritional value. Similar reductions in nutritional quality have been reported for several animal byproduct meals when compared to high‐quality fish meals [25, 36, 37].",
+      "textSha256": "3373500a942a7e3c3d99554b565727f2120c53d3bb2aa011e3ab383af13baa28",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:3f924565089dd3b666fa90f667e4d9d0eeee407a22970a070a9f8cfee7c35895",
+      "text": "Digestibility assessment revealed a clear difference between the two ingredients. ADCs for dry matter, protein, lipid, energy, phosphorus, and amino acids were consistently higher for PFM than for CBM. The lower digestibility of CBM may be attributable to its higher ash content, although processing differences cannot be excluded. A similar decrease in digestibility of tuna byproduct compared to premium fish meals has been reported for white shrimp previously [40, 41]. The ADCs presented here will enable formulation for digestible nutrients in commercial formulation applications, balancing digestible rather than crude nutrient profiles and enabling more advanced formulation practices.",
+      "textSha256": "3f924565089dd3b666fa90f667e4d9d0eeee407a22970a070a9f8cfee7c35895",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:4b291344d6baf2bbd145b5530957fae8441550feb73e7e6caeb4be9ae1e8ca0c",
+      "text": "This suggests that the reduced growth performance observed at CBM inclusion levels above 40% was not due to deficiencies in protein, energy, methionine, lysine, HUFAs, or phosphorus directly but rather to broader changes in dietary nutrient quality. In particular, limitations in other essential amino acids and the digestible mineral balance may have become increasingly important at higher replacement levels. Histidine is a notable example, as its concentration in CBM was approximately half that measured in PFM. While histidine requirements are not directly available for Pacific white shrimp, a recent meta‐analysis suggests that histidine should comprise 2.5% of the dietary protein of crustacean diets [48], equivalent to ~0.98% of the diets in the present study. This suggests that the diet formulated at 40% replacement was close to this threshold, and those containing higher CBM inclusion may be marginally deficient. This pattern closely reflects growth results, suggesting that histidine could become a limiting nutrient in high‐CBM‐inclusion diets. Further research investigating histidine requirements and supplementation strategies in CBM‐based feeds is therefore warranted.",
+      "textSha256": "4b291344d6baf2bbd145b5530957fae8441550feb73e7e6caeb4be9ae1e8ca0c",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:50bc43df6537888c37d15b2e832382969dde87c053433d294fbc9c6ef273d913",
+      "text": "Three experiments were conducted to assess ingredient digestibility, growth performance, and dietary digestibility of shrimp fed diets containing graded levels of CBM.",
+      "textSha256": "50bc43df6537888c37d15b2e832382969dde87c053433d294fbc9c6ef273d913",
+      "section": "2.2. Experimental Diets",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:55527451d5ac73f3638e6d3f56613b45cdba596718fe1935e55cefb3045b7b39",
+      "text": "The proximate composition of feed ingredients, diets, shrimp, and feces was analyzed following AOAC [28] methods. In brief, dry matter was determined by drying to constant weight at 95–100°C according to AOAC 934.01. Crude lipid was extracted in ether according to AOAC 920.39; ash was examined according to AOAC 942.05 by combustion in a muffle furnace at 600°C for 4 h, following ISO 5983‐1:2005. Crude protein was calculated using the Kjeldahl method (CP: %N × 6.25) (ISO 5983‐1:2005), and crude fiber was determined through loss of weight on ignition of the dried residue at 500°C for 2 h after successive digestion with H2SO4 and then in KOH according to ISO 6865:2000. Phosphorus was calculated based on the standard curve of phosphorus at 430 nm (ISO 6491:1998). Calcium was calculated following the ISO 6869:2000 method using atomic absorption spectrometry (ISO 6869:2000). Chromic oxide (Cr2O3) was analyzed according to [29]. The nitrogen‐free extract content was calculated by subtracting the sum of protein, lipid, fiber, and ash from the total dry matter content. Gross energy was calculated based on average values of 23.6, 39.5, and 17.2 kJ/g for protein, lipid, and carbohydrate [30].",
+      "textSha256": "55527451d5ac73f3638e6d3f56613b45cdba596718fe1935e55cefb3045b7b39",
+      "section": "2.5. Chemical Analysis",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:55d84b1b8caa68d885925987f7b0342532a0a327c3a6427c619c7d8ffede5f45",
+      "text": "The ADCs of dry matter, crude protein, crude lipid, gross energy, and phosphorus differed significantly between the two fish meal ingredients (Table 4). Dry matter digestibility was 67.3% in PFM compared with 52.6% in CBM, while protein digestibility was 87.8% and 80.4%, respectively. Similar trends were observed for lipids, energy, and phosphorus digestibility. The ADCs of amino acids ranged from 73.7% to 95.2% across the two ingredients. Most essential amino acids were more digestible in PFM than in CBM (p < 0.05). Lysine and methionine showed particularly high digestibility in PFM, reaching 94.2% and 95.2%, respectively. Among the nonessential amino acids, alanine, glycine, serine, and tyrosine did not differ significantly between ingredients (p > 0.05), whereas all other amino acids were more digestible in PFM than in CBM.",
+      "textSha256": "55d84b1b8caa68d885925987f7b0342532a0a327c3a6427c619c7d8ffede5f45",
+      "section": "3.1. ADCs of Fish Meal Ingredients",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:57ce97f79fd4c433e96865004fcf82aeac5e50e1f3915aab464043924b1366e2",
+      "text": "Beyond this inclusion level, however, reductions in the amino acid quality, digestible nutrient supply, and overall ingredient digestibility increasingly constrained performance. This comparison between a high‐quality benchmark and a novel ingredient is somewhat unrealistic given the differences in EAA profile and digestibility; however, they are useful to explore the boundaries of crude substitution to generate hypotheses for further improvement. These results have revealed such hypotheses, particularly regarding potential histidine limitation, palatability differences between ingredients, and the potential for further bone removal to reduce the content of indigestible mineral.",
+      "textSha256": "57ce97f79fd4c433e96865004fcf82aeac5e50e1f3915aab464043924b1366e2",
+      "section": "5. Conclusions and Application",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:5ca8a40f7f10ebafd449834284412a71ab74d7bd29f107170395ab0cb2d6dd71",
+      "text": "There were no differences in SR of shrimp across the treatments (p > 0.05), with average survival at the end of the 8‐week experiment ranging from 85.0% to 88.3% (Table 5). The highest body weight of shrimp (12.1 g) was recorded for those fed the control diet (0% CBM), while the lowest (9.73 g) was recorded when 100% of PFM was replaced with CBM. Similarly, the lowest FCR (1.34) occurred in shrimp fed the control diet. Increasing the inclusion of CBM in experimental diets resulted in a decreasing trend in growth and an increasing trend in FCR. However, WG and FCR at replacement levels up to 40% were not significantly different from those of the control treatment (Table 5). A broken‐line model of WG identified an estimated change point at 40% replacement of PFM with CBM (Figure 1).",
+      "textSha256": "5ca8a40f7f10ebafd449834284412a71ab74d7bd29f107170395ab0cb2d6dd71",
+      "section": "3.2. Growth Performance",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:6e96ef3cf1bde9467f51bea30be024bd5b1e9ef2b3408c01cbcf6d4a3011ce51",
+      "text": "Protein, Lipid, and phosphorus gains and RE were also calculated.",
+      "textSha256": "6e96ef3cf1bde9467f51bea30be024bd5b1e9ef2b3408c01cbcf6d4a3011ce51",
+      "section": "2.6.3. Nutrient Gain and Retention",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:75cd2954b1901452549100623ff3e221729ff5a212d6d63eae34f627dafe20d2",
+      "text": "In general, the decreased growth and digestibility of the diets containing elevated CBM levels in our study may be attributed to a variety of quality indices, some of which may be improved. For example, several authors have reported that improved drying and lower ash contents of rendered protein meals can improve digestibility [10, 25, 34, 49], pointing to drying temperature profiles and bone removal processes for future development of CBM. While every effort was made to balance known nutrient requirements between diets for our growth trial, the balance of EAAs may factor in the growth results, as suggested for other rendered animal byproducts. Improved definition of CBM palatability attributes may also lead to pathways of cosubstitution with palatability enhancers that improve the value proposition of byproduct meals, as suggested by Forster et al. [27].",
+      "textSha256": "75cd2954b1901452549100623ff3e221729ff5a212d6d63eae34f627dafe20d2",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:7641db00f3f8bf49ca689d3fa5c688d828ebd05a7f917fc4436e05e936e9d812",
+      "text": "Diets for digestibility from the growth trial were also formulated identically to Table 3, except for inclusion of 0.5% chromium (III) oxide at the expense of wheat starch for each diet.",
+      "textSha256": "7641db00f3f8bf49ca689d3fa5c688d828ebd05a7f917fc4436e05e936e9d812",
+      "section": "2.2.2. Growth Performance",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:7f94b2d292c9b5d250313ef74cbb513cae5d463f397363194297a0703e209bee",
+      "text": "Digestibility assessment diets were formulated to include a reference diet (RD), and two test diets (TDs) (PFM and CBM) using a 70:30 replacement technique to evaluate the apparent digestibility coefficients (ADCs) of the test ingredients, as presented in Table 2.",
+      "textSha256": "7f94b2d292c9b5d250313ef74cbb513cae5d463f397363194297a0703e209bee",
+      "section": "2.2.1. Digestibility of the Fish Meals",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:84b759e0502cd60e56360fbaf5663527ef4a120ecedb766ed2096e51bff97ee1",
+      "text": "Shrimp feces were collected twice daily by siphoning from the bottom of the tank following the removal of uneaten feed and then stored in sealed bottles at −20°C until the end of the experiment. Fecal samples from each treatment were then pooled, lyophilized, ground, and prepared for analysis of chemical composition.",
+      "textSha256": "84b759e0502cd60e56360fbaf5663527ef4a120ecedb766ed2096e51bff97ee1",
+      "section": "2.4.1. Ingredient Digestibility",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:85a5e20bf3d37026e6255ca9ea5370fdcfb4b27663c0ebe6ac78ec00466690d7",
+      "text": "The experimental diets for digestibility and growth studies were prepared with a small‐scale pelleting system. Briefly, feed ingredients were finely ground using a hammer mill, passed through a 0.5‐mm sieve, and then mixed in a Kitchen Aid mixer (Whirlpool Corporation, USA) for 10 min to form a homogeneous mixture. Fish oil and soybean oil were gradually added, followed by the addition of 30%–35% water to reach a suitable pelleting consistency. The mash was pelleted using a pilot pelletizer (Dolly model, La Monferrina, Italy) with 1.2 mm die holes. Pellets were steam‐cooked for 10 min and dried at 60°C for 150 min to reach 8%–10% moisture, cooled to room temperature before packing in plastic bags, and stored at 4°C until use.",
+      "textSha256": "85a5e20bf3d37026e6255ca9ea5370fdcfb4b27663c0ebe6ac78ec00466690d7",
+      "section": "2.3. Diet Preparation",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:8728633772c64d5f7e8a357e342ebf25100a22912c8943c41fd8a9bff517fff9",
+      "text": "Growth parameters were calculated as follows: Weight gain WGg=Wf/Nf−Wi/Ni; Feed intake FIg/shrimp=Total dry feed intake per shrimp; Feed conversion ratio FCR % dry matter basis: FCR=dry feed intake/weight gain; Average daily growth ADG,g/day=WG/T; Specific growth rate SGR%/day=100×Ln Wf/Nf−Ln Wi/Ni/T; Survival rate SR %=Nf/Ni×100, where W i (g) is the total initial body weight; W f (g) is the total final body weight; N i is the number of shrimp at the start of the trial; N f is the number of shrimp at the end of the trial; T is the number of feeding days.",
+      "textSha256": "8728633772c64d5f7e8a357e342ebf25100a22912c8943c41fd8a9bff517fff9",
+      "section": "2.6.2. Growth Performance",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:92ba2a165efbb3fff1c505a23e37ebf7e60a623770db77233f256759edd72b1e",
+      "text": "The nitrogen retention efficiency (NRE) and energy retention efficiency (ERE) were calculated for each tank as a percentage of ingested nitrogen (IN, g/shrimp) and ingested energy (IE, kJ/shrimp), respectively: NRE %IN=FBW×Ncontent final−IBW×Ncontent initial/IN ×100100.and ERE %IE=FBW×GE content final−IBW×GE content initial/IE×",
+      "textSha256": "92ba2a165efbb3fff1c505a23e37ebf7e60a623770db77233f256759edd72b1e",
+      "section": "2.6.3. Nutrient Gain and Retention",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:9761257dde30ddfe57524ff6f6acae9bde5b39cd68aac791033ad3f3b699349a",
+      "text": "The effects of dietary CBM inclusion on growth closely mirrored digestibility responses. Shrimp fed diets containing up to 40% CBM grew comparably to those fed the control diet (0% CBM), indicating that sufficient digestible nutrients remained available to support normal growth and nutrient retention. In contrast, higher replacement levels resulted in progressively lower weight gain and specific growth rate. The feed conversion rate mirrored the growth rate, demonstrating poorer conversion of feed to shrimp growth as CBM increased beyond 40% replacement. This coincided with decreased feed intake, suggesting that these results may be due to a combination of reduced palatability, digestibility, and available essential nutrients.",
+      "textSha256": "9761257dde30ddfe57524ff6f6acae9bde5b39cd68aac791033ad3f3b699349a",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:9f63eb8820c752569361a0f69623c971dabe6eab3c4d8d375980a1825ba95e52",
+      "text": "Collectively, these results indicate that CBM is a viable partial substitute for PFM in diets for Pacific white shrimp. Under the conditions of this study, replacement levels of at least 40% could be achieved without any statistically significant adverse effects on feed intake, growth, or nutrient retention. Modern formulation optimally combines ingredients to meet digestible nutrient targets; however, the present study balanced diets based on crude nutrient levels. Given that the digestibility of CBM was lower than that of PFM, we report a relatively conservative estimate of replacement value while also providing digestibility figures to facilitate more advanced formulation practices. We further report ADC data that are directly usable by industry formulation professionals to further evaluate the incorporation of CBM into their specific feed requirements.",
+      "textSha256": "9f63eb8820c752569361a0f69623c971dabe6eab3c4d8d375980a1825ba95e52",
+      "section": "5. Conclusions and Application",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:a0b4387e4315e9ee07ec1147cc842d8c4b935cb7417821fd53e99ee86a076c05",
+      "text": "Pacific white shrimp (Litopenaeus vannamei) is among the most economically important aquaculture species globally. It was the single most produced species in 2022, with a production volume of 6.8 million tonnes [1]. Growth of shrimp aquaculture has been facilitated by the wide availability of fish meal as a nutrient source, providing a balanced nutrient profile in a highly digestible and palatable format [2]. However, fish meal has a finite supply, while fed aquaculture has tripled production in the first two decades of this century [3]. Consequently, the price of fish meal has undergone a 2.5‐fold increase over the last 20 years [4]. Climate change adds a further layer of complexity to fish meal supply security and price fluctuation, escalating the need for sustainable and scalable alternatives [5]. Feed costs account for more than 60% of total production costs in intensive shrimp farming, with protein sources constituting the most expensive component [6], necessitating a comprehensive understanding of the digestible nutrient value and suitable inclusion level of new raw materials to support formulation.",
+      "textSha256": "a0b4387e4315e9ee07ec1147cc842d8c4b935cb7417821fd53e99ee86a076c05",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:a4ccd6710abd852e829dba15b487f180bef3d595960e67d584ec3b06910bbcb9",
+      "text": "Nguyen Van Nguyen: conceptualization, project administration, resources, methodology, writing – original draft. Le Hoang, Tran Van Khanh, Pham Duy Hai, and Ly Huu Toan: methodology, investigation, writing – original draft. Simon K. Das and Rachel C. Neil: methodology, writing – review and editing. Leo Nankervis: conceptualization, funding acquisition, project administration, methodology, writing – review and editing.",
+      "textSha256": "a4ccd6710abd852e829dba15b487f180bef3d595960e67d584ec3b06910bbcb9",
+      "section": "Author Contributions",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:ac40f85a30ced53b3d3789b9ebab63d5e50eae79e724241a4ade339708ee9289",
+      "text": "This study included invertebrates for which ethics were not required.",
+      "textSha256": "ac40f85a30ced53b3d3789b9ebab63d5e50eae79e724241a4ade339708ee9289",
+      "section": "Ethics Statement",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:bd88a7a7f2e5613d81455a317e7868f44db213a1021050bcd2ae79b2deaafbb5",
+      "text": "A typical marine fish meal, Peruvian steam‐dried fish meal (Peruvian fish meal [PFM]), and a striped CBM were used in this study. The CBM was a commercial product obtained from Kovie Vina Co., Ltd., Vietnam, in An Giang province, Vietnam. The proximate composition and amino acid profile of PFM and CBM were determined prior to feed formulation and are presented in Table 1.",
+      "textSha256": "bd88a7a7f2e5613d81455a317e7868f44db213a1021050bcd2ae79b2deaafbb5",
+      "section": "2.1. Feed Ingredients",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:c95bf4c6891625ec8a18e94295858d59c8c68f56256fd05a9e64f378658a5564",
+      "text": "Striped catfish (Pangasianodon hypophthalmus) farming presents another potential point of concentrated, identifiable, and traceable trimmings that could supply a significant volume of feed ingredients. Catfish is predominantly processed prior to sale, yielding ~34% fillet [14], indicating that more than one million tonnes of trimmings are potentially available for byproduct meal production from the 1.75 million tonnes of catfish farming in Vietnam [15]. Striped catfish farming has grown by more than 50% in the past 10 years, indicating an increasing volume of byproduct availability, while Vietnamese shrimp farming has almost doubled over the same period to an estimated 1.2 million tonnes [15].",
+      "textSha256": "c95bf4c6891625ec8a18e94295858d59c8c68f56256fd05a9e64f378658a5564",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:d001ecfcd8403010ddf27241b6e739f402bac850473d5b49e5d8468cb64fc413",
+      "text": "Clearly, finding alternative protein sources to replace marine fish meal in practical diets has become a global priority for sustainable aquaculture. In addition, applying circular economy principles, especially in shrimp farming, offers a valuable solution to enhance sustainability and resource efficiency. Remarkably, to date, there have been no studies examining the replacement of marine fish meal with catfish byproduct meal (CBM) for Pacific white shrimp. Thus, this study aimed to evaluate the apparent nutrient digestibility and assess the potential of replacing dietary marine fish meal with CBM in practical diets for Pacific white shrimp.",
+      "textSha256": "d001ecfcd8403010ddf27241b6e739f402bac850473d5b49e5d8468cb64fc413",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:d1465b5797c4560a46a888c9a7ac2409ac4d37ea491781574ff8049431089b5a",
+      "text": "Replacing marine fish meal with CBM did not significantly affect whole‐body proximate composition (p > 0.05). On average (mean ± SD), shrimp bodies were composed of 77.64% ± 0.83% moisture, 16.33% ± 0.64% protein, 1.67% ± 0.16% lipid, and 2.73% ± 0.19% ash. Similar to the ADC, the nutrient retention values decreased gradually as the levels of CBM increased (Table 7). However, there were no significant differences (p > 0.05) in the retention values of nutrients (RP, RN, RE) among shrimp that were fed diets with CBM inclusion levels ranging from 0% to 40%. Additionally, the nutrient retention efficiency (NRE, LRE, ERE, and PhRE) did not differ among shrimp fed diets with CBM inclusion from 0% to 80% (p > 0.05).",
+      "textSha256": "d1465b5797c4560a46a888c9a7ac2409ac4d37ea491781574ff8049431089b5a",
+      "section": "3.4. Body Composition, Nutrient Retention, and the Fish Meal Replacement Rate",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "text": "The authors declare no conflicts of interest.",
+      "textSha256": "d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "section": "Conflicts of Interest",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:da11b815e2ba31511e3706004e1cb35ff58aafba8e676aa7ca93337cc698d624",
+      "text": "The statistical programs Microsoft Office Excel and SPSS 20.0 were used to interpret and analyze the data. Assumptions of normality and homogeneity of variance were tested using the Q─Q plot and Levene’s test through SPSS. Once assumptions were met, a one‐way ANOVA test and t‐test, with statistical significance set at p < 0.05 were applied to compare the average values between different treatments. Significant differences between treatments occurred when p‐values from the Tukey post hoc test were less than 0.05 (p < 0.05). Plots were constructed in R v4.4.1 [35] using the ggplot2 package. A broken‐line regression model was employed in the Python statistical environment to identify the optimal rate of PFM replacement with CBM.",
+      "textSha256": "da11b815e2ba31511e3706004e1cb35ff58aafba8e676aa7ca93337cc698d624",
+      "section": "2.7. Statistical Analysis",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:ddae2210375c92b600365a09af8e63f8f0fe00765d1f4a14712feb9ceea80cda",
+      "text": "Retained nitrogen (RN, g/shrimp) and recovered energy (RE, kJ/shrimp) were calculated for each tank as follows: RN=FBW×Ncontent final−IBW×Ncontent initial and RE =FBW×GE content final−IBW ×GE content initial, respectively, where N content final = nitrogen content (%) of the final carcass sample. N content initial = nitrogen content (%) of the initial carcass sample. GE final = gross energy (kJ/g) content of the final carcass sample. GE initial = gross energy (kJ/g) content of the initial carcass sample.",
+      "textSha256": "ddae2210375c92b600365a09af8e63f8f0fe00765d1f4a14712feb9ceea80cda",
+      "section": "2.6.3. Nutrient Gain and Retention",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:e7841ebc98b27d37335d07b6036649c2ca51fb21aab7c2845beac38268d4ef17",
+      "text": "Experimental diets were formulated to contain comparable levels of crude protein, lipid, energy, methionine, lysine, available phosphorus, and highly unsaturated fatty acids (HUFAs), containing ~35% crude protein, 8% lipid, and 17.8 MJ/kg on an as‐fed basis, consistent with nutrient profiles previously reported for Pacific white shrimp [24, 25, 43]. This allows the biological responses to be largely attributed to the replacement of PFM with CBM. As a result, all diets had similar proximate composition, containing ~35% crude protein, 8% lipid, and 17.8 MJ kg−1 gross energy on an as‐fed basis. Despite achieving similar macronutrient specifications, increasing the inclusion of CBM progressively altered the amino acid profile of diets. Although lysine and methionine concentrations were maintained through supplementation, total EAA concentrations generally declined as PFM replacement increased because of the EAA of CBM. Consequently, diets became increasingly dependent on the nutritional quality and digestibility of the remaining amino acid pool.",
+      "textSha256": "e7841ebc98b27d37335d07b6036649c2ca51fb21aab7c2845beac38268d4ef17",
+      "section": "4. Discussion",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:e815779d70ed49a6c6fb499d8f0300d72338f28ba0e9a1396f00a2e3b18cf4b5",
+      "text": "A batch of 10,000 Pacific white postlarvae (PL9) was transferred to the Fisheries Experiment Station, APOTEC, and reared in four 1000‐L fiberglass tanks for 1 month to acclimate to the experimental systems. After the month‐long acclimation period, shrimp juveniles with an initial average weight of 2.19 ± 0.10 g (mean ± SD) were selected for the ingredient digestibility study. Shrimp were randomly distributed into 12 × 100‐L glass tanks at a density of 15 shrimp per tank in 15 ppt salinity seawater. Each tank was assigned one of the three experimental diets (reference, CBM, or PFM) with four replicate tanks per diet. Shrimp were fed experimental diets four times per day (7:30; 11:30; 16:30; and 21:00) to apparent satiation for 52 days, with fecal collection occurring during the final 7 days. All shrimp tanks were continuously aerated by an air stone to maintain dissolved oxygen (DO) at 6.78 ± 0.22 mg/L, and the temperature remained stable at 27.0 ± 0.2°C. About 20% of tank water was exchanged daily, to maintain water quality of pH 7.69 ± 0.15, NH3‐N below 0.003, and NO2‐N below 0.5 mg/L.",
+      "textSha256": "e815779d70ed49a6c6fb499d8f0300d72338f28ba0e9a1396f00a2e3b18cf4b5",
+      "section": "2.4.1. Ingredient Digestibility",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1155/anu/4306893:e8c887776f779962a5c40e7bebe2d932501fc0ef6f49ac3218b519696756f0ff",
+      "text": "Despite considerable research effort validating a wide range of alternative ingredients, the multifaceted nutrient value of fish meal makes it challenging to entirely remove from formulation [2]. This paradigm of expanding need for fish meal, balanced against a static‐to‐declining wild catch, has directed aquaculture toward the reuse of trimmings from fish processing to support its growth. IFFO estimates that in 2024, 29% of fish meal was derived from fisheries byproducts [7]; however, data to inform formulation are scarce and focused largely around trimmings of marine origin. Significant sources of trimmings have emerged around the tuna processing facilities in the Asia‐Pacific region, with mackerel, sardines, anchovy, and herring also making significant contributions to aquafeed production [8, 9]. Underpinning these developments is a wide body of research that has demonstrated that ~20%–50% of fish meal can be replaced with byproduct fish meal with limited impacts on a variety of fish species [10–12]. However, the critical mass of aquaculture product processing required for investment in trimming rendering facilities is less common, with Atlantic salmon a notable example of bypro",
+      "textSha256": "e8c887776f779962a5c40e7bebe2d932501fc0ef6f49ac3218b519696756f0ff",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC13820912",
+        "doi": "10.1155/anu/4306893",
+        "url": "https://doi.org/10.1155/anu/4306893",
+        "title": "Striped Catfish Byproduct Meal as an Alternative to Fish Meal in Practical Diets for Pacific White Shrimp (Litopenaeus vannamei)",
+        "authors": [
+          "Nguyen Van Nguyen",
+          "Le Hoang",
+          "Tran Van Khanh",
+          "Pham Duy Hai",
+          "Ly Huu Toan",
+          "Simon K. Das",
+          "Rachel C. Neil",
+          "Leo Nankervis"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d078d2e448f89cf13514d09a056f38565adce451a3a28a6457c76eb091e6af76",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13820912&retmode=xml",
+        "retrievalSha256": "ff73fe12a7cca1250bb833dad6a3de91b6f1cf949d7741087091975c721b449d"
+      },
+      "conceptVector": {
+        "aquaculture": 1,
+        "fisheries": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

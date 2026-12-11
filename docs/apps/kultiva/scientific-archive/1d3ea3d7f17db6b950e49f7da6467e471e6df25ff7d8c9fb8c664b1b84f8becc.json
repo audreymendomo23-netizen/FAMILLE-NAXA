@@ -1,0 +1,1780 @@
+{
+  "source": {
+    "pmcid": "PMC13849637",
+    "doi": "10.1186/s12917-026-05926-6",
+    "url": "https://doi.org/10.1186/s12917-026-05926-6",
+    "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+    "authors": [
+      "Chika P. Ejikeugwu",
+      "Chijioke Edeh",
+      "Emmanuel A. Nwakaeze",
+      "Michael U. Adikwu",
+      "Carmen Torres",
+      "Christopher J. Creevey",
+      "Peter M. Eze"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+    "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+  },
+  "fragments": [
+    {
+      "id": "10.1186/s12917-026-05926-6:006901961402e1266a2f3fe557525b24dec89c5785f8c73477dbe287adcda79e",
+      "text": "To confirm the identity of the bacterial isolate, the 16 S rRNA gene was extracted using the “Extractseq” tool on the Galaxy platform and queried against the NCBI rRNA/ITS database using BLAST. This analysis confirmed the genus- and species-level identity of the isolate as Escherichia coli (Fig. S3, Supplementary File 1). The 16 S rRNA gene sequence was submitted to GenBank under accession number PQ809548 (Fig. S4, Supplementary File 1). MLST identified the isolate as sequence type 131 (ST131) (see the starAMR output in Supplementary File 2). E. coli ST131 is a globally disseminated, MDR pathogen responsible for a high proportion of extraintestinal infections, particularly urinary tract infections (UTI) and bloodstream infections. It belongs to phylogenetic group B2 and is typically associated with the O25b: H4 serotype [46, 47].",
+      "textSha256": "006901961402e1266a2f3fe557525b24dec89c5785f8c73477dbe287adcda79e",
+      "section": "16S rRNA-based species identification and molecular strain typing",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:01692d7fa9d989beebc4243e355343dc48a3b0a5da86dbae1f4c6f9ebe17e971",
+      "text": "AST of the isolated bacterium was conducted using the standard disk diffusion method, according to our previously described protocol [9], and in compliance with the guidelines of the European Committee on Antimicrobial Susceptibility Testing (EUCAST) [35] and the Clinical and Laboratory Standards Institute (CLSI) [36]. A volume of 20 mL of molten Mueller-Hinton (MH) agar (Sigma-Aldrich, India) was poured into 90 mm Petri plates and allowed to solidify. The isolate, previously grown overnight in MH broth, was adjusted to a 0.5 McFarland standard (1 × 108 CFU/mL) and uniformly spread on the agar plates using a sterile swab stick. Antibiotic discs (Oxoid, UK) containing cefotaxime (30 µg), ampicillin (10 µg), erythromycin (15 µg), gentamicin (10 µg), ciprofloxacin (5 µg), doxycycline (30 µg), and imipenem (10 µg) were applied at 20 mm intervals. Plates were incubated at 37 °C for 18–24 h, after which inhibition zone diameters (IZDs) were measured in mm. The experiment was performed in triplicate, and the results were interpreted according to the EUCAST inhibition zone diameter breakpoints using the antibiotic-susceptible reference strain E. coli ATCC 25,922 [35].",
+      "textSha256": "01692d7fa9d989beebc4243e355343dc48a3b0a5da86dbae1f4c6f9ebe17e971",
+      "section": "Antibiotic Susceptibility Testing (AST)",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:033cc1f7e9ec087b8d3c2d89701c82eda870432c00b801f6c13d47f8c61f2d4f",
+      "text": "This study provides a whole-genome characterization of the MDR E. coli strain S3 isolated from Nigerian poultry, highlighting its extensive AMR and virulence potential. Phenotypic AMR profiling showed complete resistance to multiple critically important antibiotics, including aminoglycosides, fluoroquinolones, β-lactams, macrolides, and tetracyclines, while remaining susceptible to carbapenems and colistin. Genomic analysis identified several chromosomal ARGs, including aac(6’)-Ib-cr, which confers resistance to aminoglycosides and fluoroquinolones; blaCTX-M-15, associated with cephalosporin resistance; and blaOXA-1, linked to penicillin resistance. In addition, multiple efflux and transport-associated genes, transcriptional regulators, and genes involved in cell envelope and membrane modification were detected, further supporting the broad AMR phenotype observed in this strain. Several plasmid-borne ARGs, including genes conferring resistance to aminoglycosides, trimethoprim, macrolides, sulfonamides, penicillins, tetracyclines, were also identified. The presence of multiple plasmids, including Col156 and IncF-type plasmid replicons, together with an integron-associated resistance",
+      "textSha256": "033cc1f7e9ec087b8d3c2d89701c82eda870432c00b801f6c13d47f8c61f2d4f",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:0702453264bf04c12060dab6a1f7fec904af454e029e5915ba95e896aeec50a5",
+      "text": "eage and its horizontal dissemination to other bacteria.",
+      "textSha256": "0702453264bf04c12060dab6a1f7fec904af454e029e5915ba95e896aeec50a5",
+      "section": "Significance of the chromosomal CALIN and plasmid-associated complete integron",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:13bb3c3051e393ba2e4a90d4c2006bc633b85a714fae0a0cc02980683904346f",
+      "text": "The minimum inhibitory concentrations (MICs) of 10 antibiotics representing major clinical classes were determined using the standard broth microdilution method in cation-adjusted MH broth (CAMHB; Sigma-Aldrich, India). The procedure followed established protocols [34] and complied with EUCAST and CLSI guidelines [37, 38]. The antibiotics tested included gentamicin sulfate salt (aminoglycoside; Sigma-Aldrich, China), ciprofloxacin (fluoroquinolone; Merck, USA), imipenem monohydrate and meropenem trihydrate (carbapenems; Glentham Life Sciences Ltd, UK), cephalexin (cephalosporin; Cayman Chemical Company, USA), tetracycline (tetracycline; Sigma-Aldrich, Israel), amoxicillin and amoxicillin trihydrate: potassium clavulanate (4:1) (penicillins; Sigma-Aldrich, China and Israel, respectively), colistin sulfate salt (polymyxin; Sigma-Aldrich, China), and erythromycin (macrolide; Sigma-Aldrich, China). Antibiotics were dissolved in sterile CAMHB to achieve a stock concentration of 200 µg/mL and were serially diluted (two-fold) in sterile, round-bottom 96-well polystyrene microplates to 0.006 µg/mL. An equal volume of standardized bacterial inoculum was added to achieve final antibiotic con",
+      "textSha256": "13bb3c3051e393ba2e4a90d4c2006bc633b85a714fae0a0cc02980683904346f",
+      "section": "Determination of Minimum Inhibitory Concentrations (MIC)",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:1936c6b4f1368c3c2d555820227c48d4499d463b3a3fac1e6f8a17422f0431ef",
+      "text": "The complete integron is of greater immediate concern because of its potential role in the dissemination of antimicrobial resistance. It contains an integrase, an attI recombination site, a cassette promoter, and one or more gene cassettes. This organization enables the capture, excision, rearrangement, and expression of cassette-borne genes, although its functional activity depends on integrase and promoter expression. When embedded within a plasmid or transposon, the integron can be transferred between bacterial cells as part of the surrounding mobile genetic element [66, 67].",
+      "textSha256": "1936c6b4f1368c3c2d555820227c48d4499d463b3a3fac1e6f8a17422f0431ef",
+      "section": "Significance of the chromosomal CALIN and plasmid-associated complete integron",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:1b2fdaac35c6ac9d26a068bafedc7d092eb7adfab2f1f83a9b2c67dcf984eca6",
+      "text": "The strain’s virulence landscape is dominated by a complete pap operon, consistent with a uropathogenic phenotype driven by efficient urinary tract adhesion and colonization. Multiple siderophore systems, including enterobactin, yersiniabactin, and aerobactin, along with heme uptake genes, indicate strong iron-scavenging capacity that enhances survival and invasiveness in iron-limited host environments. Notably, the presence of the plasmid-borne senB enterotoxin broadens the clinical potential of the strain to include enteric disease, highlighting the role of mobile genetic elements in the dissemination of clinically relevant virulence traits in poultry settings.",
+      "textSha256": "1b2fdaac35c6ac9d26a068bafedc7d092eb7adfab2f1f83a9b2c67dcf984eca6",
+      "section": "Virulence gene landscape indicates a high-risk, multi-pathotype E. coli strain",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:1c61175c62a0e527801351e8562b0b8c5d4d4d2b6067bc8d38c3a03cb2823bcf",
+      "text": "The isolation of MDR E. coli ST131 from chicken droppings has important implications for public health, veterinary medicine, and environmental management within the One Health framework. ST131 is a globally disseminated MDR lineage, commonly associated with phylogenetic group B2 and serotype O25b: H4, and is a major cause of extraintestinal infections such as UTIs and bloodstream infections in humans [46, 47]. Its detection in poultry waste suggests that poultry may serve as a reservoir for clinically relevant antimicrobial resistant lineages, challenging the view of ST131 as a predominantly human-associated pathogen [83, 84].",
+      "textSha256": "1c61175c62a0e527801351e8562b0b8c5d4d4d2b6067bc8d38c3a03cb2823bcf",
+      "section": "One health implications of MDR E. coli ST131 in poultry: virulence, persistence, and environmental dissemination",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:2e6b80f53a8ce66d519d37dfe27af4436aee65c1bf17fc468b31f49ee4c43bd2",
+      "text": "cken droppings highlights a multidimensional public health challenge involving potential zoonotic transmission, veterinary disease burden, and environmental dissemination of AMR. The detection of a high-risk sequence type in poultry waste underscores the need for integrated surveillance systems that extend beyond clinical settings to include agricultural and environmental reservoirs. Poultry production environments may facilitate the maintenance and dissemination of MDR organisms through antimicrobial exposure, animal-to-animal transmission, and contamination of surrounding environments. These findings also emphasize the importance of antimicrobial stewardship and strengthened farm biosecurity to limit the emergence, persistence, and spread of high-risk antimicrobial-resistant pathogens. Prudent antibiotic use, improved hygiene and waste management, and coordinated surveillance across human, animal, and environmental sectors are therefore essential. Overall, this study demonstrates the potential for poultry farms to serve as reservoirs of MDR pathogens carrying both resistance and virulence determinants and reinforces the need for comprehensive One Health strategies to monitor and ",
+      "textSha256": "2e6b80f53a8ce66d519d37dfe27af4436aee65c1bf17fc468b31f49ee4c43bd2",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:3050d0320ce2ffaac18e112c43202c63a739f1081ba118a8e853870f16b6c5f1",
+      "text": "In veterinary medicine, ST131 may function as avian pathogenic E. coli (APEC), contributing to colibacillosis, respiratory disease, pericarditis, and systemic infections in poultry. These infections are associated with increased mortality, particularly in young chicks, and may be perpetuated through vertical transmission from breeder hens to offspring. Such persistence within flocks can lead to chronic infections, reduced feed efficiency, carcass condemnation, and substantial economic losses [89, 90]. The virulence-associated genes identified in the isolate, including adhesins, siderophores, and toxins, likely enhance colonization and survival in avian hosts, increasing the difficulty of disease control [90–92].",
+      "textSha256": "3050d0320ce2ffaac18e112c43202c63a739f1081ba118a8e853870f16b6c5f1",
+      "section": "One health implications of MDR E. coli ST131 in poultry: virulence, persistence, and environmental dissemination",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "poultry": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:31eb268cc2c58539a84b31a8c661276cfa53a3fdc89bce38fe03c49359a18560",
+      "text": "The labels rep_cluster_2131 and rep_cluster_2350 do not refer to traditional, specific plasmid replicon types such as Col156 or IncF-type plasmid replicons. Instead, they are identifiers generated by the MOB-suite software package, representing clusters of plasmids grouped by overall sequence similarity and corresponding to broader evolutionary or taxonomic units rather than specific replication families or conserved replication initiation protein sequences [43].",
+      "textSha256": "31eb268cc2c58539a84b31a8c661276cfa53a3fdc89bce38fe03c49359a18560",
+      "section": "Comprehensive analysis of AMR genes in the genome of E. coli strain S3",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:32968e8d1ea6fe5b84ebf23eb055421c076f45b376d1a2e742a7579ba6c1aef1",
+      "text": "A bacterium was isolated from chicken droppings collected between April 1 to August 31, 2024, from a poultry farm in Enugu State, Nigeria, following standard microbiological procedures for bacterial isolation [33]. The poultry farm was one of those previously surveyed for antibiotic use and AMR awareness in Enugu State, Nigeria, as reported in our previous study [32]. The isolate was subjected to preliminary biochemical identification, including culture in Coliform ChromoSelect Agar (CCA; Sigma-Aldrich, Germany). A fully automated microbial mass spectrometry detection system (Autof MS1600 MALDI-TOF, Autobio Labtec Instrument Co., Ltd., China) was also used to confirm the isolate’s identity following a previously described method [34].",
+      "textSha256": "32968e8d1ea6fe5b84ebf23eb055421c076f45b376d1a2e742a7579ba6c1aef1",
+      "section": "Isolation of bacterium and MALDI-TOF identification",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:3fc491855ec429d36573c02fa13db4d40bdca6626f4c5e0ed8440b5329d4e577",
+      "text": "Once these resistant strains establish in human populations, they contribute to a growing burden of difficult-to-treat infections, leading to increased hospitalization, healthcare costs, and mortality. The threat is exacerbated by the global spread of mobile colistin resistance (mcr) genes, which enable transferable resistance to colistin, a last-resort antibiotic [28]. Recognized as a critical concern by the World Health Organization, their rapid horizontal dissemination threatens treatment efficacy, alongside the declining effectiveness of other last-resort antibiotics such as carbapenems [8, 29]. It has been presumed that by 2050, AMR could claim 10 million lives annually if left unchecked [8]. To mitigate the public health impact of poultry-associated AMR, robust surveillance and molecular characterization of resistant strains are essential, particularly in resource-limited settings. High-throughput genomic tools, especially whole-genome sequencing (WGS), provide a powerful means to identify resistance determinants, infer transmission pathways, and understand the evolutionary dynamics of MDR E. coli strains [30, 31].",
+      "textSha256": "3fc491855ec429d36573c02fa13db4d40bdca6626f4c5e0ed8440b5329d4e577",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:41231eb0f246a622b9b986243e2b1f290eede9b02eb706b8935b45c75542826a",
+      "text": "The complete genome of strain S3, assembled into five contigs spanning 5.33 Mb, demonstrates the genomic complexity typical of MDR E. coli. The presence of a primary chromosome (Contig 1; 5.11 Mb; GC content 50.73%) alongside multiple conjugative or mobilizable plasmid-associated contigs highlights the strain’s capacity for horizontal gene transfer (HGT) and genomic plasticity [4–6, 17, 54]. Notably, the strain harbors a diverse set of plasmid replicons, including Col156, IncF-type replicons, rep_cluster_2131 and rep_cluster_2350 within a single genome. This combination reflects substantial genetic flexibility and an enhanced ability to acquire and disseminate AMR and other adaptive traits [55].",
+      "textSha256": "41231eb0f246a622b9b986243e2b1f290eede9b02eb706b8935b45c75542826a",
+      "section": "Genomic determinants of AMR in E. coli strain S3",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:42b859852cd1f7ca890aecc0a562d66c646fb88b14a9a014dda56adbdddea9eb",
+      "text": "A bacterial isolate was recovered from chicken droppings collected at a poultry farm in Enugu State, Nigeria. On Coliform ChromoSelect Agar, the isolate formed blue colonies characteristic of E. coli (Fig. S1, Supplementary File 1). Identification was further supported by standard cultural and biochemical characterizations and finally confirmed using matrix assisted laser desorption ionization time-of-flight (MALDI-TOF) mass spectrometry (Fig. S2, Supplementary File 1). The isolate was designated E. coli strain S3 and selected for antimicrobial susceptibility profiling and downstream molecular biology.",
+      "textSha256": "42b859852cd1f7ca890aecc0a562d66c646fb88b14a9a014dda56adbdddea9eb",
+      "section": "Recovery and characterization of Escherichia coli from poultry droppings",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:45304755c2fe20c5fabefaa95db1bb817e8ffa143d1b244db6378573234d7426",
+      "text": "Chromosomally encoded ARGs, including aac(6’)-Ib-cr, blaCTX−M−15, and blaOXA−1, further strengthen the resistance profile of strain S3. These genes, often linked to IncF plasmids and globally disseminated MDR lineages, are commonly mobilized by insertion sequences such as ISEcp1 or transposons, enabling their transfer from plasmids to the chromosome. Once integrated, they are stably inherited during cell division, even in the absence of antibiotic pressure, unlike plasmids which may be lost if they impose a fitness cost [55, 58]. The presence of blaCTX−M−15 and blaOXA−1 is particularly concerning due to their association with ESBL production and oxacillinase-mediated resistance, both of which are linked to treatment failure in serious infections [59].",
+      "textSha256": "45304755c2fe20c5fabefaa95db1bb817e8ffa143d1b244db6378573234d7426",
+      "section": "Genomic determinants of AMR in E. coli strain S3",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:4ba12fe4df47c0e382ff216fba605bf4d7ac8c4a9eb0abed06e0eb7e3974b3e1",
+      "text": "The identified ST131 isolate, confirmed through 16 S rRNA sequencing and MLST, possessed an ExPEC-like virulence profile that included P fimbriae, multiple siderophore systems, and toxin-associated genes. These factors enhance adhesion, iron acquisition, biofilm formation, and persistence under stress, all of which may support long-term survival and the maintenance of AMR [76, 85]. Although these virulence determinants do not confirm pathogenicity, they indicate a strong potential for extraintestinal survival and infection, particularly under antimicrobial selection pressure.",
+      "textSha256": "4ba12fe4df47c0e382ff216fba605bf4d7ac8c4a9eb0abed06e0eb7e3974b3e1",
+      "section": "One health implications of MDR E. coli ST131 in poultry: virulence, persistence, and environmental dissemination",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:4fe64f256fbc1986c651704a036303e36df7e978a7424a8223d580aa1bc91aa0",
+      "text": "MIC testing confirmed multidrug resistance in the strain. Gentamicin, ciprofloxacin, tetracycline, and erythromycin each exhibited MICs ≥ 100 µg/mL (Table 1), far exceeding clinical breakpoints. Similarly, β-lactams including cephalexin, amoxicillin, and amoxicillin-clavulanate showed elevated MICs (50 to ≥ 100 µg/mL). In contrast, the strain remained susceptible to carbapenems and colistin, with low MICs for imipenem (0.19 µg/mL), meropenem (0.024 µg/mL), and colistin (0.19 µg/mL), indicating preserved efficacy of last-resort antimicrobials.",
+      "textSha256": "4fe64f256fbc1986c651704a036303e36df7e978a7424a8223d580aa1bc91aa0",
+      "section": "High-level resistance confirmed by broth microdilution: MIC assessment",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:57dd51cf9e9db61bc078ac8dd9d60e30e8e34bf97c0ac3533d54ea3adbde5b02",
+      "text": "In addition to chromosomal determinants, numerous plasmid-borne ARGs contribute to the MDR phenotype. These include genes conferring resistance to aminoglycosides [aac(3)-IId, aadA5, aph(3’’)-Ib, and aph(6)-Id, Ib], trimethoprim [dfrA17], macrolides [mph(A) and mrx], sulfonamides [sul1/sul2], β-lactams [blaTEM−1] and tetracyclines [tet(A)]. These genes are disseminated through both vertical transmission and HGT, particularly via conjugation, while transposable elements facilitate their movement between plasmids and the chromosome. The co localization of multiple ARGs on single mobile elements promotes co-selection, allowing exposure to one antimicrobial agent to maintain resistance to several others [18, 60].",
+      "textSha256": "57dd51cf9e9db61bc078ac8dd9d60e30e8e34bf97c0ac3533d54ea3adbde5b02",
+      "section": "Genomic determinants of AMR in E. coli strain S3",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:5d4d3bd834db91d5e329b11375dafdf404076069ea77beaa5aa7da2fa21cd5b8",
+      "text": " region, indicates substantial potential for horizontal gene transfer. The plasmid-integron system may facilitate the dissemination of clustered resistance determinants, while the presence of a chromosomal CALIN may provide an additional genomic context for integrase-mediated interactions with mobile genetic elements. Thus, the coexistence of a relatively stable chromosomal resistance and virulence reservoir with potentially mobilizable plasmid-associated ARGs could promote long-term persistence of resistance, co-selection by multiple antimicrobial classes, and horizontal transfer of resistance determinants. Beyond its resistance profile, strain S3 also carries virulence genes associated with adhesion, iron acquisition, and toxin production, indicating considerable pathogenic potential. The combination of extensive AMR with an ExPEC-associated virulence repertoire makes this isolate potentially difficult to treat and epidemiologically important. MLST classified the strain as ST131, a sequence type of particular concern because of its association with antimicrobial resistance and extraintestinal pathogenic E. coli. From a One Health perspective, the isolation of this strain from chi",
+      "textSha256": "5d4d3bd834db91d5e329b11375dafdf404076069ea77beaa5aa7da2fa21cd5b8",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:5e48a67e4d7e7ae901503f0b28862e4737bffa705f7f929784155709a2b56003",
+      "text": "In summary, the isolation of E. coli ST131 from chicken droppings is not merely a microbiological observation but evidence of a multidimensional public health challenge involving zoonotic transmission, veterinary disease burden, and environmental dissemination of antimicrobial resistance. Its presence in poultry waste highlights the need for coordinated interventions across public health, veterinary, and environmental sectors to interrupt transmission pathways and mitigate the global spread of this high-risk lineage.",
+      "textSha256": "5e48a67e4d7e7ae901503f0b28862e4737bffa705f7f929784155709a2b56003",
+      "section": "One health implications of MDR E. coli ST131 in poultry: virulence, persistence, and environmental dissemination",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:644679a80e98d13913f1d94a99537994511f3ba68aa46d7541ec1571a69eb8ce",
+      "text": "In Nigeria, where the poultry industry has rapidly expanded, antibiotic use remains largely unregulated, contributing to the selection and increase of MDR bacteria [9, 12]. Previous studies in southwestern Nigeria have revealed high resistance levels in E. coli isolates from poultry environments, including resistance to tetracycline (81%), sulfamethoxazole (67%), and streptomycin (56%), with 85% of isolates carrying the blaTEM gene and 14% harboring class 1 integrons [13]. The role of poultry farms as hotspots for ARG dissemination is further underscored by the detection of resistant E. coli in abattoirs, water bodies, and soil surrounding poultry operations [2, 14–17].",
+      "textSha256": "644679a80e98d13913f1d94a99537994511f3ba68aa46d7541ec1571a69eb8ce",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:6c356bbd2c6966ba1d8532abe331dd739214d94f211a26f841033d6cc142e042",
+      "text": "n the organism’s ubiquity in avian gastrointestinal tracts and its genomic plasticity [6, 11].",
+      "textSha256": "6c356bbd2c6966ba1d8532abe331dd739214d94f211a26f841033d6cc142e042",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:6d1d9bf87bd5d4d48cafb972a03618202d6ae9fec624d8b5830c4bbebdeafe2f",
+      "text": "E. coli strain S3 exhibits a resistance profile that aligns with broader patterns of AMR reported in poultry production systems. Racewicz et al. [52] documented a high prevalence of AMR genes, including integron-associated elements, in E. coli isolates from poultry production systems, highlighting the genetic mechanisms underpinning resistance dissemination. Similarly, Veloo et al. [53] reported widespread MDR E. coli in both broiler and indigenous farm settings in Malaysia, underscoring the potential for such environments to act as reservoirs of resistant strains. Together, these findings indicate that the resistance profile observed in strain S3 in this current study suggests a broader trend of escalating AMR within intensive and semi-intensive poultry production systems [21, 51], reinforcing the need for strengthened surveillance and antimicrobial stewardship interventions. The complete genome of E. coli strain S3, assembled into five contigs spanning 5.33 Mb, reflects the genomic complexity characteristic of MDR E. coli strains.",
+      "textSha256": "6d1d9bf87bd5d4d48cafb972a03618202d6ae9fec624d8b5830c4bbebdeafe2f",
+      "section": "Genomic determinants of AMR in E. coli strain S3",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:6fb03e76960499de3d59424114ebfe4b056faabd7047572ea43bdef429128b02",
+      "text": "Results of the comprehensive analysis of AMR genes in the bacterial genome of are presented in Table 2 (for further details, see the AMRFinderPlus, starAMR, RGI, MOB-Recon and PlasmidFinder outputs in Supplementary File 2). The complete genome of E. coli strain S3 spans 5,332,658 bp and comprises five contigs linked to NCBI accession numbers CP196491 to CP196495. The primary chromosome is represented by Contig 1 (5,111,124 bp), while Contigs 2 to 5 correspond to plasmid-associated sequences. The circular topology of the chromosomal and plasmid contigs was confirmed using the PlasmidFinder and MOB-Recon tools on Galaxy.",
+      "textSha256": "6fb03e76960499de3d59424114ebfe4b056faabd7047572ea43bdef429128b02",
+      "section": "Comprehensive analysis of AMR genes in the genome of E. coli strain S3",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:706bf343151e8c586bf20e1d8b1f4db664812ff45dca9a1d71717e188ef302b5",
+      "text": "Genomic DNA extraction and hybrid sequencing using Illumina and Nanopore (ONT) platforms were performed by MicrobesNG (Birmingham, UK) following standard protocols (https://microbesng.com/), and as previously described [34]. Hybrid genome assembly was conducted using Unicycler v0.4.0, and assembly quality was assessed with QUAST via the Galaxy platform (https://usegalaxy.org/). Genome annotation was performed using Prokka v1.14.6. GC content for the complete genome and individual contigs was calculated using the GC Content Calculator (https://jamiemcgowan.ie/bioinf/gccontent.html). The 16 S rRNA gene was extracted using Extractseq on Galaxy and used for species confirmation via BLAST searches against the NCBI rRNA/ITS databases (https://blast.ncbi.nlm.nih.gov/Blast.cgi). The sequence was subsequently submitted to GenBank. Molecular typing was performed by multilocus sequence typing (MLST) using MLST v2.32.2 through starAMR v0.12.1 on Galaxy, with reference to PubMLST schemes [39].",
+      "textSha256": "706bf343151e8c586bf20e1d8b1f4db664812ff45dca9a1d71717e188ef302b5",
+      "section": "Whole-genome sequencing, assembly, annotation and isolate’s identity confirmation by 16S taxonomy",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:741ec3c6c872b498282838c634c0d748e712a60959f669eb836575c510e3762f",
+      "text": "centrations ranging from 100 µg/mL to 0.003 µg/mL and a cell density of 1 × 10⁶ CFU/mL. Plates were incubated at 37 °C for 18 h, and growth inhibition was assessed visually based on medium turbidity. MICs were defined as the lowest concentrations that completely inhibited visible bacterial growth. All assays were performed in triplicate, and results were interpreted using EUCAST breakpoints, with the antibiotic-susceptible reference strain E. coli ATCC 25,922 as a control [35].",
+      "textSha256": "741ec3c6c872b498282838c634c0d748e712a60959f669eb836575c510e3762f",
+      "section": "Determination of Minimum Inhibitory Concentrations (MIC)",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:7764bdf25e9726ba3d2e2565125c8b86f180645ba465073bf950572c9fdd2b26",
+      "text": "Among all analyzed contigs, one complete integron was detected exclusively in contig 2, a plasmid-containing contig, whereas a CALIN was identified only in the chromosome (contig 1) (Table 2; for further details, see the Integron Finder output in Supplementary File 2). The presence of a chromosomal CALIN suggests stable retention of cassette material with limited autonomous mobility, while the plasmid-borne complete integron represents an active and potentially transferable resistance platform. The simultaneous detection of a chromosomal CALIN and a complete integron on a plasmid-associated contig indicates a two-compartment resistance architecture. The chromosome likely serves as a stable reservoir of resistance and virulence determinants, whereas the plasmid-associated integron provides an evolutionarily dynamic platform that facilitates horizontal gene transfer. Together, these elements may support both the vertical persistence of resistance within the bacterial lineage and its horizontal dissemination to other bacteria [48–50].",
+      "textSha256": "7764bdf25e9726ba3d2e2565125c8b86f180645ba465073bf950572c9fdd2b26",
+      "section": "Detection of chromosomal CALIN and a plasmid-borne complete integron",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:7c6be1a6129f54c056b6cd88e92c8219d906be8f503a340ebf72d3b1a354bb93",
+      "text": "In Nigeria, antimicrobial use in poultry is widespread, often prophylactic, with drugs obtained over-the-counter [32]. The most used classes include tetracyclines, penicillins, aminoglycosides, fluoroquinolones, macrolides, and sulphonamides [32]. Surveys indicate routine administration of these antibiotics for prevention, treatment, and growth promotion [32, 25]. Correspondingly, poultry-associated isolates frequently show high resistance to these same classes; for instance, tetracycline, sulphonamide, and fluoroquinolone resistance rates often exceed 50% [34, 52]. The resistance profile of our isolate aligns with these trends, suggesting selective pressure from locally prevalent antimicrobial practices and highlighting the relevance of national AMR surveillance gaps in interpreting local resistance dynamics [32, 34].",
+      "textSha256": "7c6be1a6129f54c056b6cd88e92c8219d906be8f503a340ebf72d3b1a354bb93",
+      "section": "Phenotypic AMR profiling of E. coli strain S3",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:831c7f5d2a706a907038b316563133059fc15e639f17bdbeb6c08a0cf4255ed5",
+      "text": "In our previous study surveying poultry farms in Enugu State, Nigeria, we found that 90.5% of farmers routinely used antibiotics, yet 65% were unaware of AMR, and only 16% recognized its potential health risks [32]. This highlights critical gaps in antibiotic stewardship and underscores the potential for the selection and dissemination of MDR pathogens in poultry systems and the broader environment. From this earlier investigation, we isolated an MDR E. coli strain with an interesting antibiotic-resistance profile from one of the surveyed farms. In this paper, we report the phenotypic and genotypic characterization of the isolate’s chromosomal and plasmid-mediated resistome, as well as its virulence genes, with the aim of linking the observed resistance patterns to the broader issue of antibiotic misuse in poultry farming.",
+      "textSha256": "831c7f5d2a706a907038b316563133059fc15e639f17bdbeb6c08a0cf4255ed5",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:86f6709b10cf6d88faface28615883b1f195b10d8c47ded79b39ecfa8c89b961",
+      "text": "The MDR phenotype of strain S3, particularly its resistance to β-lactams, fluoroquinolones, and aminoglycosides, highlights the risk of ARG dissemination through HGT in poultry production systems in Nigeria and reflects global concerns regarding antibiotic use in food animal production [9, 62]. This study provides the first whole genome-based characterization of plasmid-mediated multidrug resistance in poultry-associated E. coli strain S3 from Enugu, Nigeria. It offers important insights into the local resistome and mobilome and establishes a foundation for ongoing genomic surveillance within the poultry production chain.",
+      "textSha256": "86f6709b10cf6d88faface28615883b1f195b10d8c47ded79b39ecfa8c89b961",
+      "section": "Genomic determinants of AMR in E. coli strain S3",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:8c86aaa23281ec442a20d39aedee2fa18d5a00dcee0120836e0acf57739b9dab",
+      "text": "No ARGs were detected at a ≥ 99% identity threshold in the circular uncharacterized plasmids located in contigs 3 and 4 or in rep_cluster_2350 within contig 5. These elements may instead contribute to plasmid stability, host fitness, or virulence. This supports the view that some plasmids function as genetic scaffolds for future ARG acquisition or aid bacterial adaptation through non-resistance mechanisms [60, 61].",
+      "textSha256": "8c86aaa23281ec442a20d39aedee2fa18d5a00dcee0120836e0acf57739b9dab",
+      "section": "Genomic determinants of AMR in E. coli strain S3",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:91d4b27cc9413c97e2791ab5fc724b84159f088b8a2df87e29c408498aa836bd",
+      "text": "These findings strongly support the One Health concept, emphasizing the interconnectedness of human, animal, and environmental health [102–104]. The detection of MDR ST131 in poultry waste demonstrates the need for integrated surveillance systems that extend beyond clinical settings to include agricultural and environmental reservoirs. It also underscores the importance of antimicrobial stewardship and strengthened farm biosecurity to reduce the emergence, persistence, and spread of high-risk antimicrobial-resistant pathogens.",
+      "textSha256": "91d4b27cc9413c97e2791ab5fc724b84159f088b8a2df87e29c408498aa836bd",
+      "section": "One health implications of MDR E. coli ST131 in poultry: virulence, persistence, and environmental dissemination",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:950979d816d016df659bd0e52077a5e446beeaeafc6422c73bf278448e11ceea",
+      "text": "From a public health perspective, the detection of ST131 in poultry environments raises significant zoonotic concerns. Poultry-associated ST131 sublineages may enter the human food chain through contaminated meat or environmental exposure, colonize the human gastrointestinal tract, and later cause infections such as UTIs or urosepsis [83, 84]. The public health threat is compounded by the frequent presence of resistance determinants such as ESBL genes and colistin resistance genes, which can compromise treatment options and increase the risk of therapeutic failure [83, 86, 87]. In addition, poultry workers may become asymptomatic carriers through occupational exposure, facilitating silent dissemination within the community [87, 88].",
+      "textSha256": "950979d816d016df659bd0e52077a5e446beeaeafc6422c73bf278448e11ceea",
+      "section": "One health implications of MDR E. coli ST131 in poultry: virulence, persistence, and environmental dissemination",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:9df40a5e6a5d426c96a7f4bd62d605b6fe46b4cbf6132ea0dbc62161b9d7ef62",
+      "text": "Col156 is a small mobilizable plasmid commonly associated with qnrS genes and fluoroquinolone resistance in both avian and clinical isolates [56]. IncF-type plasmid replicons are well established contributors to the global spread of multidrug resistance in both human and animal settings [6, 52, 55]. Although less frequently reported, rep_cluster_2131 has been identified in E. coli isolated from humans, wild animals, and companion animals. Similarly, rep_cluster_2350 has been reported in E. coli isolated from humans, livestock, wild animals, food, companion animals, and environmental sources [57]. The coexistence of these conjugative or mobilizable elements within a single strain illustrates the complexity of resistance gene exchange in agroecosystems and highlights the zoonotic potential of poultry-derived E. coli [16, 23].",
+      "textSha256": "9df40a5e6a5d426c96a7f4bd62d605b6fe46b4cbf6132ea0dbc62161b9d7ef62",
+      "section": "Genomic determinants of AMR in E. coli strain S3",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:a20bc151e753c22cfeb3e39f5d5d264095542d5d811bbce510bc19c1d439c454",
+      "text": "Assembled contigs were analyzed to identify ARGs using AMRFinderPlus v3.12.8 and starAMR v0.12.1 (which searched against the ResFinder, PlasmidFinder, and PointFinder databases), both available on Galaxy [40]. Additional analysis was performed with the Resistance Gene Identifier (RGI v6.0.5) from the Comprehensive Antibiotic Resistance Database (CARD v4.0.1) (https://card.mcmaster.ca/analyze/rgi) [41]. These tools detect acquired resistance genes, virulence factors, and relevant mutations using curated reference databases and hidden Markov models. Plasmid replicons were predicted using PlasmidFinder v2.1.6 [42], MOB-Recon v3.1.9 [43], and starAMR v0.12.1 [40], all accessed via Galaxy. Virulence factors were identified using the Virulence Factor Database through ABRicate v1.0.1, available on Galaxy [44]. Analysis thresholds were set at a minimum DNA identity of 99% and minimum coverage of 80%. Integron-related elements were identified and characterized in the assembled bacterial genome using Integron Finder v2.0.5 on the Galaxy platform [45]. The analysis was performed using default parameters unless otherwise specified. Thorough local detection was enabled using the “--local-max” o",
+      "textSha256": "a20bc151e753c22cfeb3e39f5d5d264095542d5d811bbce510bc19c1d439c454",
+      "section": "In silico characterization of antimicrobial resistance genes, plasmid replicons, integron-related elements, and virulence factors",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:acbf13f3305d858eab43f41b8fed53cd591b70c599a297e86c202d260e48e95d",
+      "text": "The strain also harbored multiple iron acquisition systems, including enterobactin (fes, fepC, entB), yersiniabactin (ybt genes, fyuA), aerobactin (iucAB), and heme uptake (chu genes), all of which enhance bacterial survival in iron-limited environments such as the bloodstream, urinary tract, intestinal tract, respiratory mucosa, and within macrophages and neutrophils [72–75]. These siderophore systems are frequently associated with extraintestinal pathogenic E. coli (ExPEC) and avian pathogenic E. coli (APEC), supporting adaptation to extraintestinal niches, although their presence does not establish disease causation [76, 77]. They may nevertheless promote persistence under antimicrobial stress, indirectly supporting AMR. In addition, toxin-associated genes such as sat, encoding an autotransporter toxin, and senB, encoding the ShET2 enterotoxin, may contribute to tissue damage in urinary and intestinal environments [78, 79]. Adhesion-related genes yagW/ecpD and ykgK/ecpR, which encode E. coli common pili, may further enhance colonization and biofilm formation, thereby improving bacterial fitness and persistence without directly conferring AMR [79, 80].",
+      "textSha256": "acbf13f3305d858eab43f41b8fed53cd591b70c599a297e86c202d260e48e95d",
+      "section": "One health implications of MDR E. coli ST131 in poultry: virulence, persistence, and environmental dissemination",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:ae13dfde64dad29b5a27e83f24967c27790518205400d1af98becbc822adafae",
+      "text": "The broader detection by RGI reflects its use of the Comprehensive Antibiotic Resistance Database, which includes a wide range of resistance determinants such as efflux pumps, regulatory genes, and intrinsic mechanisms. Its model-based approach captures genes that may contribute to resistance under specific conditions. In contrast, AMRFinderPlus and starAMR rely on more conservative, curated databases that prioritize well characterized, clinically relevant acquired resistance genes. Consequently, RGI provides a more expansive but less specific resistome profile, whereas the other tools yield more stringent, clinically focused results [40, 41].",
+      "textSha256": "ae13dfde64dad29b5a27e83f24967c27790518205400d1af98becbc822adafae",
+      "section": "Comprehensive analysis of AMR genes in the genome of E. coli strain S3",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:b1e774af7be44d8ac7916ac18f2c35e4a18c8e4bed9f8dd756f1b4f0862be698",
+      "text": "No ARGs were detected in Contigs 3, 4, or 5 by any of the tools, despite their circular structure and the presence of rep_cluster_2350 in Contig 5. The absence of ARGs at 99 to 100% identity thresholds suggests that these contigs likely serve functions unrelated to antimicrobial resistance. Overall, these findings demonstrate the presence of diverse and co localized ARGs in E. coli strain S3, highlighting its role as a reservoir for horizontally transferable resistance determinants mediated by complex plasmid structures.",
+      "textSha256": "b1e774af7be44d8ac7916ac18f2c35e4a18c8e4bed9f8dd756f1b4f0862be698",
+      "section": "Comprehensive analysis of AMR genes in the genome of E. coli strain S3",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:b7380bbe20b68cbf86b2af29b80a41f6dde89883fb761485c446d31788bffb40",
+      "text": "The CALIN should not, however, be considered permanently inactive. Because the same isolate contains a complete integron, the integrase encoded by the plasmid-associated element could theoretically act in trans on chromosomal attC sites. Experimental evidence indicates that IntI1 can recognize attC sites outside its original integron context, and recent studies have shown that integron cassettes can integrate into bacterial chromosomes at non-classical attG sites [64, 65]. The coexistence of these elements within the same cell may therefore increase the potential for cassette mobilization or genomic rearrangement. However, this remains a mechanistic possibility rather than a demonstrated phenomenon in the isolate.",
+      "textSha256": "b7380bbe20b68cbf86b2af29b80a41f6dde89883fb761485c446d31788bffb40",
+      "section": "Significance of the chromosomal CALIN and plasmid-associated complete integron",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:b854cd65ee1e3a3f63de6f61fed801e326a8442f8e51ca56939bea3d104435f3",
+      "text": "ption to improve sensitivity for integron-associated features. Replicon topology was set to circular with the “--circ” option to identify features spanning sequence boundaries. Searches for promoter regions and primary integration attachment sites were enabled with the “--promoter-attI” option. This approach allowed the possible detection of complete integrons, In0 elements, and clusters of attC sites lacking integron-integrase (CALINs) genes, as well as associated elements, including integrase genes, attC and attI sites, promoters, and gene cassette arrays.",
+      "textSha256": "b854cd65ee1e3a3f63de6f61fed801e326a8442f8e51ca56939bea3d104435f3",
+      "section": "In silico characterization of antimicrobial resistance genes, plasmid replicons, integron-related elements, and virulence factors",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:c0ae1230c258d6402fcf01a20853eb29bab6d2cda0729a3e5050d6940ffeb518",
+      "text": "Building on our recent investigation of AMR in poultry farms in Enugu, Nigeria, the present study characterizes an MDR E. coli strain identified during that surveillance [32]. While our earlier work provided a broad overview of AMR trends in the region, this follow-up analysis focuses on E. coli strain S3, which exhibits a notably alarming resistance profile, offering new insights into the mechanisms and potential public health implications of emerging MDR bacteria in agricultural settings. By examining this uniquely resistant isolate, we provide a detailed analysis of its genetic determinants of multidrug resistance and virulence factors, complementing the broader trends reported in our earlier work [32–34].",
+      "textSha256": "c0ae1230c258d6402fcf01a20853eb29bab6d2cda0729a3e5050d6940ffeb518",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:c44c73738235455d46b6c6213f9377cdeaee70f8fcbd50c0db11c6e2e1a979a6",
+      "text": "This study focuses on an important MDR E. coli isolate representing a unique MDR phenotype from a poultry farm. The isolate was selected for the genomic analyses reported in this paper because of its distinct resistance profile, as determined by disk diffusion and broth dilution antibiotic susceptibility testing. Focusing on a single strain may limit the generalizability of our findings to the broader population of poultry-associated E. coli in Enugu or across Nigeria. However, despite this limitation, the study provides critical insights into the genomic architecture and zoonotic potential of an MDR E. coli strain from Nigerian poultry, thereby establishing a foundation for future surveillance and functional investigations.",
+      "textSha256": "c44c73738235455d46b6c6213f9377cdeaee70f8fcbd50c0db11c6e2e1a979a6",
+      "section": "Limitations of the study",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:ceeb993e61ee75d47b155c63dce78e327a6ea4922af241ff9b956d0e6dcc5975",
+      "text": "The growing threat of antimicrobial resistance (AMR) is closely tied to the extensive use of antibiotics in food-animal production. In poultry farming, antibiotics are frequently employed for prophylaxis, growth promotion, and treatment, often without adequate regulation or oversight [1, 2]. This practice imposes a strong selective pressure that fosters the emergence and persistence of multidrug-resistant (MDR) bacteria, which can be transmitted to humans through food, direct contact, and environmental routes [3]. Within a One Health framework recognizing the interconnectedness of human, animal, and environmental health, such transmission pathways underscore the broader public health significance of antimicrobial use in livestock systems.",
+      "textSha256": "ceeb993e61ee75d47b155c63dce78e327a6ea4922af241ff9b956d0e6dcc5975",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:cfbc9a97bcf6586b6a48945997fc46c1dd63570b37e05d099005a35e9929451a",
+      "text": "Table 3 summarizes the virulence gene profile of E. coli strain S3, revealing a dense repertoire of primarily chromosomally encoded determinants associated with adhesion, iron acquisition, and toxin production in Contig 1. Among the four plasmid-associated contigs (Contigs 2–5), only one virulence factor was identified, senB, which encodes an enterotoxin that induces intestinal fluid secretion and contributes to diarrheal disease (for further details, see the ABRicate outputs in Supplementary File 2).",
+      "textSha256": "cfbc9a97bcf6586b6a48945997fc46c1dd63570b37e05d099005a35e9929451a",
+      "section": "Virulence gene landscape indicates a high-risk, multi-pathotype E. coli strain",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:d3f6cd76467133b864ec0d1b55c6ef4109aa420f20b71029db3ed4992284619a",
+      "text": "Contig 2 (147,754 bp) harbors multiple conjugative or mobilizable plasmid replicons and uncharacterized plasmid elements, including Col156 identified by PlasmidFinder and starAMR, rep_cluster_2131 detected by MOB-Recon, and IncF-type elements identified by all three plasmid identification tools, indicating a complex plasmid architecture. Contig 5 (3,257 bp) contains rep_cluster_2350, whereas Contigs 3 (41,391 bp) and 4 (29,132 bp) lack identifiable plasmid elements.",
+      "textSha256": "d3f6cd76467133b864ec0d1b55c6ef4109aa420f20b71029db3ed4992284619a",
+      "section": "Comprehensive analysis of AMR genes in the genome of E. coli strain S3",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:d44bd306cc7b0f5df73f670ec2bab3cd203bed5b94b02389ccbda9506489d368",
+      "text": "Unlike a complete integron, a CALIN cannot independently capture, excise, or rearrange gene cassettes because it lacks a locally associated IntI integrase. Its chromosomal location therefore suggests that its cassette-associated sequences are relatively stable and are likely to be vertically inherited during bacterial replication. The CALIN may represent the remnant of a formerly complete integron, a cassette array separated from its integrase through genomic rearrangement, or a cassette cluster acquired through a non-classical recombination event [64, 65].",
+      "textSha256": "d44bd306cc7b0f5df73f670ec2bab3cd203bed5b94b02389ccbda9506489d368",
+      "section": "Significance of the chromosomal CALIN and plasmid-associated complete integron",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:d5419399141733c14b0b423082db5212c0cfb40d467c702a025ffe1c06259c35",
+      "text": "Analysis of Contig 2 using all three tools revealed a wide range of ARGs spanning several antibiotic classes. While qacEdelta1 (quaternary ammonium compounds) was detected only by AMRFinderPlus and mrx (macrolides) only by RGI, all tools consistently detected several ARGs, including aac(3)-IId, aadA5, aph(3’’)-Ib and aph(6)-Id (aminoglycosides), dfrA17 (trimethoprim), mph(A) and mrx (macrolides), sul1 and sul2 (sulfonamides), blaTEM-1 (penicillins), and tet(A) (tetracyclines).",
+      "textSha256": "d5419399141733c14b0b423082db5212c0cfb40d467c702a025ffe1c06259c35",
+      "section": "Comprehensive analysis of AMR genes in the genome of E. coli strain S3",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:d550026df212b592a745d01cadfdfc7f783f3d39fd88a7a82092f5c26378a236",
+      "text": "Analysis of E. coli strain S3 identified multiple virulence-associated genes involved in adhesion, iron acquisition, and toxin production (Table 3), suggesting an enhanced capacity for host colonization and persistence. However, the presence of these genes alone does not confirm clinical pathogenicity. The pap gene cluster (papB–D, F, G, J, K, X) encodes P fimbriae, structures that facilitate adhesion to uroepithelial cells and contribute to biofilm formation [59]. Specific adhesin variants such as papGII and papGIII have been linked to distinct UTI syndromes in clinical isolates, but their detection in strain S3 suggests only pathogenic potential rather than confirmed involvement in UTI [68–70]. Regulatory genes such as papB and papX may further enhance persistence by modulating fimbrial expression and motility under host stress conditions [69, 71].",
+      "textSha256": "d550026df212b592a745d01cadfdfc7f783f3d39fd88a7a82092f5c26378a236",
+      "section": "One health implications of MDR E. coli ST131 in poultry: virulence, persistence, and environmental dissemination",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:daaf8e4b67f934ab2d4c5418bddf39e9bf04e33945351bd80c6705ae194a327b",
+      "text": "Analysis of the assembled genome of E. coli strain S3 revealed a plasmid-borne complete integron and a chromosomal CALIN (Table 2). Their coexistence suggests a two-compartment resistance architecture. The chromosomal CALIN may serve as a relatively stable reservoir of cassette-associated genes that can be maintained through vertical inheritance, consistent with evidence that chromosomal integron arrays are evolutionarily maintained as reservoirs of adaptive functions [48]. In contrast, the plasmid-associated complete integron provides a more dynamic platform for the acquisition, expression, and rearrangement of resistance gene cassettes. Its association with a plasmid also creates the potential for horizontal dissemination, provided that the plasmid is conjugative or mobilizable [49, 50]. Recent large-scale genomic analyses have demonstrated that integrons contribute to ARG movement among plasmids and that resistance-associated plasmids tend to exhibit high mobility, broad host ranges, and rapid turnover of their accessory gene repertoires [50, 63]. Together, these elements may promote both the vertical persistence of resistance-associated genetic material within the bacterial lin",
+      "textSha256": "daaf8e4b67f934ab2d4c5418bddf39e9bf04e33945351bd80c6705ae194a327b",
+      "section": "Significance of the chromosomal CALIN and plasmid-associated complete integron",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:ded8c1889ad5429afa482fb6684b76e91084062621a08162b77558e4ae2aa1dc",
+      "text": "In regions such as Nigeria, where regulatory frameworks remain underdeveloped, the application of WGS could offer critical insights to guide evidence-based policy and intervention strategies [32]. Efforts to curb AMR spread in poultry production must also include improved biosecurity, reduced antibiotic use, and the promotion of vaccination-based disease control [32]. Strengthening antimicrobial stewardship and enforcing guidelines on antibiotic use in livestock are urgent priorities for Nigeria and other sub-Saharan African nations [32, 33].",
+      "textSha256": "ded8c1889ad5429afa482fb6684b76e91084062621a08162b77558e4ae2aa1dc",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:e3b5330370bbbaa3133a7906795fe5be95a876df4c7c159d85213a71b5623f70",
+      "text": "Furthermore, ESBL-producing E. coli strains frequently co-occur with other MDR pathogens such as Klebsiella pneumoniae and Pseudomonas aeruginosa, increasing the risk of cross-species gene exchange [9, 18–20]. Given the high mobility of plasmid-encoded ARGs, poultry operations may act as key nodes in the wider transmission network of resistance determinants [21, 22]. Human exposure to resistant E. coli from poultry can occur through multiple pathways. Contaminated meat, particularly when improperly handled or undercooked, represents a major source of transmission [23]. Farm workers and residents are also at heightened risk through occupational contact [24, 25]. Additionally, environmental runoff from poultry waste introduces ARGs and resistant bacteria into surrounding ecosystems, contaminating water, soil, crops irrigated with polluted water, and the general environment [9, 26, 27].",
+      "textSha256": "e3b5330370bbbaa3133a7906795fe5be95a876df4c7c159d85213a71b5623f70",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:e683bb855fb3a2a315563d78dcb19451740a060e2e51a9f8eca3dcc6cb18ad0b",
+      "text": "Taken together, the virulence-associated gene repertoire of strain S3 suggests an ExPEC-like profile characterized by adhesins, siderophores, and toxins that may enhance extraintestinal survival, biofilm-mediated tolerance, and persistence under antimicrobial pressure. Based on established ExPEC criteria, the isolate can therefore be tentatively classified as an ExPEC-like strain [81, 82]. However, this classification is based solely on genomic content and does not confirm pathogenicity in the absence of clinical infection data.",
+      "textSha256": "e683bb855fb3a2a315563d78dcb19451740a060e2e51a9f8eca3dcc6cb18ad0b",
+      "section": "One health implications of MDR E. coli ST131 in poultry: virulence, persistence, and environmental dissemination",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:e82bfc183933459053a8fb65e5be9540b4e8fac7d47f6d6bef8ad1b26d4631b6",
+      "text": "The environmental implications are equally concerning. Poultry droppings, particularly when used untreated as organic fertilizer, provide a route for ST131 and associated AMR genes to enter soil, water, and crop systems [93–95]. The environmental resilience of this lineage allows it to persist outside the host, creating long-term reservoirs of AMR in the ecosystem. This reservoir may facilitate indirect transmission to wildlife and humans, expanding the ecological and epidemiological reach of the pathogen [96–99]. The fecal-environmental cycle therefore plays an important role in the maintenance and dissemination of ST131 beyond farm settings [100, 101].",
+      "textSha256": "e82bfc183933459053a8fb65e5be9540b4e8fac7d47f6d6bef8ad1b26d4631b6",
+      "section": "One health implications of MDR E. coli ST131 in poultry: virulence, persistence, and environmental dissemination",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1,
+        "poultry": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:e83ce2564c26a0b876913aaa4f0016c89eefe3f838ece0b635651c12d99be743",
+      "text": "Comprehensive resistome analysis using starAMR, AMRFinderPlus, and RGI at ≥ 99% identity threshold revealed an MDR profile for E. coli strain S3. In Contig 1, AMRFinderPlus and starAMR each detected three chromosomally borne, clinically significant ARGs associated with multiple antibiotic classes: aac(6’)-Ib-cr (aminoglycosides and fluoroquinolones), blaCTX-M-15 (cephalosporins), blaOXA-1 (penicillins). RGI also identified blaCTX-M-15 and blaOXA-1 but additionally detected thirty ARGs not reported by the other tools. This broader detection included efflux and transport-associated genes such as acrA, acrB, acrD, acrE, acrF, emrA, emrB, mdtB, mdtE, mdtF, mdtG, mdtH, tolC and yojI, including the AcrAB-TolC efflux system with an acrR mutation. RGI also identified transcriptional regulators including emrR, marA, soxS, soxR, cpxA, evgA, CRP, gadW, H-NS, and leuO, as well as β-lactamases (blaCTX-M-15 and blaOXA-1) and cell envelope or membrane modification genes (bacA, pmrF and ugd).",
+      "textSha256": "e83ce2564c26a0b876913aaa4f0016c89eefe3f838ece0b635651c12d99be743",
+      "section": "Comprehensive analysis of AMR genes in the genome of E. coli strain S3",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:e9747e384cd339ea43f7fa95081889e892b1d6efaebb09d3cbc3c6aa61a45431",
+      "text": "Among Gram-negative bacteria, Escherichia coli plays a pivotal role in the AMR crisis. While many strains are harmless commensals, pathogenic E. coli is broadly classified into intestinal (InPEC) and extraintestinal (ExPEC) pathotypes. Intestinal pathotypes include enterohemorrhagic (EHEC), enterotoxigenic (ETEC), enteropathogenic (EPEC), enteroaggregative (EAEC), and enteroinvasive (EIEC) E. coli, which are associated with a spectrum of diarrheal diseases. In contrast, ExPEC are responsible for infections outside the gut, including urinary tract infections, neonatal meningitis, and sepsis [4, 5]. E. coli exhibits remarkable genetic adaptability and an exceptional capacity for acquiring antibiotic resistance genes (ARGs), particularly through horizontal gene transfer (HGT) mechanisms [6, 7]. The global proliferation of extended-spectrum β-lactamase (ESBL) and metallo-β-lactamase (MBL) producing E. coli strains has rendered many frontline antibiotics such as cephalosporins and carbapenems ineffective [8, 9], prompting the World Health Organization (WHO) to classify E. coli as a critical priority pathogen [10]. Poultry farms serve as significant reservoirs for resistant E. coli, give",
+      "textSha256": "e9747e384cd339ea43f7fa95081889e892b1d6efaebb09d3cbc3c6aa61a45431",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:fb2deed2a171896aed43ed449900fade06f144a813c0bd74d72a76a89bd6965f",
+      "text": "The phenotypic AMR profile of the E. coli strain S3 reveals a concerning level of multidrug resistance, with implications for both public health and agricultural antibiotic stewardship. Notably, E. coli strain S3 displayed resistance with no inhibition zone formation to multiple first-line and critically important antibiotics, including cefotaxime, ampicillin, erythromycin, gentamicin, ciprofloxacin, and doxycycline. This extensive resistance was further corroborated by MIC testing, which showed extremely high MIC values (≥ 100 µg/mL) for gentamicin, ciprofloxacin, tetracycline, cephalexin, erythromycin, and amoxicillin - well above clinical breakpoints for susceptibility [35]. Such a broad-spectrum resistance phenotype is consistent with previous reports of MDR E. coli in poultry environments, where extensive antibiotic use has promoted resistance. For instance, Abreu et al. [3] reviewed the status and innovative strategies for controlling AMR in poultry production, Aworh et al. [25] documented the genetic relatedness of MDR E. coli from humans, chickens, and poultry environments in Nigeria, and Hedman et al. [51]. reported high levels of AMR in poultry farms in low-resource setti",
+      "textSha256": "fb2deed2a171896aed43ed449900fade06f144a813c0bd74d72a76a89bd6965f",
+      "section": "Phenotypic AMR profiling of E. coli strain S3",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1186/s12917-026-05926-6:fbaafc7b58eba607feef33c85e3e747e1953cb41c2d37efe288fc71ef49f159b",
+      "text": "Compared to the EUCAST breakpoints for the susceptible reference strain E. coli ATCC 25,922, the IZDs recorded for E. coli strain S3 showed resistance to all seven tested antibiotics by disc diffusion AST (Table 1). The strain exhibited complete resistance (IZD of 0 mm) to six of the seven antibiotics: cefotaxime, ampicillin, erythromycin, gentamicin, ciprofloxacin, and doxycycline. Only imipenem (10 µg) showed a measurable IZD of 7.3 ± 0.6 mm, which is well below the EUCAST breakpoint for E. coli ATCC 25,922 (26–32 mm). These results indicate broad resistance across β-lactams, aminoglycosides, fluoroquinolones, and macrolides. Consequently, E. coli strain S3 was classified as MDR.",
+      "textSha256": "fbaafc7b58eba607feef33c85e3e747e1953cb41c2d37efe288fc71ef49f159b",
+      "section": "Extensive AMR pattern in E. coli strain S3 revealed by disc diffusion",
+      "source": {
+        "pmcid": "PMC13849637",
+        "doi": "10.1186/s12917-026-05926-6",
+        "url": "https://doi.org/10.1186/s12917-026-05926-6",
+        "title": "Whole-genome sequencing uncovers chromosomal and plasmid-borne multidrug resistance and virulence genes in poultry-associated Escherichia coli isolate from Nigeria",
+        "authors": [
+          "Chika P. Ejikeugwu",
+          "Chijioke Edeh",
+          "Emmanuel A. Nwakaeze",
+          "Michael U. Adikwu",
+          "Carmen Torres",
+          "Christopher J. Creevey",
+          "Peter M. Eze"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13849637/fullTextXML",
+        "retrievalSha256": "a2696e5e056f690ce1c23dd8081e177c191325b96c91cb2f0c470fa005a2e397"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

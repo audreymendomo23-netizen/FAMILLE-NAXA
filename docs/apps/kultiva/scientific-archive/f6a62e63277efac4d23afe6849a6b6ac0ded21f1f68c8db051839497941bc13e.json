@@ -1,0 +1,1538 @@
+{
+  "source": {
+    "pmcid": "PMC13831605",
+    "doi": "10.1111/nph.71669",
+    "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+    "authors": [
+      "Li‐Na Yang",
+      "Hao Liu",
+      "Meng Xie",
+      "Zhiguo Fang",
+      "Yangmei Wang",
+      "Jiasui Zhan"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+    "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+    "reportSha256": "a8a2e3b4f64660ca5486f030c52909e11f3c5d9a3aba17bd55a099303ae497aa",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.1111/nph.71669:08ebdaabd32685ff6c55008bf47c568026ef513fe13a71ac09cb9fc374bf6c99",
+      "text": "Phenotypic variances were partitioned into the components attributing to genetic element and interaction between genetics and environment (CO2) using the VARCOMP procedure in SAS with the Restricted Maximum Likelihood (REML) method as described previously (Yang et al., 2016). Broad‐sense heritability was calculated as H=VGVP, where VG is the total genetic variance (sum of population and isolate variance components) and VP is the total phenotypic variance (sum of all variance components). Phenotypic plasticity was calculated as P=VGxEVP, where VGxE is the variance attributable to the interaction between isolate and CO2 treatment (Yang et al., 2016). The H : P ratio was computed for each trait and population to compare the relative importance of genetic vs plastic responses.",
+      "textSha256": "08ebdaabd32685ff6c55008bf47c568026ef513fe13a71ac09cb9fc374bf6c99",
+      "section": "Quantitative genetic and statistical analysis",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:09e014925e2fed5a039c1a6112724d47fee99027cb1af50db52d8f574b076a00",
+      "text": "The phenotypic correlation between intrinsic growth rate and aggressiveness at the individual isolate level was fundamentally reshaped by CO2 concentration (Fig. 4). The association was significantly positive at 400 ppm (Fig. 4a). As CO2 increased, the strength of this positive correlation diminished, transitioning to a negative association at the optimal CO2 concentration for individual trait performance (c. 2000 ppm; Fig. 4d). Under extreme CO2 (2800 ppm), the relationship returned to positive (Fig. 4e). This full progression is synthesized in Fig. 4f, showing a nonsignificant reduction as CO2 concentration increased.",
+      "textSha256": "09e014925e2fed5a039c1a6112724d47fee99027cb1af50db52d8f574b076a00",
+      "section": "CO2 reshapes the life‐history correlation between growth and virulence",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:0e5d26f3c3b2a5ba7e42774f460a3fd5ca7c77698c0095d94c5b4d7f94932d78",
+      "text": "Phytophthora infestans (Mont.) de Bary is a filamentous oomycete pathogen with an asexual life cycle that plays a central role in epidemic development (Wang et al., 2025). Under favorable cool and humid conditions, infected tissues produce sporangia, which disperse and germinate either directly through germ tubes or indirectly by releasing motile zoospores that encyst and initiate new infections (Wang et al., 2025). Its short generation time and high sporulation capacity enable rapid epidemic spread under conducive environmental conditions (Wu et al., 2020). The laboratory traits measured in this study represent major asexual life‐history stages of P. infestans. Mycelial growth reflects vegetative colonization of host tissue, whereas lesion development reflects infection and disease progression. These traits therefore provide experimental proxies for key processes underlying late blight development and spread in the field (Yang et al., 2016).",
+      "textSha256": "0e5d26f3c3b2a5ba7e42774f460a3fd5ca7c77698c0095d94c5b4d7f94932d78",
+      "section": "Study system and isolate collection",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:1602618af8fcb9e5ac5c05341aad7b9cbd4fc66b6b89b3403c513ecb07d9782f",
+      "text": "The laboratory experiments were performed during 2017–2020 in Fuzhou, China. A controlled CO2 gradient experiment was conducted in a growth chamber (Conviron BDW‐40) capable of precise atmospheric regulation. The chamber was calibrated daily using a secondary CO2 analyzer (Vaisala GMP343). To apply the five target concentrations: 400 (ambient control), 800, 1200, 2000, and 2800 ppm (± 20 ppm), treatments were administered sequentially in a randomized order over 2 months. Throughout all runs, the chamber environment was maintained at 19°C (±0.5°C), 80% relative humidity (±5%), and a 12‐h photoperiod (150 μmol m−2 s−1 PAR, for aggressiveness measurement) to standardize all variables except CO2. The experimental design followed a randomized complete block design (RCBD), with three blocks representing temporal replicates. To minimize bias, all trait measurements for the experiment were conducted by a single investigator who was blinded to the CO2 treatment.",
+      "textSha256": "1602618af8fcb9e5ac5c05341aad7b9cbd4fc66b6b89b3403c513ecb07d9782f",
+      "section": "CO2 gradient growth chamber experiment",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:1927ee82995322e96176b9f18f81c78fc853f588511b08de75c8dbbdab7aed37",
+      "text": "the population level indicates that broader evolutionary forces have genetically correlated these traits over the long term. The immediate environmental modulation by CO2 demonstrates that future atmospheres will not only change mean performance but also disrupt the integration of life‐history strategies, with unpredictable consequences for disease dynamics.",
+      "textSha256": "1927ee82995322e96176b9f18f81c78fc853f588511b08de75c8dbbdab7aed37",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:20da8c48659c9dfc9e185813a08a934a146855e2bc95c1cbc8ed2afbd986f6b9",
+      "text": "Specifically, critical questions regarding the effects of elevated CO2 on plant pathogens remain unanswered: (1) How do key fitness and virulence traits such as vegetative growth capacity, represented here by intrinsic growth rate and aggressiveness, respond to a continuous gradient of CO2, and are these responses linear or nonlinear? (2) Does elevated CO2, in interaction with other environmental factors such as temperature and geography, modulate the expression of genetic variation, thereby altering the heritability and plasticity of these traits? (3) Does CO2 reconfigure a fundamental life‐history strategy by changing the genetic and phenotypic covariance between growth and virulence? (4) How are these responses modulated by the genetic background and geographic origin of pathogen isolates, thus reflecting their evolutionary history and capacity for local adaptation?",
+      "textSha256": "20da8c48659c9dfc9e185813a08a934a146855e2bc95c1cbc8ed2afbd986f6b9",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:2452bbb9c373f8c6c38e172d46eed89f31d3ac6a949cfb6189a98bf6eeaf93cd",
+      "text": "Isolates were collected, genotyped, and stored according to the established protocols in the laboratory (Zhu et al., 2015; Yang et al., 2016; Wang et al., 2021). For this study, isolates were revived from long‐term storage in sterile water at 13°C. Twenty unique genotypes were selected per population (140 isolates total) to maximize genetic diversity representation. To ensure viability and eliminate potential contamination from storage effects, all isolates underwent a repurification and regrowth process before the experiment. Briefly, isolates from long‐term storage were inoculated onto rye B agar (RBA) and cultured at 19°C in darkness for 7 d. Mycelial plugs were then transferred to fresh RBA and cultured for 10 d. Sporulating mycelia were inoculated onto the abaxial surface of fresh, detached potato leaves placed on water agar and incubated at 19°C. After 5 d, mycelia emerging from the leaf tissue were re‐isolated and purified on selective medium supplemented with 50 μg ml−1 rifampicin and 100 μg ml−1 ampicillin. Finally, purified isolates were cultured for 1 wk on RBA at 19°C in darkness before use in subsequent experiments.",
+      "textSha256": "2452bbb9c373f8c6c38e172d46eed89f31d3ac6a949cfb6189a98bf6eeaf93cd",
+      "section": "Pathogen collection",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:24adb37b079c76b94f0db16424813f2fab01071249b725daf4f0222bcc001896",
+      "text": "al., 2022; Li & Ahammed, 2023). A significant and understudied gap exists regarding the direct phenotypic and evolutionary responses of the pathogen itself to altered atmospheric conditions.",
+      "textSha256": "24adb37b079c76b94f0db16424813f2fab01071249b725daf4f0222bcc001896",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:2a3eabf232eaab0950b6b3d424f8b942884e6bbdaf6bb730c27feebdccee1cda",
+      "text": "Importantly, the CO2 effect is not uniform but is modulated by local climate and geography, generating a heterogeneous landscape of future epidemiological risk. The finding that growth rate and aggressiveness respond most strongly to CO2 at both thermal and geographic extremes rather than at intermediate values (Table 1; Fig. 6) suggests a mechanism of dual‐stressor synergy and physiological threshold crossing (Gullino et al., 2018). Pathogen populations at environmental extremes are likely under pre‐existing abiotic stress, which constrains their metabolic flexibility and reduces their capacity to buffer additional environmental change. Under these conditions, elevated CO2 may disrupt critical processes, carbon‐to‐nutrient balance, or respiration efficiency with disproportionate phenotypic consequences (Vaughan et al., 2014; Trębicki et al., 2017; Williams et al., 2018). Conversely, populations in moderate, central environments may maintain sufficient physiological plasticity to absorb the effects of rising CO2 without major shifts in performance. Consequently, regions already at climatic margins may experience disproportionately strong CO2‐driven increases in pathogen growth and ",
+      "textSha256": "2a3eabf232eaab0950b6b3d424f8b942884e6bbdaf6bb730c27feebdccee1cda",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:2ec46faa417844fed34bea9e5dc82897d29c08ca0f0d2b90942f67af0187ab0c",
+      "text": "The quadratic growth response to CO2 observed here parallels findings in several other organisms. For example, plant growth and photosynthetic rates often show saturating or quadratic responses to CO2 concentration (Ainsworth & Long, 2021; Bredow et al., 2025), and soil microbial growth rates have been shown to peak at intermediate CO2 levels (Blagodatskaya et al., 2010). Nonlinear CO2 responses have also been documented in fungal secondary metabolism (Jia et al., 2024) and in the virulence of other plant pathogens (Gullino et al., 2018). Initially, elevated CO2 may fuel more efficient carbon fixation or energy generation within the pathogen, enhancing growth and resource allocation to virulence factors such as cell wall‐degrading enzymes (Blagodatskaya et al., 2010). However, beyond the threshold, several stress mechanisms may converge: (1) cellular acidosis from dissolved CO2 disrupting intracellular pH homeostasis (Kane, 2016), (2) excessive carbon‐to‐nutrient imbalance (e.g. nitrogen limitation) forcing costly metabolic reallocation (Tausz‐Posch et al., 2014), and (3) potential oxidative stress from altered respiration (Dehgahi et al., 2016). The pronounced decline in aggressiv",
+      "textSha256": "2ec46faa417844fed34bea9e5dc82897d29c08ca0f0d2b90942f67af0187ab0c",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:34aaac12badfc144ea2d1ef943834d1f749bf530c7d77934e87dd7870203b3a3",
+      "text": "ble threats to global food security (Adler et al., 2020). Understanding how they respond to a high‐CO2 world is therefore not only an ecological imperative but also an urgent necessity for predicting and mitigating future biotic risks.",
+      "textSha256": "34aaac12badfc144ea2d1ef943834d1f749bf530c7d77934e87dd7870203b3a3",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:37d55a49b2a5246c7e89e24e70aa64cde00a7d386e9988679d1e78f792837844",
+      "text": "Phenotypic responses to the CO2 gradient revealed distinct variance patterns for intrinsic growth rate and aggressiveness. While some within‐group outliers were present, the ANOVA model, which partitions systematic variance from residual error, confirmed robust population‐level trends (Table 1; Fig. 2). The variance in intrinsic growth rate remained high across all CO2 levels (Fig. 2a). In contrast, the variance in aggressiveness was high at ambient to moderately elevated CO2 (400–1200 ppm) but showed a pronounced and systematic reduction at the highest concentrations (2000 and 2800 ppm; Fig. 2b). This pattern indicates that extreme CO2 acts as an environmental filter, constraining the expression of genetic variation for aggressiveness.",
+      "textSha256": "37d55a49b2a5246c7e89e24e70aa64cde00a7d386e9988679d1e78f792837844",
+      "section": "Elevated CO2 reduces phenotypic variance in aggressiveness",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:3bce42189a6849713f0ba802e187253fd1e33525ad1ef42fb54a253b3a7059f2",
+      "text": "evolutionary trajectory of a pathogen population. Disentangling this balance is crucial for forecasting whether populations will acclimatize to new conditions or evolve new, potentially more aggressive strategies.",
+      "textSha256": "3bce42189a6849713f0ba802e187253fd1e33525ad1ef42fb54a253b3a7059f2",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:3c0a92e50efed666d93b27efae4b006774b0db1b8241afe8f68e76f97eca1e64",
+      "text": "A geographically diverse collection of P. infestans isolates was obtained from seven regional populations across China: Anshun, Fuzhou, Guyuan, Kunming, Nanning, Tianshui, and Xiapu. These populations represent broad climatic and geographic variation along latitudinal, longitudinal, and altitudinal gradients, spanning annual mean temperatures of 7.0–22.6°C, altitudes of 10–2677 m, longitudes of 102.72–119.98°E, and latitudes of 22.83–36.02°N (Supporting Information Table S1; Fig. S1). Introduced to China in the 17th century, potatoes initially spread from coastal areas to mountainous, inland, and remote regions. Their ability to thrive in poor soil and harsh climates made them a vital supplementary and famine‐relief crop for poor rural farmers. This has led to significant spatial variation in production: coastal provinces such as Fujian and Guangxi have longer histories of cultivation but at lower intensities, while the Northwest Plateau (e.g. Ningxia and Gansu) saw later introductions but much larger production scales (Jansky et al., 2009; Wang et al., 2025).",
+      "textSha256": "3c0a92e50efed666d93b27efae4b006774b0db1b8241afe8f68e76f97eca1e64",
+      "section": "Pathogen collection",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:3c71f7cd17d15b9b78f9e262e40a4f946ec4eb18d67e3306b62ace731c12d63c",
+      "text": "from plasticity‐dominated responses in Kunming and Fuzhou to genetically constrained responses in Nanning and Xiapu, paints regional heterogeneity in risk landscape and future epidemic consequences. The high H : P ratios in Nanning and Xiapu may reflect long‐term selection for genetic canalization in these environments, while the plasticity‐dominated Kunming and Fuzhou populations may inhabit more fluctuating conditions that favor plastic responses (Wu et al., 2023). Potato cultivation history may also contribute, with older cultivation regions (Fuzhou, Nanning) potentially harboring more diverse pathogen populations (Wang et al., 2021).",
+      "textSha256": "3c71f7cd17d15b9b78f9e262e40a4f946ec4eb18d67e3306b62ace731c12d63c",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:4582d56f0939df66c5198e8417470c0b51f77ed4f295336f0adce55c734c2249",
+      "text": "easurements were used to estimate the intrinsic growth rate (r) by fitting a logistic growth model as previously described (Yang et al., 2016): y=K1+e−rt−t0 where y is colony size at time t, K is the carrying capacity, which was set to the size of the Petri dish, r is intrinsic growth rate, t is time, and t0 is the inoculation point.",
+      "textSha256": "4582d56f0939df66c5198e8417470c0b51f77ed4f295336f0adce55c734c2249",
+      "section": "Phenotypic trait measurements",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:46f679eaf0fd965fb0dd1c945157dbc249d37f6c75bc0c2862f91cd26757c738",
+      "text": "Analysis of variance (ANOVA) was performed using the general linear mixed models implemented in Sas v.9.4 (SAS Institute, USA). For each trait, phenotypic value was analyzed using linear mixed models to account for the hierarchical structure of the experimental design, with isolates nested within population treated as random effects while population, local temperature, and geography (altitude, longitude, and latitude) were included as fixed effects. CO2 concentration was specified either as a categorical class variable or as a fixed variable. To determine the appropriate functional form of the CO2 reaction curve, we compared three candidate models using Akaike's Information Criterion (AIC; Arnold, 2010), where lower AIC values indicate better model fit. In Model 1, CO2 concentration was specified as a fixed continuous variable. Model 2 extended this by adding a quadratic CO2 term (CO2 2) and the interactions between both the linear and quadratic CO2 terms with other variables. Model 3 treated CO2 concentration as a categorical class variable with five levels. This model selection strongly supported the quadratic model. Visual inspection of observed means at each CO2 concentration o",
+      "textSha256": "46f679eaf0fd965fb0dd1c945157dbc249d37f6c75bc0c2862f91cd26757c738",
+      "section": "Quantitative genetic and statistical analysis",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:47df3acada451883b2a36704404ca7431b0db04e67d6e603a8ae1de865f18303",
+      "text": "Atmospheric carbon dioxide (CO2) concentration, a primary driver of climate change, has surged from a pre‐industrial level of c. 280 parts per million (ppm) to over 420 ppm today (Li et al., 2018). Current climate models project this trajectory to continue, with levels reaching 550 ppm by 2050 (Myers et al., 2014) and potentially soaring to 970–1370 ppm by 2100 under high‐emission scenarios (Moss et al., 2010; Maycock et al., 2015). This unprecedented change is fundamentally altering the biosphere, with well‐documented effects on plant physiology, including enhanced photosynthesis and water‐use efficiency (Ainsworth & Long, 2021; Bhargava & Mitra, 2021; Anusree et al., 2025; Bredow et al., 2025), and subsequent impacts on ecosystem structure and function (Zhang et al., 2022; Kilner et al., 2024). However, the repercussions for the complex trophic interactions that underpin ecosystem stability, particularly those involving plant pathogens, remain profoundly uncertain. This knowledge gap is critical as pathogens are key agents of natural selection (Mitri et al., 2015; Sharp & Foster, 2022; Yao et al., 2022), regulators of plant community diversity (Delavaux et al., 2021), and formida",
+      "textSha256": "47df3acada451883b2a36704404ca7431b0db04e67d6e603a8ae1de865f18303",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:5dae4d142c1b076be7835a470729d3168684ba7a172cdc4e000549a19b4cfe6e",
+      "text": "Analysis of life‐history interactions at the population level according to geographic origin revealed a significant positive correlation between the mean intrinsic growth rate and mean aggressiveness (averaged across all CO2 concentrations). While this overall positive trend was consistent, the strength of the phenotypic correlation varied substantially among populations. Populations such as Nanning and Tianshui exhibited a strong phenotypic coupling between growth and aggressiveness, whereas Kunming and Fuzhou showed notably weaker and more variable relationships (Fig. 5). This interpopulation variation in correlation strength suggests underlying differences in genetic constraint or the degree of life‐history integration.",
+      "textSha256": "5dae4d142c1b076be7835a470729d3168684ba7a172cdc4e000549a19b4cfe6e",
+      "section": "Population‐level association in life‐history strategy mediated by CO2",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:625161009ec6d560054f8014dde6bb5b9eef3a310be1754d5af2ab04a39bbab4",
+      "text": "Our research establishes that the trajectory of pathogen adaptation under climate change is governed by a complex interplay of nonlinear physiology, dynamic life‐history trade‐offs, and regionally variable genetic potential. The effects of rising CO2 extend far beyond altering plant hosts; they directly sculpt the evolutionary landscape of the pathogens themselves. Predicting future disease risk, therefore, requires a paradigm shift from viewing climate as a modulator of outbreak severity to recognizing it as a fundamental evolutionary force reshaping pathogen populations from the ground up. However, our focus on phenotypic traits does not uncover underlying molecular mechanisms. The observed trade‐offs likely stem from changes in gene expression, metabolic flux, or signaling pathways under high CO2 (Lovero & Treseder, 2021). Future research must integrate phenotypic, multi‐omics, and experimental evolution frameworks to elucidate the fundamental genetic and physiological mechanisms driving these phenotypic responses. While our study focused on temperature, geography, and CO2, future work should incorporate additional environmental variables such as rainfall and relative humidity, ",
+      "textSha256": "625161009ec6d560054f8014dde6bb5b9eef3a310be1754d5af2ab04a39bbab4",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:671e1b483c2f363324753201c50b3063de86fc462dafcdc745bef77e8ae4d809",
+      "text": "The relationship between key life‐history traits was profoundly reconfigured by CO2. The shift from a positive to a negative correlation at optimal CO2 (2000 ppm) reveals a dynamic trade‐off mechanism, in which genotypes appear to allocate finite resources preferentially to either rapid growth or high aggressiveness. This decoupling suggests that under favorable future CO2 conditions, pathogen populations may diversify into distinct fast‐growing or highly aggressive strategies (Maynard et al., 2019). This phenomenon aligns with broader life‐history theory, wherein environmental gradients commonly impose trade‐offs between competing fitness components. For example, analogous resource allocation trade‐offs between growth and secondary metabolism, a key determinant of aggressiveness in many fungi, have been demonstrated in Aspergillus species under varying oxygen and nutrient regimes (Jia et al., 2024). Similar trait decoupling has been observed in other pathosystems under abiotic stress, such as the trade‐off between thermal performance and virulence in the amphibian pathogen Batrachochytrium dendrobatidis (Cohen et al., 2019). However, the persistent overall positive correlation at ",
+      "textSha256": "671e1b483c2f363324753201c50b3063de86fc462dafcdc745bef77e8ae4d809",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:6bf7d45e174ef534d6fa1e84130131aa0cf7360685399ace08fac4d49e735366",
+      "text": "Life‐history theory posits that organisms must allocate limited resources among competing fitness components, often resulting in trade‐offs that are modulated by environmental conditions (Stearns, 1998; Roff, 2002). For pathogens, the balance between growth and virulence represents a fundamental life‐history strategy, with optimal resource allocation depending on environmental context (Alizon et al., 2009; T. Wu et al., 2020). Elevated CO2 may shift this balance by altering metabolic pathways, carbon assimilation rates, or nutrient allocation (Blagodatskaya et al., 2010; Lovero & Treseder, 2021), thereby reshaping the growth‐virulence trade‐off. Understanding how environmental gradients impose such trade‐offs is critical for predicting pathogen evolutionary responses to climate change (Maynard et al., 2019; Kristensen et al., 2020).",
+      "textSha256": "6bf7d45e174ef534d6fa1e84130131aa0cf7360685399ace08fac4d49e735366",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:6ee18dffc18a4a459eb3dc171d7b2e87831e28e49a1cb1afd7b13cd4f58203a2",
+      "text": "Intrinsic growth rate measurement: Following revival and repurification, inoculum plugs (5 mm in diameter) from the actively growing margin of 7‐d‐old cultures were transferred to the center of RBA plates in standard 9‐cm Petri dishes. This assay quantifies the pathogen's vegetative growth capacity, a key fitness component reflecting its ability to colonize host tissue and compete for resources (Yang et al., 2019). The purpose of this experiment was to quantify the intrinsic growth rate of each isolate under varying CO2 concentrations, reflecting the vegetative growth capacity and fitness of the pathogen (Yang et al., 2016). Plates were immediately incubated in the dark at 19°C in a CO2 controller incubator under CO2 concentrations of 400, 800, 1200, 2000, and 2800 ppm for 7 d. Each isolate was assayed using three replicate plates at each CO2 concentration, yielding a total of 2100 Petri dishes across all treatments. The experiment was conducted in three temporal blocks following a RCBD to account for potential environmental variation over time. Colonies were photographed daily from Day 3 to Day 7 and their size was quantified using the ImageJ software (v.1.53). Daily colony size m",
+      "textSha256": "6ee18dffc18a4a459eb3dc171d7b2e87831e28e49a1cb1afd7b13cd4f58203a2",
+      "section": "Phenotypic trait measurements",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:6fa712e58286053dcc84c3c46191110eda23ba7624d8f81a998a301d012f7491",
+      "text": "Collectively, our findings demonstrate that anthropogenic CO2 is an active agent of directional selection. The nonlinear and trait‐specific responses imply that the structure of plant–pathogen interactions could be reshaped in unpredictable ways, potentially altering co‐evolutionary dynamics. The geographic variation in adaptive potential suggests that climate change can create disease risk hotspots, demanding regionally tailored and evolutionarily informed strategies to safeguard global food security.",
+      "textSha256": "6fa712e58286053dcc84c3c46191110eda23ba7624d8f81a998a301d012f7491",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:6fdad8d2cac4a95496c6ad766d5c382eff74428f247c7afbedb4343ea83f622d",
+      "text": "Aggressiveness measurement: Aggressiveness of the pathogen isolates was quantified by the lesion size at 7 d post inoculation. This trait measures the pathogen's capacity to cause disease on susceptible host tissue, reflecting its virulence potential in the field. Aggressiveness was assessed on detached leaflets of a universally susceptible potato cultivar (Favorita) following established protocols (Elnahal et al., 2020). Briefly, isolates were cultivated on rye B agar plates for 10 d at 19°C in the dark, and sporangia were harvested and adjusted to a concentration of 50 000 sporangia ml−1. A 15 μl droplet of sporangial suspension was inoculated onto the abaxial side of detached leaves of the susceptible potato cultivar in a CO2 controller incubator at CO2 concentration of 400, 800, 1200, 2000 and 2800 ppm with 16 h light : day at 19°C. Each isolate was tested on three replicate leaflets per CO2 concentration. Lesion size (cm2) was measured 7 d post inoculation using the ImageJ software.",
+      "textSha256": "6fdad8d2cac4a95496c6ad766d5c382eff74428f247c7afbedb4343ea83f622d",
+      "section": "Phenotypic trait measurements",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:75bf858cd2e70d92c48dd65f6984d047e3becd6e09d765728ff91faaab920326",
+      "text": "Our study provides unprecedented empirical evidence that rising atmospheric CO2 acts as a direct and powerful evolutionary agent on a major plant pathogen, reshaping its phenotypic architecture in complex, nonlinear ways. By employing a gradient approach, we have uncovered fundamental patterns and constraints that redefine our understanding of pathogen adaptation under climate change.",
+      "textSha256": "75bf858cd2e70d92c48dd65f6984d047e3becd6e09d765728ff91faaab920326",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:7eded915826f5f3005453e096de420ee354129d0cc4ac08536142c17c43a978f",
+      "text": "Our partitioning of adaptive potential into heritability (H) and plasticity (P) reveals a fundamental dichotomy in how P. infestans may cope with atmospheric change. The significantly higher H : P ratio for aggressiveness signifies that this critical virulence trait is more strongly constrained by population genetic structure and will therefore respond to rising CO2 primarily through natural selection over generations, rather than through immediate phenotypic adjustment. This evolutionary constraint is underscored by the slight reduction in phenotypic variance for aggressiveness at high CO2 (Fig. 2a), which suggests environmental canalization (Taylor et al., 2017). Under this process, extreme CO2 conditions buffer phenotypic development, minimizing expression of the underlying genetic differences among isolates and reducing the available phenotypic variation for selection to act upon. Consequently, while high heritability indicates long‐term adaptive potential, this canalization may paradoxically slow short‐term evolutionary responses by shielding additive genetic variance from immediate selection pressures (Kristensen et al., 2020). The stark geographic variation in these ratios, ",
+      "textSha256": "7eded915826f5f3005453e096de420ee354129d0cc4ac08536142c17c43a978f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:80f32030c0259fe47c657076911d633169b9a04036fbcbc0569515b54193f939",
+      "text": "Addressing these questions requires consideration of the realistic environment in which foliar pathogens operate. The crop canopy microenvironment, where foliar pathogens such as P. infestans complete their infection cycle, is not a simple reflection of background atmospheric CO2. Respiratory activity from plants and soil can create a dynamic, hyperlocalized environment where nocturnal CO2 levels can periodically exceed ambient concentrations by hundreds of ppm (Franzaring et al., 2010). This could generate a fluctuating selective regime qualitatively different from the stable conditions typical of controlled experiments. Consequently, to uncover biologically realistic responses, studies must move beyond comparisons of ambient vs elevated CO2. Instead, examining phenotypic and genetic responses across a continuous environmental gradient is essential. This approach can reveal thresholds, physiological optima, and stress‐induced tipping points in pathogen biology that previous discrete treatment designs would miss.",
+      "textSha256": "80f32030c0259fe47c657076911d633169b9a04036fbcbc0569515b54193f939",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:82bd6feaaa5425aa053f65b10ea7905df429edacd8d4dca2c399fb7f668d2547",
+      "text": "To characterize the CO2 microenvironment where foliar pathogens naturally develop, continuous monitoring was conducted in a potato (Solanum tuberosum cv ‘Favorita’) field plot during the growing season at Fuzhou in 2022. Potatoes were planted with a row spacing of 30 cm and an in‐row plant spacing of 20–22 cm. CO2 concentrations were measured within the crop canopy (c. 40 cm above the soil surface) and in the ambient atmosphere (c. 1.0 m above the canopy) using a calibrated dual‐channel carbon dioxide sensor (Telaire T3000, ±5%). The system was calibrated daily with certified CO2 standards. Measurements were recorded every 10 min over five consecutive days to encompass varied weather conditions and capture diel cycles and multiday variation. This high‐resolution approach quantified the hyperlocalized, respiration‐driven CO2 elevations in crop canopies, providing essential ecological context for the controlled gradient experiment.",
+      "textSha256": "82bd6feaaa5425aa053f65b10ea7905df429edacd8d4dca2c399fb7f668d2547",
+      "section": "Canopy CO2 microenvironment monitoring",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:8667e2b77147f678139907f85a643dc25162155f26d3474eef2aac897d61331e",
+      "text": "eed the physiological optimum (c. 2000 ppm) for pathogen performance. Furthermore, the dynamic reshuffling of growth‐virulence correlations across the CO2 gradient suggests that models treating these traits as fixed parameters will fail to capture the context‐dependent evolution of pathogen strategies; instead, trait correlations must be allowed to vary with environmental conditions to realistically project disease dynamics under future climates. Our findings suggest a need to re‐evaluate how climate‐disease models are constructed. We recommend that future predictive frameworks should consider: (1) incorporating CO2 as a direct evolutionary variable, rather than treating it primarily as a modifier of host physiology or microclimate; (2) parameterizing models with nonlinear trait responses and trait correlations identified here, rather than assuming linear relationships; and (3) integrating geographic heterogeneity in adaptive potential (H : P ratios) to help forecast regional hotspots of evolutionary risk. For disease management and breeding, our findings highlight the potential value of developing CO2‐resilient strategies. This could include screening germplasm for resistance effe",
+      "textSha256": "8667e2b77147f678139907f85a643dc25162155f26d3474eef2aac897d61331e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:8d24f07e7a9584ef60055c06ca0f851bf84050489dc236494e92f4ce3a0d560a",
+      "text": "Climatic and geographic variables were obtained for each pathogen collection site. Annual mean temperature in the collection site was estimated from the mean temperature over 12 months as the published work (Wu et al., 2022). Latitude, longitude, and altitude were obtained from the National Greenhouse Data System (http://data.sheshiyuanyi.com/WeatherData/). To visualize the complex interactions among CO2, climate/geography variables, and pathogen traits, three‐dimensional response surfaces were initially modeled. For each trait (intrinsic growth rate and aggressiveness), a surface was modeled as a function of CO2 concentration and a single geographic/climatic variable, employing thin‐plate spline interpolation. The resulting data tables were exported for enhanced visualization. Final figures were generated using the 3D Colormap Surface module in Origin 2019 software (OriginLab Corp., Northampton, MA, USA).",
+      "textSha256": "8d24f07e7a9584ef60055c06ca0f851bf84050489dc236494e92f4ce3a0d560a",
+      "section": "Climate data and 3D‐visualization",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:948de536464972fe8e2d6316ab9c16f04d3a866f110c4867fd615f06e7f1d88a",
+      "text": "c), with a highly significant CO2 × Longitude interaction (F 4 = 5.35, P < 0.0001). A parallel but less pronounced pattern was observed for aggressiveness, which also exhibited stronger CO2‐driven increases at lower and higher temperatures, altitudes, and latitudes (Fig. 6e,f,h), and showed the greatest response at intermediate longitudes (Fig. 6g). These interactions are also supported by the ANOVA, showing all linear CO2 × climate and CO2 × geography interactions were highly significant – including CO2 × AMT (F 4 = 15.37, P < 0.0001), CO2 × Altitude (F 4 = 5.89, P < 0.0001), CO2 × Longitude (F 4 = 16.42, P < 0.0001), and CO2 × Latitude (F 4 = 20.02, P < 0.0001) – with additional support from the CO2 × AMT2 term (F 1 = 4.72, P = 0.030; Fig. 6e–h). The overall similarity in shape but attenuation in magnitude suggests that aggressiveness is influenced by the same environmental gradients as growth rate, though to a lesser degree.",
+      "textSha256": "948de536464972fe8e2d6316ab9c16f04d3a866f110c4867fd615f06e7f1d88a",
+      "section": "Trait responses are modulated by local climate and geography",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:a2adcc9d26d885dcdf454503fe9b15f8da0780d3d232abf7a102f96069941586",
+      "text": "eness at 2800 ppm suggests that costly virulence functions, often highly energetically expensive (Leitão, 2020), are particularly vulnerable to such stress, being sacrificed to maintain basal survival. This finding critically alters predictive models, which often assume monotonic increases (Gullino et al., 2018), by introducing a potential upper boundary to CO2‐driven pathogen enhancement, given that the CO2 concentrations inside the canopy can be 50% higher than in the atmosphere.",
+      "textSha256": "a2adcc9d26d885dcdf454503fe9b15f8da0780d3d232abf7a102f96069941586",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:a743b6a00941d8cc0567f1bafa6f43f8e35dd90dcfd331c90fe6cc8334581c55",
+      "text": "aggressiveness, defining geographic hotspots where concurrent climate changes could trigger unexpectedly severe disease outcomes. The modulating role of geographic gradients, particularly longitude, further confirms that evolutionary history and local adaptation precondition pathogen responses to global change, a pattern supported by spatial ecological theory (Höckerstedt et al., 2022).",
+      "textSha256": "a743b6a00941d8cc0567f1bafa6f43f8e35dd90dcfd331c90fe6cc8334581c55",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:a80abe9a54aa4e2775e1c19213311115e9235a90a57d2d67a9396311475b6d5d",
+      "text": "From an applied perspective, our risk assessment, which integrates population‐specific heritability, plasticity and their relative role across the geography enables targeted vulnerability mapping by identifying regional differences in evolutionary potential and CO2 responsiveness. Agricultural systems in warm, low‐elevation, and southerly regions, particularly those with high heritability for aggressiveness, may face disproportionately higher risks from amplified pathogen growth and aggressiveness under rising CO2. Crucially, our finding that pathogen traits follow a quadratic response to CO2 – rather than the commonly assumed linear or monotonic increase – carries profound implications for predicting future disease intensity. Most current epidemiological models parameterize climate effects as linear functions (Gullino et al., 2018; Singh et al., 2023), which may systematically overestimate disease risk at moderate CO2 elevations while underestimating the potential decline under extreme concentrations. Incorporating the nonlinear response curve identified here would substantially improve model accuracy, particularly under high‐emission scenarios where CO2 levels may approach or exc",
+      "textSha256": "a80abe9a54aa4e2775e1c19213311115e9235a90a57d2d67a9396311475b6d5d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:a8e3298928bb4bcec7b978715c496a9c79c3f8e79c1a23fe92ba4be2c7d7ce62",
+      "text": "To this end, we combined continuous microenvironment monitoring, controlled gradient experiments, and quantitative genetics on a geographically diverse collection of P. infestans isolates. We quantified the direct and interactive effects of a CO2 gradient (400–2800 ppm) with climate and geography on pathogen phenotypic variance, trait correlations, and the balance between plastic and genetic adaptive potential. We explicitly included extreme concentrations up to 2800 ppm as a critical methodological tool. While this exceeds projected 21st‐century atmospheric levels (Kabir et al., 2023), its purpose is not to predict a future climate but to robustly identify the shape of phenotypic response curves, pinpoint physiological optima, and reveal stress‐induced trade‐offs that may begin to manifest at lower, ecologically relevant concentrations. Such an approach is especially pertinent to agriculture, in which CO2 concentrations within the canopy and protected environments such as glasshouses are generally significantly elevated above atmospheric levels. Moreover, while 2800 ppm exceeds atmospheric projections, it remains relevant to agriculture: glasshouse CO2 can reach 1000–1500 ppm (Mam",
+      "textSha256": "a8e3298928bb4bcec7b978715c496a9c79c3f8e79c1a23fe92ba4be2c7d7ce62",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:a909f3225f10ea74be906ab627d684c30eca9ea323001af579b3678c88116d6c",
+      "text": "The New Phytologist Foundation remains neutral with regard to jurisdictional claims in maps and in any institutional affiliations.",
+      "textSha256": "a909f3225f10ea74be906ab627d684c30eca9ea323001af579b3678c88116d6c",
+      "section": "Disclaimer",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:b00968da50576f0aac364ddfa0dc6226335d628d1ff74b1c7a02ccb44f3c20f8",
+      "text": "The response of P. infestans to elevated CO2 was significantly modulated by local climatic and geographic conditions, revealing distinct and nonlinear interaction patterns that were statistically supported by significant interaction terms in the ANOVA (Table 1; Fig. 6). For the intrinsic growth rate, the response to CO2 peaked surprisingly at both the lower and higher ends of the temperature gradient, indicating the strongest amplification observed under more extreme thermal conditions rather than intermediate ones (Fig. 6a). This nonlinear modulation was corroborated by significant quadratic interactions involving CO2 2 × AMT (F 1 = 4.36, P = 0.037) and CO2 2 × AMT2 (F 1 = 4.10, P = 0.043). A similar U‐shaped pattern was evident across altitudes and latitudes, supported by a significant CO2 × Altitude interaction (F 4 = 5.96, P < 0.0001), and across latitude (Fig. 6d), where the linear CO2 × Latitude term was not significant (F 4 = 0.81, P = 0.517) but the quadratic CO2 × Latitude2 term was (F 1 = 5.32, P = 0.022), confirming the nonlinear relationship. (Fig. 6b,d). By contrast, across longitudinal gradients, growth rate showed the strongest response at intermediate values (Fig. 6",
+      "textSha256": "b00968da50576f0aac364ddfa0dc6226335d628d1ff74b1c7a02ccb44f3c20f8",
+      "section": "Trait responses are modulated by local climate and geography",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:b165284a15ac19d89cd896dcc4d038ed0f61bdaa027d11b649d8f1e11eea4f41",
+      "text": "Critically, the effect of rising CO2 may not occur in isolation but is embedded within a complex matrix of concurrent climate changes. Increased air temperature, altered precipitation patterns, and geographic gradients in other climatic factors can interact with CO2 (Miedaner & Juroszek, 2021; Singh et al., 2023), potentially creating synergistic, antagonistic, or threshold‐dependent effects on pathogen life cycles. For instance, warmer temperatures may accelerate pathogen growth rates (Miller et al., 2022), possibly amplifying any positive effects of elevated CO2 or pushing organisms beyond their thermal optima. Furthermore, geographic origin can dictate the evolutionary history and adaptive capacity of pathogens (Mullett et al., 2023), implying that populations from different climatic and geographic backgrounds may possess distinct genetic tools to cope with CO2 change. Therefore, a unidimensional focus on studying CO2 alone is insufficient, and predicting future disease risk requires a framework that integrates these interacting climatic and geographic modulators.",
+      "textSha256": "b165284a15ac19d89cd896dcc4d038ed0f61bdaa027d11b649d8f1e11eea4f41",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:b8d841497a0d76153c03de0496dafba7ad52cda636d53c73e5819065eef6bb55",
+      "text": "Among plant pathogens, the oomycete Phytophthora infestans stands as a model organism of exceptional economic, societal, and scientific importance. Phytophthora infestans is the causal agent of potato and tomato late blight. It has historically shaped human societies (e.g. the Irish Potato Famine) (Turner, 2005) and continues to cause multibillion‐dollar annual losses globally (Wang et al., 2026), therefore requiring intensive fungicide use for control. The pathogen is renowned for its high evolutionary potential, driven by a mixed reproductive system and considerable genome plasticity (Usher, 2019; Zaffaroni et al., 2024; Wang et al., 2025), enabling rapid adaptation to host resistance and environmental change (Wu et al., 2020). Consequently, it represents an ideal system to investigate how a climatically sensitive environmental variable such as CO2 might influence pathogen evolution and epidemiology. As established in previous studies, elevated CO2 can alter plant disease outcomes (Sanchez‐Lucas et al., 2023), these publications have predominantly focused on tripartite interactions (host–pathogen–environment) associated with changes in host resistance or microclimate (Bazinet et ",
+      "textSha256": "b8d841497a0d76153c03de0496dafba7ad52cda636d53c73e5819065eef6bb55",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:bab01ea7ee900573dc1001a354cff7b7e2a9f58094e4788c9f803d819ae6115b",
+      "text": "A multifactorial ANOVA confirmed CO2 concentration had a highly significant effect on both growth rate (F = 3393.46, P < 0.0001) and aggressiveness (F = 12106.2, P < 0.0001; Table 1). The quadratic term (CO2 2) was also highly significant for both traits (growth rate: F 1 = 125.58, P < 0.001; aggressiveness: F 1 = 86.89, P < 0.001; Table 1), confirming the nonlinear nature of the phenotypic responses. Geographic population and isolate genotype also had highly significant main effects (all P < 0.0001). Furthermore, significant Population × CO2 and Isolate × CO2 interactions (all P < 0.0001) confirmed strong genotype‐by‐environment (G × E) interactions.",
+      "textSha256": "bab01ea7ee900573dc1001a354cff7b7e2a9f58094e4788c9f803d819ae6115b",
+      "section": "Elevated CO2 reduces phenotypic variance in aggressiveness",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:c4b09abf1c7e9b0ed432449710c9666061f873e183c4667df8596e645f5d4474",
+      "text": "The association between elevated CO2 and pathogen traits followed a consistent nonlinear pattern across all seven geographic populations (Fig. 3). This consistency across genetically distinct populations (Figs S2, S3) indicates a universal physiological optimum for P. infestans in response to CO2 concentration. Intrinsic growth rate increased markedly from 400 to c. 1200 ppm, plateaued near 2000 ppm, and declined above this concentration (Fig. 3a). Aggressiveness showed a similar trajectory: a sharp increase from 400 to 1200 ppm, saturation near 2000 ppm, and a subsequent decline when concentrations increased further in all populations (Fig. 3b). This shared quadratic pattern was well‐supported by a quadratic polynomial model for both traits across populations (see fitted curves in Figs S2, 3), confirming a significant nonlinear relationship.",
+      "textSha256": "c4b09abf1c7e9b0ed432449710c9666061f873e183c4667df8596e645f5d4474",
+      "section": "Pathogen traits show a shared nonlinear response to CO2",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:c73de3d0dc9a656be6e6fc912afdab66589ed2299c6b22c1802fbab33f2ad5f6",
+      "text": "The adaptive response of pathogens to such interactions among environmental drivers is governed by two fundamental and often opposing mechanisms: immediate phenotypic plasticity and long‐term genetic adaptation (Kristensen et al., 2020; Mai, 2024). Phenotypic plasticity allows an individual isolate to adjust its physiology in real time, providing a first line of defense against ecological stresses (Fox et al., 2019). Genetic adaptation to these ecological stresses, however, relies on existing heritable variation within a population upon which selection can act over generations, leading to allelic dynamics and evolutionary change (Zelder & Hauer, 2000; Kristensen et al., 2020). Populations with high genetic diversity and heritability in functional traits possess a greater evolutionary reservoir to adapt rapidly, potentially posing a higher long‐term threat to ecosystems in a changing climate, whereas plasticity‐dominated populations may show greater immediate resilience to both climate change and pathogen pressure but less capacity for genetic adaptation (Wu et al., 2023). On the other hand, the balance between these mechanisms determines both the immediate resilience and long‐term ",
+      "textSha256": "c73de3d0dc9a656be6e6fc912afdab66589ed2299c6b22c1802fbab33f2ad5f6",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:c85ee9c35337e3bc14c8bfa023fe7e91f54286f5ea41797c4df00acad766b275",
+      "text": "The objectives of this study were to test the following hypotheses, each grounded in life‐history and environmental stress theory (Stearns, 1998; Roff, 2002; Kristensen et al., 2020): (1) CO2 nonlinearly regulates pathogen growth and aggressiveness, with an optimum below extreme levels, consistent with the concept of physiological optima in response to environmental gradients (Gullino et al., 2018); (2) elevated CO2 reduces the phenotypic variance and genetic contribution to aggressiveness, driving populations toward phenotypic homogeneity through environmental canalization (Taylor et al., 2017); (3) CO2 fundamentally decouples the growth–virulence life‐history strategy, with the strongest trade‐off occurring at optimal growth conditions, as predicted by resource allocation theory (Maynard et al., 2019; Treseder et al., 2021); and (4) populations exhibit significant geographic variation in heritability and plasticity, defining divergent adaptive risks under future climates (Höckerstedt et al., 2022; Mullett et al., 2023).",
+      "textSha256": "c85ee9c35337e3bc14c8bfa023fe7e91f54286f5ea41797c4df00acad766b275",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:d741d22b48d0c81c9b6b9efb6ff7af20d35f88afed11b332055d50c8f5ce18f4",
+      "text": "Continuous monitoring revealed significant diel and multiday variation in CO2 concentration within the crop canopy relative to the ambient atmosphere (Fig. 1). Statistical comparison using a paired t‐test confirmed that canopy CO2 levels were significantly higher than atmospheric levels during nocturnal periods (t = 37.83, df = 715, P < 0.0001; Fig. 1b,c). Canopy CO2 levels were consistently elevated at night, peaking around midnight, and exhibited a greater amplitude of fluctuation (400–700 ppm) than atmospheric concentrations, which varied only moderately (400–500 ppm; Fig. 1b,c). Concentrations declined sharply at sunrise, reaching a minimum during peak daytime photosynthesis. This quantification revealed a hyperlocalized canopy environment with periodic CO2 elevations, confirming that pathogens such as P. infestans develop under a quantitatively distinct, diurnally fluctuating CO2 regime.",
+      "textSha256": "d741d22b48d0c81c9b6b9efb6ff7af20d35f88afed11b332055d50c8f5ce18f4",
+      "section": "Canopy CO2 microenvironment exhibits significant diel fluctuation",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:dd71eca7cf00604c3e8ba7e09a2efb3a164abf4d87219d42ca0c270c4318b987",
+      "text": "L‐NY and HL collected CO2 concentration data, generated growth rate and pathogenicity data, analyzed data and wrote the manuscript. MX, ZF and YW generated growth rate data. JZ conceived, designed and supervised the experiments, analyzed the data and wrote the manuscript. L‐NY and HL contributed equally to this work.",
+      "textSha256": "dd71eca7cf00604c3e8ba7e09a2efb3a164abf4d87219d42ca0c270c4318b987",
+      "section": "Author contributions",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:ec64b8a862bc65cb98deaa41113dbecccc8a486e408252bb18ab89f32ac73ecd",
+      "text": "Analysis of heritability (H) and plasticity (P) revealed a strong genetic basis for phenotypic variation (Table 2). For both intrinsic growth rate and aggressiveness, broad‐sense heritability accounted for > 50% of the total phenotypic variance. However, the balance between H and P differed markedly between traits. For the intrinsic growth rate, average heritability (H = 0.525) and plasticity (P = 0.435) were comparable (mean H : P = 1.38). By contrast, for aggressiveness, average heritability (H = 0.526) substantially exceeded plasticity (P = 0.299), yielding a higher mean H : P ratio (2.43). Considerable interpopulation variation was also observed, with very high H : P ratios for aggressiveness in Nanning and Xiapu populations (> 4.0) and low H : P ratios (< 1.0) for aggressiveness in Kunming and Fuzhou populations.",
+      "textSha256": "ec64b8a862bc65cb98deaa41113dbecccc8a486e408252bb18ab89f32ac73ecd",
+      "section": "Heritability exceeds plasticity for aggressiveness",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:ee6d8f99a1cbe010808e429c6d67b6b743aca2d35200bcdfadb99c5add9620b9",
+      "text": "which may also contribute to geographic variation in pathogen responses (Singh et al., 2023). Embracing this integrated approach will be crucial for developing predictive models and resilient strategies to safeguard ecosystem health and global food security.",
+      "textSha256": "ee6d8f99a1cbe010808e429c6d67b6b743aca2d35200bcdfadb99c5add9620b9",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:f8ba72dbca4a6847dffc44773e16c0aafdb32ff2f126acbe1a7144c1dbdbed3c",
+      "text": "ctive under future CO2 regimes, adjusting fungicide deployment schedules to account for CO2‐driven shifts in pathogen life‐history strategies, and considering monitoring programs in identified geographic hotspots. Furthermore, breeding programs may benefit from considering not only host resistance but also the potential for pathogen trait decoupling, in which fast‐growing and highly aggressive pathotypes may require different containment strategies.",
+      "textSha256": "f8ba72dbca4a6847dffc44773e16c0aafdb32ff2f126acbe1a7144c1dbdbed3c",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:fdb090e408424d277b10e31293c03a95234b31fc90b2580f0a064c59aae06354",
+      "text": "The key discovery of a consistent quadratic response of both growth and aggressiveness to CO2 indicates a universal physiological optimum beyond which performance declines. This nonlinear pattern suggests that while moderate CO2 elevation can promote pathogen proliferation and damage potential, the extreme concentrations projected for later this century (Gullino et al., 2018; Kabir et al., 2023) may not translate to proportionally higher disease risk. This potential upper limit to CO2‐driven pathogen enhancement is particularly relevant given the hyperlocalized canopy environment, where nocturnal CO2 levels can periodically exceed atmospheric concentrations by c. 50% (Fig. 1). Our field monitoring shows that nocturnal spikes periodically exceed the lower end of our experimental gradient, raising important questions about how transient, rather than sustained, exposure shapes pathogen evolution. Could repeated nocturnal spikes pre‐acclimate isolates, or shift trait optima compared to stable high‐CO2 conditions? Future studies must incorporate diurnal CO2 fluctuations to better predict how respiratory pulses in crop canopies may accelerate or modulate pathogen adaptation under future ",
+      "textSha256": "fdb090e408424d277b10e31293c03a95234b31fc90b2580f0a064c59aae06354",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:fdb2e2fa770ec806b62932328c582c133cfe51b1ffbe4d8beb6e1a6873b56303",
+      "text": "atha et al., 2014; Pan et al., 2019), and nocturnal canopy CO2 in dense crops can exceed ambient by hundreds of ppm (Franzaring et al., 2010). Thus, our gradient spans from ambient to concentrations occurring in managed or micro‐environments, grounding our conclusions in a biologically meaningful range.",
+      "textSha256": "fdb2e2fa770ec806b62932328c582c133cfe51b1ffbe4d8beb6e1a6873b56303",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1111/nph.71669:ff98b5cd7af4bed9cfe8f1477178f70bcd43721977485df8639e8e1a27dc2ce6",
+      "text": "verlaid with the fitted quadratic curves validated the use of the quadratic model for estimating CO2 response. On the other hand, the association between the intrinsic growth rate and aggressiveness across the geographic gradient was best described by a linear relationship.",
+      "textSha256": "ff98b5cd7af4bed9cfe8f1477178f70bcd43721977485df8639e8e1a27dc2ce6",
+      "section": "Quantitative genetic and statistical analysis",
+      "source": {
+        "pmcid": "PMC13831605",
+        "doi": "10.1111/nph.71669",
+        "url": "https://doi.org/10.1111/nph.71669",
+        "title": "Elevated CO2 drives nonlinear trait responses and reshapes growth‐virulence trade‐offs in a plant pathogen",
+        "authors": [
+          "Li‐Na Yang",
+          "Hao Liu",
+          "Meng Xie",
+          "Zhiguo Fang",
+          "Yangmei Wang",
+          "Jiasui Zhan"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13831605/fullTextXML",
+        "retrievalSha256": "910071d53cdda52ee4835573a91e90a423695f7be564f6f51b81521585b1056e"
+      },
+      "conceptVector": {
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

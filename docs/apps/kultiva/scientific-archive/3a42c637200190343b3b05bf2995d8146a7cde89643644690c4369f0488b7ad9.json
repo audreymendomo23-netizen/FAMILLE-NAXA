@@ -1,0 +1,1883 @@
+{
+  "source": {
+    "pmcid": "PMC13818135",
+    "doi": "10.1039/d6ra11729e",
+    "url": "https://doi.org/10.1039/d6ra11729e",
+    "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+    "authors": [
+      "Tran Thanh Tam Toan",
+      "Do Mai Nguyen",
+      "Vo Chau Ngoc Anh",
+      "Dinh Tuan",
+      "Hien Y Hoang",
+      "Van-Phuong Nguyen",
+      "Anh-Quang Dao"
+    ],
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+    "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+  },
+  "fragments": [
+    {
+      "id": "10.1039/d6ra11729e:02ecd2ad095025f4076630541d5bd48d983d25d4990eb17a4868e4cab7839466",
+      "text": "To address these challenges, electrochemical sensing has emerged as a compelling alternative, offering rapid response, cost-effectiveness, and the potential for decentralized analysis.10–14 Specifically, Differential Pulse Voltammetry (DPV) is widely used for trace detection of organic molecules due to its ability to suppress background charging currents, thereby significantly improving the limit of detection.15 However, the direct electro-oxidation of CIP at conventional electrodes, such as bare glassy carbon electrodes (GCEs), is often hindered by high overpotentials and sluggish electron-transfer kinetics.16 Furthermore, the accumulation of carbonaceous residues during the oxidation process often leads to electrode fouling. These limitations necessitate the architectural engineering of the electrode interface with advanced nanomaterials to facilitate charge transfer and enhance catalytic efficiency.12–14",
+      "textSha256": "02ecd2ad095025f4076630541d5bd48d983d25d4990eb17a4868e4cab7839466",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:0b4564a6f87707cdd380e777f151badfda4ecb10a7ef916ef8840c83f77a9f70",
+      "text": "The analytical quantification of ciprofloxacin (CIP), a potent second-generation fluoroquinolone antibiotic, is regarded as a fundamental necessity in pharmaceutical quality control and environmental monitoring.1,2 Due to its exceptional efficacy against a broad spectrum of pathogens, CIP is one of the most widely prescribed antibiotics globally; however, its persistence and frequent detection in environmental water systems have raised significant concerns about the acceleration of antimicrobial resistance.3,4 Consequently, the development of robust, sensitive, and selective analytical platforms for the determination of CIP is essential for safeguarding public health.5 While traditional techniques such as high-performance liquid chromatography (HPLC)6,7 and various spectroscopic methods8 provide reliable results, they are limited by high operational costs, the consumption of hazardous organic solvents, and time-intensive sample preparation protocols.9",
+      "textSha256": "0b4564a6f87707cdd380e777f151badfda4ecb10a7ef916ef8840c83f77a9f70",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:0bce601f343e303bcbe855a7ce25fbb9dc8ed74a8c2fb08f0a245255f225509b",
+      "text": "Based on the established linear model, the limit of detection for CIP was mathematically calculated to be 0.034 µM. The standard statistical formula (3σ/S) was utilized for this theoretical derivation, where σ represents the standard deviation of the blank response and S represents the slope of the calibration curve. It is explicitly clarified that this 0.034 µM value strictly represents a theoretical statistical threshold derived from the regression data. In contrast, the concentration of 0.1 µM designates the lowest experimentally measured point within the linear dynamic range. This experimental calibration point practically aligns with the limit of quantification, ensuring absolute quantitative reliability. Experimental measurements below this 0.1 µM experimental boundary were deliberately excluded from the linear model to prevent analytical variance. This satisfactory level of sensitivity is reasonably attributed to the synergistic electrocatalytic effect of the composite material. Rapid electron transfer is facilitated by the highly conductive silver nanoparticles, while abundant active sites for the preconcentration of CIP molecules are provided by the highly porous carbon mi",
+      "textSha256": "0bce601f343e303bcbe855a7ce25fbb9dc8ed74a8c2fb08f0a245255f225509b",
+      "section": "Linear range and limit of detection",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:0c2b7e09bed8011a4939559b96486ba8ceb3f16ca8ef64d1c870365291245e6d",
+      "text": "To align with the principles of green chemistry, fabricating these carbon microspheres from renewable biomass is a highly practical strategy. Rice straw (RS) is a widely available agricultural waste rich in carbon.18,19 By utilizing a simple one-pot hydrothermal treatment, this raw biomass can be efficiently converted into rice straw-derived carbon microspheres (RSCM). Using this agricultural byproduct not only offers an eco-friendly waste management solution but also yields a stable carbon matrix.18,19 Consequently, these functionalized carbon microspheres serve as an excellent structural template to anchor and support metallic nanostructures, ultimately enhancing the overall performance of the electrochemical sensor.23",
+      "textSha256": "0c2b7e09bed8011a4939559b96486ba8ceb3f16ca8ef64d1c870365291245e6d",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:0d0939f0daacaa41c127a534a91090230ac180cb8ed3cc72395dcd8405541dd3",
+      "text": "This structural integration is further substantiated by morphological observations and elemental analysis (Fig. 1b and c). The carbon carrier exhibits a highly porous, “walnut-like” spherical architecture with a diameter ranging from 800 nm to 1 µm, significantly expanding the electrochemically accessible surface area. Using high-magnification SEM images and EDX mapping, the uniform distribution of AgNPs across the carbon microspheres is explicitly verified. The elemental composition is quantitatively confirmed by the EDX spectrum (Fig. 1c), where the dominant presence of carbon (43.1 wt%) and oxygen (30.8 wt%) from the biomass precursor is detected, along with the targeted silver dopant (1.0 wt%) and trace minerals (Si, Na, Mg, Ca). The presence of these trace minerals is an inherent characteristic of the natural rice straw precursor. These elements are stably encapsulated within the carbon matrix. The intended application of this sensor is strictly limited to ex vivo environmental and physiological fluid analysis. Therefore, the stringent purity requirements necessary for in vivo medical implants are not applicable. The electrocatalytic integrity of the sensor is not compromised ",
+      "textSha256": "0d0939f0daacaa41c127a534a91090230ac180cb8ed3cc72395dcd8405541dd3",
+      "section": "Characterization",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:0fba46049fe11b092492c2a52f7278442f01e745e76a65b99e896561f23ce942",
+      "text": "This chemical transition was visually confirmed by the color change of the mixture from light yellow to dark brown.27",
+      "textSha256": "0fba46049fe11b092492c2a52f7278442f01e745e76a65b99e896561f23ce942",
+      "section": "The preparation of Ag–RSCM",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:139b6913d13029a2f893e1e893fbcfed2037489055c2040493054caf288c5e1c",
+      "text": "To properly contextualize the scientific value and the practical application of this research, the analytical performance of the proposed Ag–RSCM/GCE was systematically compared with a range of recently reported modified electrodes, as summarized in Table 1. Highly competitive analytical performance is demonstrated by the calculated LOD (0.034 µM) and the linear dynamic range. These metrics are situated well within the standard operational requirements for trace analysis, exhibiting parity with or slight improvements over several existing sensing architectures, including f-MWCNT/PANI (0.08 µM), MnO2/ZnO (0.21 µM), Cu/Ce-MOF/NZP (0.14 µM), and AgNPs-CB-Ch (0.48 µM).",
+      "textSha256": "139b6913d13029a2f893e1e893fbcfed2037489055c2040493054caf288c5e1c",
+      "section": "Linear range and limit of detection",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:1f1f0103bc1a1c41b81044a41e2df999e2f81ebadd3aa122663592e4599ffce0",
+      "text": "Optimizing the supporting electrolyte's pH is critical for maximizing sensor performance, as it directly influences both the analyte's protonation state and the electron-transfer kinetics at the electrode surface. In this study, the electrochemical behavior of 5.0 µM CIP at the Ag–RSCM/GCE was monitored by CV in 0.1 M BRBS over a broad pH range from 3.0 to 9.0.",
+      "textSha256": "1f1f0103bc1a1c41b81044a41e2df999e2f81ebadd3aa122663592e4599ffce0",
+      "section": "pH effect",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:26c7b84ed0af68bb451f4da47c0efc18ca99ee0f4f1924dc5d99ef0681a272a3",
+      "text": "A non zero intercept is observed in the Ipversus ln ν plot. This specific logarithmic dependence is theoretically attributed to the heterogeneous adsorption energies within the highly porous carbon architecture. To ascertain the predominant mass transport regime, the standard kinetic models were statistically evaluated. A superior linear fit is exhibited by the Ipversus ν plot (R2 = 0.999) compared to the Ipversus ν1/2 model (R2 = 0.997). While these statistical metrics are closely aligned, the adsorption-controlled mechanism is conclusively substantiated when this linear regression is coupled with the aforementioned logarithmic dependence (Ipversus ln ν) and the intrinsic physical properties of the composite.34 The exceptionally high surface area and the presence of interconnected porous channels within the carbon microsphere scaffold inherently drive the preconcentration and strong immobilization of the target analyte at the electrocatalytic boundary prior to electron transfer. The convergence of this physical architecture with the theoretical and statistical kinetic models definitively establishes an adsorption-governed electrooxidation pathway.",
+      "textSha256": "26c7b84ed0af68bb451f4da47c0efc18ca99ee0f4f1924dc5d99ef0681a272a3",
+      "section": "Influence of scan rate",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:29be0bebaa64476336a2d1bbb66acf0d222ac55ab6292400baceb8ddc5b6121a",
+      "text": "The microstructural and chemical characteristics of the synthesized Ag–RSCMs composite are comprehensively presented in Fig. 1. Initially, the phase composition was elucidated by the XRD patterns (Fig. 1a). For the bare RSCMs, a broad diffraction band spanning from 2θ = 20° to 30° is observed, by which a typical amorphous carbon framework is characterized. Upon the incorporation of the silver precursor, this amorphous signature is preserved, but it is accompanied by the emergence of highly intense crystalline peaks at 2θ ≈ 27.8°, 32.3°, 46.3°, 54.9°, and 57.5°. These diffraction signals are precisely indexed to the (111), (200), (220), (311), and (222) crystal planes of the face-centered cubic structure of silver chloride (AgCl) (JCPDS No. 31-1238). As widely documented in biomass-mediated green synthesis, the simultaneous formation of metallic silver and silver chloride is inevitably induced by the spontaneous reaction between the silver precursor and endogenous chloride ions naturally present in the raw rice straw. This mechanism is firmly corroborated by the detection of 0.4 wt% Cl in the subsequent EDX analysis. Consequently, a synergistic Ag/AgCl heterostructure is formed in s",
+      "textSha256": "29be0bebaa64476336a2d1bbb66acf0d222ac55ab6292400baceb8ddc5b6121a",
+      "section": "Characterization",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:2d92c6538395bd327b9441aeb9b6c09914a4cca2429876073ea651b971294d81",
+      "text": "To rigorously assess the practical validity and clinical applicability of the proposed Ag–RSCM/GCE sensing platform, human urine samples were used as the complex biological matrix. A total of four fresh urine specimens were collected from four distinct, healthy volunteers residing in Hue City, Central Vietnam. All sampling procedures adhered strictly to established ethical laboratory protocols.",
+      "textSha256": "2d92c6538395bd327b9441aeb9b6c09914a4cca2429876073ea651b971294d81",
+      "section": "The preparation of practical samples",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:3446c5018ea3fdf2f51432474ada35abcaa2e6bc313a1ed0bf664caed57c41ca",
+      "text": "The operational stability and repeatability of an electrochemical sensor are paramount, dictating its suitability for continuous, reliable real-world applications. These characteristics inherently depend on the robustness of the electrode modifier and its resistance to surface passivation due to irreversible adsorption of oxidation products. In this study, the repeatability of the engineered Ag–RSCM/GCE platform was systematically evaluated by recording five consecutive DPV scans in the presence of CIP at three distinct concentration levels: 0.1 µM, 1.0 µM, and 10.0 µM, as presented in Fig. 6a–c, respectively.",
+      "textSha256": "3446c5018ea3fdf2f51432474ada35abcaa2e6bc313a1ed0bf664caed57c41ca",
+      "section": "Repeatability",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:34fefd0f17ad9e44acb8d659ae32d7d58af9e8e389602bcc128b44cca1e15344",
+      "text": "The linear relationship between the peak potential (Ep) and the natural logarithm of the scan rate (ln v) was analyzed for kinetic quantification (Fig. 4b). Laviron's theory for irreversible systems was applied.33 An excellent linear fit was exhibited by the extracted data. Eqn (3.2) was obtained:3.2Ep (V) = (0.0252 ± 0.0008) ln ν + (0.9421 ± 0.0012) R2 = 0.995",
+      "textSha256": "34fefd0f17ad9e44acb8d659ae32d7d58af9e8e389602bcc128b44cca1e15344",
+      "section": "Influence of scan rate",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:35e492fccdbdd440d85739370580d0a57b84d31b6b243006b6dcec7356c0d7aa",
+      "text": "nation in human urine samples was demonstrated, with recovery rates (97–103%) being statistically comparable to standard HPLC methods within this initial small cohort. However, it is explicitly acknowledged that the practical validation is currently limited to four samples. Consequently, while a sustainable and cost-efficient analytical paradigm is presented, comprehensive real-world applicability and definitive equivalence to HPLC must be rigorously established through future large-scale clinical investigations.",
+      "textSha256": "35e492fccdbdd440d85739370580d0a57b84d31b6b243006b6dcec7356c0d7aa",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:361d46f2c1d751587d68a1a2436955f9ffd038242626aee0c43a326322d2e04c",
+      "text": "For the recovery assessments, spiked urine samples were prepared to evaluate the sensor's accuracy. In this procedure, 1.0 mL of the raw urine sample was deliberately fortified with a known, standard concentration of ciprofloxacin (CIP) to achieve a final target concentration in the analytical volume. This fortified sample was then processed identically to the blank, mixed with 2.0 mL of BRBS, diluted to 10.0 mL with DI water, centrifuged, and filtered through the membrane. The quantification of CIP in both non-spiked and spiked biological samples was subsequently conducted using the standard-addition method, employing the developed DPV technique. This protocol was meticulously designed to rigorously assess the sensor's robustness, selectivity, and signal stability in a realistic, complex physiological environment.",
+      "textSha256": "361d46f2c1d751587d68a1a2436955f9ffd038242626aee0c43a326322d2e04c",
+      "section": "The preparation of practical samples",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:37ad20700dd578a48ca33ee04a853d885560b887d91009f9d04717addc782d6b",
+      "text": "In this study, a highly sensitive and sustainable electrochemical sensor (Ag–RSCM/GCE) was developed for the precise determination of ciprofloxacin (CIP). The fundamental novelty of this work is represented by the synergistic coupling of rice straw-derived CMs and silver nanoparticles, which were synthesised and integrated simultaneously through a streamlined, one-pot hydrothermal process. By this eco-friendly approach, a clean and highly active catalytic surface is ensured, while the environmental footprint of sensor fabrication is significantly minimised. The scientific value of this research is demonstrated by the systematic elucidation of the Ag–RSCM interface, which profoundly accelerates electron-transfer kinetics during CIP oxidation. Driven by the urgent demand for “green” analytical tools, this platform was engineered to deliver superior performance in complex pharmaceutical matrices. Ultimately, the practical reliability of the fabricated sensor was successfully validated by analyzing commercial CIP tablets. Consequently, this work establishes a cost-effective, highly efficient, and environmentally benign methodology for modern pharmaceutical surveillance.",
+      "textSha256": "37ad20700dd578a48ca33ee04a853d885560b887d91009f9d04717addc782d6b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:3d71fc3e1a1e60a9f074b4aab1712222be33b5dc9e77e5182e99c79cfde7981a",
+      "text": "The integration of silver nanoparticles (AgNPs) onto a carbon microsphere (CM) framework is hypothesised to overcome the inherent limitations of each individual material. Although exceptional conductivity and the ability to lower the activation energy of redox reactions are possessed by AgNPs, their standalone application is severely restricted by a high tendency to agglomerate, by which the electroactive surface area is significantly diminished. Conversely, while carbon microspheres provide excellent structural stability and a large specific surface area, their intrinsic electrocatalytic activity is often insufficient for trace-level detection. Therefore, a strategic combination of these two components is required to construct a high-performance heterointerface with synergistic electrocatalytic properties.",
+      "textSha256": "3d71fc3e1a1e60a9f074b4aab1712222be33b5dc9e77e5182e99c79cfde7981a",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:401a7a318aff26efb7d6bbc1735b8099f2edf7fe30dd316191e6a938a5daf6a7",
+      "text": "itu. While the highly crystalline AgCl phase dominates the macroscopic diffraction pattern, the electrocatalytic integrity of the composite is fundamentally driven by this entire hybrid network. For clarity and strict alignment with green nanotechnology conventions, this functional heterostructure is collectively referred to as green-synthesized silver nanoparticles (AgNPs) throughout the present study. As corroborated by recent literature, the amorphous carbon matrix serves as a robust structural barrier, preventing AgNP agglomeration and maintaining phase stability.",
+      "textSha256": "401a7a318aff26efb7d6bbc1735b8099f2edf7fe30dd316191e6a938a5daf6a7",
+      "section": "Characterization",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:42e118f663e26a1af11adaddf2b798b04ef88b5b872d46c0b509c88680f10162",
+      "text": "The theoretical slope for a completely irreversible anodic process is defined by Laviron's equation as RT/(αnF). The universal gas constant (R) is established at 8.314 J K−1 mol−1. The standard ambient temperature (T) is set at 298.15 K. The Faraday constant (F) is recorded as 96 485 C mol−1. The product of the electron transfer coefficient (α) and the electron-transfer number (n) is represented by the variable αn. The αn value was calculated to be 1.019 from the experimental regression slope of 0.0252 V. An electron transfer coefficient (α) of 0.5 is standardly assumed for a completely irreversible reaction. Consequently, the number of exchanged electrons (n) was mathematically derived as 2.038. This value was approximated to 2.",
+      "textSha256": "42e118f663e26a1af11adaddf2b798b04ef88b5b872d46c0b509c88680f10162",
+      "section": "Influence of scan rate",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:44f86dc8025dc0d3eaea58a7b2ff497c22564b25fadaa1832ffdeb846206b4fc",
+      "text": "To effectively mitigate the inherent matrix effects typical of biological fluids, such as proteins, uric acid, and diverse inorganic salts, a standardized sample pretreatment protocol was systematically implemented. Initially, 1.0 mL of the raw urine specimen was meticulously combined with 2.0 mL of BRBS (pH 6.0), and the resulting mixture was subsequently diluted to a final precise volume of 10.0 mL utilizing ultra-pure deionized (DI) water. To ensure absolute clarity and remove suspended particulate matter and cellular debris, the diluted solution was centrifuged and then carefully filtered through a microporous membrane. This filtrate served as the non-spiked (blank) test solution.",
+      "textSha256": "44f86dc8025dc0d3eaea58a7b2ff497c22564b25fadaa1832ffdeb846206b4fc",
+      "section": "The preparation of practical samples",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:47b881c6302ab4e653dedecc30d69e6b97944327d72e832fb82103fa8135e312",
+      "text": "To ensure the highest analytical precision and reproducibility throughout the experimental procedures, all chemical reagents used in this study were of analytical grade and employed directly without further purification. Ciprofloxacin (CIP, ≥98%), ascorbic acid, uric acid, paracetamol, and dopamine hydrochloride were procured from Sigma-Aldrich (USA). The metallic precursor, silver nitrate (AgNO3, ≥99.0%), and various inorganic salts used for interference studies, including iron(iii) chloride (FeCl3), magnesium chloride (MgCl2), ammonium sulfate ((NH4)2SO4), and calcium nitrate (Ca(NO3)2), were obtained from Merck (Germany).",
+      "textSha256": "47b881c6302ab4e653dedecc30d69e6b97944327d72e832fb82103fa8135e312",
+      "section": "Chemicals",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:492dc8462708160aea53845dd3f32b2f95b034ef70b973eaa0a0ccea5cc26bcf",
+      "text": "Rice Straw-derived Carbon Microspheres (RSCM) were synthesized via a one-step hydrothermal carbonization process.26 Raw rice straw, sourced from Hue, Vietnam, was washed with DI water, dried at 80 °C, and ground into fine fragments. Exactly 2.0 g of the biomass was dispersed in 50.0 mL of DI water under constant stirring. The suspension was sealed in a high-pressure vessel. Hydrothermal treatment was conducted at 180 °C for 24 hours. The resulting sub-micro RSCM were separated by centrifugation. A light-yellow solid residue was yielded.",
+      "textSha256": "492dc8462708160aea53845dd3f32b2f95b034ef70b973eaa0a0ccea5cc26bcf",
+      "section": "The preparation of Ag–RSCM",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:49c68120ec1078a2c906a41ffbecb0d750979b7ee7f710f8df4989ff5b02a262",
+      "text": "As illustrated in Fig. 5a, the voltammetric responses were recorded under the optimized conditions (0.1 M BRBS, pH 6.0) upon successive additions of the target analyte. A systematic and proportional enhancement in the anodic peak current is clearly observed as the CIP concentration increases from 0.1 to 10.0 µM. Throughout these additions, the oxidation peak maintains a well-defined morphology and a highly stable peak potential. This consistent behavior suggests that the Ag–RSCM hybrid provides a robust electrocatalytic interface that maintains signal stability and resists oxidation by product accumulation during continuous measurements.",
+      "textSha256": "49c68120ec1078a2c906a41ffbecb0d750979b7ee7f710f8df4989ff5b02a262",
+      "section": "Linear range and limit of detection",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:4c226d041d3341acc87560f6d36d379fb7a067fc2ae3cefde4df08c33d1dbf31",
+      "text": "Tran T. T. Toan: experimental work, data curation, investigation, and writing – original draft, writing – reviewing and editing. Do M. Nguyen: conceptualization, project administration and writing – review and editing. Vo C. N. Anh: conceptualization, project administration, and writing – review and editing. Dinh Tuan: experimental investigation and writing – review. Hien Y. Hoang: supervision, conceptualization, data curation, and writing – review and editing. Van P. Nguyen: supervision, experimental work, data curation, writing – review and editing. Anh Q. Dao: conceptualization, project administration, supervision, investigation, and writing – review and editing.",
+      "textSha256": "4c226d041d3341acc87560f6d36d379fb7a067fc2ae3cefde4df08c33d1dbf31",
+      "section": "Author contributions",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:4d2507ab22426986a268614633b3fd54455efa87345b1549bcd71e57e1921bac",
+      "text": "A comprehensive statistical evaluation was subsequently conducted to compare the performances of the two distinct analytical methodologies. A paired-samples t-test was applied to the recovery data obtained with both the DPV and HPLC methods. The statistical analysis generated a t(3) = 0.44, p = 0.69 > 0.05. Because the calculated p-value is substantially greater than the standard 0.05 significance threshold (p > 0.05), a preliminary statistical agreement between the two analytical methodologies is suggested. However, the inherent limitation associated with the small sample size (n = 4) is fully acknowledged. A comprehensive validation utilizing a significantly larger sample cohort is required to establish definitive statistical equivalence.",
+      "textSha256": "4d2507ab22426986a268614633b3fd54455efa87345b1549bcd71e57e1921bac",
+      "section": "Practical samples",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:54bbb17f447570a48388c1d358bfdc5066ee47afadc921da659239443959691b",
+      "text": "The supporting electrolyte, Britton–Robinson buffer solution (BRBS), was prepared over a pH range of 3.0 to 9.0. This was achieved by systematically mixing appropriate volumes of a stock solution containing 0.1 M phosphoric acid (H3PO4), acetic acid (CH3COOH), and boric acid (H3BO3) with a 0.2 M sodium hydroxide (NaOH) solution until the desired pH was attained. All aqueous solutions, buffer systems, and sample dilutions were prepared strictly using ultra-pure deionized (DI) water generated by a Milli-Q water purification system (Millipore, USA). The agricultural precursor, raw rice straw, was collected from local agricultural fields and thoroughly washed with ultra-pure water prior to hydrothermal synthesis.",
+      "textSha256": "54bbb17f447570a48388c1d358bfdc5066ee47afadc921da659239443959691b",
+      "section": "Chemicals",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:58fad620e75890985f2ddf0c4091e850c5bf8fd9f33a1d0cc6534fc67f6fb536",
+      "text": "To rigorously evaluate the quantitative capability of the engineered sensing platform, differential pulse voltammetry (DPV) was employed. This technique was selected due to its superior sensitivity and its ability to effectively minimize background charging currents compared to standard cyclic voltammetry (CV).",
+      "textSha256": "58fad620e75890985f2ddf0c4091e850c5bf8fd9f33a1d0cc6534fc67f6fb536",
+      "section": "Linear range and limit of detection",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:594bf5604fa92e66e0599a0944d754c79548edc4b0255fbfd02b11a3870230ff",
+      "text": "To further substantiate the absolute reliability and analytical precision of the developed electrochemical sensor, the quantitative results were rigorously benchmarked against HPLC, widely acknowledged as the gold standard in pharmaceutical analysis. The HPLC measurements yielded recovery rates of 96–105%, in excellent agreement with the electrochemical data.",
+      "textSha256": "594bf5604fa92e66e0599a0944d754c79548edc4b0255fbfd02b11a3870230ff",
+      "section": "Practical samples",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:5ce7c96d77e5cfc8f75fb0f4a142086ee89b30fe5f4818b73777538bb6f6c600",
+      "text": "By quantifying the target antibiotic in human biological fluids, the preliminary feasibility of this sensing platform is demonstrated. While the green fabrication process yields an electrocatalytic interface with high sensitivity and selectivity, it is explicitly acknowledged that current practical validation is restricted to a limited cohort of four spiked urine samples. Therefore, rather than serving as a definitive equivalent to established laboratory technologies, this platform is conservatively presented as a promising, cost-efficient proof of concept for routine clinical monitoring, which strictly necessitates future large-scale clinical validation.",
+      "textSha256": "5ce7c96d77e5cfc8f75fb0f4a142086ee89b30fe5f4818b73777538bb6f6c600",
+      "section": "Practical samples",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:5e4cd035a33d301e9430ecdfd2036894d3f74805935c1fb4155995d9fe762ccf",
+      "text": "The underlying chemical interactions responsible for this stable dispersion were thoroughly investigated by FTIR spectroscopy (Fig. 1d). The FTIR spectra were recorded across the full analytical range of 4000 cm−1 to 400 cm−1. For the bare RSCMs, the spectrum was completely indexed. Intense absorption bands are recorded at 3420 cm−1 (O–H stretching), 1635 cm−1 (CO and CC vibrations), and 1080 cm−1 (C–O–C stretching). A minor band at 460 cm−1 is assigned to the presence of residual endogenous silica (Si–O–Si bending) from the rice straw precursor. In the composite spectrum, a distinct alteration and quenching of the oxygenated vibrational modes (specifically at 3420 cm−1 and 1635 cm−1) are observed.29–31 The active use of these oxygenated groups as vital anchoring sites for the in situ growth of AgNPs is confirmed by this spectral shift. It has been reported that such surface functionalization facilitates favorable charge-transfer mechanisms at the heterointerface.32 By systematically correlating these findings, the synergistic nature of the Ag–RSCMs composite is established: optimal analyte accumulation is ensured by the porous carbon scaffold, while accelerated electron-transfer p",
+      "textSha256": "5e4cd035a33d301e9430ecdfd2036894d3f74805935c1fb4155995d9fe762ccf",
+      "section": "Characterization",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:602382a13ec6f30fae5f4a487b96c8f12c539abdd97c5ed56429d7e3243d6737",
+      "text": "For the architectural engineering of the electrocatalytic layer, 10.0 mg of the as-synthesized Ag–RSCM hybrid composite was completely dispersed in 10.0 mL of DI water via continuous ultrasonication for 24 hours. To ensure robust adhesion of the nanomaterials to the carbon substrate, 50 µL of a 1% Nafion ethanolic solution, serving as a conductive polymeric binder.28 It was carefully mixed with 1.0 mL of the 1.0 mg per mL Ag–RSCM suspension to form a highly homogeneous dispersion. Finally, the working electrode was fabricated by drop-casting a 10 µL aliquot of this mixture directly onto the pre-treated GCE surface. Upon complete solvent evaporation at ambient temperature, the resultant Ag–RSCM/GCE platform was successfully established and subsequently deployed for the highly sensitive electrochemical determination of ciprofloxacin (CIP).",
+      "textSha256": "602382a13ec6f30fae5f4a487b96c8f12c539abdd97c5ed56429d7e3243d6737",
+      "section": "The fabrication of Ag–RSCM/GCE",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:67867c434dd863d106f7d5b3875e947285cf2d4c6efa863afe0dece272c6105b",
+      "text": "While direct spectroscopic validation of the oxidation products was not performed in the present study, a tentative mechanism can be proposed based on the convergence of the indirect electrokinetic data and established literature. The empirical electrochemical data obtained from the Ag–RSCM/GCE interface are highly correlated with previously reported mechanistic pathways for fluoroquinolones. First, an equal transfer of protons and electrons (m = n) is confirmed by the experimental Nernstian slope (−0.060 V pH−1). Second, the specific involvement of two electrons is indirectly verified by the Laviron kinetic calculations (n ≈ 2). Consequently, a concerted two-electron, two-proton (2e−/2H+) transfer mechanism is tentatively proposed for the electrocatalytic oxidation of CIP. This tentative pathway is strongly supported by recent advanced analytical studies, which consistently identify the secondary amine group of the piperazine ring as the primary electroactive center, leading to the formation of an N-hydroxy derivative via a proton-coupled electron transfer (PCET) process.2,35,36 This proposed pathway is visually depicted in Scheme 1.",
+      "textSha256": "67867c434dd863d106f7d5b3875e947285cf2d4c6efa863afe0dece272c6105b",
+      "section": "Influence of scan rate",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:6e76da1aedd811053eb675a51b10caf5dddfa75053e663d3feb05a79d95b372e",
+      "text": "While various Ag–carbon composites have been reported, a critical research gap persists in the current literature. In most existing studies, chemical reduction methods involving toxic stabilisers are heavily employed. By these conventional multi-step procedures, the active catalytic sites of the nanomaterials are inadvertently passivated. To date, a simplified, fully hydrothermal route to highly stable, uniform Ag–RSCM nanocomposites with fully exposed active sites has not been thoroughly explored.",
+      "textSha256": "6e76da1aedd811053eb675a51b10caf5dddfa75053e663d3feb05a79d95b372e",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:72d4be0f37e8b2c5b0e1b4e2326728ab15d21a745bc1638f851eb28bc0f26600",
+      "text": "First, the crystal structure was analyzed by X-ray diffraction (XRD). The XRD patterns were recorded on a Bruker D8 Advance (Germany). Second, the surface functional groups were investigated by Fourier-transform infrared (FTIR) spectroscopy. The FTIR spectra were acquired using a Thermo Scientific Nicolet iS50 (USA). Third, the elemental composition was evaluated using energy-dispersive X-ray spectroscopy (EDX). The EDX spectra and elemental maps were obtained by a JSM-IT800 analyzer (Japan). Finally, to assess the electrocatalytic behavior, the necessary electroanalytical techniques, namely cyclic voltammetry (CV) and differential pulse voltammetry (DPV), were performed using a Corrtest CS350M potentiostat. Throughout these quantitative evaluations, a standard three-electrode test assembly was strictly used.",
+      "textSha256": "72d4be0f37e8b2c5b0e1b4e2326728ab15d21a745bc1638f851eb28bc0f26600",
+      "section": "Instruments",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:77aad168042831300573eae2bdf2c28aa4b18a4349cd4dcdd979fc94efde1eeb",
+      "text": ", the exceptional preconcentration capacity of the carbon microspheres is fully preserved to capture the bulky analyte molecules, while the interfacial activation energy for the oxidation process is drastically lowered by the dispersed catalytic centers. The rapid mass transport of the analyte and the accelerated electron transfer are synergistically facilitated by this optimized low-density network.",
+      "textSha256": "77aad168042831300573eae2bdf2c28aa4b18a4349cd4dcdd979fc94efde1eeb",
+      "section": "Characterization",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:7f314ebbd20fe6fb70a7cd6cb262728b4804000ff71b443f079036d2ce69859d",
+      "text": "The comparative analysis of the anodic peak currents, summarized in Fig. 2b, consistently reflects these electrochemical findings. The Ag–RSCM/GCE exhibits a well-resolved and enhanced CIP peak, performing favorably compared with the suppressed responses obtained from bare and RSCM-modified electrodes. The coherence in these experimental data indicates that the Ag–RSCM hybrid provides a highly suitable catalytic environment to address the kinetic limitations of CIP oxidation, thereby establishing it as a reliable sensing platform for subsequent quantitative analyses.",
+      "textSha256": "7f314ebbd20fe6fb70a7cd6cb262728b4804000ff71b443f079036d2ce69859d",
+      "section": "The electrochemical behaviors",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:852b66d51c8a759328b1cd0cea36efedf27dfdc522f987c5510df8de4e1214d3",
+      "text": "Following the successful establishment of an ultra-low detection limit, it is imperative to evaluate the analytical selectivity of the proposed sensor. This evaluation serves as a critical bridge between ideal laboratory conditions and the highly complex matrices inherently found in actual physiological fluids and pharmaceutical formulations. To rigorously challenge the sensing interface, various common inorganic ions and co-existing electroactive biological molecules were deliberately introduced into the analytical solution containing 5.0 µM CIP. The tolerance threshold for interference was defined as a relative error (RE) within ±5%.",
+      "textSha256": "852b66d51c8a759328b1cd0cea36efedf27dfdc522f987c5510df8de4e1214d3",
+      "section": "Interference",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:87acb95ee15b2acf8ae1e0307d849102f8eb9601463f00f1fdc621a4ca7079ba",
+      "text": "by these endogenous trace elements. It is well documented that, without a carbon support, bare AgNPs readily oxidize and agglomerate. Therefore, by uniformly embedding the 1.0 wt% silver fraction onto the microspheres, a stable electrocatalytic network is successfully constructed. It is explicitly clarified that the enhanced electrocatalytic performance is not exclusively attributed to the metallic component. Instead, it is governed by the profound synergistic coupling between the highly porous carbon scaffold and the dispersed metallic centers. Although the bulk silver fraction is quantitatively low (1.0 wt%), a localized electronic modulation is induced at the heterointerface. The overall catalytic efficiency is fundamentally dictated by the surface area to volume ratio and the uniformity of spatial dispersion rather than the absolute metallic mass. At this precise 1.0 wt% loading threshold, the active metallic sites are strategically distributed as ultra-efficient electron transfer hotspots across the carbon matrix. The severe nanoparticle agglomeration and subsequent pore blockage typically observed at higher metal concentrations are thereby successfully prevented. Consequently",
+      "textSha256": "87acb95ee15b2acf8ae1e0307d849102f8eb9601463f00f1fdc621a4ca7079ba",
+      "section": "Characterization",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:8d872a232059c476abf872cdccc3e89e6af46191e1cd09eb69a53824cb8d88d7",
+      "text": "athways are provided by the embedded crystalline AgNPs. The successful structural and chemical integration of the Ag–RSCM composite is confirmed by these characterization techniques. A robust theoretical foundation for enhanced electrocatalytic activity is provided by the synergistic combination of the porous carbon network and the conductive silver nanoparticles. The practical manifestation of these structural advantages is subsequently evaluated through systematic electrochemical investigations.",
+      "textSha256": "8d872a232059c476abf872cdccc3e89e6af46191e1cd09eb69a53824cb8d88d7",
+      "section": "Characterization",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:908c15971b24687994cbaef4764de52d02952ad62930eb7c6cf405b87d892f52",
+      "text": "To evaluate the preliminary practical viability of the engineered sensing platform, the proposed Ag–RSCM/GCE was deployed to quantify CIP concentrations in actual biological matrices. Human urine, sourced from four healthy volunteers under standard ethical laboratory protocols, was selected as the complex matrix for this validation study. Informed consent was obtained from all subjects prior to sample collection. The standard addition methodology was exclusively utilized during the DPV measurements to systematically evaluate the accuracy of the sensor and to effectively neutralize any potential matrix interference inherently present in the biological fluids.",
+      "textSha256": "908c15971b24687994cbaef4764de52d02952ad62930eb7c6cf405b87d892f52",
+      "section": "Practical samples",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:9c1a42660390f4d8b24802a48090671636632b5a99c9f7a5da168673ec594c1c",
+      "text": "The quantitative relationship between the catalytic peak current and the CIP concentration is further elucidated through the calibration plot in Fig. 5b. A reliable linear correlation is established across the entire investigated concentration range. This dependence can be mathematically expressed by the following linear regression equation:3.6Ip (µA) = (−0.01 ± 0.04) + (3.14 ± 0.08) C (µM) R = 0.996",
+      "textSha256": "9c1a42660390f4d8b24802a48090671636632b5a99c9f7a5da168673ec594c1c",
+      "section": "Linear range and limit of detection",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:9ce31f5f2380140f738f20eadd31e77d1abc5e144febb09a15cd59d015eb0582",
+      "text": "To unravel the interfacial charge-transfer kinetics and the underlying reaction mechanism of CIP at the modified sensing platform, the effect of varying the scan rate (ν) was systematically investigated. As presented in Fig. 4a, consecutive CVs were recorded for 5 µM CIP in 0.1 M BRBS (pH 6.0). A progressive increase in the anodic peak current is clearly accompanied by a continuous positive shift in the peak potential as the scan rate increases. This positive potential shift is a quintessential hallmark of a fully irreversible electrochemical process, indicating that the electron-transfer rate is kinetically controlled by the modified electrode surface.",
+      "textSha256": "9ce31f5f2380140f738f20eadd31e77d1abc5e144febb09a15cd59d015eb0582",
+      "section": "Influence of scan rate",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:9f4211946e3ce56037bb50715172cf5704c3282a14ae78ce08af6c93e8c2711a",
+      "text": "The structural integrity and the signal stability of the green synthesized heterointerface are preliminarily supported by this acceptable repeatability over the limited number of consecutive measurement cycles. The synergistic integration of the conductive Ag NPs with the highly stable RSCM scaffold effectively mitigates the accumulation of non-conductive polymeric byproducts on the electrode surface. Consequently, the sensor's continuous analytical reliability is firmly ensured even after multiple measurement cycles, demonstrating its significant potential for routine pharmaceutical and clinical screening.",
+      "textSha256": "9f4211946e3ce56037bb50715172cf5704c3282a14ae78ce08af6c93e8c2711a",
+      "section": "Repeatability",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:a1e992791612f53252103c7534408d869b19672467ec0fced1ed36a7ffe092a9",
+      "text": "As detailed in Table 3, the initial analysis of the unspiked (original) urine samples showed no detectable CIP (not detected), confirming that the donors had not recently been exposed to the antibiotic. Upon deliberately spiking the samples with a known concentration of CIP (0.5 µM), the DPV measurements yielded highly impressive recovery rates of 97% to 103%. These optimal recovery values, coupled with extremely low standard errors, conclusively demonstrate that the complex organic and inorganic constituents of the urine matrix did not impede the electrocatalytic signals of the target analyte at the Ag–RSCM interface.",
+      "textSha256": "a1e992791612f53252103c7534408d869b19672467ec0fced1ed36a7ffe092a9",
+      "section": "Practical samples",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:a2e7218da73609e44208aa54a9cd3f9da9084a8cc402652cccc1e87f1baaa25f",
+      "text": "To evaluate the electrocatalytic efficacy of the synthesized nanocomposite, the electrochemical behavior of ciprofloxacin (CIP) was systematically investigated across different electrode interfaces. As depicted in Fig. 2a, a distinct evolution in the voltammetric response is observed upon the sequential modification of the GCE surface. At the bare GCE, CIP exhibits a relatively broad oxidation peak with a low current response, indicative of sluggish electron-transfer kinetics, as typically observed for unmodified carbon surfaces. Upon modification with rice-straw-derived CM (RSCM), a measurable increase in peak current is observed. This improvement is reasonably attributed to the expanded effective surface area and the presence of oxygenated functional groups on the RSCM scaffold, which assist in the interfacial accumulation of CIP molecules.",
+      "textSha256": "a2e7218da73609e44208aa54a9cd3f9da9084a8cc402652cccc1e87f1baaa25f",
+      "section": "The electrochemical behaviors",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:a4fdc1fc147e2fc126410765a17f2e20a4491ea15d1930a53926f356e7d96577",
+      "text": "To rigorously validate the analytical acceptability of these findings, the experimental RSD values were benchmarked against the standard Horwitz limits (calculated as 1/2RSDH, where RSDH = 21−0.5×log C and C is the mass fraction of the analyte).46 The theoretical maximum allowable deviations (1/2RSDH) at these specific concentration levels (0.1 µM, 1.0 µM, and 10.0 µM) are established as 15.2%, 11.1%, and 8.1%, respectively.46 It is clear that the experimental RSD values obtained for the Ag–RSCM/GCE are substantially lower than the stringent theoretical thresholds.",
+      "textSha256": "a4fdc1fc147e2fc126410765a17f2e20a4491ea15d1930a53926f356e7d96577",
+      "section": "Repeatability",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:ae50a169a76e8c06492fb262feb36666610c3a358f322baaeb23224b461c9846",
+      "text": "As illustrated in Fig. 3a, the voltammetric profiles clearly demonstrate that the oxidation of CIP is highly pH-dependent. The variation of the anodic peak current (Ip) with respect to pH is systematically plotted in Fig. 3b. The peak current initially increases markedly as the pH rises from 3.0, reaching a maximum at pH 6.0. Beyond this optimal point, a gradual decline in the current signal is observed as the environment becomes more alkaline. The prominent peak at pH 6.0 is likely associated with the pKa of CIP, where the specific ionization state of the molecule promotes optimal electrostatic interactions with the oxygen-rich, silver-decorated surface of the modified electrode. Consequently, a slightly acidic medium (pH 6.0) was selected as the optimal condition for all subsequent quantitative determinations to ensure maximum sensitivity.",
+      "textSha256": "ae50a169a76e8c06492fb262feb36666610c3a358f322baaeb23224b461c9846",
+      "section": "pH effect",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:aff46e1f7c6a04f28381944541b8ba24718a60b8cf9a2fdcab1b3c2fc0e90fdf",
+      "text": "It is acknowledged that certain sophisticated platforms, including CoFeMn-LDH/MXene (0.013 µM) and ChCl-based sensors (0.00036 µM), exhibit lower detection limits. However, the proposed Ag–RSCM interface offers a distinctive and highly relevant advantage. By utilizing a fundamentally “green”, facile, and single-step hydrothermal synthesis derived entirely from abundant agricultural waste (rice straw), the reliance on toxic chemical reductants, expensive precursors, and tedious multi-step assembly procedures is completely circumvented. Consequently, an effective and rational balance between environmental sustainability, cost-efficiency, and analytical sensitivity is successfully achieved. These findings demonstrate that the green-synthesized Ag–RSCM platform is a highly practical and reliable tool, thoroughly capable of meeting the stringent requirements for routine pharmaceutical and environmental monitoring.",
+      "textSha256": "aff46e1f7c6a04f28381944541b8ba24718a60b8cf9a2fdcab1b3c2fc0e90fdf",
+      "section": "Linear range and limit of detection",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:b31ba895503f126ad75513e40d61fc83d1b334c33bc85451fd8ea8ba6fa5c6dd",
+      "text": "Furthermore, the impact of highly concentrated inorganic salts, which are ubiquitous in both biological samples (such as urine) and environmental water matrices, was systematically evaluated. The experimental data clearly indicate that a 100-fold excess of MgCl2, an 80-fold excess of both (NH4)2SO4 and Ca(NO3)2, and a 40-fold excess of FeCl3 resulted in catalytic peak currents that deviated by less than 4.3%. These calculated RE values consistently remained well within the acceptable analytical threshold.",
+      "textSha256": "b31ba895503f126ad75513e40d61fc83d1b334c33bc85451fd8ea8ba6fa5c6dd",
+      "section": "Interference",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:b3217b19b7003ea93406289e1bad5cb0e9168f34c4cb14b4138759748a3d501f",
+      "text": "Across all tested concentrations, the modified electrode exhibited highly consistent voltammetric responses during the successive analytical runs. The calculated Relative Standard Deviation (RSD) values for the anodic peak currents were 7.1%, 5.7%, and 2.9% for the 0.1 µM, 1.0 µM, and 10.0 µM CIP concentrations, respectively. An expected increase in the relative standard deviation is observed at the lowest concentration (0.1 µM). This moderate variance is objectively attributed to the reduced signal-to-noise ratio inherent in trace-level electroanalysis.",
+      "textSha256": "b3217b19b7003ea93406289e1bad5cb0e9168f34c4cb14b4138759748a3d501f",
+      "section": "Repeatability",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:bc206ce974d0af7f2d6558db3156f1c81295b5a77d495088442c52a5b91363fc",
+      "text": "This outstanding target selectivity is intricately linked to the uniquely tailored physicochemical properties of the green-synthesized nanocomposite. The precisely tuned operating environment (pH 6.0), combined with the specific surface chemistry of the Ag–RSCM heterointerface, effectively suppresses the electrochemical activity of the interfering species at the CIP oxidation potential. By successfully overcoming the critical hurdle of biological and inorganic interference, these results complete the sensor's analytical profile. The data suggest a preliminary signal stability of the electrocatalytic interface within the limited scope of the tested interferents, indicating that the proposed sensing platform holds potential for future diagnostic applications, although comprehensive validation across a broader spectrum of clinical interferents is strictly required.",
+      "textSha256": "bc206ce974d0af7f2d6558db3156f1c81295b5a77d495088442c52a5b91363fc",
+      "section": "Interference",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:bdcb34578cc6b1578d08ddb790c26026d68d23a61078aa0ba30a150fba1a3fb3",
+      "text": "Various analytical instruments were utilized to verify the structure, functional groups, and elemental composition of the synthesized materials.",
+      "textSha256": "bdcb34578cc6b1578d08ddb790c26026d68d23a61078aa0ba30a150fba1a3fb3",
+      "section": "Instruments",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:c2461a1d6ff4b942bf3e84232be610b236ad33f95e7a5fa919e61af7e84f9966",
+      "text": "A highly robust, sustainable electrocatalytic platform based on an Ag–RSCM nanocomposite was successfully developed. Ciprofloxacin is precisely quantified by this platform. A fundamentally green, one-step hydrothermal synthesis was employed. Nanoparticle agglomeration and active-site passivation were effectively overcome by circumventing toxic chemical stabilizers. The structural integrity and chemical composition of the heterointerface were comprehensively confirmed by XRD, SEM, EDX, and FTIR analyses. The exceptional pre-concentration capacity of the carbon microspheres was seamlessly integrated with the superior electrical conductivity of the AgNPs. A well-defined two-electron, two-proton (2e−, 2H+) adsorption-controlled oxidation mechanism was established. Consequently, a highly competitive analytical performance was delivered by the engineered sensor. An ultra-low limit of detection (0.034 µM) and a wide linear dynamic range (0.1–10.0 µM) were achieved under the optimized condition of pH 6.0. Acceptable signal stability and target specificity were demonstrated against a selected group of common interferents in the preliminary studies. The preliminary feasibility of CIP determi",
+      "textSha256": "c2461a1d6ff4b942bf3e84232be610b236ad33f95e7a5fa919e61af7e84f9966",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:c434532b13757380273ef8450d04a4f14e3b03e6962572041005a74935b9275e",
+      "text": "In recent years, porous carbon microspheres have become highly useful materials for designing electrode interfaces.17 These carbon materials possess a high specific surface area, stable chemical properties, and an adjustable pore structure.17 When conventional fibrous carbon materials are used, they often stack densely in line contact.18,19 In contrast, three-dimensional carbon microspheres assemble through a point-contact packing mechanism.20 This specific packing mode creates abundant open voids between the particles and forms interconnected porous channels.20–22 Because of these open channels, liquid electrolytes can easily penetrate the material, exposing more active sites for electrocatalytic reactions.20–22 In addition, the regular spherical shape prevents severe material stacking and reduces the electrode's internal resistance.23 These combined structural features help form a continuous three-dimensional conductive network, thereby improving charge accumulation and electron transfer at the interface.24,25",
+      "textSha256": "c434532b13757380273ef8450d04a4f14e3b03e6962572041005a74935b9275e",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:cc402b5c0dbe89b15ffff7420db4fbdf100528ec615423b50d92719c8807fd97",
+      "text": "As meticulously summarized in Table 2, the engineered sensor demonstrated exceptional resistance to highly electroactive biological compounds. Specifically, the introduction of ascorbic acid and uric acid at 60-fold excess concentrations resulted in minimal current deviations of −4.92% and −2.60%, respectively. Similarly, 70-fold excesses of dopamine and paracetamol induced negligible signal fluctuations, yielding RE values of −4.22% and 3.18%, respectively. On conventional, unmodified carbon surfaces, these specific molecules typically undergo oxidation at proximate potentials, frequently leading to severe signal overlap and false-positive readings.25 The successful circumvention of this cross-interference on the Ag–RSCM platform underscores its high target specificity toward CIP.",
+      "textSha256": "cc402b5c0dbe89b15ffff7420db4fbdf100528ec615423b50d92719c8807fd97",
+      "section": "Interference",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:d51be1c0fb4dd55bb0b2b827692e849b6285a9684f89d732cdf01fbf4509d128",
+      "text": "The calculated slope of −0.060 V is in remarkable agreement with the theoretical Nernstian value of −0.059 V. This strict accordance with scientific principles dictates that the electrochemical oxidation of ciprofloxacin at the Ag–RSCM/GCE proceeds via a concerted mechanism involving equal numbers of transferred electrons and protons.",
+      "textSha256": "d51be1c0fb4dd55bb0b2b827692e849b6285a9684f89d732cdf01fbf4509d128",
+      "section": "pH effect",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "text": "The authors declare no conflicts of interest.",
+      "textSha256": "d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "section": "Conflicts of interest",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:d89c0b4aebff47aaf1c0dd2d619316cf6c019075afb37f042f8417df3c30d8e9",
+      "text": "To prepare the sensing interface, the bare glassy carbon electrode (GCE) was initially subjected to a rigorous mechanical polishing utilizing a 0.05 µm alumina (Al2O3) slurry. The polished electrode was then immersed in a 1 : 2 (v/v) nitric acid solution for several hours to remove potential inorganic contaminants, followed by thorough rinsing with ultra-pure deionized (DI) water. A subsequent ultrasonic cleaning in a binary mixture of ethanol and water (1 : 1, v/v) was performed to remove any residual particulates, after which the GCE was desiccated under a tungsten filament lamp at 40 °C.",
+      "textSha256": "d89c0b4aebff47aaf1c0dd2d619316cf6c019075afb37f042f8417df3c30d8e9",
+      "section": "The fabrication of Ag–RSCM/GCE",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:e427ceef58807effcf636d7a7b312e2f281b3cefc3e5fe5c201a64f19199ceb3",
+      "text": "Furthermore, Fig. 3c reveals a steady negative shift in the anodic peak potential (Ep) as the pH increases from 3.0 to 9.0. This phenomenon unequivocally confirms that protons are actively involved in the rate-determining step of the CIP electro-oxidation process. The relationship between the peak potential and the solution pH exhibits an excellent linear correlation, which can be mathematically expressed by the following regression equation:3.1Ep (V) = (−0.060 ± 0.003) pH + (1.242 ± 0.019) R2 = 0.987",
+      "textSha256": "e427ceef58807effcf636d7a7b312e2f281b3cefc3e5fe5c201a64f19199ceb3",
+      "section": "pH effect",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:ed1138035b9664f49d118e7eeab2b5373f86c602790a69a2cbb14f02e60e7a10",
+      "text": "A more pronounced enhancement in the electrochemical response is attained at the Ag–RSCM/GCE interface. Compared with the RSCM-modified electrode, integrating Ag NPs into the RSCM framework yields a synergistic effect that further increases the anodic peak current. This increase in current sensitivity is accompanied by a slight reduction in the oxidation overpotential. Such an observation confirms the favorable electrocatalytic activity of the Ag–RSCM hybrid, in which the high electrical conductivity of uniformly dispersed AgNPs facilitates a more efficient electron-transfer pathway between the target analyte and the electrode surface.",
+      "textSha256": "ed1138035b9664f49d118e7eeab2b5373f86c602790a69a2cbb14f02e60e7a10",
+      "section": "The electrochemical behaviors",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:f07561356099da2db91292605dabf4716baa7f56863d5147ca5dad197c92a71b",
+      "text": "A silver–alginate complex (solution A) was prepared by dropwise addition of AgNO3 (1.7 g L−1) into an alginate solution (1 g L−1). The RSCM were then immersed in solution A under continuous magnetic stirring to ensure uniform Ag+ adsorption. Finally, 5.0 mL of Cleistocalyx operculatus (Roxb.) Merr. et Perry leaf extract solution (CLEs) was introduced into the suspension. A natural reducing agent was provided by the CLEs. Silver ions (Ag+) were converted into metallic silver nanoparticles (Ag0) by the polyphenolic compounds (Ar–OH) present in the extract. The hybrid Ag–RSCM composite was subsequently formed. The green reduction process is described by the following chemical equation:2Ag+ + 2Ar–OH → 2Ag0 + 2Ar <svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.0\" width=\"13.200000pt\" height=\"16.000000pt\" viewBox=\"0 0 13.200000 16.000000\" preserveAspectRatio=\"xMidYMid meet\"><metadata> Created by potrace 1.16, written by Peter Selinger 2001-2019 </metadata><g transform=\"translate(1.000000,15.000000) scale(0.017500,-0.017500)\" fill=\"currentColor\" stroke=\"none\"><path d=\"M0 440 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z M0 280 l0 -40 320 0 320 0 0 40 0 40 -320 0 -320 0 0 -40z\"/></g>",
+      "textSha256": "f07561356099da2db91292605dabf4716baa7f56863d5147ca5dad197c92a71b",
+      "section": "The preparation of Ag–RSCM",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1039/d6ra11729e:f219f6474dca9596327cf8456e233a6c9e9d1b7c6c4f3d3e1c98d5679d6f8ccd",
+      "text": "Profound insights into the mass-transport regime are provided by the dynamic relationship between the peak current and the scan rate. The anodic peak current (Ip) was systematically plotted against the natural logarithm of the scan rate (ln v), the scan rate (v), and the square root of the scan rate (v1/2) (Fig. 4c). The empirical relationships are mathematically modeled by eqn (3.3)–(3.5).3.3Ip (µA) = (22.18 ± 1.06) ln ν + (58.04 ± 1.64) R2 = 0.9893.4Ip = (95.47 ± 1.15) ν + (1.21 ± 0.44) R2 = 0.9993.5Ip = (96.55 ± 2.50) ν1/2 + (−21.72 ± 1.53) R2 = 0.997",
+      "textSha256": "f219f6474dca9596327cf8456e233a6c9e9d1b7c6c4f3d3e1c98d5679d6f8ccd",
+      "section": "Influence of scan rate",
+      "source": {
+        "pmcid": "PMC13818135",
+        "doi": "10.1039/d6ra11729e",
+        "url": "https://doi.org/10.1039/d6ra11729e",
+        "title": "A green-synthesized silver nanoparticle/rice straw-derived carbon microsphere heterointerface for the electrochemical detection of ciprofloxacin",
+        "authors": [
+          "Tran Thanh Tam Toan",
+          "Do Mai Nguyen",
+          "Vo Chau Ngoc Anh",
+          "Dinh Tuan",
+          "Hien Y Hoang",
+          "Van-Phuong Nguyen",
+          "Anh-Quang Dao"
+        ],
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "sourceSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13818135/fullTextXML",
+        "retrievalSha256": "d405c589de72c110e5a40cf808ccac53ec59a01c89330193e26564a37b46393e"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

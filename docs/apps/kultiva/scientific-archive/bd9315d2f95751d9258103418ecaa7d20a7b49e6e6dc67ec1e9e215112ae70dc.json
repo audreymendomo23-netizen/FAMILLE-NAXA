@@ -1,0 +1,1856 @@
+{
+  "source": {
+    "pmcid": "PMC13848173",
+    "doi": "10.3389/fmicb.2026.2017283",
+    "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+    "authors": [
+      "Xinyi Lou",
+      "Xinyu Geng",
+      "Lin Zhang",
+      "Xinyue Liu",
+      "Baoyan Jia",
+      "Huina Zhou",
+      "Shu Wang",
+      "Yan Wang",
+      "Yuancai Huang",
+      "Yun Wang",
+      "Chanchan Zhou"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+    "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+    "reportSha256": "645013310917a076115aad5405cc949c1d4e3dfa6a810be5ef497138c08de3e8",
+    "run": "48733385404",
+    "sha": "d745ca6426456d4c4f246eab37ed2c5dd379d831",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fmicb.2026.2017283:0540c199a0c57018ae89b565859dbdd55a57377ac65f1960e2636fc6f5ec1928",
+      "text": "nd efficiency enhancement” with “targeted microbiome manipulation.”",
+      "textSha256": "0540c199a0c57018ae89b565859dbdd55a57377ac65f1960e2636fc6f5ec1928",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:0e6e31b7277722d2038b4d5ef241a7841bdfac1ceb67b9f685694ec8867f4c2e",
+      "text": " alternating redox conditions. In these unique environments, the hub status of key functional groups, such as microorganisms involved in iron and sulfur cycling, within the network and their response mechanisms to nitrogen fertilization remain insufficiently resolved.",
+      "textSha256": "0e6e31b7277722d2038b4d5ef241a7841bdfac1ceb67b9f685694ec8867f4c2e",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:16902d5f98485f23a1c12330199396e03b8255822b1531826a23df41a882b6c5",
+      "text": "This study systematically elucidated the impacts of nitrogen fertilizer gradients on rice performance and soil microbiome dynamics across rhizosphere and bulk soil niches in coastal saline-alkali paddies. Nitrogen fertilization significantly promoted rice tillering, plant height, leaf area index, dry matter accumulation, and ultimate grain yield, while concurrently driving distinct taxonomic and topological restructuring of bacterial and fungal communities. Niche-specific response patterns were evident: increasing N inputs induced a unimodal (“bell-shaped”) trend in bulk soil bacterial diversity and a continuous decline in fungal diversity. Conversely, the rhizosphere exhibited a decreasing trend in bacterial diversity alongside an increase in fungal diversity, while consistently maintaining a structurally stable co-occurrence network.",
+      "textSha256": "16902d5f98485f23a1c12330199396e03b8255822b1531826a23df41a882b6c5",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:17d6f8b40e33fc34e2ea600ec03d318c955ac6d7472046cbf6af72e381e15c23",
+      "text": "Similarly, Lutibacter emerged as a candidate bacterial genus strongly coupled with rice agronomic performance. The enrichment of Lutibacter may be tightly linked to active organic carbon turnover in the rhizosphere. Previous studies identified Lutibacter as an active decomposer enriched in oil-contaminated sediments and stressed mangroves rhizo-environments (Gao et al., 2018; Margaryan et al., 2019), playing crucial roles in the degrading aromatic organic compounds and complex macromolecular (Tong et al., 2021). In our system, nitrogen application stimulated root growth and exudation, providing ample carbon and nitrogen substrates that likely accelerated Lutibacter-mediated organic matter decomposition and nutrient remineralization, thereby indirectly supporting rice tillering, biomass accumulation, and yield formation.",
+      "textSha256": "17d6f8b40e33fc34e2ea600ec03d318c955ac6d7472046cbf6af72e381e15c23",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:217096710a415b3478fdc5508060921e632f660c101cc8ce288b18542b63f946",
+      "text": "Venn analysis further illustrated community overlap and niche specialization (Supplementary Figure 2). Bacterial communities exhibited high core stability, sharing a comparable numbers of core ASVs between the two niches (616 in RS and 622 in BS), which dominated overall abundance. However, nitrogen fertilization altered the distribution of treatment-specific (unique) ASVs: under N0, the rhizosphere harbored more unique bacterial ASVs than bulk soil, whereas under N1, bulk soil retained the highest number of unique ASVs. Fungal species richness was substantially lower than that of bacteria. Unlike bacteria, the number of core shared fungi was markedly lower than that of bacteria; however, unlike bacteria, the number of core shared fungal ASVs was higher in rhizosphere soil (136) than in bulk soil (100). Finally, circular phylogenetic tree analysis revealed that nitrogen-responsive taxa exhibited distinct, lineage-specific clustering along evolutionary branches across both niches (Supplementary Figure 2).",
+      "textSha256": "217096710a415b3478fdc5508060921e632f660c101cc8ce288b18542b63f946",
+      "section": "Nitrogen fertilizer significantly affects the diversity of rhizosphere and bulk soil microbial communities in saline-alkali rice fields",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:21d9f25da757d3dede7364989527ec2ab3e4ac3c52fbfa97e6c76896adc9647f",
+      "text": "Raw amplicon sequencing data were processed using QIIME 2 (v2021.11.0) (Estaki et al., 2020). A total of 35,066,377 raw read pairs were obtained (bacteria: 17,799,454; fungi: 17,266,923), with per-sample reads ranging from 24,008–77,653 for bacteria and 48,578–152,324 for fungi. DADA2 was used for quality control and denoising, and chimeras were removed. After denoising, merging, and chimera removal, 34,302,998 high-quality reads were retained (97.82% of raw reads; bacteria: 17,706,357, 99.48%; fungi: 16,596,641, 96.12%), yielding 109,679 bacterial ASVs and 24,002 fungal ASVs. No additional low-abundance or sample-presence filtering was applied (except for network analysis). Samples were rarefied to 19,818 reads per sample for bacteria and 46,845 reads per sample for fungi, retaining all samples and capturing the plateau of rarefaction curves (Supplementary Figure 1). ASVs were aligned against Silva (v138) (Quast et al., 2013) and UNITE (v2021.5.10) (Nilsson et al., 2019). PICRUSt2 was used to infer potential metabolic pathways of the bacterial community (Douglas et al., 2020).",
+      "textSha256": "21d9f25da757d3dede7364989527ec2ab3e4ac3c52fbfa97e6c76896adc9647f",
+      "section": "Bioinformatics workflows and feature annotation",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:27767d33b8edacec06b2f6c4deaf9feaef4e783257db2e802622a967f1323a21",
+      "text": "Differences in rice agronomic traits among the three nitrogen levels ( N0 , N1/2 , and N1 ) were assessed using the Kruskal–Wallis omnibus test, followed by Dunn’s post hoc test with Holm’s adjustment for pairwise comparisons. For microbial α -diversity indices computed via QIIME 2 (v2021.11.0), the same Kruskal–Wallis test with post hoc Dunn–Holm corrections was used to evaluate nitrogen effects within each soil niche. In contrast, differences between BS and RS within each nitrogen level were evaluated using the two-tailed, nonparametric Mann–Whitney U test. Plots were generated using GraphPad Prism (v10.1.2).",
+      "textSha256": "27767d33b8edacec06b2f6c4deaf9feaef4e783257db2e802622a967f1323a21",
+      "section": "Statistical analysis and visualization",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:2bc3f75ff476f4e045b34f917b589c15605966050c4650620ec9e27f6c3151a2",
+      "text": "In contrast, the rhizosphere networks exhibited remarkable topological resilience against nitrogen perturbation. Edge counts were lower under nitrogen application (964 in N1/2 and 1,023 in N1) than in the unfertilized control (1.378 in N0). Consistently, the average degree in the rhizosphere displayed only a modest decline from N0 (7.830) to N1/2 (5.704) and N1 (5.913), showing negligible fluctuations relative to the sharp escalation seen in bulk soil. Furthermore, negative associations remained persistently dominant in the rhizosphere across all nitrogen regimes, with negative edges consistently accounting for 45.3–51.1% of total interactions. Collectively, these findings demonstrate that high nitrogen input drives network complexation and fungal integration in bulk soil, whereas the rhizosphere microbiome preserves consistent interaction intensities, underscoring a pronounced “rhizosphere buffering effect” that mitigates the architectural impacts of exogenous nitrogen inputs.",
+      "textSha256": "2bc3f75ff476f4e045b34f917b589c15605966050c4650620ec9e27f6c3151a2",
+      "section": "Impact of nitrogen fertilizer gradients on microbial co-occurrence network topology in rhizosphere and bulk soils",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:37c753bbe1947b907de6f02ec274eb02ba2bd861d7e698e9adea4dc3b32b799b",
+      "text": "Mantel analysis revealed that both rice rhizosphere and bulk soil microbial community structures were significantly associated with soil physicochemical properties and key rice agronomic traits (p < 0.01). Building on these community-level associations, we focused on the rhizosphere, the primary interface for plant–microbe interactions, to examine the covariation between specific microbial taxa and rice growth traits across N treatments. Genus-level correlation analysis revealed three candidate keystone taxa (Geobacter, Lutibacter, and Hannaella) that maintained strong positive correlations with rice yield, tiller number, plant height, leaf area index, and dry matter accumulation (correlation coefficients R > 0.70).",
+      "textSha256": "37c753bbe1947b907de6f02ec274eb02ba2bd861d7e698e9adea4dc3b32b799b",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:39d4b52651c86039d260ddcbd78e160c8cb1b0ea9b3564f802c638cb77307753",
+      "text": "Hierarchical clustering and heatmap analysis of the inferred KEGG pathways (Figure 5C) illustrated marked shifts in predicted functional capacities across soil microenvironments and nitrogen treatments. Overall, the predicted relative abundances of major metabolic pathways were notably higher in RS than in BS, pointing to an enriched functional potential within the root zone. In unfertilized rhizosphere soil (N0_RS), core pathways associated with amino acid metabolism, energy metabolism, and nucleotide metabolism exhibited the highest predicted relative abundances. In contrast, nitrogen fertilization corresponded to lower predicted representations of these foundational metabolic pathways. Although certain pathways showed slight increases in predicted relative abundances under the full nitrogen rate (N1_RS) compared with the half rate (N1/2_RS), their predicted capacities generally remained lower than those in N0_RS. Specifically, pathways involved in lipid metabolism, xenobiotics biodegradation and metabolism, and the metabolism of terpenoids and polyketides displayed lower predicted relative abundances under N1_RS relative to N0_RS. A similar nitrogen-associated decline was observ",
+      "textSha256": "39d4b52651c86039d260ddcbd78e160c8cb1b0ea9b3564f802c638cb77307753",
+      "section": "Differential responses of predicted bacterial functional potential to nitrogen fertilizer gradients in rhizosphere and bulk soils",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:41b005592f70a7d2921155ec39e2809db888e882ab0874d2cf516c38be4d4f3d",
+      "text": "Using PICRUSt2 to infer metagenomic functional profiles from 16S rRNA gene data, we evaluated the predicted functional structure, diversity, and KEGG pathway profiles of bacterial communities across nitrogen gradients and soil niches. NMDS analysis based on predicted KEGG ortholog (KO) profiles (Figure 5A) revealed clear differentiation in community functional structure driven by both nitrogen application and ecological niche (Stress = 0.134, p = 0.001). Alpha-diversity based on predicted functional orthologs further highlighted contrasting niche-specific patterns (Figure 5B). In bulk soil (BS), the half-rate nitrogen regime (N1/2) yielded significantly higher predicted functional richness and evenness than the unfertilized control. Conversely, in rhizosphere soil (RS), nitrogen fertilization (both N1/2 and N1) was associated with a significant reduction in predicted functional diversity.",
+      "textSha256": "41b005592f70a7d2921155ec39e2809db888e882ab0874d2cf516c38be4d4f3d",
+      "section": "Differential responses of predicted bacterial functional potential to nitrogen fertilizer gradients in rhizosphere and bulk soils",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:4784ab75bb559e7879425483da59f45b7e42c2dd2e4adcf2be163962a5e1d7c9",
+      "text": "Furthermore, microbial community functioning is not determined by single species alone but emerges from complex networks of interspecific interactions (Banerjee et al., 2018). Co-occurrence network analyses have demonstrated that intricate microbial interactions, including symbiosis, competition, and predation, form the basis for maintaining soil microecosystem multifunctionality (Wagg et al., 2019). Ecological theory suggests that moderate environmental disturbance may increase network connectivity and interaction strength, whereas excessive nutrient enrichment can intensify competitive exclusion, disrupt modular network architecture, and reduce system resistance and resilience to environmental fluctuations (Ratzke et al., 2020; Yuan et al., 2021). Although the effects of nitrogen fertilization on microbial α- and β-diversity have been widely reported, how nitrogen gradients influence the topological structure of microbial networks in rhizosphere and bulk soils, and whether such structural changes are coupled with the functional potential of microbial communities, remain unclear. This knowledge gap is particularly pronounced in saline-alkali paddy soils, which are characterized by",
+      "textSha256": "4784ab75bb559e7879425483da59f45b7e42c2dd2e4adcf2be163962a5e1d7c9",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:47a99ee877e57133d03f6179980c69969d49bf559189273cb4846291327d7128",
+      "text": "Alpha diversity analysis (Figure 2A) revealed distinct, niche-specific responses of bacterial and fungal communities to nitrogen fertilization. In bulk soil, bacterial Chao1 and Shannon indices peaked under the half-rate nitrogen treatment (N1/2), exhibiting significantly higher values than under the N0 and N1 treatments (p < 0.01). In contrast, bulk soil fungal diversity decreased continuously with increasing nitrogen input (N0 > N1/2 > N1). In rhizosphere soil, nitrogen application (N1/2 and N1) significantly suppressed bacterial diversity but enriched fungal richness and diversity, with the highest fungal α-diversity observed under N1. Overall, bacterial α-diversity in rhizosphere soil was lower than that in bulk soil (most pronounced at N1/2), whereas fungal α-diversity displayed the opposite pattern, being higher in the rhizosphere than in bulk soil (most pronounced under N1).",
+      "textSha256": "47a99ee877e57133d03f6179980c69969d49bf559189273cb4846291327d7128",
+      "section": "Nitrogen fertilizer significantly affects the diversity of rhizosphere and bulk soil microbial communities in saline-alkali rice fields",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:507f5358444224839b45c42861128d5391ac47bc321284e756e0d86ed5880489",
+      "text": "nd conventional nutritional functions: it serves as a key precursor for the synthesis of endogenous osmotic regulators such as proline, glutathione, and polyamines (Gu et al., 2017). Consequently, nitrogen application not only directly supplies plant nutrients but also represents a critical strategy for regulating rice cell osmotic potential and alleviating saline-alkali stress (Ahanger et al., 2019). Existing evidence indicates that combined organic amendment and microbial intervention can alleviate saline and alkaline soil constraints. The joint application of artificial humic acid and a multifunctional microbial inoculant significantly reduced soil pH, electrical conductivity, and Na+ concentration. It also increased cation exchange capacity and enzyme activity and enhanced crop yield by restructuring microbial communities and carbon cycling pathways (Zhao et al., 2026). However, how such interventions interact with nitrogen inputs and differentially reshape rhizosphere and non-rhizosphere microbial communities in saline alkaline paddy fields remains poorly understood.",
+      "textSha256": "507f5358444224839b45c42861128d5391ac47bc321284e756e0d86ed5880489",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:5b7450527965e78f9a7ced942b9e3a9f493673e0475330731f4745dbcf6b553b",
+      "text": "To elucidate how nitrogen fertilization shapes soil microecology and its coupling with rice agronomic traits in saline-alkali paddy fields, this study conducted a field experiment with three nitrogen input levels: zero-nitrogen control (N0), half-rate nitrogen (N1/2), and full-rate nitrogen (N1). We systematically investigated the dynamics and succession patterns of bacterial and fungal communities in both bulk and rhizosphere soils, and identified bacterial genera whose relative abundances were associated with rice yield across N treatments. Overall, this study clarifies the complex interactions among nitrogen input, soil properties, microbial communities, and rice growth. Ultimately, these insights provide a solid theoretical foundation for microbiome-informed nitrogen management, offering innovative strategies to improve saline-alkali soils while reducing fertilizer input and enhancing nitrogen use efficiency.",
+      "textSha256": "5b7450527965e78f9a7ced942b9e3a9f493673e0475330731f4745dbcf6b553b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:6165e403edca8dc90c55f1f6433e1c11eb2b0e2ebf72b800eca0c31338f3486b",
+      "text": "Importantly, exploratory analyses revealed associations between the relative abundances of several rhizosphere genera and rice yield and growth traits across N treatments, notably the bacteria Geobacter and Lutibacter, and the fungus Hannaella. Among these, Geobacter may mitigate saline-alkali stress and enhance nutrient uptake by mediating heterotrophic iron reduction, thereby converting insoluble iron and phosphorus into plant-available forms. Based on these observations, we propose a conceptual microecological cascade model in which nitrogen management may influence soil properties and microbial community assembly, with potential consequences for microbe–environment associations and rice performance. This proposed framework is hypothesis-generating and should be validated through targeted manipulative and temporal experiments. Crucially, our findings also caution against the potential loss of rhizosphere bacterial diversity under high-N regimes. Overall, this work deepens our understanding of the ecological trade-offs associated with nitrogen fertilization, providing a compelling theoretical framework for sustainable saline-alkali agriculture that integrate “nitrogen reduction a",
+      "textSha256": "6165e403edca8dc90c55f1f6433e1c11eb2b0e2ebf72b800eca0c31338f3486b",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:62b1da855788569f22292b3d0ac01f95f094ae1a9a5cde52837c0e0359041c3b",
+      "text": "Associations between microbial genera and agronomic traits were examined using Pearson correlation coefficients. To control the false discovery rate across all tests ( n= 6,940), p -values were adjusted using the Benjamini–Hochberg procedure. Correlations with an FDR-adjusted q<0.05 were considered statistically significant.",
+      "textSha256": "62b1da855788569f22292b3d0ac01f95f094ae1a9a5cde52837c0e0359041c3b",
+      "section": "Statistical analysis and visualization",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:65a7dc8205098e0289ad281045666bcc5b8517a70cef2d096059012d976bef23",
+      "text": "Nitrogen fertilizer application has long been a cornerstone of intensive agricultural production and a major contributor to global food security (Zhang et al., 2015; Menegat et al., 2022). Appropriate nitrogen inputs can significantly enhance crop photosynthesis and biomass accumulation, thereby providing the material foundation for achieving high yields (Mu and Chen, 2021). Understanding the effects of nitrogen fertilizers on farmland ecosystems, particularly their influence on belowground microbial processes, is essential for optimizing nutrient management strategies (Jansson and Hofmockel, 2020). In recent years, China has been vigorously implementing the strategy of “storing grain in the land and in technology.” The national “15th Five-Year Plan” explicitly calls for strengthening the comprehensive utilization of saline-alkali land (Xinhua News Agency, 2026). However, the unique physicochemical environment of saline-alkali paddy fields poses severe challenges to crop growth, not only limiting rice nutrient uptake but also inhibiting rhizosphere microbial activity through ion toxicity and osmotic stress. In saline-alkali environments, the role of nitrogen fertilizer extends beyo",
+      "textSha256": "65a7dc8205098e0289ad281045666bcc5b8517a70cef2d096059012d976bef23",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:6a29af845b5e618c076aebb7c9d51121b0fdb078a04eb2d16ededd268bfeebb8",
+      "text": "A field experiment was conducted in a major rice-producing area of Panjin City, Liaoning Province, China (41.013056°N, 121.971111°E), where the soil has long been subjected to high salinity and strong alkalinity stress (Sun et al., 2025). The rice cultivar used was Huafeng Jin Dao. The experiment used a randomized block design with six plots (replicates), and three N treatments were established: N0, N1/2, and N1. The N1/2 and N1 were defined by their basal N rates (101.25 kg N ha−1 and 202.50 kg N ha−1, respectively). A “Gangtian” blended compound fertilizer (27% N, 13% P₂O₅, 15% K₂O) was applied as the basal fertilizer on 30 April 2025. At each of the three topdressing stages (recovery, tillering, and panicle development), N1/2 and N1 received identical application rates of the same compound fertilizer. The N0 treatment received no N-containing fertilizer throughout the growing season. Calcium superphosphate and potassium sulfate were applied to ensure that phosphorus (P) and potassium (K) inputs were identical across treatments at both basal fertilization and each topdressing stage. Detailed fertilizer application rates are provided in Supplementary Table 1.",
+      "textSha256": "6a29af845b5e618c076aebb7c9d51121b0fdb078a04eb2d16ededd268bfeebb8",
+      "section": "Overview of the experimental site and experimental design",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:6cb45a4b599133a66ae75155a8c138edb715e385381f33589b99d2b651e55933",
+      "text": "Soil moisture content was measured by the oven-drying method. Soil pH was determined using the potentiometric method, while electrical conductivity (EC) was determined using an electrode meter. Soil organic matter (SOM) was quantified via the potassium dichromate colorimetric method. Total nitrogen (TN) was analyzed using the semi-micro Kjeldahl method on a Kjeldahl nitrogen analyzer (Foss Tecator, Huddinge), and alkaline-hydrolyzable nitrogen (AHN) was assessed by the alkaline diffusion method. Total phosphorus (TP) and available phosphorus (AP) were determined using the molybdenum-antimony colorimetric method following NaOH fusion and sodium bicarbonate extraction, respectively. Similarly, total potassium (TK) and available potassium (AK) were measured by flame photometry after NaOH fusion and ammonium acetate extraction, respectively. Detailed procedure descriptions are available in Technical Guidelines for Soil Analysis (Zheng, 2013).",
+      "textSha256": "6cb45a4b599133a66ae75155a8c138edb715e385381f33589b99d2b651e55933",
+      "section": "Soil sampling and physicochemical analysis",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:79f3d351e4657ffe0f80e9e4d92776f483c2b203492ae53441ba6ea7c243e61e",
+      "text": "Non-metric multidimensional scaling (NMDS) analysis (Figure 2B) demonstrated clear separation of microbial communities according to nitrogen treatments in both compartments (Stress <0.13). Statistically, Nitrogen treatment significantly structured community composition in all four datasets (ANOSIM: R = 0.734–0.846, all p = 0.001), and explained 56.2% of bacterial and 54.7% of fungal community variation in rhizosphere soil, as well as 49.2% of bacterial and 73.5% of fungal variation in bulk soil, confirming that nitrogen input served as a primary driver of microbial community structure.",
+      "textSha256": "79f3d351e4657ffe0f80e9e4d92776f483c2b203492ae53441ba6ea7c243e61e",
+      "section": "Nitrogen fertilizer significantly affects the diversity of rhizosphere and bulk soil microbial communities in saline-alkali rice fields",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:8bfccbb65874990a8aee8da3e79bafeb7b836131ed980172ee77aea1994ece24",
+      "text": "For microbial β -diversity, bacterial RS, bacterial BS, fungal RS, and fungal BS were analyzed as four separate datasets to evaluate nitrogen effects within defined microenvironments without testing for niche × N interactions. Pairwise Bray–Curtis dissimilarities were calculated for each dataset. Variations in community structure across nitrogen treatments were evaluated by permutational multivariate analysis of variance (PERMANOVA; using the adonis2 function with 999 permutations and nitrogen treatment as the sole predictor) alongside analysis of similarities (ANOSIM; 999 permutations). PERMANOVA R2 represents the proportion of community variation explained by nitrogen input, whereas the ANOSIM R statistic denotes the degree of separation between groups relative to within-group variation. Non-metric multidimensional scaling (NMDS) ordinations derived from the same Bray–Curtis dissimilarity matrices were employed solely for graphical representation, with ordination goodness-of-fit evaluated by stress values rather than as indicators of treatment effect size. For functional β -diversity inferred from KEGG Orthology (KO) profiles, abundance data were Hellinger-transformed prior to ca",
+      "textSha256": "8bfccbb65874990a8aee8da3e79bafeb7b836131ed980172ee77aea1994ece24",
+      "section": "Statistical analysis and visualization",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:923ec403bee39f007d825b4d2ccb7f5d8dd684eb148546618657e902014070f1",
+      "text": "In bulk soil, high nitrogen fertilization markedly amplified network complexity and connectivity. The total number of edges peaked under N1 (1,874 edges), representing a pronounced increase compared to N0 (1,070 edges) and N1/2 (1,105 edges). Correspondingly, the average node degree surged by 76.2% from N0 (6.446) and N1/2 (6.351) to N1 (11.358), reflecting substantially intensified microbial interconnections under high nitrogen inputs. This architectural tightening was coupled with clear shifts in interaction dynamics and community composition: the proportion of negative edges rose from 37.9% in N0 to 49.0% in N1, while the representation of fungal taxa expanded dramatically, with fungal nodes increasing from 8.4% under N0 to 20.0% under N1.",
+      "textSha256": "923ec403bee39f007d825b4d2ccb7f5d8dd684eb148546618657e902014070f1",
+      "section": "Impact of nitrogen fertilizer gradients on microbial co-occurrence network topology in rhizosphere and bulk soils",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:94362497e5f4f43afcd6dc1b2c0c78c90d33b5f1d6cc54192aaebb4bfa7c1542",
+      "text": "ch as Pseudomonas, Hydrogenophaga, Aeromonas, Bacillus, and Bradyrhizobium, have been frequently documented in plant rhizosphere under saline-alkali stress (Wu et al., 2024; He et al., 2025; Lei et al., 2025; Luo et al., 2026). Collectively, these findings suggest that the yield increases observed under N fertilization in saline–alkali soils were associated with shifts in rhizosphere microbial communities and their predicted functions potentially related to nutrient transformation and salt-stress responses.",
+      "textSha256": "94362497e5f4f43afcd6dc1b2c0c78c90d33b5f1d6cc54192aaebb4bfa7c1542",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:98e9b99680a548db0d7afc48c4d3736c8b6f24256887bc675a21cfadd3e64520",
+      "text": "To evaluate the effects of different nitrogen inputs on soil microbial communities at the rice jointing stage, we characterized community diversity and structure in both rhizosphere (RS) and bulk soils (BS) using α- and β-diversity metrics, Venn diagrams, and phylogenetic analyses. Amplicon sequencing yielded 32,203 bacterial ASVs and 8,117 fungal ASVs across all samples.",
+      "textSha256": "98e9b99680a548db0d7afc48c4d3736c8b6f24256887bc675a21cfadd3e64520",
+      "section": "Nitrogen fertilizer significantly affects the diversity of rhizosphere and bulk soil microbial communities in saline-alkali rice fields",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:9db98ffbed4cc3cef6673a2c161e505e7d8d9bc23d956a2f8b3f442295823220",
+      "text": "d with higher nitrogen application rates. Conversely, AP increased significantly by 26.9% along the nitrogen gradient, whereas TP remained relatively stable with only a slight decline. Several physicochemical indicators displayed consistent responses across both soil compartments: soil moisture content increased with nitrogen input, reaching its maximum under N1; electrical conductivity (EC) peaked under N1/2; and both total potassium (TK) and available potassium (AK) continuously declined, reaching their lowest levels under N1.",
+      "textSha256": "9db98ffbed4cc3cef6673a2c161e505e7d8d9bc23d956a2f8b3f442295823220",
+      "section": "Effects of nitrogen fertilizer gradients on soil physicochemical properties and rice agronomic traits",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:9f2d069e5036f8da5700ffeef3f1ce160011d838691b77daf6025da6f420021c",
+      "text": "To examine microbial co-occurrence patterns, network analysis was performed using dominant ASVs (defined as present in >50% of samples with a relative abundance >0.1% ). Pairwise Spearman rank correlations were calculated, retaining robust and statistically significant associations ( ∣r∣>0.6 , p<0.05 ). Topological metrics—including node and edge counts, average degree, modularity, average path length, clustering coefficient, and the proportion of negative edges—were extracted using Gephi (v0.9.7). To control for differences in network size, topological properties were compared across treatments using: (i) randomized tests based on degree-preserving network randomization (500 permutations) to construct null distributions, and (ii) standardized Z-scores derived from these null distributions for correction.",
+      "textSha256": "9f2d069e5036f8da5700ffeef3f1ce160011d838691b77daf6025da6f420021c",
+      "section": "Statistical analysis and visualization",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:a1ed91f41d802df30feed8a863e5ce3742bbca7f886829f753c7f9ef0eb55a26",
+      "text": "We systematically evaluated the microbial community dynamics in saline-alkali rice paddies across a nitrogen fertilizer gradient. In the absence of nitrogen input (N0), bacterial α-diversity showed no significant difference between rhizosphere and bulk soils. However, nitrogen fertilization induced a distinct niche divergence: rhizosphere bacterial α-diversity became significantly lower than that of bulk soil, whereas rhizosphere fungal α-diversity exhibited the opposite pattern. This trend contrasts with the finding from a large-scale rice study in ordinary (non-saline-alkali) paddy fields, where rhizosphere bacterial α-diversity is typically higher than that of bulk soil (Guo et al., 2024). However, that study sampled soil from rice paddies when the rice was approaching maturity, whereas our samples were collected during the jointing stage. This discrepancy is likely attributable to intrinsic differences in soil physiochemical properties and salt stress dynamics between saline-alkali and non-saline-alkali environments. However, differences in sampling stage and rice cultivars may also have contributed. Similarly, Zhang et al. (2023) investigated the effects of imbalanced nitrogen",
+      "textSha256": "a1ed91f41d802df30feed8a863e5ce3742bbca7f886829f753c7f9ef0eb55a26",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:a78f4f887d3a7d3e2a2818667fcba20154d4a7c9285138d65ad64a28d519a651",
+      "text": "To explore genus-level associations between rhizosphere microbial composition and agronomic traits, Pearson correlation analysis was conducted between rhizosphere microbial genera and key rice agronomic traits (threshold: |r| > 0.6, p < 0.05 and q-value < 0.05; Figure 6B). A total of 7 bacterial genera, including Noviherbaspirillum, Lutibacter, Brevundimonas, Propionivibrio and Geobacter, showed strong, positive correlations with all evaluated agronomic indicators. Among fungi,only Hannaella was significantly positively correlated with rice traits. Crucially, the bacteria genera Geobacter and Lutibacter, alongside the fungal genus Hannaella, consistently maintained high correlation coefficients (r ≥ 0.70) across all agronomic traits, identifying them as core key taxa closely linked to rice growth performance. Conversely, certain microbes, such as the bacterium Pajaroellobacter and the fungus Rhizophydiales_gen_Incertae_sedi, exhibited highly significant negative correlations with rice agronomic traits.",
+      "textSha256": "a78f4f887d3a7d3e2a2818667fcba20154d4a7c9285138d65ad64a28d519a651",
+      "section": "Correlations between soil microbial communities and Rice agronomic traits",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:a86990ed7f66fa14ddb5773fffd5e60eb0f92dcaf90e792a65b52f59f14849c8",
+      "text": "To decipher inter-species interactions across nitrogen gradients in both bulk soil (BS) and rhizosphere soil (RS), microbial co-occurrence networks were constructed and systematically benchmarked against null models (Figure 4, Supplementary Table S5). Degree-preserving network randomization confirmed that all empirical networks exhibited highly non-random topological organization, with transitivity ( Z=89.79–112.68 ), modularity ( Z=40.25–46.87 ), average path length ( Z=124.93–195.00 ), and assortativity ( Z=18.76–37.04 ) significantly exceeding random expectations ( p<0.02 ). All networks maintained modularity values well above the 0.3 threshold (and >0.4 in all treatments except N1_BS), confirming a statistically robust and biologically meaningful modular architecture. Interestingly, while the overall network size remained relatively stable (165–176 nodes), nitrogen fertilization exerted divergent structural influences between the two soil microhabitats.",
+      "textSha256": "a86990ed7f66fa14ddb5773fffd5e60eb0f92dcaf90e792a65b52f59f14849c8",
+      "section": "Impact of nitrogen fertilizer gradients on microbial co-occurrence network topology in rhizosphere and bulk soils",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:ab9a5fd8256f0ae0d64ecc42d3d3fa19193d5134a2526fa35cb68235eebd929c",
+      "text": "In the present study, nitrogen fertilizer application significantly promoted tillering, leaf area expansion, and dry matter accumulation in rice grown in coastal saline-alkali soil. Compared with the N0 (zero nitrogen) control, grain yields under N1/2 (half-rate nitrogen) and N1 (full-rate nitrogen) treatments were markedly increased by 36.86% and 62.06%, respectively. Beyond direct plant nitrogen nutrition, this yield enhancement was likely coupled with the structural remodeling of the rhizosphere microbial community. Previous studies across various saline-alkali agroecosystems have similarly underscored the indispensable role of specific microbial taxa in driving crop yield improvement. For instance, Gemmatimonadota and Verrucomicrobiota were identified as key yield-associated taxa linked to yield in coastal saline sweet sorghum fields (Wu et al., 2024). In a soybean system, co-inoculation with Bacillus subtilis and Bradyrhizobium liaoningense significantly improved rhizosphere soil properties and bacterial community composition, thereby increasing soybean yield by 18.03% (He et al., 2025). Furthermore, numerous potential plant growth-promoting or salt-tolerant microorganisms, su",
+      "textSha256": "ab9a5fd8256f0ae0d64ecc42d3d3fa19193d5134a2526fa35cb68235eebd929c",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:afc3f188854315f4d771786d24010c32142d6bf0e9ab2f07d2792b77dc17a19e",
+      "text": "lculating Euclidean distances. Functional divergences between niches were likewise tested using PERMANOVA (adonis2) and ANOSIM (each with 999 permutations), and visualized using NMDS based on the same distance matrix.",
+      "textSha256": "afc3f188854315f4d771786d24010c32142d6bf0e9ab2f07d2792b77dc17a19e",
+      "section": "Statistical analysis and visualization",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:b313fb6769bb1788003b22d79cf45cf7f5e33f8a0885a0239ef8296c9934cb33",
+      "text": "ional genes (nifD, nifK, narG, and narH), where microbial inoculation significantly enhanced soil nitrogenase activity and crop growth (Chang et al., 2025). In coastal saline-alkali paddies, the coupled conditions of prolonged flooding, abundant root exudation, and osmotic stress create a selective niche for Geobacter taxa capable of anaerobic respiration and extracellular electron transfer. Under nitrogen fertilization, the enriched Geobacter likely fuels rhizosphere iron cycling and nutrient mobilization (particularly N and P). These findings indicate that Geobacter abundance was associated with nutrient-related soil properties and crop yield across the nitrogen treatments, but they do not establish that Geobacter-mediated nutrient transformation caused the observed yield enhancement independently of direct nitrogen supply.",
+      "textSha256": "b313fb6769bb1788003b22d79cf45cf7f5e33f8a0885a0239ef8296c9934cb33",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:b5ce99d4c02c92ccc727442ede56c126495a84543b19fdc64ce92ec3a577cb04",
+      "text": "Mantel tests revealed significant correlations between microbial community structure and niche-specific soil physicochemical properties, including total nitrogen (TN), alkali-hydrolyzable nitrogen (AHN), and soil organic matter (SOM) (Supplementary Figure 3). Furthermore, overall soil microbial community structure exhibited highly significant correlations with key rice agronomic traits (p < 0.01; Figure 6A). Notably, the strength of associations between bulk soil microbial communities and agronomic indicators was slightly higher than that observed for rhizosphere communities.",
+      "textSha256": "b5ce99d4c02c92ccc727442ede56c126495a84543b19fdc64ce92ec3a577cb04",
+      "section": "Correlations between soil microbial communities and Rice agronomic traits",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:b9f928682010d4258eef0fe8b7e6ae4171726e1561afb5d9acdf013ed707746a",
+      "text": "Analysis of soil physicochemical properties across nitrogen application gradients revealed that soil pH ranged from 7.51 to 7.76 across treatments (all >7.5), indicating alkaline conditions, while EC ranged from 0.69 to 1.03 mS cm−1 (Supplementary Table 3). During the rice growing season, continuous flooding and irrigation leaching substantially reduced the surface soil EC, reflecting the desalination effect of paddy management rather than the absence of a saline-alkali background. Furthermore, nitrogen fertilization significantly altered nutrient availability and physicochemical characteristics, with distinct response patterns observed between bulk and rhizosphere soils. In bulk soil, soil organic matter (SOM) content decreased continuously from 37.10 to 26.57 g/kg with increasing nitrogen input. Total nitrogen (TN) and alkaline-hydrolyzable nitrogen (AHN) exhibited overall declining trends with slight fluctuation, whereas total phosphorus (TP) and available phosphorous (AP) showed no clear pattern. In rhizosphere soil, SOM peaked under the half-rate nitrogen treatment (N1/2, 30.86 g/kg) before declining to 26.43 g/kg under full-rate nitrogen (N1). TN and AHN continuously decrease",
+      "textSha256": "b9f928682010d4258eef0fe8b7e6ae4171726e1561afb5d9acdf013ed707746a",
+      "section": "Effects of nitrogen fertilizer gradients on soil physicochemical properties and rice agronomic traits",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "irrigation": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:c39765f251883afca0cc11d19cc1c35ef4f9ac95ef5b9bec021e4ce5e92566e4",
+      "text": "In addition to bacterial key taxa, Hannaella was identified as a core fungal genus strongly correlated with rice agronomic traits. Although Hannaella sinensis has been primarily documented as biocontrol yeast capable colonizing fruit surfaces to suppress pathogens through space/nutrient competition and pathogen degradation (Yang et al., 2025), it also possesses strong stress-tolerance mechanism, including the regulation of host antioxidant enzymes and osmolytes such as trehalose and proline (Lin et al., 2022; Ji et al., 2024). In saline-alkali paddies characterized by salinity, alkalinity, and redox fluctuations, Hannaella may act as a beneficial fungal buffer. By occupying ecological niches, competing against potential pathogens, and exerting antioxidant and osmoregulatory capabilities, Hannaella contributes to rhizosphere homeostasis. Ultimately, while nitrogen fertilizer provides the nutrition foundation for yield promotion, the co-enrichment of stress-mitigating taxa like Lutibacter helps alleviate environmental constraints, enabling the full realization of nitrogen fertilizer efficacy.",
+      "textSha256": "c39765f251883afca0cc11d19cc1c35ef4f9ac95ef5b9bec021e4ce5e92566e4",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "disease": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:c6b711199f4b9e6381b432f789f6b6c85ac95d99ac8b61d62f5c326925b08a9f",
+      "text": "LEfSe biomarker discovery identified key differentially abundant genera across nitrogen gradients (Figure 3B). In the bacterial community, N1 significantly enriched Gallionella and Elin6067 in BS, whereas N1 enriched Thiobacillus and N1/2 enriched Elin6067 in RS. Notably, Elin6067 served as a shared biomarker between both niches, though its enrichment occurred under N1/2 in RS versus N1 in BS. In the fungal community, N1 enriched Paracremonium, Stachybotrys, and Mycenastrum in BS, while N1/2 enriched a broader set of taxa including Pseudeurotium, Mrakia, Sporobolomyces, and Mortierella. Fewer fungal genera were significantly altered in RS, with N1 enriching Mortierella and N1/2 enriching Glaciozyma. Interestingly, Mortierella was identified as a shared fungal biomarker across compartments, exhibiting distinct enrichment under N1 in RS compared to N1/2 in BS.",
+      "textSha256": "c6b711199f4b9e6381b432f789f6b6c85ac95d99ac8b61d62f5c326925b08a9f",
+      "section": "Microbial community succession and identification of biomarker microorganisms across nitrogen fertilizer gradients",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:d0251bd61e75d4cc3f4dba3f57c6c3d5def2e6668ca94c7dbfb2d4767dd7c0b2",
+      "text": "To trace microbial compositional dynamics and identify biomarker taxa across nitrogen gradients, we evaluated bacterial and fungal profiles at the phylum and genus levels, complemented by LEfSe analysis. Bacterial and fungal communities displayed distinct successional trajectories between bulk soil (BS) and rhizosphere (RS) microhabitats (Figure 3A, Supplementary Table S4). Within the bacterial community, at the phylum level, Pseudomonadota dominated across all treatments (relative abundance 33.12%–46.18%). Under zero-nitrogen input control condition (N0), phylum-level composition was broadly similar between BS and RS. With increasing nitrogen input, the relative abundance of Pseudomonadota in BS continuously declined, whereas in RS, it exhibited an increasing trend (peaking under N1/2). At the genus level, response patterns were niche-specific: Thiobacillus was highly abundant in N0_BS but progressively decreased under N1/2 and N1; in RS, its abundance remained stable from N0 to N1/2 before dropping significantly under N1.",
+      "textSha256": "d0251bd61e75d4cc3f4dba3f57c6c3d5def2e6668ca94c7dbfb2d4767dd7c0b2",
+      "section": "Microbial community succession and identification of biomarker microorganisms across nitrogen fertilizer gradients",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:d48c0cfdb72e8bd0e591edcba0228d05cfb7f56d7a9bc098f193dd76b3fc95b2",
+      "text": "ed for pathways related to signaling molecules and environmental interactions.",
+      "textSha256": "d48c0cfdb72e8bd0e591edcba0228d05cfb7f56d7a9bc098f193dd76b3fc95b2",
+      "section": "Differential responses of predicted bacterial functional potential to nitrogen fertilizer gradients in rhizosphere and bulk soils",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:d5d5dac65db1821a57d7f1cbf91ba49d2b7218fccd9f1a120c31b0f446c630fc",
+      "text": "Regarding interaction patterns, the rhizosphere microbial co-occurrence network exhibited higher stability than that of bulk soil. This result is consistent with previous findings in saline-alkali soils, where the rhizosphere was reported to harbor a higher proportion of keystone taxa and form more complex network modules (Liu et al., 2023). Furthermore, large-scale rice microbiome surveys have confirmed that rhizosphere communities form more stable interaction networks than bulk soils communities (Guo et al., 2024). Collectively, these conserved phenomena can be attributed to localized nutrient enrichment via root exudation and the active selective filtering exerted by the host rhizosphere.",
+      "textSha256": "d5d5dac65db1821a57d7f1cbf91ba49d2b7218fccd9f1a120c31b0f446c630fc",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:d8f6334cc44d5ba4e969b00e5427611966f555315625bb30f58431dd8c83208d",
+      "text": "Rhizosphere soil (RS, tightly adhering to the root surface) and bulk soil (BS, collected 2–5 cm away from the roots) were sampled at the rice jointing stage from six independent field plots per N treatment using the shaking method (Zhang et al., 2017). Within each plot, RS and BS were collected from at least five plants and separately pooled to generate one composite RS and one composite BS sample. Each homogenized composite sample was divided into two subsamples: one for genomic DNA extraction (n = 6), and the other for soil physicochemical determinations. To ensure sufficient soil mass for physicochemical analyses, the six composite samples from each treatment and niche were randomly paired and combined, resulting in three biological replicates (n = 3) for subsequent measurements.",
+      "textSha256": "d8f6334cc44d5ba4e969b00e5427611966f555315625bb30f58431dd8c83208d",
+      "section": "Soil sampling and physicochemical analysis",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:e7b60e233fc0eb24565ac0181ea0c511eed90e2b80547d999b081a8278db5f5b",
+      "text": "Regarding rice growth and production metrics (Figure 1), jointing-stage agronomic traits, the N1 treatment significantly increased tiller number, leaf area index (LAI), and dry matter accumulation (DM) compared with N0 and increased along the nitrogen gradient (p < 0.001). Similarly, grain yield exhibited a strong positive response to nitrogen inputs, increasing by 36.86% N1/2 treatments and significantly increasing by 62.06% under N1 treatments (p < 0.001). Plant height showed a statistically significant increase only under the N1 treatment compared with the control. Taken together, these findings demonstrate that nitrogen fertilization markedly promotes rice vegetative growth and yield formation in a dose-dependent manner.",
+      "textSha256": "e7b60e233fc0eb24565ac0181ea0c511eed90e2b80547d999b081a8278db5f5b",
+      "section": "Effects of nitrogen fertilizer gradients on soil physicochemical properties and rice agronomic traits",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:ec2e1f12ca9fbce4c7235d107fe064cfd2d9b3744585d3b42db818f7996f0d1a",
+      "text": "uire direct empirical validation. The effects of these key taxa are unlikely to be universal. Rhizosphere nitrogen acquisition emerges from interactions among root transporters, microorganisms, and root exudates and is coupled with rhizosphere C/N stoichiometry and organic nitrogen mineralization (Ali and Xu, 2026). These interactions are genotype- and management-dependent. Therefore, the yield associations observed here should be treated as candidate interactions requiring isolation, cultivation, and synthetic community validation before these taxa are proposed as broadly applicable inoculants. Future research will focus on isolating, purifying, and characterizing these candidate strains from the coastal saline-alkali rice rhizosphere. Subsequent synthetic community (SynCom) or single-strain inoculation experiments, coupled with multi-omics approaches, will be essential to decipher their specific plant-growth-promoting traits and elucidate the precise microbial-mediated mechanisms enhancing rice productivity under saline-alkali stress.",
+      "textSha256": "ec2e1f12ca9fbce4c7235d107fe064cfd2d9b3744585d3b42db818f7996f0d1a",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:ecce90fad9c070f536d5b74930dcd59547a17277347651794344ec0c3bb245f4",
+      "text": "The soil microbiome is often referred to as the “second genome” of crops, playing an irreplaceable role in soil organic matter decomposition, nutrient mineralization and cycling, plant hormone synthesis, and pathogen defense (Trivedi et al., 2020; Compant et al., 2025). According to community assembly theory, microbial community structure is not formed randomly but is instead shaped by the interplay of deterministic processes, such as environmental filtering and biological interactions, and stochastic processes, including dispersal limitation and ecological drift (Ning et al., 2020; Li et al., 2023). As a potent abiotic factor, nitrogen fertilizer exerts dual effects on microbial communities. On the one hand, it imposes strong environmental selection pressure on microorganisms by altering soil pH, C/N ratio, and osmotic pressure, thereby selecting for taxa with specific niche adaptability (Lammel et al., 2018; Yang et al., 2022). On the other hand, nitrogen input promotes plant growth, which in turn alters the quantity and chemical composition of root exudates (e.g., organic acids, sugars), thereby enhancing the “rhizosphere effect” and enabling host plants to actively recruit spec",
+      "textSha256": "ecce90fad9c070f536d5b74930dcd59547a17277347651794344ec0c3bb245f4",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "disease": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:ecd8ef46d376a9bf41279bd1eb2f3476bd0c84b56a446bf1d96cefb9f202f664",
+      "text": "Notwithstanding these insights, several limitations of the present study should be acknowledged. First, our field experiment was conducted at a single coastal saline-alkali site over a single growing season, focusing primarily on the jointing stage, whereas grain yield was determined at maturity. Consequently, the observed relationships between microbial attributes and yield should be interpreted as temporal associations rather than evidence of causal mediation. Both microbial communities and yield may have responded independently to N addition or to other soil and plant factors. Multi-site and multi-year experiments, repeated sampling across crop developmental stages, whether and how microbial community restructuring contributes causally to N-induced yield gains. Second, while 16S/ITS amplicon sequencing combined with PICRUSt2 functional predictions offers valuable profiling of community structure and metabolic potential, these approaches remain inherently correlative and cannot definitively establish causal relationships or underlying functional mechanisms. Consequently, the putative growth-promoting roles of the identified keystone taxa (Geobacter, Lutibacter, and Hannaella) req",
+      "textSha256": "ecd8ef46d376a9bf41279bd1eb2f3476bd0c84b56a446bf1d96cefb9f202f664",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:ed290dd6b6ea6c795f9e3971dd4ad3a5d21516fce54de5a9bd8bf2f5192994b7",
+      "text": "For the fungal community, at the phylum level, baseline niche-specific divergence was pronounced even under N0: Ascomycota accounted for only 10.91% in N0_BS—where Rozellomycota dominated—whereas Ascomycota maintained absolute dominance in N0_RS (47.68%). Nitrogen addition triggered dramatic restructuring in BS, with Ascomycota and Basidiomycota relative abundances increasing sharply under N1/2 and N1. In contrast, the fungal composition in RS was remarkably resilient across nitrogen gradients, with Ascomycota consistently maintaining dominance. At the genus level, Pseudeurotium was present at very low levels in N0_BS but surged markedly under N1/2_BS and N1_BS. Conversely, this genus maintained consistently high abundance across all nitrogen levels in RS.",
+      "textSha256": "ed290dd6b6ea6c795f9e3971dd4ad3a5d21516fce54de5a9bd8bf2f5192994b7",
+      "section": "Microbial community succession and identification of biomarker microorganisms across nitrogen fertilizer gradients",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:edf3063f4548c1afe170ad8125d649140f267624573513115383dd6bc20aa2a1",
+      "text": "Geobacter has been well recognized for its role in anaerobic biogeochemical processes. Geobacter species can utilize root exudate-derived organic carbon as electron donors to reduce insoluble Fe(III) to soluble Fe(II), a process that may contribute to the reductive dissolution of iron minerals and subsequently releasing iron-bound phosphorus to enhance bioavailable P pools in the rhizosphere (Liu et al., 2025). Rhizosphere iron cycling can be driven by microorganisms in opposite directions. In arsenic-contaminated paddies, an engineered Bacillus subtilis enhanced Fe(II) oxidation and the secretion of extracellular polymeric substances and siderophores, strengthening the iron plaque–biofilm complex and limiting arsenic uptake (Li et al., 2026). In contrast, the Geobacter enriched in our study is associated with dissimilatory Fe(III) reduction and Fe-bound phosphorus release. Despite opposite directions, both processes identify rhizosphere iron-cycling groups as key links between nutrient mobilization and stress alleviation. Furthermore, a comparative study on wild and cultivated rice rhizo-microbiomes identified Geobacteraceae as a dominant nitrogen-cycling clade enriched with funct",
+      "textSha256": "edf3063f4548c1afe170ad8125d649140f267624573513115383dd6bc20aa2a1",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:eeaadfd010d642b37429b4aa3632ce8f5a9856231b33c88898ab3dfe875cd43a",
+      "text": "For agronomic trait measurements, five representative plants were randomly selected from each plot at the jointing stage. Tiller number and plant height (measured from the soil surface to the tip of the tallest leaf) were recorded for each selected plant, and the mean of the five plants was used as the observation for that plot. Leaf length and width were measured to calculate leaf area, and the leaf area index (LAI) was calculated as total leaf area divided by plot area. For dry matter (DM) determination, leaves were heat-inactivated at 105 °C for 30 min and then dried at 80 °C to constant weight before weighing. Final grain yield was determined from the actual harvest of each plot. All agronomic traits were therefore analyzed at the plot level, with six independent plots per treatment (n = 6); individual plants within a plot were treated as subsamples and were not used as independent experimental units.",
+      "textSha256": "eeaadfd010d642b37429b4aa3632ce8f5a9856231b33c88898ab3dfe875cd43a",
+      "section": "Measurements of rice agronomic traits",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:f3a9165135c7c71feeb38157825472cde986d3162efa26a38862789c28e382b4",
+      "text": "Total genomic DNA was extracted from soil samples using the Soil Genomic DNA Extraction Kit (TIANGEN, China) following the manufacturer’s protocol. The V4 hypervariable region of the bacterial 16S rRNA gene were amplified using primer pair 515F and 806R, whereas the fungal ITS1 region was amplified using primers ITS5-1737F and ITS2-2043R. Detailed PCR reaction mixtures and thermal cycling conditions are provided in Supplementary Table 2. Sequencing libraries were constructed and sequenced on an Illumina NovaSeq 6,000 platform (Illumina, America).",
+      "textSha256": "f3a9165135c7c71feeb38157825472cde986d3162efa26a38862789c28e382b4",
+      "section": "DNA extraction and amplicon sequencing",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:f5675707945f3d8b52a1efbc625ccbae851f8424bf969cc7b58d517b10f19129",
+      "text": " and phosphorus inputs on Suaeda salsa in the Yellow River Delta and observed no significant change in rhizosphere bacterial α-diversity, but a marked increase in bulk soil. Our finding of increased bulk soil bacterial α-diversity under nitrogen application aligns with this report (Zhang et al., 2023). In contrast, the significant decline in rhizosphere bacterial α-diversity observed in our study divergens from their report. This discrepancy may reflect differences in plant host identity, specifically cultivated rice versus wild halophytes, as well as differences in salinity and alkalinity levels and experimental treatments, which shape distinct root exudate profiles and consequently mediate the differential microbial recruitment and ecological filtering in the rhizosphere.",
+      "textSha256": "f5675707945f3d8b52a1efbc625ccbae851f8424bf969cc7b58d517b10f19129",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2017283:f6e4b7a9c95cea0b00691a8313ec118ab1a01dc2e15f3eb41a278116764ea160",
+      "text": "ific functional microorganisms for colonization (Coskun et al., 2017; Ling et al., 2022). Despite these insights, relatively few studies have systematically and quantitatively assessed how nitrogen fertilization regulates the assembly of bacterial and fungal communities across distinct ecological niches, namely bulk soil and rhizosphere soil, particularly under saline alkali stress.",
+      "textSha256": "f6e4b7a9c95cea0b00691a8313ec118ab1a01dc2e15f3eb41a278116764ea160",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848173",
+        "doi": "10.3389/fmicb.2026.2017283",
+        "url": "https://doi.org/10.3389/fmicb.2026.2017283",
+        "title": "Nitrogen fertilization differentially reshapes rhizosphere and bulk soil microbial communities in coastal saline-alkali rice paddies",
+        "authors": [
+          "Xinyi Lou",
+          "Xinyu Geng",
+          "Lin Zhang",
+          "Xinyue Liu",
+          "Baoyan Jia",
+          "Huina Zhou",
+          "Shu Wang",
+          "Yan Wang",
+          "Yuancai Huang",
+          "Yun Wang",
+          "Chanchan Zhou"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "19630356d8e4828d6f39084ac8435818f19412d446c9e96bac7f9a44dd5f7620",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848173&retmode=xml",
+        "retrievalSha256": "f09d07e8690623423cc2699181de651b837c1997b64ec065d01cb76868ae0501"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

@@ -1,0 +1,981 @@
+{
+  "source": {
+    "pmcid": "PMC13850209",
+    "doi": "10.3389/fvets.2026.1997118",
+    "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+    "authors": [
+      "Ryan Davies",
+      "David L. Renaud",
+      "Elizabeth Burrough",
+      "Fergus Neish",
+      "Alastair Macrae"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+    "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+    "reportSha256": "503ea159e0ce142ac233b3b2e5b3d2e5afcf35b533fa160f2ae7c14d0376992c",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fvets.2026.1997118:0b463a2cb76debd430c9ed4e8bd167db1b6301eb65d4c8c71057c69750faebfb",
+      "text": "In calves fed maternal colostrum, studies have reported moderate to strong correlations between these indirect measures and RID-determined serum IgG concentrations, with many tests demonstrating moderate to high sensitivity and specificity for diagnosing failed transfer of passive immunity (FTPI) (7–9). However, much less is known about the diagnostic performance when calves are fed colostrum replacer (CR).",
+      "textSha256": "0b463a2cb76debd430c9ed4e8bd167db1b6301eb65d4c8c71057c69750faebfb",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:18cd08d745c64b55b96871877bda05c57c9b78baac90c8b7d465604cbb84d1a0",
+      "text": "There are several important limitations to consider when interpreting and applying the results of this study. All calves received the same whole bovine spray-dried CR product at the first feeding and were managed on a single farm; therefore, the observed relationships and derived cutpoints should not be assumed to apply to calves receiving other CR formulations, maternal colostrum alone, or different feeding and management protocols. The subsequent feeding of pooled maternal colostrum and transition milk should also be considered when interpreting the findings. Evaluation across multiple farms, breeds, CR products, and management systems is required to establish the generalizability of these results. Furthermore, the relatively high prevalence of FTPI (31.1%) may partly reflect the modest IgG dose (minimum of 100 g) provided at the initial feeding. Although this population may not be representative of herds with more successful colostrum management, the variation in serum IgG concentrations facilitated the evaluation of diagnostic performance across multiple passive immunity thresholds. In addition, the optimal thresholds were derived and evaluated within the same study population,",
+      "textSha256": "18cd08d745c64b55b96871877bda05c57c9b78baac90c8b7d465604cbb84d1a0",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:1a4cb4344dc7256d6fc10d6393c2a02dadf3b9f4d8d2ad52b7a3f3a4b3306f9f",
+      "text": "on 10.4.1; GraphPad Software, San Diego, CA).",
+      "textSha256": "1a4cb4344dc7256d6fc10d6393c2a02dadf3b9f4d8d2ad52b7a3f3a4b3306f9f",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:223ad8714546413a3a9c043255f2cf1541c594ff7b56ab80816252c5dab4b3bb",
+      "text": "28, 29); however, recent studies have also demonstrated improved diagnostic performance with reduced thresholds. Hogan et al. (30) reported optimal performance using thresholds between 3 and 9 units, and Denholm et al. (8) found improved accuracy with a 15-unit threshold, yielding a sensitivity of 76.9 percent and specificity of 80.3 percent, which are comparable to the values observed in our study.",
+      "textSha256": "223ad8714546413a3a9c043255f2cf1541c594ff7b56ab80816252c5dab4b3bb",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:343d9c13849230df6d9e4d1cfaa5d96e90e5c168ed23dbee51fc231105a19610",
+      "text": "Direct measurement of IgG levels were quantified using a commercially available ELISA (BIO-X K420, BIO-X Diagnostics, Rochefort, Belgium) at the European Livestock Diagnostic Center (ELDC), Nullanderstraat, Netherlands according to the manufacturer's recommendations. Serum samples were diluted by 500 with phosphate-buffered saline (PBS) prior to ELISA analysis, and the following parameters were used from the ELISA kit certificate of analysis: A (Minimum asymptote, background OD): 0.09073; B (Hill slope, gradient of the slope): −1.237; C (Inflection point): 25.490; D (Maximum asymptote): 2.588; Z (Dilution Factor): 1.",
+      "textSha256": "343d9c13849230df6d9e4d1cfaa5d96e90e5c168ed23dbee51fc231105a19610",
+      "section": "Laboratory analysis",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:396cd1b21b7477239e8b229a9038126a33d7e00bfa7aea6fd3a60ab40acb421f",
+      "text": "Additional serum total protein (laboratory STP) and GGT were determined by the DHHPS using a Beckman AU480 wet chemistry biochemistry analyzer with Randox kit reagents according to manufacturer's recommendations.",
+      "textSha256": "396cd1b21b7477239e8b229a9038126a33d7e00bfa7aea6fd3a60ab40acb421f",
+      "section": "Laboratory analysis",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:3c0650261af15270b33f387b874d093258c460c45a17124929b59312b4eb4921",
+      "text": "With respect to GGT, the correlation (adjusted R2 = 0.18) was weaker than previously reported values. Fecteau et al. (31) reported an R2 of 0.47 in sick Holstein calves, while Cuttance et al. (32) and Sala et al. (33) reported R2 values ranging from 0.59 to 0.65 in healthy calves. In these studies, it was unclear what type of colostrum was fed; however, the lower correlation found in our study may be due to the CR being fed, reflecting reduced gamma glutamyl-transferase activity in colostrum that has been heat-treated (34) and spray-dried (35). For identifying FTPI, the optimal GGT threshold was 1,312 IU/L, which provided moderate diagnostic performance, although its weaker correlation with RID-determined IgG compared with other methods suggests it may be less reliable for estimating serum IgG concentrations in CR-fed calves.",
+      "textSha256": "3c0650261af15270b33f387b874d093258c460c45a17124929b59312b4eb4921",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:4297f6808c4676af089c1ef071d89bc2ca0e37c811327a0e744424bef90265d6",
+      "text": "The accurate assessment of transfer of passive immunity in neonatal calves is essential for optimizing health, reducing disease risk, and supporting long-term productivity (1–6). While radial immunodiffusion (RID) remains the gold standard for measuring serum immunoglobulin G (IgG) concentrations, the cost, complexity, and slow turnaround required for RID have limited its use, leading to greater reliance on indirect testing methods. These indirect methods include serum Brix percentage (Brix %), serum total protein (STP), gamma-glutamyl transferase (GGT), and zinc sulfate turbidity (ZST), all of which offer alternatives for estimating IgG levels.",
+      "textSha256": "4297f6808c4676af089c1ef071d89bc2ca0e37c811327a0e744424bef90265d6",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:4887c13c958cc0e94f9e80aa7c43b1c0d309822fdd1101185666ccb718a96ae0",
+      "text": "Following sample collection and prior to freezing, serum samples were analyzed for serum total protein (refractometer STP) and Brix % using a digital refractometer (PA2020X Misco Palm Abbe Dual Scale, Solon, OH).",
+      "textSha256": "4887c13c958cc0e94f9e80aa7c43b1c0d309822fdd1101185666ccb718a96ae0",
+      "section": "Laboratory analysis",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:499627bc9d22276a24a3aaeefb83768f18806e8ffc3448985ea3c30d89f939e0",
+      "text": "Frozen serum samples were thawed and analyzed by the DHHPS for IgG content by RID, as described by Chelack et al. (17) and more recently by Shivley et al. (18). In brief, 4-μL samples of serum and pooled colostrum/transition milk (diluted using phosphate-buffered saline as appropriate), along with controls, were deposited into separate wells of a plate agarose gel containing a bovine IgG-specific antiserum, manufactured by Saskatoon Colostrum Company Ltd. All samples were analyzed in duplicate. Following diffusion, a precipitating ring was formed after 24 h, with a diameter proportional to the IgG concentration. The ring's diameter was then measured using a scale loupe and converted using a logarithmic formula to determine the IgG concentration of the sample.",
+      "textSha256": "499627bc9d22276a24a3aaeefb83768f18806e8ffc3448985ea3c30d89f939e0",
+      "section": "Laboratory analysis",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:49c557102e8a7a797d6d0ae11803c49ea572aeaf62f6168e08d4f2e34953b446",
+      "text": "This study indicates that Brix % and STP refractometry are practical and effective on-farm methods for assessing passive immunity in calves fed colostrum replacer. In addition, laboratory-based ELISA, STP analysis, and ZST are also effective tools for assessing passive immunity in calves fed a CR. Practitioners should select tests according to their diagnostic performance, intended purpose, and practicality under field conditions. In calves managed similarly to those in this study, Brix % and STP may support rapid, cost-effective assessment when serum is collected within 24–48 h of age and the instruments are appropriately calibrated. The test-specific cutpoints reported here should be interpreted in relation to the IgG threshold of interest: values developed for identifying FTPI at < 10 g/L should not be used to infer successful passive immunity, which is better assessed against the higher 18 and 25 g/L thresholds. Because these cutpoints were derived from calves fed one CR product on a single farm, they require external validation before routine application to other products, farms, breeds, sampling ages, or colostrum-management systems.",
+      "textSha256": "49c557102e8a7a797d6d0ae11803c49ea572aeaf62f6168e08d4f2e34953b446",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:4e24880f7587b8f8ba2758dd6aff8dab4267d31023e1dee9666c8e1fc8be5d83",
+      "text": "Further, most existing studies have focused primarily on the correlation between IgG and total protein in calves fed CR. For example, Mowrey (10) reported a lower correlation between plasma IgG and total protein in CR-fed calves compared to those fed maternal colostrum (R2 = 0.62 vs. 0.72). Similarly, Lopez et al. (11) found a markedly lower correlation between IgG and STP in calves fed CR (R2 = 0.40) than those fed maternal colostrum (R2 = 0.81). Quigley et al. (12) also found a low correlation between IgG and STP in calves fed CR (R2 = 0.59). Kreuder et al. (13) demonstrated a reduced correlation between TP (total protein) and TI (turbidimetric immunoassay) in calves that received CR. Despite these findings, no comprehensive diagnostic accuracy study has evaluated multiple testing methods specifically in calves fed CR. In addition, direct measurement of serum IgG using a commercially available enzyme-linked immunosorbent assay (ELISA) (BIO-X K420, BIO-X Diagnostics, Rochefort, Belgium) requires its diagnostic performance in this population to be further validated.",
+      "textSha256": "4e24880f7587b8f8ba2758dd6aff8dab4267d31023e1dee9666c8e1fc8be5d83",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:58bbdc4452358f1bede223ac4d092198cbb21ff185dd1e700528596f1a36bada",
+      "text": "Regarding direct measurement of serum IgG using the ELISA, previous studies have reported variable agreement with RID. Strong associations between RID and ELISA have been reported in calves fed maternal colostrum [r = 0.90, (20); R2 = 0.95 and R2 = 0.90 when analyzed at a range of different dilutions, (27)]. However, Gelsinger et al. (36) reported a weak correlation between ELISA and RID results in plasma (r = 0.59), where concentrations of IgG were significantly lower when measured by ELISA compared to RID. Similarly, although Dunn et al. (27) observed strong correlations between methods, absolute IgG concentrations differed between ELISA kits and RID measurements. Differences in ELISA-derived IgG concentrations may be related to assay-specific factors, including dilution requirements and variation in calibration standards among commercial kits (27). Previous studies have reported variable ELISA thresholds for identifying FTPI, including 8 g/L (sensitivity 0.97; specificity 1.00; 9) and 5.4 g/L [sensitivity 94.9%; specificity 97.5%; AUC = 0.99; (20)], highlighting the importance of assay validation against a reference method. In our study testing calves fed CR between 24 and 36 h ",
+      "textSha256": "58bbdc4452358f1bede223ac4d092198cbb21ff185dd1e700528596f1a36bada",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:64b41c6515d93fdb2a847ec7272c6b661b14c5c729d481082540a6462fb164cc",
+      "text": "ified by Akköse et al. (37) were comparable to those observed in the present study, with similar cut-points for Brix (< 9.0 and < 9.4% vs. < 8.75 and < 9.05%) and serum total protein refractometry (< 5.4 and < 5.8 g/dL vs. < 5.65 and < 5.85 g/dL) for identifying calves below 18 and 25 g/L, respectively. Despite differences in calf population, age at sampling, and colostrum management, the consistency between studies supports the potential utility of indirect measures for evaluating broader categories of passive immunity. However, additional validation across diverse calf populations and management systems is warranted.",
+      "textSha256": "64b41c6515d93fdb2a847ec7272c6b661b14c5c729d481082540a6462fb164cc",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:6b6e9959d6a70dd4254d58c08e55f972744d3b73d688ac286e2329c0be542307",
+      "text": "The study was conducted in 2024 on a 550-cow, spring-calving dairy herd in Pembrokeshire, West Wales, United Kingdom, and has been described previously (14). A total of 251 replacement heifer and beef-cross calves were blood sampled between 24 and 36 h of age. Of these, 139 (55%) were British Friesian dairy replacement heifers, 92 (36%) were Wagyu crossbred calves (58 males and 34 females), 19 (8%) were Hereford crossbred calves (13 males and 6 females), and 1 was a Simmental crossbred male calf. Calves were removed from their dams when identified and received 700 g of whole bovine spray-dried colostrum (Calf's Choice Total, Saskatoon Colostrum Company Ltd., Saskatchewan, Canada) within 2 h of birth. The bag was added to 1.25 L water at 45 °C from an electrical immersion heater to make a 2 L solution and administered via esophageal feeding tube. Calves were also fed a pooled, pasteurized mix of excess dam's colostrum (not suckled by the calves) and transition milk, defined as from milkings 2–6 after calving (15), with one 2.5 L feed being given 6–12 h after the CR and a subsequent 1–2 feeds being given before 24 h of age.",
+      "textSha256": "6b6e9959d6a70dd4254d58c08e55f972744d3b73d688ac286e2329c0be542307",
+      "section": "Study design",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:6d58803ec6fd7fd74b2162f566ac0b72919f098b0f0f6a9df087218883e6228a",
+      "text": "The experimental work was approved by The Royal Dick School of Veterinary Studies Veterinary Ethical Review Committee (Ref 212.24).",
+      "textSha256": "6d58803ec6fd7fd74b2162f566ac0b72919f098b0f0f6a9df087218883e6228a",
+      "section": "Study design",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:784f598c9ac2196347514fc10d8a446c214da17e63327259dfbbdb039e7bc431",
+      "text": "Receiver operating characteristic (ROC) analysis was conducted for each direct and indirect measure to determine the optimal threshold for identifying FTPI (serum IgG threshold of 10 g/L) (Table 2). The ELISA demonstrated the greatest diagnostic performance (AUC = 0.94; 95% CI: 0.91–0.97), with an optimal threshold of 5.29 g/L providing 89.5% sensitivity and 88.0% specificity. Among the indirect measures, STP measured by wet chemistry had the highest diagnostic accuracy (AUC = 0.87; 95% CI: 0.82–0.91), followed by ZST, Brix %, STP measured by refractometry, and GGT. Optimal thresholds and associated sensitivity and specificity values are presented in Table 2.",
+      "textSha256": "784f598c9ac2196347514fc10d8a446c214da17e63327259dfbbdb039e7bc431",
+      "section": "Thresholds to identify failed transfer of passive immunity",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:8d80a73d05daad481ae5d80ab14d92e64dad40bd4735b84631dc7562d5d7ce02",
+      "text": "Regarding indirect laboratory-based methods, STP measured by wet chemistry (adjusted R2 = 0.91) and ZST (adjusted R2 = 0.89) showed the strongest correlations with RID-determined IgG concentrations. These findings are consistent with Denholm et al. (25), who also reported stronger correlations between IgG and laboratory-based TP analysis compared to STP measured by refractometry (r = 0.48 vs. r = 0.21). In the present study, the optimal cut-point for STP by wet chemistry was 4.73 g/dL, and the diagnostic performance was similar to that reported in previous studies using the laboratory-based TP, where sensitivity ranged from 80 to 94.5 percent and specificity ranged from 66.7 to 100 percent (26). The strong correlation between ZST and RID-determined IgG observed in our study agrees with Dunn et al. (27), who reported an R2 of 0.78. However, this was higher than the correlation reported by Denholm et al. (8), who found an R2 of 0.35. In our study, the optimal ZST threshold for identifying FTPI was 14.5 units, which is lower than the traditional threshold of 20 units. This lower cut-point resulted in decreased sensitivity, but increased specificity compared to the 20 units threshold (",
+      "textSha256": "8d80a73d05daad481ae5d80ab14d92e64dad40bd4735b84631dc7562d5d7ce02",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:8e80b9e9d8f16743a270fbde9f396f47100fd4f12b8db65d55d10a34b0eabd5a",
+      "text": "Strong correlations were observed between RID-determined IgG and its direct measurement using the ELISA (R2 = 0.90), but also with several indirect measures. The strongest association in this regard was with STP measured by wet chemistry (R2 = 0.91), followed by ZST (adjusted R2 = 0.89), STP determined using refractometry (adjusted R2 = 0.82), and Brix % (adjusted R2 = 0.80). In contrast, GGT (adjusted R2 = 0.18) showed a weak relationship with IgG concentrations. Figure 1 presents scatterplots illustrating the correlations between RID-determined IgG and each of the evaluated direct and indirect measures. In exploratory analyses, the inclusion of breed as a covariate did not materially improve model fit for any of the evaluated diagnostic methods (joint F-tests; P = 0.22 to 0.96).",
+      "textSha256": "8e80b9e9d8f16743a270fbde9f396f47100fd4f12b8db65d55d10a34b0eabd5a",
+      "section": "Correlation with RID",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:9900f2afdbbdc3c61b2756d81a5f5391b7f44b11ddd5bcf1efe9b9ebe138d577",
+      "text": "For the assessment of intra-assay coefficient of variation (COV), one sample with a high STP, and one sample with a low STP, were identified. Each sample was then analyzed 12 times independently using the same method for the assessment of RID, STP (wet chemistry), STP (refractometer), ZST, Brix, GGT, and ELISA. The mean and SD were calculated from these 12 repeats were then used to calculate the COV.",
+      "textSha256": "9900f2afdbbdc3c61b2756d81a5f5391b7f44b11ddd5bcf1efe9b9ebe138d577",
+      "section": "Laboratory analysis",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:a81cadf137ee19bf200364ef75a8e449ea1b4b714d26aee7e54f444c0938d679",
+      "text": "Samples were analyzed by SRUC Veterinary Services, Edinburgh, Scotland for ZST using the methodology described by McEwan et al. (19). Two aliquots were prepared for each sample by mixing 6 mL distilled water with 100 μL of sample serum, and 6 mL of zinc sulfate solution (0.208 g/L) with 100 μL of sample serum, respectively. Control samples of fetal and newborn calf serum (of known ZST value) were used. All samples were incubated at room temperature for 1 h. The difference between the two aliquots for each serum sample (using absorbency reader Hach DR3900) was calculated and results reported in ZST units. One ZST value was greater than 50 unit, and so this value was manually entered as 51 units for subsequent data analyses.",
+      "textSha256": "a81cadf137ee19bf200364ef75a8e449ea1b4b714d26aee7e54f444c0938d679",
+      "section": "Laboratory analysis",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:aaae758323f05909e8bd9e91603ade6e16b761a94c23dd092472c44b0a6a179b",
+      "text": "The objective of this cross-sectional diagnostic accuracy study was to evaluate the correlation between RID-determined IgG and several direct and indirect testing methods, including STP by wet chemistry, STP and serum Brix % by refractometry, ZST, GGT, and ELISA in calves fed a CR. A secondary objective was to determine optimal diagnostic cutpoints for identifying calves with serum IgG concentrations below 10, 18, and 25 g/L, according to the categories outlined by Lombard et al. (4). Establishing cutpoints at these thresholds is important because rapid and practical tests could enable veterinarians to distinguish calves with FTPI from those that have not achieved the higher IgG concentrations associated with successful passive immunity, thereby supporting more informative assessment of colostrum management in CR-fed calves.",
+      "textSha256": "aaae758323f05909e8bd9e91603ade6e16b761a94c23dd092472c44b0a6a179b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:acd946595ee3ebf6ac4d4aae0bdd4fe4165a78dafd25e28359518b511ea85650",
+      "text": "Serum total protein analysis by refractometry is widely used in field settings due to the balance of affordability, speed of results, and ease of use. In our study, STP measured by refractometry had a strong correlation with RID-determined IgG (R2 = 0.82), which is higher than previously reported values in CR-fed calves [(10), R2 = 0.62; 12, R2 = 0.59; 11, R2 = 0.40], and was more comparable with values reported in calves fed maternal colostrum [(11), R2 = 0.80; (20), R2 = 0.84; (21), R2 = 0.79]. In addition to correlation, the diagnostic accuracy of STP also differed from previous reports in CR-fed calves. Lopez et al. (11) identified an optimal cut-point of 4.9 g/dL for predicting FTPI, which yielded a sensitivity of 68% and specificity of 75%. In contrast, our study found a higher optimal threshold of 5.05 g/dL, with improved sensitivity (84.6%) but slightly lower specificity (69.0%). When compared to performance metrics in maternal colostrum-fed calves, our results are similar to those reported in a meta-analysis by Buczinski and Vandeweerd (22), which pooled data from 11 studies evaluating STP measured by refractometry. Using a cut-point of < 5.2 g/dL, the meta-analysis report",
+      "textSha256": "acd946595ee3ebf6ac4d4aae0bdd4fe4165a78dafd25e28359518b511ea85650",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:ad28208b0cab997c51f9fbf8c05551f8044ba861136cef77bb7297674c9c288d",
+      "text": "of age, the ELISA performed well as a direct measure of serum IgG when compared to RID. This is important because ELISA is increasingly used for direct quantification of serum IgG due to its greater throughput and practicality compared with RID.",
+      "textSha256": "ad28208b0cab997c51f9fbf8c05551f8044ba861136cef77bb7297674c9c288d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:afa73a8cdeb7fd805f0b9e98b0334142d86569e526a35a644f95eee3fdf348a5",
+      "text": "The farm was attended daily by a veterinary surgeon, and the blood samples for testing were taken between 24 and 36 h of age. Animals were examined prior to sampling and only clinically normal animals were tested, defined as calves which were bright, alert and responsive, not inappetent, and with a fecal score of ≤ 1 (16), no signs of respiratory disease (nasal/ocular discharge, an increased respiratory rate, and/or coughing) and a rectal temperature of < 39.5 °C. Samples were collected into a gold top (serum activator clot) vacutainor blood tube (BD Vacutainer, VetWay, York, England), and the bar code label was used to identify the calf ID. Within 1 h of collection, the samples were centrifuged at 1,300 × g for 5 min. Serum was then removed using a micropipette and transferred into two separate freezable eppendorf tubes (DNA LoBind tubes, Camlab Ltd., Cambridge, England), each clearly labeled with freezer-proof labels (Tough-Tags, Thistle Scientific, Glasgow, Scotland). The samples were immediately frozen at −20 °C and transported frozen to the Dairy Herd Health and Productivity Service (DHHPS) at the University of Edinburgh for laboratory analysis.",
+      "textSha256": "afa73a8cdeb7fd805f0b9e98b0334142d86569e526a35a644f95eee3fdf348a5",
+      "section": "Study design",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "cattle": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:bda58e445335d72a1cbb1793e95228ef8af73d8b547781c94022fd32927ee73b",
+      "text": "An additional strength of this study was the evaluation of diagnostic performance across serum IgG thresholds beyond the traditional definition of FTPI (< 10 g/L). A serum IgG concentration ≥10 g/L indicates that a calf does not meet the conventional definition of FTPI, but it should not be interpreted as evidence of good or successful passive immunity. The passive immunity categories proposed by Lombard et al. (4), which classify calves according to serum IgG concentrations of < 10, 10–17.9, 18–24.9, and ≥25 g/L, indicate that successful passive immunity at herd level is better evaluated using the distribution of calves across the higher categories, particularly concentrations ≥18 and ≥25 g/L. However, most previous diagnostic accuracy studies have focused on identifying FTPI using a serum IgG threshold of < 10 g/L (7, 22), with limited evaluation of methods for identifying calves below the higher IgG thresholds proposed by Lombard et al. (4). Akköse et al. (37) evaluated digital Brix and serum total protein refractometers using RID as the reference method and reported optimal thresholds for identifying calves with serum IgG concentrations below 18 and 25 g/L. The thresholds ident",
+      "textSha256": "bda58e445335d72a1cbb1793e95228ef8af73d8b547781c94022fd32927ee73b",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:c3218f2e74a185f7209fd6c2d8d53c7bc7b075740ba924d20e2d57ceab3d65fa",
+      "text": "ed a sensitivity of 72.7% and specificity of 87.7%; at a slightly higher cut-point of < 5.5 g/dL, sensitivity increased to 86.1% and specificity was 76.2%.",
+      "textSha256": "c3218f2e74a185f7209fd6c2d8d53c7bc7b075740ba924d20e2d57ceab3d65fa",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:c9b35bb14fb683fb1466f371f2b952ef578aae59fa0020e7f791a1e2ad2d6fba",
+      "text": "This study is the first to comprehensively evaluate the diagnostic performance of both laboratory-based and field-based methods for assessing passive immunity in dairy and dairy-cross calves fed colostrum replacer at the first feeding. Strong correlations of RID-measured IgG were observed with ELISA-measured IgG, STP (wet chemistry), ZST, STP (refractometry), and Brix %, while GGT showed weaker association. Despite variability in the strength of correlation, several methods demonstrated good diagnostic performance for identifying FTPI, with AUC values ranging from 0.84 to 0.94, and diagnostic performance improved when identifying calves with serum IgG threshold concentrations of 18 and 25 g/L. These findings provide important insights into the relative accuracy and practical value of different tools used in the field, particularly in the context of CR-fed calves.",
+      "textSha256": "c9b35bb14fb683fb1466f371f2b952ef578aae59fa0020e7f791a1e2ad2d6fba",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:cb80b3afa4e3791c3fa0203d19999edcd97853124aad572c8ac0ef9971f4d98f",
+      "text": "The mean ± standard deviation values for each test variable are described in Table 1, along with the intra-assay COV. A total of 78 calves (31.08%) were classified as having FTPI, defined as a RID-determined IgG concentration of < 10 g/L. Additionally, 181 calves (72.11%) and 200 calves (79.68%) had serum IgG concentrations < 18 g/L and < 25 g/L, respectively.",
+      "textSha256": "cb80b3afa4e3791c3fa0203d19999edcd97853124aad572c8ac0ef9971f4d98f",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:cdbfaa7c0a452aff0acdce16cdd693bb793406d1e239ab917beabc9a7f6d0240",
+      "text": "These differences in reported correlations among CR-fed calves likely reflect a combination of factors, including the type of colostrum replacer used, the method employed to quantify IgG, and whether maternal colostrum was also provided. In the present study, calves were fed a whole dried bovine colostrum replacer, followed by pooled maternal colostrum and transition milk, and IgG was measured using RID. In contrast, Quigley et al. (12) and Mowrey (10) evaluated a bovine plasma-based replacer and used a turbidimetric assay to quantify IgG, which may account for their lower correlations. Lopez et al. (11) used RID and a whole dried bovine CR, similar to our study, but included calves were fed three different CR formulations. This variability in product composition may explain the lower correlations observed, as Foster et al. (23) demonstrated substantial differences in the relationship between serum IgG and STP across CR products, with one yielding a correlation coefficient of 0.1 and another ranging from 0.7 to 0.9.",
+      "textSha256": "cdbfaa7c0a452aff0acdce16cdd693bb793406d1e239ab917beabc9a7f6d0240",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:e3724453a79ba9a7270c509567a129fca919b1916ef9d3fb4132d7e42de9e8d3",
+      "text": " so external validation is required before these cutpoints are applied more broadly as field diagnostic criteria. Finally, although RID was used as the reference method for serum IgG quantification, its observed intra-assay coefficient of variation was higher than those of the other evaluated methods. As this assessment was based on a limited number of repeated samples, it should therefore be interpreted cautiously.",
+      "textSha256": "e3724453a79ba9a7270c509567a129fca919b1916ef9d3fb4132d7e42de9e8d3",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:e99d7805d6b601eb487bc1ef6f308a2edae5a4b4260d2cdb00504c346d484e01",
+      "text": "All statistical analyses were conducted in Excel or R (version 4.4.2; R Foundation for Statistical Computing, Vienna, Austria). Intra-assay coefficients of variation were calculated by dividing the SD by the mean values. Simple linear regression models were used to evaluate the association between RID-determined serum IgG concentrations and each indirect measure of passive immunity. Adjusted R-squared values were used to quantify the strength of correlation between the reference method and each test. Additional linear regression models included breed as a categorical covariate, with its overall contribution evaluated using joint F-tests. To assess the diagnostic performance of each test for identifying FTPI (defined as serum IgG < 10 g/L) and serum IgG < 18 and 25 g/L, receiver operating characteristic (ROC) curves were generated using the pROC package. The area under the curve (AUC) and corresponding 95% confidence intervals were calculated using the DeLong method. Youden's index (sensitivity + specificity – 1) was used to identify the optimal cutpoints for each test, with sensitivity and specificity calculated at each cutpoint. All figures were created using GraphPad Prism (versi",
+      "textSha256": "e99d7805d6b601eb487bc1ef6f308a2edae5a4b4260d2cdb00504c346d484e01",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:e9d8dd10eed47aec4f97fed84eb36900cab4e1bc07de61111842c3e3cf89d694",
+      "text": "ROC analyses were performed to identify optimal thresholds for identifying calves with serum IgG concentrations below 18 and 25 g/L (Tables 3, 4, respectively). Diagnostic performance generally improved as the serum IgG threshold increased from 10 to 25 g/L. At the 18 and 25 g/L thresholds, ELISA, STP measured by wet chemistry, STP measured by refractometry, Brix %, and ZST demonstrated excellent discrimination, with AUC values ranging from 0.97 to 1.00. In contrast, GGT demonstrated lower diagnostic performance, with AUC values of 0.81 and 0.79 for identifying calves with serum IgG concentrations < 18 and < 25 g/L, respectively. Optimal thresholds, sensitivity, specificity, and AUC values for each method are presented in Tables 3, 4.",
+      "textSha256": "e9d8dd10eed47aec4f97fed84eb36900cab4e1bc07de61111842c3e3cf89d694",
+      "section": "Thresholds to identify serum IgG concentrations below 18 and 25 g/L",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.1997118:fa46f92ad87f926fc41447a059c6cb4b4062bf590c288694dd35743180a54502",
+      "text": "Brix % had a similar correlation to that of STP (R2 = 0.80 vs. R2 = 0.83) determined using refractometry. Similar correlations were reported by Deelen et al. [(24); R2 = 0.93], Elsohaby et al. [(21); digital Brix r = 0.79 and optical refractometer r = 0.74], and Denholm et al. [(8); r = 0.72], suggesting the use of an optical or digital Brix refractometer also presents a suitable method of assessing transfer of passive immunity (TPI) in calves fed a CR quickly and affordably on farm by the veterinarian. Buczinski et al. (7) carried out a meta-analysis of Brix % and optical refractometry optimal thresholds for quantifying FTPI (serum IgG < 10 g/L) in calves. A Brix threshold of < 8.4% was associated with a sensitivity of 91.6% (77.2%−99.5%) and specificity of 88.2% (65.4%−99.8%). In our study, the optimal Brix percentage threshold was 8.15%, resulting in a sensitivity of 92.3% and specificity of 62.6%. The higher cut-point for the diagnosis of FTPI in the meta-analysis by Buczinski et al. (7) is likely due to the inclusion of all calves < 14 days of age, whereas in our study calves were tested between 24 and 36 h of age.",
+      "textSha256": "fa46f92ad87f926fc41447a059c6cb4b4062bf590c288694dd35743180a54502",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850209",
+        "doi": "10.3389/fvets.2026.1997118",
+        "url": "https://doi.org/10.3389/fvets.2026.1997118",
+        "title": "Evaluation of direct and indirect methods for assessing passive immunity in dairy and beef-cross calves initially fed colostrum replacer: a single-farm diagnostic accuracy study",
+        "authors": [
+          "Ryan Davies",
+          "David L. Renaud",
+          "Elizabeth Burrough",
+          "Fergus Neish",
+          "Alastair Macrae"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13850209/fullTextXML",
+        "retrievalSha256": "d0932f2f94aa84d06d3ab352d70728ca09587b7884e8c3e9718a85e92b32b7bb"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

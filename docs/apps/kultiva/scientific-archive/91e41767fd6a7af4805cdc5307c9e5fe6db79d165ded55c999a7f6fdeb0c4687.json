@@ -1,0 +1,1855 @@
+{
+  "source": {
+    "pmcid": "PMC13848230",
+    "doi": "10.3389/fpls.2026.2005451",
+    "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+    "authors": [
+      "Xuanfeng Liu",
+      "Xin Zhou",
+      "Qi Liang",
+      "Li Zhang",
+      "Haichun Zhang",
+      "Yongxin Jiang"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+    "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+    "reportSha256": "d828314b205dee7c7f7bdd261ab3342a696646496dc4c033af387b0a143a840c",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fpls.2026.2005451:039f1489fd028e9fbc6d8323310e0a97d7eb214d7840f2133931068adbba351f",
+      "text": "Across the complete static evaluation, SegFormer-B2 achieved mean lateral and angular deviations of 8.91 pixels and 0.844°, compared with 147.09 pixels and 11.068°for ExG+RowLine and 152.34 pixels and 9.830°for HSV+Morphology. The SegFormer-B2 lateral mean was approximately 6.1% of the ExG value and 5.9% of the HSV value; its angular mean was approximately 7.6% and 8.6% of the corresponding baseline values. Table 2 shows that SegFormer-B2 also had the smallest mean deviations in each of the four categories. Its lateral means were 5.33, 16.69, 10.40, and 6.81 pixels for normal growth, missing seedlings, weed interference, and leaf litter, respectively. The missing-seedling group had the largest lateral mean, while the weed-interference group had the largest lateral sample standard deviation, 8.18 pixels. Thus, the category statistics distinguish average accuracy from variation among images rather than relying on a single representative result. SegFormer-B2 and HSV+Morphology each produced 50 valid results. ExG+RowLine produced 46 valid results, comprising 20, 10, 9, and 7 in the four categories; four failed extractions were excluded from its error statistics. Sample standard deviati",
+      "textSha256": "039f1489fd028e9fbc6d8323310e0a97d7eb214d7840f2133931068adbba351f",
+      "section": "Static comparison experiment for maize row recognition and navigation line extraction",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:0a5ac07269173423af0ff0e2c1b7bd855e4bf16c4e9d13ff007168d782c2ebdf",
+      "text": "(5) Navigation-deviation computation: Transverse calibration was performed before the experiments with the camera in its experimental mounting configuration. A ruler was placed transversely on level ground approximately 2.4 m ahead of the vehicle, and its position was adjusted using the live image to align the measurement marks with yref=20. The image-center reference line located the corresponding ground marker C, whose ruler reading was 0.181 m from the zero mark. The ruler zero O and the 55 cm and 80 cm positions, P2 and P3, were also marked. The horizontal pixel spans of the three adjacent intervals O–C, C–P2, and P2–P3 were 49, 106, and 70 pixels, respectively, corresponding to physical lengths of 0.181, 0.369, and 0.250 m. Averaging the pixel-to-meter ratios of these intervals yielded 279.33 pixels/m. The camera–ruler arrangement and reference-row alignment are shown in Figure 2. The coefficient adopted for lateral conversion was α=279.33 pixels/m. Equation 6 converts the navigation–center pixel difference at yref to elat in meters.",
+      "textSha256": "0a5ac07269173423af0ff0e2c1b7bd855e4bf16c4e9d13ff007168d782c2ebdf",
+      "section": "Seedling row navigation line extraction algorithm",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:11caf4b65a8cfd95152b4b31c03ccfead1e75c42ca95283c5eed9782e0fa8f43",
+      "text": "The primary visual sensor employed is the ZED 2i stereo camera manufactured by Stereolabs. This camera is equipped with dual Sony IMX378 back-side illuminated (BSI) image sensors. In this study, the camera was configured to operate at a resolution of 1280 × 720 pixels and a frame rate of 30 fps, striking a balance between image quality and computational throughput. The camera was rigidly mounted at the center of the front crossbeam of the robot platform at a height of approximately 1.0 m above the ground, with the optical axis tilted downward at 50° relative to the horizontal plane. This mounting angle was determined through preliminary field calibration trials: at a 50° inclination, the bottom edge of the image corresponds to a point approximately 0.3 m ahead of the vehicle, while the top edge corresponds to approximately 2.5 m ahead. This field of view was found to fully encompass a single ridge of maize seedling rows within the effective operational viewing range, while simultaneously mitigating the adverse effects of direct sky illumination on camera exposure.",
+      "textSha256": "11caf4b65a8cfd95152b4b31c03ccfead1e75c42ca95283c5eed9782e0fa8f43",
+      "section": "Perception unit",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:16730708a5d3ac6886cff7b5c139b8a2f22f04d03a9a4f7e5c61d9671ef73fcb",
+      "text": "Dynamic tracking performance constitutes a critical criterion for determining whether a visual navigation system is viable for real-world continuous field operations. This experiment was designed to evaluate the recognition stability and navigation parameter computation accuracy of the proposed system during continuous traversal of actual field environments. The trials were conducted at the test fields of the National Precision Agriculture Experiment Base, using artificially constructed simulated maize seedling rows arranged at a typical row spacing of approximately 65 cm. Two plant spacing configurations—20 cm and 25 cm—were established by adjusting the inter-plant distance of the simulated specimens, thereby replicating seedling-stage scenarios under different planting densities (Lai et al., 2023). The test plots encompassed varying illumination conditions, including clear and overcast skies, and all seedling rows were arranged in straight lines to facilitate precise establishment of the reference baseline (Wang et al., 2021).",
+      "textSha256": "16730708a5d3ac6886cff7b5c139b8a2f22f04d03a9a4f7e5c61d9671ef73fcb",
+      "section": "Dynamic field experiment for navigation-parameter estimation",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:177fe047c8c8d8be9a4976d7897fd423a914ba309126dcad529078b58e105f5f",
+      "text": "stability of lateral and heading outputs during vehicle movement. The study integrates seedling-row segmentation, bilateral navigation-midline construction, and ROS-based parameter output into a complete visual recognition system, and evaluates its navigation-line extraction accuracy and continuous output performance through static and dynamic experiments.",
+      "textSha256": "177fe047c8c8d8be9a4976d7897fd423a914ba309126dcad529078b58e105f5f",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:1b06fb00620ba9caf56b0eea70cdb277144fcce23d3943f6395610cbcafe7a43",
+      "text": "To achieve modular design, code reusability, and efficient system integration, the software architecture was developed on the Robot Operating System (ROS) Noetic distribution. The distributed, node-based publish–subscribe communication paradigm of ROS is well suited to the loosely coupled, asynchronous data exchange requirements among the various functional modules of the proposed system.",
+      "textSha256": "1b06fb00620ba9caf56b0eea70cdb277144fcce23d3943f6395610cbcafe7a43",
+      "section": "Software system",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:203f0f576dfe4d0594edba9b2c4357d7e41c6305da7f36b163c982d3c9fc1bf0",
+      "text": "Under weed interference, ExG+RowLine produced a lateral deviation of 164.9 pixels and an angular deviation of 9.94° in the representative image. The additional foreground regions visible in Figure 4 changed the geometric distribution used for line fitting. HSV+Morphology yielded a smaller lateral deviation of 20.5 pixels but an angular deviation of 6.00°. Its relatively sparse foreground regions produced a line that was closer to the reference laterally while retaining a larger directional difference. The two metrics thus describe different aspects of the extracted line and should be considered together. SegFormer-B2 achieved deviations of 15 pixels and 1.15°, with its mask retaining the principal row bands despite the surrounding vegetation. The representative result shows the importance of preserving the target-row structure while suppressing foreground regions outside the rows.",
+      "textSha256": "203f0f576dfe4d0594edba9b2c4357d7e41c6305da7f36b163c982d3c9fc1bf0",
+      "section": "Static comparison experiment for maize row recognition and navigation line extraction",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:24f19f7aab46e145bba4c7889fe1f7d77a4be4cafc9d5ae47dc97689ba9110a6",
+      "text": "For the normal-growth representative image, SegFormer-B2 achieved a lateral deviation of 7.5 pixels and an angular deviation of 0.60°, compared with 38.3 pixels and 5.74°for ExG+RowLine and 44.3 pixels and 6.94°for HSV+Morphology. The intact row structure allowed all three methods to produce navigation lines, but the conventional methods showed larger positional and directional differences from the annotated reference. The segmentation masks and overlaid lines in Figure 4 show that extracting vegetation alone does not ensure the same navigation geometry: differences in the retained boundaries and foreground distribution influence the row-line fit and the resulting midline. In this example, the more regular row bands extracted by SegFormer-B2 were accompanied by smaller deviations in both evaluation dimensions.",
+      "textSha256": "24f19f7aab46e145bba4c7889fe1f7d77a4be4cafc9d5ae47dc97689ba9110a6",
+      "section": "Static comparison experiment for maize row recognition and navigation line extraction",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:276ad58c090ea1ee9ed056d0eaa7c23288c3f303a6bc63fb91a7cc93dd1b6809",
+      "text": "Regarding lateral deviation, the 20 cm sequence had an absolute mean of 0.0232 m, an RMSE of 0.0289 m, and a maximum absolute value of 0.0733 m. Under 25 cm spacing, these values were 0.0256 m, 0.0311 m, and 0.0943 m, respectively. The 20 cm sequence therefore had lower values for all three measures. The RMSE difference was 0.0022 m, equivalent to an increase of approximately 7.6% at 25 cm spacing, whereas the maximum absolute value increased by 0.0210 m. The larger difference in the maximum than in the average measures indicates that brief excursions deserve attention alongside the overall statistics. Figure 6 shows fluctuations on both sides of zero in the two lateral sequences, with relatively large excursions concentrated in particular intervals. The 25 cm sequence displayed larger peaks, while both sequences also contained intervals in which the lateral output returned closer to zero. Accordingly, the temporal traces provide information on when larger deviations occurred that is not conveyed by RMSE alone.",
+      "textSha256": "276ad58c090ea1ee9ed056d0eaa7c23288c3f303a6bc63fb91a7cc93dd1b6809",
+      "section": "Dynamic field experiment for navigation-parameter estimation",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:29f18227a32f27586ad0731e2b8e69569d20ea6b941340492a88a69f91b78108",
+      "text": "Field validation will extend to closed-loop row-following operation, with the extracted navigation parameters used for steering control. Independent repeated runs will be conducted at different operating speeds, with performance statistics calculated for each run and then summarized across runs. These trials will cover curved rows, missing seedlings, weed interference, and varying illumination. Dataset expansion and field evaluation will also include different years, field plots, maize varieties, growth stages, and soil backgrounds, with particular attention to strong illumination and shadows. Future dataset partitions will consider field and acquisition-batch grouping for evaluation across these conditions. Operating performance will be assessed in relation to row spacing, implement dimensions, and crop protection margins, with attention to trajectory deviation, crop clearance, and weeding performance.",
+      "textSha256": "29f18227a32f27586ad0731e2b8e69569d20ea6b941340492a88a69f91b78108",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:2a47bb288d308d079133a16f4525d5a1452d812375cb96b10990888aa216e455",
+      "text": "(2) Connected-component analysis: Eight-connected labeling was applied to the refined mask to identify components Ri, where i is the component index. The area Ai is the number of foreground pixels in Ri, and Hi is its vertical span in pixels. Components with Ai>150 foreground pixels and Hi>50 pixels were retained as valid row candidates. The number of fitting pixels in component i is denoted by ni.",
+      "textSha256": "2a47bb288d308d079133a16f4525d5a1452d812375cb96b10990888aa216e455",
+      "section": "Seedling row navigation line extraction algorithm",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:3037ef52be5c59c18221353b77b6161097e8d9f2200a7c3af2619ff08f68a1b7",
+      "text": "The complete-sequence statistics are presented in Table 3. Under 20 cm plant spacing, the lateral deviation RMSE was 2.89 cm and the angular deviation RMSE was 3.260°. Under 25 cm spacing, the corresponding values were 3.11 cm and 3.633°. The average system processing rate was 11.46 FPS, exceeding the 10 Hz navigation-output target specified in the system design. These results show that the system generated navigation parameters throughout the manually driven dynamic trials under both planting configurations. The lateral outputs had centimeter-scale magnitudes, while the angular outputs were on the order of a few degrees. The differences between the two sequences are examined below using the absolute means, extreme values, and temporal profiles, together with the string-reference comparison.",
+      "textSha256": "3037ef52be5c59c18221353b77b6161097e8d9f2200a7c3af2619ff08f68a1b7",
+      "section": "Dynamic field experiment for navigation-parameter estimation",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:3364ac8123aec34a0585b4a53e4e499a607c1492bedceae72432eacaeb5f4af3",
+      "text": "The dynamic field experiments evaluated continuous navigation-parameter generation during manually driven operation. Under the 20 cm and 25 cm plant-spacing configurations, the lateral deviation RMSE values were 2.89 cm and 3.11 cm, respectively, and the heading deviation RMSE values were 3.260° and 3.633°, respectively. The average processing rate was 11.46 FPS. In the reference-string comparison using 250 randomly selected frames, the navigation–string lateral position difference had an MAE of 1.800 cm and an RMSE of 2.208 cm. Together, the static and dynamic results show that the system can continuously extract maize seedling-row navigation information and provide lateral and heading inputs for subsequent row-following control, supporting the integration of visual perception into intelligent inter-row cultivation and weeding machinery.",
+      "textSha256": "3364ac8123aec34a0585b4a53e4e499a607c1492bedceae72432eacaeb5f4af3",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:3397195db9bfe6b3013588316c15277e07ac2716268aad9d1d9afdf262ab0afb",
+      "text": "Ultimately, the model achieved a mean Intersection over Union (mIoU) of 89.32% and a mean Pixel Accuracy (mPA) of 95.22% on the validation set, thereby providing a high-precision segmentation foundation for subsequent navigation line extraction. The trained model weights were saved in.pth format for deployment and inference.",
+      "textSha256": "3397195db9bfe6b3013588316c15277e07ac2716268aad9d1d9afdf262ab0afb",
+      "section": "Construction and training of the SegFormer-B2 model",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:3c0220183559de6b910aff258796e9d8b3fdde31d18e72e78afe02b8c69d55c8",
+      "text": "To rigorously evaluate the performance of the seedling row visual recognition algorithm under dynamic field operating conditions, a custom four-wheeled mobile weeding robot platform was constructed for field experimentation, as depicted in Figure 1. The platform employs a chassis configuration that combines four-wheel independent drive with dual front-wheel independent steering.",
+      "textSha256": "3c0220183559de6b910aff258796e9d8b3fdde31d18e72e78afe02b8c69d55c8",
+      "section": "Weeding robot platform",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:3f0a3d42709accf9d02371d8960642f4fe23921316d4a0669de7a848018462c8",
+      "text": "In the missing-seedling representative image, the lateral and angular deviations increased to 117 pixels and 32.02°for ExG+RowLine and 170.4 pixels and 22.57°for HSV+Morphology. Disconnected foreground regions supplied an uneven spatial distribution for fitting, and the extracted navigation lines deviated from the annotated row direction. SegFormer-B2 achieved deviations of 21.3 pixels and 1.19°. Its lateral deviation was larger than in the other three representative images, showing that row discontinuity remained a demanding condition for precise localization. Nevertheless, the retained seedling-row regions supported a navigation line substantially closer to the reference than those obtained by the two conventional methods. Both mask continuity and the spatial extent of the remaining row pixels should therefore be considered when interpreting the extraction results in this example.",
+      "textSha256": "3f0a3d42709accf9d02371d8960642f4fe23921316d4a0669de7a848018462c8",
+      "section": "Static comparison experiment for maize row recognition and navigation line extraction",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:3ff62f0111d28f610e474e473b22676e6496e80f58ffcf054df537262016a2a9",
+      "text": "To fulfill these objectives, the system was designed with a hierarchical “perception–processing” architecture, and the hardware configuration is illustrated in Figure 1. The perception layer consists of a front-end visual sensor responsible for capturing RGB image sequences of the field scene. The processing layer serves as the algorithmic core and is integrated within the Robot Operating System (ROS) framework. It sequentially performs image preprocessing, semantic segmentation based on the SegFormer-B2 model, post-segmentation refinement and optimization, and least-squares navigation-line fitting along with navigation parameter computation. The final outputs are lateral and heading deviation values that can be directly utilized for vehicle steering control.",
+      "textSha256": "3ff62f0111d28f610e474e473b22676e6496e80f58ffcf054df537262016a2a9",
+      "section": "Design objectives and overall architecture",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:4141f12a8bb9287fcd09d128ddd06f8d310a4fc5f6041810cdd46f8de189bcee",
+      "text": "For maize seedling-row recognition, preserving the spatial structure of the target rows is important for subsequent navigation-line extraction. Missing seedlings interrupt the available foreground regions, while weeds and fallen leaves alter their spatial distribution. Combining semantic segmentation with morphological refinement and geometric fitting provides a practical way to translate these image features into navigation information. The comparison between the two plant-spacing configurations also highlights the relevance of seedling distribution and row continuity to system evaluation. Further controlled experiments varying plant spacing and row discontinuity will help examine their influence on segmentation and navigation-line extraction. Further methodological evaluation will compare the system with U-Net, DeepLabV3+, and YOLO-based crop-row detection approaches using a common dataset partition and consistent navigation-line evaluation metrics. Pixel-level segmentation performance on an independent test set will be evaluated alongside lateral and angular navigation-line errors. Independent cross-annotation of a subset of images will also be used to examine the consistency of",
+      "textSha256": "4141f12a8bb9287fcd09d128ddd06f8d310a4fc5f6041810cdd46f8de189bcee",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:48b9967c9e013d33fa20300ad5af9cdf14a884ae236e6240e2c0fe1700c74432",
+      "text": "The transverse coefficient applies to the fixed camera mounting and approximately planar ground conditions used in the experiments. Camera pitch changes and platform vibration can alter the local projection scale and affect the lateral conversion. The navigation-line slope knav provides the image-derived angle in Equation 7, where 180/π converts radians to degrees and ehead is in degrees. The workflow of the navigation line extraction algorithm is shown in Figure 3.",
+      "textSha256": "48b9967c9e013d33fa20300ad5af9cdf14a884ae236e6240e2c0fe1700c74432",
+      "section": "Seedling row navigation line extraction algorithm",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:4cd1e63791b06c28b9b1c16b76a67ca04952d5f3b31380f2ab9adeeee5b744aa",
+      "text": ". This design maintains powerful feature representation capabilities while significantly improving model efficiency, thereby offering a new technical approach for real-time, robust field visual perception on resource-constrained mobile platforms (Zhang L. et al., 2024). In parallel, a YOLO-AP-based detection method for corn seedling rows demonstrates the effectiveness of anchor-free detectors in agricultural row detection tasks (Yin et al., 2026). Visual recognition of corn rows and spacing has also been investigated for precise spraying (Zhang Y. et al., 2025).",
+      "textSha256": "4cd1e63791b06c28b9b1c16b76a67ca04952d5f3b31380f2ab9adeeee5b744aa",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:56545671e28a08e3fba50c7224422f3be619da691a552fbb463bc79fbe484ea9",
+      "text": "(4) Navigation-line generation: The two largest valid components were selected and ordered by their horizontal positions to obtain the left and right row lines, xL(y) and xR(y). Their midline defines xnav(y) in Equation 5, where xL, xR, xnav, and bnav are in pixels and knav is dimensionless.",
+      "textSha256": "56545671e28a08e3fba50c7224422f3be619da691a552fbb463bc79fbe484ea9",
+      "section": "Seedling row navigation line extraction algorithm",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:56a0aba87f9dc08efcce220d17e1b8f70c806cfb41683add65826c55864e2680",
+      "text": "The string–center MAE and RMSE were 0.821 cm and 1.063 cm, respectively. The navigation–center values were 2.032 cm and 2.514 cm, and the navigation–string values were 1.800 cm and 2.208 cm. These measurements quantify the relationship between the extracted navigation line, reference string, and image-center baseline.",
+      "textSha256": "56a0aba87f9dc08efcce220d17e1b8f70c806cfb41683add65826c55864e2680",
+      "section": "Dynamic field experiment for navigation-parameter estimation",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:5828e02cd2dfb5287150f0f674ac50293940f9ca71acfeff3106782a1186a006",
+      "text": "To objectively assess the recognition accuracy and navigation-line extraction performance of the proposed method under different field conditions, a static image comparison experiment was conducted. An independent static test set comprising 50 images was established, with none of these images used for model training or validation. The test set covered four typical field scenarios: normal growth, missing seedlings with row discontinuities, weed interference, and leaf-litter interference, containing 20, 10, 10, and 10 images, respectively. The seedling-row centerlines in each image were manually delineated to provide reference navigation lines. The proposed SegFormer-B2-based method was compared with ExG+RowLine (Mao et al., 2009) and HSV+Morphology (Li et al., 2021) using the same test images and manually annotated references. Absolute lateral deviations in pixels and absolute angular deviations in degrees between the extracted and reference navigation lines were calculated as evaluation metrics. Table 1 presents the results for the four representative images shown in Figure 4, while Table 2 summarizes the mean deviations and sample standard deviations for each scenario and the over",
+      "textSha256": "5828e02cd2dfb5287150f0f674ac50293940f9ca71acfeff3106782a1186a006",
+      "section": "Static comparison experiment for maize row recognition and navigation line extraction",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:5932eee63784fce5026e14a45444130936292bdc23ee6718c997ea05806ab3c4",
+      "text": "The dataset contained 1,273 manually annotated images organized in PASCAL VOC format. The images were acquired as individual photographs. Annotation was performed by one annotator, with band-shaped seedling-row regions delineated as the foreground class and the remaining image regions assigned to the background class. Fifty images were first designated for static testing, and the remaining 1,223 images were randomly divided at the image level into 1,100 training images and 123 validation images. The training set was used for parameter optimization, and the validation set was used to monitor model performance. The images covered normal growth, missing seedlings, weed interference, and leaf-litter conditions.",
+      "textSha256": "5932eee63784fce5026e14a45444130936292bdc23ee6718c997ea05806ab3c4",
+      "section": "Construction and training of the SegFormer-B2 model",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:5af673ff1a760dea617bcccd1b50b505058d290f884fd99c3c67248e11b5d8e9",
+      "text": "A total of 250 frames were randomly selected from the dynamic experimental records for a lateral reference comparison. In each frame, one horizontal string position was manually marked at yref=20 using an enlarged ROI view. The corresponding navigation position was obtained from the frame-matched system output. String–center, navigation–center, and navigation–string lateral position differences were calculated on the same frames using the transverse conversion coefficient. Positive differences denote displacement to the right. Their signed mean, mean absolute error (MAE), RMSE, and maximum absolute value are given in Table 4.",
+      "textSha256": "5af673ff1a760dea617bcccd1b50b505058d290f884fd99c3c67248e11b5d8e9",
+      "section": "Dynamic field experiment for navigation-parameter estimation",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:5f841540fb48e0d79c1d39f45b0d70d9880d10ccf544f586cc497a0f9b2adeec",
+      "text": "The overall results and the representative images show complementary aspects of the comparison. The examples in Figure 4 illustrate how foreground fragmentation and interference appear in the individual masks, whereas the group means and standard deviations summarize their effects across multiple images. For SegFormer-B2, the normal-growth group had a lateral mean of 5.33 pixels and a sample standard deviation of 3.72 pixels, compared with 16.69 ± 5.93 pixels in the missing-seedling group. The weed and leaf-litter groups yielded 10.40 ± 8.18 and 6.81 ± 4.52 pixels, respectively. The angular results were 0.678 ± 0.524°, 1.334 ± 0.578°, 0.771 ± 0.524°, and 0.759 ± 0.452° in the same order. These statistics show that the higher missing-seedling mean and the larger lateral spread under weed interference describe different aspects of scene performance. Across the evaluated images, the segmentation-and-fitting pipeline produced lower mean lateral and angular deviations than the two conventional methods.",
+      "textSha256": "5f841540fb48e0d79c1d39f45b0d70d9880d10ccf544f586cc497a0f9b2adeec",
+      "section": "Static comparison experiment for maize row recognition and navigation line extraction",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:61485eae0f4e1b39a6ca9889d4a97c53af89a924937797cfb2dd4da3e80f5acf",
+      "text": "Taken together, the two planting configurations supported continuous extraction of visual navigation parameters during the dynamic trials. The 20 cm sequence had lower lateral and angular absolute means and RMSE values, whereas the angular maximum values were similar between configurations. The comparison documents the observed performance variation as plant spacing changed from 20 to 25 cm. It also shows why a navigation-output assessment benefits from reporting both position and angle: a small lateral difference at a selected row does not necessarily imply a small angular difference along the fitted line. In the present system, semantic segmentation supplies the row regions and geometric processing converts those regions into the two navigation quantities. The dynamic results describe the combined behavior of this implemented pipeline under the evaluated planting conditions.",
+      "textSha256": "61485eae0f4e1b39a6ca9889d4a97c53af89a924937797cfb2dd4da3e80f5acf",
+      "section": "Dynamic field experiment for navigation-parameter estimation",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:640f1ebf600f5fcf2013ae388f9fdd48a677d1ebe73ad02d5579ce08797ccad1",
+      "text": "For the leaf-litter representative image, HSV+Morphology yielded lateral and angular deviations of 62.7 pixels and 12.97°, while ExG+RowLine yielded 31.5 pixels and 6.94°. The foreground masks differed in the extent and location of the retained regions, and these differences were reflected in the fitted navigation lines. SegFormer-B2 achieved deviations of 5.9 pixels and 0.65°, retaining the principal seedling-row structure in the presence of fallen leaves. This image gave the smallest SegFormer-B2 lateral deviation among the four representative cases, whereas its angular deviation was slightly higher than the 0.60° recorded for the normal-growth example. These values describe the individual images in Figure 4; the corresponding category-level performance is assessed separately using all images in Table 2.",
+      "textSha256": "640f1ebf600f5fcf2013ae388f9fdd48a677d1ebe73ad02d5579ce08797ccad1",
+      "section": "Static comparison experiment for maize row recognition and navigation line extraction",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:6535928a6b971461238bcfff34fb281dc397c153a272e7fdd9f4e23bb9762250",
+      "text": "The steering system utilizes two servo actuators, each rated at 400 W, to independently control the steering angles of the left and right front wheels. The upper-level controller computes the Ackermann steering geometry and issues differential steering angle commands to the left and right wheels. A servo control accuracy of ±0.5° is achieved, satisfying the steering response requirements for low-speed, high-precision row-following operations in the field. The principal structural parameters of the platform are as follows: a wheelbase of 1.26 m, front and rear track widths of 1.22 m each, and a minimum ground clearance of 0.25 m. The travel speed is continuously adjustable within the range of 0–2.0 m/s, accommodating the operational requirements of precision tasks such as inter-row cultivation and weeding during the maize seedling stage.",
+      "textSha256": "6535928a6b971461238bcfff34fb281dc397c153a272e7fdd9f4e23bb9762250",
+      "section": "Weeding robot platform",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:66b55ab7d78ec8138c74ee2d0ab0b611fc95a2045f4126f42773f1bf137b95fd",
+      "text": "The locomotion drive system comprises four DC brushless hub motors, each rated at 750 W, individually integrated into the four wheel hubs to enable independent drive control of each wheel. This configuration provides the platform with sufficient traction for traversing field obstacles while also supporting in-place differential steering to enhance maneuverability in confined plots.",
+      "textSha256": "66b55ab7d78ec8138c74ee2d0ab0b611fc95a2045f4126f42773f1bf137b95fd",
+      "section": "Weeding robot platform",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:74f0c75b5c1f49cba312acca50659a3eafd8ad532c57d3c727b3d6dac4e18789",
+      "text": "In recent years, deep learning techniques have significantly enhanced the accuracy and adaptability of agricultural visual perception. Fully Convolutional Networks (FCN), U-Net, and their variants have achieved superior performance compared to traditional methods in crop segmentation tasks (Cui et al., 2026). However, these models, typically featuring encoder-decoder architectures, possess limited receptive fields and exhibit inherent limitations in modeling the long-range, continuous spatial context dependencies of crop rows. Although Vision Transformers extract high-level image features through self-attention mechanisms, their high computational complexity imposes stringent hardware requirements on mobile embedded platforms (Xie et al., 2025). Considering that crop rows during inter-row operations at the maize seedling stage exhibit a typical continuous and narrow band-shaped distribution, this strong spatial context dependency aligns precisely with the advantages of the Transformer’s self-attention mechanism. SegFormer (Xie et al., 2021), a novel semantic segmentation architecture, combines a hierarchical Transformer encoder with a lightweight Multilayer Perceptron (MLP) decoder",
+      "textSha256": "74f0c75b5c1f49cba312acca50659a3eafd8ad532c57d3c727b3d6dac4e18789",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:78031a2c8b18762d427dd2f8de87076ad2f70ae171858ad86db9ea7997006ad0",
+      "text": "To systematically evaluate the performance of the proposed maize seedling row visual recognition system, two experiments were designed and conducted in this study: (1) a static comparison experiment for seedling row recognition and navigation line extraction, aimed at quantitatively assessing the differences in navigation line extraction accuracy between the proposed SegFormer-B2-based method and two conventional visual processing methods; and (2) a dynamic field experiment for continuous navigation-parameter estimation, designed to evaluate the stability and accuracy of navigation parameter outputs generated by the system over continuous frame sequences.",
+      "textSha256": "78031a2c8b18762d427dd2f8de87076ad2f70ae171858ad86db9ea7997006ad0",
+      "section": "Experimental design",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:78ee6aea9dc9b873f9bbb605b4c5f82ca7e32a8b3e232c47f803eeac2386c96b",
+      "text": "ed seedling-row bands more continuously and contained fewer extraneous foreground regions. These spatial differences are relevant to the subsequent geometric extraction: missing foreground regions reduce the span of the fitting data, while additional regions can shift the fitted line position or direction.",
+      "textSha256": "78ee6aea9dc9b873f9bbb605b4c5f82ca7e32a8b3e232c47f803eeac2386c96b",
+      "section": "Static comparison experiment for maize row recognition and navigation line extraction",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:79dacfee55b48b3537f46a80bbf234fd6b708eec4fd7c37b5f00ef9873459591",
+      "text": "Regarding angular deviation, the 20 cm sequence had an absolute mean of 2.727°, an RMSE of 3.260°, and a maximum absolute value of 8.088°. The corresponding values under 25 cm spacing were 3.288°, 3.633°, and 7.835°. Thus, the absolute mean and RMSE increased by 0.561° and 0.373°, respectively, under the wider spacing, while the maximum absolute value decreased slightly by 0.253°. The RMSE increase was approximately 11.4% based on the rounded values in Table 3. These results distinguish average angular magnitude from the largest individual excursion: the sequence with the higher RMSE did not have the larger maximum. As shown in Figure 6, the angular outputs also differed in sign and temporal distribution. Interpreting the planting-spacing comparison therefore requires consideration of the complete angular profiles as well as their summary measures.",
+      "textSha256": "79dacfee55b48b3537f46a80bbf234fd6b708eec4fd7c37b5f00ef9873459591",
+      "section": "Dynamic field experiment for navigation-parameter estimation",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:7c6b4e8d950fcf59c181c7810a7c3fcd68188e7c115ac2f22e52a1c7ce30faf9",
+      "text": "(1) Mask refinement: Let Minit denote the binary segmentation mask with height H and width W, where H=W=720 pixels in the processing ROI and foreground value 1 denotes seedling-row pixels. Morphological closing with a rectangular structuring element K produces Mrepair in Equation 1. The vertical and horizontal kernel dimensions are kh=7 and kw=7 pixels, respectively. The symbols ⊕ and ⊖ represent dilation and erosion, respectively.",
+      "textSha256": "7c6b4e8d950fcf59c181c7810a7c3fcd68188e7c115ac2f22e52a1c7ce30faf9",
+      "section": "Seedling row navigation line extraction algorithm",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:7fd442107235963ff55d3d1361688e7eda44dbef89b990980f7495ceb271fde3",
+      "text": "The model was initialized using pretrained MiT-B2 weights and trained with 512 × 512-pixel inputs for 100 epochs. The backbone was frozen for the first 30 epochs and then unfrozen, using batch sizes of 8 and 4, respectively. AdamW was adopted with β1 = 0.9, β2 = 0.999, and a weight decay of 0.01. The learning rate followed a cosine schedule with a maximum of 3 × 10-5 and a minimum of 3 × 10-7. Data augmentation included random scaling, translation, horizontal flipping, rotation, Gaussian blur, and HSV perturbation. The loss combined weighted Focal loss and Dice loss, with class weights of 0.3 and 1.5 for the background and seedling-row classes, respectively. The random seed was set to 11. The Focal-loss focusing parameter was γ = 2.",
+      "textSha256": "7fd442107235963ff55d3d1361688e7eda44dbef89b990980f7495ceb271fde3",
+      "section": "Construction and training of the SegFormer-B2 model",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:82145405a40dbe9dcfac0a7ce1c0f28bb3050e6e6ac790b8d15c125a53e9d99b",
+      "text": "The solutions for ki and bi are given by Equations 3 and 4, with all sums taken over the ni fitting pixels within component i.",
+      "textSha256": "82145405a40dbe9dcfac0a7ce1c0f28bb3050e6e6ac790b8d15c125a53e9d99b",
+      "section": "Seedling row navigation line extraction algorithm",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:8aa0b40a2fea12cebf8ffc14d01b5a918f15c7c3524ffa5f7f62e5d92b33fa7f",
+      "text": "Angular calibration was performed with the camera fixed in the experimental mounting configuration. The program displayed the image-center reference and an oblique guide line. The corresponding transverse separation was measured, and a local reference orientation was calculated from this separation and the prescribed reference span using the arctangent relationship. The image-derived angle was compared with the reference orientation to establish the angular correction in Equation 7. The offset of 0.472° adjusts zero-angle alignment, and the dimensionless scale factor of 1.216 adjusts angular response. Calibration observations were independent of the final evaluation data. The parameters were determined before the experiments and kept fixed throughout evaluation.",
+      "textSha256": "8aa0b40a2fea12cebf8ffc14d01b5a918f15c7c3524ffa5f7f62e5d92b33fa7f",
+      "section": "Seedling row navigation line extraction algorithm",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:98e53b4fd2cca9b3faf323e5f937f241950fa79657a2244bba8a7540c0d8a181",
+      "text": "The experimental platform was configured as described in the System Design section, with the key components comprising the four-wheeled mobile weeding robot, the ZED 2i stereo camera, and the onboard computing unit equipped with an NVIDIA RTX 3060 GPU. The software system was developed within the ROS Noetic framework.",
+      "textSha256": "98e53b4fd2cca9b3faf323e5f937f241950fa79657a2244bba8a7540c0d8a181",
+      "section": "Experimental design",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:9d503ee5222781beca6ebf9ff99a0858a97f41238d0a528be2cebb40976347e5",
+      "text": "The auxiliary unit encompasses the human–machine interface and power supply modules. A 10.1-inch industrial-grade display is connected to the IPC via an HDMI interface, enabling real-time visualization of algorithm processing results and system status parameters, as well as facilitating functional debugging. The entire system is powered by a 48 V/53 Ah lithium-ion battery pack. Regulated and electrically isolated power at multiple voltage levels is distributed through dedicated power management modules to the IPC, camera, display, and drive motor controllers, thereby preventing electromagnetic interference between subsystems.",
+      "textSha256": "9d503ee5222781beca6ebf9ff99a0858a97f41238d0a528be2cebb40976347e5",
+      "section": "Auxiliary unit",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:9eac5048beda9ce5a049f9fd7baed355465e5391b1ab5dc38d9061898357ed83",
+      "text": "Future work will focus on lightweight model optimization for edge deployment and visual–inertial fusion. Model compression and inference acceleration will be explored to improve processing efficiency on embedded platforms. Camera attitude information will be incorporated into the image-to-ground conversion, together with temporal filtering, to improve the consistency of lateral and heading outputs during platform vibration and pitch changes.",
+      "textSha256": "9eac5048beda9ce5a049f9fd7baed355465e5391b1ab5dc38d9061898357ed83",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:a02c862e1902bd63f29fcc3ff454f0bde3b1ecfe252e0757fb73a7e0124a4801",
+      "text": "Figure 4 presents a visual comparison of the seedling row segmentation and navigation line extraction results obtained by the three methods across the four typical scenarios. Each column corresponds to a specific scenario type, and each row represents a different processing stage: the original image, the segmentation mask, and the navigation line overlaid with the ground truth.",
+      "textSha256": "a02c862e1902bd63f29fcc3ff454f0bde3b1ecfe252e0757fb73a7e0124a4801",
+      "section": "Static comparison experiment for maize row recognition and navigation line extraction",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:aa8a64f449da328f5c72ef2b131aad4b97335a4d5f97565f54dc55647b1012b2",
+      "text": "The static comparison experiment evaluated navigation-line extraction under normal growth, missing seedlings, weed interference, and leaf-litter interference. Across the 50 test images, the proposed method achieved mean lateral and heading deviations of 8.91 pixels and 0.844°, respectively, outperforming ExG+RowLine and HSV+Morphology. These results demonstrate the effectiveness of combining semantic segmentation with geometric processing for maize seedling-row navigation-line extraction under the evaluated field conditions.",
+      "textSha256": "aa8a64f449da328f5c72ef2b131aad4b97335a4d5f97565f54dc55647b1012b2",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:b3a66ec56085dabb1222428a8ee7060c346ebb389461c067736ba1c286d0678c",
+      "text": "The signed means were +0.319 cm for string–center, −0.769 cm for navigation–center, and −1.088 cm for navigation–string. The string position was therefore not identical to the image-center baseline in every frame, and the two navigation comparisons describe different references. Across these 250 frames, the navigation–string MAE and RMSE were lower than the navigation–center values of 2.032 cm and 2.514 cm. Its maximum absolute difference was 5.081 cm, compared with 6.557 cm for navigation–center. The paired-frame results quantify the extracted navigation-line position relative to the reference string and the image-center baseline during manual driving.",
+      "textSha256": "b3a66ec56085dabb1222428a8ee7060c346ebb389461c067736ba1c286d0678c",
+      "section": "Dynamic field experiment for navigation-parameter estimation",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:b7a6aac786066561f8b720f66a263b242bb5fb9c39b7168bec81c159fa977600",
+      "text": "To achieve precise identification of maize seedling rows, this study adopted SegFormer-B2 as the core semantic segmentation model. The SegFormer architecture innovatively combines a hierarchical Transformer encoder with a lightweight Multilayer Perceptron (MLP) decoder. The encoder employs a multi-head self-attention mechanism to capture multi-scale global contextual information, while the decoder generates high-resolution segmentation maps through feature fusion. This design offers both high accuracy and high efficiency.",
+      "textSha256": "b7a6aac786066561f8b720f66a263b242bb5fb9c39b7168bec81c159fa977600",
+      "section": "Construction and training of the SegFormer-B2 model",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:bc10d274add34bdff88c5353302c0922acbb4a510938d1cf71fa80d3743bdfe9",
+      "text": "For integration with an inter-row weeding platform, the permissible lateral deviation depends on the available clearance between the crop rows and the implement. Row spacing, implement working width, and the crop protection margins must therefore be considered together when configuring the operating path. The measured lateral and angular outputs provide perception-level information for this integration: the lateral quantity describes the navigation-line position at the reference row, while the angular quantity describes its direction relative to the image-center baseline. The recorded processing rate and the error sequences provide a basis for selecting the navigation-update rate and examining short-term output variation. Future integration with the implement can use these quantities together with its working dimensions and the intended protection margins to configure the row-following operation.",
+      "textSha256": "bc10d274add34bdff88c5353302c0922acbb4a510938d1cf71fa80d3743bdfe9",
+      "section": "Dynamic field experiment for navigation-parameter estimation",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:bf34e771488f06e86e1b1503712fa36c941ee9cb7df3e445766d1b0c950b8fed",
+      "text": "Figure 6 presents the temporal variation sequences of navigation parameter errors during continuous traversal under the two plant spacing conditions. The lateral deviations fluctuated around zero, whereas the heading deviations exhibited low-frequency drift and condition-dependent bias, as discussed below.",
+      "textSha256": "bf34e771488f06e86e1b1503712fa36c941ee9cb7df3e445766d1b0c950b8fed",
+      "section": "Dynamic field experiment for navigation-parameter estimation",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:c92ae682a9a56be6c8d6fc09a6a9f287e79be1ac38a18a3f1c39564af24f250a",
+      "text": "To address the precision and robustness requirements of local relative navigation for inter-row operations during the maize seedling stage, a SegFormer-B2-based visual recognition system was designed and implemented in this study. Developed within the ROS framework, the system integrates semantic segmentation, morphological mask refinement, connected-component filtering, least-squares row fitting, and bilateral navigation-midline construction, establishing a complete processing pipeline from field RGB imagery to lateral and heading deviation outputs.",
+      "textSha256": "c92ae682a9a56be6c8d6fc09a6a9f287e79be1ac38a18a3f1c39564af24f250a",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:cd0858f5628a3800c81d5f8e15babadb6a44bb5c475028d47ea6ca02caac74d0",
+      "text": "The core computing unit is an industrial personal computer (IPC) equipped with an Intel Core i7-9850H processor and an NVIDIA GeForce RTX 3060 GPU. The substantial parallel computing capability of the GPU ensures the real-time execution of the computationally intensive SegFormer deep learning model, thereby guaranteeing timely recognition performance. The wide-temperature, vibration-resistant, and dust-proof design of the IPC enables reliable operation under the harsh field conditions characterized by elevated temperatures, mechanical vibrations, and airborne particulates.",
+      "textSha256": "cd0858f5628a3800c81d5f8e15babadb6a44bb5c475028d47ea6ca02caac74d0",
+      "section": "Computing unit",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:cdfe4c9cff4681acc10e09b7f2e496ff13e9078de5e0dd8ffc0479f3748469f0",
+      "text": "Currently, autonomous navigation of agricultural machinery in large-scale fields relies primarily on absolute geographic coordinates provided by BeiDou/GNSS systems for global path tracking. However, navigation control for precise operations such as inter-row weeding during the maize seedling stage depends on the local relative geometric relationship between the implement and crop rows and demands high tracking accuracy (Zhang et al., 2015). The macroscopic position information provided by GNSS technology lacks the capability to directly perceive and describe the local orientation of crop rows, making it inadequate for meeting the demands of such precise row-following control. Machine vision-based navigation offers an effective complementary solution to this problem (Peng et al., 2023). It enables direct acquisition of the implement’s position and orientation relative to crop rows by analyzing row images, operates independently of external signals, and entails relatively low hardware costs. Guidance-line recognition under natural illumination has also been investigated using particle swarm optimization (Meng et al., 2016).",
+      "textSha256": "cdfe4c9cff4681acc10e09b7f2e496ff13e9078de5e0dd8ffc0479f3748469f0",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:d2cc64c74d27898570544c7c241a359b119f91781d0443d41ee679c3776cacc9",
+      "text": "Here, N is the number of evaluated frames, t is the frame index, and dt is the signed position or angular difference for the quantity being evaluated in frame t. RMSE has the same unit as dt; lateral values are expressed in meters and angular values in degrees.",
+      "textSha256": "d2cc64c74d27898570544c7c241a359b119f91781d0443d41ee679c3776cacc9",
+      "section": "Dynamic field experiment for navigation-parameter estimation",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:d583176b055c3c6bfd2733ee5861609ca31690f72dad1af33540c71ed9164d3f",
+      "text": "Separate dynamic field experiments were conducted under the 20 cm and 25 cm plant-spacing configurations to compare the navigation outputs associated with the two planting densities. The complete valid frame sequences were used to calculate the absolute mean, root mean square error (RMSE), and maximum absolute value. The absolute mean describes the average magnitude of the output, RMSE gives greater weight to larger deviations, and the maximum absolute value identifies the largest observed excursion. These complementary measures were examined together with the temporal curves to describe both the overall output level and its variation during the run. The RMSE is defined in Equation 8.",
+      "textSha256": "d583176b055c3c6bfd2733ee5861609ca31690f72dad1af33540c71ed9164d3f",
+      "section": "Dynamic field experiment for navigation-parameter estimation",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:db51c4ec3b348e10dc47fd31685d5ffbfbeb2f21e33f666ba7d23006c84af799",
+      "text": "Based on the segmentation mask produced by the SegFormer-B2 model, structured geometric information of the seedling rows was further extracted to provide navigation guidance. A navigation line extraction and parameter computation algorithm was designed in this study. The algorithm consists of five sequential stages: mask refinement, connected component analysis, line fitting, navigation line generation, and navigation deviation computation.",
+      "textSha256": "db51c4ec3b348e10dc47fd31685d5ffbfbeb2f21e33f666ba7d23006c84af799",
+      "section": "Seedling row navigation line extraction algorithm",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:dec1a0ca681b2a01e71c7b7cf8ab26b5aaf3d5c0c1c4f22ed5c999c3ad4cec9d",
+      "text": "The dynamic experimental procedure was as follows. In each test plot, a taut reference string was established along the predetermined seedling-row centerline. The vehicle was manually driven along this baseline, while the operator maintained alignment with the intended travel direction. During movement, the system captured images in real time, performed seedling-row segmentation and geometric extraction, and generated a navigation-line segment for each processed frame. Figure 5 shows the operation interface and the segment labeled “NAV” near the top of the image. The fixed image centerline provided the vehicle-direction baseline in image coordinates. The lateral position difference at the reference row and the angular difference between the extracted navigation line and this baseline were calculated and recorded frame by frame. The resulting sequences describe how the visual navigation parameters change as the platform moves through the rows. The reference string also provided the visible row-center reference used in the subsequent manual comparison of 250 randomly selected frames.",
+      "textSha256": "dec1a0ca681b2a01e71c7b7cf8ab26b5aaf3d5c0c1c4f22ed5c999c3ad4cec9d",
+      "section": "Dynamic field experiment for navigation-parameter estimation",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:e2a1fffbbd39a0e70bdf4f7e7f5760110768cf71f146cb087fbd4021c49a90ea",
+      "text": "The 1280×720-pixel camera image was centrally cropped to a 720×720-pixel ROI with origin (280,0) in the original image. For original coordinates (u,v) and ROI coordinates (x,y), x=u−280 and y=v. The segmentation probability maps were restored to the ROI size before classification and fitting. The image-center reference is xc=W/2=360 pixels, and the dynamic lateral reference row is yref=20 pixels near the top of the ROI.",
+      "textSha256": "e2a1fffbbd39a0e70bdf4f7e7f5760110768cf71f146cb087fbd4021c49a90ea",
+      "section": "Seedling row navigation line extraction algorithm",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:e69b91e980b8452e5d077255907c7b21ab43c38280d8c9a82ef99bd714904448",
+      "text": "Inter-row cultivation and weeding during the maize seedling stage are critical for ensuring high crop yields, and the automation and precision of these operations hold significant importance for improving agricultural productivity (Meng et al., 2023; Zhang Z. et al., 2025; Xie et al., 2018; Zhang et al., 2020). To address this need, a vision recognition system based on SegFormer was investigated and designed for maize seedling row identification in this study.",
+      "textSha256": "e69b91e980b8452e5d077255907c7b21ab43c38280d8c9a82ef99bd714904448",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:e848cacede6e3c85a0c743cf2233ee6df7a65b9ec52b216e1c2c72e20de05380",
+      "text": "In terms of segmentation performance, the normal-growth example contains relatively intact seedling rows, providing a clear vegetation–soil contrast and a continuous geometric reference. The three methods delineated foreground regions along the rows, but their mask boundaries and residual noise differed. ExG+RowLine extracts vegetation through the excess-green index, whereas HSV+Morphology combines color thresholds with morphological filtering. Consequently, the distribution of foreground pixels in their masks depends on the color contrast and the regions retained after filtering. In the missing-seedling example, gaps between plants interrupted the available row structure, and the conventional methods produced fragmented foreground regions. Under weed interference, foreground regions outside the intended rows altered the distribution of pixels available for fitting. The HSV result in Figure 4 retained relatively sparse regions, while the ExG result contained additional vegetation regions. In the leaf-litter example, occlusion and the mixed colors of leaves, seedlings, and soil affected the extracted foreground boundaries. The SegFormer-B2 masks in these examples followed the intend",
+      "textSha256": "e848cacede6e3c85a0c743cf2233ee6df7a65b9ec52b216e1c2c72e20de05380",
+      "section": "Static comparison experiment for maize row recognition and navigation line extraction",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:eb9e770d51f674400fe6fe8119c9b403744f108f47cefe0178291a85435d3c71",
+      "text": "A further comparison of the temporal profiles in Figures 6a, b shows distinct patterns. Under 20 cm spacing, the lateral output alternated between positive and negative values, with several local peaks and troughs rather than a sustained movement in one direction. The angular output was initially positive, decreased toward zero near the middle of the sequence, and became predominantly negative in the latter part. Its observed range was approximately −4.596° to +8.088°. Under 25 cm spacing, the lateral trace contained larger excursions in several intervals, including pronounced positive peaks and negative troughs. The angular output was predominantly negative and ranged from approximately −7.835° to +0.836°. The two angular sequences differed not only in fluctuation magnitude but also in their baseline level and distribution over time. The lateral and angular curves did not follow identical temporal profiles, reflecting the fact that line position at the reference row and line orientation describe different geometric quantities.",
+      "textSha256": "eb9e770d51f674400fe6fe8119c9b403744f108f47cefe0178291a85435d3c71",
+      "section": "Dynamic field experiment for navigation-parameter estimation",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:f42c66323c8f215cd2d3c4200c870dba46e4bca14ac755e5d1979c8e2b0db7f6",
+      "text": "At the outset of this study, research on applying the SegFormer architecture to visual navigation during the maize seedling stage and developing a complete, deployable real-time recognition system remained relatively limited. Therefore, this study designed and implemented a SegFormer-based visual recognition system for maize seedling rows. The system is integrated within the Robot Operating System (ROS) framework (Chen et al., 2026; Ni et al., 2025) and employs SegFormer-B2 for semantic segmentation of maize seedling rows under complex field conditions. A navigation-line geometric feature extraction procedure was then developed to convert the segmentation results into lateral and heading deviations required for navigation. Static image comparisons under four field scenarios and dynamic field experiments under two plant-spacing conditions were conducted to evaluate recognition accuracy, real-time processing speed, and dynamic navigation-parameter output performance. During the dynamic experiments, the vehicle was manually driven along a reference string while the system recognized seedling rows and recorded navigation parameters in real time, allowing evaluation of the accuracy and ",
+      "textSha256": "f42c66323c8f215cd2d3c4200c870dba46e4bca14ac755e5d1979c8e2b0db7f6",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:f5f2f918376fd0b90e4cc9ed679f7ab8ddfea5e8f51e6f401183e11b0c9259b6",
+      "text": "The effect of segmentation on navigation-line extraction was examined by comparing the masks and fitted lines with the numerical results. Since line fitting uses the spatial coordinates of the selected foreground pixels, the amount of foreground alone is not sufficient to describe the resulting accuracy. The positions of disconnected fragments, their vertical coverage, and the inclusion of regions outside the target rows all affect the fitted geometry. The following scenario-by-scenario analysis therefore considers lateral and angular deviations together, with Table 1 retaining the representative-image results and Table 2 providing the category statistics.",
+      "textSha256": "f5f2f918376fd0b90e4cc9ed679f7ab8ddfea5e8f51e6f401183e11b0c9259b6",
+      "section": "Static comparison experiment for maize row recognition and navigation line extraction",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:faab353fbab2b4fc361b04b2fe9c00f824859403edfcb55e97f3cbdeedc87387",
+      "text": "ons were calculated with denominator n−1, where n is the number of valid results in each group.",
+      "textSha256": "faab353fbab2b4fc361b04b2fe9c00f824859403edfcb55e97f3cbdeedc87387",
+      "section": "Static comparison experiment for maize row recognition and navigation line extraction",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:fdf89e9bf3b8e8d2cff2a6d7e653abc3a0237d41085f8da9877f827f62690956",
+      "text": "The objective of this study was to develop a maize seedling row visual recognition system designed for deployment on field mobile platforms, with the primary focus on achieving robust perception and real-time computation of seedling row information under complex agricultural environments. The specific design objectives were defined as follows: accurate semantic segmentation of seedling row regions was to be achieved under varying planting densities and illumination conditions, with geometric extraction of maize seedling-row navigation lines (Zhang W. et al., 2024; Gong et al., 2024); the overall system processing latency was required to satisfy the real-time demands of continuous mobile platform operation, with a target navigation information output frequency exceeding 10 Hz.",
+      "textSha256": "fdf89e9bf3b8e8d2cff2a6d7e653abc3a0237d41085f8da9877f827f62690956",
+      "section": "Design objectives and overall architecture",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2005451:ffcf5fc888d6822773b8300a77b281844776b71aa483784a57bbbe0bfa9aae28",
+      "text": "(3) Least-squares line fitting: The foreground pixel coordinates in component Ri are denoted by (xij,yij), j=1,…,ni. The origin is at the upper-left corner of the processing ROI, with x increasing to the right and y increasing downward; both coordinates are in pixels. A line xi(y)=kiy+bi is fitted using y as the independent variable by minimizing the squared residuals in Equation 2. The slope ki is dimensionless, and the intercept bi is in pixels.",
+      "textSha256": "ffcf5fc888d6822773b8300a77b281844776b71aa483784a57bbbe0bfa9aae28",
+      "section": "Seedling row navigation line extraction algorithm",
+      "source": {
+        "pmcid": "PMC13848230",
+        "doi": "10.3389/fpls.2026.2005451",
+        "url": "https://doi.org/10.3389/fpls.2026.2005451",
+        "title": "Design and experiment of a vision recognition system for maize seedling rows based on SegFormer",
+        "authors": [
+          "Xuanfeng Liu",
+          "Xin Zhou",
+          "Qi Liang",
+          "Li Zhang",
+          "Haichun Zhang",
+          "Yongxin Jiang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13848230/fullTextXML",
+        "retrievalSha256": "11f62bd2dca469742b74bea6c4fca05ad5b35ff7c1d2152d466e9dc9ea3d1afb"
+      },
+      "conceptVector": {
+        "maize": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

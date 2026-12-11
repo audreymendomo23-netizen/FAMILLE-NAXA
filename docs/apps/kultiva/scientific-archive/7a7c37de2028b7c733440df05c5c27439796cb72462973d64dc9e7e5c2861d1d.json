@@ -1,0 +1,1542 @@
+{
+  "source": {
+    "pmcid": "PMC13848426",
+    "doi": "10.3389/fmicb.2026.2004601",
+    "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+    "authors": [
+      "Qicheng Lu",
+      "Xiaoling Ma",
+      "Yaqin Tang",
+      "Qiuyan Li",
+      "Rongcai Huang",
+      "Junli Niu",
+      "Cunxi Nie",
+      "Wenju Zhang"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+    "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+    "reportSha256": "51444d51901852ccd220435351d62ee0e71c1196395bed38587c966e77e343fe",
+    "run": "48728382378",
+    "sha": "c7a15d304031e4aa682889a9158c08d823d41c34",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fmicb.2026.2004601:020a00162a257c06631015d0d378c72bd773dcf978a21263437cea6d4eaf7861",
+      "text": "A total of 180 one-day-old male Cobb 500 broilers were randomly allocated to three dietary treatments, with six replicate cages of 10 birds per treatment. The control group (CON) received a basal diet containing 6% of the unfermented control substrate prepared as described above, whereas the two experimental groups were fed basal diets supplemented with either 6% of the dried C. tropicalis ZD-3 preparation (ZD-3 group) or 6% fermented cottonseed meal (FCSM group) with the pre-drying yeast inoculation in the ZD-3 substrate matched to the C. tropicalis level in FCSM at 2.97 × 109 CFU/mL. The 6% dietary inclusion level was selected based on previous studies evaluating the effects of FCSM on lipid metabolism and fat deposition in broilers (Niu et al., 2019, 2021). Diet ingredients and calculated nutrient levels are presented in Table 1. Birds were reared in an environmentally controlled room across 18 cages, each equipped with one feeder and two nipple drinkers. Feed and water were provided ad libitum. The ambient temperature was maintained at 33 °C on day 1 and gradually reduced to 25 °C by day 21.",
+      "textSha256": "020a00162a257c06631015d0d378c72bd773dcf978a21263437cea6d4eaf7861",
+      "section": "Birds and experimental diets",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:04d5953fe89e7592d83953491889632a1af1a75ae7cf1e7e77b6bd0e6d940ddd",
+      "text": "GC/MS analysis was performed using an Agilent 6,890N/5975B GC–MS system (Agilent Technologies, CA, United States). A DB-5MS capillary column (30 m × 250 μm inner diameter × 0.25 μm; J&W Scientific, CA, United States) was employed. The injector and interface to the MS were held at 250 °C. The oven temperature was 50 °C for 3 min, increased to 220 °C at a rate of 10 °C/min, held for 3 min, and then increased to 250 °C at the rate of 15 °C/min and maintained for 10 min, with a total running time of 35 min. Helium was used as the carrier gas at a flow rate of 1 mL/min. The detector operated in electron impact ionization mode at 70 eV using selected-ion monitoring.",
+      "textSha256": "04d5953fe89e7592d83953491889632a1af1a75ae7cf1e7e77b6bd0e6d940ddd",
+      "section": "GC–MS conditions",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:054f1430b087f394380209a96cca416bb252d35d1806a42c8cd19a16868416f5",
+      "text": "More broadly, dietary interventions have increasingly connected intestinal metabolite dynamics with lipid phenotypes in poultry. For example, administration of an isolated Lactobacillus agilis strain was shown to reprogram lipid metabolism in broilers (Zhou et al., 2026). In laying hens with diet-induced fatty liver hemorrhagic syndrome (FLHS), total flavonoids from Abrus cantoniensis attenuated hepatic lipid accumulation concomitant with alterations in cecal metabolites and microbiota composition (Guo et al., 2026). Similarly, supplementation with fermented palm kernel meal positively modulated cecal SCFAs and the expression of intestinal barrier-related genes (Fakhruddin et al., 2026). Together, these findings highlight intestinal metabolites and host physiological responses as interconnected axes for unraveling how FCSM and the ZD-3 preparation reduce fat deposition alongside partially distinct cecal microbial shifts.",
+      "textSha256": "054f1430b087f394380209a96cca416bb252d35d1806a42c8cd19a16868416f5",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:0b89a9e48144a29d7e4e2bf9dcf714e3af60323f0ee539daa1b3bc0dceae59af",
+      "text": "Exploratory Spearman analysis identified negative associations of Bacteroides abundance with abdominal fat percentage and positive associations with hepatic PPAR-α expression. Megamonas abundance was positively associated with abdominal fat percentage. Phascolarctobacterium and Oscillospirales were negatively associated with subcutaneous fat thickness, whereas Butyricimonas and Prevotellaceae_UCG-001 were negatively associated with abdominal fat percentage (|r| ≥ 0.50 and q < 0.05; Figure 6).",
+      "textSha256": "0b89a9e48144a29d7e4e2bf9dcf714e3af60323f0ee539daa1b3bc0dceae59af",
+      "section": "Exploratory microbiota–phenotype associations",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:10e40943173ebdf179892e9c52ec1285906c2b79c984626a8b90e5ee4afa6af5",
+      "text": "Cecal taxa and lipid-related variables that differed among dietary treatments were included in an exploratory Spearman correlation analysis. Associations with |r| ≥ 0.50 and q < 0.05 were retained for visualization with the Majorbio Cloud tools1. These analyses were interpreted as associations and not as evidence of microbiota-mediated causality.",
+      "textSha256": "10e40943173ebdf179892e9c52ec1285906c2b79c984626a8b90e5ee4afa6af5",
+      "section": "Exploratory correlation and multivariate analyses",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:1145905e4f472d236181638f32db53b0df774f3cebbb22e326e68d47a5fb48d1",
+      "text": "From days 19 to 21, excreta were collected daily from each replicate cage, pooled, and thoroughly homogenized to obtain one composite sample per replicate. A 100-g excreta subsample was oven-dried at 65 °C for 48 h, ground, and stored at −20 °C until analysis. Apparent nutrient digestibility was determined according to the method of de Coca-Sinova et al. (2011), with dry matter (DM), crude protein (CP), ether extract (EE), and ash contents in both diets and excreta analyzed as described by Liu J. et al. (2022). Additionally, experimental diets were sampled weekly and pooled by treatment to determine free gossypol concentrations following the official methods of the American Oil Chemists’ Society [AOCS] (2009).",
+      "textSha256": "1145905e4f472d236181638f32db53b0df774f3cebbb22e326e68d47a5fb48d1",
+      "section": "Growth performance and apparent nutrient digestibility",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:199313c4ad277cd2bacfde4473f6d4f841f81de22c0d72e4bf00eeee73aa7377",
+      "text": "Total ion chromatograms for organic acids obtained by UPLC–MS/MS and for fatty acids obtained by GC–MS are shown in Supplementary Figures S1, S2, respectively. The corresponding analytical performance data are provided in Supplementary Tables S3, S4, respectively. All organic acids and fatty acids were effectively separated with good peak shapes, indicating that this method could be used for separating and analyzing organic acids and fatty acids.",
+      "textSha256": "199313c4ad277cd2bacfde4473f6d4f841f81de22c0d72e4bf00eeee73aa7377",
+      "section": "Tissue organic acid and fatty acid profiles",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:1bbcea7c6aeff0d272444e46f12327ac80c387a6f30ba864bc18ce0a8557b3e5",
+      "text": "In poultry, the metabolic effects of succinate depend heavily on experimental context. While dietary succinate curbed adiposity in broilers (Wang et al., 2024), 2.5% sodium succinate supplementation promoted abdominal fat deposition in Xinghua chickens through adipocyte–macrophage crosstalk (Chen et al., 2025). Such discrepancies highlight the critical roles of dose, diet, and physiological context in interpreting the higher tissue succinate levels observed here. Moreover, although succinate-mediated thermogenesis and Enterococcus-derived myristoleic acid effects have been demonstrated in murine brown adipose tissue (Mills et al., 2018; Quan et al., 2020), chickens lack the canonical UCP1-dependent brown-fat system (Mezentseva et al., 2008) and possess distinct lipogenic regulatory patterns. Consequently, the fat-lowering effects of FCSM and ZD-3 are likely mediated by enhanced peripheral fatty acid oxidation rather than classical thermogenic pathways.",
+      "textSha256": "1bbcea7c6aeff0d272444e46f12327ac80c387a6f30ba864bc18ce0a8557b3e5",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:2059d8b053e0cb806b98931f147064cf3036f2ad3c34582a50c49982423c604d",
+      "text": "A total of 960,192 valid reads were obtained from 18 cecal samples, corresponding to an average of 53,344 reads per sample. Chao1 richness was higher in the ZD-3 and FCSM groups than in CON (p < 0.05; Figure 4a). Simpson index values are shown in Figure 4b. The Shannon index was higher in FCSM than in CON (p < 0.05; Figure 4c). The rarefaction curves approached a plateau with increasing sequencing depth, indicating adequate sampling of cecal microbial richness, while the rank-abundance curves showed differences in microbial richness and relative abundance among samples (Supplementary Figures S5a,b). Across groups, 605 OTUs were identified, of which 450 were shared (Figure 4d). Principal coordinate analysis showed visual clustering by treatment (Figure 4e).",
+      "textSha256": "2059d8b053e0cb806b98931f147064cf3036f2ad3c34582a50c49982423c604d",
+      "section": "Cecal bacterial diversity and composition",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:243c7749a8196dddde051911ade7bea6fd3bbbb21e7f6f70390dc917c5ed44c1",
+      "text": "Growth performance, apparent nutrient digestibility, fat-deposition traits, gene-expression outcomes, and tissue metabolites were analyzed with the PROC MIXED procedure in SAS (SAS Institute Inc., Cary, NC, United States). Dietary treatment was included as a fixed effect. The pen was the experimental unit for performance and digestibility outcomes. For traits measured in one bird per replicate, the sampled bird represented the replicate pen. Relative gene expression was calculated using the 2−ΔΔCt method (Livak and Schmittgen, 2001). Results are presented as least-squares means and SEM. Dietary-treatment effects were considered statistically significant at p < 0.05.",
+      "textSha256": "243c7749a8196dddde051911ade7bea6fd3bbbb21e7f6f70390dc917c5ed44c1",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:2d2c05a4b0ca8b933c0d8c5312001e811b3a8d9a875c62c11690860642009d72",
+      "text": "Candida tropicalis ZD-3 was provided by the Feed Science Institute of Zhejiang University (Hangzhou, China) and is deposited in ATCC (No. 750). Fermentation followed a previously described method with modifications (Zhang et al., 2007). A substrate containing 90% cottonseed meal, 5% wheat bran, and 5% corn flour was mixed with distilled water at 1:0.8 (w/v) and autoclaved at 121 °C for 20 min. After cooling, 8 mL of ZD-3 inoculum (1 × 108 cells/mL) was added per 100 g of substrate, followed by incubation at 30 °C for 48 h. The fermented material was dried at 40 °C for 48 h, ground, and stored for diet preparation. For the control (CON) material, 8 mL of sterile culture medium was added to 100 g of autoclaved substrate, followed by drying, grinding, and storage under the same conditions. For the ZD-3 material, 8 mL of inoculum (1 × 108 cells/mL) was added to 100 g of autoclaved substrate and mixed thoroughly. This material was dried at 40 °C for 48 h without the 48-h substrate-fermentation step, then ground and stored for diet preparation. Because viable yeast counts were not quantified after the 40 °C drying process or in the finished diets, the ZD-3 material is hereafter referred ",
+      "textSha256": "2d2c05a4b0ca8b933c0d8c5312001e811b3a8d9a875c62c11690860642009d72",
+      "section": "Preparation of experimental cottonseed meal materials",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "storage": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:2febfcd96110e4dce0423f2798571570893adb946c550211c0b59e4c43c706a0",
+      "text": "mmalian models (Elias et al., 2016; Zha et al., 2014). Furthermore, DHA has been reported to trigger mitophagy and subsequent adipocyte apoptosis via the PPARγ–LC3–BNIP3 pathway, thereby suppressing lipid accumulation by reducing adipocyte numbers (Bian et al., 2024). Taken together with the downregulated FAS expression, these fatty acid profiles are highly consistent with altered lipid partitioning.",
+      "textSha256": "2febfcd96110e4dce0423f2798571570893adb946c550211c0b59e4c43c706a0",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:3010d1736d20d154ce54594955eff68b7a922e0d6299a11690a4c552441ba672",
+      "text": "ols (Haemmerle et al., 2002). A recent broiler study similarly linked reduced abdominal fat to altered lipid-metabolism gene expression following supplementation with Lactiplantibacillus plantarum-fermented feed (Wang et al., 2026). Collectively, our transcriptional data indicate that FCSM and ZD-3 attenuate fat deposition primarily by suppressing hepatic lipogenesis while upregulating pathways involved in lipolysis and fatty acid oxidation.",
+      "textSha256": "3010d1736d20d154ce54594955eff68b7a922e0d6299a11690a4c552441ba672",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {
+        "poultry": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:37af5daf66910c0812bffc67da278b2a01566a8910df918f060d0527b9df1738",
+      "text": "Regarding carcass traits, FCSM significantly decreased abdominal fat percentage and subcutaneous fat thickness relative to CON, consistent with our earlier findings (Niu et al., 2019) and other reports (Niu et al., 2021). Previously, we identified bioactive metabolites such as L-carnitine and nicotinic acid in fermented substrates that regulate lipid metabolism (Nie et al., 2012), and we hypothesized that the anti-adipogenic effects of FCSM are also linked to its resident yeast component (Niu et al., 2019). Notably, the parallel reduction in fat deposition achieved by the non-fermented ZD-3 preparation supports this hypothesis, suggesting that the lipid-lowering effects of both FCSM and ZD-3 are at least partially driven by C. tropicalis and its modulation of the gut microbiota.",
+      "textSha256": "37af5daf66910c0812bffc67da278b2a01566a8910df918f060d0527b9df1738",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:5cc2c8ebb6f2124709d703fb0eea9426e6eb577f5e8da873b99ced4fed2916ac",
+      "text": "ndings provide useful working hypotheses for our genus-level observations, it should be noted that our PICRUSt2 outputs represent predicted community gene-content potential rather than directly measured pathway activity or host metabolic flux.",
+      "textSha256": "5cc2c8ebb6f2124709d703fb0eea9426e6eb577f5e8da873b99ced4fed2916ac",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:626931bab3be6670d450910893e245c8387b797d7288b323bd2401aacfba1910",
+      "text": "The analysis was performed using MS/MS with negative-ion electrospray ionization. The ESI–MS/MS parameters were configured as follows: ion source temperature, 500 °C; ion source voltage, −4,500 V; collision gas pressure, 6 psi; curtain gas pressure, 30 psi; and both nebulizer and auxiliary gas pressure, 50 psi. Multiple reaction monitoring conditions were employed for each compound. The calibration curve, linearity, correlation coefficients, limit of detection, and stability of quantitation are presented in Supplementary Table S3.",
+      "textSha256": "626931bab3be6670d450910893e245c8387b797d7288b323bd2401aacfba1910",
+      "section": "UPLC-MS/MS conditions",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:63e293cc7bdf428d0df9abd17d34c3cb958941ebbbeac721e82feedc3d2bdd2c",
+      "text": "The samples were prepared by transferring 50 mg of liver or abdominal fat into 2-mL centrifuge tubes. Next, 500 μL of cold methanol–water solution (containing 0.1% formic acid) and five steel balls were added to the centrifuge tubes. The samples were then put in a high-flux grinding apparatus at 25 Hz for 1 min, incubated on ice for 10 min, and centrifuged at 10000 g and 4 °C for 10 min. The supernatant was filtered using a 0.22-μm membrane and transferred to a glass vial. The quality control samples were prepared by mixing 30 μL of the filtered fluid from each sample extract.",
+      "textSha256": "63e293cc7bdf428d0df9abd17d34c3cb958941ebbbeac721e82feedc3d2bdd2c",
+      "section": "Standards and sample preparation",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:63e42ff7b0417a096345327bca1f82d730780e1b63957763f3355f66183816e3",
+      "text": "Eleven organic acids were detected in liver and 7 in abdominal fat (Table 4). In liver, succinic acid and pantothenic acid were higher in the ZD-3 and FCSM groups than in CON. D-Glucuronic acid was higher only in ZD-3, whereas pyroglutamic and phenylpyruvic acids were lower in both experimental groups (p < 0.05). In abdominal fat, succinic acid was highest in FCSM, and pantothenic acid was higher in FCSM than in CON, with ZD-3 intermediate. D-Glucuronic and pyroglutamic acids were lower in both experimental groups than in CON (p < 0.05). Thus, the D-glucuronic acid response differed by tissue.",
+      "textSha256": "63e42ff7b0417a096345327bca1f82d730780e1b63957763f3355f66183816e3",
+      "section": "Tissue organic acid and fatty acid profiles",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:64ce77df13aa752326b3ae89d0fc2d2a7663b3c8b75bdd554c751367b2939269",
+      "text": "Abdominal fat percentage and subcutaneous fat thickness were lower in both experimental groups than in CON (p < 0.01; Table 3 and Figures 1a,d). Histological sections showed treatment-associated differences in adipocyte morphology. Mean adipocyte surface area was also lower in the ZD-3 and FCSM groups than in CON (p < 0.05; Figures 1b,c).",
+      "textSha256": "64ce77df13aa752326b3ae89d0fc2d2a7663b3c8b75bdd554c751367b2939269",
+      "section": "Fat deposition and lipid-related transcripts",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:6806639f2db6304277b35fa3dc842ea7c72c7f0b860a8f4b9112377baf440d7b",
+      "text": "Primers for peroxisome proliferator–activated receptor (PPAR)-α and -γ, acetyl coenzyme A (CoA) carboxylase (ACC), fatty acid synthase (FAS), lipoprotein lipase (LPL), and β-actin (internal reference gene) were sourced from a previous study (Niu et al., 2019). Primers for sterol-regulatory element-binding protein 1c (SREBP1c) and hormone-sensitive lipase (HSL) were designed using GenBank (Supplementary Table S1) and synthesized by BGI (Beijing, China).",
+      "textSha256": "6806639f2db6304277b35fa3dc842ea7c72c7f0b860a8f4b9112377baf440d7b",
+      "section": "Quantitative real-time PCR",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:69b6d3af736514fa6249435cad807e731b21e2a7363fe2450773f476e0e4d78a",
+      "text": "Recent poultry trials further corroborate these fermentation-driven nutritional benefits. For instance, Ashayerizadeh et al. (2024) reported improved growth performance and apparent ileal digestibility of protein and ether extract in broilers fed fermented versus untreated CSM. Similarly, Song et al. (2026) observed elevated acid-soluble protein and reduced free gossypol levels following CSM fermentation, alongside increased cecal acetate, propionate, and butyrate concentrations in 21-day-old broilers fed 6% FCSM compared with the control group. Moreover, fermentation-related changes in substrate composition may contribute to improved nutrient digestibility in broilers (Ashayerizadeh et al., 2024), while probiotic components may further improve feed conversion by modulating the intestinal environment and resident microbiota (Abdel-Hafeez et al., 2017; Da Silva et al., 2024). Together, these lines of evidence indicate that both substrate modification and improved intestinal fermentation contributed to the superior growth performance in the FCSM group (Jazi et al., 2017).",
+      "textSha256": "69b6d3af736514fa6249435cad807e731b21e2a7363fe2450773f476e0e4d78a",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {
+        "poultry": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:69c85301a1f843910ea19a6826b52a97210f112e9fb94d7212d06ebb20530a6b",
+      "text": "Cottonseed meal (CSM) is a protein-rich coproduct of cottonseed oil extraction with high potential as an alternative protein source in poultry diets. However, its practical inclusion is constrained by the presence of free gossypol and nutritional limitations, such as unbalanced amino acid profiles (Nagalakshmi et al., 2007). In modern broiler production, an effective dietary strategy must support growth and feed utilization without inducing excessive abdominal and subcutaneous fat accumulation, which detracts from carcass yield and commercial value (Niu et al., 2020; Kim and Voy, 2021).",
+      "textSha256": "69c85301a1f843910ea19a6826b52a97210f112e9fb94d7212d06ebb20530a6b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {
+        "poultry": 1,
+        "yield": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:6d93996d89864a1b036fce08ac15671542460ef427dd84915dd7084805c04c06",
+      "text": "Unsupervised and pairwise orthogonal partial least-squares discriminant analysis (OPLS-DA) score plots were used to summarize tissue organic acid and fatty acid profiles. These displays were treated as exploratory descriptions rather than tests of predictive performance, consistent with cautions on interpreting supervised metabolomic models (Worley and Powers, 2013).",
+      "textSha256": "6d93996d89864a1b036fce08ac15671542460ef427dd84915dd7084805c04c06",
+      "section": "Exploratory correlation and multivariate analyses",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:6f5cdbd41b9c20d8ee31e616b68f09e8374f5b035d8dd2c9b6f7103ed451095a",
+      "text": "Figure 7 provides a conceptual summary of the treatment-associated changes in cecal microbiota, tissue metabolism, and fat deposition. Several limitations of the present study should be acknowledged. First, yeast viability was not assessed after oven-drying at 40 °C for 48 h or in the finished diets; thus, the physiological effects of the ZD-3 preparation may have involved nonviable yeast biomass and cell-wall components rather than exclusively live cells. Second, intestinal barrier markers and serum lipid profiles were not determined, and no in vivo colonization or metabolite-rescue experiments were performed to verify the causal roles of candidate microbes or organic/fatty acids. Finally, static tissue metabolite concentrations and mRNA expression levels do not directly measure dynamic metabolic flux. Therefore, the proposed microbial and metabolic mechanisms remain correlative and warrant targeted functional validation in future studies.",
+      "textSha256": "6f5cdbd41b9c20d8ee31e616b68f09e8374f5b035d8dd2c9b6f7103ed451095a",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:749b47e9edd7cf6acf1a3eb4e34634d171b44e49556cb788097fc6efe49c70c7",
+      "text": "All experimental procedures involving animals adhered to the guidelines of the Biology Ethics Committee of Shihezi University (Xinjiang, China) (ethics code: A2024-213).",
+      "textSha256": "749b47e9edd7cf6acf1a3eb4e34634d171b44e49556cb788097fc6efe49c70c7",
+      "section": "Animal ethics",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:75655896c69ec133395865815dc88de66bb2b8ecabd27670bc0fa9cf83fd1ba8",
+      "text": "The organic acid profiles further link these transcriptional responses to central carbon metabolism. Succinate is a key tricarboxylic acid (TCA) cycle intermediate (Martínez-Reyes and Chandel, 2020); its elevated hepatic concentration under both treatments, along with its peak accumulation in the abdominal fat of the FCSM group, points to an altered balance of TCA cycle-related metabolites. Similarly, pantothenic acid, which was also increased in the liver across both treatments, serves as an essential precursor of coenzyme A (CoA) (Hrubša et al., 2022), a cofactor supporting both fatty acid synthesis and β-oxidation (Leonardi and Jackowski, 2007; Czumaj et al., 2020). While fatty acid β-oxidation generates acetyl-CoA to fuel the TCA cycle, this metabolite also supplies carbon units for de novo lipogenesis. Therefore, the concurrent shifts in succinate, pantothenate, and hepatic gene expression suggest a coordinated reprogramming of carbon utilization and lipid handling. Moreover, the tissue-dependent variations in glucuronic acid and the reduced levels of pyroglutamic acid further indicate that the liver and abdominal fat underwent distinct, tissue-specific metabolic shifts.",
+      "textSha256": "75655896c69ec133395865815dc88de66bb2b8ecabd27670bc0fa9cf83fd1ba8",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:7634b372928eedb3889f2bde56dbc482afb761e1d5c741df305e63f8ebc2f275",
+      "text": "OPLS-DA was used to further identify differential metabolites. Validation plots (Figures 3a–l) demonstrated the reliability of the model in distinguishing dietary groups. Based on the patterns of organic acid and fatty acid metabolism in the liver, the scatter plots for OPLS-DA models showed clear differentiation between CON and FCSM (Figures 3a,g), CON and ZD-3 (Figures 3b,h), and ZD-3 and FCSM groups (Figures 3c,i). For abdominal fat, the OPLS-DA score plots presented a clear discrimination between the CON, ZD-3, and FCSM groups (Figures 3d,e,f,j,k,l). These results confirmed the robustness and predictive accuracy of the OPLS-DA models (Supplementary Figures S3, S4).",
+      "textSha256": "7634b372928eedb3889f2bde56dbc482afb761e1d5c741df305e63f8ebc2f275",
+      "section": "Tissue organic acid and fatty acid profiles",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:77f5f6168a10372952fd1c97e36c0f447d214053629ba2541bc6076174dcf060",
+      "text": "In the liver, both FCSM and ZD-3 decreased FAS and increased LPL relative to CON; FCSM increased PPAR-α, whereas ZD-3 was intermediate and did not differ from either group (p < 0.05; Figure 1e). ACC and SREBP-1c did not differ among liver treatments. In abdominal fat, both experimental diets decreased FAS and increased PPAR-γ and HSL; FCSM increased LPL, whereas ZD-3 was intermediate and did not differ from either group (p < 0.05; Figure 1f). ACC and SREBP-1c did not differ among abdominal-fat treatments.",
+      "textSha256": "77f5f6168a10372952fd1c97e36c0f447d214053629ba2541bc6076174dcf060",
+      "section": "Fat deposition and lipid-related transcripts",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:8dabaa94eb4b096519ba90a51df298126d7a376edbc5a89ee1e02284c9055b8d",
+      "text": "Free gossypol concentrations were 124.7 and 124.7 mg/kg in CON and ZD-3, respectively, and 30.9 mg/kg in FCSM (Table 2). Average daily feed intake did not differ among treatments (p = 0.357). Average daily gain differed overall (p = 0.040); FCSM was higher than CON, whereas ZD-3 was intermediate and did not differ from either group. Feed:gain was lower in ZD-3 and FCSM than in CON (p = 0.019; Table 3). Apparent DM and CP digestibility were higher in both experimental groups than in CON (p = 0.006 and p = 0.039, respectively), whereas EE digestibility did not differ (p = 0.769; Table 3).",
+      "textSha256": "8dabaa94eb4b096519ba90a51df298126d7a376edbc5a89ee1e02284c9055b8d",
+      "section": "Nutrient utilization and growth performance",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:9026ebac017e9b8832bcb965d1af27e537ff5a4296eb69fad9c656527895fce9",
+      "text": "The panel of 37 fatty acids was defined by the analytical platform’s fixed standard mixture. The 37-component fatty acid standard mixture covered saturated, monounsaturated, and polyunsaturated fatty acids across different chain lengths (Supplementary Table S4), allowing comparison of tissue fatty acid composition. A mixed standard stock solution of 37 fatty acids (1,000 μg/mL) was serially diluted to create 9 concentration levels. The calibration curve was prepared by diluting the solution with n-hexane, spanning a range of 1–1,000 μg/mL (1, 5, 10, 25, 50, 100, 250, 500, and 1,000 μg/mL). The final concentration was the sum of the concentrations of each component. All solutions were stored at −80 °C. The calibration curve, linearity, precision, reproducibility, and quantitation stability are listed in Supplementary Table S4.",
+      "textSha256": "9026ebac017e9b8832bcb965d1af27e537ff5a4296eb69fad9c656527895fce9",
+      "section": "Standards and sample preparation",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:90a06ecfa3ba1c9f87be471ce3ddb43c69ad041565df9432df35e3ef82dcfa2f",
+      "text": "Microbial fermentation represents a promising strategy to overcome these limitations by concurrently degrading antinutritional factors, improving nutrient bioavailability, and enriching functional microbial metabolites and biomass (Jazi et al., 2017; Song et al., 2026). Earlier studies of cottonseed meal fermented with Candida tropicalis also reported lower fat deposition (FCSM) (Niu et al., 2020, 2021). Broiler comparisons of fermented and untreated cottonseed meal further support changes in digestibility, although fermentation organisms and diet formulations differ among studies (Ashayerizadeh et al., 2024). Nutritional and gut microbiota-related effects of FCSM have also been reported in laying hens (Xu et al., 2025). Nonetheless, because solid-state fermentation simultaneously alters the feed matrix, generates diverse metabolites, and incorporates microbial cells, previous studies have been unable to disentangle whether these physiological benefits stem from the altered meal substrate, fermentation-derived metabolites, or the C. tropicalis biomass itself.",
+      "textSha256": "90a06ecfa3ba1c9f87be471ce3ddb43c69ad041565df9432df35e3ef82dcfa2f",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {
+        "poultry": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:9177b8af60b70ce63db4aa6999067530236a3067d81f9b2a19f39744cd6c67fa",
+      "text": "Community composition at the phylum and genus levels is shown in Figures 5a,b. Bacteroidota, Firmicutes, and Desulfobacterota were the dominant phyla. Predominant genera included Bacteroides, Faecalibacterium, Alistipes, Ruminococcus_torques_group, Phascolarctobacterium, Rikenellaceae_RC9_gut_group, Megamonas, Clostridia_UCG-014, Prevotellaceae_UCG-001, and Parabacteroides. Exploratory LEfSe analysis identified higher relative abundances of Faecalibacterium, Alistipes, Megamonas, and Mucispirillum in CON; Bacteroides, Phascolarctobacterium, norank_f_norank_o_Oscillospirales, and norank_f_Barnesiellaceae in FCSM; and Rikenellaceae_RC9_gut_group, Butyricimonas, Prevotellaceae_UCG-001, and Parabacteroides in ZD-3 (Figure 5c). PICRUSt2-inferred functional profiles for the pairwise treatment comparisons are presented in Figures 5d–f.",
+      "textSha256": "9177b8af60b70ce63db4aa6999067530236a3067d81f9b2a19f39744cd6c67fa",
+      "section": "Cecal bacterial diversity and composition",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:9a620f1651c73c937b30862a3404c065a46e100c4caa7c13079087a879c50f33",
+      "text": "In this study, FCSM increased ADG and lowered F: G without altering ADFI. The lower F: G is consistent with our previous findings (Niu et al., 2019). The ZD-3 preparation similarly reduced F: G, whereas its ADG remained intermediate between the CON and FCSM groups. The improved dry matter and crude protein digestibility observed under both treatments provides a direct nutritional basis for their superior feed efficiency. However, the stronger growth response elicited by FCSM likely reflects additional benefits derived from substrate fermentation. Solid-state fermentation with C. tropicalis degrades free gossypol in CSM (Zhang et al., 2007), which otherwise forms complexes with dietary proteins and inhibits digestive enzymes, thereby impairing protein availability in poultry (Nagalakshmi et al., 2007). Consequently, the lower free gossypol content and higher metabolizable energy of the FCSM diet likely contributed to the enhanced weight gain.",
+      "textSha256": "9a620f1651c73c937b30862a3404c065a46e100c4caa7c13079087a879c50f33",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {
+        "poultry": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:9afe8af8227dcc361cf9339215c0d450dc51804a7c865de624b434dcb24892f4",
+      "text": "In liver, C14:1 and C22:0 were higher in the ZD-3 and FCSM groups than in CON (p < 0.05; Table 5). FCSM also decreased C22:1n-9 and increased C22:6n-3 relative to CON, whereas ZD-3 was intermediate. In abdominal fat, FCSM increased C20:4n-6 and C22:0 and decreased C22:1n-9 relative to CON (p < 0.05).",
+      "textSha256": "9afe8af8227dcc361cf9339215c0d450dc51804a7c865de624b434dcb24892f4",
+      "section": "Tissue organic acid and fatty acid profiles",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:abe5daf2ed55d19be6473b77bdc81d9ab1b18b20441fbf4942dbd42420cc3f9b",
+      "text": "Gut microbial composition is closely associated with fat deposition in both mammals and livestock (Turnbaugh et al., 2009; Wen et al., 2023). In the present study, FCSM increased the cecal relative abundance of Bacteroides—consistent with our previous findings (Niu et al., 2020)—and decreased that of Megamonas, which correlated negatively and positively with abdominal fat percentage, respectively. Mammalian studies provide a plausible metabolic context for these associations; for instance, Megamonas rupellensis was shown to promote intestinal lipid absorption via myo-inositol degradation in mice (Wu et al., 2024), suggesting a link between microbial substrate utilization and host lipid accumulation. Furthermore, FCSM enriched Phascolarctobacterium and an unclassified taxon within Oscillospirales, both of which correlated negatively with subcutaneous fat thickness. Phascolarctobacterium comprises short-chain fatty acid (SCFA)-producing bacteria whose reduced abundance has been linked to obesity (Liu Y. et al., 2022). Together, these shifts identify specific bacterial taxa associated with reduced adiposity under FCSM supplementation.",
+      "textSha256": "abe5daf2ed55d19be6473b77bdc81d9ab1b18b20441fbf4942dbd42420cc3f9b",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:ae00ab85be7dd17da48737c5fb315735fe408879ebbb39e2cfdbf0de89886944",
+      "text": "Our previous work demonstrated that fermented cottonseed meal (FCSM) effectively reduces fat deposition in broilers (Niu et al., 2019), aligning with broader evidence that dietary probiotics attenuate avian adiposity (Wang et al., 2017). Building on these findings, the present study evaluated the comparative effects of FCSM and a dried preparation of its fermenting strain (Candida tropicalis ZD-3) on growth performance, fat accumulation, hepatic and abdominal-fat organic and fatty acid profiles, and the cecal microbiota in broilers.",
+      "textSha256": "ae00ab85be7dd17da48737c5fb315735fe408879ebbb39e2cfdbf0de89886944",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:ae9654279b35b82495f45e5c471db0c1a77205bef9feea25651f7b809f673408",
+      "text": "to as a dried C. tropicalis ZD-3 preparation with uncharacterized viability.",
+      "textSha256": "ae9654279b35b82495f45e5c471db0c1a77205bef9feea25651f7b809f673408",
+      "section": "Preparation of experimental cottonseed meal materials",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:b92f6399f14009b009991ed827e5d903ededac7eee84de6cb8a9d3698124c75b",
+      "text": "The separation was conducted using an Acquity UPLC BEH C18 column (2.1 × 100 mm, 1.7 μm; Waters Corporation, United States) on an Acquity UPLC system (Waters Corporation). The injected sample volume and column temperature were 5 μL and 60 °C, respectively. The mobile phases A and B were 0.1% formic acid and 0.1% acetonitrile, respectively, with a flow rate of 0.4 mL/min. The gradient conditions were 30% B for 0–3 min, 30%–50% B for 3–5 min, 50%–90% B for 5–7 min, and 30% B for 9–13 min.",
+      "textSha256": "b92f6399f14009b009991ed827e5d903ededac7eee84de6cb8a9d3698124c75b",
+      "section": "UPLC-MS/MS conditions",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:bda9c4e6b08e8ebec494bcc0de146e33c28731bd33137fd0a82ed65217e78458",
+      "text": "By contrast, the ZD-3 preparation was associated with a different microbial profile, characterized by higher relative abundances of the Rikenellaceae RC9 gut group, Butyricimonas, Prevotellaceae UCG-001, and Parabacteroides. In murine models, the Rikenellaceae RC9 gut group was reduced during high-fat feeding (Hosomi et al., 2022) and increased following ginsenoside Rg1 treatment in obese mice with colitis (Zhong et al., 2023). Butyricimonas contains butyrate-producing species (Otsuka et al., 2024). Its abundance was inversely associated with serum triglyceride levels in a human cohort (Fu et al., 2015). Prevotellaceae UCG-001 has been linked to improved glucose and lipid homeostasis (Song et al., 2019). In our study, both Butyricimonas and Prevotellaceae UCG-001 correlated negatively with abdominal fat percentage, positioning them as candidate taxa warranting further investigation in broilers. Moreover, the enrichment of Parabacteroides offers a potential link to intestinal metabolite production, as Parabacteroides distasonis was shown to alleviate murine obesity alongside elevated intestinal succinate and altered bile acid profiles (Wang et al., 2019). While such species-level fi",
+      "textSha256": "bda9c4e6b08e8ebec494bcc0de146e33c28731bd33137fd0a82ed65217e78458",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:bf030a8388c1f2415924aa19125f9da815af45d9759a6f340ac11e39648ca3a4",
+      "text": "All observations acquired in organic acids and fatty acids were integrated and co-analyzed using PCA to explore global metabolomic changes. Organic acids displayed a marked separation in the liver tissue (Figure 2a) and abdominal fat (Figure 2b) among CON, ZD-3, and FCSM groups. Similarly, fatty acids showed distinct clustering in PCA score plots for liver (Figure 2c) and abdominal fat (Figure 2d).",
+      "textSha256": "bf030a8388c1f2415924aa19125f9da815af45d9759a6f340ac11e39648ca3a4",
+      "section": "Tissue organic acid and fatty acid profiles",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:bf4f29a9a5e2f646ae18cd603e50e95c3271ae2b154fab8fca9b469c0ef67116",
+      "text": "The samples were prepared by transferring 50 mg of liver or abdominal fat samples into 2-mL centrifuge tubes, followed by adding 1 mL of chloroform-methanol (2:1) solution and 100 mg of glass beads. The samples were then put in the high-flux organization apparatus at 60 Hz for 1 min, sonicated at room temperature for 30 min, and centrifuged at 13,000 g for 5 min at 4 °C. Then, 800 μL of the supernatant was transferred to 15-mL centrifuge tubes, mixed with 2 mL of 1% sulfuric acid-methanol, and vortexed for 1 min. Esterification was performed in an 80 °C water bath for 30 min. The samples were extracted with 1 mL of n-hexane, and the organic layer was washed with 5 mL of pure water. A 500-μL aliquot of the upper layer was transferred to a new tube containing 100 mg of anhydrous sodium sulfate to remove residual water. Finally, the supernatant was collected and mixed thoroughly with 25 μL of internal standard. The mixture was used for GC–MS analysis.",
+      "textSha256": "bf4f29a9a5e2f646ae18cd603e50e95c3271ae2b154fab8fca9b469c0ef67116",
+      "section": "Standards and sample preparation",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:c413df1a0377e67cd3a80fb1e7f48d6deeff6259c3311ee6089d13d498326d6d",
+      "text": "The liver and adipose tissue play central roles in regulating avian lipid synthesis and maintaining systemic metabolic homeostasis, as excessive adiposity arises when energy intake surpasses expenditure, driving triglyceride storage in white adipose tissue (Kim and Voy, 2021). To explore the molecular basis of the observed fat reduction, we examined key lipid-metabolism genes and found that both FCSM and ZD-3 upregulated the mRNA expression of PPAR-α in the liver, PPAR-γ in abdominal fat, and LPL in both tissues, alongside elevated HSL transcription in abdominal fat and reduced hepatic FAS expression (Niu et al., 2019). As nuclear hormone receptors governing glucose and lipid homeostasis, PPAR-α and PPAR-γ are predominantly expressed in the liver and adipose tissue, respectively (Zhang et al., 2011). Specifically, PPAR-α activation promotes fatty acid β-oxidation while suppressing lipogenic gene expression (Schoonjans et al., 1996). Meanwhile, LPL serves as a rate-limiting enzyme that hydrolyzes plasma triglyceride-rich lipoproteins for peripheral tissue utilization (Goldberg, 1996); HSL contributes to fatty acid mobilization in adipose tissue through the hydrolysis of diacylglycer",
+      "textSha256": "c413df1a0377e67cd3a80fb1e7f48d6deeff6259c3311ee6089d13d498326d6d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:c61a757a1990af604b24d04819e403aa4efed7cb26699929210b56af5564fc3e",
+      "text": "Therefore, the central objective of the present study was to determine whether fermented cottonseed meal (FCSM) and a non-fermented Candida tropicalis ZD-3 preparation elicit comparable nutritional and anti-adipogenic responses in broilers. By comparing an unfermented cottonseed meal substrate against both the dried C. tropicalis ZD-3 preparation and FCSM fermented with the same strain, we systematically evaluated growth performance, apparent nutrient digestibility, abdominal and subcutaneous fat deposition, and associated tissue transcriptional and metabolomic profiles. Furthermore, cecal microbiota profiling was incorporated to provide ecological context, given growing evidence linking intestinal microbial shifts to avian fat accumulation (Liu et al., 2024). Notably, this comparative design focused on evaluating the phenotypic and metabolic equivalence of the two dietary preparations, rather than establishing causal microbial mediation or assessing the regulatory suitability of the strain for food-chain applications.",
+      "textSha256": "c61a757a1990af604b24d04819e403aa4efed7cb26699929210b56af5564fc3e",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:c8be41285882e9276bc4fa0ede99986da9c2ac8ca08bbb3360848dd7cd57e68d",
+      "text": "At the tested 6% inclusion level, dietary FCSM and C. tropicalis ZD-3 supplementation significantly reduced abdominal fat content and subcutaneous fat thickness. Moreover, FCSM and C. tropicalis ZD-3 supplementation increased the expression of fatty acid oxidation–related genes (PPAR-α and LPL in the liver, and PPAR-γ, LPL, and HSL in abdominal fat) but reduced the expression of fat synthesis–related genes (FAS in liver and abdominal fat). In addition, FCSM and ZD-3 benefited broilers by altering organic acid metabolism in liver and abdominal fat and modulating the structure of intestinal flora.",
+      "textSha256": "c8be41285882e9276bc4fa0ede99986da9c2ac8ca08bbb3360848dd7cd57e68d",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:e14570f3de1ec8772455e2161c1a490da2e219b09e3cce92264acd83e93eaa27",
+      "text": "The abdominal adipose tissue was fixed with 4% paraformaldehyde, embedded, sectioned, and stained with hematoxylin and eosin. Three random fields per section were imaged, and the surface area of adipocytes was quantified using Image-Pro Plus software (Media Cybernetics, Inc., MD, United States).",
+      "textSha256": "e14570f3de1ec8772455e2161c1a490da2e219b09e3cce92264acd83e93eaa27",
+      "section": "Histological analysis",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:e713b3b389d6489a169852d36b45ee81e8b7358a4ac1eef329f183a565ecdee0",
+      "text": "Total bacterial DNA was extracted from the cecal contents of six broilers per treatment using the TIANamp Stool DNA Kit (Tiangen, Beijing, China). The V3–V4 region of the 16S rRNA gene was amplified with primers 5′-ACTCCTACGGGAGGCAGCA-3′ and 5′-GGACTACHVGGGTWTCTAAT-3′ and sequenced on an Illumina MiSeq platform by Majorbio (Shanghai, China) (Saeed et al., 2019). Sequences were processed in QIIME 1.7.0, clustered into 97% operational taxonomic units with UCLUST 7.1, and assigned against Greengenes 13.5 with PyNAST (Caporaso et al., 2010a, 2010b; Edgar, 2010). Alpha-diversity metrics included the abundance-based coverage estimator (ACE), Chao1, Shannon, and Simpson indices. UniFrac-based principal coordinate analysis (PCoA) was used to visualize community dissimilarity (Lozupone and Knight, 2005). Differential taxa were screened with LEfSe (Segata et al., 2011), and community functions were predicted with PICRUSt2 2.4.2 (Douglas et al., 2020). Because this workflow used a legacy OTU pipeline and inferred functions, these outputs were treated as exploratory. Raw reads are available in the NCBI Sequence Read Archive under BioProject PRJNA1213253.",
+      "textSha256": "e713b3b389d6489a169852d36b45ee81e8b7358a4ac1eef329f183a565ecdee0",
+      "section": "Cecal bacterial profiling",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:e7788e9c198e02ef14beb19cf64ec0b18c63fd4cb90d7f8b9c0a8b14174e64c3",
+      "text": "On day 21, birds were weighed after a 12-h fast, and total feed consumption from days 1 to 21 was recorded per cage to calculate average daily gain (ADG), average daily feed intake (ADFI), and mortality-corrected feed-to-gain ratio (F: G, calculated as ADFI/ADG).",
+      "textSha256": "e7788e9c198e02ef14beb19cf64ec0b18c63fd4cb90d7f8b9c0a8b14174e64c3",
+      "section": "Growth performance and apparent nutrient digestibility",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:e8d001632fa881a2063442b947fbbba9dd7d40a49de4719b00e2d837c6d3cfbb",
+      "text": "The panel of 26 organic acids was defined by the analytical platform’s fixed set of standard compounds. The organic acid panel included TCA-cycle intermediates such as succinic, fumaric, malic, and citric acids, together with compounds related to other aspects of carbon and cofactor metabolism, including lactic and pantothenic acids (Supplementary Table S2). This coverage allowed targeted comparison of tissue metabolite pools relevant to energy and lipid metabolism. Carefully weighed 26 standard organic acids were dissolved in methanol and used as the mother liquor. Appropriate amounts from each mother liquor were taken, followed by dilution with a 30% methanol solution (containing 0.1% formic acid), to prepare the working standard solution. The concentrations of organic acids are detailed in Supplementary Table S2.",
+      "textSha256": "e8d001632fa881a2063442b947fbbba9dd7d40a49de4719b00e2d837c6d3cfbb",
+      "section": "Standards and sample preparation",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:ebe8cc60c56d49a809213d9f7fbd88437dcc40b2a4b75488e61d9ebcfc598f6b",
+      "text": "Total RNA was isolated from liver and abdominal fat using TRIzol reagent (Invitrogen, CA, United States), and RNA yield and purity were measured using a NanoDrop 2000 spectrophotometer (Thermo Scientific, DE, United States). cDNA synthesis was performed using a cDNA reverse transcription kit (Applied Biosystems), followed by qPCR amplification with TrueAmp SYBR Green qPCR SuperMix (Advance Biosciences Ltd.) under previously described thermocycling conditions (Niu et al., 2019).",
+      "textSha256": "ebe8cc60c56d49a809213d9f7fbd88437dcc40b2a4b75488e61d9ebcfc598f6b",
+      "section": "Quantitative real-time PCR",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:efbe1ece718381e420e2a274735c651cddc83284189536f60f9ee9b934cee724",
+      "text": "On day 21, six birds from each group (one broiler per replicate) were selected for carcass assessment. The selected birds were anesthetized and subsequently euthanized by cervical dislocation before tissue collection. Abdominal fat, defined as the fat surrounding the cloaca and gizzard, was collected and weighed immediately. Subcutaneous fat thickness was measured using a vernier caliper as previously described (Niu et al., 2021). Abdominal fat and liver samples were flash-frozen in liquid nitrogen and stored at −80 °C for subsequent quantitative polymerase chain reaction (qPCR) analysis.",
+      "textSha256": "efbe1ece718381e420e2a274735c651cddc83284189536f60f9ee9b934cee724",
+      "section": "Fat-deposition traits and tissue collection",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {
+        "poultry": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.2004601:fe0d65a302abb2723c131462b5f87f46df337a8a561f78012dffe3f46d4867b3",
+      "text": "Similarly, the observed shifts in fatty acid profiles reflect tissue lipid remodeling rather than providing a direct measure of de novo synthesis or β-oxidation. Long-chain fatty acids, defined as saturated or unsaturated fatty acids with 14–20 carbons, also serve as key regulators of energy metabolism (Nakamura et al., 2014). In the present study, both treatments increased hepatic myristoleic and behenic acids, whereas FCSM specifically elevated hepatic DHA and abdominal-fat arachidonic acid while reducing erucic acid in both tissues relative to CON. Regarding C14 fatty acids, chronic oral administration of myristic acid—the saturated precursor of myristoleic acid—attenuated body weight gain in male NSY mice (Takato et al., 2017). Meanwhile, erucic acid is a monounsaturated fatty acid involved in hepatic and cardiac lipid modulation (Kazmi et al., 2024); erucic acid undergoes peroxisomal β-oxidation in rat liver (Chen et al., 2020). The lower tissue erucic acid concentrations observed here suggest altered erucic acid metabolism. Moreover, arachidonic acid-derived mediators, including lipoxin A4 and epoxyeicosatrienoic acids, have shown anti-obesity or anti-adipogenic effects in ma",
+      "textSha256": "fe0d65a302abb2723c131462b5f87f46df337a8a561f78012dffe3f46d4867b3",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13848426",
+        "doi": "10.3389/fmicb.2026.2004601",
+        "url": "https://doi.org/10.3389/fmicb.2026.2004601",
+        "title": "Integrative analysis of targeted metabolomics and high-throughput MiSeq sequencing reveals fermented cottonseed meal effects on fat deposition in broilers",
+        "authors": [
+          "Qicheng Lu",
+          "Xiaoling Ma",
+          "Yaqin Tang",
+          "Qiuyan Li",
+          "Rongcai Huang",
+          "Junli Niu",
+          "Cunxi Nie",
+          "Wenju Zhang"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "443e6205b3dca0399cf526a9a8c5ad06c45cc7fd8448441b5f1a5a2f57ca650b",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848426&retmode=xml",
+        "retrievalSha256": "a45c3a45ed51a6c067720930e3c2dde1a63ae022bd154fdbcdb72a1b32707b9d"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

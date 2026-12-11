@@ -1,0 +1,390 @@
+{
+  "source": {
+    "pmcid": "PMC3344222",
+    "doi": "10.3390/ijms13044412",
+    "title": "Isolation and Characterization of Twelve Polymorphic Microsatellite Loci for the Cocoa Mirid Bug Sahlbergella Singularis",
+    "authors": [
+      "Régis Babin",
+      "Catherine Fenouillet",
+      "Thierry Legavre",
+      "Laurence Blondin",
+      "Caroline Calatayud",
+      "Ange-Marie Risterucci",
+      "Marie-Pierre Chapuis"
+    ],
+    "license": "http://creativecommons.org/licenses/by/3.0",
+    "sourceSha256": "e394fee693667ff60da22e1315429724d545ed2ac0e9843c9f34e13266da1370",
+    "retrievalSha256": "aed2eeda63c8ebabaa474168a6e9b05ff7616b35267dba1575afc08c2d133d3f",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3344222&retmode=xml",
+    "reportSha256": "59443cc0fa16e6af707cd7cf6eac0d19a487971bc524e070d21811d957df6e1c",
+    "run": "48735744459",
+    "sha": "e23cea374c9370c3c78ecd1957672c74d5d266cc",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3390/ijms13044412:0199c5c6e8cc69b8a4c7ea6008f2558ab77517953f9d1e75ce7923a624d08a08",
+      "text": "Levels of expected and observed heterozygosities were computed using GENECLASS2 version 2.0.h [15]. Hardy–Weinberg (HW) tests for each locus and linkage disequilibrium (LD) tests for each pair of loci were performed using GENEPOP version 4.1 [16]. P-values of HW and LD tests were corrected with the sequential Bonferroni adjustment [17]. Mean null allele frequencies were computed using FREENA [6]. The most probable causes of deviation from HW equilibrium were determined among various genotyping errors and the presence of null alleles with MICRO-CHECKER version 2.2.3 [18].",
+      "textSha256": "0199c5c6e8cc69b8a4c7ea6008f2558ab77517953f9d1e75ce7923a624d08a08",
+      "section": "3.2. Primer Validation",
+      "source": {
+        "pmcid": "PMC3344222",
+        "doi": "10.3390/ijms13044412",
+        "url": "https://doi.org/10.3390/ijms13044412",
+        "title": "Isolation and Characterization of Twelve Polymorphic Microsatellite Loci for the Cocoa Mirid Bug Sahlbergella Singularis",
+        "authors": [
+          "Régis Babin",
+          "Catherine Fenouillet",
+          "Thierry Legavre",
+          "Laurence Blondin",
+          "Caroline Calatayud",
+          "Ange-Marie Risterucci",
+          "Marie-Pierre Chapuis"
+        ],
+        "license": "http://creativecommons.org/licenses/by/3.0",
+        "sourceSha256": "e394fee693667ff60da22e1315429724d545ed2ac0e9843c9f34e13266da1370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3344222&retmode=xml",
+        "retrievalSha256": "aed2eeda63c8ebabaa474168a6e9b05ff7616b35267dba1575afc08c2d133d3f"
+      },
+      "conceptVector": {
+        "cocoa": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ijms13044412:0af3563c9ed7346b947ae84b8cdd55a85557af740b5c9581f02a2f205ae7da3c",
+      "text": "Levels of locus polymorphism were assessed in 28 S. singularis individuals, sampled from a presumed population on cocoa, in a restricted area of the Bakoa village (4°34.3′N; 11°10.0′E) in the Centre Region of Cameroon. Since evidence was produced that individuals on a cocoa tree may be related [2], we collected a single individual per tree. PCR amplification was performed with a thermocycler TC-512 (Techne) following a Touchdown procedure [14] with an annealing temperature decrease of 0.5 °C per cycle during the first 10 cycles of the PCR (from 60 °C to 55 °C). PCR started with an initial activation step at 95 °C for 15 min followed by 35 cycles with denaturation at 94 °C for 30 s, annealing for 90 s, extension at 72 °C for 75 s and a 20 min final extension step at 72 °C.",
+      "textSha256": "0af3563c9ed7346b947ae84b8cdd55a85557af740b5c9581f02a2f205ae7da3c",
+      "section": "3.2. Primer Validation",
+      "source": {
+        "pmcid": "PMC3344222",
+        "doi": "10.3390/ijms13044412",
+        "url": "https://doi.org/10.3390/ijms13044412",
+        "title": "Isolation and Characterization of Twelve Polymorphic Microsatellite Loci for the Cocoa Mirid Bug Sahlbergella Singularis",
+        "authors": [
+          "Régis Babin",
+          "Catherine Fenouillet",
+          "Thierry Legavre",
+          "Laurence Blondin",
+          "Caroline Calatayud",
+          "Ange-Marie Risterucci",
+          "Marie-Pierre Chapuis"
+        ],
+        "license": "http://creativecommons.org/licenses/by/3.0",
+        "sourceSha256": "e394fee693667ff60da22e1315429724d545ed2ac0e9843c9f34e13266da1370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3344222&retmode=xml",
+        "retrievalSha256": "aed2eeda63c8ebabaa474168a6e9b05ff7616b35267dba1575afc08c2d133d3f"
+      },
+      "conceptVector": {
+        "cocoa": 1,
+        "cameroon": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ijms13044412:1b6cf2fa94cfab1faf3277e951a8798f052528af6e40fc7e4bbefd35b82c1119",
+      "text": "n insects and similar studies for other mirid species also indicated signs of null alleles at several loci [7–9].",
+      "textSha256": "1b6cf2fa94cfab1faf3277e951a8798f052528af6e40fc7e4bbefd35b82c1119",
+      "section": "2. Results and Discussion",
+      "source": {
+        "pmcid": "PMC3344222",
+        "doi": "10.3390/ijms13044412",
+        "url": "https://doi.org/10.3390/ijms13044412",
+        "title": "Isolation and Characterization of Twelve Polymorphic Microsatellite Loci for the Cocoa Mirid Bug Sahlbergella Singularis",
+        "authors": [
+          "Régis Babin",
+          "Catherine Fenouillet",
+          "Thierry Legavre",
+          "Laurence Blondin",
+          "Caroline Calatayud",
+          "Ange-Marie Risterucci",
+          "Marie-Pierre Chapuis"
+        ],
+        "license": "http://creativecommons.org/licenses/by/3.0",
+        "sourceSha256": "e394fee693667ff60da22e1315429724d545ed2ac0e9843c9f34e13266da1370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3344222&retmode=xml",
+        "retrievalSha256": "aed2eeda63c8ebabaa474168a6e9b05ff7616b35267dba1575afc08c2d133d3f"
+      },
+      "conceptVector": {
+        "cocoa": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ijms13044412:2608a9375c22555b5cde9dd48d801863ad34e6937716bd13459265a2f2247931",
+      "text": "Cross-species amplification was attempted for 7 individuals of Distantiella theobroma, collected on Bombax sp. (Malvaceae) near Bokito (4°30.0′N; 11°04.8′E), and 6 individuals of Eurystylus oldi, collected on sorghum at Niamey, Niger (13°30.8′N; 2°06.7′E). Extraction and PCR amplification were performed as described for S. singularis.",
+      "textSha256": "2608a9375c22555b5cde9dd48d801863ad34e6937716bd13459265a2f2247931",
+      "section": "3.3. Cross-Species Transferability",
+      "source": {
+        "pmcid": "PMC3344222",
+        "doi": "10.3390/ijms13044412",
+        "url": "https://doi.org/10.3390/ijms13044412",
+        "title": "Isolation and Characterization of Twelve Polymorphic Microsatellite Loci for the Cocoa Mirid Bug Sahlbergella Singularis",
+        "authors": [
+          "Régis Babin",
+          "Catherine Fenouillet",
+          "Thierry Legavre",
+          "Laurence Blondin",
+          "Caroline Calatayud",
+          "Ange-Marie Risterucci",
+          "Marie-Pierre Chapuis"
+        ],
+        "license": "http://creativecommons.org/licenses/by/3.0",
+        "sourceSha256": "e394fee693667ff60da22e1315429724d545ed2ac0e9843c9f34e13266da1370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3344222&retmode=xml",
+        "retrievalSha256": "aed2eeda63c8ebabaa474168a6e9b05ff7616b35267dba1575afc08c2d133d3f"
+      },
+      "conceptVector": {
+        "cocoa": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ijms13044412:533a60351ff3c6f333f3d2ea528f1f815e69f4ea39174b5ed60762bc424cb06b",
+      "text": "The mirid Sahlbergella singularis Hagl. (Hemiptera: Miridae: Bryocorinae) is one of the primary pests affecting cocoa (Theobroma cacao L.) production in Africa, associated with 25 to 40% production losses. Sahlbergella singularis is widely distributed in West Africa, present throughout the forest zone, from Sierra Leone to the Demographic Republic of Congo [1], and its life history is well known on cocoa [1,2]. However, knowledge of S. singularis population structure in cocoa plantations is incomplete. About one century ago, mirids adapted to cocoa, a newly introduced cash-crop in West Africa. Its natural host-plants are mainly forest trees of the Malvaceae [1]. Although these trees are frequent neighbors or shade trees in cocoa agroforestry systems [3], their role in mirid population dynamics is unknown.",
+      "textSha256": "533a60351ff3c6f333f3d2ea528f1f815e69f4ea39174b5ed60762bc424cb06b",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC3344222",
+        "doi": "10.3390/ijms13044412",
+        "url": "https://doi.org/10.3390/ijms13044412",
+        "title": "Isolation and Characterization of Twelve Polymorphic Microsatellite Loci for the Cocoa Mirid Bug Sahlbergella Singularis",
+        "authors": [
+          "Régis Babin",
+          "Catherine Fenouillet",
+          "Thierry Legavre",
+          "Laurence Blondin",
+          "Caroline Calatayud",
+          "Ange-Marie Risterucci",
+          "Marie-Pierre Chapuis"
+        ],
+        "license": "http://creativecommons.org/licenses/by/3.0",
+        "sourceSha256": "e394fee693667ff60da22e1315429724d545ed2ac0e9843c9f34e13266da1370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3344222&retmode=xml",
+        "retrievalSha256": "aed2eeda63c8ebabaa474168a6e9b05ff7616b35267dba1575afc08c2d133d3f"
+      },
+      "conceptVector": {
+        "cocoa": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ijms13044412:75af7638d7edfd61e79011cf76ec5e740b9712d6061dd4507816f21d3b385fd5",
+      "text": "Twelve primer pairs out of 28 tested showed a good amplification pattern and polymorphism in the 28 S. singularis individuals sampled from one presumed population for the study. The number of alleles per locus ranged from 5 to 25, while the observed and the expected heterozygosities ranged from 0.179 to 0.786 and from 0.671 to 0.946, respectively (Table 1). LD tests showed that there was no significant genetic association for all the 66 pairwise combinations of loci. The test showed significant deviations from HW equilibrium (P < 0.05) for four loci (Ss14, Ss01, Ss4 and Ss10). Analysis performed with MICRO-CHECKER showed that the general deficit in heterozygotes was distributed across most allele size classes excluding genotyping errors as a source of deviation from HW equilibrium. Our results showed that a significant excess of homozygotes for loci Ss14 and Ss10 might be due to high prevalence of null alleles (i.e., ≥20%; Table 1). Other loci, including Ss01, showed null allele frequencies ≤10% but Ss4 displayed a moderate frequency of 11%. The primary cause of null alleles is mutations in the primer-binding region flanking microsatellite sequences [5,6]. Null alleles are common i",
+      "textSha256": "75af7638d7edfd61e79011cf76ec5e740b9712d6061dd4507816f21d3b385fd5",
+      "section": "2. Results and Discussion",
+      "source": {
+        "pmcid": "PMC3344222",
+        "doi": "10.3390/ijms13044412",
+        "url": "https://doi.org/10.3390/ijms13044412",
+        "title": "Isolation and Characterization of Twelve Polymorphic Microsatellite Loci for the Cocoa Mirid Bug Sahlbergella Singularis",
+        "authors": [
+          "Régis Babin",
+          "Catherine Fenouillet",
+          "Thierry Legavre",
+          "Laurence Blondin",
+          "Caroline Calatayud",
+          "Ange-Marie Risterucci",
+          "Marie-Pierre Chapuis"
+        ],
+        "license": "http://creativecommons.org/licenses/by/3.0",
+        "sourceSha256": "e394fee693667ff60da22e1315429724d545ed2ac0e9843c9f34e13266da1370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3344222&retmode=xml",
+        "retrievalSha256": "aed2eeda63c8ebabaa474168a6e9b05ff7616b35267dba1575afc08c2d133d3f"
+      },
+      "conceptVector": {
+        "cocoa": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ijms13044412:882c2722126d712785652d481c758fb13667eb7592d80017759c7bc1e6547182",
+      "text": ". The electrophoresed PCR products were alkaline-Southern transferred onto Hybond N+ nylon membranes (Amersham, www.gelifesciences.com). Clones containing microsatellite alleles were selected by hybridization with a 32P radiolabeled (GA)15 and (GT)15 synthetic microsatellite probe. We sequenced the 93 recombinant clones that showed a strong hybridization signal and the SSR Analysis Tool (SAT) [12] was used to collect sequence information and facilitate the design of PCR primers and evaluation of flanking sequences. The following criteria were considered for sequence selection: uniqueness, adequate flanking sequence size, and a lack of repetitive elements in the flanking regions. Final primer pairs were designed using Primer 3 [13].",
+      "textSha256": "882c2722126d712785652d481c758fb13667eb7592d80017759c7bc1e6547182",
+      "section": "3.1. Isolation of Microsatellite Markers",
+      "source": {
+        "pmcid": "PMC3344222",
+        "doi": "10.3390/ijms13044412",
+        "url": "https://doi.org/10.3390/ijms13044412",
+        "title": "Isolation and Characterization of Twelve Polymorphic Microsatellite Loci for the Cocoa Mirid Bug Sahlbergella Singularis",
+        "authors": [
+          "Régis Babin",
+          "Catherine Fenouillet",
+          "Thierry Legavre",
+          "Laurence Blondin",
+          "Caroline Calatayud",
+          "Ange-Marie Risterucci",
+          "Marie-Pierre Chapuis"
+        ],
+        "license": "http://creativecommons.org/licenses/by/3.0",
+        "sourceSha256": "e394fee693667ff60da22e1315429724d545ed2ac0e9843c9f34e13266da1370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3344222&retmode=xml",
+        "retrievalSha256": "aed2eeda63c8ebabaa474168a6e9b05ff7616b35267dba1575afc08c2d133d3f"
+      },
+      "conceptVector": {
+        "cocoa": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ijms13044412:96b6703328d01f5a7ba623799412c65f5d04eeb6caf861e4e6d39fc602531368",
+      "text": "None of the S. singularis microsatellite primers used in this study amplified in either of the other two mirid species, which suggests that the primers designed for S. singularis in our study may be species-specific, with limited cross-species applicability.",
+      "textSha256": "96b6703328d01f5a7ba623799412c65f5d04eeb6caf861e4e6d39fc602531368",
+      "section": "2. Results and Discussion",
+      "source": {
+        "pmcid": "PMC3344222",
+        "doi": "10.3390/ijms13044412",
+        "url": "https://doi.org/10.3390/ijms13044412",
+        "title": "Isolation and Characterization of Twelve Polymorphic Microsatellite Loci for the Cocoa Mirid Bug Sahlbergella Singularis",
+        "authors": [
+          "Régis Babin",
+          "Catherine Fenouillet",
+          "Thierry Legavre",
+          "Laurence Blondin",
+          "Caroline Calatayud",
+          "Ange-Marie Risterucci",
+          "Marie-Pierre Chapuis"
+        ],
+        "license": "http://creativecommons.org/licenses/by/3.0",
+        "sourceSha256": "e394fee693667ff60da22e1315429724d545ed2ac0e9843c9f34e13266da1370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3344222&retmode=xml",
+        "retrievalSha256": "aed2eeda63c8ebabaa474168a6e9b05ff7616b35267dba1575afc08c2d133d3f"
+      },
+      "conceptVector": {
+        "cocoa": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ijms13044412:a080e52c80e8ee2a3324cdb64bdbaeb161f22f83fdb550f23ab3e9804bfd1f1c",
+      "text": "Genomic DNA was extracted based on Risterucci et al. [10] from 5 pooled individuals (3 adults and 2 nymphs) collected on a cocoa farm in the Centre Region of Cameroon near Yaoundé (3°52′N; 11°28′E), and conserved in alcohol. A microsatellite-enriched genomic DNA library was developed following the method of Billotte et al. [11]: total genomic DNA was digested with the RsaI. DNA fragments were purified and ligated with T4 DNA ligase (Gibco-BRL) to MluI self-complementary adaptators (RSA21 5′-CTCTTGCTTACGCGTGGACTA-3′ and phosphorylated RSA25 5′-TAGTCCACGCGTAAGCAAGAGCACA-3′). The selection of microsatellite sequences was performed following a hybridization-based capture method using biotin-labeled microsatellite oligoprobes and streptavidin-coated magnetic beads. The selected fragments were amplified using RSA21 primer. The resulting amplification products were cloned into pGEM-T Easy vector (Promega, Madison, USA), and transformed using Epicurian coli XL1-Blue MRF super-competent cells (Stratagene, www.genomics.agilent.com). One hundred ninety-two recombinant colonies were amplified with RSA21 primer. The size of inserts was estimated using agarose gel electrophoresis of PCR products",
+      "textSha256": "a080e52c80e8ee2a3324cdb64bdbaeb161f22f83fdb550f23ab3e9804bfd1f1c",
+      "section": "3.1. Isolation of Microsatellite Markers",
+      "source": {
+        "pmcid": "PMC3344222",
+        "doi": "10.3390/ijms13044412",
+        "url": "https://doi.org/10.3390/ijms13044412",
+        "title": "Isolation and Characterization of Twelve Polymorphic Microsatellite Loci for the Cocoa Mirid Bug Sahlbergella Singularis",
+        "authors": [
+          "Régis Babin",
+          "Catherine Fenouillet",
+          "Thierry Legavre",
+          "Laurence Blondin",
+          "Caroline Calatayud",
+          "Ange-Marie Risterucci",
+          "Marie-Pierre Chapuis"
+        ],
+        "license": "http://creativecommons.org/licenses/by/3.0",
+        "sourceSha256": "e394fee693667ff60da22e1315429724d545ed2ac0e9843c9f34e13266da1370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3344222&retmode=xml",
+        "retrievalSha256": "aed2eeda63c8ebabaa474168a6e9b05ff7616b35267dba1575afc08c2d133d3f"
+      },
+      "conceptVector": {
+        "cocoa": 1,
+        "cameroon": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ijms13044412:aa597625a02182b2df14d42ccc1af19102b191e74df5d467df5362b78aac3d67",
+      "text": "Loci were combined in sets which were independently co-amplified using a multilocus amplification Kit (Qiagen) in a 10 μL volume containing 1× Qiagen Multiplex Master Mix (+Q), 0.2 μM of each primer and 2 μL of genomic DNA (20 ng/μL). Forward primers were labeled with FAM, VIC, or NED fluorescent labels. Labeled fragments were then discriminated using a capillary sequencer ABI 3500 (Applied Biosystems) with the size standard GeneScan 500 Liz. Allele sizes were determined using GENEMAPPER version 4.1 (Applied Biosystems).",
+      "textSha256": "aa597625a02182b2df14d42ccc1af19102b191e74df5d467df5362b78aac3d67",
+      "section": "3.2. Primer Validation",
+      "source": {
+        "pmcid": "PMC3344222",
+        "doi": "10.3390/ijms13044412",
+        "url": "https://doi.org/10.3390/ijms13044412",
+        "title": "Isolation and Characterization of Twelve Polymorphic Microsatellite Loci for the Cocoa Mirid Bug Sahlbergella Singularis",
+        "authors": [
+          "Régis Babin",
+          "Catherine Fenouillet",
+          "Thierry Legavre",
+          "Laurence Blondin",
+          "Caroline Calatayud",
+          "Ange-Marie Risterucci",
+          "Marie-Pierre Chapuis"
+        ],
+        "license": "http://creativecommons.org/licenses/by/3.0",
+        "sourceSha256": "e394fee693667ff60da22e1315429724d545ed2ac0e9843c9f34e13266da1370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3344222&retmode=xml",
+        "retrievalSha256": "aed2eeda63c8ebabaa474168a6e9b05ff7616b35267dba1575afc08c2d133d3f"
+      },
+      "conceptVector": {
+        "cocoa": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ijms13044412:c9d3398006aea18d1c244f83636fccf7baef4d1f1bec7c0126715051b1941f5f",
+      "text": "To the best of our knowledge, no microsatellite markers have been developed for African cocoa mirids. A recent publication reports the description of 6 polymorphic loci for the polyphagous mirid Bryocorinae Helopeltis theivora Waterhous, a pest of cocoa in Asia [19]. Here we described twelve microsatellite loci for potential use in genetics studies of Sahlbergella singularis populations. Our work will improve the management of this important pest that affects cocoa production in Africa through better knowledge of mirid ecology in cocoa plantations. Conservation of primer sequences was not observed for the two other mirid species tested.",
+      "textSha256": "c9d3398006aea18d1c244f83636fccf7baef4d1f1bec7c0126715051b1941f5f",
+      "section": "4. Conclusions",
+      "source": {
+        "pmcid": "PMC3344222",
+        "doi": "10.3390/ijms13044412",
+        "url": "https://doi.org/10.3390/ijms13044412",
+        "title": "Isolation and Characterization of Twelve Polymorphic Microsatellite Loci for the Cocoa Mirid Bug Sahlbergella Singularis",
+        "authors": [
+          "Régis Babin",
+          "Catherine Fenouillet",
+          "Thierry Legavre",
+          "Laurence Blondin",
+          "Caroline Calatayud",
+          "Ange-Marie Risterucci",
+          "Marie-Pierre Chapuis"
+        ],
+        "license": "http://creativecommons.org/licenses/by/3.0",
+        "sourceSha256": "e394fee693667ff60da22e1315429724d545ed2ac0e9843c9f34e13266da1370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3344222&retmode=xml",
+        "retrievalSha256": "aed2eeda63c8ebabaa474168a6e9b05ff7616b35267dba1575afc08c2d133d3f"
+      },
+      "conceptVector": {
+        "cocoa": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3390/ijms13044412:f16e85654483305915691f7dd5cf95fda9a5041a58e6ab756abc520e1f3d5225",
+      "text": "Molecular genetic techniques provide powerful tools for the study of insect ecology and population genetics in natural environment. DNA fingerprinting using microsatellite loci provides information on genetic variation at the population level allowing identification of biotypes and characterization of population structure, gene flow, and dispersal [4]. The present paper reports the isolation and characterization of microsatellite markers for Sahlbergella singularis. We also tested cross-species amplification for the closely related species Distantiella theobroma Distant. (Hemiptera: Miridae), the second most important pest of cocoa in West Africa [1], and for a mirid bug of sorghum, Eurystylus oldi Poppius (Hemiptera: Miridae).",
+      "textSha256": "f16e85654483305915691f7dd5cf95fda9a5041a58e6ab756abc520e1f3d5225",
+      "section": "1. Introduction",
+      "source": {
+        "pmcid": "PMC3344222",
+        "doi": "10.3390/ijms13044412",
+        "url": "https://doi.org/10.3390/ijms13044412",
+        "title": "Isolation and Characterization of Twelve Polymorphic Microsatellite Loci for the Cocoa Mirid Bug Sahlbergella Singularis",
+        "authors": [
+          "Régis Babin",
+          "Catherine Fenouillet",
+          "Thierry Legavre",
+          "Laurence Blondin",
+          "Caroline Calatayud",
+          "Ange-Marie Risterucci",
+          "Marie-Pierre Chapuis"
+        ],
+        "license": "http://creativecommons.org/licenses/by/3.0",
+        "sourceSha256": "e394fee693667ff60da22e1315429724d545ed2ac0e9843c9f34e13266da1370",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3344222&retmode=xml",
+        "retrievalSha256": "aed2eeda63c8ebabaa474168a6e9b05ff7616b35267dba1575afc08c2d133d3f"
+      },
+      "conceptVector": {
+        "cocoa": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

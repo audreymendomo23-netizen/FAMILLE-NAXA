@@ -1,0 +1,2018 @@
+{
+  "source": {
+    "pmcid": "PMC13844690",
+    "doi": "10.3389/fpls.2026.2002808",
+    "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+    "authors": [
+      "Peng Yu",
+      "Bo Huang",
+      "Yuke Hu",
+      "Xufan Zheng",
+      "Zhikun Xin",
+      "Tao Tang",
+      "Rui Zhao",
+      "Dong Xu",
+      "Jinli Zhang",
+      "Keqing Li"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+    "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+    "reportSha256": "4ebf28eba2b520482beaa109166ef0fddcae2fe8e2455248e00b9060af72489e",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fpls.2026.2002808:01563971e95e500be6c2ed603d5481914e9b546c1b8d1349eb1a0a454322a3a9",
+      "text": "The plant height was measured before the excess mine soil on the surface and root washing off. Weigh the E. dahuricus fresh weight after the residual water on the surface of the corresponding parts of the E. dahuricus was absorbed by absorbent paper. The dry weight was measured by dried at 80 °C in a vacuum oven until constant weight. The method for determining chlorophyll concentration was the same as before.",
+      "textSha256": "01563971e95e500be6c2ed603d5481914e9b546c1b8d1349eb1a0a454322a3a9",
+      "section": "Growth parameters of E. dahuricus",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:022a8244f8f7c611b099fb5190412849095441ab8ae3a974baf31404a12bb083",
+      "text": "Fertilization, plant cultivation, and microbial activity collectively influence the physicochemical properties of soil. As summarized in Table 1, soil pH generally increased with the addition of NFC. However, only the M1, M2, and CM2 treatments exhibited significantly higher pH values than the CK treatment. The highest pH was maintained in the CM2 treatment, which can be attributed to the synergistic effect of NFC and compost: NFC enhances microbial activity through carbon sequestration and oxygen production, while compost provides a buffering substrate, together helping to stabilize the soil’s acid–base environment (Alvarez et al., 2021; Prasanna and Nayak, 2007). Compared to CK, the combined treatment CM2 also led to significant increases (p < 0.05) in soil organic matter (SOM), total nitrogen (TN), and available potassium (AK), indicating that compost combined with a high dose of NFC can effectively improve soil nutrient status. Compost serves as a primary source of organic matter, while NFC contributes to biological carbon and nitrogen fixation (Singh et al., 2014). The marked rise in TN and SOM under CM2 confirms the synergistic role of organic carbon supplied by compost and t",
+      "textSha256": "022a8244f8f7c611b099fb5190412849095441ab8ae3a974baf31404a12bb083",
+      "section": "Changes in physicochemical properties of the soil",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:034c7470d9cfcfc51d7375b6a45f2644df77873062d61449d42599d76ecab877",
+      "text": "The cultivation of NFC is influenced by various biotic and abiotic factors, including nutrients, light, temperature, and aeration rates. Owing to their broad adaptability and widespread presence in most aquatic environments, NFC can absorb and utilize both inorganic and organic nutrients from wastewater for biomass production (Su, 2021). Consequently, NFC have been widely employed as a medium in wastewater treatment systems (Abdel-Raouf et al., 2012; Zhang et al., 2022). In this study, key factors affecting NFC growth—namely mine water type and dilution rate, inoculation concentration, and light intensity—were investigated, and the results are presented below.",
+      "textSha256": "034c7470d9cfcfc51d7375b6a45f2644df77873062d61449d42599d76ecab877",
+      "section": "The impacts of mine water and environmental factors on NFC cultivation",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:114f37e997ac0bfff0f280031a819c2a2e0fd7ee6abde41a62dab814cc971ec8",
+      "text": "According to the results of plant growth and soil physicochemical characteristics, four treatments including CK, M2, C and CM2 were chosen to investigate the changes in microbial communities.",
+      "textSha256": "114f37e997ac0bfff0f280031a819c2a2e0fd7ee6abde41a62dab814cc971ec8",
+      "section": "Microbiological diversity",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:14d512ba7e7bc8dd2e3cf0b4bf4c2155bbd20fdb6ac0460a49757df845d1e037",
+      "text": "rained by its high lignocellulose content. Palatability in this species further declines after heading as structural fiber accumulates (Chen et al., 2025). Thus, fiber accumulation should be weighed against forage quality when evaluating CM2 for restoration-based use, with harvest timing or fibrolytic additives as possible mitigations.",
+      "textSha256": "14d512ba7e7bc8dd2e3cf0b4bf4c2155bbd20fdb6ac0460a49757df845d1e037",
+      "section": "Changes in the nutrient content of E. dahuricus",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:2125d1b6bae48d4d9f3eb78163be592c0ff71b4fab2997c150eab6a9971faa91",
+      "text": "ich enhance soil water retention, bind sand particles, improve aggregation, and reduce erosion (Chock et al., 2019). Additionally, they can excrete various growth-promoting substances such as hormones and amino acids to facilitate plant growth (Saadatnia and Riahi, 2009). This study selects NFC as the primary remediation agent, combining them with traditional phytoremediation and supplementing with fermented compost from local agricultural and animal husbandry waste for integrated mine ecological restoration. This integrated approach offers multiple advantages. NFC enhance soil fertility, improve the soil microenvironment, and increase water retention, creating favorable conditions for plant establishment. In turn, plants help reduce wind speed and provide shade, promoting microalgal growth, thus forming a mutualistic symbiotic relationship.",
+      "textSha256": "2125d1b6bae48d4d9f3eb78163be592c0ff71b4fab2997c150eab6a9971faa91",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:2147239df8a092709d6649eb484a3abf21d03f22ae72a5765faec594b5873909",
+      "text": "Therefore, restoring the ecological environment of abandoned mine land through artificial intervention within a relatively short timeframe is particularly necessary. Currently, several mine ecological restoration technologies have been developed, generally classified into physical restoration (e.g., replacing and covering topsoil) (Sheoran et al., 2010), chemical restoration (e.g., adding amendments like limestone, biochar and clay) (Chen et al., 2016) and biological restoration (e.g., phytoremediation and the use of effective microorganisms) (Xu et al., 2023). Compared to physical and chemical methods, biological restoration technologies, particularly those focusing on beneficial microorganisms, are considered to have greater potential for achieving satisfactory ecological and economic benefits and are currently the most commonly used (Neuenkamp et al., 2019). However, ecological restoration in the harsh conditions typical of these mine areas remains challenging. Most microorganisms and plants struggle to survive due to the severe natural environment. Nevertheless, some resilient organisms can adapt and promote species succession in the mine habitat. Microalgae, especially certain",
+      "textSha256": "2147239df8a092709d6649eb484a3abf21d03f22ae72a5765faec594b5873909",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:258ce1819f40c07eedc3a4917ca87a538810b287e7f09281a74a6caeeba18b7f",
+      "text": "Overall, when raw mine water is diluted using flocculated water at a 1:1 ratio, a light intensity of 50–100 μmol/m2/s and an initial inoculation density of 0.1 g/L are optimal for cultivating the selected strain of NFC No. 1, yielding a relatively high growth rate. The combination of compost and NFC (1g/m2) improved soil nutrient content, significantly increased plant biomass, promoted chlorophyll synthesis, and enhanced phenotypic development. Furthermore, the combined treatment enhanced the activity of key antioxidant enzymes (POD, CAT, and SOD), reduced MDA content. Meanwhile, nutrients supplied by compost and hormones and amino acids exuded from the microalgae promoted the abundance of beneficial soil microbes and decreased the dominance of oligotrophic taxa. This study demonstrated the feasibility of using mine water as an alternative water source for NFC cultivation. This approach not only reduces cultivation costs but also contributes to the remediation of mining-impacted soils, offering a theoretical foundation for integrated ecological restoration in the mining areas of Northwest China.",
+      "textSha256": "258ce1819f40c07eedc3a4917ca87a538810b287e7f09281a74a6caeeba18b7f",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:26287fe5f23b9e6896744aa4dc36310f09fb4a35b8865e9671b9263f3baba400",
+      "text": "ctively, these components do not act in isolation: the hormone fraction likely provides the early signal, the amino acid fraction supplies substrates for enzyme and pigment synthesis, and the nutrient/polysaccharide fraction maintains metabolic flux. This might explain why CM2 achieved the highest SOD, POD, and CAT activities and the lowest relative electrical conductivity among all treatments.",
+      "textSha256": "26287fe5f23b9e6896744aa4dc36310f09fb4a35b8865e9671b9263f3baba400",
+      "section": "Changes in antioxidant enzyme activity",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:26463f23d3bfc20e8418e3156aca238351a074a88c2be707dc0567e12e9c27d4",
+      "text": "Light, as a vital energy source for microalgal growth, regulates key metabolic processes including photosynthesis, pigment synthesis, and enzyme activity (Sun et al., 2016). In this section, the effect of light intensity (25, 50 and 100 μmol/m²/s) on NFC growth was investigated. As shown in Supplementary Figures S4A, B, exposure to high light intensity (100 μmol/m²/s) caused visible cell damage, which was detrimental to NFC growth. Changes in physiological parameters under different light intensities are presented in Figures 4A–D. At 3d, higher light intensity corresponded to lower pH; however, as cultivation proceeded, pH became positively correlated with light intensity. Fv/Fm also varied significantly over time. On 3d and 6d, the 50 μmol/m²/s treatment exhibited higher Fv/Fm than the 25 and 100 μmol/m²/s treatments. By 9d, however, the low-light treatment (25 μmol/m²/s) showed significantly higher Fv/Fm, likely due to sustained exposure under limiting light. NFC exhibit a defined range of light adaptation: below the light saturation point, productivity increases with light intensity, but once light intensity substantially exceeds this point, photoinhibition occurs, impairing pho",
+      "textSha256": "26463f23d3bfc20e8418e3156aca238351a074a88c2be707dc0567e12e9c27d4",
+      "section": "The impacts of different light intensity",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:2a0bdbf3eb4826ae92429e647970ef5195e3b62fc89e61c5c74e1c7e065e1dfa",
+      "text": "Heatmap analysis further demonstrated divergent responses of microbial taxa to physicochemical variables (Figure 9B). Pseudomonadota, Bacteroidota and Bacillota were significantly enriched in the CM2 treatment (as revealed by LEfSe) and were positively correlated with TN, AP and AK in the heatmap, in agreement with Liang et al. (2024). Actinomycetota showed significant negative correlations with EC, TN and AP. This pattern appears inconsistent with the enriched taxa of Actinomycetota in treatment C identified by LEfSe. The explanation is that although the relative abundance of Actinomycetota at the phylum level was not significantly elevated under compost amendment, compost addition strongly stimulated the proliferation of core functional subgroups involved in organic matter decomposition and nutrient transformation (Amutuhaire et al., 2025). This phenomenon has been documented in long-term fertilization trials that actinobacterial communities remained stable at the phylum level but increased markedly at the genus level over time, accompanied by reduced relative abundance of Acidobacteriota (Eo and Park, 2016). Acidobacteriota were negatively correlated with TN, AP and AK, which al",
+      "textSha256": "2a0bdbf3eb4826ae92429e647970ef5195e3b62fc89e61c5c74e1c7e065e1dfa",
+      "section": "Microbiological diversity",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:2efdb35703bc10419d9bba8a0e36496d909f506d84e0c4c720b7c24039fd3c3f",
+      "text": "Mantel test results revealed that electrical conductivity (EC) was extremely significantly correlated with microbial community structure, while TN and TP also showed significant correlations with community composition (Figure 9A). The PCoA ordination demonstrated that the C and CM2 treatments were clearly separated from CK and M2. Mantel tests further indicated that compost addition substantially elevated soil EC and nutrient concentrations, which favored the growth of more salt-tolerant and eutrophic microbial taxa and acted as the key environmental driver reshaping microbial communities. This observation is consistent with previous reports (Lin et al., 2026; Siddiqui et al., 2026). For saline-alkaline soils, other Mantel-based studies have also identified pH, exchangeable sodium percentage and C/N ratio as major factors regulating the relative abundances of bacterial and fungal communities (Gao et al., 2022; Ren et al., 2023).",
+      "textSha256": "2efdb35703bc10419d9bba8a0e36496d909f506d84e0c4c720b7c24039fd3c3f",
+      "section": "Microbiological diversity",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:2feb4413e4f99d71b36accba268335e626267e4a1d54f81ebc9ef4097cf4eed6",
+      "text": "The objectives of this study are to 1) investigate key factors influencing NFC cultivation in mine water, including water type, dilution ratio, inoculation concentration, and light intensity; and 2) conduct a pot experiment evaluating six treatment combinations of harvested NFC and compost on the growth, antioxidant enzyme activity and nutritional content of E. dahuricus, as well as soil properties. This work aims to provide a theoretical basis for mine bioremediation efforts.",
+      "textSha256": "2feb4413e4f99d71b36accba268335e626267e4a1d54f81ebc9ef4097cf4eed6",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:32f41d2338302fc556cf23b521a0243268d383b3b23b06d9f757c0a982bb9789",
+      "text": "emained comparable. This discrepancy may be attributed in part to extracellular polymeric substance (EPS) secretion. Under nutrient-deficient conditions in the late growth phase, NFC tend to secrete substantial amounts of EPS (Li et al., 2024). EPS are polyanionic macromolecules containing sulfate groups, hexuronic acids, or amino sugars; some also include methylated hexoses or pentoses. These polymers can adsorb particulate matter present in mine water, and their copious secretion likely contributed to the observed biomass increase (Fallahi et al., 2021; Franco-Morgado et al., 2023; Leng et al., 2021).",
+      "textSha256": "32f41d2338302fc556cf23b521a0243268d383b3b23b06d9f757c0a982bb9789",
+      "section": "The impacts of different dilution ratio of mine water",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:33cf0d5093467f5f4ef18088d915a68cd86fa7c4385c1490b3690374804b0c39",
+      "text": "Additionally, polysaccharides secreted by NFC can promote colonization of root-associated microorganisms. Organic acids derived from microbial metabolism may further regulate the degrading enzymes activity of cell wall, indirectly influencing fiber accumulation (Vaahtera et al., 2019).",
+      "textSha256": "33cf0d5093467f5f4ef18088d915a68cd86fa7c4385c1490b3690374804b0c39",
+      "section": "Changes in the nutrient content of E. dahuricus",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:355065e2a80d958e9b50dbb252e7690afc6815879a0d40cc3631388e1dc3b0cd",
+      "text": " nitrogen-fixing cyanobacteria (NFC) with strong adaptability, can not only survive but maintain high abundance in such soils (Abdel-Salam Issa et al., 2014).Filamentous NFC (e.g., Microcoleus vaginatus, Scytonema javanicum) are considered pioneer colonizing microorganisms in desert soils due to their rapid growth capacity, motility, and exceptional adaptability to harsh conditions (Lan et al., 2012). In the arid regions of Northwest China, which experience large diurnal temperature fluctuations, intense ultraviolet radiation, and scarce precipitation, NFC have developed several key adaptive mechanisms: First, they possess both carbon- and nitrogen-fixing abilities, converting CO2 and N2 into organic compounds, thereby accumulating nutrients in barren soil (Liao et al., 2022; Zhao et al., 2016). Second, they can utilize not only rainfall but also non-rainfall moisture sources (e.g., fog, dew) for rapid photosynthetic carbon fixation, mitigating water stress and facilitating the succession of biological soil crusts toward more advanced stages (Zheng et al., 2018). Furthermore, in response to drought and salt stress, they secrete substantial extracellular polymeric substances (EPS)wh",
+      "textSha256": "355065e2a80d958e9b50dbb252e7690afc6815879a0d40cc3631388e1dc3b0cd",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:38e9747217dc1d3618a8ff4261874fb607e0d506040e1a49791c9e7a10b5c5d3",
+      "text": "During the early (3d) and middle (6d) stages of cultivation, a higher dilution ratio corresponded to a higher medium pH, with the pH of NFC No. 1 consistently lower than that of NFC No. 4. By 9d, however, pH stabilized across all treatments, and differences between them gradually diminished (Figure 2A). In highly diluted treatments, the low concentration of raw water resulted in reduced buffering capacity; consequently, even limited photosynthetic consumption of inorganic carbon by NFC could induce a pronounced pH rise (Gao, 2021). Fv/Fm of NFC No. 1 was generally lower than that of NFC No. 4, though the difference between the two strains decreased over time (Figure 2B). On 3d, both strains showed higher Fv/Fm at higher dilution ratios. The initial reduction in toxicant concentration and turbidity under higher dilution alleviated early stress, allowing the photosynthetic apparatus to remain in a healthier state. As cultivation progressed, however, nutrients (especially N and P) were rapidly depleted, leading to a decline in photosynthetic performance (Zhang et al., 2020). Consequently, higher dilution treatments exhibited lower Fv/Fm in later stages. D2 outperformed both D4 and D8,",
+      "textSha256": "38e9747217dc1d3618a8ff4261874fb607e0d506040e1a49791c9e7a10b5c5d3",
+      "section": "The impacts of different dilution ratio of mine water",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:3a6c8a683856d4ff0355781affc14797309889c1a08dfb9da0b528f50d819c65",
+      "text": "hotosynthetic activity and growth rate, and leading to the oxidation and degradation of chlorophyll, which lowers chlorophyll concentration (Songserm et al., 2024). Therefore, a light intensity range of 50-100 μmol/m²/s is suitable for NFC cultivation under the studied conditions.",
+      "textSha256": "3a6c8a683856d4ff0355781affc14797309889c1a08dfb9da0b528f50d819c65",
+      "section": "The impacts of different light intensity",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:3ab0a74c4c85b4ed2ebf3ff831614ec2e3791b04b752f9d30e170c2f63560726",
+      "text": "igns with their oligotrophic ecological strategy. Members of Acidobacteriota are more competitive under low-nutrient or nutrient-limited conditions (Fierer et al., 2007, 2012). The increased EC and available nutrient pools in treatments C and CM2 placed Acidobacteriota at a competitive disadvantage for resources. Collectively, the Mantel tests and heatmap results indicate that compost was the primary driver of community turnover, and the addition of cyanobacteria further filtered for specific functional microbial taxa on the basis of compost amendment.",
+      "textSha256": "3ab0a74c4c85b4ed2ebf3ff831614ec2e3791b04b752f9d30e170c2f63560726",
+      "section": "Microbiological diversity",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:3c9f4e86ba33318aa3497581aebe4278bac4605b49964da1c8e26a6c0b103b7f",
+      "text": "ism: carbon supplies structural skeleton, nitrogen supports amino acid synthesis, and phosphorus is essential for ATP production and energy metabolism (Chinnasamy et al., 2010; Oswald, 1988).",
+      "textSha256": "3c9f4e86ba33318aa3497581aebe4278bac4605b49964da1c8e26a6c0b103b7f",
+      "section": "The impacts of different types of mine water",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:429037e26d0e8c6223acefaf92047eaac69e972416b580c4578ec88d47de0cc9",
+      "text": "pH was measured by using a pH meter (Mettler Toledo, Switzerland). The dry weight of NFC (DW) was measured by filtering a 5 mL aliquot of the culture through pre-weighed Whatman GF/C filter paper (0.22 μm). The filter papers were dried at 105 °C in a vacuum oven until constant weight and were subsequently cooled down to room temperature in a desiccator before weighing. Chlorophyll a (Chl a) content was determined by ethanol-acetone extraction method according to the agricultural industry standard of China (NY-T 3082-2017), and maximum chlorophyll fluorescence quantum yield (Fv/Fm) were determined by Hansatech Fluorescence Monitoring System (FMS-2, England). Prior to measurement, microalgal samples were dark-adapted for 30 min at room temperature. The saturating pulse intensity was set at 3000 μmol/m2/s with a pulse duration of 1s. For each culture bottle, two subsamples were measured, and the obtained Fv/Fm readings were averaged as the final value for this replicate.",
+      "textSha256": "429037e26d0e8c6223acefaf92047eaac69e972416b580c4578ec88d47de0cc9",
+      "section": "pH, Fv/Fm, DW and chlorophyll concentration in NFC cultivation",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:492dd5dd3674f544b100e6fb89ec770dcaa76e5102ebe9534fd465822e484801",
+      "text": "). Pots were maintained in a greenhouse at 25 °C, 200-300 µmol/m²/s light intensity, with a 12h:12h light/dark cycle, watered weekly (600 mL). After germination, weak seedlings were thinned. NFC cultured to the logarithmic phase were added to corresponding pots according to treatment design. After 50 days, samples of E. dahuricus were taken carefully to measure growth parameters, antioxidant enzyme activity and nutritional content, and soil samples were collected from the pots to determine their physicochemical properties.",
+      "textSha256": "492dd5dd3674f544b100e6fb89ec770dcaa76e5102ebe9534fd465822e484801",
+      "section": "Pot experiment study on restoration of mine area soils using NFC cultivated from mine water combined with compost",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:4932b9148c5e5e921be190daa4e631ad1878156a6c7f45ba5f98b41cf6841fc4",
+      "text": "Changes in key physiological indicators (pH, Fv/Fm, dry weight, and chlorophyll concentration) were monitored over a 9-day cultivation period (3d, 6d, and 9d) for the different NFC strains treated with mine water (Figure 1). pH values remained stable during the middle and late growth stages across the treatments (Figure 1A), suggesting the establishment of a dynamic between photosynthetic CO2/H+ uptake and respiratory CO2/H+ release. This pattern aligns with carbonate chemistry principles and diel pH regulation mechanisms reported in microalgal cultures (Gao, 2021; Zerveas et al., 2021). Raw mine water (HL-1) generally supported better microalgal growth and photosynthetic pigment synthesis compared to flocculated water (HL-2), which strongly inhibited microalgal growth in short term. Although this inhibitory effect diminished over longer cultivation, flocculated water still resulted in inferior performance relative to raw water. The enhanced growth in raw water is likely attributable to its higher concentrations of TN, TP, and Fe (Supplementary Table S1), all essential nutrients for microalgae. Carbon, nitrogen, and phosphorus in wastewater play critical roles in microalgal metabol",
+      "textSha256": "4932b9148c5e5e921be190daa4e631ad1878156a6c7f45ba5f98b41cf6841fc4",
+      "section": "The impacts of different types of mine water",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:4c5172c087d6895708458d8d1b29f6c81b6e2aa7398aeabef6133f53f6f9e017",
+      "text": "To evaluate the effects of NFC and compost on the growth of E. dahuricus, this study examined changes in plant height, fresh weight, dry weight, and chlorophyll concentration under different fertilization treatments. Representative images of plant growth at different stages are shown in Supplementary Figure S5. Plant height was not significantly promoted by either NFC or compost application alone (Figure 5A). Changes in fresh and dry weight are presented in Figures 5B, C. The control (CK) treatment yielded the lowest fresh weight, while the M1, M2, and C treatments showed no significant increase compared to CK, indicating that NFC or compost alone had limited effects on biomass accumulation. This aligns with previous reports that a single microbial inoculant or organic amendment has limited efficacy in nutrient-poor soils (Díaz-Pérez et al., 2023). In contrast, the combined treatments (CM1 and CM2) resulted in significantly higher fresh weights (approximately 59-70 g) than the other treatments. This demonstrates that the combination of NFC and compost can substantially enhance fresh weight, with a more pronounced synergistic effect when a higher dose of microalgae (M2) is applied t",
+      "textSha256": "4c5172c087d6895708458d8d1b29f6c81b6e2aa7398aeabef6133f53f6f9e017",
+      "section": "Changes in the growth of E. dahuricus",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:54ae8d0d5d6a3cb413d33be939d3023908fb093d88261e500c1ec50173500834",
+      "text": "reatment entered the stationary phase more rapidly, with biomass peaking at 6d and showing little further increase by 9d, culminating in only a 3.6-fold increase. This indicates that higher initial inoculation concentrations led to lower specific growth rates, likely because high cell density intensifies competition for light, nutrients, and space, reducing the average resource availability per cell (Gani et al., 2016). Unlike the biomass trend, chlorophyll concentration in the 0.2 g/L treatment peaked at 6d and decreased markedly by 9d, whereas chlorophyll levels in the other two treatments increased gradually throughout the cultivation period (Figure 3D). Based on a comprehensive analysis of all indicators, an inoculation concentration of 0.1 g/L was optimal, enabling both rapid biomass accumulation and a balanced trade-off between final yield and growth efficiency.",
+      "textSha256": "54ae8d0d5d6a3cb413d33be939d3023908fb093d88261e500c1ec50173500834",
+      "section": "The impacts of different inoculation concentration",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:550d2043ae5d650d7cfeb0aad7fc1e67afbefc4b9319aabf5d15a318c5438bdd",
+      "text": "n likely resulted from enhanced ROS scavenging, which alleviates membrane peroxidation and helps maintain membrane integrity. Increasing the NFC dose appeared beneficial for lowering MDA content, consistent with earlier report (Alvarez et al., 2021). POD activity was lowest in CK. Compared to CK, activity increased significantly in the M2 and C treatments, with the highest levels observed in the combined treatments CM1 and CM2 (Figure 7C). CAT activity was also noticeably elevated in all treatments except C relative to CK, with CM2 again showing the highest activity among all groups (Figure 7D). The application of NFC and compost supplies bioactive compounds (e.g., polysaccharides, amino acids, and hormones) that promote growth. These substances likely help trigger signaling pathways associated with the antioxidant system, thereby enhancing the plant’s capacity to cope with abiotic stress (Amooaghaie et al., 2026; Marques et al., 2025).",
+      "textSha256": "550d2043ae5d650d7cfeb0aad7fc1e67afbefc4b9319aabf5d15a318c5438bdd",
+      "section": "Changes in antioxidant enzyme activity",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:5733bc68da36891f3b57756cb12f1077e2ad15234a984393f7114047fd94de70",
+      "text": "As shown in Figure 8A, the four treatments shared 470 OTUs, accounting for 55.75% of the total OTUs. The C treatment harbored the highest number of unique OTUs (58, 6.88%), followed by CM2 (31, 3.68%). By contrast, CK and M2 possessed fewer unique OTUs, with 22 OTUs (2.61%) for both treatments. Figure 8B illustrated the variations in α diversity indices across treatments. The CM2 treatment exhibited the highest Shannon index, followed by M2, while treatment C had the lowest value. A higher Simpson index indicates lower species diversity, and the trend of the Simpson index was consistent with that of the Shannon index in this study, suggesting that the combined application improved the species diversity of microbial communities. The Chao1 index of treatment C was significantly higher than that of CK, and CM2 also showed an increasing trend, demonstrating that compost application markedly increased microbial species richness. The Coverage values of all treatments exceeded 0.995, and CM2 was significantly higher than CK, indicating superior sequencing coverage of microbial communities under the combined treatment. Previous studies have reported that the co-application of cyanobacteria",
+      "textSha256": "5733bc68da36891f3b57756cb12f1077e2ad15234a984393f7114047fd94de70",
+      "section": "Microbiological diversity",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:59af829c3c367d6d0c5c69edaecb92eba4ac9d18c56a839c2f28ad1951593847",
+      "text": "nd No.4 (Nostoc sp. BWS). Pre-culture was performed in bubble column photobioreactors with 1% CO2 at 100 µmol/m2/s and 25 °C. Cells were harvested during the logarithmic growth phase by centrifugation.",
+      "textSha256": "59af829c3c367d6d0c5c69edaecb92eba4ac9d18c56a839c2f28ad1951593847",
+      "section": "Experimental cyanobacterial strains and mine water",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:5b15343441fe307884634855c39fa54e84593e53c0e484a2f35972b7fb873734",
+      "text": "Soil pH was measured in a 1:2.5 soil-water solution using a pH meter (Mettler Toledo, Switzerland). Soil EC was measured by EC meter. SOM content was determined by wet digestion with a mixture of potassium dichromate and concentrated sulfuric acid. The total nitrogen content (TN) was analyzed using Kjeldahl method (Zelazny et al., 1996). Available nitrogen content (AN) was determined with a micro-diffusion technique after alkaline hydrolysis. The total phosphorus (TP) and available phosphorus (AP) content were determined using the molybdenum blue method (Bowman, 1988). The total potassium (TK) and available potassium content (AK) were determined using flame photometry (FP640, INASA, China). Soil water content is the ratio of the soil moisture mass to dry soil mass.",
+      "textSha256": "5b15343441fe307884634855c39fa54e84593e53c0e484a2f35972b7fb873734",
+      "section": "Physicochemical properties of soil",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:5c15400b69273f1f6136ea095768a0d0c36d1f293535740bf784729bb0076412",
+      "text": "The application of NFC increased both the biomass and chlorophyll content of E. dahuricus. Nutrient composition (e.g., crude protein, crude fat, and detergent fiber) served as another important indicator for evaluating fertilizer efficacy. As shown in Figure 6A, the crude fat content in the CK treatment was approximately 3.07%. Although all other treatments exhibited slightly higher crude fat levels, the differences were not statistically significant, indicating that the combined treatments did not further enhance crude fat accumulation, despite maintaining relatively high values. In contrast, while the addition of NFC or compost alone did not significantly increase the crude protein content compared to CK, the CM2 treatment reached a crude protein level of 16.86% (Figure 6B), which was significantly higher than all other treatments. This result demonstrates that the combination of organic fertilizer with a high dosage of NFC exerts a clear synergistic effect on crude protein accumulation (Li et al., 2021). The addition of NFC and compost can enhance soil nitrogen availability, which in turn promotes the activity of protein synthesis enzymes and accelerates the conversion of amino ",
+      "textSha256": "5c15400b69273f1f6136ea095768a0d0c36d1f293535740bf784729bb0076412",
+      "section": "Changes in the nutrient content of E. dahuricus",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:65f0a4d5a35bdf42a65e6f3fe6c028ddfbeb461c3cbfc051663d1ec365ced4b0",
+      "text": "tosynthetic performance (Maltsev et al., 2021; Sun et al., 2016). Concurrently, the dry weight (DW) of NFC clearly differed under varying light intensities, with high-light treatments yielding significantly higher biomass than low-light treatments and the difference became more pronounced over time. In contrast, chlorophyll concentration did not follow the same trend as DW. While light intensity had no significant effect on chlorophyll concentration at 3d, the medium-light treatment (50 μmol/m²/s) resulted in a notably higher chlorophyll concentration by 9d. Combined with the Fv/Fm result, these results indicate that high light intensity substantially inhibits microalgal growth at this stage, as sustained high-light exposure causes cellular damage and suppresses photosynthetic activity (Songserm et al., 2024). In this study, chlorophyll concentration initially increased and then decreased. Under low-light conditions, algal cells enhance the synthesis of light-harvesting pigments to capture more light energy, representing a classic low-light adaptation mechanism. However, under continuous high light, excess light energy damages certain protein components in photosystem I, reducing p",
+      "textSha256": "65f0a4d5a35bdf42a65e6f3fe6c028ddfbeb461c3cbfc051663d1ec365ced4b0",
+      "section": "The impacts of different light intensity",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:726688c7c692eeb8b3d3c5c456cf8d931cdd76c56e2a49e94514fe85b8bbda6e",
+      "text": " indicating a shift from “toxicity-dominated stress” to “nutrient-limited stress”. The undiluted treatment (D0) also showed significantly lower Fv/Fm than D2. The high concentration of suspended solids in raw water severely limited light penetration, placing the cells in a light-limited state. Even with sufficient nutrients, photosynthesis was inefficient, resulting in the lowest Fv/Fm (Zeeshan et al., 2022). Thus, D2 achieved the best balance, mitigating toxicity and turbidity while maintaining a relatively adequate nutrient supply, consistent with earlier reports (Saleem et al., 2022). Biomass accumulation was generally inversely related to dilution ratio, with higher dilutions yielding lower biomass (Figure 2C). On 3d, biomass of the two NFC strains was similar across dilution treatments. By 6d, NFC No. 4 showed slightly higher biomass than NFC No. 1, whereas the opposite trend appeared by 9d. Chlorophyll concentration largely followed the biomass trend, declining when raw water was excessively diluted (Figure 2D). Notably, chlorophyll concentrations in NFC No. 4 were significantly lower than in NFC No. 1 at all dilution levels on 9d, although biomass values of the two strains r",
+      "textSha256": "726688c7c692eeb8b3d3c5c456cf8d931cdd76c56e2a49e94514fe85b8bbda6e",
+      "section": "The impacts of different dilution ratio of mine water",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:766558d9ee9e9fd7aa2d1314d086eefc4ab02029790e0d8a1ee1811580f4d17c",
+      "text": "As shown in Figure 8D, the dominant bacterial phyla across all treatments mainly included Actinomycetota, Chloroflexota, Pseudomonadota, Acidobacteriota, and Bacillota. Compared with CK, the relative abundance of Actinomycetota markedly increased under the M2 treatment, whereas other dominant phyla did not change significantly. Fertilization treatments (C and CM2) substantially increased the relative abundances of Bacillota and Bacteroidota and reduced that of Pseudomonadota. In addition, Acidobacteriota and Gemmatimonadota exhibited decreased relative abundances in all treatments. LEfSe analysis of differentially abundant taxa (Figure 8E) indicated that the CK group was mainly enriched in c:JG30-KF-CM66, f:Vicinamibacteraceae and c:TK10. The M2 group was enriched in c:TK10, o:Chloroflexales and p:RCP2-54. By contrast, the C group harbored a large number of taxa associated with organic matter degradation, particularly members within Actinomycetota, such as o:Kitasatosporales, g:Streptomyces, f:Lysobacterales and f:Microbacteriaceae. Compost is rich in recalcitrant organic substrates including cellulose and lignin. Microbacterium and Streptomyces can secrete a variety of extracellul",
+      "textSha256": "766558d9ee9e9fd7aa2d1314d086eefc4ab02029790e0d8a1ee1811580f4d17c",
+      "section": "Microbiological diversity",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:7bbd01106d17c528b6544067ce4ab22a7c4789e9683139b11f7fefb5103994fd",
+      "text": "ar hydrolases to decompose complex organic compounds, mineralize organic matter and produce humic substances; these taxa typically occur at the later stage of decomposition (Oviedo-Ocaña et al., 2025; Zhou et al., 2024). The CM2 treatment was uniquely enriched in g:Bacillus and g:Reyranella. Bacillus (Bacillota) is a typical plant-growth-promoting genus capable of phosphorus solubilization, nitrogen fixation and phytohormone secretion (Sun and Shahrajabian, 2025). It can form close symbiotic associations with cyanobacteria. Studies on Chroococcidiopsis sp. have reported that its associated bacterium Bacillus stercoris possesses strong nitrogen-fixing and siderophore-producing capacities (Siddiqui et al., 2026). Reyranella (Pseudomonadota) can degrade complex organic substrates such as cellulose, plant litter and polycyclic aromatic hydrocarbons under aerobic conditions and participates in soil organic carbon mineralization and carbon transformation (Tian et al., 2021). These findings suggest that the combined application of NFC and compost established a functionally complementary microbial community, which may further facilitate soil nutrient cycling.",
+      "textSha256": "7bbd01106d17c528b6544067ce4ab22a7c4789e9683139b11f7fefb5103994fd",
+      "section": "Microbiological diversity",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:7caeae8d4ce6e19f9e919ad9b15b74c2a6e59119f116bcfff30276b9b95bcca6",
+      "text": "In summary, combined with the microscopic observations in Supplementary Figure S1, NFC No. 1 and NFC No. 4 demonstrate relatively high tolerance to different mine water types, with raw water significantly promoting their growth. These two strains were therefore selected for further experimentation.",
+      "textSha256": "7caeae8d4ce6e19f9e919ad9b15b74c2a6e59119f116bcfff30276b9b95bcca6",
+      "section": "The impacts of different types of mine water",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:8da9b10c3bc2c6f00290f8e5b3c930cea1a68ccd5b1ed6501d40f1a62070df4e",
+      "text": "Soluble sugars serve as a key transport form of photosynthetic products and an important energy reserve, reflecting the activity of carbon metabolism. The soluble sugar content in the CK treatment was approximately 2.09% (Figure 6E). While the M1 and M2 treatments showed higher soluble sugar levels than CK, the differences were not statistically significant. In contrast, the compost alone and combined treatments resulted in significantly higher soluble sugar contents compared to CK, with the CM2 treatment reaching 3.0% which is consistent with findings from other related studies (Pradhan et al., 2025; Raj et al., 2018). The plasma membrane functions as a critical interface between the cell and its external environment. Various stress factors can damage the membrane, often increasing its permeability, inducing electrolyte leakage, and consequently raising the electrical conductivity of the external solution (Li et al., 2014). Relative electrical conductivity thus serves as an indicator of membrane integrity, with lower values corresponding to less membrane damage and stronger stress resistance (Liu et al., 2023). As shown in Figure 6F, the CK treatment exhibited the highest relative",
+      "textSha256": "8da9b10c3bc2c6f00290f8e5b3c930cea1a68ccd5b1ed6501d40f1a62070df4e",
+      "section": "Changes in the nutrient content of E. dahuricus",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:8e8f23a70a6c35b6648629d2aacdf1ab1d736ec3f109876b4d52af7cbcd379e2",
+      "text": "Building on findings from the previous section (3.1.1), where raw water supported better physiological activity in NFC compared to flocculated water, and NFC No. 1 and No. 4 demonstrated greater adaptability, the present experiment was designed to address a practical constraint. Although nutrient-rich, raw water has high turbidity (191 NTU; Supplementary Table S1), which reduces light penetration, and its elevated suspended solids can adhere to cyanobacterial cells, further inhibiting growth. To improve light availability and mitigate solid adhesion, thereby facilitating potential field application, this study examined the effect of diluting raw water with flocculated water at different ratios. Representative experimental and microscopic images are provided in Supplementary Figure S2. Visual and microscopic inspection indicated that NFC in the D0 (undiluted raw water) and D2 dilution treatments maintained a comparatively better physiological state in both NFC No. 1 and No. 4.",
+      "textSha256": "8e8f23a70a6c35b6648629d2aacdf1ab1d736ec3f109876b4d52af7cbcd379e2",
+      "section": "The impacts of different dilution ratio of mine water",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:94bb82db60a225f9bcfe80e8273fad85f73e3bd57b5d83b594f42913f831da48",
+      "text": "The activity of antioxidant enzymes was determined using commercial assay kits, with the instructions for each kit fol1lowed strictly. catalase (CAT), peroxidase (POD), and superoxide dismutase (SOD) activities and the content of malondialdehyde (MDA) were determined using the kits, respectively (Shanghai Enzyme-linked Biotechnology, China).",
+      "textSha256": "94bb82db60a225f9bcfe80e8273fad85f73e3bd57b5d83b594f42913f831da48",
+      "section": "Antioxidant enzyme activity analysis of E. dahuricus",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:97c1ba87540c232102570dda2735ad8ea259e62f7d68083338c075dc2cb6d327",
+      "text": "The pot experiment included six treatments which all treatments were replicated three times. Except for the control treatment (CK, without NFC and compost), the rest of the treatments were applied as follows: 1.7 kg/m2 compost (C, without NFC), 0.1 g/m2 NFC (M1), 1 g/m2 NFC (M2), 0.1 g/m2 NFC combined with compost (CM1), and 1 g/m2 NFC combined with compost (CM2). Soil was collected from a spoil dump at Baorixile Open-pit Coal Mine (pH 7.5, soil organic matter (SOM) 25.1 g/kg, total nitrogen (TN) 2.2 g/kg, total phosphorus (TP) 0.5 g/kg, total potassium (TK) 18.7 g/kg). The compost used in this study was provided by Shenyang Agricultural University. It was prepared by fermenting a mixture of sheep manure, forage grass, and solid microbial inoculant at a mass ratio of 300:200:1. The solid inoculant mainly contained Aspergillus niger, Rhodopseudomonas palustris, and Bacillus subtilis. Compost properties were pH 6.7, SOM 316.4 g/kg, TN 13.3 g/kg, TP 0.5 g/kg, TK 13.8 g/kg. After leveling the soil surface, 1 g of E. dahuricus seeds was evenly sown in each pot, followed by covering with a 2-cm layer of mine soil (24 cm in diameter, 25 cm in height, with an area of approximately 0.045 m²",
+      "textSha256": "97c1ba87540c232102570dda2735ad8ea259e62f7d68083338c075dc2cb6d327",
+      "section": "Pot experiment study on restoration of mine area soils using NFC cultivated from mine water combined with compost",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:9d9e0b3df3571dbe3cd9bcf0065e98d56e5e0000c5a949f0336ac96c63907c88",
+      "text": "The crude fat content was determined by Soxhlet extractor method and the crude protein content was determined by Kjeldahl method according to the standard of China (GB/5009.6-2016). The soluble sugar content was determined using the anthrone colorimetric method (Wu and Shen, 2021). The acid detergent fiber content (ADF) and neutral detergent fiber (NDF) was determined by Van Soest detergent fiber analysis method according to the agricultural industry standard of China (NY/T 1459-2022). Relative electric conductivity of plant leaves was determined using the immersion method (12-hour treatment) by EC meter (Mettler Toledo, Switzerland). These parameters were measured on fresh mass and calculated on dry mass.",
+      "textSha256": "9d9e0b3df3571dbe3cd9bcf0065e98d56e5e0000c5a949f0336ac96c63907c88",
+      "section": "Nutrient content of E. dahuricus",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:a8187b77855f1256ed766f7bd46ba275f7062edd3b8d773f55825f1ce2f053f6",
+      "text": "The soil microbial diversity assessment was organized through PCR amplification, DNA extraction and high-throughput gene sequencing. The soil microbial DNA was extract-ed using a DNA extraction kit (Shanghai Major Yuhua, China). The quality of DNA was measured by 1% (w/v) agarose gel, and the concentration and purity of DNA were measured using NanoDrop2000 (Thermo Fisher Scientific, USA). The V3-V4 variable regions of 16S rRNA genes were amplified using primers 338F (5’-ACTCCTACGGGAGGCAGCAG-3’) and 806R (5’-GGACTACHVGGGTWTCTAAT-3’), and a 2% (w/v) agarose gel was used for verification. Sequencing was conducted using Illumina PE300 (Shanghai Majorbio, China). The operational taxonomic units (OTUs) were clustered based on non-repetitive sequences (excluding single sequences) with a 97% similarity threshold. Data was analyzed using Majorbio Isanger Cloud platform (Shanghai Majorbio, China).",
+      "textSha256": "a8187b77855f1256ed766f7bd46ba275f7062edd3b8d773f55825f1ce2f053f6",
+      "section": "Pot experiment study on restoration of mine area soils using NFC cultivated from mine water combined with compost",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:ac28b536cedafeac9aae75244910d44f21348fb89483ffdbb3ac25399ec23d28",
+      "text": " electrical conductivity. The M1 and C treatments showed lower values than CK, though the differences were not significant. In contrast, the M2, CM1, and CM2 treatments significantly reduced relative electrical conductivity to between 16% and 24%. These results indicate that the combination of organic fertilizer and NFC can markedly alleviate membrane damage, underscoring the enhanced stress-mitigating effect achieved through the combined application.",
+      "textSha256": "ac28b536cedafeac9aae75244910d44f21348fb89483ffdbb3ac25399ec23d28",
+      "section": "Changes in the nutrient content of E. dahuricus",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:adbbccf453b41365067d779a0b72780cca825a15e49b37641c8d880048d3eba3",
+      "text": "As shown in Figure 6C, except for the CM2 treatment, which exhibited a significantly higher neutral detergent fiber (NDF) content compared to CK, the NDF content in the other treatments did not differ significantly from the control. A similar trend was observed for acid detergent fiber (ADF) (Figure 6D) that only the CM2 treatment showed a significant increase in ADF, reaching 38.91%, whereas the remaining treatments did not differ notably from CK. The elevated ADF and NDF levels under the combined treatment may be attributed to a defensive growth response in plants. When environmental stress is alleviated by the combined application of NFC and organic fertilizer, plants may redirect more carbon flow toward cell wall synthesis (cellulose, hemicellulose, and lignin) to enhance mechanical support or prepare for potential stresses (Waymouth et al., 2026). However, For the forage grass E. dahuricus, this structural-fiber increase also carries quality implications: higher NDF is generally associated with reduced voluntary intake and palatability, whereas elevated ADF indicates greater lignification and lower digestibility (Kafilzadeh and Heidary, 2013), and E. dahuricus is already const",
+      "textSha256": "adbbccf453b41365067d779a0b72780cca825a15e49b37641c8d880048d3eba3",
+      "section": "Changes in the nutrient content of E. dahuricus",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:b0d61eb3c9818fc2a3283f5fc86a142a6f1763e5658b1a65088122b8156be73f",
+      "text": "he nitrogen-fixing and mineralization-promoting effects of NFC. Increased SOM enhances the soil’s capacity to retain water and nutrient, thereby supporting sustained plant growth. Although not statistically significant, the addition of NFC or compost alone also tended to increase the contents of available nitrogen (AN), available phosphorus (AP), and total phosphorus (TP) relative to CK. NFC and compost not only directly supply mineral nutrients such as nitrogen and phosphorus, but also improve rhizosphere microbial community structure, increase microbial biomass, and promote nutrient mineralization and cycling (Alvarez et al., 2021; Pradhan et al., 2025). Moreover, NFC application can increase the abundance of beneficial microorganisms such as Proteobacteria and Firmicutes, further enhancing nutrient bioavailability can increase the abundance of beneficial microorganisms such as Proteobacteria and Firmicutes, further enhancing nutrient bioavailability (Li et al., 2021).",
+      "textSha256": "b0d61eb3c9818fc2a3283f5fc86a142a6f1763e5658b1a65088122b8156be73f",
+      "section": "Changes in physicochemical properties of the soil",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:b1b04ab96f3f91e0b779320333011c2daf22ae33b1a2d9ace144834c02f54f49",
+      "text": "NFC were cultured directly in mine water medium. Experiments investigated the effects of: 1) water type (HL-1, HL-2), 2) Raw mine water HL-1 was diluted with flocculated HL-12 at HL-1:HL-12 ratios of 1:0, 1:1, 1:3, and 1:7, which were coded D0, D2, D4, and D8, respectively, 3) inoculation concentration (0.05, 0.1, 0.2 g/L), and 4) light intensity (25, 50, 100 µmol/m²/s). The culture parameters at different experimental conditions were shown in Supplementary Table S2. Cultivation was carried out in 100 mL conical flasks (80 mL working volume) at 25 °C and 150 rpm. Samples were taken every three days for analysis. Microscopic observation was conducted at the final sampling point using an Olympus microscope (Olympus BX53, Japan).",
+      "textSha256": "b1b04ab96f3f91e0b779320333011c2daf22ae33b1a2d9ace144834c02f54f49",
+      "section": "Experimental setup for NFC cultivation using mine water",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:befc98dc1c48357b6d68f187e90ff154370f4d3becba54342d18862ac596344e",
+      "text": "NFC growth typically follows a sequence of lag, exponential, linear, declining, stationary, and death phases (Lee et al., 2015). The inoculation concentration influences the timing of transition between these phases: a high inoculation density enables NFC to enter the exponential growth phase more rapidly, but may also lead to premature nutrient depletion. Conversely, a low inoculation density prolongs the lag phase and increases the risk of bacterial contamination in the culture system (Oliveira et al., 2021; Singh and Mishra, 2022). As shown in Supplementary Figure S3, NFC in the high-inoculation treatment (0.2 g/L) exhibited more pronounced cellular damage during the late growth stage compared to other treatments.",
+      "textSha256": "befc98dc1c48357b6d68f187e90ff154370f4d3becba54342d18862ac596344e",
+      "section": "The impacts of different inoculation concentration",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:c29d4140aab193bfb229dada5febaa57f90df9c97325e02128124ae29b26a0a9",
+      "text": "The four NFC strains also responded differently to mine water exposure. Chlorophyll concentration, indicative of photosynthetic pigment content and indirectly of photosynthetic capacity, varied among strains. NFC No. 1 and No. 4 accumulated higher biomass (DW), while NFC No. 1 and No. 2 exhibited superior chlorophyll synthesis. Notably, NFC No. 4 showed stronger photosynthetic activity (Fv/Fm) and displayed biomass and chlorophyll accumulation patterns similar to those of NFC No. 2. These observations suggest that undermine water stress, biomass accumulation and chlorophyll synthesis may represent partially independent physiological processes (Khatiwada et al., 2022). High biomass likely results from efficient utilization of carbon and nitrogen in wastewater, whereas high chlorophyll content may reflect an adaptive strategy for light harvesting under low light or specific spectral conditions (Japar et al., 2021; Masojídek et al., 2022). This decoupling underscores the need to evaluate multiple metrics when selecting algal strains, as reliance on a single parameter may overlook optimally adapted candidates.",
+      "textSha256": "c29d4140aab193bfb229dada5febaa57f90df9c97325e02128124ae29b26a0a9",
+      "section": "The impacts of different types of mine water",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:c76100045ee69bc09466a99369caa9b76bcdba9c5b9f7fce39c6b7bc4675d102",
+      "text": "Annual production from open-pit coal mines in China accounts for approximately 20% of the national total. Over 90% of the production capacity is located in ecologically fragile regions of Northwest China, such as Xinjiang, Inner Mongolia, and Shaanxi (Yan et al., 2025).",
+      "textSha256": "c76100045ee69bc09466a99369caa9b76bcdba9c5b9f7fce39c6b7bc4675d102",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:ce266d2c71a236a42d6cdb159c2fc157a5f414244edf1f873a3bc9534077742f",
+      "text": "The pronounced antioxidant response under CM2 can also be linked to the specific bioactive composition of the NFC liquid. Phytohormones detected in the NFC liquid (Supplementary Table S5) are recognized as potent exogenous elicitors capable of reprogramming plant defense signaling and amplifying ROS-scavenging capacity (Li et al., 2026). Exogenous auxins can prime root and shoot development and vascular organization, while SA and JA act as core signals in the activation of SOD, POD, and CAT under abiotic stress (Alvarez et al., 2021). The free amino acid pool, dominated by alanine, arginine, glutamine, and leucine (Supplementary Table S4), provides both precursors and signal molecules for antioxidant defense where has been shown to enhance CAT, POD, and SOD activities and to support chlorophyll biosynthesis and stability under stress (Muhammad et al., 2025; Turfan et al., 2026). The mineral and organic carbon components of the NFC (Supplementary Table S3), together with algal polysaccharides, further contribute by activating carbon and nitrogen metabolism and secondary metabolism, thereby sustaining the metabolic basis for antioxidant enzyme synthesis and membrane protection. Colle",
+      "textSha256": "ce266d2c71a236a42d6cdb159c2fc157a5f414244edf1f873a3bc9534077742f",
+      "section": "Changes in antioxidant enzyme activity",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:d1bd5b2f2eaa319ee00397fd44f14cea6679635b687397d79d945889d4aa3efd",
+      "text": "l consortium and organic compost can greatly enhance soil fertility parameters (TOC + 410%, total N + 156.52%) and microbial biomass (bacteria +257.5%, fungi +140.92%). These findings are highly consistent with our observation that the CM2 treatment achieved the highest microbial diversity and optimal nutrient status (Hakkoum et al., 2026). PCoA results (Figure 8C) revealed significant separation of bacterial community structures among the four treatments, indicating that different treatments markedly altered the soil microbial community composition. The community structures of CK and M2 were relatively similar, whereas C and CM2 were clearly separated. Although NFC can fix carbon and nitrogen, this process consumes substantial energy (ATP) and reducing power. Nitrogen fixation in cyanobacteria requires sufficient carbon sources as electron donors. Thus, when soil carbon content is only slightly elevated, nitrogen-fixing activity is greatly constrained, imposing limited effects on other microbial communities (Teikari et al., 2025). Compared with the sole application of NFC, compost addition acted as the primary driver shaping the shifts in microbial community structure.",
+      "textSha256": "d1bd5b2f2eaa319ee00397fd44f14cea6679635b687397d79d945889d4aa3efd",
+      "section": "Microbiological diversity",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:d28ff57326ab1bbe8b12ca7fcd5e2a65aca904918d6fa8646e1141c59b6bdfbe",
+      "text": "Based on the above results, NFC No. 1 cultivated in a 1:1 dilution of mine water (D2) was selected for subsequent experiments aimed at optimizing environmental factors.",
+      "textSha256": "d28ff57326ab1bbe8b12ca7fcd5e2a65aca904918d6fa8646e1141c59b6bdfbe",
+      "section": "The impacts of different dilution ratio of mine water",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:d62593e0110b3116121e6490792f3c27a208c2fd87f66f0f4d6fa0568454818e",
+      "text": "Drought, salinity, and other abiotic stresses can disrupt cellular homeostasis in plants, leading to increased levels of reactive oxygen species (ROS) and subsequent activation of the antioxidant defense system (Amooaghaie et al., 2026; Hasanuzzaman et al., 2020). Given the harsh ecological conditions typical of mining areas in Northwest China, it is important to examine how fertilization affects antioxidant enzyme activities in E. dahuricus. As shown in Figure 7, antioxidant responses varied notably among treatments. SOD activity did not differ significantly among the CK, M1, M2, and C treatments, whereas the combined treatments CM1 and CM2, especially CM2, showed markedly higher SOD activity (Figure 7A). This indicates that the combination of compost and NFC more effectively activated the SOD system than either amendment alone, with a stronger synergistic effect at higher NFC dosage (M2). MDA content, an indicator of membrane lipid peroxidation, was highest in the CK treatment. The M2 and C treatments significantly reduced MDA levels, and other treatment also exhibited decreases compared to CK, although the differences were not statistically significant (Figure 7B). This reductio",
+      "textSha256": "d62593e0110b3116121e6490792f3c27a208c2fd87f66f0f4d6fa0568454818e",
+      "section": "Changes in antioxidant enzyme activity",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "drought": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:e081ff5f5b13593811cce64b66aaa1d59423362b6474ad39a8b1d20e16d51370",
+      "text": "acids into crude protein (Wang et al., 2023).",
+      "textSha256": "e081ff5f5b13593811cce64b66aaa1d59423362b6474ad39a8b1d20e16d51370",
+      "section": "Changes in the nutrient content of E. dahuricus",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:e1f3e6f28a6ae1e1072f6aac658077d9004ff99f35bd85dc539ecab21dba1f6e",
+      "text": "Mine water was collected from the Baorixile Coal Mine in Hulunbuir City, Inner Mongolia, with geographic coordinates ranging from 119°53′37″ E to 119°58′07″ E and 49°18′45″ N to 49°29′30″ N. The area has a continental subarctic semi-arid steppe climate, characterized by long and frigid winters, cool and short summers, large diurnal temperature variations, scarce precipitation, and frequent strong winds. The multi-year average air temperature is -2.6 °C, and the multi-year average annual precipitation is approximately 315 mm, most of which occurs from June to September. As shown in Supplementary Table S1, the mine water is alkaline in nature. Two types were used: raw mine water (HL-1) and flocculated water (HL-2). Flocculation was achieved by adding 0.08 g/L of polyacrylamide to the raw water. HL-1 showed high turbidity, elevated total nitrogen, trace phosphorus, and high total dissolved solids (TSS: 503 mg/L) HL-2 remained alkaline, but with significantly reduced turbidity and nutrient concentrations (91-97% removal). Four NFC strains were used, all isolated from local soil samples at the Baorixile Coal Mine: No.1 (Nostoc sp. HL), No.2 (Anabaena sp. BFZ), No.3 (Anabaena sp. DZD), a",
+      "textSha256": "e1f3e6f28a6ae1e1072f6aac658077d9004ff99f35bd85dc539ecab21dba1f6e",
+      "section": "Experimental cyanobacterial strains and mine water",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:e3a21c662047ffd1d5298aa96222b87d548ae72b96d6316060b22edcf0ba9dde",
+      "text": "To identify suitable types of mine water and NFC strains, this section examines the effects of raw mine water (HL-1) and flocculated water (HL-2) on the growth of four NFC types. As shown in Supplementary Figure S1A, NFC cultured in flocculated water gradually turned yellow, whereas those in raw mine water appeared darker. Morphological analysis (Supplementary Figure S1B) revealed that NFC grown in raw water maintained better structural integrity and pigmentation, displaying longer filaments and a distinct blue-green color. In contrast, NFC cultured in flocculated water showed poorer morphology. Among the four NFC strains, NFC No. 2 exhibited shorter filaments and more severe fragmentation in both water types, while the other three strains retained relatively intact cellular structures.",
+      "textSha256": "e3a21c662047ffd1d5298aa96222b87d548ae72b96d6316060b22edcf0ba9dde",
+      "section": "The impacts of different types of mine water",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:e7c81f968655435352b61ae04205c64dcceeef031dc172e574c9e670cd332575",
+      "text": "The application of NFC for soil improvement is a complex process including strain selection, cultivation, harvesting, and application (Vázquez-Romero et al., 2022). Besides requiring large amounts of CO2, microalgal cultivation necessitates substantial nutrients (N, P, trace elements) and significant amounts of freshwater. This is particularly problematic in water-scarce open-pit coal mine regions, where freshwater availability severely constrains large-scale NFC cultivation. Coal mining generates large volumes of mine water, which becomes turbid, contains high suspended solids, and produces significant sediment due to production-related pollution. If discharged untreated, it causes severe pollution (Ivanov et al., 2024). Utilizing mine water for NFC cultivation presents a dual-benefit strategy: treating wastewater while producing NFC biomass for ecological restoration, thereby achieving efficient resource utilization and supporting green mine initiatives.",
+      "textSha256": "e7c81f968655435352b61ae04205c64dcceeef031dc172e574c9e670cd332575",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:ee1a0d5f59176488d17969a427409fe9d03b23e426fd8552c24f5890680043f1",
+      "text": "Large-scale, high-intensity coal mining in these areas has led to the destruction of the original topography, landforms, and vegetation, as well as the expropriation of vast tracts of land (Wang et al., 2025). In mining-affected areas, soil nutrients are deficient, characterized by low nitrogen mineralization rates, limited phosphate availability, altered soil structure, and reduced microbial activity (Bashir et al., 2024; Borbón-Palomares et al., 2024). Concurrently, the cold and arid climate exacerbates these environmental problems (Yuan et al., 2022). Land functions is severely degraded and the ecological structure is damaged, and the long-term positive self-regulation capacity of the ecosystem is severely disrupted (Dong et al., 2025).",
+      "textSha256": "ee1a0d5f59176488d17969a427409fe9d03b23e426fd8552c24f5890680043f1",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:ee87d3143cc0ac6ab83a54057879fb91eff60465fdb1efe1653912479310d019",
+      "text": "ogether with compost (Abou Elatta et al., 2019; Chittapun et al., 2018). Chlorophyll concentration, a key indicator of photosynthetic efficiency (Liu et al., 2024), varied notably among treatments (Figure 5D). The CK group had the lowest chlorophyll content, while M1 was only slightly higher than CK. NFC can stimulate endogenous chlorophyll synthesis in plants by supplying bioactive compounds such as vitamins and amino acids (Rosa et al., 2022). Chlorophyll levels increased significantly in all other treatments, with the CM2 treatment showing the highest concentration. NFC and compost not only directly supply nutrients but also improve soil microbial communities, thereby enhancing nutrient availability. This leads to an overall increase in chlorophyll content and, consequently, greater photosynthetic capacity (Mthiyane et al., 2024; Redondo-Gómez et al., 2023).",
+      "textSha256": "ee87d3143cc0ac6ab83a54057879fb91eff60465fdb1efe1653912479310d019",
+      "section": "Changes in the growth of E. dahuricus",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:f00c28ca24cad4b029d548e2c36944f74f2b1bc2accb2a252e9d0726081717a1",
+      "text": "As shown in Figure 3A, the pH of the culture solution showed a positive correlation with biomass accumulation. At different time points, the pH in the 0.2 g/L treatment (1-0.2) was significantly higher than in the other two treatments, a result consistent with previous reports Cai (2023). With prolonged cultivation, the Fv/Fm in the 1-0.2 treatment became significantly lower than that in the 1-0.05 and 1-0.1 treatments (Figure 3B). Excessively high initial biomass accelerated nutrient depletion (particularly of nitrogen and phosphorus), causing the culture to enter a nutrient-limited state prematurely. Nutrient deficiency directly impairs photosystem II integrity, as reflected by the decline in Fv/Fm (Abdul-Sani et al., 2024), suggesting that an appropriate inoculum concentration may help NFC better adapt to the culture environment. In terms of biomass (dry weight), growth rates in the three treatments were similar during the first 3 days (Figure 3C). At an inoculum of 0.05 g/L, maximum biomass reached 0.31 g/L by 9d, representing a six-fold increase relative to the initial value. When the initial concentration was 0.1 g/L, final biomass reached 0.52 g/L. In contrast, the 0.2 g/L t",
+      "textSha256": "f00c28ca24cad4b029d548e2c36944f74f2b1bc2accb2a252e9d0726081717a1",
+      "section": "The impacts of different inoculation concentration",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fpls.2026.2002808:f36f1818355902752f826c025e4de375a765e38c97c8a35c46d1ecf54055e78d",
+      "text": "Data was organized and analyzed using Excel and SPSS 22, and relevant graphs were plotted using Origin 2021. The measurements of growth parameters were subjected to one-way analysis of variance (ANOVA) to test difference among means via SPSS software (SPSS Inc., Chicago, USA)). Least significant difference (LSD) test was calculated at the 0.05 probability level in order to make treatment mean comparisons.",
+      "textSha256": "f36f1818355902752f826c025e4de375a765e38c97c8a35c46d1ecf54055e78d",
+      "section": "Statistical analyses",
+      "source": {
+        "pmcid": "PMC13844690",
+        "doi": "10.3389/fpls.2026.2002808",
+        "url": "https://doi.org/10.3389/fpls.2026.2002808",
+        "title": "Use of nitrogen-fixing cyanobacteria cultivated from mine water combination with compost for the restoration of mine area soil",
+        "authors": [
+          "Peng Yu",
+          "Bo Huang",
+          "Yuke Hu",
+          "Xufan Zheng",
+          "Zhikun Xin",
+          "Tao Tang",
+          "Rui Zhao",
+          "Dong Xu",
+          "Jinli Zhang",
+          "Keqing Li"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13844690/fullTextXML",
+        "retrievalSha256": "41ced555e4c6db431bc0df653c041497ba8aef395d36933c2569a7f4d4d70e3f"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

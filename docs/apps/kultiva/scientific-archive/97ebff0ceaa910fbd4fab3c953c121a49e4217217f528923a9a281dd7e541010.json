@@ -1,0 +1,726 @@
+{
+  "source": {
+    "pmcid": "PMC13850260",
+    "doi": "10.3389/fnut.2026.1981652",
+    "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+    "authors": [
+      "Cynthia M. Barber"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+    "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+    "reportSha256": "503ea159e0ce142ac233b3b2e5b3d2e5afcf35b533fa160f2ae7c14d0376992c",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fnut.2026.1981652:0389cd2bf5aed6ca2dea5396925f4b9fbae10e2bca8c403da18381f449a36033",
+      "text": "This Perspective integrates compositional, digestion, microbiota, and clinical growth/tolerability evidence to evaluate this question. It is a narrative, not a systematic, synthesis: anchor studies were identified from the citation network around the 2012 EFSA opinion (1) and the 2023 Jankiewicz et al. meta-analysis (5), the two most comprehensive existing summaries, without a separate systematic search of our own. In vitro and animal-model studies are included only to characterize plausible mechanisms and are explicitly distinguished below from clinical evidence. Throughout, we flag where claims rest on a single study, where findings conflict, and where mechanistic data have not been shown to translate into clinical outcomes.",
+      "textSha256": "0389cd2bf5aed6ca2dea5396925f4b9fbae10e2bca8c403da18381f449a36033",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:05b3c1816a22b47e7278466487a069c857bff63db12865fb248d554027ce6bbc",
+      "text": "Several concrete gaps follow and set the priorities for future work: standardized characterization of αs1-casein phenotypes and processing conditions in commercial goat milk ingredients; an independent clinical microbiota cohort, since current findings are not independently replicated; and longitudinal follow-up into childhood for neurodevelopmental and metabolic outcomes, essentially unstudied beyond the exclusive-feeding window these growth trials capture. A large atopic dermatitis prevention trial is already underway: the GIraFFE trial (17) is recruiting a planned 2,296 infants to test whether goat milk formula reduces atopic dermatitis incidence relative to cow milk formula, with results not yet available. The most consequential next step is accordingly not another short-term growth trial of a similar formula, but independently resourced work that isolates mechanism, resolves the microbiota picture with replicated clinical data, characterizes goat ingredient inputs transparently, and follows infants beyond the exclusive-feeding window.",
+      "textSha256": "05b3c1816a22b47e7278466487a069c857bff63db12865fb248d554027ce6bbc",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:0c5c0085e6404e989a78905da589022751a8089d9f6271f835549b773b97f6d5",
+      "text": "Infant formula design continues to evolve toward closer functional approximation of human milk rather than simple compositional matching, moving beyond macronutrient targets toward protein quality, lipid structure, and non-nutritive bioactive components that shape gut microbiota and immune development. Most of this work has occurred within a single substrate—bovine milk—modified through whey enrichment, structured lipids, and added oligosaccharides. A smaller but growing body of research asks a different question: whether starting from a different mammalian milk matrix, rather than modifying cow milk toward a human-milk reference, offers functional similarities in defined domains.",
+      "textSha256": "0c5c0085e6404e989a78905da589022751a8089d9f6271f835549b773b97f6d5",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:0eba278e035c200c0fe7b411da277b03cf8dcfb16527e1a12062d87f369ee513",
+      "text": "Infants fed appropriately fortified goat milk-based formulas grow adequately and comparably to infants fed standard cow milk-based formula, a reasonably consistent finding across trials. He et al. enrolled 210 formula-fed and 86 breastfed infants (296 total, the ITT figure Table 2 reports), of whom 74 and 79 completed the 112-day protocol. Because these products combine whole goat milk, skim goat milk, goat whey concentrate, added oils, and fortificants, the adequacy conclusion applies to the tested finished formulas, not whole goat milk alone. None of the trials were powered to detect superiority; non-inferiority is, by design, an adequacy finding, not a functional-advantage finding—a floor, not a ceiling, formally established only for He et al.'s margin.",
+      "textSha256": "0eba278e035c200c0fe7b411da277b03cf8dcfb16527e1a12062d87f369ee513",
+      "section": "Clinical growth outcomes",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:0f2279a93ad14f59a5bcf034c1d1be99a113b11c0351065081d70dfda1ac54d8",
+      "text": "Clinical tolerability data are partly reassuring, partly cautionary. None of the major trials reported increased serious adverse events with goat milk formula, and a smaller feeding-behavior trial (12) found better quality-of-life and appetite scores with it. Working against this favorable picture, Zhou et al. (4) reported a secondary safety signal: parentally reported blood-stained stools were more frequent with goat milk formula (17/90, 18.9%) than cow milk formula (7/86, 8.1%; relative risk 3.81, 95% CI 1.67–8.69, P = 0.01), with no evidence of clinically significant blood loss and no difference in diagnosed food allergy or dermatitis. Grant et al. (13) similarly found higher bowel-motion frequency with goat milk formula, with no difference in consistency or comfort measures. Both were secondary findings in smaller trials; neither was replicated by Xu et al. (14) or by He et al. (15)—the largest and most recent trial—which recorded zero blood-stained-stool events in any group and explicitly stated the Zhou et al. signal was not observed. We read this as two small, significant GI-pattern differences that surfaced in the earliest, smaller trials but were not reproduced in the two ",
+      "textSha256": "0f2279a93ad14f59a5bcf034c1d1be99a113b11c0351065081d70dfda1ac54d8",
+      "section": "Gut microbiota and gastrointestinal tolerability",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:105361f11eec3c05563642f4c04058a4e02de0e2e94977f1c42d0332ca38cdb3",
+      "text": "This section's evidence is mechanistic, not clinical: an in vitro digestion simulation and a piglet model, neither measuring outcomes in infants nor supporting claims of clinical advantage. Compositional similarity does not, on its own, predict digestion: curd structure and micelle architecture substantially influence gastric proteolysis independent of amino-acid sequence. Maathuis et al. (7) modeled infant digestion using a dynamic in vitro gastrointestinal system, comparing whole goat milk-based formula (GIF), cow milk-based formula (CIF), and human milk (HM) over 4 h. First-hour nitrogen bioaccessibility was similar for GIF and HM (19.9% vs. 23.3%) and significantly faster than CIF (11.2%); this pattern partly reversed by 3 h, when CIF's N-bioaccessibility exceeded GIF's and HM‘s, consistent with CIF's firmer curd producing an initial delay followed by more rapid proteolysis once gastric emptying caught up. After 4 h, true ileal protein digestibility and DIAAS scores were similar across all three matrices. The authors' conclusion, which we adopt, is that overall protein quality did not differ meaningfully between GIF, CIF, and HM, but digestion kinetics for GIF tracked human mil",
+      "textSha256": "105361f11eec3c05563642f4c04058a4e02de0e2e94977f1c42d0332ca38cdb3",
+      "section": "Digestion kinetics and protein quality",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:3269873689b97dd525894a793bad9c648467968125b090393cc2f20cf10e34f3",
+      "text": "Sn-2 palmitate is a second structural consideration: human milk esterifies 51%−88% of palmitic acid at the sn-2 position, favoring absorption and reducing calcium-soap formation; conventional vegetable-oil formula reaches only ~5%, and cow milk formulas typically close this gap with added structured lipids. Goat milk ingredients containing native milk fat can contribute more sn-2 palmitate than vegetable oil alone, but the finished-formula value is blend-dependent and should not be generalized from whole goat milk alone (Table 1). Goat milk, like cow milk, is a poor native source of DHA and ARA and requires fortification.",
+      "textSha256": "3269873689b97dd525894a793bad9c648467968125b090393cc2f20cf10e34f3",
+      "section": "Fat",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:3407d4ee0a24d507a88b17101278ee7ef6037bb6ec7b48bc1590eacaa6ed70f3",
+      "text": "Much of the clinical literature to date has been framed around a single question—is growth on goat milk formula equivalent to growth on cow milk formula? We argue that continuing to frame the evidence base only around growth non-inferiority understates a more nuanced question: which aspects of goat milk-based formula matrices—protein source, whey enrichment, retained dairy fat, and oligosaccharide fractions considered together, rather than protein alone—show evidence of functional similarity to human milk, which are merely plausible, and which are not supported by current evidence?",
+      "textSha256": "3407d4ee0a24d507a88b17101278ee7ef6037bb6ec7b48bc1590eacaa6ed70f3",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {
+        "cattle": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:3c5646996a2152fb95ecf57ebb184c8bb369b26ef649e73f23d69e78260d62e1",
+      "text": "larger, more recent ones, meriting continued monitoring rather than dismissal or alarm.",
+      "textSha256": "3c5646996a2152fb95ecf57ebb184c8bb369b26ef649e73f23d69e78260d62e1",
+      "section": "Gut microbiota and gastrointestinal tolerability",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:3d1abe8271ce49b977efb724c456101ecc860675af6f501cc68d946db6bdada6",
+      "text": "The EFSA opinion's bridging logic—compositional characterization plus a defined clinical growth dataset—is a reasonable template where formulation changes are minor. Where changes are structurally material (e.g., a shifted whey:casein ratio or αs1-casein profile), that logic does not extend automatically, and targeted clinical evaluation remains appropriate.",
+      "textSha256": "3d1abe8271ce49b977efb724c456101ecc860675af6f501cc68d946db6bdada6",
+      "section": "Regulatory and ouality-factor considerations",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:4b850586264a8c02c0c90dd87bd3f0ddc47bcf17704ffff4c5e8cd0be47c7649",
+      "text": "The three-week-old piglet model provides complementary animal-model evidence. Rutherfurd et al. (8) found average true ileal amino-acid digestibility of 93% for goat milk formula vs 96% for cow milk formula; most individual amino acids did not differ significantly, but glycine digestibility was markedly lower for goat milk formula (55.5% vs. 82.3%), a genuine point of divergence. Nitrogen retention did not differ significantly between diets. In the same model, goat milk formula delivered higher calcium, phosphorus, and manganese but lower iron than cow milk formula (9)—a reminder that “goat milk is mineral-richer” is not uniformly true.",
+      "textSha256": "4b850586264a8c02c0c90dd87bd3f0ddc47bcf17704ffff4c5e8cd0be47c7649",
+      "section": "Digestion kinetics and protein quality",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:51eb9bddb5acd96525c8c7771ea544db0b27031edbc8f5be2879df0601ad0560",
+      "text": "Together, these findings support a narrow rather than sweeping argument: goat milk protein is handled with somewhat different digestion kinetics because of curd structure, and those kinetics appear closer to the human-milk pattern in the early digestion phase, without evidence of superior overall protein quality and with at least one amino acid (glycine) showing lower relative digestibility. These are in vitro and animal-model findings, not demonstrated clinical or physiological advantages, and extrapolating them to infant outcomes would be premature. Matching protein quantity and amino-acid profile is necessary but not sufficient to reproduce physiological handling of the protein fraction; matrix structure also matters and is arguably harder to standardize and regulate.",
+      "textSha256": "51eb9bddb5acd96525c8c7771ea544db0b27031edbc8f5be2879df0601ad0560",
+      "section": "Digestion kinetics and protein quality",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:58b6e931aed3774ea2ecc6c92c4ceba28c5c88a497529013d03a2afba3703264",
+      "text": "Goat milk fat contains a higher proportion of medium-chain fatty acids than cow milk (~15%−19% vs. ~5%−13% of total fatty acids, native milk basis; Table 1), absorbed more directly and bypassing much of the lipase/bile-salt machinery long-chain triglycerides require—a plausible advantage in the immature infant gut, though still well above the human-milk reference (~5%). This native-milk value does not transfer uniformly to finished formula, which may also contain skim goat milk, added oils, or structured lipids (6).",
+      "textSha256": "58b6e931aed3774ea2ecc6c92c4ceba28c5c88a497529013d03a2afba3703264",
+      "section": "Fat",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:5cc5c8d36498175ff2702965a5f0dab4541b283896c0a197fb9dc5c82b9a2fa1",
+      "text": "Native casein:whey ratios are similar in goat and cow milk (~83:17, vs. ~27:73 in human milk), but finished-formula ratios are formulation-dependent: commercial goat milk-based formulas may use whole goat milk, skim goat milk, and goat whey protein concentrate to adjust total protein, whey:casein balance, and fat contribution, so published clinical findings should be interpreted at the finished-formula level rather than attributed to whole goat milk alone.",
+      "textSha256": "5cc5c8d36498175ff2702965a5f0dab4541b283896c0a197fb9dc5c82b9a2fa1",
+      "section": "Protein",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:5e3b00fa4d79369c0d96925daa196e7889e1d687115da1c0f95f44e0fb811d75",
+      "text": "Over roughly two decades, the evidence base for goat milk-based infant formula has matured beyond the original question of growth non-inferiority, while remaining narrower and more industry-concentrated than that adequacy conclusion alone might suggest. Appropriately fortified goat milk-based formulas support adequate growth in healthy term infants—directly established only for He et al.'s prespecified margin, and otherwise resting on an absence of detected difference across the other trials and a pooled analysis—and are not validated hypoallergenic alternatives for cow's milk allergy. These conclusions apply to the specific finished formulas studied, not to whole goat milk alone, since commercial products combine whole goat milk, skim goat milk, goat whey protein concentrate, added oils, and fortificants in varying proportions.",
+      "textSha256": "5e3b00fa4d79369c0d96925daa196e7889e1d687115da1c0f95f44e0fb811d75",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:6947f464564d2e63d4345a1c2677a4bed8ab7964809e6011a01c4c907335dc5e",
+      "text": "The EFSA's 2012 opinion (1) on goat milk protein's suitability as an infant-formula protein source remains the key regulatory reference point in Europe. That opinion drew on compositional analysis and the Zhou et al. (4) trial, superseding an earlier assessment that had found the evidence insufficient, and concluded goat milk protein can be suitable generally, while noting it had no data specific to follow-on formula safety beyond extrapolation from infant-formula data. This acceptance reflects protein-source suitability and nutritional adequacy, not superior clinical functionality relative to cow milk-based formula.",
+      "textSha256": "6947f464564d2e63d4345a1c2677a4bed8ab7964809e6011a01c4c907335dc5e",
+      "section": "Regulatory and ouality-factor considerations",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:6dae18b6f2f45f924fc05de214fcb879aabc9da3b6a10a404e0d8249d474c154",
+      "text": "Goat and cow milk have similar total protein content and closely related proteins (~85%−95% amino-acid identity), but both share only ~60% homology with human milk proteins (Table 1) (2); the two ruminant milks are roughly equally distant from human milk, and goat milk's more human-milk-like properties are structural rather than compositional.",
+      "textSha256": "6dae18b6f2f45f924fc05de214fcb879aabc9da3b6a10a404e0d8249d474c154",
+      "section": "Protein",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:822710c422d270a76a1bf630ae22eeea42597bd03812b7c20b809e739186155c",
+      "text": "k more closely than CIF's did—a distinction about timing, not total nutrient delivery.",
+      "textSha256": "822710c422d270a76a1bf630ae22eeea42597bd03812b7c20b809e739186155c",
+      "section": "Digestion kinetics and protein quality",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:8705dbe964dc6b1db29195a7c954029862602333bd3f8cd4decae39b0ddd4d84",
+      "text": "A distinct point concerns cow's milk allergy (CMA). Goat milk protein-based formula was initially proposed as a potential hypoallergenic alternative for infants with CMA; this is now considered incorrect. IgE-mediated cross-reactivity between cow and goat milk proteins is common, most CMA patients react to goat milk as well, and both the DRACMA guideline and the EFSA opinion itself specifically advise against goat milk protein-based formula for CMA management (3). The clinical trials described above recruited healthy infants without diagnosed CMA; the growth-adequacy and safety conclusions throughout apply to that general population, not to infants with diagnosed CMA, and are bounded by the sample sizes, durations, and outcomes these trials assessed.",
+      "textSha256": "8705dbe964dc6b1db29195a7c954029862602333bd3f8cd4decae39b0ddd4d84",
+      "section": "Regulatory and ouality-factor considerations",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:872958c014b2ba00b8870304e120f57e121d7cde5b31ca3c4845f94523f77975",
+      "text": "Goat milk is the most clinically developed of these alternatives. It differs from cow milk in ways plausibly relevant to infant digestion and gut physiology: larger, more hydrated casein micelles arising from lower and genetically variable αs1-casein, a fat fraction enriched in medium-chain fatty acids, and higher (though still modest relative to human milk) native oligosaccharide concentrations (Table 1). These attributes describe native goat milk and goat milk ingredients, but they do not apply uniformly to every finished commercial formula: published goat milk-based formulas may combine whole goat milk, skim goat milk, and goat whey protein concentrate, and they differ in whey:casein ratio, lipid source, fortification, and processing intensity. This has motivated two decades of compositional, digestion, microbiota, and clinical growth research, culminating in a 2012 European Food Safety Authority (EFSA) opinion affirming goat milk protein's suitability as an infant-formula protein source (1) and expanding commercial availability internationally.",
+      "textSha256": "872958c014b2ba00b8870304e120f57e121d7cde5b31ca3c4845f94523f77975",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:9caa93cd847f65b24d9111c9f7a54a811bc3da19108ba95abaa09c7d6f02df84",
+      "text": "U.S. regulatory guidance requires growth-monitoring trials submitted as evidence of normal physical growth to run for no less than 15 weeks, roughly the exclusive-feeding window before complementary foods confound growth assessment (16). Three of the four trials followed infants beyond that floor (Zhou, 12 months; Xu, 6 months; Grant, 24 weeks); only He et al. (16 weeks) was close to the regulatory minimum. The genuine gap is therefore not short-term growth adequacy but longer-term follow-up for neurodevelopmental or metabolic outcomes.",
+      "textSha256": "9caa93cd847f65b24d9111c9f7a54a811bc3da19108ba95abaa09c7d6f02df84",
+      "section": "Clinical growth outcomes",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:a183866f95be3c75e8b3a2eeaa1110dadacaf523ff0b9aaf43839aa25658c0b4",
+      "text": "The four randomized trials differ in design (Table 2). Only He et al. (15) prespecified a non-inferiority margin (−336 g weight gain over 112 days), concluding goat milk formula was “significantly not lower” than that margin. Zhou et al. (4) and Grant et al. (13) used conventional difference-detection power calculations rather than a non-inferiority design, and Xu et al. (14) used standard significance testing without a prespecified margin. A non-significant difference-detection result is an absence-of-evidence finding, not a formal non-inferiority conclusion: He et al. alone formally demonstrates non-inferiority, and only for its own margin.",
+      "textSha256": "a183866f95be3c75e8b3a2eeaa1110dadacaf523ff0b9aaf43839aa25658c0b4",
+      "section": "Clinical growth outcomes",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:a4f1103128f7f118e87d8d13190cdeebd5d76460fa176a23a84e57ecf7ac06b1",
+      "text": "One relationship recurs: structural and kinetic similarities to human milk at the compositional and mechanistic level—curd softness, early-phase nitrogen release, retained native fat structure, microbiota community-structure shifts—have not been shown to translate into the clinical-outcome level measured by randomized trials. The one clinical microbiota study available shares its cohort with a growth trial rather than constituting independent replication, and essentially the entire literature was funded, formula-supplied, or co-authored by the two manufacturers active in this category, making independent replication the change most likely to alter how confidently these findings generalize.",
+      "textSha256": "a4f1103128f7f118e87d8d13190cdeebd5d76460fa176a23a84e57ecf7ac06b1",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:b7bcc4132bc458c4c620c7d912bc9b837d287f562a696ea5dcd4b48ce4b7cd8c",
+      "text": "A clinical stool-microbiota study (11) examined 90 infants (goat formula, cow formula, breastfed) at 2 months using 16S rRNA sequencing. Bifidobacteriaceae were abundant in all three groups without a clear overall abundance difference by feeding group; the more consistent differences were at the community-structure level—beta-diversity was more similar between breastfed and goat milk-fed infants than between breastfed and cow milk-fed infants, and at the species level, B. bifidum relative abundance was higher in goat milk-fed infants while B. longum and B. breve were higher in cow milk-fed infants. This study shares its cohort with the Zhou et al. growth trial, so it is not independent replication; no separate cohort has examined infant microbiota outcomes for goat milk formula, so these findings rest on a single, non-replicated sample.",
+      "textSha256": "b7bcc4132bc458c4c620c7d912bc9b837d287f562a696ea5dcd4b48ce4b7cd8c",
+      "section": "Gut microbiota and gastrointestinal tolerability",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:b7f884a215bcab3aaec13b94526d25ccbcd30479c5109df8b2fcb7b63e96e473",
+      "text": "Evidence here spans three levels: taxonomic abundance, community structure (beta-diversity), and metabolic function (fermentation byproducts such as branched-chain fatty acids); a difference at one level need not hold at another.",
+      "textSha256": "b7f884a215bcab3aaec13b94526d25ccbcd30479c5109df8b2fcb7b63e96e473",
+      "section": "Gut microbiota and gastrointestinal tolerability",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:c1d254f08c9c9bce8b918aaa761c0493f94303f6818932b8e713ef883b915e05",
+      "text": "Taken as a whole, the evidence suggests some human-milk-like community structure and reduced proteolytic byproducts, alongside inconsistent Bifidobacterium-abundance evidence and an unreplicated, non-independent blood-stained-stool signal—a more qualified picture than uniform bifidogenic or tolerability superiority.",
+      "textSha256": "c1d254f08c9c9bce8b918aaa761c0493f94303f6818932b8e713ef883b915e05",
+      "section": "Gut microbiota and gastrointestinal tolerability",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:c6164f21db0ac2bb3363568a7867d8bfc3f776e9aa6cb1c9a27a44a8264bad73",
+      "text": "The evidence base has a notable funding pattern: the clinical trials and much of the compositional and mechanistic work were funded, formula-supplied, or co-authored by manufacturers active in this category. This does not invalidate well-conducted studies, but it increases the importance of independent replication and careful interpretation of secondary claims.",
+      "textSha256": "c6164f21db0ac2bb3363568a7867d8bfc3f776e9aa6cb1c9a27a44a8264bad73",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:c86ec461fcc77f26cd0303e40c30ac1b603cdb4253f0ca5e848e8a0d4970136a",
+      "text": "Goat milk contains roughly five-fold higher native oligosaccharide concentration than cow milk (~0.3 vs. ~0.06 g/L, native milk), but this remains only ~2%−3% of the ~12 g/L found in human milk (Table 1). Several goat milk oligosaccharide structures overlap more with human milk oligosaccharides than cow milk's do and are reported to be preferentially catabolized by bifidobacteria in vitro (2). Whether this translates into a consistent microbiota advantage is addressed in Section 4, where the evidence is considerably more mixed than the concentration comparison alone suggests.",
+      "textSha256": "c86ec461fcc77f26cd0303e40c30ac1b603cdb4253f0ca5e848e8a0d4970136a",
+      "section": "Oligosaccharides and bioactives",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:d6675b85982a50fdcbad7b0eed4516229482bf5edf3efb9184180a6aa565b1e3",
+      "text": "Growth adequacy and matrix-level functional advantage are separate claims. The literature substantiates the first far more firmly than the second, and does so from a narrower, less independent evidence base than the growth non-inferiority finding alone might suggest.",
+      "textSha256": "d6675b85982a50fdcbad7b0eed4516229482bf5edf3efb9184180a6aa565b1e3",
+      "section": "Clinical growth outcomes",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:ef9282106ab6d57d9ca0df970dfcbbd746930d951754ce5d9c4d73abbe2b6d1f",
+      "text": "The literature is now large enough to support a meta-analysis, though it remains limited to these four RCTs, all judged “some concern” on the Cochrane Risk of Bias 2 tool, and entirely industry-funded. Jankiewicz et al. (5) pooled all four trials-−670 infants total. Across 545 pooled infants, mean z-score changes did not differ significantly between goat and cow milk formula for weight (mean difference 0.21, 95% CI −0.16 to 0.58), length (0.02, 95% CI −0.29 to 0.33), or head circumference (0.12, 95% CI −0.19 to 0.43); all confidence intervals crossed zero, better read as an absence of detected difference than a meta-analytic demonstration of non-inferiority, since no margin was applied at the pooled level. Two trials reported non-significant directional signals that should not be read as uniform confirmation of the He et al. direction: Grant et al. found a trend toward greater absolute weight gain with goat milk formula (+309 g, P = 0.09), whereas Xu et al. found non-significantly higher weight-for-age z-scores with goat milk formula (P = 0.10, P = 0.43) despite the cow milk group being numerically heavier in kilograms.",
+      "textSha256": "ef9282106ab6d57d9ca0df970dfcbbd746930d951754ce5d9c4d73abbe2b6d1f",
+      "section": "Clinical growth outcomes",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:f417feb7df19640a647eb6304678ee8e0b62794a45e74f2434c2933487cf215e",
+      "text": "An in vitro colonic model simulating a 3-month-old infant gut (10) compared unfortified goat formula, cow formula, and human milk. Oligosaccharides were detectable after upper-gut digestion in human milk and goat formula but barely in cow formula; in downstream fermentation, however, all three matrices increased Bifidobacteriaceae abundance relative to a blank control, the increase numerically largest for cow formula (37.7%), then goat formula (33.8%), then human milk (25.7%)—opposite a simple “goat is more bifidogenic” prediction. Goat formula's advantage was instead at the metabolic-function level: branched-chain fatty acids (protein-fermentation markers) were detected only with cow formula. The authors concluded both formula types exerted human-milk-like bifidogenic effects.",
+      "textSha256": "f417feb7df19640a647eb6304678ee8e0b62794a45e74f2434c2933487cf215e",
+      "section": "Gut microbiota and gastrointestinal tolerability",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fnut.2026.1981652:fc4f358db490af0202afb4e8854d01c99274aa3ae55bf3f18acfdd640291bc63",
+      "text": "The more consequential difference is structural: cow milk αs1-casein is relatively consistent (~25%−27% of total protein), whereas goat milk αs1-casein is genetically polymorphic, with some “null” allelic combinations producing little or none. Human milk itself is low in αs1-casein (~4%), so lower αs1-casein content is, in this respect, a point of similarity to human milk, producing larger, more hydrated micelles and a softer, more friable curd than typical cow milk. Because pooled commercial goat milk draws on mixed herds, the αs1-casein content of a given commercial ingredient is not fixed and is not routinely disclosed (Table 1).",
+      "textSha256": "fc4f358db490af0202afb4e8854d01c99274aa3ae55bf3f18acfdd640291bc63",
+      "section": "Protein",
+      "source": {
+        "pmcid": "PMC13850260",
+        "doi": "10.3389/fnut.2026.1981652",
+        "url": "https://doi.org/10.3389/fnut.2026.1981652",
+        "title": "Goat milk-based infant formula: composition, digestion, microbiota, and growth evidence",
+        "authors": [
+          "Cynthia M. Barber"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "d36635e19cf2dd177364db408e8069f7d32d55787994317be9571245e68ea330",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13850260&retmode=xml",
+        "retrievalSha256": "0ebca782f63fb9223cd589eb97900003ad2e1e91cec679af2cf7847321837865"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

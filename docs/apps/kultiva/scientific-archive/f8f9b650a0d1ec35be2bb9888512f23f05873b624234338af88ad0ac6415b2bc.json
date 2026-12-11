@@ -1,0 +1,1928 @@
+{
+  "source": {
+    "pmcid": "PMC13849674",
+    "doi": "10.3389/fvets.2026.2013403",
+    "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+    "authors": [
+      "Yun Jeong Kang",
+      "Roo Gam Jeong",
+      "Chang Geun Ji",
+      "Sunghoon Kim",
+      "Sang Hyun Lee",
+      "Hyesook Lee"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+    "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+    "reportSha256": "d828314b205dee7c7f7bdd261ab3342a696646496dc4c033af387b0a143a840c",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fvets.2026.2013403:02ada6949fc164d79b97e85f8b9ecdab4a4c2398f85ed6f6832252d21b70117e",
+      "text": "To assess the biological relevance and potential applicability of BRB-AF, its immunomodulatory activity was investigated with a focus on macrophage-mediated innate immune responses. Macrophages are major effector cells of innate immunity and contribute to host defense through phagocytosis, antigen processing and presentation, and the production of cytokines and other immune mediators (49, 50). Depending on microenvironmental signals, macrophages can adopt a spectrum of functional phenotypes that is conventionally represented by M1- and M2-associated polarization states (51). M1-associated activation contributes to early host defense through enhanced phagocytic and lysosomal activity and production of antimicrobial mediators and cytokines, whereas M2-associated responses are more closely linked to resolution of inflammation, tissue remodeling, and restoration of immune homeostasis (49). Macrophage activation involves coordinated changes in cellular functions and immune-related signaling, with NF-κB serving as a central transcriptional regulator of innate immune responses (49). Upon activation, NF-κB signaling promotes the expression of immune-related genes, including iNOS, IL-1β, an",
+      "textSha256": "02ada6949fc164d79b97e85f8b9ecdab4a4c2398f85ed6f6832252d21b70117e",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:05ca480b7658a471b70b76af1a9ec72ee3036ea290823ce357b34bdec18839c0",
+      "text": "h the rice bran matrix are represented in the bioconverted aqueous fraction. Notably, BRB-AF also exhibited a series of hexose-related oligomers with varying degrees of polymerization, supported by characteristic mass differences and MS/MS fragmentation patterns, together with MS/MS-supported annotations of phytosphingosine and a sphingomyelin-related compound. Bioconversion can modify the accessibility and distribution of bioactive constituents within the rice bran matrix, while subsequent fractionation influences the chemical composition of the recovered material (47, 48). Accordingly, the coexistence of carbohydrate-derived oligomers and diverse lipid-related and other phytochemical features provides a preliminary compositional characterization of BRB-AF and supports its chemical association with previously reported rice bran-derived constituents. To ensure reliable interpretation of the untargeted HPLC-QTOF-MS results, compound annotation confidence levels were assigned according to the framework proposed by Schymanski et al. (33). This approach enabled differentiation between MS/MS-supported annotations and tentative candidates based on accurate-mass matching, thereby strength",
+      "textSha256": "05ca480b7658a471b70b76af1a9ec72ee3036ea290823ce357b34bdec18839c0",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:0b42eafa5c6aeb22b2c7f57b4890ecd0b0b9c61dfbad78ec8a1776cdcc1b22af",
+      "text": "iefly, pHrodo Red-labeled particles were added at a final concentration of 100 μg/ml, and the cells were incubated at 37 °C for 1h. The cells were then harvested and analyzed using an Attune CytPix flow cytometer (Thermo Fisher Scientific). Unstained cells were used to establish the fluorescence gate, and phagocytic activity was quantified as the percentage of pHrodo Red-positive cells.",
+      "textSha256": "0b42eafa5c6aeb22b2c7f57b4890ecd0b0b9c61dfbad78ec8a1776cdcc1b22af",
+      "section": "Flow cytometric analysis of macrophage surface marker and phagocytic activity",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:0bb434e4fb310444711d2e4f2f41a4eecb1dccb95e9cb3a641bf3354d0acedc8",
+      "text": "At the end of the experimental period, mice were anesthetized with isoflurane, and blood samples were collected from the abdominal vena cava. Whole blood was collected into K2EDTA tubes (BD365974; BD, Franklin Lakes, NJ, USA), and hematological parameters, including white blood cell (WBC) and neutrophil counts, were analyzed using an ADVIA 2120i hematology analyzer (Siemens Healthineers, Erlangen, Germany). Serum was separated from the collected blood samples and used for cytokine analysis. Serum concentrations of interferon-β (IFN-β), interleukin-6 (IL-6), and tumor necrosis factor-α (TNF-α) were determined using commercially available ELISA kits (MIFNB0, M6000B, and MTA00B, respectively; R&D Systems, Minneapolis, MN, USA) according to the manufacturer's instructions.",
+      "textSha256": "0bb434e4fb310444711d2e4f2f41a4eecb1dccb95e9cb3a641bf3354d0acedc8",
+      "section": "Hematological and serum cytokine analysis",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:0c668baf996c4ad0a3cbf6e5e323104dbd9b53a6a6d8c34d12ab7bfc89f0a53f",
+      "text": "mic responses observed in the present study. Moreover, the observed changes in circulating immune-cell profiles and serum cytokines demonstrate that the biological activity of BRB-AF was detectable at the systemic level in vivo, providing further support for its potential application as a dietary immunomodulatory ingredient. Nevertheless, the mouse experiments had several limitations. The relatively small sample size (n = 5 per group) may limit the statistical precision of the findings. In addition, although physiological saline was used as the vehicle for both administration routes, a separate oral vehicle control group was not included. Therefore, potential effects associated with the oral gavage procedure cannot be completely excluded. Further studies incorporating larger sample sizes and route-matched vehicle controls are warranted to confirm the immunomodulatory responses to BRB-AF in vivo.",
+      "textSha256": "0c668baf996c4ad0a3cbf6e5e323104dbd9b53a6a6d8c34d12ab7bfc89f0a53f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:0d6ec18363f0a74885e5c2fd40e3055bd751ca1cf451a1492e16809b7bbfffa6",
+      "text": "Rice bran is widely utilized as a conventional livestock feed material and is also a valuable source of nutrients and bioactive compounds (1). However, its susceptibility to deterioration and the limited accessibility of some matrix-associated constituents can restrict its functional utilization (1). Various approaches, including stabilization, rice bran oil production, recovery of functional components, and incorporation into food and feed products, have therefore been explored to increase the value of rice bran (43, 44). Rice bran oil represents a well-established example owing to its high content of unsaturated fatty acids and bioactive minor components, including γ-oryzanol, tocopherols, tocotrienols, and phytosterols (43). In addition to these conventional approaches, bioconversion can modify the physicochemical and biological properties of rice bran and generate fractions with distinct functional characteristics (1). In the present study, BRB-AF was evaluated through chemical characterization, macrophage and mouse models, and subsequent dietary application in commercial swine production, providing an integrated assessment of its composition, biological activity, and practical",
+      "textSha256": "0d6ec18363f0a74885e5c2fd40e3055bd751ca1cf451a1492e16809b7bbfffa6",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:0ea384e58013d37647357140492c969d2b513b2530aa1baf5a3ab9aeb91095db",
+      "text": "The chemical composition of BRB-AF was characterized by high-performance liquid chromatography coupled with quadrupole time-of-flight mass spectrometry (HPLC-QTOF-MS). Chromatographic analysis was performed using an Agilent 1,290 Infinity LC system coupled to an Agilent 6,530 Q-TOF LC/MS equipped with a dual Agilent Jet Stream electrospray ionization (dual AJS-ESI) source (Agilent Technologies, Santa Clara, CA, USA). Three replicate injections (10 μl each) of the same BRB-AF extract were performed (n = 3, technical replicates). Chromatographic separation was achieved using a YMC-Triart C18 column (2.0 × 150 mm, 1.9 μm; YMC Co., Ltd., Kyoto, Japan). The mobile phases consisted of 0.1% formic acid in water (A) and 0.1% formic acid in acetonitrile (B), with a flow rate of 0.5 ml/min. The gradient elution program was as follows: 10% B at 0 min, increasing to 100% B at 20 min, maintained at 100% B until 25 min, and returned to 10% B at 25.1 min, followed by equilibration until 30 min. Mass spectrometric analysis was conducted in positive electrospray ionization (ESI) mode. The ESI source parameters were set as follows: drying gas temperature, 300 °C; drying gas flow, 8 L/min; nebulizer ",
+      "textSha256": "0ea384e58013d37647357140492c969d2b513b2530aa1baf5a3ab9aeb91095db",
+      "section": "Chemical characterization of BRB-AF",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:0f1be214380a1522feb9ae126f24948609b5cf2b07663937c1273f5a0f0ea00a",
+      "text": "Seven-week-old male specific pathogen-free (SPF) BALB/c mice were obtained from Daehan Bio Link (Eumseong, Republic of Korea) and acclimated for 7 days prior to the experiment. At 8 weeks of age, the animals were randomly allocated into five groups (n = 5 per group; 25 mice in total) using a computer-generated randomization sequence: normal control, BRB-AF intraperitoneal (i.p.), BRB-AF oral (p.o.), LPS i.p., and LPS p.o. groups. The sample size of five mice per group was consistent with previously published studies evaluating the immunostimulatory effects of natural product-derived materials in mice (39, 40). No formal a priori sample size calculation was performed. BRB-AF (10 mg/kg body weight) and LPS (0.1 mg/kg body weight) were prepared in physiological saline and administered once daily for 10 consecutive days by either i.p. injection or oral gavage. The normal control group received physiological saline intraperitoneally. A separate oral vehicle control group was not included. Investigators administering the treatments were aware of group allocation, whereas serum samples were coded and analyzed without knowledge of treatment assignments. Animals were maintained under contro",
+      "textSha256": "0f1be214380a1522feb9ae126f24948609b5cf2b07663937c1273f5a0f0ea00a",
+      "section": "Animals and experimental design",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "disease": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:1683241f3b2e83d80da8254548f7ca310272f7a191b333c84ea6ede1c9f88593",
+      "text": "ssigned to accurate-mass features for which sufficient evidence for structural identification was unavailable. Accordingly, compound names associated with Level 5 features were considered putative candidates rather than confirmed identifications. No Level 1 identifications were established because authentic reference standards were not analyzed. The relative MS signal response of each annotated feature was expressed as the total ion chromatogram (TIC)-normalized relative peak area (%), calculated as the extracted ion chromatogram (EIC) peak area within a mass tolerance of ± 20 ppm divided by the total MS1 TIC area over the 0–30 min chromatographic run, multiplied by 100. Values were presented as the mean ± standard deviation (SD) of three technical injection replicates (n = 3). These values represent relative MS signal intensities under the specified positive ESI conditions and should not be interpreted as absolute compound concentrations or weight percentages. Because ionization efficiencies and matrix effects may differ among compounds, TIC-normalized peak areas were used for descriptive chemical profiling and assessment of analytical repeatability rather than direct quantitative",
+      "textSha256": "1683241f3b2e83d80da8254548f7ca310272f7a191b333c84ea6ede1c9f88593",
+      "section": "Chemical characterization of BRB-AF",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:18bc8309bd0d81d87bf37ffb0501fc86db485497d9d4ad2a60b76568f6c9ea5d",
+      "text": "nistering BRB-AF-containing premixes under commercial swine production conditions, with dietary BRB-AF concentrations ranging from 10 to 40 mg/kg feed. Together with the favorable trends observed in reproductive and productive performance at Jeil Farm and Chamdeun Farm, these findings support further investigation of BRB-AF as a potential functional feed ingredient for swine production.",
+      "textSha256": "18bc8309bd0d81d87bf37ffb0501fc86db485497d9d4ad2a60b76568f6c9ea5d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:1ec9c5d1a34a074185c516c925f6e06191dafffeecd3317d12a062296bbecec8",
+      "text": "buted to the observed biological activity could not be determined. Nevertheless, the correspondence between the constituent profile of BRB-AF and previously reported bioactive rice bran-derived materials provides a possible basis for its macrophage-modulating activity. Further comparative and bioactivity-guided fractionation studies will be necessary to identify the active constituents and clarify their contributions to the observed immune responses. Taken together, the coordinated changes in NF-κB p65 nuclear localization, immune-related gene expression, and macrophage functional responses are consistent with the involvement of NF-κB-associated signaling in BRB-AF-induced macrophage activation. An important consideration in interpreting these macrophage responses is the potential contribution of residual bacterial endotoxins. Although BRB-AF was obtained through the bioconversion and subsequent fractionation of rice bran, the endotoxin content of the final preparation was not directly quantified. Previous studies have demonstrated immunostimulatory activities of rice bran-derived constituents, including feruloylated oligosaccharides, suggesting that rice bran-derived materials can",
+      "textSha256": "1ec9c5d1a34a074185c516c925f6e06191dafffeecd3317d12a062296bbecec8",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:322aa0cd8092dc069c6e0bbf9d0492dfe30680a446a7ec5996bd235702ec3f6a",
+      "text": "ctivity increased from 0.41 U/mg protein in the control to 0.63 and 0.62 U/mg protein following treatment with 10 and 100 μg/ml BRB-AF, respectively (Figure 2F). These values represented approximately 1.5-fold increases relative to the control. The LPS-treated group showed an ACP activity of 0.94 U/mg protein. Furthermore, we examined the expression of iNOS, IL-1β, and TNF-α, which are associated with macrophage activation. BRB-AF significantly increased the mRNA expression of all three genes at both 10 and 100 μg/ml compared with the control (Figure 2G. At 100 μg/ml, BRB-AF increased iNOS, IL-1β, and TNF-α mRNA expression by approximately 250-, 55,000-, and 90-fold, respectively, compared with the control, with expression levels comparable to or higher than those induced by LPS used as a positive control. Finally, we examined NF-κB p65, a key transcription factor involved in the regulation of macrophage immune responses, by immunofluorescence staining. As shown in Figure 2H, immunofluorescence analysis revealed increased nuclear localization of NF-κB p65 following BRB-AF treatment compared with the untreated control. Quantitative analysis of NF-κB p65 fluorescence within DAPI-defi",
+      "textSha256": "322aa0cd8092dc069c6e0bbf9d0492dfe30680a446a7ec5996bd235702ec3f6a",
+      "section": "Functional and immune-related responses of RAW 264.7 macrophages to BRB-AF",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:34084bd2a3ed063cd9d5c2f5fb45a54733945ddd1d8b7b45675e4b41b363c9f4",
+      "text": "HPLC-QTOF-MS analysis of BRB-AF revealed 28 annotated chemical features, comprising carbohydrate-related oligomers, amino acids, vitamins, fatty acids, phytosterols, sphingolipid-related compounds, and other metabolites (Table 1). Based on the Schymanski classification framework, three features were assigned to Level 2, ten to Level 3, and fifteen to Level 5, reflecting varying degrees of structural identification confidence. TIC-normalized relative peak areas ranged from 0.00014% to 0.223% and represented relative MS signal intensities rather than absolute compound concentrations. Carbohydrate-related features were predominantly detected at early retention times (0.91–1.10 min), including anhydro/cyclic hexose oligomers and a series of hexose oligomers extending from DP6 to DP14, characterized by successive mass differences of approximately 162.05 Da. Among these, an α-cyclodextrin candidate (C36H60O30, m/z 990.3431) exhibited a relative peak area of 0.0384 ± 0.0049% and was classified as Level 3. In addition, three features at m/z 1,071.2919, 1,233.3594, and 1,395.4089 were tentatively associated with phosphorylated hexose oligomers but remained structurally unconfirmed (Level 5)",
+      "textSha256": "34084bd2a3ed063cd9d5c2f5fb45a54733945ddd1d8b7b45675e4b41b363c9f4",
+      "section": "Chemical characterization of BRB-AF",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:345f476425e8c1d2e82c0fe562c7e17f2488c38beee717c5aafb59eb7688839d",
+      "text": "Equal quantities of protein were separated by SDS-PAGE and transferred to polyvinylidene difluoride membranes. The membranes were blocked with 5% skim milk in Tris-buffered saline containing 0.1% Tween-20 and incubated with primary antibodies overnight at 4 °C. Primary antibodies against p38 MAPK (#8690), phospho-p38 MAPK (#9211), SAPK/JNK (#9252), phospho-SAPK/JNK (#9255), ERK1/2 (#4695), phospho-ERK1/2 (#4370), NF-κB p65 (#8242), and phospho-NF-κB p65 (#3033) were obtained from Cell Signaling Technology (Danvers, MA, USA). The antibody against β-actin (sc-81178) was obtained from Santa Cruz Biotechnology, Inc. (Santa Cruz, CA, USA). After washing, membranes were incubated with the appropriate horseradish peroxidase-conjugated secondary antibodies for 1 h at room temperature. Protein bands were detected using an enhanced chemiluminescence substrate (Thermo Fisher Scientific, Waltham, MA, USA) and visualized using Azure 300 (Azure Biosystems Inc., Dublin, CA, USA).",
+      "textSha256": "345f476425e8c1d2e82c0fe562c7e17f2488c38beee717c5aafb59eb7688839d",
+      "section": "Western blots",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:3b8455ba2dedcf95923b32c61ed85f93b8eaacc43842dbf0e7a8da764cf28f69",
+      "text": "BRB-AF was prepared from conventional rice bran using a bioconversion and fractionation process adapted from previously reported methods (21). Briefly, rice bran was subjected to enzymatic pretreatment with 40U α-amylase (Sigma-Aldrich, St. Louis, MO, USA) at 60 °C for 1h. The pretreated medium was adjusted to an initial pH of 6.0, sterilized, and inoculated with 10% (v/v) shiitake mushroom (Lentinula edodes) mycelial seed culture. The fungal strain was originally isolated from shiitake mushroom fruiting bodies and genetically identified as previously described (32). Liquid-state fermentation was performed at 30 °C for 3 days. Following fermentation, the bioconverted material was subjected to enzymatic hydrolysis using Laminex® BG2 (Danisco, Copenhagen, Denmark), a commercial cellulolytic enzyme preparation, at a concentration of 0.05%. Enzymatic hydrolysis was performed at 55 °C for 1 h with agitation at 250 rpm. Subsequently, the material was heat-treated at 90 °C for 1h to inactivate residual enzymatic activity. The fermented material was diluted two-fold with distilled water and subjected to centrifugation at 10,000 rpm for 30 min to remove insoluble residues. The resulting sup",
+      "textSha256": "3b8455ba2dedcf95923b32c61ed85f93b8eaacc43842dbf0e7a8da764cf28f69",
+      "section": "Preparation of BRB-AF",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:3dce9d809f984a89f9bfdd5f40fe1111611066e71ae8ac7c789c7651a6bfdbb6",
+      "text": "ategy for generating value-added bioactive fractions from rice bran and provide a basis for the further development of BRB-AF as a bioactive feed ingredient for livestock production.",
+      "textSha256": "3dce9d809f984a89f9bfdd5f40fe1111611066e71ae8ac7c789c7651a6bfdbb6",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:40826fdc617e0bbcaa6c89bf3a600ef676f93090e1278610c9e38d2e3a75d9b3",
+      "text": "gher (2.35 vs. 2.44), whereas weaning age remained unchanged at 23 days. In contrast, farrowing rate was lower during the supplementation period than during the historical comparison period (87% vs. 90%).",
+      "textSha256": "40826fdc617e0bbcaa6c89bf3a600ef676f93090e1278610c9e38d2e3a75d9b3",
+      "section": "Productive performance in commercial swine farms",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:464b70644ad55143e03c0f7e5dffe3c11eb7ef7d98aa75ea186fce405e6913aa",
+      "text": "ngs indicate that bioconversion can influence the biological functionality of rice bran-derived materials, although their chemical composition and biological properties may vary depending on the microorganisms, enzymes, processing conditions, and fractions employed (19, 29).",
+      "textSha256": "464b70644ad55143e03c0f7e5dffe3c11eb7ef7d98aa75ea186fce405e6913aa",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:47d28e7eac4f0cf41ae07b69a0a319a48ffe874aa33593d589732f3d0bf56354",
+      "text": "Rice bran is a major by-product of rice milling and is widely used as a conventional feed material for livestock, including swine (1, 2). Beyond its nutritional value, rice bran contains diverse bioactive constituents, including proteins, unsaturated fatty acids, dietary fiber, vitamins, γ-oryzanol, phytosterols, tocopherols and tocotrienols, and phenolic compounds (3–5). These constituents have been associated with a broad range of biological activities, including antioxidant, anti-inflammatory, lipid-regulating, immunomodulatory, and metabolic effects (6–9). However, the effective utilization of rice bran is constrained by its susceptibility to hydrolytic and oxidative deterioration during storage, primarily due to endogenous lipase and lipoxygenase activity (10, 11). In addition, a substantial proportion of phenolic and other bioactive compounds is associated with the structural matrix of rice bran, which may limit their accessibility and bioavailability (12, 13). Accordingly, various processing approaches have been investigated to improve the stability, accessibility, and functional properties of rice bran-derived materials (11, 14, 15).",
+      "textSha256": "47d28e7eac4f0cf41ae07b69a0a319a48ffe874aa33593d589732f3d0bf56354",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "storage": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:499e128e70102eb536fb2f291b508ea50d23ab29f983f45ae4385cb21f1c46f3",
+      "text": ". Among the sphingolipid-related compounds, an SM 42:1 isomer cluster exhibited the highest relative peak area (0.223 ± 0.077%), supported by the characteristic phosphocholine fragment at m/z 184.071 (Level 2). Phytosphingosine (C18H39NO3) was also annotated at Level 2, with a relative peak area of 0.0511 ± 0.0004%. Furthermore, phenylalanine was assigned to Level 2 based on its characteristic MS/MS fragmentation pattern. Additional accurate-mass features were putatively associated with amino acids (lysine and leucine/isoleucine), B vitamins (thiamine, riboflavin, niacin, and pyridoxine), fatty acids (linoleic and oleic acids), phytosterols (campesterol and β-sitosterol), and ferulate-related constituents. These latter annotations were primarily classified as Level 5 and therefore remain tentative. Collectively, these findings indicate that BRB-AF contains a chemically diverse range of detectable features, although their structural assignments vary in confidence. Representative full-scan mass spectra and MS/MS fragmentation patterns supporting the annotations are presented in Figure 1 and Supplementary Figure S1.",
+      "textSha256": "499e128e70102eb536fb2f291b508ea50d23ab29f983f45ae4385cb21f1c46f3",
+      "section": "Chemical characterization of BRB-AF",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:4c0fcdf440c48bc7c8ca074a0654f7d8acfeeec8a4926ecc4a7385cb080bc284",
+      "text": "To determine whether BRB-AF induces functional and immune-related responses in macrophages, we evaluated its effects on RAW 264.7 cells. Untreated cells predominantly exhibited a small, rounded morphology. In contrast, BRB-AF treatment at 10 and 100 μg/ml induced increased cell spreading and an enlarged, irregular, and spindle-like morphology with cellular protrusions, characteristic morphological features of an M1-like phenotype (Figure 2A). LPS-treated cells also exhibited an enlarged and irregular morphology with cellular protrusions. Despite these morphological changes, BRB-AF did not significantly affect cell viability at either concentration (Figure 2B). In addition, flow cytometric analysis was performed to evaluate the expression of macrophage-associated surface markers F4/80 and CD80. Flow cytometric analysis demonstrated that BRB-AF significantly increased the proportion of F4/80+CD80+ cells at both 10 and 100 μg/ml compared with the untreated control (Figure 2C). The mean proportions increased from 1.93% in untreated cells to 21.75% and 22.80% following treatment with 10 and 100 μg/ml BRB-AF, respectively. These findings provide additional phenotypic evidence consistent ",
+      "textSha256": "4c0fcdf440c48bc7c8ca074a0654f7d8acfeeec8a4926ecc4a7385cb080bc284",
+      "section": "Functional and immune-related responses of RAW 264.7 macrophages to BRB-AF",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:4d0b9ba38b47a65cc35df4e921923a6775b9e35762fb5a519c2b2d009ee960ca",
+      "text": "ening the transparency of the chemical characterization. Although definitive identification and quantification of individual constituents require further validation using authentic standards, the present findings establish a preliminary chemical profile of BRB-AF that provides a foundation for investigating its immunomodulatory activities and identifying potentially contributing bioactive constituents.",
+      "textSha256": "4d0b9ba38b47a65cc35df4e921923a6775b9e35762fb5a519c2b2d009ee960ca",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:569493e076bbde3887b81a4d7cd55b7ea658c7bfbbb9cefe90c9dec17fb5a5f6",
+      "text": "NF-κB p65 localization was examined by immunofluorescence staining as previously described (37), with modifications. RAW 264.7 cells were fixed with 4% paraformaldehyde, permeabilized with 0.2% Triton X-100, and blocked with 3% bovine serum albumin in phosphate-buffered saline (PBS) for 30 min at room temperature. The cells were incubated overnight at 4 °C with an anti-NF-κB p65 antibody (Cat. No. 8242; Cell Signaling Technology, Beverly, MA, USA), followed by incubation with an Alexa Fluor™ 488-conjugated secondary antibody for 30 min. Nuclei were counterstained with 4′,6-diamidino-2-phenylindole (DAPI; Sigma-Aldrich, St. Louis, MO, USA) for 10 min. Immunofluorescence images were acquired using a confocal laser scanning microscope (Carl Zeiss, Oberkochen, Germany). For quantitative analysis of nuclear NF-κB p65 fluorescence, nuclear regions of interest were identified based on DAPI staining, and the mean fluorescence intensity of NF-κB p65 within each nuclear region was measured using ImageJ® (National Institutes of Health, Bethesda, MD, USA), as previously described (38). The fluorescence intensity was normalized to the untreated control and expressed as relative nuclear NF-κB p6",
+      "textSha256": "569493e076bbde3887b81a4d7cd55b7ea658c7bfbbb9cefe90c9dec17fb5a5f6",
+      "section": "Immunofluorescence analysis",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:57bbff079e74e9e4ad322ce9a0bd9f6fd4871f6798bcde350ca4f04c18eb85a8",
+      "text": "uctivity and overall production efficiency (62). These findings indicate that dietary application of BRB-AF was associated with measurable productive and reproductive responses under commercial swine production conditions. Together with its biological activity demonstrated in the cellular and mouse models, these field observations support further evaluation of BRB-AF as a bioactive feed ingredient for swine production. However, the field studies were designed to evaluate production performance rather than immune responses, and immune biomarkers were not measured concurrently in the pigs. Therefore, although the macrophage and mouse findings provide a biological basis for the field evaluation, a direct relationship between the immunomodulatory activity of BRB-AF and the productive or reproductive responses observed in pigs remains to be established. Future controlled studies integrating production outcomes with systemic and mucosal immune parameters, including dose–response evaluation and concurrent immunological monitoring of sows and piglets, will help clarify the biological basis of these responses. Furthermore, the field evaluations demonstrated the practical feasibility of admi",
+      "textSha256": "57bbff079e74e9e4ad322ce9a0bd9f6fd4871f6798bcde350ca4f04c18eb85a8",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:6bf2b3f69e02ed8459a4a5eb6152ed49e3a1cefdda03801e4d44011566162381",
+      "text": "Cell viability was assessed using a Cell Counting Kit-8 (CCK-8; CK04; Dojindo Laboratories, Kumamoto, Japan). RAW 264.7 cells were seeded in 96-well plates at a density of 2 × 104 cells/well and incubated for 24 h. The cells were then treated with BRB-AF at the indicated concentrations for 24 h. After treatment, 10 μl of CCK-8 reagent was added to each well, followed by incubation at 37 °C for 2h. Absorbance was measured at 450 nm using a Multiskan SkyHigh microplate reader (Thermo Fisher Scientific, Waltham, MA, USA). Cell viability was calculated as a percentage relative to the untreated control.",
+      "textSha256": "6bf2b3f69e02ed8459a4a5eb6152ed49e3a1cefdda03801e4d44011566162381",
+      "section": "Cell viability assay",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:79e1d624b294778c5f72f851a2166cd985a8b356d3736f0f41537e3a6b23f8f0",
+      "text": "ernatant was collected and mixed with an equal volume of dichloromethane (1:1, v/v) to remove lipid-soluble impurities. Following centrifugation at 10,000 rpm for 30 min, the aqueous phase was recovered and further fractionated by adding four volumes of ethanol. The mixture was centrifuged at 8,000 rpm for 10 min, and the resulting precipitate was collected and redissolved in triple-distilled water. After centrifugation at 8,000 rpm for 30 min, the supernatant was recovered and dialyzed against distilled water using a dialysis membrane with a molecular weight cutoff of 12,000–14,000 Da. The dialyzed fraction was concentrated and supplemented with maltodextrin (Sigma-Aldrich) as a stabilizer before lyophilization. The resulting powder was designated as the BRB-AF and used for subsequent analyses. Approximately 128.75 g of dried bioconverted rice bran material was obtained from 2L of fermentation broth, corresponding to a recovery yield of approximately 64%. The final BRB-AF was recovered at a reported yield of approximately 7%.",
+      "textSha256": "79e1d624b294778c5f72f851a2166cd985a8b356d3736f0f41537e3a6b23f8f0",
+      "section": "Preparation of BRB-AF",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:803866aa668b99db65bcb3f81a372a546168d55f69c3a5eadb8e55ae63dc29df",
+      "text": "tion and phosphorylation of NF-κB p65, together with the upregulation of NF-κB-regulated genes, support an association between NF-κB signaling and the macrophage responses induced by BRB-AF. Furthermore, the parallel increases in iNOS expression and NO production indicate that these molecular changes were accompanied by a corresponding macrophage effector response. Notably, at 100 μg/ml, BRB-AF induced expression of macrophage activation-associated genes at levels comparable to or higher than those elicited by LPS (10 ng/ml), which served as a positive control for macrophage activation (Figure 2G). Collectively, these findings provide complementary evidence that BRB-AF promotes multiple macrophage activation-associated responses, supporting its potential as an immunostimulatory material. In addition to these activation-associated responses, BRB-AF significantly enhanced phagocytic activity at 10 μg/ml, providing further functional evidence of its immunostimulatory potential (Figure 2E). However, this enhancement was not observed at 100 μg/ml, indicating that the phagocytic response did not increase proportionally with BRB-AF concentration. This finding suggests that individual macr",
+      "textSha256": "803866aa668b99db65bcb3f81a372a546168d55f69c3a5eadb8e55ae63dc29df",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:8c43e9406dd559fc57de7ed05beb70c39bbf18cd9020de65e46536929d24caa7",
+      "text": " exhibit intrinsic immune-modulating properties (56). Nevertheless, these findings cannot establish the absence of endotoxin contamination in BRB-AF. Furthermore, although LPS was included as a positive control in the present macrophage experiments, the observed responses cannot distinguish the intrinsic activity of BRB-AF from a potential contribution of residual endotoxins. Therefore, the absence of direct endotoxin quantification and endotoxin-neutralization experiments represents a limitation of the present study. Further investigations using appropriate endotoxin assays and neutralization controls will be necessary to clarify the contribution of BRB-AF-derived constituents to the observed macrophage activation.",
+      "textSha256": "8c43e9406dd559fc57de7ed05beb70c39bbf18cd9020de65e46536929d24caa7",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:8d5faa88f3ceeb9b06a6372ab4d9da8692746eacedf20d27e18186fe4a0fa24f",
+      "text": "lled environmental conditions and provided food and water ad libitum. All animal procedures were conducted in accordance with the protocol approved by the Institutional Animal Care and Use Committee of CentralBio (approval no. CBIACUC_26-0027EF).",
+      "textSha256": "8d5faa88f3ceeb9b06a6372ab4d9da8692746eacedf20d27e18186fe4a0fa24f",
+      "section": "Animals and experimental design",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:93f8e4ca2994c1ad76f6b465137436f1d9476037b4fcfac83e8fdd31e3e7ae57",
+      "text": "Taken together, the present study provides an integrated characterization of BRB-AF, a bioactive aqueous fraction derived from bioconverted rice bran. Chemical profiling of BRB-AF revealed multiple annotated constituent classes consistent with those previously reported in the rice bran matrix, while BRB-AF modulated macrophage-mediated innate immune responses involving NF-κB signaling in vitro and elicited systemic immune responses following oral administration in mice. Furthermore, dietary supplementation with BRB-AF was associated with productive and reproductive responses under commercial swine production conditions (Figure 4). These findings demonstrate the biological activity of BRB-AF in cellular and animal models and support its potential application as a bioactive feed ingredient for swine production. Further studies aimed at identifying the constituents contributing to its biological activity, establishing standardized compositional and functional specifications, and validating its efficacy and immunological basis in controlled swine trials will facilitate the practical development of BRB-AF for animal nutrition. Overall, the present findings support bioconversion as a str",
+      "textSha256": "93f8e4ca2994c1ad76f6b465137436f1d9476037b4fcfac83e8fdd31e3e7ae57",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:95343d295196fd2769594d74a332a36a3292a57e2b1513ccd4ca2255c95ba1ca",
+      "text": "ned nuclear regions demonstrated an increase in relative nuclear fluorescence intensity at 100 μg/ml BRB-AF (Figure 2I). These findings indicated that BRB-AF treatment promoted nuclear accumulation of NF-κB p65, consistent with activation of NF-κB-associated signaling. In addition, Western blot analysis was performed to examine NF-κB p65 phosphorylation and the activation-associated phosphorylation of MAPK signaling proteins, including ERK1/2, p38, and JNK. BRB-AF treatment increased the phosphorylation-associated signals of NF-κB p65 compared with the untreated control, with a more pronounced response observed at 100 μg/ml. Increased phosphorylation signals were also observed for ERK1/2, p38, and JNK following BRB-AF treatment, particularly at the higher concentration (Figure 2J). Together, these findings demonstrated that BRB-AF-induced macrophage responses were accompanied by changes in NF-κB and MAPK-associated signaling proteins.",
+      "textSha256": "95343d295196fd2769594d74a332a36a3292a57e2b1513ccd4ca2255c95ba1ca",
+      "section": "Functional and immune-related responses of RAW 264.7 macrophages to BRB-AF",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:96548a9a9e4183f87ae753873ff604981e379323e8fbe84ce4ae7a07d48d53e2",
+      "text": "To further evaluate the practical applicability of BRB-AF, dietary supplementation was assessed under commercial swine production conditions. In pig production, animals are continuously exposed to nutritional, environmental, and microbial challenges throughout the production cycle, and the maintenance of physiological and immune homeostasis is closely related to productive and reproductive performance (59). The neonatal and weaning periods are particularly vulnerable, as maternal separation, dietary transition, environmental changes, and increased microbial exposure can disrupt intestinal and immune homeostasis and impair piglet survival and growth (60). In breeding sows, maternal nutritional and physiological status is also closely associated with reproductive performance and the growth and survival of offspring (61). Within this production context, bioactive feed ingredients capable of supporting physiological responses may have practical value in swine production (59). Dietary supplementation with BRB-AF was associated with changes in productive and reproductive parameters at both commercial farms (Tables 3–5). At Jeil Farm, increases in PSY and MSY were observed together with a",
+      "textSha256": "96548a9a9e4183f87ae753873ff604981e379323e8fbe84ce4ae7a07d48d53e2",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:9a00f6032a1816e583fef77abbcd97ace7262d7c1c17ae91501af5c2a17f3cb9",
+      "text": "with M1-associated macrophage activation. We next measured NO production, a functional mediator associated with activated macrophages. Nitrite concentrations increased from approximately 3.4 μm in control cells to 8.3 and 9.5 μm following treatment with 10 and 100 μg/ml BRB-AF, respectively (Figure 2D). These values corresponded to approximately 2.4- and 2.8-fold increases relative to the control. In comparison, LPS-treated cells showed a nitrite concentration of approximately 6.7 μm. NO production in both BRB-AF-treated groups was significantly higher than that in the control and LPS-treated cells. In addition, we examined phagocytosis and ACP activity as functional parameters of macrophages. Phagocytosis, a major cellular function of macrophages, was 9.12% in control cells and increased to 11.90% following treatment with 10 μg/ml BRB-AF, representing an approximately 1.3-fold increase (Figure 2E). In contrast, phagocytic activity was 7.08% at 100 μg/ml and did not significantly differ from the control. LPS-treated cells showed a phagocytic activity of 16.77%. ACP, a lysosomal enzyme associated with macrophage activation, was also measured as an additional functional marker. ACP a",
+      "textSha256": "9a00f6032a1816e583fef77abbcd97ace7262d7c1c17ae91501af5c2a17f3cb9",
+      "section": "Functional and immune-related responses of RAW 264.7 macrophages to BRB-AF",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:9f4fa04c0446d98333e44435af55aaf3c04baa5d1dfcfeffa7f491a7c354e3d1",
+      "text": "To evaluate the systemic immune responses to BRB-AF in vivo, we examined circulating blood-cell profiles and serum cytokine levels in BALB/c mice following repeated oral or intraperitoneal administration for 10 days. Hematological analysis showed changes in several circulating immune-cell populations following BRB-AF administration (Table 2). Total WBC counts tended to decrease following oral administration of BRB-AF compared with the normal control, although the difference was not statistically significant. A significant decrease was observed following oral administration of LPS (p < 0.05). In contrast, absolute neutrophil counts were significantly increased following intraperitoneal administration of either BRB-AF or LPS compared with the normal control (p < 0.05), whereas no significant differences were observed following oral administration. In addition, absolute monocyte counts tended to increase following BRB-AF or LPS administration, although the differences were not statistically significant. Lymphocyte counts tended to decrease following BRB-AF administration without reaching statistical significance, whereas significant reductions were observed following both intraperiton",
+      "textSha256": "9f4fa04c0446d98333e44435af55aaf3c04baa5d1dfcfeffa7f491a7c354e3d1",
+      "section": "Systemic immune response to BRB-AF in BALB/c mice",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:9ff7705dae551edd223bd88a78d6743c987189189e35b9c7ca95b3525ee9f055",
+      "text": "Although previous studies have demonstrated the biological potential of bioconverted rice bran, information linking the chemical characteristics of recovered aqueous fractions with their immunomodulatory activity and application in livestock nutrition remains limited. Therefore, this study aimed to characterize the chemical composition of BRB-AF, evaluate its immunomodulatory activity using RAW 264.7 macrophages and BALB/c mice, and assess its applicability under commercial swine production conditions by examining its association with productive and reproductive performance.",
+      "textSha256": "9ff7705dae551edd223bd88a78d6743c987189189e35b9c7ca95b3525ee9f055",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:a058b74dac0dd6c01f340c8195d4baddca08561efb4f9f75133e3c1897046ba3",
+      "text": "Chemical characterization of BRB-AF revealed a diverse profile of 28 annotated chemical features, encompassing carbohydrate-related oligomers, amino acids, vitamins, fatty acids, phytosterols, sphingolipid-related compounds, and ferulate-related constituents (Figure 1, Table 1). Rice bran is naturally rich in lipids and phytochemicals, particularly unsaturated fatty acids, phytosterols, tocopherols, tocotrienols, and γ-oryzanol, which consists primarily of ferulic acid esters of phytosterols and triterpene alcohols (45). Previous studies have identified campesteryl ferulate, sitosteryl ferulate, 24-methylenecycloartanyl ferulate, β-sitosterol, campesterol, oleic acid, and linoleic acid as characteristic constituents of rice bran and rice bran oil (43, 46). Consistent with these reports, BRB-AF exhibited accurate-mass features tentatively associated with several characteristic rice bran constituents, including unsaturated fatty acids, phytosterols, and ferulate-related compounds, together with B vitamins and amino acids, although these features showed relatively low TIC-normalized signal intensities. These findings suggest that multiple classes of compounds previously associated wit",
+      "textSha256": "a058b74dac0dd6c01f340c8195d4baddca08561efb4f9f75133e3c1897046ba3",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:a174205a03a43f2d760c0e275fe316f839b21ae2b4aa4e42b6d4f5916b95c5b9",
+      "text": "ated into the diet at 2 kg/ton (0.2%) for the first 2 weeks, 1 kg/ton (0.1%) for the subsequent 2 months, and 0.5 kg/ton (0.05%) thereafter until market age, corresponding to the same BRB-AF concentrations of 40, 20, and 10 mg/kg feed, respectively. Daily BRB-AF intake was calculated using published reference feed-intake values for the corresponding reproductive and growth stages of pigs, based on NRC-derived swine nutritional standards (41, 42). The calculations accounted for the 5% feed wastage included in the reference values. Across the dietary inclusion levels, the calculated daily BRB-AF intake ranged from 20.2 to 99.2 mg/head for gestating sows, 56.5 to 251.2 mg/head for lactating sows, 2.7 to 36.2 mg/head for weaned pigs weighing 5–25 kg, and 15.0 to 111.5 mg/head for growing and finishing pigs weighing 25–135 kg. No concurrent untreated control group was established. Depending on the outcome evaluated, mean farm performance during the preceding year or historical records corresponding to the designated production periods were used as historical comparison data. Productive performance was evaluated using farm production records, including farrowing rate, sow turnover rate, ",
+      "textSha256": "a174205a03a43f2d760c0e275fe316f839b21ae2b4aa4e42b6d4f5916b95c5b9",
+      "section": "Farm-level productive performance study",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:a212ef53a51271de18c43e34d7d17d17d5093adb61dce9515702a11c22ff73e4",
+      "text": "4%, and 90.5% from January through April 2026, respectively. Over the same period, total pigs born per litter ranged from 14.8 to 16.0, pigs born alive per litter from 13.6 to 14.8, and piglets weaned per litter from 11.2 to 12.4. In December 2025, immediately before the initiation of supplementation, total pigs born, pigs born alive, and piglets weaned per litter were 14.8, 13.6, and 11.2, respectively; by April 2026, the corresponding values were 16.0, 14.8, and 12.4. These records showed favorable numerical trends in several reproductive parameters during the observation period, although some outcomes could reflect reproductive events occurring before supplementation initiation.",
+      "textSha256": "a212ef53a51271de18c43e34d7d17d17d5093adb61dce9515702a11c22ff73e4",
+      "section": "Productive performance in commercial swine farms",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:a915e8359e59d5231967773a09b66782c7ee7ef9e752dae89466ece372ceb50e",
+      "text": "total pigs born per litter, number of piglets at the start of lactation, weaning age, pigs weaned per litter, average weaning weight, pigs per sow per year (PSY), post-weaning mortality, growth-retardation rate, mean body weight at approximately 70 days of age, and market pigs per sow per year (MSY). Field monitoring and production data review were conducted by a veterinarian.",
+      "textSha256": "a915e8359e59d5231967773a09b66782c7ee7ef9e752dae89466ece372ceb50e",
+      "section": "Farm-level productive performance study",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:a9c3655c435c1cd34f4a55ebb6cdb0f3bdd79cd5c7d425af959ca4e807f706d9",
+      "text": "Among these approaches, bioconversion through enzymatic treatment and microbial fermentation can modify the chemical composition and biological properties of rice bran-derived materials (16, 17). Enzymatic processing can facilitate the breakdown of complex structural components and the release of bound bioactive compounds, while microbial fermentation can further transform carbohydrates, lipids, phenolic compounds, and other metabolites (12, 18). Consistent with these effects, bioconverted and fermented rice bran preparations have been reported to exhibit biological properties distinct from or enhanced relative to those of unprocessed materials (19, 20). Previous studies using bioprocessed rice bran have demonstrated biological activities in experimental animal models (21, 22), and other fermented rice bran preparations have shown antioxidant, anti-inflammatory, metabolic, and immunomodulatory effects (23–25). Of particular relevance to animal health and nutrition, immune-related activities have been reported, including modulation of macrophage activation and phagocytic function, inflammatory mediators, cytokine responses, and host immune activity (26–28). Collectively, these findi",
+      "textSha256": "a9c3655c435c1cd34f4a55ebb6cdb0f3bdd79cd5c7d425af959ca4e807f706d9",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:b6159963fdae57fe5e745015937f56301454093d419e7bd32ff8db762b6b4393",
+      "text": "itions of the response (57, 58). Therefore, the increased serum cytokine levels observed following BRB-AF administration should be interpreted as evidence of systemic immune activation rather than direct evidence of enhanced immune protection. Further studies evaluating the duration of cytokine responses, potential inflammatory consequences, and functional protection against infectious challenges are necessary to establish the physiological significance of these findings. Importantly, the responses following oral administration support further investigation of BRB-AF as a potential feed additive for livestock, including swine. Previous studies have similarly reported immunomodulatory effects following oral administration of rice bran-derived and bioconverted materials (54, 55). Several rice bran-derived preparations, including fermented rice bran and modified arabinoxylan fractions, have been reported to modulate innate immune activity, cytokine production, and immune-cell function in animal models (28, 54). These observations complement previous in vitro evidence of macrophage-modulating activity of rice bran-derived materials (53) and support the biological relevance of the syste",
+      "textSha256": "b6159963fdae57fe5e745015937f56301454093d419e7bd32ff8db762b6b4393",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:b75b2b3f0672c8f0446a47d146a158f61ce3cc9d35dec6269422fabaa58a7f66",
+      "text": "A field study was conducted at Chamdeun Farm, a commercial farrow-to-finish swine farm with approximately 200 sows in Jeolla-do, Republic of Korea. The overall observation period extended from December 18, 2025, to May 7, 2026, whereas dietary BRB-AF supplementation was administered from December 30, 2025, to May 7, 2026. The dietary supplement was a premix containing 2.0% (w/w) BRB-AF, formulated with a rice bran-based carrier. During the supplementation period, the premix was incorporated into the diets of all sows housed in the gestation and farrowing units at 2 kg/ton of feed (0.2%), corresponding to a BRB-AF concentration of 40 mg/kg feed. Based on published NRC-derived reference feed-intake values for gestating and lactating sows, with an adjustment for 5% feed wastage (41, 42), the calculated daily BRB-AF intake was 80.9–99.2 mg/head during gestation and 226.1–251.2 mg/head during lactation. Existing vaccination and feeding programs were maintained during the study period. No concurrent untreated control group was established. For the longitudinal evaluation of reproductive performance, 10 sows with weaning records obtained on December 18, 2025, were initially selected. The ",
+      "textSha256": "b75b2b3f0672c8f0446a47d146a158f61ce3cc9d35dec6269422fabaa58a7f66",
+      "section": "Sow reproductive performance study",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:be131c74fe27e06c8ed07146685b940165fe086487191c6d36ac745db6d77993",
+      "text": "In the present study, BRB-AF induced multiple functional, phenotypic, and molecular responses in RAW 264.7 macrophages without affecting cell viability (Figure 2). BRB-AF increased the proportion of F4/80+CD80+ cells, NO production, and acid phosphatase activity and upregulated iNOS, IL-1β, and TNF-α expression. The increased proportion of F4/80+CD80+ cells provided additional phenotypic evidence supporting M1-associated macrophage activation, complementing the morphological and functional changes observed following BRB-AF treatment. Moreover, these responses were accompanied by increased nuclear localization of NF-κB p65, as supported by quantitative fluorescence analysis showing increased nuclear p65 intensity at both BRB-AF concentrations (Figures 2H, I). Western blot analysis further revealed increased phosphorylation-associated signals of NF-κB p65 and MAPK proteins, including ERK1/2, p38, and JNK, following BRB-AF treatment (Figure 2J). These findings suggest that BRB-AF-induced macrophage activation was accompanied by changes in NF-κB- and MAPK-associated signaling, which are involved in the regulation of innate immune responses. In particular, the increased nuclear accumula",
+      "textSha256": "be131c74fe27e06c8ed07146685b940165fe086487191c6d36ac745db6d77993",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:c0fca84e07498bc03c90f64b7b4d669ce3b17d40c29f09baa3035842b732f521",
+      "text": "Animals were observed daily throughout the experimental period for mortality and treatment-related clinical signs, including changes in general appearance, behavior, and activity. Body weights were measured after group allocation prior to the initiation of treatment and at necropsy at the end of the experimental period.",
+      "textSha256": "c0fca84e07498bc03c90f64b7b4d669ce3b17d40c29f09baa3035842b732f521",
+      "section": "Clinical observations and body weight",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:c3f20bc71aba175955277ebcd0e8c113ee08cd321c7fa115a965104d08d32a1f",
+      "text": "On this basis, we prepared a bioconverted rice bran-derived aqueous fraction (BRB-AF) through enzymatic treatment and microbial fermentation, followed by recovery of the aqueous fraction from the resulting material. Unlike the whole fermented rice bran preparations evaluated in previous studies (21, 22), BRB-AF represents a specifically recovered aqueous fraction of bioconverted rice bran. Because both bioconversion and subsequent fractionation can influence the constituent profile of the resulting material, the chemical characteristics of BRB-AF cannot be inferred solely from those of rice bran or whole fermented rice bran preparations. Therefore, direct chemical characterization of BRB-AF is necessary to define its constituent profile and provide a basis for interpreting its biological activity. Accordingly, HPLC-QTOF-MS was employed to characterize the constituent profile of BRB-AF based on accurate mass and tandem mass spectrometric data (30, 31).",
+      "textSha256": "c3f20bc71aba175955277ebcd0e8c113ee08cd321c7fa115a965104d08d32a1f",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:cff481c2c8c2ef680b97bb68f89ef43f24daf87867837265672cd78268f79619",
+      "text": "as provided during the subsequent gestation and lactation periods for this sow, but not before mating. Complete individual mating and farrowing dates were not available for all monitored sows. In addition, farm-level reproductive performance was evaluated using monthly production records from October 2025 through April 2026. The evaluated parameters included farrowing rate, total pigs born per litter, pigs born alive per litter, and piglets weaned per litter. These monthly records were evaluated descriptively because some reproductive outcomes recorded after supplementation initiation could reflect mating, conception, or gestational events occurring before BRB-AF administration.",
+      "textSha256": "cff481c2c8c2ef680b97bb68f89ef43f24daf87867837265672cd78268f79619",
+      "section": "Sow reproductive performance study",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:d3f8c8dac6efb73aeef376a873ed8ef946b1e33b92e821f0251a8e1d7e8a9250",
+      "text": "eal and oral administration of LPS compared with the normal control. In addition to the hematological analysis, serum TNF-α, IL-6, and IFN-β levels were measured to assess systemic cytokine responses following BRB-AF administration. Oral administration of BRB-AF significantly increased serum TNF-α levels compared with the normal control (p = 0.0021; Figure 3A). Furthermore, serum IL-6 levels were significantly increased following both intraperitoneal (p = 0.0030) and oral (p = 0.0038) administration of BRB-AF (Figure 3B). Serum IFN-β levels were also significantly elevated following oral BRB-AF administration (p = 0.0105), whereas the increase following intraperitoneal administration did not reach statistical significance (Figure 3C). Individual animal measurements and the corresponding effect sizes with 95% confidence intervals are presented in Supplementary Tables S2, S3, respectively.",
+      "textSha256": "d3f8c8dac6efb73aeef376a873ed8ef946b1e33b92e821f0251a8e1d7e8a9250",
+      "section": "Systemic immune response to BRB-AF in BALB/c mice",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:d4c6c4927e8aeaadb33b99728c3965fd7ee1debf4708371578a947d2d1eaa0c9",
+      "text": "Based on these in vitro findings, we next examined whether the biological activity of BRB-AF could also be detected at the systemic level in vivo. Repeated oral and intraperitoneal administration of BRB-AF altered circulating immune-cell profiles and serum cytokine levels in BALB/c mice (Table 2, Figure 3). Specifically, oral administration of BRB-AF increased serum TNF-α, IL-6, and IFN-β levels, accompanied by changes in circulating immune-cell populations. TNF-α and IL-6 are key mediators of innate immune signaling involved in immune-cell activation and communication, whereas IFN-β, a type I interferon, contributes to the coordination of innate immune responses (57, 58). These findings suggest that the macrophage-modulating activity of BRB-AF observed in vitro was accompanied by measurable systemic immune responses in vivo. Nevertheless, increased circulating cytokine levels do not necessarily indicate beneficial immune effects, as excessive or sustained inflammatory cytokine production may contribute to adverse inflammatory consequences (57, 58). Similarly, IFN-β exerts context-dependent immunological effects that vary according to the magnitude, duration, and physiological cond",
+      "textSha256": "d4c6c4927e8aeaadb33b99728c3965fd7ee1debf4708371578a947d2d1eaa0c9",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:d5738a6c66bd6a6008d33bd8be64477a391b54a57de257b3eb838697a8162924",
+      "text": "The dietary premix inclusion rates at Jeil Farm corresponded to BRB-AF concentrations of 40, 20, and 10 mg/kg feed during the respective supplementation periods. At Chamdeun Farm, the BRB-AF concentration was maintained at 40 mg/kg feed throughout the supplementation period. At Jeil Farm, productive performance during dietary BRB-AF supplementation was compared with historical farm performance (Table 3). Compared with the historical reference values, PSY was higher during the supplementation period, increasing from 22.5 to 26.2 pigs/sow/year, corresponding to a difference of 3.7 pigs/sow/year (16.4%). Similarly, MSY was higher, increasing from 21.5 to 24.9 pigs/sow/year (+3.4 pigs/sow/year; 15.8%). Post-weaning piglet mortality was lower during the supplementation period (5% vs. 2%), as was the incidence of wasting piglets (5% vs. 3%). The number of piglets weaned per litter was higher (10.0 vs. 10.5), along with average weaning weight (6.1 vs. 6.2 kg) and mean body weight at approximately 70 days of age (27.0 vs. 28.0 kg). Total pigs born per litter was higher (12.0 vs. 12.5), as was the number of piglets placed for nursing (11.0 vs. 11.5 per litter). Sow turnover rate was also hi",
+      "textSha256": "d5738a6c66bd6a6008d33bd8be64477a391b54a57de257b3eb838697a8162924",
+      "section": "Productive performance in commercial swine farms",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:db8694e778a185714f7c56d242115125a3203c854ad44902d813856bb93f8b10",
+      "text": "d TNF-α (49). Increased iNOS expression and the resulting NO production are hallmark effector responses of activated macrophages, while IL-1β and TNF-α participate in the initiation and coordination of innate immune responses and subsequent immune-cell communication (49, 50).",
+      "textSha256": "db8694e778a185714f7c56d242115125a3203c854ad44902d813856bb93f8b10",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:e01bc91f0325c1d09ea02e447bb003192f8294baffcffd79c6a2513abbc606cf",
+      "text": " reduction in post-weaning mortality (Table 3). However, these findings should be interpreted with consideration of the study design, as productive performance was evaluated using historical farm records without a concurrent untreated control group. Consequently, changes in farm management, nutrition, herd health, seasonal conditions, and pre-existing productivity trends may have contributed to the observed differences. Although a direct causal relationship between BRB-AF supplementation and the observed productivity changes cannot be established, the favorable trends in several major performance indicators suggest its potential as a functional feed supplement under commercial farming conditions. Further controlled field studies incorporating concurrent untreated groups are necessary to determine whether BRB-AF supplementation independently improves productive performance in pigs. At Chamdeun Farm, the longitudinal evaluation of nine sows showed a numerical increase in the mean number of piglets weaned per litter from 12.22 in the preceding parity to 12.78 in the subsequent parity, although the difference was not statistically significant in the paired analysis (Table 4). In additi",
+      "textSha256": "e01bc91f0325c1d09ea02e447bb003192f8294baffcffd79c6a2513abbc606cf",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "yield": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:e387ffd82d60be7a328f54c045c73f0b21d248351779e9d636bb1946bf213b1e",
+      "text": " comparisons of compound concentrations.",
+      "textSha256": "e387ffd82d60be7a328f54c045c73f0b21d248351779e9d636bb1946bf213b1e",
+      "section": "Chemical characterization of BRB-AF",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:e72683da1839b48ab06bbfaf085c7dcaac984224628f016e464d4a2975d88beb",
+      "text": "NO production was determined using a Nitrate/Nitrite Assay Kit (780001; Cayman Chemical, Ann Arbor, MI, USA) (34). RAW 264.7 cells were seeded in 24-well plates at a density of 1 × 105 cells/well and incubated overnight. After treatment with BRB-AF or LPS for 24 h, culture supernatants were collected, and 80 μl of each supernatant was analyzed according to the manufacturer's instructions. Samples were diluted with assay buffer as necessary to obtain values within the range of the standard curve.",
+      "textSha256": "e72683da1839b48ab06bbfaf085c7dcaac984224628f016e464d4a2975d88beb",
+      "section": "Assessment of nitric oxide (NO) production",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:edb1f5131edcaf4f23ae3358c7b5b58db81fad7667df4767bb102320ffaeb990",
+      "text": "RAW 264.7 murine macrophages were obtained from the Korean Cell Line Bank (Seoul, Republic of Korea). Cells were cultured in Dulbecco's modified Eagle's medium (DMEM; Welgene, Gyeongsan, Republic of Korea) supplemented with 10% fetal bovine serum (FBS; HyClone, Logan, UT, USA) and 1% penicillin-streptomycin. Cells were maintained at 37 °C in a humidified atmosphere containing 5% CO2. For subculture, cells were washed with Dulbecco's phosphate-buffered saline (DPBS; HyClone), detached using a cell scraper, and collected by centrifugation at 1,000 rpm for 5 min. Cells between passages 3 and 8 were used for the experiments. RAW 264.7 cells were treated with BRB-AF at concentrations of 10, or 100 μg/ml for 24h. Lipopolysaccharide (LPS) from Escherichia coli O55:B5 (L6529; Sigma-Aldrich) was used as a positive control at 10 ng/ml. Under the same treatment conditions, morphological changes were observed using a phase-contrast microscope (Carl Zeiss, Oberkochen, Germany).",
+      "textSha256": "edb1f5131edcaf4f23ae3358c7b5b58db81fad7667df4767bb102320ffaeb990",
+      "section": "Cell culture and treatment",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:eea693ffad9d337a71766e6730f13a3b51729ad1eb41ab1f1802c41f153af610",
+      "text": "RAW 264.7 cells were seeded in 12-well plates at a density of 3 × 105 cells/well and incubated overnight. The cells were then treated with BRB-AF (10 or 100 μg/ml) or LPS (10 ng/ml) for 24h. Following treatment, phagocytic activity and macrophage surface marker expression were evaluated separately by flow cytometry. For macrophage surface marker analysis, the treated cells were washed twice with PBS and centrifuged at 1,700 rpm for 5 min at 4 °C. The supernatant was removed, and the cells were resuspended in 100 μl of FACS buffer containing 1% fetal bovine serum and 0.1% bovine serum albumin in PBS. The cells were subsequently incubated with APC/Cyanine 7 anti-mouse F4/80 (catalog No. 123118 (catalog No. 123118, BioLegend, San Diego, CA, USA) and PerCP/Cyanine5.5 anti-mouse CD80 antibodies (catalog No. 104722, BioLegend) for 30 min at 4 °C. Flow cytometric data were acquired using a FACSCanto™ II flow cytometer (BD, Franklin Lakes, NJ, USA) and analyzed using FlowJo software (version 10.8.1; BD, Ashland, OR, USA). The proportion of F4/80+CD80+ cells was determined by flow cytometric analysis. Phagocytic activity was assessed using a Phagocytosis Assay Kit (ab234054; Abcam) (36). Br",
+      "textSha256": "eea693ffad9d337a71766e6730f13a3b51729ad1eb41ab1f1802c41f153af610",
+      "section": "Flow cytometric analysis of macrophage surface marker and phagocytic activity",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:ef8badde9d23339ac7c9925e8d0ecd109b7f11e904cfc2454a8f763d58c37112",
+      "text": "A field study using a non-randomized, historical-control design was conducted at Jeil Farm, a commercial farrow-to-finish swine farm located in Cheonan-si, Chungcheongnam-do, Republic of Korea. The farm maintained 215F1 sows and primarily produced three-way crossbred pigs under a weekly batch production system. Gestating and lactating sows, suckling and weaned piglets, growing pigs, and finishing pigs were raised on the same farm, with an all-in/all-out management system applied by room or barn. The mean weaning age was approximately 23 days, and productive performance was monitored across subsequent growth stages until market age. Commercial corn- and soybean meal-based diets (Hongseong Feed, Republic of Korea) were provided according to the production stage. The dietary supplement was a premix containing 2.0% (w/w) BRB-AF, formulated with a rice bran-based carrier. For the breeding herd, the premix was incorporated into the diet at 2 kg/ton of feed (0.2%) for the first 2 weeks, 1 kg/ton (0.1%) for the subsequent 4 weeks, and 0.5 kg/ton (0.05%) thereafter, corresponding to actual BRB-AF concentrations of 40, 20, and 10 mg/kg feed, respectively. For piglets, the premix was incorpor",
+      "textSha256": "ef8badde9d23339ac7c9925e8d0ecd109b7f11e904cfc2454a8f763d58c37112",
+      "section": "Farm-level productive performance study",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "feed": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:efbfd14731c99baa10e0e9064647e23d06eb628c3cce4f66cc0558cb65ac0fcc",
+      "text": "on, favorable numerical trends were observed in several farm-level reproductive parameters, including farrowing rate, total pigs born, pigs born alive, and piglets weaned per litter, during the observation period (Table 5). These findings provide preliminary evidence of reproductive performance changes during the commercial application of BRB-AF. However, reproductive performance may vary across successive parities, and some mating and gestational events occurred before supplementation began. Furthermore, the exclusion of one sow because of reproductive failure, the limited number of paired observations, and the absence of a concurrent untreated control group restrict the ability to attribute the observed changes directly to BRB-AF supplementation. Nevertheless, the favorable numerical trends observed under commercial farming conditions provide a useful basis for further evaluation of the potential contribution of BRB-AF to sow reproductive performance in larger, parity-controlled field studies. These performance parameters are closely related to the vulnerable production stages described above; piglet survival and the number of piglets weaned are important determinants of sow prod",
+      "textSha256": "efbfd14731c99baa10e0e9064647e23d06eb628c3cce4f66cc0558cb65ac0fcc",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:f3395d92a04bca7527d74d35082677da5510c3900ae350015498f9d2a2d3efab",
+      "text": "Reproductive performance at Chamdeun Farm was evaluated using longitudinal individual-sow records and monthly farm production records. Among the nine sows with complete paired records from consecutive parities, the mean number of piglets weaned per litter was 12.22 at the initial assessment on December 18, 2025, and 12.78 at the subsequent assessment on May 7, 2026, representing a numerical increase of 0.56 piglets per litter (Table 4). However, the difference was not statistically significant (paired t-test, t (8) = 1.47, p = 0.179; 95% CI: −0.31 to 1.42). At the individual-sow level, the number of piglets weaned increased in five sows, remained unchanged in two, and decreased in two. Individual paired records are provided in Supplementary Table S4. One additional sow initially included in the evaluation was culled before the subsequent weaning assessment and was therefore excluded from the paired analysis. Farm-level monthly reproductive records from October 2025 through April 2026 are presented in Table 5. Dietary BRB-AF supplementation began on December 30, 2025. Farrowing rates were 84.2%, 85.1%, and 82.6% from October through December 2025, respectively, and 87.9%, 85.5%, 90.",
+      "textSha256": "f3395d92a04bca7527d74d35082677da5510c3900ae350015498f9d2a2d3efab",
+      "section": "Productive performance in commercial swine farms",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:f37f5d08254d7d95588e941d410a55008d2ea5c29c61525296178e5a22f24bcd",
+      "text": "RAW 264.7 cells were treated with the indicated concentrations of BRB-AF for 12 h. Total RNA was then isolated using Tri-RNA Reagent (FAVORGEN, Ping-Tung, Taiwan), and cDNA was synthesized using an AccuPower® cDNA synthesis kit (Bioneer, Daejeon, Korea) according to the manufacturer's instructions. Quantitative real-time PCR (qPCR) was performed using SYBR Premix Ex Taq (Takara Biotechnology, Otsu, Japan) on a QuantStudio 3 Real-Time PCR System (Applied Biosystems, Carlsbad, CA, USA). The mRNA expression levels of iNOS, IL-1β, and TNF-α were normalized to GAPDH as the internal reference gene and calculated using the comparative Ct (2∧–ΔΔCt) method. RT-qPCR analyses were performed using four independent biological replicates (n = 4). The primer sequences used for qPCR are provided in Supplementary Table S1.",
+      "textSha256": "f37f5d08254d7d95588e941d410a55008d2ea5c29c61525296178e5a22f24bcd",
+      "section": "Quantitative real-time PCR analysis",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:f655fe174341b8e0df1600feb47c7c089be1456d27bc374c963739e59e0f0bca",
+      "text": "ation, along with the phosphorylation-associated responses of MAPK proteins, further support the involvement of immune-related signaling pathways in these effects. Although these findings are consistent with features of M1-associated macrophage activation, definitive polarization toward a distinct macrophage phenotype remains to be established. In addition, the present signaling analyses demonstrate associations rather than a direct causal mechanism. Overall, the findings suggest that BRB-AF can stimulate multiple components of macrophage-mediated innate immune activity and provide a basis for further investigation of its potential application as an immune-enhancing functional material.",
+      "textSha256": "f655fe174341b8e0df1600feb47c7c089be1456d27bc374c963739e59e0f0bca",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:f9bfce3e32b6a7cfb3337e14cb0114c256a30fff51df2f5e5212fed421b58186",
+      "text": "number of piglets weaned from each sow before supplementation was compared with that recorded at weaning in the subsequent parity on May 7, 2026. One sow in its ninth parity was culled on January 15, 2026, because of reproductive failure and advanced parity. Consequently, nine sows with complete paired records were included in the longitudinal analysis. These nine sows ranged from the first to fifth parity at baseline and from the second to sixth parity at the subsequent assessment. Individual chronological ages were not available in the farm records; therefore, parity was used to characterize the reproductive status of the monitored sows. Differences in the number of piglets weaned per litter between consecutive parities were analyzed using a two-sided paired t-test, with statistical significance set at p < 0.05. Supplementation began after the initial weaning assessment and did not necessarily cover the complete reproductive cycle preceding the subsequent assessment. In one sow with documented breeding dates, mating occurred on December 23, 2025, before supplementation initiation, followed by farrowing on April 17, 2026, and weaning on May 7, 2026. Thus, dietary supplementation w",
+      "textSha256": "f9bfce3e32b6a7cfb3337e14cb0114c256a30fff51df2f5e5212fed421b58186",
+      "section": "Sow reproductive performance study",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:f9faf739c0f33789bf33e210e060c1ab91edc1557a2fc28518cee1a5cf88b94d",
+      "text": "These findings are consistent with previous studies demonstrating immunomodulatory activity of bioactive materials derived from rice bran and processed or bioconverted rice bran (53, 54). A γ-oryzanol-rich fraction from black rice bran has been reported to enhance macrophage phagocytic activity and innate immune-related responses (55), while modified arabinoxylan and other bioactive fractions from rice bran have similarly been shown to stimulate macrophage activity, NO production, and immune-related cytokine production (53, 54). Several constituent classes associated with these reported activities, including γ-oryzanol-related compounds, phytosterols, and carbohydrate-related components, were also detected in BRB-AF (Figure 1, Table 1). Although several potentially bioactive constituents were identified in BRB-AF, their individual contributions to the observed immune responses remain unclear, and the specific constituents responsible for its immunomodulatory activity have not been established. Furthermore, because untreated or differently processed rice bran preparations were not included as comparative controls, the extent to which bioconversion and subsequent fractionation contri",
+      "textSha256": "f9faf739c0f33789bf33e210e060c1ab91edc1557a2fc28518cee1a5cf88b94d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:fd88514b5de3c9b08384c7dd4860b0c879702e0fdbea0ffd825593e784d4d32a",
+      "text": "pressure, 35 psig; sheath gas temperature, 350 °C; sheath gas flow, 11 L/min; capillary voltage, 3,500 V; nozzle voltage, 1,000 V; fragmentor voltage, 175 V; and skimmer voltage, 65 V. Full-scan MS and automated tandem mass spectrometry (auto-MS/MS) data were acquired over an m/z range of 50–3,000 at an acquisition rate of 3 spectra/s in centroid mode. Auto-MS/MS analysis was performed using collision energies of 20, 40, and 60 eV. Raw LC-MS data were processed using MZmine software for peak detection, baseline deconvolution, and alignment. Compound annotation was performed by comparing accurate masses (mass error ≤ 20 ppm), isotopic patterns, and available MS/MS fragmentation spectra with reference data from the NIST14, MassBank, METLIN, and Global Natural Products Social Molecular Networking (GNPS) databases. Compound annotation confidence levels were assigned according to the classification framework proposed by Schymanski et al. (33). Level 2 represented probable structures supported by MS/MS library matching or diagnostic fragmentation evidence, whereas Level 3 indicated tentative structural candidates or compound classes supported by available spectral evidence. Level 5 was a",
+      "textSha256": "fd88514b5de3c9b08384c7dd4860b0c879702e0fdbea0ffd825593e784d4d32a",
+      "section": "Chemical characterization of BRB-AF",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:fe0769493be95af23cef76caa8f6b172b0d326721b07edf243cbdb3f7995d7da",
+      "text": "Acid phosphatase activity was determined using an Acid Phosphatase Assay Kit (ab83367; Abcam, Cambridge, UK) (35). RAW 264.7 cells were seeded in 12-well plates at a density of 3 × 105 cells/well and incubated overnight. After treatment with BRB-AF or LPS for 24h, the cells were washed with DPBS and harvested using a cell scraper. The collected cells were centrifuged, and the resulting cell pellets were washed with PBS and resuspended in 100 μl of citrate buffer. Acid phosphatase activity was subsequently determined according to the manufacturer's instructions.",
+      "textSha256": "fe0769493be95af23cef76caa8f6b172b0d326721b07edf243cbdb3f7995d7da",
+      "section": "Acid phosphatase analysis",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fvets.2026.2013403:fe4c7cbbef77587f55a148ffcaa93b0b6f74ba0f192561f1ff27815f79df33ca",
+      "text": "ophage functions may exhibit distinct sensitivities to BRB-AF concentration rather than responding uniformly across all activation parameters. Previous studies have reported that inflammatory macrophage activation does not necessarily correlate with enhanced phagocytic activity, suggesting that these responses may be differentially regulated (52). Thus, the absence of enhanced phagocytosis at 100 μg/ml does not preclude the activation of other macrophage-associated immune functions, as supported by the increased expression of inflammatory mediators and activation-associated markers at this concentration. Further evaluation across a broader concentration range would help characterize the phagocytic response more precisely and clarify the factors contributing to the differential responses observed at 10 and 100 μg/ml. Taken together, the coordinated increases in macrophage activation-associated surface markers, inflammatory mediator production, lysosomal enzyme activity, and immune-related gene expression, together with enhanced phagocytic activity at 10 μg/ml, support the immunostimulatory potential of BRB-AF. The accompanying changes in NF-κB p65 nuclear localization and phosphoryl",
+      "textSha256": "fe4c7cbbef77587f55a148ffcaa93b0b6f74ba0f192561f1ff27815f79df33ca",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13849674",
+        "doi": "10.3389/fvets.2026.2013403",
+        "url": "https://doi.org/10.3389/fvets.2026.2013403",
+        "title": "Bioactive aqueous fraction derived from bioconverted rice bran modulates immune responses and improves productive performance in pigs",
+        "authors": [
+          "Yun Jeong Kang",
+          "Roo Gam Jeong",
+          "Chang Geun Ji",
+          "Sunghoon Kim",
+          "Sang Hyun Lee",
+          "Hyesook Lee"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "afb31ea017bc3edd8f8a847e5f671ffc918f9a793ea655af1b94940e1cc9ee7d",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13849674&retmode=xml",
+        "retrievalSha256": "5254f00b44e4089a5648efd99e441a849c0cae3783db95449ee8a8426a80ecfe"
+      },
+      "conceptVector": {
+        "rice": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

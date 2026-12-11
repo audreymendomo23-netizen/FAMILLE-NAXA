@@ -1,0 +1,1658 @@
+{
+  "source": {
+    "pmcid": "PMC13823794",
+    "doi": "10.1007/s12550-026-00691-9",
+    "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+    "authors": [
+      "Asif Sultan",
+      "Shinawar Waseem Ali",
+      "Muniba Khaliq",
+      "Adnan Ishtiaq",
+      "Muhammad Rizwan Tariq"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+    "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+    "reportSha256": "877639feb499daac491f1f9f408ecd90c534c9590ba40e12dab166347ba29bd5",
+    "run": "48734559419",
+    "sha": "690b90fa9b41b1bb2335b8233bf417c5a846f2f2",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.1007/s12550-026-00691-9:0cc4c3f447c9dd7d36cdf3e0b1d71989b072aa06342ca9aa14b25d484684b326",
+      "text": "To evaluate the potential health risks associated with AFM1 contamination in milk, an exposure assessment and risk characterization were conducted. The estimated daily intake (EDI) of AFM1 was calculated following the equation (Kaur et al., 2021).\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$\\:\\mathrm{E}\\mathrm{D}\\mathrm{I}\\:(\\mathrm{n}\\mathrm{g}/\\mathrm{k}\\mathrm{g}\\:\\mathrm{b}\\mathrm{w}/\\mathrm{d}\\mathrm{a}\\mathrm{y})=\\frac{\\mathrm{C}\\:(\\mathrm{n}\\mathrm{g}/\\mathrm{L})\\:\\:\\times\\:\\:\\mathrm{D}\\mathrm{I}\\:(\\mathrm{L}/\\mathrm{d}\\mathrm{a}\\mathrm{y})}{\\mathrm{B}\\mathrm{W}\\:\\left(\\mathrm{k}\\mathrm{g}\\right)}$$\\end{document}",
+      "textSha256": "0cc4c3f447c9dd7d36cdf3e0b1d71989b072aa06342ca9aa14b25d484684b326",
+      "section": "Estimated daily intake",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:0eb3d847a5d9d5ef637d8a74b1414c9e305eaa2f13e15287b7888b90128438a3",
+      "text": "ed risk characterization. An HI value greater than 1 was considered indicative of potential health concern associated with chronic dietary exposure.",
+      "textSha256": "0eb3d847a5d9d5ef637d8a74b1414c9e305eaa2f13e15287b7888b90128438a3",
+      "section": "Hazard index (HI)",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:0f4d443e199c2635bb6a1d6cf6d4be7778c87dabdc49716d488e3e3f457ee4fa",
+      "text": "Despite these regulations, nationwide surveillance of AFM1 in milk remains limited in Pakistan. Most existing studies are restricted to specific locations or short sampling periods. Considering the country’s diverse climate, varied feeding practices, and the dominance of the informal dairy sector, a broader and more systematic assessment is necessary to understand the true extent of contamination. Therefore, this study aimed to quantify AFM1 levels in raw milk collected from multiple districts in Punjab and Sindh, assess seasonal and regional variations, and evaluate dietary exposure and cancer risk across different population groups. By generating detailed region- and season-specific data, this research fills critical knowledge gaps, supports evidence-based food safety policies, and contributes to improved consumer protection and public health in Pakistan.",
+      "textSha256": "0f4d443e199c2635bb6a1d6cf6d4be7778c87dabdc49716d488e3e3f457ee4fa",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:11cd09c9fee3a873c8bce2f35021ead7b6bd35a871d47adccf0c8dc42bd3096b",
+      "text": "A competitive enzyme immunoassay was performed to quantify analytes in milk samples using the Ridascreen® Fast Aflatoxin M1 ELISA kit, R5812 (R-Biopharm AG). The methodology was validated according to Commission Regulation (EC) No. 401/2006 and subsequent amendments to the Commission Implementing Regulation (EU) 2023/2782 (European, 2023a), including the assessment of linearity, limit of detection (LOD), limit of quantification (LOQ), precision, reproducibility, and recovery. Validation procedures were implemented in accordance with the manufacturer’s recommendations, as outlined by Akbar et al. (2019). 2 mL aliquots of each milk sample were placed in Eppendorf tubes and centrifuged at approximately 1370 × g for 10 min at 10 °C. The lipid layer was then carefully aspirated using a glass Pasteur pipette. 100 µL of antibody solution was added to each well and was left to incubate in the dark for 15 min. The wells were then washed 3 times with 250 µL of the washing buffer. Each of the wells was filled with 100 µL of either the standard or sample solutions. The plate was incubated for 30 min. Following, the plate underwent three washes with Tween buffer and 100 µL of enzyme conjugate w",
+      "textSha256": "11cd09c9fee3a873c8bce2f35021ead7b6bd35a871d47adccf0c8dc42bd3096b",
+      "section": "Aflatoxin M1 quantification",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:1be7ecb7d0fe87a3d707124bfbddeabfa4a216ae30c47e7a81de9869094b2655",
+      "text": "usceptible to contamination due to its natural composition, which supports the growth of both beneficial and harmful microorganisms (Moatsou and Moschopoulou, 2014). In addition to microbial risks, chemical contaminants such as mycotoxins, heavy metals, antibiotic residues, and other harmful substances can enter the milk supply, compromising its safety and nutritional value (Velázquez-Ordoñez et al., 2019, Akinyemi et al., 2021). Poor hygiene during milking, the use of contaminated feed, and inadequate storage or transportation conditions further increase the likelihood of contamination and toxin accumulation, ultimately compromising milk safety (GHALI-MOHAMMED et al., 2022).",
+      "textSha256": "1be7ecb7d0fe87a3d707124bfbddeabfa4a216ae30c47e7a81de9869094b2655",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:1c0a0795beeb82826bafec3d9f9c2825aaa22da0185b9f0e4cd4ae78b73c87a4",
+      "text": "EFSA recognizes liver carcinogenicity as the key endpoint for aflatoxin risk assessment (Schrenk et al., 2020). Accordingly, the BMDL10- the lower confidence limit for a 10% incidence of hepatocellular carcinoma (HCC) in male rats was applied. Since no specific BMDL10 exists for AFM1, the BMDL10 for AFB1-induced HCCs (0.4 µg/kg or 400 ng/kg body weight/day) was used, applying an appropriate potency factor (Roila et al., 2021). According to the European Food Safety Authority, MOE values below 10,000 for genotoxic and carcinogenic compounds such as aflatoxins are generally considered indicative of a potential public health concern (ADETUNJI et al., 2018; JECFA, 2001, Kortei et al., 2022; Chain et al., 2020).",
+      "textSha256": "1c0a0795beeb82826bafec3d9f9c2825aaa22da0185b9f0e4cd4ae78b73c87a4",
+      "section": "Margin of exposure (MOE)",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:2081b341e8165aac89d6fa0db5551147a6d058defcc0b28d256ca04ab67e76a0",
+      "text": "Farms/vendors within selected villages were further stratified by herd size into three categories: small (≤ 5 animals), medium (6–10 animals), and large (> 10 animals). In each village, farms were randomly selected from complete lists compiled through door-to-door enumeration with the assistance of local veterinary officers and progressive farmers. This ensured that both formal and informal (loose milk) producers were represented.",
+      "textSha256": "2081b341e8165aac89d6fa0db5551147a6d058defcc0b28d256ca04ab67e76a0",
+      "section": "Sampling plan",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:23dc1e250bb04deac84e3fc7ced81ac5baee84bc50ca8cd17389d11097138c23",
+      "text": "DEXBOX, 2020), most milk is marketed raw through informal channels, and the prevalence of chronic hepatitis B infection is appreciable (ALI et al., 2011), so that the same level of AFM1 contamination translates into a greater liver cancer burden than in many other countries. In Pakistan, only a few studies have linked AFM1 occurrence with consumption data. ISMAIL et al. (2016) reported EDIs of 0.22–5.45 ng/kg bw/day across seasons and age groups in southern Punjab, with infants being the most exposed group; IQBAL et al. (2017) assessed seasonal dietary intake of AFM1 from milk and dairy products in Punjab; and Yunus et al. (2019) estimated that raw milk consumers in Islamabad were exposed to approximately 11.9 ng AFM1/kg bw/day, compared with 4.5 ng/kg bw/day for consumers of processed milk. Comparable exposure and risk characterizations of milk have been reported from India (Kaur et al., 2021; HATTIMARE et al., 2022), Ethiopia (TADESSE et al., 2024), Ghana (Kortei et al., 2022) and Malawi (NJOMBWA et al., 2021), and global intake estimates have been compiled by SAHA TURNA and WU (2021). However, previous Pakistani studies were mostly restricted to single cities or short sampling p",
+      "textSha256": "23dc1e250bb04deac84e3fc7ced81ac5baee84bc50ca8cd17389d11097138c23",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:295a552a4ea7fed42bdf001b61be07d8c3496f32ca6afec9b951fba6ba0fc27e",
+      "text": "Genotoxic and carcinogenic compounds, including aflatoxins, are commonly assessed using the margin of exposure approach. The MOE is determined by dividing the benchmark dose lower confidence limit (BMDL) for aflatoxins by the estimated dietary intake (EDI) of the toxin:\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$\\:MOE=\\frac{BMDL}{EDI}$$\\end{document}",
+      "textSha256": "295a552a4ea7fed42bdf001b61be07d8c3496f32ca6afec9b951fba6ba0fc27e",
+      "section": "Margin of exposure (MOE)",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:2c8f3bc7fafd537e3535b9d2ed145e7e95b75e48196fa4c41efd220427b28818",
+      "text": "The data were analyzed with SPSS version 23 (SPSS Inc, Chicago, IL, USA). Before the analysis, AFM1 concentration data were assessed for normal distribution with the Shapiro-Wilk test and for equality of variances with Levene’s test. Because all 864 observations were above the LOQ (0.018 µg/L), no below-LOD or LOD-to-LOQ observations were present and no imputation or substitution was performed. The independent samples t-test was used to statistically evaluate the differences in Aflatoxin M1 (AFM1) concentrations in milk samples from different provinces. To investigate AFM1 levels within different districts of Punjab and Sindh, Various river belt regions, and farm sizes, an overall one-way ANOVA was conducted. Finally, a stacked bar chart was used to depict the overall average and percentage of non-compliant samples based on the US maximum levels (< 0.5 µg/L), while a line chart depicted monthly trends in AFM1 concentrations. A significance level of p < 0.05 was considered statistically significant.",
+      "textSha256": "2c8f3bc7fafd537e3535b9d2ed145e7e95b75e48196fa4c41efd220427b28818",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:30de237d622e719e8caa2f312c7450d72f91534be76294ebc30ba8605a9d79f3",
+      "text": "Although the estimated cancer risk in this study was 3.2 × 10⁻⁷ per 100,000 individuals per year, suggesting a relatively low individual risk of hepatocellular carcinoma due to AFM1 exposure. These finding are broadly consistent with the results reported by NJOMBWA et al. (2021), who observed CR values of 0.038 and 0.023 per 100,000 for children and adults, respectively (NJOMBWA et al., 2021). In comparison, higher CR values have been reported in other regions such as Greece (0.0036–0.0047 per 100,000), Serbia (0.0007–0.0009 per 100,000), and Italy (0.011–0.057 per 100,000), which can be attributed to variations in AFM1 contamination levels, milk consumption rates, and population health factors, such as hepatitis B prevalence (Trevisani et al., 2006; UDOVICKI et al., 2019). These differences highlight how regional dietary patterns and exposure levels influence the estimated cancer risk.",
+      "textSha256": "30de237d622e719e8caa2f312c7450d72f91534be76294ebc30ba8605a9d79f3",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:3131fa80e538d886a1e17d886b16feced6326dee7991f2917afc9e66938ca470",
+      "text": "To limit the potential health hazards of AFM1 exposure, many international regulatory authorities have defined the maximum permissible levels of AFM1 in milk and dairy products (Sumon et al., 2021). The U.S. Food and Drug Administration (FDA) set an action level of 0.5 µg/L for AFM1 in milk for human consumption (FDA, 2005). The European Union (EU), however, adopted a considerably more stringent maximum limit for milk at 0.05 µg/kg and for milk products for infants at 0.025 µg/kg under Commission Regulation (EU) 2023/915 on maximum levels for certain contaminants in food (EC, 2023a, 2023b). In Pakistan, the Punjab Pure Food Regulations 2018 established a maximum AFM1 limit of 0.5 µg/L in milk, consistent with Pakistan Standard PS-5344-2016 (Amendment 2) of the Pakistan Standards and Quality Control Authority (PFA 2018). The substantial differences between international regulatory thresholds highlight the variability in risk management approaches and emphasize the importance of interpreting AFM1 contamination data within a global food safety framework.",
+      "textSha256": "3131fa80e538d886a1e17d886b16feced6326dee7991f2917afc9e66938ca470",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:333f3ff128d24dc7514be70b50649dc95df036c19a80474c09273fe69be61323",
+      "text": "This calculation provides an estimate of the annual incidence of AFM1-induced hepatocellular carcinoma per 100,000 individuals in the population.",
+      "textSha256": "333f3ff128d24dc7514be70b50649dc95df036c19a80474c09273fe69be61323",
+      "section": "Carcinogenic risk assessment",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:361589173fd5d9381d39511fc070a01fb477172ccbdcc13c744c5dd81d25254d",
+      "text": "AFM1 contamination in milk is not confined to Pakistan and remains a recognized global food safety issue. A study from China revealed that 41% of samples were contaminated with concentrations between 0.32 and 0.50 µg/L (PEI et al., 2009). In Iran, 76.5% of milk samples were contaminated, and 40% exceeded the stringent European Union limit of 0.05 µg/L. Similarly, Ethiopia reported 26.3% of farm-collected milk samples above the FDA levels (Gizachew et al., 2016), while Syria documented 22% of samples exceeding multiple international thresholds. In contrast, India has reported comparatively lower contamination levels, with only 9% of samples exceeding FDA maximum levels (Rastogi et al., 2004). The markedly higher prevalence observed in Pakistan is likely driven by a combination of climatic factors, including elevated temperatures and humidity, alongside traditional farming practices that promote fungal growth in animal feed, particularly under conditions of poor storage and limited mycotoxin surveillance.",
+      "textSha256": "361589173fd5d9381d39511fc070a01fb477172ccbdcc13c744c5dd81d25254d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:38dc71862db05b9da091f122ddcbffd4c9e84a18f311f91036722821246fcacd",
+      "text": "The health risk indicators further emphasize the magnitude of this issue. In the current study, the Hazard Index (HI) values for adults were considerably high, with an overall HI of 25.02, exceeding the safe threshold of 1 and indicating a substantial non-carcinogenic health risks from milk consumption (JECFA, 1999, SHEPHARD, 2008). Female adults consistently showed higher HI values across all districts, with the highest values observed in Hyderabad (34.81) and Sukkar (32.67). These values surpass adult HI estimates reported in Ethiopia (HI: 7.5) (TADESSE et al., 2024), India (HI: 3.57) (HATTIMARE et al., 2022), and Iran (HI: 0.2708–0.307), highlighting a greater risk for the adult population in Pakistan. Such differences may be attributed to varying AFM1 contamination levels and milk consumption patterns across regions. Additionally, the MOE values ranged from 91 to 119, well below the safety threshold of 10,000, pointing to a significant chronic health risk from AFM1 exposure. These findings are in line with studies from Ethiopia (MOE: 150.9–380) (TADESSE et al., 2024), and Ghana (MOE: 197–6666) (Kortei et al., 2022), reaffirming the need for urgent intervention in the Pakistani ",
+      "textSha256": "38dc71862db05b9da091f122ddcbffd4c9e84a18f311f91036722821246fcacd",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:3bcee2d5581a22b9017f1a92c01de6ff80bd5e5b84473498b3ddd28e76ec1804",
+      "text": "For analytical replication, each milk sample was analyzed in triplicate via the ELISA method, and the mean absorbance value was determined for concentration calculation. In cases where the coefficient of variation of the triplicates exceeded 10%, the samples were analyzed again for the sake of accuracy and reliability. To evaluate the inter-assay consistency, a few samples and control standards were analyzed again in ELISA runs on different days.",
+      "textSha256": "3bcee2d5581a22b9017f1a92c01de6ff80bd5e5b84473498b3ddd28e76ec1804",
+      "section": "Aflatoxin M1 quantification",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:3c80c7a59b4eabbe506bfad81f849ad614ff99e871f458c9e99d834651908db5",
+      "text": " systems. These factors make the minimization and control of AFM1 contamination particularly challenging, especially within informal dairy production systems where quality control measures are often limited.",
+      "textSha256": "3c80c7a59b4eabbe506bfad81f849ad614ff99e871f458c9e99d834651908db5",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:3e53fcc4f169f29e42ce7f30a348bff8d4c9daea4d59f1bbab1fb38ed2ddc7c6",
+      "text": "Future research should adopt multi-year surveillance designs to better characterize temporal variability and climate-related trends. Integrated assessment of both feed and milk supply chains is essential to identify contamination sources and critical control points. Expanding geographic coverage and incorporating confirmatory analytical techniques alongside immunoassay screening would further enhance data robustness. Such comprehensive approaches will support the development of evidence-based mitigation strategies and contribute to strengthening dairy safety systems in Pakistan.",
+      "textSha256": "3e53fcc4f169f29e42ce7f30a348bff8d4c9daea4d59f1bbab1fb38ed2ddc7c6",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:44e8360cbe672c9e5c998a3d1fe38a759da79205f7b96be2088ac230a24e9584",
+      "text": "The manufacturer’s specifications and the study’s validation procedures were employed to determine the limit of detection (LOD) and limit of quantification (LOQ) during an ELISA assay to evaluate the analytical sensitivity of the method. The LOD for the assay is 0.005 µg/L, and the LOQ (cut-off for reliable quantification) is 0.018 µg/L. Any sample with an AFM1 concentration below the LOQ is considered non-quantifiable, and any sample that exceeds the AFM1 calibration range is diluted and reanalyzed for final quantification.",
+      "textSha256": "44e8360cbe672c9e5c998a3d1fe38a759da79205f7b96be2088ac230a24e9584",
+      "section": "Aflatoxin M1 quantification",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:4872873c2ece7b43d273a45363f884d37c5318e3d263924ca67f8637a79bbc9e",
+      "text": "The occurrence of AFM1 in milk and dairy products is a significant global concern for multiple reasons: (i) although AFM1 has a lower carcinogenic potential than AFB1, its acute toxicity remains comparable (IQBAL et al., 2015). (ii) AFM1 is highly heat-resistant, meaning conventional processing and storage methods do not effectively reduce its levels in milk and dairy products (CAMPAGNOLLO et al., 2016; Sumon et al., 2021); and (iii) even minimal concentrations of AFM1 can pose serious health risks, especially for individuals with high dairy consumption, such as children, who are particularly vulnerable (SHERIF et al., 2009; Giovati et al., 2015).",
+      "textSha256": "4872873c2ece7b43d273a45363f884d37c5318e3d263924ca67f8637a79bbc9e",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "storage": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:4b1dcf9f9742e8a7247e2611fb940db7e4a0c25288870a2449a326d51f52992c",
+      "text": "The potential cancer risk associated with AFM1 exposure was estimated using carcinogenicity data for aflatoxin B1 (AFB1), assuming that AFM1 possesses approximately one-tenth of AFB1’s carcinogenic potency. According to the Joint FAO/WHO Expert Committee (Joint FAO/WHO Expert Committee on Food Additives, 2023), exposure to 1 ng/kg bw/day of AFB1 could result in up to 0.049 additional liver cancer cases per 100,000 individuals in HBsAg-negative populations and 0.562 cases in HBsAg-positive populations (Additives, 2023). Adjusting for the reduced potency of AFM1, these values were recalculated to 0.0049 and 0.0562 cases per 100,000, respectively ​(Organization, 2018). In Pakistan, the prevalence of HBsAg-positive individuals is estimated at 5%, and HBsAg-negative at 95%, based on national data (ALI et al., 2011). Using these figures, the average cancer potency of AFM1 was calculated as follows:\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$\\:\\mathrm{A}\\mathrm{v}\\mathrm{e}\\mathrm{r}\\mathrm{a}\\mathrm{g}\\ma",
+      "textSha256": "4b1dcf9f9742e8a7247e2611fb940db7e4a0c25288870a2449a326d51f52992c",
+      "section": "Carcinogenic risk assessment",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:4c9802a9d3f4e8ae01f2daa7a41ca692071188c06735bb789664945eb201376a",
+      "text": "The exposure assessment results underscore the severity of the issue. The estimated daily intake (EDI) of AFM1 among adults in this study (4.39–5.71 ng/kg bw/day) was substantially higher than values reported in several other countries, including Croatia (1.15 ng/kg bw/day) (Bilandžić et al., 2014), Hungary (0.022–0.090) (Buzás et al., 2023), Brazil (0.384) (SANTOS et al., 2015), China (0.021–0.023) (Xiong et al., 2021), Albania (0.082–0.096) (Topi et al., 2022), Italy (0.025–0.328), Algeria (0.3245), Bosnia (0.0463), and previous estimates from Pakistan (0.6867–0.9837) (SAHA TURNA and WU, 2021). These elevated intake levels reflect both higher AFM1 concentrations in milk and the relatively high per-capita milk consumption in Pakistan. Notably, females consistently exhibited higher EDIs in this study, largely due to lower average body weight, resulting in greater exposure per unit body mass.",
+      "textSha256": "4c9802a9d3f4e8ae01f2daa7a41ca692071188c06735bb789664945eb201376a",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:58cf818a6c7d47f1968ac1be6366753e6ae09c04b0dbe5b6001c7e2a91159944",
+      "text": "Cancer potency was calculated as 0.006439 cases/100,000 persons/year/ng/kg bw/day.",
+      "textSha256": "58cf818a6c7d47f1968ac1be6366753e6ae09c04b0dbe5b6001c7e2a91159944",
+      "section": "Carcinogenic risk assessment",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:5a1cd43d57539dabdbd279b227fbd080a1cf5d764523543413dfad2a80d7eab1",
+      "text": "Several studies have documented elevated AFM1 contamination levels in milk across developing and subtropical countries, highlighting its significance as a persistent food safety concern. For example, surveys conducted in Pakistan, India, Iran, Bangladesh, and Kenya have reported frequent AFM1 contamination in raw milk from various dairy species, with a substantial proportion of samples exceeding international regulatory limits (Asi et al., 2012; IQBAL et al., 2015; ISMAIL et al., 2016). In Pakistan, previous investigations of raw milk have reported AFM1 contamination prevalence ranging from approximately 60% to over 90%, depending on the region, season, sampling strategy, and analytical method employed (Akbar et al., 2019, 2020). Similarly, studies from Iran and India have demonstrated widespread occurrence of AFM1 in dairy products, particularly under conditions of elevated temperature and inadequate feed storage. These findings collectively support the growing concern regarding chronic dietary exposure to AFM1 in regions with limited mycotoxin control infrastructure.",
+      "textSha256": "5a1cd43d57539dabdbd279b227fbd080a1cf5d764523543413dfad2a80d7eab1",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "storage": 1,
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:66566537b63c91ebb5b54e3cc2f8e4499bf44d34cf2729ac9c90358905a4ebce",
+      "text": "Despite the relatively low estimated lifetime cancer risk, the elevated estimated daily intake, hazard index, and low margin of exposure values observed in the present study indicate that chronic dietary exposure to AFM1 through raw bovine milk (cow and buffalo) remains a significant food safety concern. These findings emphasize the importance of strengthening feed quality management, improving storage practices, implementing routine surveillance, and reinforcing regulatory compliance to reduce AFM1 contamination throughout Pakistan’s dairy supply chain.",
+      "textSha256": "66566537b63c91ebb5b54e3cc2f8e4499bf44d34cf2729ac9c90358905a4ebce",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "storage": 1,
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:6d6f332ef581134f1261d5dfd0f203225fee46ccd6b1f5b33e5c4f5340882e7f",
+      "text": "A reference dose (RfD) value of 0.2 ng/kg bw/day, originally proposed by KUIPER-GOODMAN (1990) based on the TD50 approach and an uncertainty factor of 50,000, was used solely for comparative purposes with earlier literature (KUIPER-GOODMAN, 1990). However, more recent toxicological evaluations by EFSA and JECFA no longer consider fixed tolerable intake values appropriate for aflatoxins because of their genotoxic and carcinogenic properties (Chain et al., 2020). Therefore, the HI values reported in this study should be interpreted cautiously and considered supplementary to the MOE-bas",
+      "textSha256": "6d6f332ef581134f1261d5dfd0f203225fee46ccd6b1f5b33e5c4f5340882e7f",
+      "section": "Hazard index (HI)",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:71100483fd70b901d8efe254397a836f3be66ee42bc2bf0dde2f2851f28e565b",
+      "text": " and buffalo milk. Future studies should collect milk separately from individual animal species to investigate potential differences in AFM1 occurrence between cow and buffalo milk. Because source-level identifiers were not retained in a form that permits assessment of repeated-source clustering, formal adjustment for source-level non-independence was not possible.",
+      "textSha256": "71100483fd70b901d8efe254397a836f3be66ee42bc2bf0dde2f2851f28e565b",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:786b49b058224068f03b7874dc20e0e8165f0a8137854c00b99786d771979f18",
+      "text": "Although the present study included raw bovine milk from both cows and buffaloes, species-specific comparisons of AFM1 contamination were not feasible because milk collected from farms and vendors frequently represented pooled milk from both animal species. The sampling unit was one separately collected raw-milk lot obtained from a selected farm or vendor during a sampling visit. The available sampling records did not retain a defensible species-level count for the pooled versus single-species samples; therefore, we do not report a numerical breakdown that cannot be verified. We have consequently treated the samples as measurements of aggregate raw bovine milk exposure. Because source-level identifiers were not retained in a form that permits assessment of repeat sampling or clustering across visits, the assumption of complete biological independence cannot be verified retrospectively and this has been acknowledged as a limitation. Future studies should collect species-specific samples directly from individual animals or separately identified bulk tanks and retain source identifiers to permit appropriate clustering analyses (IQBAL et al., 2015; Rodríguez-Blanco et al., 2020).",
+      "textSha256": "786b49b058224068f03b7874dc20e0e8165f0a8137854c00b99786d771979f18",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:83f851c80c0d8447dd715083e20776b91dedef8c4acc91ef7038166b407ec737",
+      "text": "as added to each well and incubated in the dark for 15 min. After the final wash, 100 µL of the chromogen solution was added to each well and incubated for 15 min in the dark. Absorbance was then measured after 100 µL of the stop solution was added to each well. The chromogen solution and the stop solution was added in the same order.",
+      "textSha256": "83f851c80c0d8447dd715083e20776b91dedef8c4acc91ef7038166b407ec737",
+      "section": "Aflatoxin M1 quantification",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:872e29523330c528b055a9b9225dd621aac326525df410e42a090c8ecfc28baa",
+      "text": "Further district-level comparisons using one-way ANOVA demonstrated significant intra-provincial variability. In Punjab, higher AFM1 concentrations were recorded in Jhang (0.57 ± 0.21 µg/L) and Jhelum (0.55 ± 0.17 µg/L). In Sindh, Sukkur (0.61 ± 0.18 µg/L) and Hyderabad (0.65 ± 0.20 µg/L) exhibited significantly elevated concentrations (p < 0.0001). No significant differences were observed across farm sizes (p > 0.05), suggesting that AFM1 contamination is widespread and independent of herd size.",
+      "textSha256": "872e29523330c528b055a9b9225dd621aac326525df410e42a090c8ecfc28baa",
+      "section": "Geographical and seasonal variations in AFM1 contamination",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:929ebda74567910ad31518fcb7be2ea6dcbe9e4f4f89d1cf7e133fbcc5cfa4aa",
+      "text": "No direct feed samples were collected in the present study; however, AFM1 levels in milk are a well-established biomarker of AFB1 exposure through contaminated dairy animal feed. Previous studies in Punjab and Sindh have reported extremely high AFB1 contamination in livestock feeds (often 65–95% of samples exceeding the FDA limit of 20 µg/kg), with average concentrations ranging from 36 to 54 µg/kg. Poor storage practices, high ambient temperature and humidity, use of improperly dried concentrates (e.g., cottonseed cake, maize), and incorporation of moldy leftover bread are major contributing factors across both provinces. Regional differences observed here may therefore reflect variations in feed sourcing, storage infrastructure, and climatic conditions between the two provinces (Akbar et al., 2020; Ajmal et al., 2022).",
+      "textSha256": "929ebda74567910ad31518fcb7be2ea6dcbe9e4f4f89d1cf7e133fbcc5cfa4aa",
+      "section": "Geographical and seasonal variations in AFM1 contamination",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "cattle": 1,
+        "storage": 1,
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:9579be89f44272babd1ca7cce184b677e2c397034724442928051c7e6d6e9a0c",
+      "text": "A comprehensive health risk assessment was performed to evaluate the potential risks associated with the consumption of raw milk contaminated with AFM1. Multiple assessment approaches were applied, including the hazard index, margin of exposure, and cancer risk estimation methods (Buzás et al., 2023).",
+      "textSha256": "9579be89f44272babd1ca7cce184b677e2c397034724442928051c7e6d6e9a0c",
+      "section": "Health risk characterization",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:9ee72712b4b8fd777f876150bec9486c5a42a6d820f2ea6389597558c20d9b14",
+      "text": "Pakistan is currently the fifth largest producer of milk in the world. With more than 67 million tonnes of milk produced annually, this figure also correlates with the extensive livestock population and the availability of fresh milk in both urban and rural settings (FAO, 2024). Despite this high production, approximately 97% of the milk in Pakistan is marketed as unprocessed (loose) milk through informal channels, and only about 3% is processed and pasteurized by the formal dairy sector. This informally marketed milk is commonly boiled at household level or converted into traditional dairy products before consumption; however, because AFM1 is heat-stable, household boiling and conventional thermal processing do not substantially reduce its concentration (CAMPAGNOLLO et al., 2016). Milk plays a central role in the diet, particularly during infancy and early childhood, as it provides essential nutrients required for optimal growth and development (LAMBRINI et al., 2021). Due to its widespread consumption across all age groups particularly among children, ensuring the safety and quality of milk is a key public health concern (FLORES-FLORES et al., 2015). However, raw milk is highly s",
+      "textSha256": "9ee72712b4b8fd777f876150bec9486c5a42a6d820f2ea6389597558c20d9b14",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:9ef4af1da90010574e2ce7ae126c706c6f3dffbdfdf97d90d5f48af71bba31ce",
+      "text": "Mycotoxins are worrisome among contaminants because of their detrimental impact on the health of animals and humans. Mycotoxins are naturally produced by filamentous fungi and are low-molecular-weight compounds. Mycotoxins are secondary metabolites (Bennett and Klich, 2003). More than 300 mycotoxins have been identified. Of these mycotoxins, aflatoxins are one of the most dangerous and most commonly found in food supplies (ZAIN, 2011). They are produced mainly by Aspergillus flavus and Aspergillus parasiticus. Foods that are contaminated by these mycotoxins include grains, peanuts, groundnuts, and cottonseeds (ALSHANNAQ and YU, 2017). Among the various identified aflatoxins, B1, B2, G1, G2, and M1 are notable for their high toxicity and potential health hazards to both humans and domesticated animals (ZAIN, 2011).",
+      "textSha256": "9ef4af1da90010574e2ce7ae126c706c6f3dffbdfdf97d90d5f48af71bba31ce",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:9f981d12d7c975670a67926a2d621abf89ad4513ed3790c88e6820d3c33ea2b3",
+      "text": "The findings of this study demonstrates that AFM1 contamination in raw bovine milk (cow and buffalo) during the study period (July 2024–June 2025) in the investigated districts of Pakistan. Most samples exceeded the European Union maximum level and more than half exceeded the FDA action level. Significant geographical and seasonal variations were observed, with the highest contamination levels recorded during the summer months. Although the estimated lifetime cancer risk remained within the risk range used in this assessment, the elevated estimated daily intake, hazard index, and low margin of exposure values indicate potential concern associated with chronic dietary exposure to AFM1. These findings support the need for integrated mitigation strategies, including improved feed quality control and storage practices, routine surveillance, seasonal risk-based interventions, farmer education, and strengthened regulatory enforcement to reduce AFM1 contamination and protect public health.",
+      "textSha256": "9f981d12d7c975670a67926a2d621abf89ad4513ed3790c88e6820d3c33ea2b3",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:a0038a5fe90f6597e3d7193c2968333e12ad000c8b2a3f26ea3795205e16f302",
+      "text": "containers and transported to the laboratory under controlled refrigerated conditions (2–8 °C) to maintain sample integrity and prevent external contamination prior to analysis.",
+      "textSha256": "a0038a5fe90f6597e3d7193c2968333e12ad000c8b2a3f26ea3795205e16f302",
+      "section": "Sample collection",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:a537cea9679598aca74f3e78dfa3515dedd571cc8e5f484d40b8846f21fb801d",
+      "text": "In alignment with the most recent suggestions from the European Food Safety Authority (EFSA) and the Joint FAO/WHO Expert Committee on Food Additives (JECFA), AFM1 risk characterization in the present study primarily relied on the Margin of Exposure (MOE) approach using a BMDL10 value of 0.4 µg/kg bw/day derived from aflatoxin B1 carcinogenicity data. The previously reported RfD-based Hazard Index approach was retained only for comparison with earlier literature.",
+      "textSha256": "a537cea9679598aca74f3e78dfa3515dedd571cc8e5f484d40b8846f21fb801d",
+      "section": "Margin of exposure (MOE)",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:a69705114968220e1f3cc3c05bd2be5b19424e70b978f0b50f976307f854faa4",
+      "text": "This study reinforces the ongoing and widespread problem of Aflatoxin M1 (AFM1) contamination in raw milk across Pakistan, particularly in the provinces of Punjab and Sindh. From a global perspective, the contamination levels observed in this study are alarmingly high. While 38.1% of samples complied with the FDA limit (0.5 µg/L), 99.4% exceeded the European Union maximum limit of 0.05 µg/L, which is applied in many countries with stringent food safety standards. In the broader national and regional context, the AFM1 contamination levels observed in this study (overall mean 0.57 µg/L) are consistent with the widespread problem reported across Pakistan. For example, Jawaid et al. (2015) reported AFM1 contamination in 94% of milk samples collected from Sindh, with 70% exceeding regulatory limits, while ASGHAR et al. (2018) reported a non-compliance rate of 32.7% in Karachi (Jawaid et al., 2015; ASGHAR et al., 2018). Similarly, studies conducted in Punjab reported non-compliance rates between 53% and 71% (Asi et al., 2012). A nationwide survey by Akbar et al. (2019) further confirmed widespread contamination, with nearly 70% of samples from peri-urban regions of major cities including",
+      "textSha256": "a69705114968220e1f3cc3c05bd2be5b19424e70b978f0b50f976307f854faa4",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:a819b08ba996f09653e12f4a5e7d2570f7223c69d97bbd79d2c0963f36728ee1",
+      "text": "while population-level and sex-specific body weights were used as described below (CAMPAGNOLLO et al., 2016). Similar assumptions have been adopted in previous AFM1 exposure studies conducted in Pakistan. Nevertheless, this assumption may introduce a degree of uncertainty into the exposure estimates and should be considered when interpreting the results. For exposure assessment, the average adult was ascribed a body weight of 72 kg when estimating population-level AFM1 intake. In addition, sex-specific body weights of 66 kg for adult males and 59 kg for adult females were incorporated to allow a more refined assessment of exposure variability between demographic groups (World Health Organization, 2016). The inclusion of sex-specific body weights was considered important because lower body weight may result in relatively higher toxin exposure per kilogram body weight despite similar milk consumption patterns. These body weight assumptions were adopted from previously published nutritional and population health studies conducted in Pakistan.",
+      "textSha256": "a819b08ba996f09653e12f4a5e7d2570f7223c69d97bbd79d2c0963f36728ee1",
+      "section": "Estimated daily intake",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:a86a74a145e1b3c16dc2c2552947af7fc97b7fecdbe3aa834a9746539c36f082",
+      "text": "The relatively narrow range of AFM1 concentrations observed among the investigated districts suggests that contamination was broadly distributed across the study area. Because feed and farm-management practices were not directly investigated in the present study, the observed regional pattern cannot be attributed to specific feed ingredients or storage practices. Previous studies in Pakistan have documented AFB1 contamination in livestock feed and have identified contaminated feed ingredients, including cottonseed cake, as potential contributors to AFM1 contamination in milk (Ajmal et al., 2022; Akbar et al., 2020). These factors therefore represent plausible explanations that warrant investigation in future integrated feed–milk studies rather than conclusions derived from the present dataset.",
+      "textSha256": "a86a74a145e1b3c16dc2c2552947af7fc97b7fecdbe3aa834a9746539c36f082",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "storage": 1,
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:b59518ecc1407a8838b81a2c4c3000d9edce56ff3013ab56f3625edd752548ef",
+      "text": "Similar seasonal trends have been observed in Iran, and Croatia, where winter and autumn showed the highest contamination levels (Bilandžić et al., 2014) (Giovati et al., 2015). These contrasting seasonal trends underscore the influence of region-specific climatic conditions and farm management practices, highlighting the need for localized surveillance and year-round mitigation strategies.",
+      "textSha256": "b59518ecc1407a8838b81a2c4c3000d9edce56ff3013ab56f3625edd752548ef",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:b6b3a7aeb929acf7a849e6a78ba6828b15fb86ef8803392b95b538796222523f",
+      "text": "The seasonal patterns observed in this study further support the role of environmental and agricultural factors in influencing AFM1 contamination. Peak AFM1 levels were recorded during the summer- specifically August (0.63 µg/L) in Sindh, and July (0.60 µg/L) in Punjab. Our study observed peak AFM1 concentrations during the summer months (July–August), which coincide with the monsoon season in Pakistan. High temperature combined with elevated humidity during this period likely promotes Aspergillus growth and AFB1 production in animal feed, particularly in improperly stored concentrates and green fodder. This pattern is supported by previous studies suggesting a link between climatic stress and AFM1 contamination (KUMAR et al., 2021; Ajmal et al., 2022). This finding contrasts with several previous studies conducted in Punjab, which reported higher AFM1 levels during winter months and attributed this to the increased use of stored, potentially contaminated feed (HUSSAIN and ANWAR, 2008; Asi et al., 2012). The discrepancy may be explained by several factors specific to the 2024–2025 sampling period and study locations, climatic conditions, feeding practices, regional and management d",
+      "textSha256": "b6b3a7aeb929acf7a849e6a78ba6828b15fb86ef8803392b95b538796222523f",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:bd05a710f6b0426cae133f7b606a9ee359db8280f53a5facacb548b9a8f2fcf3",
+      "text": "Within each district, villages were selected using a multi-stage stratified random sampling approach. First, a list of all major milk-producing villages was obtained from local livestock department records and union council offices. From this sampling frame, 9 villages in Punjab and 12 villages in Sindh were randomly selected proportional to the number of dairy households in each district.",
+      "textSha256": "bd05a710f6b0426cae133f7b606a9ee359db8280f53a5facacb548b9a8f2fcf3",
+      "section": "Sampling plan",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:c21e8a4631d1f6d46dd9bd5fc3ca44a29daacc7c32318569e656085e634e994c",
+      "text": "Although aflatoxin M1 (AFM1) is recognized as a genotoxic and carcinogenic compound for which the Margin of Exposure (MOE) approach is currently recommended by the European Food Safety Authority (EFSA) and the Joint FAO/WHO Expert Committee on Food Additives (JECFA), the Hazard Index (HI) was additionally calculated in the present study to allow comparison with previously published AFM1 exposure studies (EFSA CONTAM Panel et al., 2020). The HI was estimated as the ratio of the Estimated Daily Intake (EDI) to the reference dose (RfD): \\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$\\:HI=\\frac{EDI}{RfD}$$\\end{document}",
+      "textSha256": "c21e8a4631d1f6d46dd9bd5fc3ca44a29daacc7c32318569e656085e634e994c",
+      "section": "Hazard index (HI)",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:c830ef6f20c0c259e7ff5bfbe76069ed6ecb166235e2d10db3772661f9e95add",
+      "text": "thrm{e}\\:\\mathrm{c}\\mathrm{a}\\mathrm{n}\\mathrm{c}\\mathrm{e}\\mathrm{r}\\:\\mathrm{p}\\mathrm{o}\\mathrm{t}\\mathrm{e}\\mathrm{n}\\mathrm{c}\\mathrm{y}=(\\mathrm{H}\\mathrm{B}\\mathrm{s}\\mathrm{A}\\mathrm{g}+\\:\\times\\:\\:\\mathrm{\\%}\\mathrm{P}\\mathrm{o}\\mathrm{p}\\mathrm{H}\\mathrm{B}\\mathrm{s}\\mathrm{A}\\mathrm{g}+)\\:+\\:(\\mathrm{H}\\mathrm{B}\\mathrm{s}\\mathrm{A}\\mathrm{g}-\\:\\times\\:\\:\\mathrm{\\%}\\mathrm{P}\\mathrm{o}\\mathrm{p}\\mathrm{H}\\mathrm{B}\\mathrm{s}\\mathrm{A}\\mathrm{g}-\\:)\\:$$\\end{document}",
+      "textSha256": "c830ef6f20c0c259e7ff5bfbe76069ed6ecb166235e2d10db3772661f9e95add",
+      "section": "Carcinogenic risk assessment",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:c9157ea6e5a94b99e3802243af388c8b6539c65893b60563b406a0d084c6e391",
+      "text": "utput, and representation of different river basins (Ravi, Chenab, Jhelum, and Indus).",
+      "textSha256": "c9157ea6e5a94b99e3802243af388c8b6539c65893b60563b406a0d084c6e391",
+      "section": "Sampling plan",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:cfde6887a87e48d99436feb70ba0cdfa304c6477b19e4510b204d57898fcd4ff",
+      "text": "Early-life and childhood exposure to AFM1 has been linked to notable growth impairments, including lower height-for-age Z scores (KIARIE et al., 2016), reduced birth weight (ABDULRAZZAQ et al., 2003), and decreased height at birth (Giovati et al., 2015), ultimately contributing to stunted growth (Mahdavi et al., 2010). Chronic exposure increases the risk of hepatocellular carcinoma, immune suppression, cirrhosis, and kwashiorkor, further exacerbating health inequalities in vulnerable populations (Bennett and Klich, 2003, AHLBERG et al., 2018). Due to its high toxicity, AFM1 was first categorized by the International Agency for Research on Cancer (IARC) as a Group 2B agent, indicating possible carcinogenic effects on humans (IARC, 2002). This classification was retained in the subsequent IARC evaluation (IARC, 2002), by contrast, AFB1 and naturally occurring mixtures of aflatoxins are classified as Group 1 human carcinogens, and the carcinogenic potency of AFM1 is estimated at only 2–10% that of AFB1(Asi et al., 2012).",
+      "textSha256": "cfde6887a87e48d99436feb70ba0cdfa304c6477b19e4510b204d57898fcd4ff",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:d0a1353ccd993d62d49247c93c89bfb66bfb399b6a8ea0c05a5a54ed8b867a72",
+      "text": "A total of 864 raw milk samples were collected over a 12-month period. Samples were obtained from different farms and milk vendors during each sampling visit. In the study region, it is common practice for farmers and milk vendors to pool milk from both cows and buffaloes before collection and marketing. Consequently, many samples represented pooled raw bovine milk and could not be reliably assigned to a single animal species. Therefore, the study was designed to evaluate AFM1 contamination in raw bovine milk at the population level rather than to compare contamination between cow and buffalo milk. To minimize selection bias, a random number table was used at the village level to determine the order of farm visits each month (Table 1). Therefore, all samples were considered biologically independent. Because the sampling unit was raw bovine milk at the farm/vendor level and pooled cow–buffalo milk was common, the exposure assessment was designed at the aggregate bovine-milk level. No attempt was made to assign the national consumption statistic to cow versus buffalo milk or to calculate species-specific exposure. All milk samples were aseptically collected in sterile 200 mL plastic ",
+      "textSha256": "d0a1353ccd993d62d49247c93c89bfb66bfb399b6a8ea0c05a5a54ed8b867a72",
+      "section": "Sample collection",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:d65f26de7d182bedef4cb74c1ddb46afd13c6225afc2b7525e5c6a38f88869ef",
+      "text": "This study has several limitations that must be considered. The study focused only on raw loose bovine milk samples, excluding processed milk forms such as pasteurized or UHT milk, which may have different contamination levels. This affects the generalizability of the findings to broader dairy consumption. In addition, the study did not assess contamination of animal feed with aflatoxin B1 (AFB1), which is the main source of aflatoxin M1 (AFM1) in milk, thus leaving an important link in the contamination pathway unexplored. The study was conducted over a single year; therefore, inter-annual variability in seasonal patterns could not be assessed. Although a validated ELISA method was used, confirmatory analysis by HPLC or LC-MS/MS was not performed on any samples. This is acknowledged as a limitation, as ELISA methods may be prone to overestimation due to matrix interferences. Furthermore, because milk samples frequently consisted of pooled milk from both cows and buffaloes, species-specific analyses of AFM1 contamination were not feasible. Future studies should collect milk separately from individual animal species to investigate potential differences in AFM1 occurrence between cow",
+      "textSha256": "d65f26de7d182bedef4cb74c1ddb46afd13c6225afc2b7525e5c6a38f88869ef",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:db59f5bd951088c07ab289649aba838d002069be5b4a6e212b41974aff7733c3",
+      "text": "Dairy products can be contaminated with aflatoxin M1 (AFM1), a metabolite of aflatoxin B1 (AFB1), a potent human carcinogen (Jahromi et al., 2025). Dairy cattle ingesting AFB1-contaminated feed metabolize a part of AFB1 to AFM1. This metabolite is excreted through milk. The transfer of AFB1 from feed to milk is 0.6 to 3%, and can be up to 6.2% in high-producing cattle (BRITZI et al., 2013; Rodríguez-Blanco et al., 2020). AFM1 contamination is more prevalent in tropical and subtropical regions due to environmental conditions that strongly favor the growth of aflatoxin-producing fungi and the subsequent contamination of animal feed. Elevated temperatures, high relative humidity, seasonal rainfall, and recurrent drought stress create ideal conditions for fungal proliferation and aflatoxin B1 (AFB1) production in animal feed ingredients such as maize, cottonseed cake, silage, and stored fodder (Fakhri et al., 2019). In many developing countries, including Pakistan, the risk is further exacerbated by inadequate feed storage infrastructure, poor drying practices, limited cold-chain facilities, prolonged feed storage during seasonal shortages, and insufficient routine mycotoxin monitoring",
+      "textSha256": "db59f5bd951088c07ab289649aba838d002069be5b4a6e212b41974aff7733c3",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "drought": 1,
+        "cattle": 1,
+        "storage": 1,
+        "tropical": 1,
+        "feed": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:dd82ce551bf05c1e25e8235b0e2a056ef8ab3125d39489a96f53d592950e1d83",
+      "text": "Regulatory limits alone, however, do not indicate the health burden associated with the AFM1 levels actually present in milk, and quantitative dietary exposure assessment is therefore required. Exposure is commonly expressed as the estimated daily intake (EDI), calculated from the measured AFM1 concentration, per capita milk consumption and body weight, and is then interpreted using three complementary metrics: the hazard index (HI), which compares the EDI with a tolerable daily intake of 0.2 ng/kg bw/day proposed for AFM1 (KUIPER-GOODMAN, 1990); the margin of exposure (MOE), recommended by the European Food Safety Authority for genotoxic carcinogens, where values below 10,000 indicate a health concern (EFSA CONTAM Panel et al., 2020); and the cancer risk (CR), estimated from the cancer potency values derived by the Joint FAO/WHO Expert Committee on Food Additives (Joint FAO/WHO Expert Committee on Food Additives, 2017), which differ almost tenfold between hepatitis B surface antigen 5(HBsAg)-negative and HBsAg-positive individuals. These metrics are particularly relevant to Pakistan, where per capita milk consumption is among the highest in Asia at approximately 231 L per year (IN",
+      "textSha256": "dd82ce551bf05c1e25e8235b0e2a056ef8ab3125d39489a96f53d592950e1d83",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:e85a9eaacf2c434a1b2d462c74ac8617ca1ed7959aae270c0e29503927ae3cf5",
+      "text": "eriods, frequently relied on hazard indices derived from tolerable intake values that are no longer considered appropriate for aflatoxins, and did not combine region-, season- and sex-specific exposure estimates with MOE and cancer-risk characterization. The present study addresses this gap.",
+      "textSha256": "e85a9eaacf2c434a1b2d462c74ac8617ca1ed7959aae270c0e29503927ae3cf5",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:ed3bb5f6e5d96e1f87a2ef54c726399a75e073e6530c8be89fb79720f8d8b90d",
+      "text": " Lahore, Islamabad, Karachi, Peshawar, Muzaffarabad, Gilgit, and Quetta were testing positive for AFM1 (Akbar et al., 2019).",
+      "textSha256": "ed3bb5f6e5d96e1f87a2ef54c726399a75e073e6530c8be89fb79720f8d8b90d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:f4bcc47865afa7663a490fe95450240dffa2f58c7eac8229cba82d6fac71dd61",
+      "text": "where C is the mean AFM1 concentration in milk, IR is the daily milk intake (0.633 L/person/day, derived from 231 L/person/year) and BW is body weight (Haq, 2020). The estimated daily intake (EDI) of AFM1 was calculated using the annual per capita milk consumption in Pakistan (231 L/person/year), equivalent to approximately 0.633 L/day. This value represents national bovine milk consumption rather than exclusively raw milk consumption. In the present study, samples were collected as raw bovine milk (cow and buffalo), and many samples represented pooled milk from both species. Because species-specific milk consumption data could not be matched to the pooled samples, exposure was estimated jointly for raw bovine milk rather than separately for cow and buffalo milk. The national per-capita milk consumption was therefore used as an aggregate consumption proxy for bovine milk exposure. This assumption introduces uncertainty because the consumption statistic is not restricted to the raw milk fraction or resolved by animal species; this limitation was considered when interpreting the exposure estimates. The same milk-intake value was applied consistently across the exposure calculations, ",
+      "textSha256": "f4bcc47865afa7663a490fe95450240dffa2f58c7eac8229cba82d6fac71dd61",
+      "section": "Estimated daily intake",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:f5d17b4c7759a21ab7a20c66b22bf987825dff69ffd067928b5416a362523469",
+      "text": "This study was carried out in Punjab and Sindh, two of Pakistan’s most important milk-producing provinces, to assess regional differences in aflatoxin M1 (AFM1) contamination in milk. Punjab, located in the semi-arid lowland region, is the leading dairy-producing province of Pakistan (Trade Development Authority of Pakistan)(TDAP, 2023). The province is characterized by advanced farming techniques, an extensive livestock population, and modern milk supply chains (Abid et al., 2015). It contributes nearly 57% of the national milk output, making it a critical region for milk safety assessment (Livestock & Dairy-Punjab Government). Sindh, located in the southeastern arid zone, accounts for about 25% of national milk production, according to the Sindh Enterprise Development Fund (SEDF, 2024). Although dairy farming in Sindh is generally more traditional and affected by harsher climatic conditions, the province remains vital for national food security (QURESHI et al., 2024). Four districts were purposively selected from Punjab (Jhelum, Jhang, Mian Channu, and Kot Addu) and three from Sindh (Ranipur, Sukkur, and Hyderabad) based on their high milk production, contribution to provincial o",
+      "textSha256": "f5d17b4c7759a21ab7a20c66b22bf987825dff69ffd067928b5416a362523469",
+      "section": "Sampling plan",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "cattle": 1,
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:fca78e8309026adc6d715928738ca153d67bc873dabfa7720e338fb08c90293d",
+      "text": "The cancer risk was then determined by multiplying this average potency with the Estimated Daily Intake (EDI) of AFM1:\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$\\:\\mathrm{C}\\mathrm{R}=\\mathrm{E}\\mathrm{D}\\mathrm{I}\\:\\times\\:\\:\\mathrm{A}\\mathrm{v}\\mathrm{e}\\mathrm{r}\\mathrm{a}\\mathrm{g}\\mathrm{e}\\:\\mathrm{c}\\mathrm{a}\\mathrm{n}\\mathrm{c}\\mathrm{e}\\mathrm{r}\\:\\mathrm{p}\\mathrm{o}\\mathrm{t}\\mathrm{e}\\mathrm{n}\\mathrm{c}\\mathrm{y}$$\\end{document}",
+      "textSha256": "fca78e8309026adc6d715928738ca153d67bc873dabfa7720e338fb08c90293d",
+      "section": "Carcinogenic risk assessment",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1007/s12550-026-00691-9:fd3a27e1692603edb74a9bd9a10d32cee00a496506d1920bc3cbcde43caffc09",
+      "text": "\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$\\:\\mathrm{A}\\mathrm{v}\\mathrm{e}\\mathrm{r}\\mathrm{a}\\mathrm{g}\\mathrm{e}\\:\\mathrm{c}\\mathrm{a}\\mathrm{n}\\mathrm{c}\\mathrm{e}\\mathrm{r}\\:\\mathrm{p}\\mathrm{o}\\mathrm{t}\\mathrm{e}\\mathrm{n}\\mathrm{c}\\mathrm{y}\\:=\\:(0.0562\\:\\times\\:\\:0.05)\\:+\\:(0.0049\\:\\times\\:\\:0.95)\\:\\:$$\\end{document}",
+      "textSha256": "fd3a27e1692603edb74a9bd9a10d32cee00a496506d1920bc3cbcde43caffc09",
+      "section": "Carcinogenic risk assessment",
+      "source": {
+        "pmcid": "PMC13823794",
+        "doi": "10.1007/s12550-026-00691-9",
+        "url": "https://doi.org/10.1007/s12550-026-00691-9",
+        "title": "Assessment of dietary exposure to aflatoxin M1 through milk consumption in Pakistan",
+        "authors": [
+          "Asif Sultan",
+          "Shinawar Waseem Ali",
+          "Muniba Khaliq",
+          "Adnan Ishtiaq",
+          "Muhammad Rizwan Tariq"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13823794/fullTextXML",
+        "retrievalSha256": "89b1d6a4f400502e99085df7fd504b9770eb664d1b7bbc80dc053c10d0194087"
+      },
+      "conceptVector": {
+        "aflatoxin": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

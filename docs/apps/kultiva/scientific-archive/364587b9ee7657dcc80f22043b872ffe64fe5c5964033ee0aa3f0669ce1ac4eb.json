@@ -1,0 +1,1324 @@
+{
+  "source": {
+    "pmcid": "PMC13848341",
+    "doi": "10.1002/fsn3.72720",
+    "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+    "authors": [
+      "Dila Dönmez",
+      "G. Eric Plum",
+      "Gönül Kaletunç"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+    "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+    "reportSha256": "5b716ab44d7ca4f171285d2a6e0d37330f2423141c33a3d7c51fad086270c452",
+    "run": "48728382378",
+    "sha": "c7a15d304031e4aa682889a9158c08d823d41c34",
+    "scientificValidation": false
+  },
+  "fragments": [
+    {
+      "id": "10.1002/fsn3.72720:087ed53dc163b0d7b0fda7446984adb1ef29bcee28ff3ad26a2df5c369f8900d",
+      "text": "This work was supported by the U.S. Department of Agriculture, USDA NIFA grant #2012‐67017‐30169.",
+      "textSha256": "087ed53dc163b0d7b0fda7446984adb1ef29bcee28ff3ad26a2df5c369f8900d",
+      "section": "Funding",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:0ced1343e673656c5802a544d7ad167c3a7d9b98a86121aea03bf956a5efaad4",
+      "text": "Because the AP hydrogels are greater than 98% water by weight, the polymer matrix is diffuse. An SEM analysis of AP hydrogels by Walkenstrom et al. (2003) found the hydrogel to be “coarse networks of strands.” While the pore size varies with relative polymer composition, the average pore size was reported to be around 1 μm. Pore sizes of hydrogels of just alginate or pectin are much smaller, 100 nm or less. The concentration of curcumin inside the particles is orders of magnitude greater than that outside. If the curcumin release is not restricted either by entanglement or nonionic binding to the polymers, the thermodynamic driving force would be expected to equalize the concentration of curcumin inside and outside the particle. Because the pore size of the AP hydrogel is very large relative to the curcumin molecule, the observation of nonzero retention indicates that curcumin must be entrapped within the particles or noncovalently bound to the polymer matrix. The very large pore size of the AP hydrogels favors the latter case.",
+      "textSha256": "0ced1343e673656c5802a544d7ad167c3a7d9b98a86121aea03bf956a5efaad4",
+      "section": "Encapsulation Efficiency of Curcumin in AP‐Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:0d9e15a95e3ad6eea7b096c9076853e5a04765afc320a34195c06fd1f1ff1828",
+      "text": "For particles produced using the 750 μm nozzle, approximately a 5% decrease both in particle diameter and weight was observed over 7 weeks of storage, whereas circularity remained unchanged (Table 3). The observed particle shrinkage may have resulted from water and/or polymer loss during the first 4 weeks. Although curcumin loss was detectable by assay, it could not account for the observed changes in particle weight and volume.",
+      "textSha256": "0d9e15a95e3ad6eea7b096c9076853e5a04765afc320a34195c06fd1f1ff1828",
+      "section": "Impact of Storage Conditions on Curcumin Retention in AP‐Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:13b2444cdec5403188440d7e19bcc6f5587d3dfb57a05169834d43f2f00c6bb2",
+      "text": "Curcumin loaded AP hydrogel particles were prepared by adding at 5.6 wt% ethanol solution containing dissolved curcumin to the mixed polymer solution. A curcumin solution was prepared by dissolving curcumin powder (0.2 wt%; reported purity, 95%) in ethanol (99.8 wt%).",
+      "textSha256": "13b2444cdec5403188440d7e19bcc6f5587d3dfb57a05169834d43f2f00c6bb2",
+      "section": "Preparation of Alginate–Pectin Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:16b88f189ae3398ef46fba9a0667bdc52639313f35e8c86badeb4142dbad45e3",
+      "text": "Overall, the findings demonstrate the potential of AP hydrogels as versatile carriers for the protection and storage of curcumin and provide insights into encapsulation systems to be used for beverages in low pH environments. The approaches to encapsulation and quantification of retention of curcumin developed in this study may be extended to the encapsulation and characterization of a broad range of poorly water‐soluble hydrophobic compounds in hydrogels.",
+      "textSha256": "16b88f189ae3398ef46fba9a0667bdc52639313f35e8c86badeb4142dbad45e3",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:16f6eaf2c75dab249b6515410abd873f9ece377470eecc7a7497925e9a8373bb",
+      "text": "g droplet formation at the nozzle, combined with insufficient solution viscosity to prevent material redistribution during the fall into the curing bath.",
+      "textSha256": "16f6eaf2c75dab249b6515410abd873f9ece377470eecc7a7497925e9a8373bb",
+      "section": "Size and Shape of Alginate‐Pectin Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:1764187267e84a528b881cab3765eb32dc9356672d7cf582b8fdc1b43fa3ecf1",
+      "text": "Curcumin retention was monitored for 7 weeks in approximately 2 g of AP hydrogel particles stored in 250 mL of 0.1 M citric acid–citrate buffer at pH 3 and 4°C. These conditions simulated storage in a mildly acidic refrigerated beverage (Cho et al. 2017; Sari et al. 2012). At each sampling point, the amount of curcumin extracted from stored particles was compared with that extracted from freshly prepared particles. Mean particle mass and diameter were also measured to assess swelling or shrinkage. Samples were visually inspected for mold growth throughout storage.",
+      "textSha256": "1764187267e84a528b881cab3765eb32dc9356672d7cf582b8fdc1b43fa3ecf1",
+      "section": "Curcumin Retention During Storage",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:18bb3ceebcd28c33af88acb48b3c1084a99d3f921d88894217daf35cb5e44b1d",
+      "text": "The size and shape of the particles were determined by measurement of at least 20 individual particles. Unless otherwise stated, all experiments were performed in triplicate (n = 3 independent hydrogel preparations), and results are reported as mean ± standard deviation. Error bars in the figures represent standard deviations. ANOVA was used to assess differences in average diameter, circularity, and weight across weeks 0, 4, 5, and 7. Tukey's post hoc test was used for multiple comparisons, with significance set at (p < 0.05). All analyses were performed using OriginPro 2020 (OriginLab Corporation, Northampton, MA, USA).",
+      "textSha256": "18bb3ceebcd28c33af88acb48b3c1084a99d3f921d88894217daf35cb5e44b1d",
+      "section": "Statistical Analyses",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:20d20cb90aece73ded8ea64810b3e9786790f7bcc0839a89671675dff19b8856",
+      "text": "This study aimed to develop an effective and reproducible approach for encapsulating curcumin in pH‐triggered AP hydrogel particles and accurately determining curcumin encapsulation efficiency and retention during storage by employing an effective solvent. The objectives were to encapsulate, extract, and quantify curcumin for determination of encapsulation efficiency and evaluation of retention under conditions representative of low pH beverages. The effects of partial drying and rehydration on curcumin retention were also investigated to assess drying as a potential strategy for improving storage stability.",
+      "textSha256": "20d20cb90aece73ded8ea64810b3e9786790f7bcc0839a89671675dff19b8856",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:23392f9fd2b5822ae768d63ea6f3f542fe25e1e4b5dfcf08ad22101b1ff48dff",
+      "text": "Encapsulation technologies protect bioactive compounds from degradation, improve aqueous dispersibility, and enable controlled release. Hydrogels have attracted particular interest because their three‐dimensional polymer networks can entrap and stabilize sensitive compounds while permitting tunable release profiles (Guo and Kaletunç 2016; Li and Mooney 2016; Rysenaer et al. 2023). Natural biopolymers such as alginate and pectin are promising encapsulation materials because they are low‐cost, biocompatible, biodegradable, non‐toxic, thermally stable, and capable of adjustable gelation (Bi et al. 2022; Leong et al. 2016; Li et al. 2021; Rysenaer et al. 2023). Both are widely used in the food and pharmaceutical industries and are approved by regulatory agencies, including the U.S. Food and Drug Administration (FDA), for microencapsulation because of their Generally Recognized as Safe (GRAS) status (Generally Recognized as Safe (GRAS) 2023; Li and Mooney 2016).",
+      "textSha256": "23392f9fd2b5822ae768d63ea6f3f542fe25e1e4b5dfcf08ad22101b1ff48dff",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:25491620d2c5c2ad8d8bead9b07c80b92dfd00e023cbe6443c7738d3f83d0bf5",
+      "text": "The nozzle‐to‐buffer distance was adjusted to produce spherical particles (Guo and Kaletunç 2016). An electric field was applied between the nozzle and curing solution to deflect the droplet stream and minimize particle aggregation. Droplets were dispensed from a height of 7 cm into gently stirred buffer to initiate gelation and particle curing. Stirring speed and applied voltage were adjusted to minimize aggregation. Particles were cured for 2 h under gentle stirring.",
+      "textSha256": "25491620d2c5c2ad8d8bead9b07c80b92dfd00e023cbe6443c7738d3f83d0bf5",
+      "section": "Preparation of Alginate–Pectin Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:277e8fdfb7c4b3f4c90ffc87e8a1dac35a71dce33a7a1bc2a8341cc45a94192d",
+      "text": "Curcumin retention, R, was determined by comparing the amount of curcumin recovered from AP hydrogel particles with that recovered from the AP–curcumin solution used to produce the particles. Encapsulation efficiency was defined as the initial retention measured immediately after curing and before storage.",
+      "textSha256": "277e8fdfb7c4b3f4c90ffc87e8a1dac35a71dce33a7a1bc2a8341cc45a94192d",
+      "section": "Determination of Curcumin Retention in Alginate–Pectin Hydrogels",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:2cec0f4cf571c94e47006e63ab245616b74c880f75441be8a2c75f1e5f897dfd",
+      "text": "Alginate–pectin (AP) solutions were prepared in distilled water at a total gum concentration of 1.1 wt%, consisting of 82% sodium alginate, 9% rapid‐set pectin, and 9% slow‐set pectin. Ethanol was added at 5.6 wt% for preparation of curcumin‐free blank particles to achieve the same conditions with curcumin‐loaded particle preparation. The polymer powders were dissolved by mixing for approximately 300 s with an immersion blender (Model WSB33X, Waring, Torrington, CT, USA).",
+      "textSha256": "2cec0f4cf571c94e47006e63ab245616b74c880f75441be8a2c75f1e5f897dfd",
+      "section": "Preparation of Alginate–Pectin Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:31776ed841d8608d1b7cae01864612eaa297e79a573a780daa76aed1c9f78eb3",
+      "text": "Particle aggregation during production was observed, particularly when orifices smaller than 450 μm were used. Similar observations were reported by De Soricellis et al. (2025) for PLGA particles containing encapsulated curcumin. Although the mechanism has not been investigated in detail, aggregation at smaller orifice sizes may result from shorter inter‐droplet distances where the droplet stream contacts the stirred curing solution.",
+      "textSha256": "31776ed841d8608d1b7cae01864612eaa297e79a573a780daa76aed1c9f78eb3",
+      "section": "Size and Shape of Alginate‐Pectin Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:375e6fa0ec7768249ba4413d4d779f54b5829d02325983bab5d11026b8fe4fd8",
+      "text": "Figure 2 shows that particle‐size distributions broadened with increasing nozzle‐orifice diameter, as indicated by the increased standard deviation of particle diameter. This broadening may reflect greater variability in droplet formation at the nozzle or greater susceptibility to deformation at the air‐buffer interface (Guo and Kaletunç 2016) and before complete gelation, which would be expected to take longer as particle size increases.",
+      "textSha256": "375e6fa0ec7768249ba4413d4d779f54b5829d02325983bab5d11026b8fe4fd8",
+      "section": "Size and Shape of Alginate‐Pectin Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:3afa7c2549fe83800631ed0159fd981cf2cfe74fc5853faad07f37b6f3f6ab96",
+      "text": "Dila Dönmez: investigation, writing – review and editing, formal analysis, data curation, writing – original draft. G. Eric Plum: conceptualization, investigation, methodology, writing – review and editing, formal analysis, data curation, supervision. Gönül Kaletunç: conceptualization, investigation, writing – review and editing, formal analysis, project administration, supervision, methodology, funding acquisition, resources.",
+      "textSha256": "3afa7c2549fe83800631ed0159fd981cf2cfe74fc5853faad07f37b6f3f6ab96",
+      "section": "Author Contributions",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:3b2cff538741ec91da5f59ccd47f5c9fe7e59aa7da0cc2e6d23d328316204021",
+      "text": "Curcumin retention in alginate–pectin (AP) hydrogel particles was monitored under conditions simulating a refrigerated acidic beverage (pH 3 buffer). These conditions were selected because the studied AP hydrogels undergo a gel–sol transition at pH 3.5 (Higuita‐Castro et al. 2012), and investigation of low pH conditions is relevant to the stability of hydrogels during processing and storage of food products. Under pH conditions as might be encountered in the human intestine, AP will be in solution. This pH responsivity provides the basis for AP hydrogel potential applications for targeted delivery. Investigation of acidic conditions lower than pH 2 is unnecessary because curcumin, alginate, and pectin each lack functional groups titratable below pH 3.5.",
+      "textSha256": "3b2cff538741ec91da5f59ccd47f5c9fe7e59aa7da0cc2e6d23d328316204021",
+      "section": "Impact of Storage Conditions on Curcumin Retention in AP‐Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:3cc14640de66b0379a67215e24ed58f6eabfb6e29ad65eb4b8eef1c444f50208",
+      "text": "Vibration‐assisted prilling was used to produce AP hydrogel particles because it enables controlled droplet formation and reproducible production of particles with narrow size distributions and uniform geometry (De Soricellis et al. 2025). An encapsulator (BÜCHI B‐390, Flawil, Switzerland) delivered the AP solution from a pressurized reservoir through nozzles with diameters of 300, 450, 750, or 1000 μm into a collection vessel containing pH 1.2 KCl buffer (0.1 M KCl and HCl). A vibrating membrane disrupted the liquid stream to generate droplets. The membrane frequency and solution flow rate were adjusted to produce discrete droplets. Flow rate was determined gravimetrically by recording the mass dispensed over a measured period. The operating conditions for each nozzle are provided in Table 1.",
+      "textSha256": "3cc14640de66b0379a67215e24ed58f6eabfb6e29ad65eb4b8eef1c444f50208",
+      "section": "Preparation of Alginate–Pectin Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:3f1ccb4140c365a61e806d9522bd97556b46679c6e8241f172832eeb21261464",
+      "text": "e linear range of the calibration curve (Figure 1). The efficiency of curcumin encapsulation is determined by spectroscopic comparison of 1‐butanol extracts from AP hydrogels and the solution used to prepare them as described in Section 2.6. The 1‐butanol extraction approach can be extended to other hydrophobic center/hydrophilic shell encapsulations.",
+      "textSha256": "3f1ccb4140c365a61e806d9522bd97556b46679c6e8241f172832eeb21261464",
+      "section": "Encapsulation Efficiency of Curcumin in AP‐Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:41bd6f2841449205ad06868e37f564281bd7f5036788378e81305853741a7b33",
+      "text": "Many bioactive compounds with potential food and pharmaceutical applications are poorly soluble in water. Although they may be dispersed after dissolution in less polar solvents, they commonly crystallize or form amorphous aggregates or precipitates. These forms have limited bioavailability, whereas stable encapsulation within a polymer matrix can prevent aggregation and maintain the compound in a solution‐like state during storage and delivery (Ganesh et al. 2018; Yang et al. 2024).",
+      "textSha256": "41bd6f2841449205ad06868e37f564281bd7f5036788378e81305853741a7b33",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:47f19fe636e7ff5fb2edcdb590b780b588940c798b79db07a10e85d78bb07c5b",
+      "text": "The effects of partial drying followed by rehydration on properties of particles were investigated. Figure 5 shows the effects of drying and rehydration on AP hydrogel particle size. Regardless of the initial particle size, drying at 32.8% RH reduced particle diameter. Photomicrogracphs of curcumin containing particles produced with a 750 nozzle exhibited visually that particle color gets darker due to increasing curcumin concentration within the particle as a result of partial drying (Figure 6). Partially dried particles retained 43%–56% of their original diameter. After rehydration, particle diameters remained comparable to those of the partially dried particles within the experimental error, indicating that rehydration did not increase particle volume. This limited recovery may have resulted from collapse of the hydrogel structure upon drying. Partial drying also altered particle shape, as indicated by decreased circularity (Figure 7). Circularity decreased further after rehydration, particularly for particles produced using 750 and 1000 μm nozzles. These results indicate that dehydration and rehydration induced shrinkage was anisotropic, reducing particle circularity.",
+      "textSha256": "47f19fe636e7ff5fb2edcdb590b780b588940c798b79db07a10e85d78bb07c5b",
+      "section": "Effect of Controlled Drying for Long‐Term Storage of AP Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:4e39325ef73036ad6ab7b86e90d989177d98e60c69294360b6ab7f1134ddde15",
+      "text": "As shown in Figure 4, under the storage conditions of pH 3 and 4°C, curcumin retention decreased by approximately 20% during the first 2 weeks and then remained stable within the margin of error for the subsequent 5 weeks. This trend was similar across all four particle sizes. Hydrogel particles under the storage conditions developed mold growth after 15 weeks. A similar storage stability for AP hydrogels encapsulating anthocyanins was reported for disc and spherical‐shaped particles of different alginate‐to‐pectin ratios (Guo and Kaletunç 2016).",
+      "textSha256": "4e39325ef73036ad6ab7b86e90d989177d98e60c69294360b6ab7f1134ddde15",
+      "section": "Impact of Storage Conditions on Curcumin Retention in AP‐Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:5b7734af67ff4a0ee40ee4e4f12ad91417ef4efcd283a9256faf9ae3a925e21b",
+      "text": "Curcumin has limited solubility in water (0.6 μg/mL) but dissolves in organic solvents, including ethanol and 1‐butanol, at approximately 10–15 mg/mL (Kurien et al. 2007; Cui et al. 2021). Earlier studies in our laboratory showed that a maximum amount of curcumin that can be extracted by using ethanol as a solvent was 86% (Gielink 2020). Buffer‐saturated 1‐butanol was selected as the extraction solvent because it dissolves curcumin effectively and forms a biphasic system that facilitates separation of the curcumin‐containing organic phase from the hydrated hydrogel matrix. Pre‐equilibration with the aqueous buffer also minimizes solvent–water exchange and improves extraction reproducibility. The solvent is relatively safe and does not require special handling (Fisher Scientific SDS 2021).",
+      "textSha256": "5b7734af67ff4a0ee40ee4e4f12ad91417ef4efcd283a9256faf9ae3a925e21b",
+      "section": "Determination of Curcumin Concentration",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:65cc61aba2bc8b69bb393c1b5bead40f81f8dbf196e41fd853e9b9e737a8f53b",
+      "text": "Curcumin retention was calculated using Equation (3): (3) R%=ApAr·100%=WcpWcr·100%=wcpwbwcrwb·100%=wcpwcr·100% In Equation (3), R% is the percentage retention of curcumin, Wcp is the curcumin weight fraction in the hydrogel particles, Wcr is the curcumin weight fraction in the reference AP–curcumin solution, and Ap and Ar are the absorbances of extracts from the particles and reference solution, respectively. Because the extinction coefficient cancels in the retention calculation, its numerical value is not required to determine the percentage retention of curcumin.",
+      "textSha256": "65cc61aba2bc8b69bb393c1b5bead40f81f8dbf196e41fd853e9b9e737a8f53b",
+      "section": "Determination of Curcumin Retention in Alginate–Pectin Hydrogels",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:6bdac1bd232c451d80f18268086e6f92bb96558df84204bb17254d56c193d868",
+      "text": "Alginate–pectin (AP) hydrogels exhibit enhanced mechanical strength, gel stability, and encapsulation performance compared with other hydrogel systems (Bhattacharya et al. 2024; Flamminii et al. 2021; Guo et al. 2018; Guo and Kaletunç 2016; Stach and Kolniak‐Ostek 2023). Alginate and low‐methoxyl (LM) pectin form hydrogels in the presence of divalent cations, whereas high‐methoxyl (HM) pectin requires sugar for gelation (Ćorković et al. 2021; Guo and Kaletunç 2016). Moreover, mixtures of alginate and pectin exhibit synergistic gelation at pH values below 4, depending on their ratio (Higuita‐Castro et al. 2012). AP hydrogels also exhibit pH‐responsive behavior, undergoing a reversible gel‐to‐solution transition as pH increases and the reverse transition as pH decreases (Guo and Kaletunç 2016; Guo et al. 2018). This property makes them suitable for the targeted delivery of bioactive nutrients, therapeutic agents, and viable microorganisms in food, pharmaceutical, and nutraceutical applications (Guo et al. 2018; Guo and Kaletunç 2016; Madziva et al. 2005; Rysenaer et al. 2023).",
+      "textSha256": "6bdac1bd232c451d80f18268086e6f92bb96558df84204bb17254d56c193d868",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:6f667d15ca7542ec9c8a327913598b5792b0fb963b3ec4cb28344f1f9a52844c",
+      "text": "Because particle dimensions were obtained from two‐dimensional images, circularity was used as a proxy for sphericity. Circularity was approximated using Equation (1): (1) Circularity=4πareaperimeter2≅2dmindmaxdmin2+dmax2",
+      "textSha256": "6f667d15ca7542ec9c8a327913598b5792b0fb963b3ec4cb28344f1f9a52844c",
+      "section": "Size and Shape of Alginate–Pectin Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:702f6bd15e2e231fd26a27bcf31a211d5b43a4333f79191f57037df4124913b0",
+      "text": "A calibration curve (Figure 1) was prepared over the expected concentration range by dissolving weighed quantities of curcumin powder in weighed quantities of buffer‐saturated 1‐butanol. Samples were transferred to 1‐cm path‐length fused‐silica cuvettes and analyzed with a UV–Vis spectrophotometer (Cary 5000, Agilent Technologies, USA) from 800 to 200 nm. The maximum absorbance wavelength, 430 nm, was selected for quantification.",
+      "textSha256": "702f6bd15e2e231fd26a27bcf31a211d5b43a4333f79191f57037df4124913b0",
+      "section": "Determination of Curcumin Concentration",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:73aca3e81ccb05e4d801bf0dd31b547ae42613f1617132d594e454c6728a890f",
+      "text": "The amount of curcumin is determined from the experimental parameters using Equation (2) (2) wc=AwbEl where A is the absorbance, l is the pathlength (cm), wc and wb are the weights of curcumin and buffer‐saturated butanol (g), respectively, and E is the extinction coefficient with units gcgb−1cm−1, which simplifies to cm−1.",
+      "textSha256": "73aca3e81ccb05e4d801bf0dd31b547ae42613f1617132d594e454c6728a890f",
+      "section": "Determination of Curcumin Retention in Alginate–Pectin Hydrogels",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:73e283e6f7107e223dd534d199cc3a83de6a426211ffc10610ad9097eefe9e66",
+      "text": "Encapsulation in polymer matrices is a promising strategy for delivering bioactive materials in food and pharmaceutical applications by protecting them from degradation during processing and storage, improving the dispersal of marginally soluble compounds, and enabling targeted delivery. In this study, curcumin, a hydrophobic compound, dissolved in ethanol was successfully encapsulated with encapsulation efficiencies above 90% in alginate–pectin hydrogel particles by utilizing the miscibility of ethanol and water. A novel extraction method using buffer‐saturated 1‐butanol was developed for the quantitative recovery of curcumin from aqueous AP solutions and AP hydrogels facilitating accurate assessment of curcumin encapsulation efficiency and retention. The particles retained approximately 80% of the initial curcumin during 7 weeks of storage at pH 3 and at 4°C. Partial drying, investigated as a strategy to stabilize the particles at moisture levels sufficient to deter microbial growth, did not affect initial retention, although moderate curcumin loss occurred during subsequent rehydration.",
+      "textSha256": "73e283e6f7107e223dd534d199cc3a83de6a426211ffc10610ad9097eefe9e66",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:740b7db40cb79568fb958eb191d6e57559ad928058a18628965addca946defe7",
+      "text": "Applying Beer's law using this extinction coefficient, the curcumin concentration in the 1‐butanol phase can be determined and the concentration in the hydrogel particles calculated therefrom. The approach for determination of curcumin retention described in Section 2.6 does not require explicit determination of curcumin concentration, thereby reducing experimental error. It does require that the curcumin concentration be within the linear range of the assay, which is confirmed from the calibration curve (Figure 1).",
+      "textSha256": "740b7db40cb79568fb958eb191d6e57559ad928058a18628965addca946defe7",
+      "section": "Determination of Curcumin Concentration",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:786cbe3889d0ec9ace447c4a0cb8e046a5fc71030458d6a21820a44f0bff7423",
+      "text": "The ratio of 1‐butanol to sample mass was kept constant at 1 g butanol per gram of AP solution or hydrogel particles. If this ratio differs between samples, an additional correction factor is required.",
+      "textSha256": "786cbe3889d0ec9ace447c4a0cb8e046a5fc71030458d6a21820a44f0bff7423",
+      "section": "Determination of Curcumin Retention in Alginate–Pectin Hydrogels",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:7a08861d8afa3de2d7d39d8c524c1f178c71457e27d3e43e5048e71ad8f7e0a4",
+      "text": "Particle diameter measurements were used to assess conformity with the expected spheroidal geometry. Circularity was estimated from two diameter measurements obtained from two‐dimensional particle images, assuming that the particles were randomly oriented on the glass surface during imaging. Under the additional assumption of rotational symmetry, circularity was used as a proxy for sphericity. Particles produced with all nozzle sizes were nearly spherical, with or without curcumin. The results in Figure 3 indicate that average particle circularity decreased with increasing nozzle diameter above 600 μm, independent of curcumin presence. The decreasing circularity may be attributed to increasing gravitational force with particle size leading to deformation upon crossing the gas–liquid boundary. Similar observations have been reported previously for alginate–pectin hydrogel particles, whose shape was affected by the distance between the nozzle and collection‐bath surface and by solution flow rate as related to increasing force at the liquid contact surface (Chan et al. 2009; Guo and Kaletunç 2016). Alternatively, deformation may reflect a slight deviation from spherical geometry durin",
+      "textSha256": "7a08861d8afa3de2d7d39d8c524c1f178c71457e27d3e43e5048e71ad8f7e0a4",
+      "section": "Size and Shape of Alginate‐Pectin Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:7c1b24b2f3d7b84a33862f19fb7a43f39583c9d1effe938c8dfb579224b3eb33",
+      "text": "Measurement of curcumin encapsulation efficiency and retention in AP hydrogels was enabled by a novel and higher accuracy extraction and quantification method. Extraction with buffer saturated 1‐butanol provides a better approach to separate curcumin from aqueous solution and hydrogels for accurate quantification.",
+      "textSha256": "7c1b24b2f3d7b84a33862f19fb7a43f39583c9d1effe938c8dfb579224b3eb33",
+      "section": "Encapsulation Efficiency of Curcumin in AP‐Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:84a7c5e9fcbc5e933ea020377a2d8ba6fadc0ced53b29d9d853f0edffceb1468",
+      "text": "Images were analyzed with ImageJ software (Schneider et al. 2012). Particle diameters were measured in two directions corresponding to the apparent minimum and maximum diameters (dmin and dmax). The mean particle size for each batch was calculated from measurements of at least 20 particles.",
+      "textSha256": "84a7c5e9fcbc5e933ea020377a2d8ba6fadc0ced53b29d9d853f0edffceb1468",
+      "section": "Size and Shape of Alginate–Pectin Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:85450d50d9f5b6b7b447df812cc00f3c6f24a27e6a276ed49a9cdc55718f9864",
+      "text": "The extinction coefficient was determined from the slope of absorbance at 430 nm versus curcumin mass concentration, expressed as grams of curcumin per gram of 1‐butanol solution. A calibration curve was prepared between 0 and 30 μg curcumin/g butanol, over which the curve is linear defines the applicable range of Beer's law and the working range of the assay. Linear regression within the working range produced (R 2 = 0.998) and an extinction coefficient E430 = 1.23 × 105 g butanol (g curcumin·cm)−1, which simplifies to cm−1.",
+      "textSha256": "85450d50d9f5b6b7b447df812cc00f3c6f24a27e6a276ed49a9cdc55718f9864",
+      "section": "Determination of Curcumin Concentration",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:94b528ffe785ec723d2ce29bd2774757e68e0c9bb2ead77215cd31a6a3dd518e",
+      "text": "Absorbance values for curcumin standards prepared directly in buffer‐saturated 1‐butanol were compared to values obtained after extraction. The mean analytical recovery was (99.6% ± 1.8%), confirming the accuracy and reproducibility of the extraction and spectrophotometric method.",
+      "textSha256": "94b528ffe785ec723d2ce29bd2774757e68e0c9bb2ead77215cd31a6a3dd518e",
+      "section": "Determination of Curcumin Concentration",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:970fe3fcfb80a0dad6ddb9e2fe2a28735d2aff41a08bcad8588170aac2368d88",
+      "text": "The effect of partial drying on curcumin retention was evaluated in alginate–pectin hydrogel particles produced using a 750‐μm nozzle. Drying did not affect curcumin percent retention (Table 4). However, rehydration resulted in an approximately 20% decrease in curcumin retention relative to freshly prepared particles. Curcumin was initially distributed uniformly throughout the spherical particles. During drying, shrinkage caused the solid boundary to move inward. When dry particles were placed in 1‐butanol for extraction, curcumin remaining on the surface may still have been measured. However, structural changes during rehydration may have promoted curcumin redistribution and even loss.",
+      "textSha256": "970fe3fcfb80a0dad6ddb9e2fe2a28735d2aff41a08bcad8588170aac2368d88",
+      "section": "Curcumin Retention in Rehydrated Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:9e29496821f39a622a8f01b5aa73b4019e67eed7be50e19bb1732a678adb8044",
+      "text": "Curcumin, a polyphenolic compound abundant in turmeric, has potential antioxidant, anti‐inflammatory, wound‐healing, antimicrobial, and anticancer effects (Palazzo 2013; Sood et al. 2023; Zheng et al. 2017). It is also considered low in toxicity and has been classified as Generally Recognized as Safe (GRAS) by the FDA, even at high intake levels (Cheng et al. 2001; Generally Recognized as Safe (GRAS) 2023; Zheng et al. 2017). However, its use is limited by poor water solubility (0.6 μg/mL), instability under neutral and alkaline conditions, and rapid degradation upon exposure to light, heat, and oxygen (del Castillo et al. 2015; Li et al. 2015; Kurien et al. 2007). These properties result in low bioavailability and limit its effectiveness in food and pharmaceutical applications (Hewlings and Kalman 2017). Encapsulation of curcumin in AP reversible gels studies in our laboratory showed that photodegradation rate constant can be reduced 10 times compared to that of curcumin in solution (Gielink 2020).",
+      "textSha256": "9e29496821f39a622a8f01b5aa73b4019e67eed7be50e19bb1732a678adb8044",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:9e41fb50febd976835ed4b0e337374588b13282dd3b52c4429599cdf7b894f61",
+      "text": "AP hydrogels have been used to encapsulate probiotics, resveratrol, folic acid, anthocyanins, olive‐leaf phenolics, and polyphenols, improving compound stability, encapsulation efficiency, bioavailability, controlled release, or probiotic viability under simulated gastrointestinal conditions (Bhattacharya et al. 2024; Flamminii et al. 2021; Guo et al. 2018; Hu et al. 2021; Madziva et al. 2005; Zhang et al. 2022). AP hydrogels have also protected *Trichoderma* spp. from viability loss while enabling sustained release in soil (Ngulela et al. 2024).",
+      "textSha256": "9e41fb50febd976835ed4b0e337374588b13282dd3b52c4429599cdf7b894f61",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:9fa114055c23e456c2f0b177d9c227baad4cb511095a29ea9797826805e57b91",
+      "text": "The effects of encapsulation conditions on hydrogel‐particle size and shape have been documented (Chan et al. 2009; Guo and Kaletunç 2016) when produced by extrusion droplet methods. In this study, vibrationally assisted extrusion was used to produce AP hydrogel particles over a range of 800 and 2000 μm by using nozzles between 300 and 1000 μm (Figure 2). However, particle diameter did not increase linearly with nozzle diameter. For nozzle diameters of 450 μm or less, particle diameters were approximately three to four times the nozzle diameter, whereas larger nozzles produced particles approximately twice the nozzle diameter. A similar trend was observed for particles containing encapsulated curcumin (Figure 2).",
+      "textSha256": "9fa114055c23e456c2f0b177d9c227baad4cb511095a29ea9797826805e57b91",
+      "section": "Size and Shape of Alginate‐Pectin Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:aaaa71b4b89d5b43f7f53f771ea26fbb815a8dfac072d575cdd3507b2320dda1",
+      "text": "olvent is essential for accurate quantification. A reliable and reproducible method is needed to extract and quantify hydrophobic compounds from hydrophilic gels.",
+      "textSha256": "aaaa71b4b89d5b43f7f53f771ea26fbb815a8dfac072d575cdd3507b2320dda1",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:b926a67bb98b2a5e9331cd33969ca2f47f2e2a2d91a0f40ea1e151b1bd05982d",
+      "text": "Curcumin‐loaded AP hydrogel particles were placed in a sealed desiccator at 30°C and 32.8% relative humidity (RH), maintained using a saturated magnesium chloride (MgCl2) solution. Particles were partially dried to below 40% RH, a condition reported to inhibit microbial activity (Labuza et al. 1970). The sizes of partially dried particles were measured and compared with those of fresh particles. The effect of partial drying on curcumin retention was evaluated using approximately 1.8‐mm fresh particles produced with a 750‐μm nozzle. Freshly prepared particles served as the reference. The particles were completely dissolved in 0.1 M phosphate buffer (pH 7.0) within 2 h (Wang et al. 1997). Buffer‐saturated 1‐butanol was then added to extract the curcumin, and the upper phase was analyzed after 24 h. Curcumin absorbance was measured for extracts from fresh and partially dried particles.",
+      "textSha256": "b926a67bb98b2a5e9331cd33969ca2f47f2e2a2d91a0f40ea1e151b1bd05982d",
+      "section": "Partial Drying and Rehydration of Alginate–Pectin Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:bbe3d80984327551aa3a34db9a87dd6ae137d59f859ad45a5686204f3b2c6bdc",
+      "text": "Previous studies of encapsulation of curcumin in various hydrogel systems and curcumin stability during storage showed comparable retention to our studies over 3–4 weeks of storage (Yan et al. 2023; Wu et al. 2022; Peng et al. 2020). The results of our investigation and the other studies reported in the literature highlight that the compatibility of encapsulation matrix and storage conditions is critical for minimizing curcumin loss during storage.",
+      "textSha256": "bbe3d80984327551aa3a34db9a87dd6ae137d59f859ad45a5686204f3b2c6bdc",
+      "section": "Impact of Storage Conditions on Curcumin Retention in AP‐Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:be0147a95691355ef6f4d4c03519917b2d6d363c161c36a30d5f94d4ff5fc93e",
+      "text": "Reducing water activity below 0.4 limits microbial growth (Beuchat 1983; Goneli et al. 2010). Therefore, storage under lower water activity is an effective strategy for extending the storage stability of hydrogels. Complete drying rendered the particles brittle and compromised their integrity; therefore, a water activity of 0.328 was selected to establish partial‐drying conditions (Guo and Kaletunç 2016). In this study, partial drying was explored as a means to extend the shelf life of curcumin‐containing AP hydrogel particles. Weight and diameter of particles dried over a saturated MgCl2 solution to an equilibrium water activity of 0.328 at 30°C were measured.",
+      "textSha256": "be0147a95691355ef6f4d4c03519917b2d6d363c161c36a30d5f94d4ff5fc93e",
+      "section": "Effect of Controlled Drying for Long‐Term Storage of AP Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:bfb76b25fdb29311ad89736c23379b25732afcbff3e442d38ad7beff0894201a",
+      "text": "After extraction, the upper 1‐butanol phase was carefully transferred to a quartz cuvette for UV–Vis analysis. Spectra were recorded from 200 to 800 nm to assess curcumin concentration and potential compositional changes. No changes in spectral shape were observed, indicating that curcumin did not undergo detectable aggregation, degradation, or reaction during encapsulation, storage, or extraction.",
+      "textSha256": "bfb76b25fdb29311ad89736c23379b25732afcbff3e442d38ad7beff0894201a",
+      "section": "Extraction of Curcumin From Alginate–Pectin Hydrogels",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:cf318f1b2e0fd9dc821c9c01337751610c8836595ded5ca23433aa9ddbda2f12",
+      "text": "Sodium alginate (Manugel GMB, DuPont, Wilmington, DE, USA; viscosity, 110–270 mPa·s for a 1% solution; average molecular weight, approximately 240–300 kDa; M:G ratio, approximately 40:60) and two high‐methoxyl pectins (rapid‐set and slow‐set grades; Pretested Pectin, TIC Gums, White Marsh, MD, USA) were used as the encapsulating polymers. Curcumin powder (Akay Flavours & Aromatics Pvt. Ltd., Kerala, India) had a reported purity of approximately 95%; the remaining 5% comprised other curcuminoids or unidentified constituents. All other reagents were analytical grade and purchased from Fisher Scientific (Waltham, MA, USA).",
+      "textSha256": "cf318f1b2e0fd9dc821c9c01337751610c8836595ded5ca23433aa9ddbda2f12",
+      "section": "Materials",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "text": "The authors declare no conflicts of interest.",
+      "textSha256": "d844552709650c02c406fe2e7d85f119e5f568f5b961c18fbe8c40b221d29086",
+      "section": "Conflicts of Interest",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:e092f7ed3549de8a67535a72d89b2ab1da1c3cf46af727fcc6044797b276ffed",
+      "text": "Because 1‐butanol is partially miscible with water, it was pre‐equilibrated with the curing buffer solution. A distinct upper phase of buffer saturated 1‐butanol formed and was decanted for the extraction procedure. The AP–curcumin mixture, either before gelation or as hydrogel particles, was placed in a glass vial and weighed. Buffer‐saturated 1‐butanol was added at a ratio of 1 g butanol per gram of AP solution or hydrogel particles. A standardized extraction period of 24 h was used based on the preliminary experiments conducted.",
+      "textSha256": "e092f7ed3549de8a67535a72d89b2ab1da1c3cf46af727fcc6044797b276ffed",
+      "section": "Extraction of Curcumin From Alginate–Pectin Hydrogels",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:e1aecc5d9e73c4cbcbb049138bc531d52270063c6733444238703fa7bb4a61a1",
+      "text": "Extrusion‐based techniques, particularly vibration‐assisted methods, provide consistent and controllable approaches for producing hydrogel particles (Ćorković et al. 2021; Guo and Kaletunç 2016; Guo et al. 2018; Whelehan and Marison 2011). Although alginate–pectin mixtures have been used to encapsulate hydrophilic compounds, few studies have examined their use for hydrophobic compounds such as curcumin (Gielink 2020; Sattarahmady et al. 2016; Zhang et al. 2022). Accurate quantification of encapsulated compounds is essential for determining encapsulation efficiency. Storage stability under acidic conditions is also important because many food and nutraceutical products, including fruit‐based beverages, dressings, and probiotic formulations, have low pH values (Manoj et al. 2023). Previous studies quantified curcumin using hydrogel disruption with a high‐pH buffer followed by ethanol or methanol extraction and reported encapsulation efficiencies of 71%–93% (Sattarahmady et al. 2016; Zhang et al. 2022; Shaikh and Barik 2023). These values may represent the true encapsulation efficiency or may reflect incomplete extraction of curcumin from the hydrogel. Thus, selecting an appropriate s",
+      "textSha256": "e1aecc5d9e73c4cbcbb049138bc531d52270063c6733444238703fa7bb4a61a1",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:e3e38a8e976e86ddc8ef65acad676a817c5ec4826c6dc7fe867d5d374320bcf1",
+      "text": "Partially dried particles were rehydrated in pH 1.2 KCl buffer for 48 hours to determine the effect of rehydration on particle size and curcumin retention.",
+      "textSha256": "e3e38a8e976e86ddc8ef65acad676a817c5ec4826c6dc7fe867d5d374320bcf1",
+      "section": "Partial Drying and Rehydration of Alginate–Pectin Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:e6d24a11dec33949222c4fd086f0bc17507b3e84cea8cb41fa1fb18d1ebfeefa",
+      "text": "An ethanol‐based extraction method previously conducted in our laboratory for curcumin‐loaded alginate–pectin hydrogels achieved a maximum extraction efficiency of 86% ± 2% (Gielink 2020). A true extraction requires the analyte to be dislodged from specific binding or entrapment and separated from the encapsulant. Ethanol accomplishes the former but fails the latter requirement. Although curcumin solubility is similar in ethanol and 1‐butanol, because ethanol is fully miscible in water, whereas saturated 1‐butanol forms a separate phase, it leads to a more accurate determination of encapsulated curcumin amount. When the hydrogel particles are transferred to buffer‐saturated 1‐butanol, curcumin is drawn out of the aqueous environment of the hydrogel into the separate butanolic phase for determination of encapsulation efficiency or retention. Extraction of curcumin into a separate phase has an additional advantage over ethanol extraction. By adjusting the volume of 1‐butanol relative to the volume of aqueous solution or hydrogel, the dynamic range of the assay can be extended. The accessible range of the assay is limited only by absorbance of curcumin in the extract falling within th",
+      "textSha256": "e6d24a11dec33949222c4fd086f0bc17507b3e84cea8cb41fa1fb18d1ebfeefa",
+      "section": "Encapsulation Efficiency of Curcumin in AP‐Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:ea6957a228b4575246883006468686e4d46d678792a79e293baabc7305bb619b",
+      "text": "Alginate–pectin hydrogels exhibited curcumin encapsulation efficiencies exceeding 90% (Table 2), indicating that 91%–98% of the curcumin in the original solution was retained within the particles. Encapsulation efficiency appeared independent of nozzle diameter and, consequently, particle size. Notably, curcumin encapsulation efficiency was nearly fourfold higher than that reported for anthocyanins, which are hydrophilic compounds, in AP hydrogels (Guo et al. 2018). For hydrophilic compounds, encapsulation efficiency is typically governed by the concentration equilibrium between the hydrogel particles and the surrounding solution (Guo et al. 2018). The high encapsulation efficiency observed for curcumin likely results from its low affinity for water. Once curcumin, initially solubilized in ethanol, is entrapped within the hydrogel matrix, it diffuses minimally into the surrounding aqueous phase, resulting in high encapsulation efficiency and retention.",
+      "textSha256": "ea6957a228b4575246883006468686e4d46d678792a79e293baabc7305bb619b",
+      "section": "Encapsulation Efficiency of Curcumin in AP‐Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1002/fsn3.72720:fbcc8d3998d5c4b078a6dc94cf291f685323764c6218466671353b78cba6be33",
+      "text": "After separation from the buffer, particles were collected on Whatman No. 1 filter paper using a Büchner funnel and vacuum pump. The particles were transferred to microscope slides and photographed with a digital microscope (Celestron Model 44325, Torrance, CA, USA). A millimeter‐scale ruler included in each image provided an internal length standard.",
+      "textSha256": "fbcc8d3998d5c4b078a6dc94cf291f685323764c6218466671353b78cba6be33",
+      "section": "Size and Shape of Alginate–Pectin Hydrogel Particles",
+      "source": {
+        "pmcid": "PMC13848341",
+        "doi": "10.1002/fsn3.72720",
+        "url": "https://doi.org/10.1002/fsn3.72720",
+        "title": "Curcumin Encapsulation in Alginate–Pectin Hydrogels: Entrapment, Recovery, and Quantification of a Hydrophobic Compound Within a Hydrophilic Biopolymer Matrix",
+        "authors": [
+          "Dila Dönmez",
+          "G. Eric Plum",
+          "Gönül Kaletunç"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "52cdf5391b555d2f09ae6407f586a3b51283333d3e8b444db253ebd99981c299",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13848341&retmode=xml",
+        "retrievalSha256": "9c6a780bb454ca888b82242b63e672bd79f95bff6538c0eaa0628bde3ba3be7c"
+      },
+      "conceptVector": {},
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

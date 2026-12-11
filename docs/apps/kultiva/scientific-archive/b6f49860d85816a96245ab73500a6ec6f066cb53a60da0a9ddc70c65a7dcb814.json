@@ -1,0 +1,1451 @@
+{
+  "source": {
+    "pmcid": "PMC13822309",
+    "doi": "10.3389/fmicb.2026.1992240",
+    "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+    "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+    "authors": [
+      "Fernando Fernando",
+      "Dhiraj Krishna",
+      "Petra Elisabeth Petersen",
+      "Maria Marjunardóttir Dahl",
+      "Olav Vadstein",
+      "Debes Hammershaimb Christiansen",
+      "Ingrid Bakke"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+    "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+    "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fmicb.2026.1992240:00b5d6e9d42cb7922b248404b8914864daa797c9bc32e87a209d2e781baa3b89",
+      "text": "Although PRV-1 is highly prevalent in Norwegian farmed Atlantic salmon (Moldal et al., 2025), we detected it in only 6 of 50 biofilters, at low abundances. Meanwhile, ISAV-HPR0 was detected in 11 biofilters. By comparison, SGPV was considerably less prevalent, detected in just 3 of 50 biofilters. Since IPNV-, ISAV-HPR0-, and PRV-1-infected fish can shed virus particles into the water (Kannimuthu et al., 2023; Weli et al., 2021), the detection of these viruses in the biofilters could be attributable to mechanical entrapment of viral particles from recirculating water, rather than active replication within the biofilm. This may also partly explain the low viral abundance, as viral replication strictly depends on viable host cells. Our qPCR assays targeted nucleic acids and could not assess viability. Studies on the survival and interactions of fish-pathogenic viruses with microbial biofilms remain limited and require further investigation. On the other hand, previous studies have shown that biofilms can host bacteriophages due to the abundance of their bacterial hosts (Dion et al., 2020; Peter et al., 2023), and biofilms can be a reservoir for virions (Skraber et al., 2009).",
+      "textSha256": "00b5d6e9d42cb7922b248404b8914864daa797c9bc32e87a209d2e781baa3b89",
+      "section": "Occurrence of pathogens in biofilters",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:04845e04a33f2039ad66bcbe1af1dbc599e016fc8bf4f8ebd1163e860568cd27",
+      "text": "The bacterial communities were characterized using Illumina amplicon sequencing of the 16S rRNA gene. The V3-V4 region of the 16S rRNA gene was amplified with Illumina adapter-linked primers Ill-345F (5′-CCTACGGGNGGCWGCAG-3′) and Ill-805R (5′-GACTACNVGGGTATCTAAKCC-3′). The PCR reactions (25 μL) consisted of 1 μL of a DNA extract as template (1:50 diluted), 0.2 mM of each dNTP (VWR), 0.3 μM of each primer, 0.02 units/μL of Phusion HS DNA polymerase, and 1 × HF Phusion buffer (Thermo Fisher Scientific, USA). The cycling conditions were: 98 °C for 45 s, followed by 28 thermocycles (98 °C for 15 s, 55 °C for 15 s, 72 °C for 15 s), and a final extension at 72 °C for 5 min. Amplicons were assessed by 1% agarose gel electrophoresis before normalization and purification, using the SequalPrep Normalization Plate Kit (Thermo Fisher Scientific, USA) according to the kit protocol. The normalized amplicons were uniquely barcoded using Nextera XT Index Kit v2 (Illumina, USA). Each indexing PCR (total volume of 25 μL) consisted of 2.5 μL of purified amplicons, 2.5 μL of each indexing primer, and the same master mix used in the initial PCR step. The indexing PCRs were run for 8 cycles (98 °C for 5",
+      "textSha256": "04845e04a33f2039ad66bcbe1af1dbc599e016fc8bf4f8ebd1163e860568cd27",
+      "section": "Preparation of amplicon sequencing libraries",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:075f01b664188bde5313977ff1200c779be0be04889a27c8b6fadf650e15a369",
+      "text": "The sequencing reads were processed using USEARCH v11 (Edgar, 2010), following the recommended pipeline by the developer. Briefly, reads were truncated at the first base with a quality score below Q30, merged, and then trimmed to remove primer-binding sites. The merged reads were quality-filtered and dereplicated to obtain unique sequences using default settings. Denoising using the Unoise3 algorithm (Edgar, 2016a) was performed to infer amplicon sequence variants (ASVs) from those unique sequences. During this process, chimeras and sequences with fewer than eight reads in the dataset were removed. Merged reads were subsequently mapped to the denoised ASVs to obtain sample-specific read counts. Taxonomic classification of ASVs was performed using the SINTAX classifier (Edgar, 2016b) with the RDP training set v19 (Wang and Cole, 2024) as the reference database and a bootstrap cutoff of 0.5. Nonbacterial taxa, e.g., archaea and eukaryotic ASVs, were excluded. One contaminating ASV from the genus Cellulosimicrobium, which accounted for more than 90% of the reads in the DNA-extraction blanks but less than 0.008% on average in the biofilter samples, was excluded. Further, samples with a",
+      "textSha256": "075f01b664188bde5313977ff1200c779be0be04889a27c8b6fadf650e15a369",
+      "section": "Processing of amplicon sequencing data",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:08859bc6eb8f06d8fd35356c078c71148ea25831322c13bc382affd614657e51",
+      "text": "The qPCR and reverse transcription qPCR (RT-qPCR) reactions were performed using TaqPath™ 1-Step RT-qPCR Master Mix (Thermo Fisher Scientific, USA). Each reaction (10 μL) contained 4 × TaqPath 1-step RT-qPCR Master Mix (containing the RT enzyme mix), 2 μL of undiluted template nucleic acid (1:20 diluted template for 16S rRNA gene assay), and a final concentration of 1 μM of each forward and reverse primer and 0.2 μM of the agent-specific hydrolysis probe. For all DNA pathogens (Table 2), the RT step was excluded. The standard curve was established by performing qPCR with serially diluted synthetic DNA standards (gBlocks™, Integrated DNA Technologies, USA) as templates to generate a four-point standard curve in duplicate, which was included in each plate run. Because we did not measure nucleic acid extraction and reverse-transcription efficiencies for the RNA target, the values reported in this study represent estimated copy number rather than absolute pathogen counts in the sample.",
+      "textSha256": "08859bc6eb8f06d8fd35356c078c71148ea25831322c13bc382affd614657e51",
+      "section": "Quantification of pathogens in RAS biofilters using qPCR",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:0ba41ada3ee82cfdfeba2e2cfd53c6ead66f2f62ef4f362271570d12a768c5c2",
+      "text": "Biofilters are essential for nitrification in RAS. Mature biofilters also help maintain a favorable microbial environment by resisting invasion by fast-growing planktonic heterotrophs that can be detrimental to fish (Fernando et al., 2026). Nevertheless, multiple studies have raised concerns that biofilter-associated biofilms may also serve as reservoirs for pathogenic microorganisms, including bacteria and viruses (Bastos Almeida et al., 2022; Blancheton et al., 2013; Schoina et al., 2022). This concern arises from the substantial heterotrophic microbial biomass in the biomedia-biofilm (Blancheton et al., 2013). Moreover, several fish bacterial pathogens have been shown to form biofilms on inert surfaces, including Aeromonas hydrophila (Cai and Arias, 2017), Flavobacterium columnare (Cai et al., 2013), F. psychrophilum (Vidal et al., 2020), and Piscirickettsia salmonis (Levipan et al., 2022). Compared with the planktonic state, the biofilm matrix protects resident microbes, including pathogens, from disinfectants, antibiotics, and other stressors, thereby enhancing their survival (Sharma et al., 2023). In addition, biofilm formation prevents microbes with a doubling time longer th",
+      "textSha256": "0ba41ada3ee82cfdfeba2e2cfd53c6ead66f2f62ef4f362271570d12a768c5c2",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:0c6b5effaaa44224617038684e052d6ef5b55de45821314c719e94d3eb0de976",
+      "text": "Sample collection started between February and May 2024. For moving-bed biofilters (MBBF), the plastic biomedia were collected from the biofilters and gently rinsed with molecular-grade water to remove traces of rearing water and its associated bacteria. This was done to minimize the carryover of planktonic microbes and to recover microbial samples associated with the biofilm. For fixed-bed biofilters (FBBF), the plastic biomedia were inaccessible due to being sealed with a plate. Therefore, the sludge from the biofilter backwash was used instead. However, we managed to retrieve both the biomedia and sludge from four fixed-bed biofilters. The backwash water from the fixed-bed biofilter was collected with the appropriate sampling containers. After approximately 10 min of settling, sludge from the vessel’s bottom (approximately 1 mL) was collected with a sterile Pasteur pipette, transferred to centrifuge tubes, briefly centrifuged, and the resulting pellet was recovered.",
+      "textSha256": "0c6b5effaaa44224617038684e052d6ef5b55de45821314c719e94d3eb0de976",
+      "section": "Sample collection and preservation",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:1cb5f46f0355f5e11e7fbf30af1dd9dc702acee2575f564a013833272bac5bc7",
+      "text": "For each biofilter, three replicate samples were collected and stored in separate collection tubes. Each tube contained a generous amount of the homemade nucleic acid preservation (NAP) buffer described by Camacho-Sanchez et al. (2013). Biomedia were stored in a 50-mL molecular-grade centrifuge tube containing 25 mL of NAP buffer; sludge samples were stored in a 25-mL tube containing 12.5 mL of NAP. For each replicate, a few pieces of biomedia or sludge (approximately 1 mL) were collected in each tube. NAP is an ammonium-sulfate-based buffer containing the metal chelator EDTA. In multiple studies, the buffer has been reported to perform comparably to, or better than, commercially available buffers across multiple performance parameters (Menke et al., 2017; Mordant and Kleiner, 2021; Silva et al., 2021; Wu et al., 2021). Unlike Longmire’s buffer or Zymo’s DNA/RNA Shield, the buffer does not act as a lysis agent, preventing premature lysis of microbial cells during preservation. The samples in the buffer from the RAS facilities were returned to the laboratory in an insulated container with cooling packs and stored in a fridge at 4 °C until processing in May 2024. The metadata associa",
+      "textSha256": "1cb5f46f0355f5e11e7fbf30af1dd9dc702acee2575f564a013833272bac5bc7",
+      "section": "Sample collection and preservation",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:1e0a2a51b4da3218b53dac2ccd5184158e200dec08a33622e97e8721b006c576",
+      "text": "Whether RAS biofilters harbor pathogenic microbes remains poorly characterized. Previous studies have indicated the potential presence of bacterial pathogens in the RAS biofilter-biofilm using partial 16S rRNA gene sequencing (Bastos Almeida et al., 2022; Drønen et al., 2022; Martins et al., 2013) or the biochemical identification kit (King et al., 2004). These studies were each restricted to a single RAS unit or facility, offering only narrow insight into pathogen prevalence. Furthermore, partial 16S rRNA sequencing and biochemical identification have insufficient taxonomic resolution and specificity and are not suitable for detecting pathogens (Bose and Moore, 2023; Jaspers and Overmann, 2004; Verma et al., 2019). While authorities and farmers frequently perform pathogen screening using qPCR, these efforts primarily focus on water and fish tissue samples and seldom extend to biofilter media. We aimed to better understand the prevalence and abundance of selected pathogenic bacteria and viruses in commercial freshwater RAS biofilters using quantitative PCR assays by sampling multiple facilities across a broad geographic range. In addition, we characterized the associated bacterial ",
+      "textSha256": "1e0a2a51b4da3218b53dac2ccd5184158e200dec08a33622e97e8721b006c576",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:2463a2297c658ac3c32b7d7b4030cc6b51d396f429074d324c5a7cee5cb1f569",
+      "text": "The qPCR analysis revealed a very low prevalence of Yersinia ruckeri and Ca. Branchiomonas cysticola in the biofilters, whereas amplicon sequencing did not detect either genus. This low prevalence of Y. ruckeri contrasts with the findings of Riborg et al. (2022), who detected this species when screening biofilm from Norwegian freshwater salmon hatcheries. This discrepancy may be attributable to increased vaccination against yersiniosis in recent years, which is believed to have contributed to the reduced prevalence of the pathogen in Norwegian aquaculture (Moldal et al., 2025). Overall, our combined qPCR and amplicon sequencing results suggest that Yersinia spp. (including Y. ruckeri) and Ca. Branchiomonas cysticola had a limited presence in freshwater RAS biofilters.",
+      "textSha256": "2463a2297c658ac3c32b7d7b4030cc6b51d396f429074d324c5a7cee5cb1f569",
+      "section": "Occurrence of pathogens in biofilters",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:2b1b66e17cde564d745915a5ab1399400e6f3f4cb851b6ab38fe6320b32e4ec4",
+      "text": " s, 50 °C for 20 s, and 72 °C for 20 s). The indexed amplicons (libraries) were assessed using agarose gel electrophoresis, normalized, and purified as described above. The purified libraries were then pooled (20 μL each) and concentrated using the Amicon® Ultra 0.5 mL Centrifugal Filters 30 K (Merck, USA) following the manufacturer’s protocol. The concentration of the pooled libraries was determined using the NanoDrop™ One (Thermo Fisher Scientific, USA), and their quality was assessed by agarose gel electrophoresis. The pooled amplicon library was sent to the Norwegian Sequencing Center for paired-end sequencing (2 × 300 bases) on the Illumina MiSeq System with MiSeq Reagent Kits v3 (Illumina, USA). The sequencing generated 15.6 million paired raw reads, of which 14.7 million pairs (94.2%) were successfully merged with a mean merged length of 464 bp.",
+      "textSha256": "2b1b66e17cde564d745915a5ab1399400e6f3f4cb851b6ab38fe6320b32e4ec4",
+      "section": "Preparation of amplicon sequencing libraries",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:2fd117ab85bbc4ddc311412e5a5cd320753cc86b7e9d9307ed3484e184a2245d",
+      "text": "We screened the dataset for genera known to include pathogens of Atlantic salmon, including Aeromonas, Branchiomonas, Flavobacterium, Moritella, Mycobacterium, Pasteurella, Piscirickettsia, Photobacterium, Pseudomonas, Tenacibaculum, Renibacterium, Yersinia, Aliivibrio, Francisella, and Vibrio. Strictly marine pathogenic genera were included, as a few of the systems had previously operated under brackish conditions. The Flavobacterium spp. ASVs were queried against reference 16S rRNA gene sequences of pathogenic species using the Basic Local Alignment Search Tool for Nucleotide Sequences (BLASTn) with a 100% identity threshold.",
+      "textSha256": "2fd117ab85bbc4ddc311412e5a5cd320753cc86b7e9d9307ed3484e184a2245d",
+      "section": "Processing of amplicon sequencing data",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:3461a793ee995e78197ef3132497a83288d74406bd28e05ca99b2dd5a61f3de1",
+      "text": "The RNA-to-DNA ratio in the nucleic acid extracts ranged from 0.11 to 4.11 (median 1.23) (Figure 1). The ratio differed significantly among the three sample groups (F2,31.6 = 32.44; p < 0.001; Figure 1). The moving-bed biomedia-biofilm had a 1.61-fold higher RNA-to-DNA ratio relative to fixed-bed biomedia-biofilm (CI: 1.04–2.47; t61.7 = 2.53; p = 0.014). Fixed-bed biomedia-biofilm had a 1.65-fold higher ratio than fixed-bed sludge (CI: 1.25–2.19; t87.9 = 4.08; p < 0.001).",
+      "textSha256": "3461a793ee995e78197ef3132497a83288d74406bd28e05ca99b2dd5a61f3de1",
+      "section": "Pathogen prevalence and estimated abundance in RAS biofilters",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:3779402e58f89363ab13136208a6c92cd4ed2923d7856499cb83d42beae7c3ed",
+      "text": "an the hydraulic retention time from being diluted out of the system, allowing them to persist.",
+      "textSha256": "3779402e58f89363ab13136208a6c92cd4ed2923d7856499cb83d42beae7c3ed",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:384a0e408f6d635f779cabd28240a3be6666dfc2d0dbf94dab2fbd06f96b5853",
+      "text": "Viral and bacterial pathogens in the biofilters were detected and quantified by qPCR. Based on the report on the national health status of Norwegian farmed salmon (Sommerset et al., 2023), seven pathogens posing a significant challenge to the production of Atlantic salmon smolts were prioritized. We selected three bacterial pathogens: Y. ruckeri, F. psychrophilum, and Ca. B. cysticola; and four viral pathogens: IPNV, ISAV, PRV-1, and SGPV (Table 2). In addition, qPCRs were performed with primers specific for the 16S rRNA gene. The primers and probe were designed by Liu et al. (2012)—F: 5′-CCTACGGGDGGCWGCA-3′; R: 5′-GGACTACHVGGGTMTCT AATC-3′. Detection used a TaqMan hydrolysis probe with a fluorophore, sequence, and quencher as follows (6-FAM-CAGCAGCCGCG GTA-MGB-NFQ, Thermo Fisher Scientific, USA). The quantification of the 16S rRNA gene served as (1) confirmation of qPCR success, (2) a proxy for bacterial load in the extracted nucleic acids, and (3) a normalization reference for estimating relative abundance of bacterial pathogens in the community.",
+      "textSha256": "384a0e408f6d635f779cabd28240a3be6666dfc2d0dbf94dab2fbd06f96b5853",
+      "section": "Quantification of pathogens in RAS biofilters using qPCR",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:4090b0896a02371cee29ed24e771455c5255006015c89c6c777cde471072fd5f",
+      "text": "ted with the dataset is presented in Supplementary material 1.",
+      "textSha256": "4090b0896a02371cee29ed24e771455c5255006015c89c6c777cde471072fd5f",
+      "section": "Sample collection and preservation",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:49e5e5a27996392308e0e13a4c6612ac06cacff133cda74642656c926d17089d",
+      "text": "her Apex System (Thermo Fisher Scientific, USA). The extracted DNA and RNA quantities were measured using the Invitrogen Qubit 4 Fluorometer (Thermo Fisher Scientific, USA) with two separate kits: the Qubit dsDNA High Sensitivity Assay Kit and the Qubit RNA High Sensitivity Assay Kit (Thermo Fisher Scientific, USA).",
+      "textSha256": "49e5e5a27996392308e0e13a4c6612ac06cacff133cda74642656c926d17089d",
+      "section": "Sample processing and nucleic acid extractions",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:5ea8c213982bdd7a25db791b9b795d726133011e923b88a231287c97e8022f34",
+      "text": "We detected viral pathogens across facilities and biofilters. Among the viral pathogens, IPNV was the most frequently detected, occurring in 16 of the 50 biofilters, albeit at low abundances (maximum estimate: 0.3 copies ng−1 DNA). From 2015 to 2024, outbreaks of IPNV at marine and hatchery sites combined in Norway decreased from 30 to 13 cases, but the virus has been detected at more facilities in 2024 than in previous years (Moldal et al., 2025). IPNV is known for being highly environmentally stable and can survive outside the host for extended periods, including prolonged persistence in water and resistance to a range of physical and chemical conditions (MacKelvie and Desautels, 1975; Tu et al., 1975). This may partly explain the high prevalence observed in the study.",
+      "textSha256": "5ea8c213982bdd7a25db791b9b795d726133011e923b88a231287c97e8022f34",
+      "section": "Occurrence of pathogens in biofilters",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:662cd28624a172cb4eaa466ebb3160de881ab04dd1fcf0720b57e9414410d93a",
+      "text": "This study indicates that although RAS biofilters may contain pathogens, their estimated abundance was generally low. One possible explanation could be selection for K-strategist bacteria (K-selection) within the biofilter environment, where high bacterial numbers relative to substrate (i.e., fierce competition) could disfavor fast-growing microbes (r-strategists) (Vadstein et al., 2018). Interestingly, Flavobacterium was ubiquitous, with relative abundances exceeding 10% in several samples. This persistence may reflect the genus’s adaptive capacity, including enhanced resistance to starvation (Arias et al., 2012; Sundberg et al., 2014) and the ability to degrade complex macromolecules (Gavriilidou et al., 2020; Lian et al., 2025). Nevertheless, persistent low-level pathogens in biofilms could contribute to disease emergence if husbandry or environmental conditions change (e.g., stressed fish). Our cross-sectional data cannot test this, and longitudinal studies linking biofilter pathogen levels to fish health are needed.",
+      "textSha256": "662cd28624a172cb4eaa466ebb3160de881ab04dd1fcf0720b57e9414410d93a",
+      "section": "Occurrence of pathogens in biofilters",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:667f140491096c1e47fae5589490515c2ac5b0688dc013780c11c5be984bb172",
+      "text": " library size below 15,000 reads were excluded from downstream analysis. The final dataset included 109 samples with a median read depth of 84,946 reads.",
+      "textSha256": "667f140491096c1e47fae5589490515c2ac5b0688dc013780c11c5be984bb172",
+      "section": "Processing of amplicon sequencing data",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:685acd2928cfa017a633761084a757366747f3c5ceb002764f0125306e814002",
+      "text": "All sample processing and qPCR were performed at the Faroese Food and Veterinary Authority (FFVA). For samples from the moving-bed biofilter, the biomedia were retrieved from the NAP buffer, gently rinsed with molecular-grade water, then cut into pieces and inserted into ZR BashingBead Lysis Tubes (Zymo Research, USA) containing a mixture of 0.1- and 0.5-mm beads. The buffer can interfere with nucleic acid extraction and PCR; therefore, washing was necessary to limit carryover. For samples from the fixed-bed biofilter, the sludge was repelleted by centrifugation, and approximately 0.2 mL was transferred to the lysis tube. The lysis tubes containing the samples were then placed in a cooled tube rack and homogenized using a tissue homogenizer (TissueLyser II) for 2 min at 30 Hz (1800 oscillations per min). The lysis step was repeated four times; between cycles, the rack was rotated, and samples rested for 3 min. The total nucleic acid (both DNA and RNA) was co-purified from the lysate using a MagMAX™ Viral/Pathogen Ultra Nucleic Acid Isolation Kit (Thermo Fisher Scientific, USA) following the manufacturer’s instructions, and the procedure was performed semi-automatically on a KingFis",
+      "textSha256": "685acd2928cfa017a633761084a757366747f3c5ceb002764f0125306e814002",
+      "section": "Sample processing and nucleic acid extractions",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:6c8a8c86b61f6b23ee5db2d62d6c8477c1296deaf667eeb9620bf9dd769099b4",
+      "text": "Because biofilm detaches from the biomedia due to shear forces or biofilm overgrowth and aging (Fernandes et al., 2017), microbes within the biofilm are released into the rearing water in RAS (Khadka et al., 2026; Franco-Nava et al., 2004). Pathogen establishment in biofilters can therefore pose a significant biosecurity risk by enabling recurrent infections (Bullock and Schill, 2006), particularly when fish are exposed to stressful culture conditions (Ben Hamed et al., 2018). Detecting and quantifying pathogens in the biofilter is therefore crucial for identifying potential sources, assessing biosecurity risks in RAS, and developing effective disease mitigation and control strategies.",
+      "textSha256": "6c8a8c86b61f6b23ee5db2d62d6c8477c1296deaf667eeb9620bf9dd769099b4",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:6f7cca29554d33fdfdcaf2234bb1a19e74228618c1d1069c00f53e2a70c7d787",
+      "text": "To further distinguish between HPR0 and HPRΔ variants in the ISAV-positive samples, the segment 6 HPR region was amplified using SuperScript™ One-Step RT-PCR. The reaction (10 μL) contained 5 μL of 2 × Platinum SuperFi Master Mix, 0.5 μM each of the forward and reverse primers, 0.1 μL SuperScript™ IV RT mix, 1 μL template, and molecular-grade water. For the 16S rRNA gene target, the DNA standard was generated from the purified PCR product generated using the same primer pair as used for targeting the 16S rRNA gene in the qPCRs (Table 2, No. 8). In addition, two nontemplate controls (NTCs) were included in all the qPCR runs. All qPCR primers for specific pathogens were optimized in-house at FFVA based on previously published studies (Table 2), and their sequences are presented in Supplementary material 2.",
+      "textSha256": "6f7cca29554d33fdfdcaf2234bb1a19e74228618c1d1069c00f53e2a70c7d787",
+      "section": "Quantification of pathogens in RAS biofilters using qPCR",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:717f813e3488c76a5e8c384c10e89c275ec9dcfd20c86f9ca926f4c8ac8a4aee",
+      "text": "Although qPCR provides high analytical sensitivity and specificity, some limitations can influence experimental results and biological interpretation. Designing specific primers that not only distinguish pathogenic species from closely related nonpathogenic strains but also discriminate between virulent and avirulent variants within the species is challenging. This study used the qPCR primers for F. psychrophilum developed by Marancik and Wiens (2013), targeting a conserved gene encoding a hypothetical protein of unknown function. Detection of this gene confirms the presence of the species but does not necessarily indicate viability or virulence, as strains within this species can exhibit varying degrees of pathogenicity (Sundell et al., 2019). The same is the case for Y. ruckeri. Multiple low-virulence lineages exist in Norwegian aquaculture, but almost all yersiniosis outbreaks have been associated with a single highly virulent lineage, termed clonal complex 1 (Moldal et al., 2025).",
+      "textSha256": "717f813e3488c76a5e8c384c10e89c275ec9dcfd20c86f9ca926f4c8ac8a4aee",
+      "section": "Limitations and strengths",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:799fd967b5fd430fc48aa36e3c0e5d829849c4f283ea5cf977fd96a1a9ae5e5a",
+      "text": "For all statistical analyses, the significance level (α) was set at 0.05, and p-values below this threshold were considered statistically significant. The statistical analysis and visualization were performed using the R program (R Core Team, 2024) in RStudio (Posit Team, 2025). For data wrangling, transformation, and manipulation, the following packages were used: Tidyverse (Wickham et al., 2019), Phyloseq (McMurdie and Holmes, 2013), and Biostrings (Pagès et al., 2024). For data visualization and reporting, the following packages were used: Ggplot2 (Wickham, 2016), Broom (Robinson et al., 2024), RandomcoloR (Ammar, 2019), Ggtext (Wilke and Wiernik, 2022), Ggrepel (Slowikowski, 2024), Cairo (Urbanek and Horner, 2025), Ggh4x (van den Brand, 2025), and Patchwork (Pedersen, 2025).",
+      "textSha256": "799fd967b5fd430fc48aa36e3c0e5d829849c4f283ea5cf977fd96a1a9ae5e5a",
+      "section": "Data and statistical analysis",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:81f60c5a59a3ad31c2650604368e05b22196ae5e5edbda5eb05efb43224ca766",
+      "text": "This study establishes baseline information on the prevalence and estimated abundance of key salmonid pathogens and the associated bacterial community structure in commercial freshwater RAS biofilters for Atlantic salmon. Our findings showed that pathogen-associated microbes can be detected in biofilters but are often estimated at low abundance. Bacterial genera known to include pathogenic strains, such as Flavobacterium, Mycobacterium, and Pseudomonas, constitute part of the resident microbiota of RAS biofilters.",
+      "textSha256": "81f60c5a59a3ad31c2650604368e05b22196ae5e5edbda5eb05efb43224ca766",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:83342942ad0c91d3f1bd1b74843c33639d513dc70c41dfb99e1b7ba69a689739",
+      "text": "Recirculating aquaculture systems (RAS) are commonly used to produce Atlantic salmon (Salmo salar) smolts. In principle, RAS offers improved biosecurity compared to more open production systems. However, infectious disease outbreaks also occur in RAS (Du et al., 2019; Samsing et al., 2025; Sergaliev et al., 2021). According to the Norwegian Fish Health Report of 2024, Yersinia ruckeri was the most frequently detected freshwater bacterial pathogen, followed by Renibacterium salmoninarum and Mycobacterium spp. (Moldal et al., 2025). Candidatus Branchiomonas cysticola has been reported as an increasing problem in the freshwater stages of salmon in RAS (Wiik-Nielsen et al., 2017). Among viral pathogens, the highest number of confirmed outbreaks in Norwegian aquaculture was attributed to Orthoreovirus piscis-1 (PRV-1), followed by piscine myocarditis virus (PMCV) and salmonid alphavirus (SAV) (Moldal et al., 2025). Additionally, the avirulent variant of infectious salmon anemia virus (ISAV-HPR0) has been detected in several Norwegian hatcheries, though not exclusively in RAS facilities (Moldal et al., 2025). In the Faroese freshwater Atlantic salmon smolt RAS, multiple pathogens have be",
+      "textSha256": "83342942ad0c91d3f1bd1b74843c33639d513dc70c41dfb99e1b7ba69a689739",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:97f1f758c56b1b227b4215004e17a8deb039e042dae95dee0090f4766190b255",
+      "text": "The RT-PCR assays were performed on the SimpliAmp™ thermal cycler, and qPCR and RT-qPCR were performed on the QuantStudio™ 5 Real-Time PCR System (Thermo Fisher Scientific, USA) using the cycling conditions described in Table 2. Samples with quantification cycle (Cq) ≥ 38 were considered negative. Estimated copy numbers of each pathogen target in the sample were calculated using the standard curve regression equation, based on the relationship between the Cq values and the known DNA template concentrations. The Cq values and estimated copy numbers were analyzed using the QuantStudio™ Design & Analysis Software (DA2) (Thermo Fisher Scientific, USA), and the results were exported to Excel files. We calculated the variables below to report the qPCR analysis.",
+      "textSha256": "97f1f758c56b1b227b4215004e17a8deb039e042dae95dee0090f4766190b255",
+      "section": "Quantification of pathogens in RAS biofilters using qPCR",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:98decb36a497bd59d8fe06f090cfa8406fe8eb34a1d0d014e182a1c7eb9649f6",
+      "text": "We quantified the prevalence and abundance of pathogens by qPCR assays (Figure 2). The 16S rRNA gene was successfully amplified by qPCR in all biofilters (Figure 2). Flavobacterium psychrophilum was the most frequently detected pathogen in RAS biofilters, observed in 35 of 50 biofilters (70%) (Figure 2). The prevalence was high in area IV (Faroe Islands), with detections in every Faroese facility (9 of 10 biofilters), compared with areas I–III (Norway) (26 of 40 biofilters; Figure 2). Ca. Branchiomonas cysticola and Yersinia ruckeri were rare, detected in 1 biofilter (2%) and 4 biofilters (8%), respectively (Figure 2).",
+      "textSha256": "98decb36a497bd59d8fe06f090cfa8406fe8eb34a1d0d014e182a1c7eb9649f6",
+      "section": "Pathogen prevalence and estimated abundance in RAS biofilters",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:9fecc30d5a9a50fc7700cfd12c46a1f0c558cc85a8059c7fda3508e039e5160c",
+      "text": "Differentially abundant taxa between biofilter groups were identified using linear discriminant analysis effect size (LEfSe; Segata et al., 2011), implemented with the microbiomeMarker package (Cao et al., 2022). A linear discriminant analysis (LDA) score threshold of 4.0 was used. The alpha diversity of the heterotrophic bacterial community was calculated using Hill number of order 1 (the exponential Shannon index). Genus-level relative abundances were subjected to a Centered Log-Ratio (CLR) transformation using a pseudo-count of 1. Principal Component Analysis (PCA) was subsequently performed on the unscaled, CLR-transformed matrix (Aitchison PCA). This compositionally aware approach prevents the apparent correlations typical of conventional PCA, allowing a more robust evaluation of microbial ordination patterns.",
+      "textSha256": "9fecc30d5a9a50fc7700cfd12c46a1f0c558cc85a8059c7fda3508e039e5160c",
+      "section": "Data and statistical analysis",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:afc02c2f8541e660b98f2c08c386489f63d6ec860aa8fa3cec1185f30374a098",
+      "text": "Although ubiquitous, Mycobacterium occurred at a very low average relative abundance (0.06%). Aeromonas was also highly prevalent (31/38 biofilters; 82%) but typically present at a low relative abundance (median 0.02%). Notably, a few samples from area IV had high relative abundances, ranging from 9.4 to 29.2% (Figure 4). In contrast, Aliivibrio, Francisella, and Vibrio were observed sporadically in only a few biofilter samples and at low relative abundances; the maximum abundance in any single sample did not exceed 0.6% (Figure 4). No ASVs classified to the genera Branchiomonas, Moritella, Pasteurella, Photobacterium, Piscirickettsia, Renibacterium, Tenacibaculum, or Yersinia were observed in the amplicon sequencing dataset.",
+      "textSha256": "afc02c2f8541e660b98f2c08c386489f63d6ec860aa8fa3cec1185f30374a098",
+      "section": "Bacterial community structure in the biofilters",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:bb7edd5dc1d6ca53f7ce60352897d9194259c2f29eea503cda080e05f0a78dc0",
+      "text": "c origins, sample counts, and other relevant information is provided in Table 1. We performed both qPCR analysis and Illumina amplicon sequencing of the 16S rRNA gene. The qPCR analyses were performed on all collected samples listed in Table 1. However, to maintain sufficient sequencing depth in each sample, the amplicon sequencing was performed on the subsamples. We maintained sampling coverage by including all facilities and geographic areas but omitted RAS departments within the same facility that had similar design and operation. No animals were handled or sampled; only biofilter material and sludge were collected, so ethical approval was not required.",
+      "textSha256": "bb7edd5dc1d6ca53f7ce60352897d9194259c2f29eea503cda080e05f0a78dc0",
+      "section": "Study design",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:bc228fc55913b93b2687c90d59253c413613478710f6692a036b1665f3bba8d3",
+      "text": "community by 16S rRNA gene amplicon sequencing.",
+      "textSha256": "bc228fc55913b93b2687c90d59253c413613478710f6692a036b1665f3bba8d3",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:bcb2e269357e20c0304fdec621d4fc28a244c5b484c722a7d43210251095fdf6",
+      "text": "We investigated the potential presence of pathogens and estimated their abundances in biomedia-biofilm of biofilters from commercial recirculating aquaculture systems (RAS) in Norway and the Faroe Islands. The RAS included in the study had to meet the following criteria: (1) a freshwater system used to produce Atlantic salmon (Salmo salar) smolts; (2) a large-scale system aimed at commercial production (i.e., neither a research nor a pilot system); (3) the average fish weight at the time of sampling was between 3 and 150 g; (4) to avoid false-positive results, the fish were not vaccinated within 2 weeks before sampling. In total, the study included 50 biofilters from 36 RAS. Both biomedia and sludge samples were taken from the biofilters (see “2.2 Sample collection and preservation” for more details). We sampled the biofilters from 11 facilities, covering a broad geographic area. We included three geographic areas in Norway: North (I), Mid (II), and South (III), which together cover the area where smolts are mostly produced. We treated the Faroe Islands as one geographic area (IV) because of the country’s relatively small size. A summary of the number of facilities, their geographi",
+      "textSha256": "bcb2e269357e20c0304fdec621d4fc28a244c5b484c722a7d43210251095fdf6",
+      "section": "Study design",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:c4d346bb390131728df3293848103a84ee744dd3b8b3eff6deb3c1ac982f7df7",
+      "text": "We investigated the bacterial community structure in the RAS biofilters. The analysis revealed 12 major phyla, defined as those with a relative abundance exceeding 3% in at least one biofilter sample (Figure 3). Pseudomonadota and Bacteroidota were the dominant phyla in both sludge and biomedia-biofilm samples, with average relative abundances exceeding 26% and 14%, respectively (Figure 3). In contrast, Campylobacterota and Fusobacteriota were observed sporadically and at lower relative abundances (3.6% and 1.4%, respectively), and primarily in sludge samples from area IV (Figure 3). Nitrospirota had higher relative abundance in biomedia-biofilms than in sludge samples (average 11% vs. 0.9%; LEfSe, p < 0.05) (Figure 3). The relative abundances at the order level are presented in Supplementary material 3.",
+      "textSha256": "c4d346bb390131728df3293848103a84ee744dd3b8b3eff6deb3c1ac982f7df7",
+      "section": "Bacterial community structure in the biofilters",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:c62156e81a8d0024970f48e9a9abf752b0ceab37db98dc89050c543d0ebc79a0",
+      "text": "Nevertheless, by normalizing estimated pathogen copy to template DNA and 16S rRNA gene copy number for bacterial pathogens, we address a common gap in diagnostic reports, which often present only crude Cq values. Furthermore, studies quantifying pathogens in RAS biofilters are limited, as most available data come from water and fish tissue samples. This limited availability of comparable data hampers direct comparison of our findings with previous work. Our study adds new knowledge on the prevalence and abundance of key salmonid pathogens through broad-coverage sampling of freshwater commercial RAS biofilters.",
+      "textSha256": "c62156e81a8d0024970f48e9a9abf752b0ceab37db98dc89050c543d0ebc79a0",
+      "section": "Limitations and strengths",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:caf28da3877cca3c0ba175aaf6613c1efb081dce6f41a1b2a5b70f23664fdd66",
+      "text": "Seven genera known to include pathogenic species (see Methods) were observed in our dataset (Figure 4). The total relative abundance of these genera was higher in sludge samples (17.7 ± 14.8%) than in biomedia-biofilms (4.4 ± 3.5%). There was no significant difference between the moving-bed and fixed-bed biomedia-biofilm (Figure 5). Three genera—Flavobacterium, Pseudomonas, and Mycobacterium—were present in all biofilter samples, though at varying relative abundances (Figure 4). Genera Flavobacterium and Pseudomonas were prominent, with average relative abundances of 6.1 and 1.6%, respectively. Despite the high diversity of ASVs within the genus Flavobacterium (294 ASVs), none of the recovered sequences matched the 16S rRNA gene of any known pathogenic Flavobacterium species.",
+      "textSha256": "caf28da3877cca3c0ba175aaf6613c1efb081dce6f41a1b2a5b70f23664fdd66",
+      "section": "Bacterial community structure in the biofilters",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:cc8f5ff622846c32e3b3843a1c742dc6298357ce8299d86eb97b09a442df28c7",
+      "text": "In our study, we sampled sludge and environmental microbial biofilms from RAS biofilters. Common PCR inhibitors, such as complex polysaccharides and humic and fulvic acids in the biofilm, are often not completely removed during the nucleic acid extraction (Schrader et al., 2012; Sidstedt et al., 2020). Their presence can result in suboptimal qPCR amplification and delayed (higher) Cq values. This study also did not determine nucleic acid extraction efficiency or RT efficiency, both of which can vary between samples and assays. Furthermore, the NAP buffer has been shown to preserve RNA at room temperature for at least 2 months (Camacho-Sanchez et al., 2013). We expected that storing samples at 4 °C for a maximum of 3 months would have limited impact on RNA quality. However, we did not assess how storage duration affects RNA recovery and RNA virus quantification. Consequently, these limitations may cause our study to underestimate pathogen levels in the samples. The data are most robust for relative comparisons among samples and agents processed with the same workflow and for detection/prevalence, and less suited to comparison of absolute values with other studies.",
+      "textSha256": "cc8f5ff622846c32e3b3843a1c742dc6298357ce8299d86eb97b09a442df28c7",
+      "section": "Limitations and strengths",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:dc020f4b1442fb1300e43eb2bd6b3c656acb09f399769ea1071ef6307d9b7cbf",
+      "text": "Company and facility names were anonymized. To compare differences in RNA-to-DNA ratio and estimated 16S rRNA gene copies per ng of template DNA, we natural-log-transformed both response variables before analysis. Linear mixed-effects models were fitted using lmer() from the lme4 package (Bates et al., 2015), implemented with the lmerTest package (Kuznetsova et al., 2017), with sample group as a fixed effect. Sample groups comprised fixed-bed biomedia-biofilm, moving-bed biomedia-biofilm, and fixed-bed sludge. We included facility, RAS system, and biofilter as random intercepts to account for the hierarchical sampling structure. Pairwise comparisons were performed using the emmeans package (Lenth and Piaskowski, 2026), and p-values were adjusted for multiple testing using the Holm method, and 95% confidence intervals were adjusted with the Bonferroni method.",
+      "textSha256": "dc020f4b1442fb1300e43eb2bd6b3c656acb09f399769ea1071ef6307d9b7cbf",
+      "section": "Data and statistical analysis",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:dd90e2d3e023f3df709a691f13494167faeac7afa7c4728c1dea64de5bf36bc9",
+      "text": "As assessed by 16S rRNA gene amplicon sequencing, the genus Flavobacterium was present in all biofilters, with a relatively high average relative abundance of 6.1%. However, of the 294 Flavobacterium ASVs identified across all samples, none shared 100% identity with the 16S rRNA genes of pathogenic Flavobacterium species. This discrepancy with the qPCR findings is likely attributable to amplicon sequencing’s lower sensitivity in detecting low-abundance targets. Amplicons from dominant taxa are likely to consume the finite sequencing depth (median of approximately 85,000 reads in our dataset), causing rare taxa such as pathogenic Flavobacterium to fall below the detection threshold. This highlights the limitation of using amplicon sequencing for detecting low-abundance targets.",
+      "textSha256": "dd90e2d3e023f3df709a691f13494167faeac7afa7c4728c1dea64de5bf36bc9",
+      "section": "Occurrence of pathogens in biofilters",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:de5eff3c032043129b64a4d4618bffc74d89fa7ab2cc502b2da5eb4b000148e9",
+      "text": "Future research should assess the survivability of fish viruses in microbial biofilms to determine whether RAS biofilters act as active reservoirs or passive traps. The investigation should extend beyond basic taxonomic profiling to address functional dynamics, specifically, the virulence gene repertoire (virulome) and the environmental factors driving its expression.",
+      "textSha256": "de5eff3c032043129b64a4d4618bffc74d89fa7ab2cc502b2da5eb4b000148e9",
+      "section": "Conclusion",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:df0715a3fec6d404213b045f04488a496e7e205a7eecefed642d23922b564765",
+      "text": "The 16S rRNA gene copies per ng template DNA was estimated to average at 1.39 × 105 (median 1.14 × 105; range 0.07–4.06 × 105; Figure 1). The 16S rRNA gene copy number differed significantly among the three sample groups (F2,37.3 = 13.58, p < 0.001; Figure 1). Fixed-bed sludge had 1.86 times higher 16S rRNA gene copies per ng template DNA than fixed-bed biomedia-biofilm (95% CI: 1.27–2.73, t120 = 3.69, p < 0.001), whereas no difference was detected between moving-bed and fixed-bed biomedia-biofilm (95% CI: 0.81–1.92; t115 = 1.15, p = 0.251).",
+      "textSha256": "df0715a3fec6d404213b045f04488a496e7e205a7eecefed642d23922b564765",
+      "section": "Pathogen prevalence and estimated abundance in RAS biofilters",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:e17951a33916dc349de6b014ed3703f4413ea526ddd990f1be2e9463d15d6c76",
+      "text": "To examine compositional differences and associations among the seven heterotrophic genera across the samples, we performed principal component analysis (PCA). The PCA revealed substantial variation in the composition of the selected bacterial genera among biofilters, with PC1 and PC2 explaining 66.5% and 15.3% of the total variance, respectively (81.8% combined; Figure 6). We observed no clear separation of biofilter samples by facility or area (Figure 6). Sludge samples from areas I and IV, however, were generally positioned near the edge of the Aeromonas and Pseudomonas loading vectors, supporting the high relative abundances of these genera in these samples (Figure 6). PCA revealed a tight clustering among Aliivibrio, Francisella, and Vibrio (Figure 6), indicating that these taxa strongly co-occur in the dataset. However, this ordination pattern in this compositionally adjusted space cannot confirm a direct biological association.",
+      "textSha256": "e17951a33916dc349de6b014ed3703f4413ea526ddd990f1be2e9463d15d6c76",
+      "section": "Bacterial community structure in the biofilters",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:e9e2c58d9872efe744798b505206f6a3b2a34772bd21c63101344ff4cfa0c601",
+      "text": "We used amplicon sequencing to characterize bacterial community composition and examined the occurrence of genera known to include pathogenic strains in the biofilters. Our results demonstrate that many genera known to include pathogenic strains are integral members of the resident bacterial community in functional RAS biofilters. These genera encompass diverse species; most are environmental organisms rather than pathogens. Notably, these genera had a significantly higher total relative abundance in sludge samples than in biomedia-biofilm samples. This is likely because sludge from fixed-bed biofilters consists largely of entrapped organic matter, which can favor rapid heterotroph growth. In contrast, moving-bed biofilters (MBBF) had lower abundances of these genera, likely due to self-cleaning properties that minimize organic entrapment. Furthermore, when both types of biofilters are used, MBBFs are typically positioned downstream of fixed-bed units, thereby receiving water with lower organic content, which further limits heterotrophic growth.",
+      "textSha256": "e9e2c58d9872efe744798b505206f6a3b2a34772bd21c63101344ff4cfa0c601",
+      "section": "Occurrence of pathogens in biofilters",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:ed3fbaf0dd507e093b492c02c0f7eaf6ae28a9e16998fe552519683c9374491c",
+      "text": "This study reports the prevalence and abundance of bacterial and viral salmonid pathogens in commercial freshwater RAS biofilters across different geographical areas of Norway and the Faroe Islands. Our qPCR analysis revealed a high prevalence (70%) of Flavobacterium psychrophilum in RAS biofilters. Despite this widespread detection, only one outbreak of systemic flavobacteriosis was reported in a Norwegian rainbow trout hatchery in 2024 (Moldal et al., 2025). This discrepancy may be partly explained by regulatory standards; detection of F. psychrophilum is notifiable to the Norwegian Food Safety Authority (Mattilsynet) only in cases of systemic infection in rainbow trout (Moldal et al., 2025). This suggests that the mere detection of F. psychrophilum within the biofilter, particularly at low abundances, does not necessarily translate to a clinical disease outbreak. Furthermore, a survey of Norwegian farmers indicated that this pathogen generally did not cause major mortality, growth reduction, or welfare issues on farms (Moldal et al., 2025).",
+      "textSha256": "ed3fbaf0dd507e093b492c02c0f7eaf6ae28a9e16998fe552519683c9374491c",
+      "section": "Occurrence of pathogens in biofilters",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:f2e49c193dd1eedac127b4044619b51cfc676e64405b773d8d4bed607bcc4571",
+      "text": "The viral pathogens were also observed in the biofilters (Figure 2). Infectious pancreatic necrosis virus (IPNV) was the viral pathogen with the highest prevalence, detected in 16 biofilters (32%) (Figure 2). Infectious salmon anemia virus (ISAV) was detected in 11 of 50 (22%) biofilters (Figure 2); conventional PCR confirmed all positives as the avirulent HPR0 variant. Orthoreovirus piscis-1 (PRV-1) and salmon gill poxvirus (SGPV) were less prevalent, detected in 6 (12%) and 3 (6%) biofilters, respectively (Figure 2). Co-detection of multiple pathogens within the same biofilter was observed in 25 (50%) of the sampled biofilters (Figure 2). Of the samples that tested positive for at least one of the pathogens, 26 had at least one of the three replicates showing no amplification, highlighting variability of pathogen presence across biological replicates (Figure 2).",
+      "textSha256": "f2e49c193dd1eedac127b4044619b51cfc676e64405b773d8d4bed607bcc4571",
+      "section": "Pathogen prevalence and estimated abundance in RAS biofilters",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:f3712508066b7286684b43e853810d36bd5805dd44048ab1420a452c53f7e76b",
+      "text": "en detected, including salmon gill poxvirus (SGPV), ISAV-HPR0, PRV-1, and Flavobacterium, which can cause co-infections (Krishna et al., 2025, 2026). Viruses such as infectious pancreatic necrosis virus (IPNV) (Kristoffersen et al., 2018) and ISAV-HPR0 (Christiansen et al., 2021) can be detected in RAS throughout successive production cycles and cleaning, potentially establishing as facility-endemic strains (“house-strain”). Outbreaks and the presence of various pathogenic microbes in RAS underscore the importance of investigating potential hotspots.",
+      "textSha256": "f3712508066b7286684b43e853810d36bd5805dd44048ab1420a452c53f7e76b",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1992240:f89f6a179118becdab418c7bd133007476aeb22ef03622975231df18f35e26bb",
+      "text": "To estimate pathogen abundance in positive samples, we reported the estimated copy numbers per ng template DNA. In addition, for bacterial pathogens, we report their relative abundances within the bacterial community based on 16S rRNA gene copy numbers. Overall, bacterial and viral pathogens were present at low abundances. F. psychrophilum was estimated to have a maximum of 18.6 copies ng−1 DNA, which corresponds to an estimated maximum relative abundance of 0.015% in the bacterial community based on 16S rRNA gene copy number (Table 3). Ca. Branchiomonas cysticola and Yersinia ruckeri were both detected at less than 1 copy ng−1 DNA, corresponding to relative abundances of about 10−5% and (1.1–70) × 10−6% of the bacterial community, respectively (Table 3). Among viral pathogens, ISAV avirulent variant (HPR0) reached an estimated maximum of 185.3 copies ng−1 DNA; however, the median value among positive samples was only 0.1 copies ng−1 DNA (Table 3). Meanwhile, IPNV, PRV-1, and SGPV had an estimated maximum of 0.3, 0.7, and 0.3 copies ng−1 DNA, respectively (Table 3).",
+      "textSha256": "f89f6a179118becdab418c7bd133007476aeb22ef03622975231df18f35e26bb",
+      "section": "Pathogen prevalence and estimated abundance in RAS biofilters",
+      "source": {
+        "pmcid": "PMC13822309",
+        "doi": "10.3389/fmicb.2026.1992240",
+        "url": "https://doi.org/10.3389/fmicb.2026.1992240",
+        "title": "Prevalence and abundance of pathogens in biofilters of freshwater recirculating aquaculture systems for Atlantic salmon (Salmo salar)",
+        "authors": [
+          "Fernando Fernando",
+          "Dhiraj Krishna",
+          "Petra Elisabeth Petersen",
+          "Maria Marjunardóttir Dahl",
+          "Olav Vadstein",
+          "Debes Hammershaimb Christiansen",
+          "Ingrid Bakke"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0",
+        "retrievalUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13822309/fullTextXML",
+        "retrievalSha256": "bbed38820792598bc761c933b2c939a8e6d8258580d08ed4cfd81a66a8372db0"
+      },
+      "conceptVector": {
+        "disease": 1,
+        "aquaculture": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

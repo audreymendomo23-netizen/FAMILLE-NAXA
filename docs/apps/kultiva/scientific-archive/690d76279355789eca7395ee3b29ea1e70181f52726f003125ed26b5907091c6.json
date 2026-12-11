@@ -1,0 +1,2829 @@
+{
+  "source": {
+    "pmcid": "PMC13844575",
+    "doi": "10.3389/fmicb.2026.1985564",
+    "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+    "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+    "authors": [
+      "Meijuan Cheng",
+      "Jing Fang",
+      "Xiaoqing Zhao",
+      "Haogeng Zhao",
+      "Huimin Shi",
+      "Gongfu Shi",
+      "Shuli Wei",
+      "Xinhui Huang",
+      "Weijing Zhang",
+      "Liuxi Yi"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+    "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+  },
+  "fragments": [
+    {
+      "id": "10.3389/fmicb.2026.1985564:024cbb2907d80f1dae83026a666092b02a8b6f16f4d1d906299e5c811e6182a1",
+      "text": "The functions of bacterial communities were predicted using the FAPROTAX database, resulting in the annotation of 47 potential biological functions. To concentrate on core functional groups, the top 15 groups—ranked by relative abundance across all samples—were selected for further analysis (Supplementary Figure S4). The findings indicate that functional groups associated with the carbon cycle primarily include chemoheterotrophy, aerobic chemoheterotrophy, and aromatic_compound_degradation. In contrast, functional groups related to the nitrogen cycle encompass aerobic_ammonia_oxidation, nitrification, and ureolysis. Inter-group difference analysis revealed no significant variation in the relative abundance of these functional groups among all groups (P > 0.05). Conversely, fungal functional group annotations derived from the FUN Guild database exhibited significant changes in response (P < 0.05; Supplementary Figure S5). In comparison to CK processing, WSH treatment significantly enhanced the relative abundance of two functional groups: Animal Pathogen–Endophyte–Lichen Parasite–Plant Pathogen–Wood Saprotroph and Animal Pathogen–Plant Pathogen–Undefined Saprotroph (P < 0.05). Conver",
+      "textSha256": "024cbb2907d80f1dae83026a666092b02a8b6f16f4d1d906299e5c811e6182a1",
+      "section": "Analysis of the structural characteristics of rhizosphere microbial communities under different amounts of straw returned to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:04c4f1d9c5240230db7b4a49a7bc74001ca0f94772cdc0393b91ee7fa6b53c50",
+      "text": "y achieving the dual objectives of enhancing soil fertility and ensuring stable crop yields.",
+      "textSha256": "04c4f1d9c5240230db7b4a49a7bc74001ca0f94772cdc0393b91ee7fa6b53c50",
+      "section": "Returning straw to the field improves the integrated soil fertility",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:05cdc8d2853d8b652650095af7c458a2a9aaeacb7d75ab065e6f9be9890c43a8",
+      "text": "essing dimensional differences, Principal Component Analysis (PCA) was performed. The feature vector of the first principal component (PC1) was extracted as the weight, and the comprehensive diversity score for bacteria (fungi) was derived through weighted calculations, resulting in the comprehensive diversity index for bacteria (fungi). This index serves to characterize the overall alpha-diversity of the bacterial (fungal) community (Hagerty et al., 2020).",
+      "textSha256": "05cdc8d2853d8b652650095af7c458a2a9aaeacb7d75ab065e6f9be9890c43a8",
+      "section": "Rhizosphere microbial diversity and community structure",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:0fe416540a7fa1e472398405c15af1f7796a843692f517ac8e97c012a8f901dc",
+      "text": "Abundant in organic matter and nutrients, black soil stands out as a crucial asset. The alterations in soil fertility and ecological functions of black soil carry significant implications for the sustainable advancement of agriculture within the black soil region (Ninkuu, 2025). Inappropriate management practices, such as prolonged high-intensity cultivation, consecutive monoculture, and exclusive use of chemical fertilizers, have resulted in the continual depletion of organic matter in Northeast China's black soil. This has caused a reduction in the soil's capacity to retain and provide nutrients, exacerbating the issue of black soil degradation. Consequently, this hinders the enhancement of crop productivity and the sustainable progression of agricultural practices (Shamshitov et al., 2024). Returning straw to the field effectively supplements exogenous organic matter in the soil, enhances its physical and chemical properties, and improves soil fertility (Liu X. et al., 2023). Research indicates that, compared to the application of chemical fertilizers alone, returning straw to the field increases the organic matter content, enhances the physical structure and biological properti",
+      "textSha256": "0fe416540a7fa1e472398405c15af1f7796a843692f517ac8e97c012a8f901dc",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:13ec17990ea0f58aeadd1096f61d589d3e0b2c24c7b8f3bed61d905b37cdf418",
+      "text": "Spring wheat (Longmai 78) was cultivated in a positioning experiment conducted in the black soil region at the western foot of the Greater Xing'an Range, with one planting cycle per year. The experiment comprised three treatments: (1) no straw return (CK), half straw return (WSH), and full straw return (WSF). A randomized block design was used. Each treatment had three replicates, yielding nine plots in total. Each plot spanned 180 m2 (30 m × 6 m). Guard rows were placed between plots to reduce edge effects. Straw was incorporated into the field solely after crop harvest. CK treatment: all above ground straw was manually removed, corresponding to a straw incorporation rate of 0 kg/hm2. WSH treatment: partial above-ground straw was manually removed, and the residual straw was mechanically crushed. The actual straw incorporation rate was adjusted to 1,500 kg/hm2. WSF treatment: all above ground straw was mechanically crushed, with the actual straw incorporation rate set at 3,000 kg/hm2. In this study, the straw incorporation rates of 1,500 kg/hm2 and 3,000 kg/hm2 represent actual straw input amounts, which were determined according to the multi-year average spring wheat straw yield a",
+      "textSha256": "13ec17990ea0f58aeadd1096f61d589d3e0b2c24c7b8f3bed61d905b37cdf418",
+      "section": "Overview of the test site and design",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:19893750526e23ae5e3f21fbdeddb59ceb717da14f8f8ab00ec964a456723b98",
+      "text": "However, the amount of straw returned to the field does not necessarily correlate with improved outcomes. Existing studies have generally confirmed that returning straw to the field can enhance the organic carbon pool, promote the nitrogen cycle, and increase microbial activity (Guo et al., 2019). Nevertheless, excessive straw input may disrupt the carbon–nitrogen ratio, leading to competition between microorganisms and crops for nitrogen. This competition can inhibit nitrogen availability in the short term and hinder fertility improvement (Das et al., 1993). In this study, the nitrogen nutrient content associated with the full return of spring wheat straw to the field is lower than that observed with a half return, which aligns with the aforementioned conclusion. In summary, there are notable differences in the regulatory effects on soil nutrients and enzyme activities, as well as in the degree of enhancement of integrated soil fertility, depending on the quantity of straw returned to the field. Therefore, the selection of straw return amounts should be tailored to specific ecological zones and cultivation conditions to determine the appropriate localized quantity of straw, thereb",
+      "textSha256": "19893750526e23ae5e3f21fbdeddb59ceb717da14f8f8ab00ec964a456723b98",
+      "section": "Returning straw to the field improves the integrated soil fertility",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:1de3aa7ed3b42a63553fbe80438be9eb9403499ca6aaf8470d82b2b6e0f6f699",
+      "text": "Based on above analyses, this study proposed a conceptual framework of “straw return-modulated microbial-community structure-improved soil integrated fertility-increased crop yield”. Within this framework, shifts in microbial community structure may strengthen soil nutrient supply capacity. Such effects occur by reshaping functional-group composition, accelerating soil carbon–nitrogen–phosphorus cycling and boosting extracellular–enzyme activities. Improved fertility conditions further sustain growth and yield formation for spring wheat. Based on a single-site located experiment at the Tenihe Station in the black soil region west of the Greater Khingan Mountains, this study preliminarily revealed the effects of different spring wheat straw return amounts on rhizosphere microbial community structure, comprehensive soil fertility, and crop yield, providing a theoretical reference for establishing straw return-based microbial regulation systems in this region.",
+      "textSha256": "1de3aa7ed3b42a63553fbe80438be9eb9403499ca6aaf8470d82b2b6e0f6f699",
+      "section": "Rhizosphere microecological responses to elevated soil integrated fertility under straw return",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:26827a3332fda4cc17af53d3b5fda9ba272f2a2b398b0bf31a72ced07d0e8401",
+      "text": "Straw return significantly affected the fresh weight, dry weight and spring wheat yield (Figures 5A–C). The WSH treatment exhibited significantly higher plant fresh weight, dry weight and grain yield relative to CK. The WSF treatment had significantly higher dry weight than CK, although its grain yield did not differ significantly from WSH. Structural equation modeling (SEM) further revealed the cascading driving relationships among rhizosphere microbial community structure, integrated soil fertility and crop growth (Figure 5E). The results showed that soil nutrients exerted an extremely significant positive direct effect on rhizosphere microbial community structure (standardized estimate = 0.80, P < 0.001). In turn, rhizosphere microbial community structure had a significant positive direct effect on integrated soil fertility (standardized estimate = 0.724, P < 0.01). Integrated soil fertility significantly predicted spring wheat biomass (standardized estimate = 0.94, P < 0.001) and grain yield (standardized estimate = 0.572, P < 0.05). Under the conditions of this experiment, these results elucidated the cascading potential relationships: “microbial community structure-soil ferti",
+      "textSha256": "26827a3332fda4cc17af53d3b5fda9ba272f2a2b398b0bf31a72ced07d0e8401",
+      "section": "Correlation analysis of microorganisms, nutrients, integrated soil fertility and crop yield under the amount of straw returned to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:2bcfeb02b4d8f6492419809d163ce3d045e5fb5e52b1872c387808067d8993f6",
+      "text": "inding indicates that the bacterial community serves as the primary mediator in response to straw input and nutrient transformation, while the fungal community plays a more prominent role in straw degradation. Together, these communities jointly influence the rhizosphere organic matter cycle (Li et al., 2018).",
+      "textSha256": "2bcfeb02b4d8f6492419809d163ce3d045e5fb5e52b1872c387808067d8993f6",
+      "section": "The differentiated response characteristics of rhizosphere microorganisms in spring wheat under straw returning to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:3317ce74697d5f658b6beb4e61d8f73b40ca50172a51143fd74c037fecdc213d",
+      "text": " 0.05). Conversely, the relative abundances of saprophytic fungal functional groups such as Undefined Saprotroph, Endophyte–Litter saprotroph–soil saprotroph–undefined Saprotroph were significantly negatively correlated with IFI (P < 0.05).",
+      "textSha256": "3317ce74697d5f658b6beb4e61d8f73b40ca50172a51143fd74c037fecdc213d",
+      "section": "Correlation analysis of microorganisms, nutrients, integrated soil fertility and crop yield under the amount of straw returned to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:3c968e4529794dfa288232fa12e69c9f58c35e627ba96e79c81919c3dfca58ab",
+      "text": "treatment enriched ammonia-oxidizing taxa, indicating its potential capacity to regulate nitrogen transformation; however, the associated processes require further verification (Alves et al., 2019). Additionally, WSF treatment significantly increased soil organic carbon (SOC), microbial biomass carbon (MBC), and microbial biomass nitrogen (MBN), suggesting that the substantial input of straw carbon favors the maintenance of the soil carbon pool and the accumulation of microbial biomass (Benbi et al., 2015).",
+      "textSha256": "3c968e4529794dfa288232fa12e69c9f58c35e627ba96e79c81919c3dfca58ab",
+      "section": "The differentiated response characteristics of rhizosphere microorganisms in spring wheat under straw returning to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:3e59e8d1323c8515524568c672f132c532f41796c7a7da7afed7264bed4aaf5f",
+      "text": "while showing no significant correlation with IFI (R2 = 0.098, P = 0.412). The complexity of the bacteria-fungal interaction network did not demonstrate a significant correlation with either IFI or PC1 (P > 0.05). These results indicate that, relative to the fungal and bacteria–fungal interaction networks, the structural complexity of the bacterial network significantly enhances integrated soil fertility.",
+      "textSha256": "3e59e8d1323c8515524568c672f132c532f41796c7a7da7afed7264bed4aaf5f",
+      "section": "Correlation analysis of microorganisms, nutrients, integrated soil fertility and crop yield under the amount of straw returned to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:4072d30d305c84bf0cff14d0ceba18c0f7b9df493a45406defd506b50b8938be",
+      "text": "To assess the representativeness of PC1 and PC2 for integrated soil fertility, their scores were subjected to ordinary least squares (OLS) linear regression analysis against IFI (Figures 1N–P). The results showed a significant positive correlation between PC1 and IFI (R2= 0.585, P < 0.05), while no significant correlation was detected between PC2 and IFI (R2 = 0.289, P = 0.136), preliminarily indicating that PC1 could serve as an effective substitute for IFI. Pearson correlation analysis was further performed between principal component scores, individual fertility indicators and IFI (Figure 1Q). IFI exhibited an extremely significant positive correlation with SOC, AP, Ure and MBC (P < 0.01), and a significant positive correlation with AN, MBN and SSC (P < 0.05). By contrast, PC2 was only significantly positively correlated with AN, NN and TN (P < 0.05), with no significant correlations observed with the remaining fertility indicators (P > 0.05). Therefore, only PC1 was retained for subsequent analyses. In essence, the WSF treatment improved integrated soil fertility mainly by increasing rhizosphere SOC, MBC, MBN and ALP activity, whereas the WSH treatment enhanced it by elevating ",
+      "textSha256": "4072d30d305c84bf0cff14d0ceba18c0f7b9df493a45406defd506b50b8938be",
+      "section": "The influence of different amounts of straw returned to the field on the distribution characteristics of integrated soil fertility",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:40c03fa1158c74edd211c9c8bde56eceb820c6546a47b520d9ac81bcbfb051b3",
+      "text": "The enhancing effect of straw return to the field exhibits significant variation depending on the quantity applied. The soil improvement associated with straw incorporation primarily relies on the continuous input of organic carbon and mineral nutrients into the soil (Hsiao et al., 2025). The magnitude of this input can influence the degree of soil enhancement. In this study, the practice of returning half of the spring wheat straw to the field proved more effective in promoting soil nitrogen mineralization. In contrast, the full return of spring wheat straw facilitated greater accumulation of organic carbon and enhanced the activity of key enzymes involved in the soil carbon–nitrogen–phosphorus cycle. This suggests that straw input supplies microorganisms with a more abundant source of carbon and energy substrates. However, the demand for straw input varies during the carbon–nitrogen–phosphorus cycling process. Different quantities of straw returned to the field can differentially stimulate the proliferation and metabolic activities of rhizosphere microorganisms (Zhao et al., 2019). The resulting enhancement of microbial activity accelerates the transformation of organic nutrients",
+      "textSha256": "40c03fa1158c74edd211c9c8bde56eceb820c6546a47b520d9ac81bcbfb051b3",
+      "section": "Returning straw to the field improves the integrated soil fertility",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:411d9b16fa0c843f8ba45e1bd74ae7fd0d97b6da2e66db14122cef047b930d81",
+      "text": "In 2022, a test was conducted at the Mud River Soil Management and Ecological Restoration Science Observation Test Station (Tenihe Farm: 120°8′E, 49°5′N, altitude: 650 m) in the Inner Mongolia Autonomous Region Agricultural Academy of Sciences. The experimental site is situated in the semi-arid continental grassland climate zone within the middle temperate zone. The average annual temperature is approximately 2.2 °C, with a frost-free period lasting 90 to 105 days. Annual average precipitation ranges from 373 to 474 mm, with around 80% falling between June and September. The annual average sunshine duration is 2,589 h. The soil is classified as black calcareous soil, representing a typical example of the black soil found at the western base of the Greater Xing'an Range. In 2022, the 0–20 cm soil layer at the test site exhibited the following nutrient levels: soil organic carbon (SOC) was 57.82 g/kg, total nitrogen (TN) was 2.35 g/kg, total phosphorus (TP) was 0.42 g/kg, available phosphorus (AP) was 21.25 mg/kg, available potassium (AK) was 195.83 mg/kg, and the soil pH value was 6.8.",
+      "textSha256": "411d9b16fa0c843f8ba45e1bd74ae7fd0d97b6da2e66db14122cef047b930d81",
+      "section": "Overview of the test site and design",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:419d86472d25b480a5b827ec6cc06be76847f3fa2ecea0946ef8f6803a065555",
+      "text": "Microbial community characteristics acted as vital factors affecting integrated soil and nitrogen fertilities. Classification and regression tree (CART) modeling results (Figure 5D) showed that microbial factors accounted for 80.23% and 85.44% of the relative contributions to Integrated (IFI) and Nitrogen Component Integrated Fertility Indexes (IFI.N), respectively, and both values were higher than the contributions to others. A further Pearson correlation analysis revealed that Integrated Bacterial and Fungal Diversity Indices were significantly positively correlated with IFI and IFI.N (P < 0.05). Bacterial and fungal community structures exhibited an extremely significant negative correlation with IFI (P < 0.01), and significantly negative correlations with IFI.C and IFI.N (P < 0.05). The complexity of bacterial co-occurrence networks was significantly positively correlated with IFI, IFI.C and IFI.N (P < 0.05), while fungal network complexity was only significantly negatively correlated with PC1 (P < 0.05). No significant correlations were detected between cross-kingdom bacteria–fungi network complexity and all fertility indicators (P > 0.05). In summary, microbial community stru",
+      "textSha256": "419d86472d25b480a5b827ec6cc06be76847f3fa2ecea0946ef8f6803a065555",
+      "section": "Correlation analysis of microorganisms, nutrients, integrated soil fertility and crop yield under the amount of straw returned to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:41cf761a3101e2beb71c7e8fd22700ff81feb5f58fd5df00fff287874ac16a1d",
+      "text": "Rhizosphere microbial diversity and community structure were analyzed using the Majorbio Cloud Platform (https://cloud.majorbio.com). The analysis involved several steps: First, mothur (Schloss et al., 2009) software (http://www.mothur.org/wiki/Calculators) was employed to calculate the alpha-diversity indices Chao1, Shannon diversity, Simpson, and phylogenetic diversity (PD) indexes. The Wilcoxon rank-sum test was then utilized to assess inter-group differences in alpha-diversity. Additionally, Principal Coordinates Analysis (PCoA), based on the Bray–Curtis distance algorithm, was conducted to visualize the similarity in microbial community structures among samples. PERMANOVA (999 permutations) was applied to test the significance of community-structure differences between sample groups and to evaluate the effects of varying straw-return amounts on bacterial and fungal community structures. The calculation methods for integrated bacterial and fungal diversity indices were as follows: the four alpha diversity indicators—Chao1, Shannon, Simpson, and PD—were subjected to range standardization to eliminate differences in dimensions, followed by principal component analysis. After addr",
+      "textSha256": "41cf761a3101e2beb71c7e8fd22700ff81feb5f58fd5df00fff287874ac16a1d",
+      "section": "Rhizosphere microbial diversity and community structure",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:43164754a67868712625fd346eb645e42700642188743ec0feae83cc52d94a3c",
+      "text": "Principal Coordinate Analysis (PCoA) based on the Bray–Curtis distance illustrated the beta-diversity patterns of rhizosphere bacterial and fungal communities under different straw return treatments (Figures 2I,J). Notably, distinct separation among CK, WSH, and WSF samples was observed in the ordination plot for bacterial communities, and PC1 and PC2 collectively explained 36.40% of the total variance. PERMANOVA analysis verified highly significant inter-treatment differences in community structure (R = 0.5062, P < 0.01). In contrast, the two principal components of fungal communities showed higher cumulative explanatory power of 53.60%, and treatment differences were also highly significant (R = 0.8930, P < 0.01). Remarkably, fungal communities exhibited much stronger inter-group separation than bacterial ones, under the conditions of this experiment, indicating that fungal beta-diversity was more sensitive to straw return gradients than the bacterial counterpart.",
+      "textSha256": "43164754a67868712625fd346eb645e42700642188743ec0feae83cc52d94a3c",
+      "section": "Rhizosphere microbial diversity variation pattern under different amounts of straw returned to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:4bba24330c3a59f510baafe97cbdc039a3ad3e00c771847472c2fe2ada811928",
+      "text": "The quantity of straw returned to the field significantly influences the topological characteristics of the microbial co-occurrence network. Under WSH treatment, the bacterial network exhibited a marked increase in the number of nodes and edges, suggesting that the application of half the amount of spring wheat straw may facilitate the development of mutualistic relationships and synergistic nutrient transformations among bacterial species, thereby enhancing community network and stability of the community network (Chen et al., 2023). In contrast, no significant differences were observed in the topological characteristics of fungal networks. This lack of variation may be attributed to fungi's robust capacity to utilize complex organic carbon substrates and the spatial resource acquisition advantages conferred by mycelial expansion (Song et al., 2023). Conversely, bacteria possess shorter growth cycles, exhibit faster metabolic conversions, and are more reliant on the exchange of soluble substrates and extracellular metabolites (Yang et al., 2022). Consequently, the bacterial co-occurrence network may demonstrate heightened sensitivity to variations in exogenous carbon input. This f",
+      "textSha256": "4bba24330c3a59f510baafe97cbdc039a3ad3e00c771847472c2fe2ada811928",
+      "section": "The differentiated response characteristics of rhizosphere microorganisms in spring wheat under straw returning to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:4bdb34b06dd95d624e92336e48262f6d6629766f27b0770bd84a9d77bacbac2d",
+      "text": "The Integrated Fertility Index (IFI) effectively captures the overall changes in soil fertility-related indicators and characterizes biological features such as nutrient status and enzyme activity (Cao et al., 2021). In contrast to individual fertility indicators, IFI provides a more comprehensive reflection of the synergistic interactions among nutrients, enzyme activities, and biological processes (Díaz-Hernández et al., 2015). This study demonstrates that varying amounts of straw returned to the field significantly enhance the Integrated Fertility Index (IFI). Furthermore, IFI exhibits a strong correlation with most individual fertility indicators, and principal component analysis (PC1) reveals a significant positive correlation with IFI. This suggests that IFI more accurately represents the overall changes in soil fertility resulting from straw incorporation into the field (Zhang et al., 2025). The high-weight indicators of PC1 primarily emphasize organic carbon, nitrogen nutrients, and the activities of key enzymes involved in the soil carbon–nitrogen–phosphorus cycle. This finding indicates that integrated soil fertility enhancement through straw return is achieved not by the",
+      "textSha256": "4bdb34b06dd95d624e92336e48262f6d6629766f27b0770bd84a9d77bacbac2d",
+      "section": "Returning straw to the field improves the integrated soil fertility",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:4e21ad7b3b36c36a1057e027f82743efbc8753b6b978c0239a9dbd970aa6a7c0",
+      "text": "ogenic or parasitic functional groups could destabilize rhizosphere micro-ecosystems and even offset partial fertility benefits induced by straw return. Accordingly, straw return exerted no unidirectional promotion toward fungal functional structures. It simultaneously triggered multiple ecological processes including decomposition, biological interactions and potential pathogenic risks (Gao et al., 2021).",
+      "textSha256": "4e21ad7b3b36c36a1057e027f82743efbc8753b6b978c0239a9dbd970aa6a7c0",
+      "section": "Rhizosphere microecological responses to elevated soil integrated fertility under straw return",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:53b733e9606e83686bf07915287a4672dc60adb42a204857a16f262a25e5a0b8",
+      "text": "The structure of microbial communities is a critical factor influencing integrated soil fertility. Previous studies have established that microbial community structure serves as the primary determinant of soil ecological functions (Xu et al., 2025). Microbial diversity facilitates the directional succession of communities by modifying interspecific competition and symbiotic interactions, ultimately regulating essential processes such as soil enzyme activity and the cycling of carbon, nitrogen, and phosphorus through an optimized community structure (Gmach et al., 2021). This suggests that community structure is closely linked to integrated soil fertility and plays a pivotal role in how microbial characteristics influence changes in this regard. In the absence of spring wheat straw return to the field, soil experiences a lack of continuous organic carbon replenishment, leading to a homogeneous microbial community, insufficient abundance of beneficial functional bacteria, a slowed nutrient cycling rate, and a sustained low level of integrated soil fertility (Akwakwa et al., 2026). Conversely, the complete return of spring wheat straw to the field significantly enhances organic matter",
+      "textSha256": "53b733e9606e83686bf07915287a4672dc60adb42a204857a16f262a25e5a0b8",
+      "section": "Rhizosphere microecological responses to elevated soil integrated fertility under straw return",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:558bffd3aaad53c710a31a3e2d24c19799803bdbc367e91602a2d49277f2fde2",
+      "text": " small set of functional groups, suppresses the proliferation and coexistence of other microorganisms, and delays the microbial community response to the WSF treatment. Consequently, short-term increases in community diversity and co-occurrence network complexity are limited. Meanwhile, under high C/N conditions, microorganisms may decompose native soil organic matter via “nitrogen mining” to acquire nitrogen. This process triggers a priming effect and accelerates the breakdown of native soil organic matter. Such short-term impacts may lower the potential for net straw carbon retention within the soil organic carbon pool, whereas long-term carbon sequestration performance remains to be validated by multi-year long-term field experiments. Based on this, we speculate that although WSF provides higher straw carbon input and can increase soil organic carbon and microbial biomass, its promotion of microbial diversity, network complexity, and crop yield did not increase synchronously, which may be attributed to nitrogen limitation, microbial nitrogen competition, and the priming effect induced by high carbon input.",
+      "textSha256": "558bffd3aaad53c710a31a3e2d24c19799803bdbc367e91602a2d49277f2fde2",
+      "section": "The differentiated response characteristics of rhizosphere microorganisms in spring wheat under straw returning to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:5a473099b566cbba27e3daa6dd7dc2ed1181f1abc4910c74bae092fe9a3ca8b4",
+      "text": "The functional changes in microorganisms play a crucial role in the decomposition of organic materials and soil fertility variations. The functional prediction results further elucidated the correlation between rhizosphere microorganisms' potential ecological functions and integrated soil fertility. Fungal functional groups showed more sensitive responses to straw-input gradients compared with bacterial functions. This pattern related to critical roles fungi played in plant-residue decomposition, lignocellulose breakdown and rhizosphere organic-matter transformation. Moderate straw input supplied substrate sources for saprotrophic and endophytic fungi, and further supported their engagement in organic-matter decomposition and nutrient release. Functional-group shifts, however, did not keep intensifying under higher straw input. This observation indicated threshold responses existed for fungal functional structures toward straw resource supply. Saprotrophic fungi could improve soil fertility by driving straw decomposition and nutrient release. Endophytic fungi might shape crop-nutrient uptake and stress resistance via rhizosphere interactions. In contrast, rising abundances for path",
+      "textSha256": "5a473099b566cbba27e3daa6dd7dc2ed1181f1abc4910c74bae092fe9a3ca8b4",
+      "section": "Rhizosphere microecological responses to elevated soil integrated fertility under straw return",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:5d3c07ba19c4d7fe39c6f263dde295fa174090a60cafe8d47b322ce561cac60d",
+      "text": "MBP was determined following the method described by Mori et al. (2021). Additional soil subsamples were extracted with 0.5 mol/L sodium bicarbonate solution (pH 8.5) at a soil-to-solution ratio of 1:20 (mass/volume). Samples were shaken for 30 min before filtration. Inorganic phosphorus concentrations in the extracts were determined using the molybdenum-blue colorimetric method. The correction coefficient KEC was set at 0.40 for MBP. Phosphorus spike-recovery tests were performed to calibrate extraction efficiency.",
+      "textSha256": "5d3c07ba19c4d7fe39c6f263dde295fa174090a60cafe8d47b322ce561cac60d",
+      "section": "Determination of physical and chemical properties and enzyme activities of rhizosphere soil",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:5dbd80be2c16705157b3fd499db7c89aa25bc0a32fdc6b1e0d93930caf9c06ed",
+      "text": "High-quality sequences after quality control and merging were processed using DADA2 (Callahan et al., 2016). This workflow denoised sequences, removed chimeras and filtered low-abundance sequences. Amplicon sequence variants (ASVs) and corresponding abundance tables were generated. Non-target sequences were discarded to prevent interference with downstream analyses. For bacterial 16S rRNA datasets, sequences annotated as chloroplasts or mitochondria were eliminated. Representative bacterial ASV sequences were taxonomically assigned against the SILVA 16S rRNA database (v138) (Quast et al., 2013). Representative fungal ITS ASV sequences were taxonomically annotated against the UNITE database. All taxonomic classifications were performed using the Naive Bayes classifier in QIIME2 (Bolyen et al., 2019).",
+      "textSha256": "5dbd80be2c16705157b3fd499db7c89aa25bc0a32fdc6b1e0d93930caf9c06ed",
+      "section": "High-throughput sequencing data analysis",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:6024555ae078d6c3c863ed8b1d18a4034f1d156e3ddd8dd1144b4126dfa00d39",
+      "text": "Significant differences exist in the responses of topological characteristics among bacteria, fungi, and bacteria–fungal interaction networks to integrated soil fertility (Figure 4C). Spearman correlation analysis revealed that the betweenness centrality of the bacterial network exhibited a highly significant positive correlation with the fertility index (IFI; P < 0.01), while the number of nodes demonstrated a significant positive correlation with IFI (P < 0.05). Additionally, the number of edges was significantly positively correlated with the principal component fertility index (PC1; P < 0.05). In contrast, the topological indicators of the fungal network and the bacteria–fungal interaction network showed no significant correlation with either IFI or PC1 (P > 0.05). Ordinary least squares (OLS) linear regression analysis further indicated that the bacterial network complexity was significantly positively correlated with IFI (R2 = 0.617, P = 0.012; Supplementary Figure S6), but not significantly correlated with PC1 (R2 = 0.278, P = 0.144; Supplementary Figure S6). Conversely, fungal network complexity exhibited a significant negative correlation with PC1 (R2 = 0.550, P = 0.022), ",
+      "textSha256": "6024555ae078d6c3c863ed8b1d18a4034f1d156e3ddd8dd1144b4126dfa00d39",
+      "section": "Correlation analysis of microorganisms, nutrients, integrated soil fertility and crop yield under the amount of straw returned to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:61e45e57c3477855d357367a6c1fe40a9465e15f758b7c1f82ef4cdc4c20962a",
+      "text": "The carbon component integrated fertility index (IFI.C) comprised SOC, MBC, and SSC; the nitrogen component integrated fertility index (IFI.N) encompassed TN, AN, NN, MBN, and Ure; and phosphorus component integrated fertility index (IFI.P) consisted of TP, AP, MBP, and ALP. The calculation methodology aligned with that of IFI and used the weighted membership function approach from fuzzy mathematics.",
+      "textSha256": "61e45e57c3477855d357367a6c1fe40a9465e15f758b7c1f82ef4cdc4c20962a",
+      "section": "Calculation of integrated soil fertility",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:622195419c054e10901b0272f5effe7889064d207146e713f5089b80b5cd3561",
+      "text": "Principal components were screened based on the Kaiser criterion (eigenvalue >1) and a threshold of cumulative variance contribution rate >70%. The eigenvalue of the first principal component (PC1) was 3.637, with variance explained of 60.61%. The eigenvalue of the second principal component (PC2) was 2.037, with variance explained of 33.95%. The cumulative variance explained of PC1 and PC2 reached 94.56%. Organic carbon, total nitrogen, nitrate nitrogen, urease, and alkaline phosphatase exhibited relatively high factor loadings on PC1. Calculation of individual indicator weights: The square of the factor loading of each indicator on PC1 and PC2 was multiplied by the corresponding variance explained of each principal component, and the products were summed to obtain the comprehensive coefficient for each indicator. Each indicator;s comprehensive coefficient was divided by the sum of comprehensive coefficients across all indicators, followed by normalization to yield the final weight of each indicator. The sum of all indicator weights equaled 1.",
+      "textSha256": "622195419c054e10901b0272f5effe7889064d207146e713f5089b80b5cd3561",
+      "section": "Calculation of integrated soil fertility",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:638402fbd8a67b841bdee60ddef7eaee15c870cdbe6cc70adee3b5aa9443ef41",
+      "text": "return treatments, this study illustrated the differences in the effects of varying straw-return levels on rhizosphere soil conditions, microbial communities and spring wheat productivity under no-tillage in Northeast black soil. It screened suitable straw return rates that could improve soil fertility while stabilizing spring wheat yield, and provided theoretical support for the utilization of straw resources for local spring wheat production.",
+      "textSha256": "638402fbd8a67b841bdee60ddef7eaee15c870cdbe6cc70adee3b5aa9443ef41",
+      "section": "Overview of the test site and design",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:6701879966c67b34032e235dcf263b206ebc44d30642c402e90afdc0b3546458",
+      "text": " et al., 2014). Half straw return may sustain a relatively suitable supply of carbon sources for rhizosphere microorganisms through the successive decomposition of readily available organic carbon and recalcitrant components (e.g., lignocellulose), thereby providing growth conditions for microbial taxa with different nutrient strategies. Under such conditions, straw decomposition may coordinate well with soil nitrogen and phosphorus cycling: the nutrients released help replenish rhizosphere nutrient supply, alleviate competition for available nutrients between microorganisms and spring wheat, and promote the maintenance of microbial diversity and the enrichment of related functional groups. In contrast, although full straw return increases carbon input, the high straw addition elevates the soil C/N ratio, prompting microorganisms to immobilize available nutrients and thus reducing nutrient availability; consequently, excessive straw input does not necessarily further strengthen its effects on the microbial community. Substantial straw carbon inputs may enrich dominant bacterial communities capable of utilizing straw structural carbon. This shifts the community toward dominance by a",
+      "textSha256": "6701879966c67b34032e235dcf263b206ebc44d30642c402e90afdc0b3546458",
+      "section": "The differentiated response characteristics of rhizosphere microorganisms in spring wheat under straw returning to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:68dcb7252a778b86c2f7592dfc53ec0b60eb92151d3d0ee6e212ab20e184ac6f",
+      "text": "nish the contributions of organic matter decomposition and nutrient transformation processes to overall fertility improvement (Talbot et al., 2014). Elevated complexity within microbial interaction networks may strengthen metabolic complementarity and resource-exchange behaviors inside communities. Such effects jointly advance collaborative cycling for carbon, nitrogen and phosphorus nutrients (Pascault et al., 2013).",
+      "textSha256": "68dcb7252a778b86c2f7592dfc53ec0b60eb92151d3d0ee6e212ab20e184ac6f",
+      "section": "The multi-level mutual feedback regulatory relationship among straw returning to the field, microbial community, integrated soil fertility, and spring wheat yield",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:69b683d9d09edd830c5b2f4bbed6edfc55a4154b67ea59d627f936ece1661753",
+      "text": "Integrated soil fertility exerts a significant positive direct influence on the aboveground biomass and yield of spring wheat. The standard path coefficients are 0.94 and 0.572, respectively, indicating that rhizosphere microorganisms do not directly affect spring wheat growth and yield formation (Åström and Gerhardson, 1988). The quantity of straw returned to the field can alter the structure of bacterial and fungal communities in the rhizosphere, enhance the overall fertility of the soil, and subsequently promote the accumulation of fresh weight and dry matter in spring wheat, ultimately leading to increased grain production. This suggests that varying amounts of straw returned to the field can cultivate specific functional microorganisms within the rhizosphere. By leveraging community diversity, co-occurrence network interactions, and the synergy of dominant functional bacterial groups, integrated soil fertility can be enhanced. Moreover, the positive influence of integrated soil fertility can boost biomass accumulation and grain yield in spring wheat, establishing a multi-level feedback regulation relationship (Huang et al., 2025).",
+      "textSha256": "69b683d9d09edd830c5b2f4bbed6edfc55a4154b67ea59d627f936ece1661753",
+      "section": "The multi-level mutual feedback regulatory relationship among straw returning to the field, microbial community, integrated soil fertility, and spring wheat yield",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:6a54d5c911283e9d532ef56c636a88618bfea9b2c2ca2cbb6b6ba93f8e990645",
+      "text": "Quality control of paired-end sequencing data was performed using fastp (Chen et al., 2018) software (version 0.19.6). Subsequently, the FLASH tool (Magoč and Salzberg, 2011) (version 1.2.11) was used for merging paired-end reads. Detailed steps were as follows. Bases with Phred scores below 20 were trimmed from read tails. A 50 bp sliding window was applied. Truncation removed downstream low-quality bases once average Phred scores dropped below 20 within this window. Reads were discarded if they yielded lengths shorter than 50 bp or contained ambiguous N bases after quality filtering. Paired-end reads were assembled based on overlapping regions. The minimum overlap length was set to 10 bp, and the maximum allowed mismatch ratio within overlap regions was set to 0.2. Barcodes and primer sequences were used to sort samples and correct sequence orientations. No mismatches were permitted in barcodes, while up to two mismatches were allowed in primers.",
+      "textSha256": "6a54d5c911283e9d532ef56c636a88618bfea9b2c2ca2cbb6b6ba93f8e990645",
+      "section": "High-throughput sequencing data analysis",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:6b9f77f7c7405291f6c93440c60f11c2d185b1c2255b4315e33dfa04bb43b53b",
+      "text": "Among them, STD is a standardized variable, and X, Xmin, and Xmax are the target variation, minimum value, and maximum value obtained from all samples, respectively.",
+      "textSha256": "6b9f77f7c7405291f6c93440c60f11c2d185b1c2255b4315e33dfa04bb43b53b",
+      "section": "Calculation of integrated soil fertility",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:6bdaffded42dfe23b5899c56c6146d00871af38d75f79660d5f5e5a08900c28b",
+      "text": "To minimize bias caused by uneven sequencing depths across samples, bacterial and fungal datasets were rarefied separately according to their minimum valid read counts. After rarefaction, 7,068 bacterial ASVs and 2,677 fungal ASVs were retained. The rarefied ASV abundance tables were used for alpha-diversity, beta-diversity, community composition and subsequent statistical analyses. The rarefaction curves showed that the Sobs indices of both bacterial and fungal samples gradually approached a plateau with increasing sequencing reads (Supplementary Figure S1), indicating that the current sequencing depth was sufficient to adequately capture the relatively abundant ASVs in the samples. The Good's coverage of all samples exceeded 0.998 (Supplementary Tables S2, S3), demonstrating high coverage of the sequencing data, which could be used for subsequent analyses of microbial community diversity and composition. Functional profiles of bacterial communities were predicted using FAPROTAX (Louca et al., 2016), whereas those of fungal communities were predicted using FUNGuild (Nguyen et al., 2016). All related analyses were performed on the Majorbio Cloud Platform (https://www.majorbio.com).",
+      "textSha256": "6bdaffded42dfe23b5899c56c6146d00871af38d75f79660d5f5e5a08900c28b",
+      "section": "High-throughput sequencing data analysis",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:6cfde074d3d6a401eeabd3775b305d7fe8b088f15ae9505a8c2baeb2c77312cc",
+      "text": "Different amounts of straw returned to the field significantly influenced rhizosphere soil nutrients, microbial biomass, enzyme activity indicators, and the Integrated Fertility Index (P < 0.05). Compared to the CK treatment, the levels of soil organic carbon (SOC; Figure 1A), microbial biomass carbon (MBC; Figure 1G), microbial biomass nitrogen (MBN; Figure 1H), and alkaline phosphatase (ALP; Figure 1L) under the WSF treatment exhibited significant increases (P < 0.05), with relative increases of 55.45%, 52.42%, 44.29%, and 18.26%, respectively. Under the WSH treatment, the concentrations of ammonium nitrogen (AN; Figure 1B), nitrate nitrogen (NN; Figure 1C), and total nitrogen (TN; Figure 1D) also showed significant increases (P < 0.05), with enhancements of 33.05%, 63.55%, and 17.30%, respectively. Notably, available phosphorus (AP; Figure 1E), urease (Ure; Figure 1J), and sucrase (SSC; Figure 1K) significantly increased under both WSH and WSF treatments (P < 0.05). However, no significant differences were observed in total phosphorus (TP; Figure 1F) and microbial biomass phosphorus (MBP; Figure 1I) among the treatments.",
+      "textSha256": "6cfde074d3d6a401eeabd3775b305d7fe8b088f15ae9505a8c2baeb2c77312cc",
+      "section": "The influence of different amounts of straw returned to the field on the distribution characteristics of integrated soil fertility",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:716d4705c60915f37d34a3307b158a5a2bd9a5e557f994a73d03115423d7f1ca",
+      "text": " input, resulting in a notable improvement in soil fertility. However, excessive straw can lead to competition between microorganisms and crops for available nitrogen during the short-term decomposition process, while also diminishing soil aeration conditions, thereby inhibiting early crop growth (Yansheng et al., 2020). Returning half of spring wheat straw to the field can disrupt the original microbial community pattern, leading to increased microbial diversity and bacterial networks complexity without causing harmful interspecific competition due to resource saturation. This practice can establish a dynamic balance among microbial community structure and function, soil nutrient availability, and crop growth requirements (Hu et al., 2023). Furthermore, enhancing integrated soil fertility can notably boost biomass accumulation and grain yield formation in spring wheat, with a more pronounced yield—enhancing impact observed when implementing the half—return of spring wheat straw. These findings suggest that returning half of spring wheat straw to the field is advantageous for achieving a harmonized enhancement in soil comprehensive fertility and crop yield.",
+      "textSha256": "716d4705c60915f37d34a3307b158a5a2bd9a5e557f994a73d03115423d7f1ca",
+      "section": "Rhizosphere microecological responses to elevated soil integrated fertility under straw return",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:7179b0f98763e47274d4975592764bd8c180e66965345f500cb75ce3a6f7255c",
+      "text": "The structure, diversity, and interaction network of rhizosphere microbial communities significantly influence the fertility dynamics of black soil resulting from straw return to the field. Outputs from the CART model indicated microbe-related features carried high weights when explaining integrated-fertility shifts. This outcome suggested rhizosphere microbes acted as critical biological drivers for improved soil integrated fertility under straw-return practices (Sharma et al., 2024). No simple positive linear link existed between microbial diversity and integrated fertility. Higher species richness could expand functional-group counts linked with straw degradation and nutrient transformation, and further boost nutrient cycling (Talbot et al., 2014). Conversely, the phylogenetic diversity (PD) index of fungi was significantly negatively correlated with soil comprehensive fertility, suggesting that greater phylogenetic diversity among fungi does not necessarily enhance fertility. A higher PD may indicate an increase in phylogenetic branches with distinct resource utilization strategies within the fungal community, which could intensify competition for rhizosphere resources and dimi",
+      "textSha256": "7179b0f98763e47274d4975592764bd8c180e66965345f500cb75ce3a6f7255c",
+      "section": "The multi-level mutual feedback regulatory relationship among straw returning to the field, microbial community, integrated soil fertility, and spring wheat yield",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:7382e50f0cfa06e0f2ecaa0848174c104166c3b4ac4a5125fc107c2bf7222211",
+      "text": "g a more favorable optimization effect on the community structure.",
+      "textSha256": "7382e50f0cfa06e0f2ecaa0848174c104166c3b4ac4a5125fc107c2bf7222211",
+      "section": "Analysis of the structural characteristics of rhizosphere microbial communities under different amounts of straw returned to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:74f798a3d0f0bb671c16cd0420e3f63f3bdf0454794d5269a95a62bff8cdd192",
+      "text": "A significant relationship existed between soil microbial alpha diversity, community composition, soil nutrients, and integrated soil fertility (P < 0.05; Figure 4A). Pearson correlation analysis revealed that within the bacterial community, the Chao 1 index exhibited a significant positive correlation with TN, AN, and NN (P < 0.05), while the PD index showed a significant positive correlation with IFI, AN, and NN (P < 0.05). Within the fungal community, the Chao 1 index displayed a significant positive correlation with TN and NN (P < 0.05), the Shannon index showed a significant positive correlation with various indicators including IFI, PC1, and SOC (P < 0.05), and the PD index demonstrated a significant negative correlation with several indicators such as IFI, PC1, and SOC (P < 0.05). Ordinary least squares (OLS) linear regression analysis further demonstrated a significant correlation between the composition of bacterial and fungal community structures and IFI derived from PCoA axes (P < 0.05; Figure 4B). In summary, microbial diversity and community structure characteristics have a significant impact on integrated soil fertility.",
+      "textSha256": "74f798a3d0f0bb671c16cd0420e3f63f3bdf0454794d5269a95a62bff8cdd192",
+      "section": "Correlation analysis of microorganisms, nutrients, integrated soil fertility and crop yield under the amount of straw returned to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:763073c6cab3284dd49e0778a4271a097ad6614d2d7a55c289a92960767cc98c",
+      "text": "Under straw return treatments (WSH, WSF), the Integrated Fertility Index (IFI) was significantly higher than that of the control (P < 0.05; Figure 1M). Principal component analysis (PCA) was performed on all fertility indicators to further identify the key driving dimensions underlying IFI improvement and eliminate collinearity among indicators. Two principal components (PC1, PC2) were extracted based on the eigenvalue criterion (eigenvalue > 1), cumulatively explaining 94.56% of the total variance (Supplementary Table S1). PC1 had an eigenvalue of 3.637 and accounted for 60.61% of the total variance, dominating the variations in soil fertility. In contrast, PC2 had an eigenvalue of 2.037 and explained 33.95% of the total variance, representing only secondary fertility variation.",
+      "textSha256": "763073c6cab3284dd49e0778a4271a097ad6614d2d7a55c289a92960767cc98c",
+      "section": "The influence of different amounts of straw returned to the field on the distribution characteristics of integrated soil fertility",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:76b2b70c0fad5ab931e7367dcdc5f55f9a7bb0fda6f8c6ff773236f1541aeb08",
+      "text": "ransformation, significantly influencing soil fertility levels (Jia et al., 2025). Furthermore, reintroducing straw into the field can profoundly alter the composition of the rhizosphere microbial community, shifting the proportions of beneficial and, pathogenic bacteria, as well as diverse functional bacterial communities. This, in turn, indirectly modulates soil nutrient cycling and enhances soil fertility (Guan et al., 2023). In addition, microbial interaction networks affect community stability through various relationships, including symbiosis, competition, and antagonism. These interactions can either enhance or diminish the regulatory influence of microorganisms on soil ecological functions (Araujo et al., 2025).",
+      "textSha256": "76b2b70c0fad5ab931e7367dcdc5f55f9a7bb0fda6f8c6ff773236f1541aeb08",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:781e1227e3acaa5a4fcbc71e3c9c4c8802fbabf67dfb6256ae682f975e35acf0",
+      "text": "t the experimental station. This fixed rate straw return design maintains consistent straw input across treatments each year and removes confounding effects of interannual straw yield fluctuations on straw return level settings. Crushed straw reached 5–10 cm in length. It was evenly mulched over the soil surface under no-tillage. Mechanical sowing was adopted for spring wheat with a seeding dosage of 300 kg/hm2. Inorganic fertilizer application rates were identical across all treatments. Urea (60 kg/hm2), diammonium phosphate (180 kg/hm2), and potassium sulfate (30 kg/hm2) were applied as basal fertilizer in a single application, with no subsequent topdressing. Field management practices including weeding, pest and disease control, and harvesting were kept consistent. The observed differences arose from varying straw incorporation rates, representing the joint impacts of exogenous organic matter input and mineral nutrient release from straw. The experimental field took spring wheat as the preceding crop. The experimental scheme referred to the straw-gradient trial reported by Zhao et al. (2025) from our research group. By comparing no straw return, half straw return and full straw ",
+      "textSha256": "781e1227e3acaa5a4fcbc71e3c9c4c8802fbabf67dfb6256ae682f975e35acf0",
+      "section": "Overview of the test site and design",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "disease": 1,
+        "pest": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:784702d09d64eb0357404e9c6020b1a4ad5745f5cb87d0e0312d8e31843383fc",
+      "text": "The integrated fertility index (IFI) comprehensively characterizes variations in soil fertility levels across different treatments. It works by standardizing and comprehensively weighting soil physicochemical, microbial biomass, and enzyme activity indicators with diverse dimensions and attributes (Xu et al., 2023). Therefore, this study constructed an IFI using indicators linked with soil carbon, nitrogen and phosphorus cycles. IFI was used to comprehensively evaluate soil-fertility status under different straw return rates. Twelve indicators were selected, including organic carbon (SOC), total nitrogen (TN), ammonium nitrogen (AN), nitrate nitrogen (NN), total phosphorus (TP), available phosphorus (AP), microbial biomass carbon (MBC), microbial biomass nitrogen (MBN), microbial biomass phosphorus (MBP), urease (Ure), alkaline phosphatase (ALP), and sucrase (SSC). The weighted membership function method of fuzzy mathematics was adopted to calculate the integrated soil fertility index (IFI) (Xiao et al., 2022). The IFI ranged from 0 to 1, higher values correspond to better integrated soil fertility.",
+      "textSha256": "784702d09d64eb0357404e9c6020b1a4ad5745f5cb87d0e0312d8e31843383fc",
+      "section": "Calculation of integrated soil fertility",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:7905cc280f5886740a3516a9a86cdf16b4eca110b5cc5c7a9dc88bbabe11cd17",
+      "text": "Significant differences in the topological structures of bacterial and fungal communities and bacteria–fungal interaction networks were observed under various straw returning treatments (P < 0.05). The Co-occurrence Network analysis revealed that the bacterial network comprised 99 nodes and 657 associated edges (Figure 3C), while the fungal network consisted of 100 nodes and 529 associated edges (Figure 3D). The bacteria–fungal interaction network encompassed a total of 1,622 nodes and 4,135 associated edges (Supplementary Figure S2), indicating denser and more complex internal associations within bacterial compared to fungal communities. Microbial subnetworks were extracted for each treatment to further compare changes in network structure (Figures 3E–I; Supplementary Figure S3). Compared with the CK treatment, the bacterial subnetworks under WSH exhibited significant increases in node and edge numbers by 11.98% and 27.37%, respectively (P < 0.05; Figures 3E,F), while no significant inter-treatment differences were detected in topological indices of fungal subnetworks (P > 0.05). Moreover, the clustering coefficient of bacteria–fungi interaction networks decreased significantly by",
+      "textSha256": "7905cc280f5886740a3516a9a86cdf16b4eca110b5cc5c7a9dc88bbabe11cd17",
+      "section": "Analysis of the structural characteristics of rhizosphere microbial communities under different amounts of straw returned to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:7c1782e021ee28f941944264496f9e3db297a0ef91aec293828a3ab2283f5f4a",
+      "text": " soil indicators and extracted major factors that reflected soil-fertility shifts. CART is a non-parametric decision-tree approach. This method does not require assumptions of normal distribution of variables or linear relationships. It identified key drivers, potential nonlinear relationships, and interaction effects that governed the integrated fertility index (IFI) and spring wheat yield, and calculated the contribution rate of each factor. Correlation analyses, regression analyses, and figure plotting were performed using Origin 2026. Structural equation models (SEM) were constructed using IBM SPSS Amos 26.0.0. These models dissected the relationships among straw return, rhizosphere microbial communities, integrated soil fertility, and spring wheat yield, and quantified the direct and indirect effects of each variable. In the model, microbial community structure was set as a latent variable, with three indicators-microbial α-diversity, community composition (PCoA1 axis scores), and co-occurrence network complexity-as observed indicators; the integrated fertility index (IFI) served as an observed variable. The exogenous observed variables of the model were soil organic carbon an",
+      "textSha256": "7c1782e021ee28f941944264496f9e3db297a0ef91aec293828a3ab2283f5f4a",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:7ea5fe24fef6d36a99bbe399b8faef62a19b1a142b5026143a40f96e891b4b7c",
+      "text": "The total genomic DNA of the microbial community was extracted using the E.Z.N.A.® soil DNA kit (Omega Bio-tek, Norcross, GA) following the manufacturer's instructions. Subsequently, the quality of the extracted DNA was assessed by 1% agarose gel electrophoresis, while the DNA concentration and purity were determined using NanoDrop 2000 (Thermo Scientific, USA) (Vishnivetskaya et al., 2014). The extracted DNA was used as the template for PCR amplification of the bacterial 16S rRNA gene V3–V4 region and fungal ITS region, separately. Barcode-tagged primers 338F (5′-ACTCCTACGGGAGGCAGCAG-3′) and 806R (5′-GGACTACHVGGGTWTCTAAT-3′) targeted the bacterial 16S rRNA V3-V4 region. Primers ITS1F (5′-CTTGGTCATTTAGAGGAAGTAA-3′) and ITS2R (5′-GCTGCGTTCTTCATCGATGC-3′) amplified the fungal ITS region (White et al., 1990; Muyzer et al., 1993).",
+      "textSha256": "7ea5fe24fef6d36a99bbe399b8faef62a19b1a142b5026143a40f96e891b4b7c",
+      "section": "DNA extraction, PCR amplification, and Illumina Nextseq2000 sequencing",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:8035f80c2febe453654fe05b988f9c542078390c028f4260f1135c1f9e5999be",
+      "text": "rhizosphere nitrogen nutrients including TN, AN, and NN.",
+      "textSha256": "8035f80c2febe453654fe05b988f9c542078390c028f4260f1135c1f9e5999be",
+      "section": "The influence of different amounts of straw returned to the field on the distribution characteristics of integrated soil fertility",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:80781c02a750f9d2139d89c2184e80ae8a6796ddbd329c04c2027b93758b09e2",
+      "text": "es of the soil, and contributes to farmland stability (Han et al., 2020; Sruthy et al., 2025). The influence of straw return on soil fertility and ecological functions primarily hinges on the processes of straw decomposition and organic matter transformation facilitated by soil microorganisms (Liu et al., 2022; Meng et al., 2024). Following the return of straw to the field, microorganisms gradually decompose it, and the resulting decomposition products can influence the composition and diversity of the rhizosphere microbial community, thereby maintaining microbial community structure stability (Zhang et al., 2024).",
+      "textSha256": "80781c02a750f9d2139d89c2184e80ae8a6796ddbd329c04c2027b93758b09e2",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:819b4fb557d5fd6fdee08e954126af560e6a4292f5e9505a392b8819aa9792ef",
+      "text": "d soil nutrients, and the endogenous outcome variables were spring wheat biomass (with fresh and dry plant weight as observed indicators) and grain yield. Model fit was assessed via the χ2/df ratio, comparative fit index (CFI), Tucker Lewis index (TLI), and root mean square error of approximation (RMSEA). The criteria for acceptable fit were CMIN/DF <5, CFI > 0.90, TLI > 0.90, and RMSEA <0.08. The model output standardized path coefficients to compare the relative magnitudes of path effects, with P < 0.05 considered statistically significant.",
+      "textSha256": "819b4fb557d5fd6fdee08e954126af560e6a4292f5e9505a392b8819aa9792ef",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:834efc2d49e376d838ab300ff28f317686488bc6087f32778c6ef4db598d6195",
+      "text": "Soil microbial biomass carbon (MBC), microbial biomass nitrogen (MBN) and microbial biomass phosphorus (MBP) were measured via chloroform fumigation extraction. Fresh soil samples were passed through a 2 mm sieve and were divided into fumigated groups and non-fumigated control groups. All fumigated samples were placed inside vacuum desiccators. Ethanol free chloroform served as the fumigant, and the fumigation lasted 24 h at 25 °C under dark conditions. Repeated vacuum pumping removed residual chloroform thereafter.",
+      "textSha256": "834efc2d49e376d838ab300ff28f317686488bc6087f32778c6ef4db598d6195",
+      "section": "Determination of physical and chemical properties and enzyme activities of rhizosphere soil",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:8ec8f2f8d18574f99454c0e0a316d3527348529c1d39d199ca9dcca8b1fe8932",
+      "text": "The quantity of straw reintroduced into the field plays a crucial role in shaping the abundance of rhizosphere microbial species, co-occurrence network structure, and community function (P < 0.05). A comparative analysis was performed on the top 15 predominant genera of bacteria and fungi. The findings revealed that within the bacterial community, in contrast to the CK treatment, the abundance of the oligotrophic genus Rubrobacter decreased significantly by 24.20% under the WSH treatment (P < 0.05; Figure 3A; Supplementary Table S2). Furthermore, the relative abundance of Candidatus Nitrosocosmicus increased significantly by 108.86% under the WSF treatment (P < 0.05; Figure 3A; Supplementary Table S2). Within the fungal community, the relative abundances of Cladosporium, Alternaria, Epicoccum, and Waitea increased significantly under the WSH treatment, whereas those of Valsonectria and Fusicolla decreased significantly by 87.52% and 51.83%, respectively (P < 0.05; Figure 3B; Supplementary Table S3). These results suggest that both types of straw incorporation into the field can alter the microbial community structure of the rhizosphere, with the half straw return (WSH) demonstratin",
+      "textSha256": "8ec8f2f8d18574f99454c0e0a316d3527348529c1d39d199ca9dcca8b1fe8932",
+      "section": "Analysis of the structural characteristics of rhizosphere microbial communities under different amounts of straw returned to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:8fd5dd4d3e76e357565532a719a823a18ada72f438bea52cd5e48c9672d251a6",
+      "text": "In this context, qi denotes the membership degree of the i-th soil fertility evaluation index, while and wi represents its weight. Determination of membership values: organic carbon, total nitrogen, ammonium nitrogen, nitrate nitrogen, total phosphorus, available phosphorus, urease, alkaline phosphatase, and sucrase were assigned S-type membership functions as positive indicators. Within a reasonable range, increases in these indicators improve soil fertility; however, once values exceed a certain threshold, their fertility-promoting effect gradually weakens. The inflection thresholds for the S-type membership functions in this study were defined using the measured minimum and maximum values of each indicator across all samples. Soil microbial biomass carbon, nitrogen and phosphorus were calculated with a positive linear membership function: the membership value for each observation was the ratio of its measured value to the maximum observed value. This linear approach was suitable for the microbial biomass indices in our experiment: higher microbial biomass corresponds to better soil biological fertility, and no obvious threshold saturation effect was observed within the range of ",
+      "textSha256": "8fd5dd4d3e76e357565532a719a823a18ada72f438bea52cd5e48c9672d251a6",
+      "section": "Calculation of integrated soil fertility",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:984697e482773a514609fe633007b968daea3eab7756c5b440f341dfd82fcd85",
+      "text": "Alkaline phosphatase activity was determined using the disodium p-nitrophenyl phosphate (pNPP) substrate assay (Tabatabai and Bremner, 1969). One-gram soil samples were added with 4 mL modified universal buffer (MUB, pH 8.0) and 1 mL of 0.05 mol/L pNPP solution. Samples were incubated at 37 °C for 1 h 0.5 mol/L CaCl2 and 0.5 mol/L NaOH were added to terminate the reactions. After filtration, released p-nitrophenol in the filtrates was measured, and spectro photometer readings were taken at 410 nm.",
+      "textSha256": "984697e482773a514609fe633007b968daea3eab7756c5b440f341dfd82fcd85",
+      "section": "Determination of physical and chemical properties and enzyme activities of rhizosphere soil",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:990fc9c9dbf7515951658bfad0541cee0be714d1674aa577a25aae7aa73d82be",
+      "text": "Our results demonstrate that straw return effectively improved the comprehensive soil fertility in the black soil region west of the Greater Khingan Mountains by differentially regulating soil nutrient contents and reshaping rhizosphere microbial community structure, with the improvement varying by straw return amount. Specifically, full straw return significantly increased soil organic carbon, microbial biomass carbon, and microbial biomass nitrogen, whereas half straw return was superior in raising total, ammonium, and nitrate nitrogen. Straw return amounts significantly altered the rhizosphere bacterial and fungal community structure of spring wheat. Compared with other treatments, half straw return significantly enriched Cladosporium, Alternaria, and Epicoccum, and microbial network complexity was significantly positively correlated with the integrated fertility index (IFI). The structural equation model indicated that rhizosphere microbial community structure served as a direct factor affecting the improvement of the integrated soil fertility index (IFI). Collectively, half straw return represents a preferable agronomic practice for improving the rhizosphere microecology, enha",
+      "textSha256": "990fc9c9dbf7515951658bfad0541cee0be714d1674aa577a25aae7aa73d82be",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:9b220d5fe8a5c0361eb5c09a92b8850a5156a3e45770952ae2322559efb67449",
+      "text": " isolated effects of a single nutrient, but through the synergistic improvement of nutrient accumulation and biological activity (Jin et al., 2020).",
+      "textSha256": "9b220d5fe8a5c0361eb5c09a92b8850a5156a3e45770952ae2322559efb67449",
+      "section": "Returning straw to the field improves the integrated soil fertility",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:9b6330673ea1b4427d0ab8299ddb8bdb5c2557f58cb9a6673d96a170a7e2722a",
+      "text": "Significant differences existed in the correlation between integrated soil fertility and bacterial nitrogen cycle functional groups, as well as fungal nutrient functional groups (P < 0.05; Supplementary Figures S6, S7). Within the bacterial community, the relative abundances of the functional groups aerobic_ammonia_oxidation and nitrification related to the nitrogen cycle showed extremely significant positive correlations with IFI and AN (P < 0.01), and concurrent significant positive correlations with MBC, MBN, and Ure (P < 0.05). Nitrate_reduction exhibited an extremely significant negative correlation with IFI (P < 0.01), and a significant negative correlation with AN, MBC, and MBN (P < 0.05). Furthermore, animal_parasites_or_symbionts were significantly negatively correlated with AN (P < 0.05); manganese_oxidation was significantly negatively correlated with MBP (P < 0.05); and plant_pathogens were significantly negatively correlated with ALP (P < 0.05). In the fungal community, the relative abundance of multi-trophic composite functional groups such as Animal Pathogen–Endophyte–Lichen Parasite–Plant Pathogen–Wood Saprotroph was significantly positively correlated with IFI (P <",
+      "textSha256": "9b6330673ea1b4427d0ab8299ddb8bdb5c2557f58cb9a6673d96a170a7e2722a",
+      "section": "Correlation analysis of microorganisms, nutrients, integrated soil fertility and crop yield under the amount of straw returned to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:9b89a77460ade4c85bc596412ec3c1a3cbbcd6b224465abee19305f9c2bf6973",
+      "text": "PCR products were checked by 2% agarose gel electrophoresis. Target bands were excised and purified with the QIAquick Gel Extraction Kit (Qiagen, Germany). Purified amplicons were quantified using a Qubit 4.0 fluorometer (Thermo Fisher Scientific, USA). All samples were pooled at equimolar concentrations. Adapters and index sequences were added to construct sequencing libraries following standard library-preparation workflows for Illumina amplicon sequencing. Qualified libraries were subjected to paired-end sequencing on the Illumina NextSeq 2000 platform (Wu et al., 2022; Edwin et al., 2025).",
+      "textSha256": "9b89a77460ade4c85bc596412ec3c1a3cbbcd6b224465abee19305f9c2bf6973",
+      "section": "DNA extraction, PCR amplification, and Illumina Nextseq2000 sequencing",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:9d7b66bca493b35680a912cf899dfea2a7ba7f7b93a078f0fff2e67920f92950",
+      "text": "Significant differences in crop biomass and grain yield were observed among treatments (P < 0.05). The aboveground fresh weight of wheat under the WSH treatment was significantly higher than that under CK and WSF treatments; the aboveground dry weight was significantly higher in WSH and WSF than in CK. Grain yield under WSH was significantly higher than CK (P < 0.05).",
+      "textSha256": "9d7b66bca493b35680a912cf899dfea2a7ba7f7b93a078f0fff2e67920f92950",
+      "section": "Correlation analysis of microorganisms, nutrients, integrated soil fertility and crop yield under the amount of straw returned to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:ac666147e5afd44cc0a8a5db5b213c2640a2e228dedffa2b5c2cd3fcd3ae44ab",
+      "text": "MBC and MBN were determined according to previous methods (Brookes et al., 1985; Vance et al., 1987). Soil from fumigated and non-fumigated groups was extracted with 0.5 mol/L potassium sulfate (K2SO4) solution at a soil-to-solution ratio of 1:4 (mass/volume). Extracts were shaken at 180 rpm for 30 min and were filtered through Whatman No.42 filter papers. Correction coefficients KEC were set as 0.45 for MBC and 0.54 for MBN. A total organic carbon-total nitrogen analyzer was used to measure soluble soil organic carbon and total nitrogen in the extracts.",
+      "textSha256": "ac666147e5afd44cc0a8a5db5b213c2640a2e228dedffa2b5c2cd3fcd3ae44ab",
+      "section": "Determination of physical and chemical properties and enzyme activities of rhizosphere soil",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:b3b0ce1dba76939ab872969c76eeaaa63593d98719bb377eba9f83445b7186e4",
+      "text": "sely, WSF treatment exhibited a significant positive effect solely on the Animal Pathogen–Endophyte–Lichen Parasite–Plant Pathogen–Wood Saprotroph group (P < 0.05). In conclusion, the quantity of straw returned to the field does not significantly influence the primary metabolic functions of the bacterial community; however, it markedly alters the structure of fungal functional groups, particularly fostering the enrichment of multi-trophic compound functional groups. Furthermore, the enrichment effect of half straw returning (WSH) is superior to that of full straw returning (WSF).",
+      "textSha256": "b3b0ce1dba76939ab872969c76eeaaa63593d98719bb377eba9f83445b7186e4",
+      "section": "Analysis of the structural characteristics of rhizosphere microbial communities under different amounts of straw returned to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:b49c13bad2c516156b956312ec0c0d7024badd618bc635259d7c28ac77af5733",
+      "text": "ncing comprehensive soil fertility, and promoting spring wheat yield. This study provides theoretical support for developing an agricultural management model of “straw return-microbial community regulation-soil fertility enhancement-crop yield increase,” with important scientific and practical value for soil health cultivation, efficient straw utilization, and sustainable spring wheat production in the black soil region west of the Greater Khingan Mountains.",
+      "textSha256": "b49c13bad2c516156b956312ec0c0d7024badd618bc635259d7c28ac77af5733",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:ba75a0176b83bed03f31634326bba44c0317a8c06d14e9e6f8e7afa359d4b0c7",
+      "text": "Based on the annotation results of all rhizosphere ASVs for each straw return amount treatment, we constructed separate bacterial, fungal, and bacteria–fungal interkingdom co-occurrence networks. To minimize noise from sparse data and emphasize core microbial groups, we retained only ASVs with an average relative abundance greater than 0.5% for network analysis. Spearman correlation coefficients between ASVs were calculated using the psych package, followed by FDR multiple test correction (Revelle, 2007). Correlations with |r| > 0.70 and P < 0.05 were screened to construct the final networks (Faust and Raes, 2012). The co-occurrence networks were built using the igraph software package, and network visualization was performed with Gephi 0.10.1 (Liu C. et al., 2023). Based on the three constructed network types, the subgraph function within the igraph package was used to extract sub-networks for each sampling point. Topological parameters of these sub-networks—including the number of nodes, the number of edges, the average degree, the clustering coefficient, and betweenness centrality—were calculated to characterize the structural features of the microbial ecological network (Odongo",
+      "textSha256": "ba75a0176b83bed03f31634326bba44c0317a8c06d14e9e6f8e7afa359d4b0c7",
+      "section": "Microbial ecological networks construction and analysis",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:bda75aaf802eed66b7927aefa0972853115e94a7830dffa3792218ba0e7e74ba",
+      "text": "Integrated soil fertility represents a multifaceted manifestation of various ecological processes, including soil nutrient supply, organic matter decomposition, and the cycles of carbon, nitrogen, and phosphorus. It serves as a crucial indicator for assessing soil health and production potential (Xing et al., 2025). In contrast to single nutrient content or enzyme activity indicators, integrated fertility more effectively reflects the synergistic changes in soil physical and chemical properties, biological activities, and ecological processes (Liu et al., 2017; Bhaduri et al., 2022). Recently, rhizosphere microorganisms have emerged as key biological factors influencing soil material cycling and nutrient transformation. Consequently, the relationship between their community characteristics and integrated soil fertility has become a research focal point within the field of farmland ecology (Xun et al., 2024). Numerous studies have demonstrated that the species composition, dominant groups, and distribution of functional bacterial communities within microbial communities play a direct role in essential processes such as straw degradation, organic matter mineralization, and nutrient t",
+      "textSha256": "bda75aaf802eed66b7927aefa0972853115e94a7830dffa3792218ba0e7e74ba",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:bf770ba4109c26fa13aceab47220277e51c3adbb7bb0590313b43eb44b953c4c",
+      "text": " 5.26% under WSH (P < 0.05; Supplementary Figure S3). No significant topological variations were observed in bacterial, fungal and cross-kingdom subnetworks under the WSF treatment (P > 0.05). Within the scope of this experimental sample, these results showed that WSH significantly changed the co-occurrence network of the soil bacterial community, favoring the reshaping of rhizosphere microbial community structure.",
+      "textSha256": "bf770ba4109c26fa13aceab47220277e51c3adbb7bb0590313b43eb44b953c4c",
+      "section": "Analysis of the structural characteristics of rhizosphere microbial communities under different amounts of straw returned to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:c07fb8d40b70ce33c4993a02154ca7be8239881f79acef8c7f3deec622a7aa98",
+      "text": "age. Rhizosphere soil samples for microbial biomass measurement were stored at 4 °C in refrigerators. Rhizosphere soil samples for microbial sequencing were preserved in ultra-low-temperature freezers at −80 °C. Fresh weight was measured immediately for spring wheat samples paired with collected rhizosphere soil. Plant samples were heat-killed at 105 °C for 0.5 h., and then oven-dried at 80 °C until constant weight to obtain dry-weight data. At spring wheat maturity, 1 m2 quadrats were set within each plot for harvest. Spike number per unit area, grain number per spike and 1,000-grain weight were recorded, and theoretical grain yield was calculated for spring wheat (Mamassi et al., 2024).",
+      "textSha256": "c07fb8d40b70ce33c4993a02154ca7be8239881f79acef8c7f3deec622a7aa98",
+      "section": "Sample collection",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:c8d44f4403d9cf060a14723f4934849a28449ef529ab878a673aa5d1773a1d91",
+      "text": " into forms accessible to crops, promotes the accumulation of soil organic matter, and facilitates nutrient release. Ultimately, this process improves spring wheat's absorption and efficient utilization of soil nutrients (Gao et al., 2026).",
+      "textSha256": "c8d44f4403d9cf060a14723f4934849a28449ef529ab878a673aa5d1773a1d91",
+      "section": "Returning straw to the field improves the integrated soil fertility",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:ca4d9bc8c4004a5906d3d0e470b6a3fcce36bb652efbb942761c3101dbd6530c",
+      "text": "Soil urease, sucrase and alkaline phosphatase activities were quantified via colorimetric assays. Fresh soil samples were passed through a 2 mm sieve to remove plant residues and gravel. Blank controls without substrate were prepared for every measurement to eliminate abiotic interference. Urease activity followed the sodium phenolate-sodium hypochlorite colorimetric method (Tabatabai and Bremner, 1972). Soil equivalent to 5.0 g dry weight was transferred into an Erlenmeyer flask. One mL of toluene was added, and the mixture was held for 15 min to suppress microbial growth. Then 10 mL 10 % urea solution and 20 mL citrate buffer (pH 6.7) were added. The mixtures were incubated at 37 °C for 24 h under constant temperature. After incubation, samples were filtered. Filtrates reacted with sodium phenolate and sodium hypochlorite reagents for color development. A spectrophotometer was recorded absorbance at 578 nm.",
+      "textSha256": "ca4d9bc8c4004a5906d3d0e470b6a3fcce36bb652efbb942761c3101dbd6530c",
+      "section": "Determination of physical and chemical properties and enzyme activities of rhizosphere soil",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:ce567e8253ec467713f862c54861e1f48cdac7c9f83d7be9c245e15e8a8a1125",
+      "text": "Different straw return amounts significantly affected the alpha and beta-diversity of rhizosphere bacteria and fungi (P < 0.05). Compared with the CK treatment, bacterial Chao 1 and PD indices were significantly increased under WSH (P < 0.05; Figures 2A,G), with increments of 9.80% and 11.51%, respectively, while bacterial Shannon and Simpson indices showed no significant changes (Figures 2C,E). For fungi, Chao 1 and PD indices markedly rose under WSH (P < 0.05; Figures 2B,H), with increases of 17.46% and 35.90%. The Simpson index decreased significantly by 45.15% (P < 0.05; Figure 2F), whereas the fungal Shannon index remained unchanged (P > 0.05; Figure 2D). In contrast, the WSF treatment exerted no significant effects on all bacterial and fungal alpha diversity indices (P > 0.05). Nevertheless, half straw return remarkably improved the species richness and phylogenetic diversity of rhizosphere microorganisms. Fungal diversity exhibited a more sensitive response to half straw return than bacterial diversity, while full straw return had no significant effect on the alpha-diversity of rhizosphere bacteria and fungi.",
+      "textSha256": "ce567e8253ec467713f862c54861e1f48cdac7c9f83d7be9c245e15e8a8a1125",
+      "section": "Rhizosphere microbial diversity variation pattern under different amounts of straw returned to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:d4b68c4d04f732192151dd78eb49c10ee4025b734e354b710f2b3f2700e9ab0c",
+      "text": "Nevertheless, several limitations remain. The trial relied on a single black-soil experimental station and a single spring wheat cultivar, so regional and crop adaptability require further validation. Sampling was conducted only at the full-bloom stage, which could not capture dynamic shifts across the entire growth period. The limited number of replicates per treatment may increase statistical uncertainty, and microbial functional profiles were largely derived from database-based predictions requiring further verification. Future research should validate the regional applicability and crop responses of straw return through multisite, long-term field trials combined with different crops and cultivars. Meanwhile, continuous sampling across key growth stages, together with multi-omics and functional validation approaches, should be strengthened to elucidate the mechanisms by which straw return regulates rhizosphere microbial communities and soil fertility, thereby defining optimal straw return management regimes and their long-term ecological effects.",
+      "textSha256": "d4b68c4d04f732192151dd78eb49c10ee4025b734e354b710f2b3f2700e9ab0c",
+      "section": "Rhizosphere microecological responses to elevated soil integrated fertility under straw return",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:d9b7fa349beaf3989af410cc69133a80a0e68da0e7997381085c92d3075ce671",
+      "text": "Soil organic carbon (SOC) content was analyzed using the potassium dichromate oxidation method (Piperevsk and Balabanova, 2026). Total nitrogen (TN) content was determined through the Kjeldahl method (Lennox and Flanagan, 1982). Nitrate nitrogen (NN) and ammonium nitrogen (AN) contents were determined the potassium chloride extraction-flow analysis method (Li et al., 2012). Available (AP) and total phosphorus (TP) contents were measured using the molybdenum-antimony colorimetric method (Molina et al., 2012).",
+      "textSha256": "d9b7fa349beaf3989af410cc69133a80a0e68da0e7997381085c92d3075ce671",
+      "section": "Determination of physical and chemical properties and enzyme activities of rhizosphere soil",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:db364dea7731bd8777f8656a71375b55381376aa6b1d15d6584f711e5ac6eeb4",
+      "text": "Returning straw to the field can regulate the carbon–nitrogen ratio and nutrient availability in the rhizosphere, influence the restructuring of bacterial and fungal communities, and elicit differentiated responses from the microbial community based on varying return scales (Zhao et al., 2025). Results from this study indicated half straw return maintained optimal rhizosphere microbial diversity for spring wheat. Excessive straw input instead weakened promotion for microbial-community growth and diversity enhancement (Gai et al., 2025). Returning half of the spring wheat straw may help maintain the C/N ratio in the rhizosphere within a relatively suitable range. The decomposition of this straw releases cellulose, hemicellulose, and other readily available carbon sources, which can simultaneously satisfy the growth requirements of various nutrient-type microorganisms (Xie et al., 2022). Conversely, fully returning spring wheat straw to the field may temporarily elevate the C/N ratio in the rhizosphere, enhance the retention and competition for available nitrogen during microbial decomposition, and consequently restrict the colonization and expansion of certain microbial groups (Zhao",
+      "textSha256": "db364dea7731bd8777f8656a71375b55381376aa6b1d15d6584f711e5ac6eeb4",
+      "section": "The differentiated response characteristics of rhizosphere microorganisms in spring wheat under straw returning to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:ded7bc419932b81f0fbc4155782342feadecca6e702a039ab5a0037c4e34852d",
+      "text": "Previous studies have confirmed that rhizosphere microorganisms participate in soil nutrient cycling and soil fertility maintenance. Numerous studies have explored straw return rates, microbial community composition, microbial interaction networks and crop production performance, and clarified how straw return regulates soil fertility and crop growth (Cai et al., 2022; Zhang et al., 2022; Liu L. et al., 2023; Tang et al., 2023; Shi et al., 2024). However, existing studies lack a systematic understanding of variations in rhizosphere microbial communities under different straw return rates and their correlations with integrated soil fertility. Specifically, for spring wheat planting systems in the black soil regions at the western foot of the Greater Khingan Mountains, few studies have integrated weighted membership functions, 16S/ITS high throughput sequencing and structural equation models to comprehensively elucidate the coupling interactions and intrinsic relationships among straw return rates, rhizosphere microbial communities and integrated soil fertility. This study focused on analyzing the impact of different amounts of straw return on the rhizosphere soil of spring wheat fie",
+      "textSha256": "ded7bc419932b81f0fbc4155782342feadecca6e702a039ab5a0037c4e34852d",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:e90818d594737be80a96b0990a730fa4c5ee0630de556a5c0764e6a7f186f9b3",
+      "text": "In July 2024, spring wheat entered the full-bloom stage. This period features peak crop nutrient demand and serves as a critical turning point in straw decomposition, closely associated with yield formation. Obvious phenotypic differences appeared in spring wheat plants across different straw-return treatments. Rhizosphere soil samples were collected at this time point. Detailed sampling procedures were as follows. Three sampling points were randomly selected within each plot. Five uniformly growing spring wheat plants were collected at each sampling point. Root systems were carefully excavated using a spade from the 0–20 cm soil layer. Loose bulk soil was gently shaken off. Rhizosphere soil within 0–1 mm of root surfaces was collected using sterile brushes. Soil samples passed through a 2 mm sterile sieve to remove impurities. Rhizosphere soil from three sampling points within one plot was fully mixed to form one biological replicate for that plot. This study contained three treatments with three plots per treatment, generating nine biological replicate samples in total. Rhizosphere soil samples for soil physicochemical properties and enzyme-activity assays were air-dried for stor",
+      "textSha256": "e90818d594737be80a96b0990a730fa4c5ee0630de556a5c0764e6a7f186f9b3",
+      "section": "Sample collection",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:e952bc3b0e29347baf93ec87eaad80dd5e31db74ef01e0b130a1c55768ce5c2d",
+      "text": "Differences in the impact of straw incorporation on bacterial and fungal community compositions are evident, with fungi exhibiting higher sensitivity. The PERMANOVA analysis revealed that the straw treatment group had a notably greater influence on fungal community variation (R = 0.8930) compared to the bacterial community (R = 0.5062), underscoring fungi as key players in straw decomposition. Fungal mycelia can infiltrate straw residues, initiating lignocellulose breakdown and prompting rapid shifts in the rhizosphere microenvironment (Fang et al., 2025). FUNGuild functional prediction revealed that the relative abundance of decomposer-related fungal taxa increased under WSH treatment, suggesting their potential involvement in straw residue degradation, likely by secreting cellulases and lignin-degrading enzymes to promote the decomposition of straw organic matter and organic nitrogen transformation (Safari Sinegani et al., 2009). Furthermore, exogenous carbon input may shift the resource utilization strategy of the fungal community, driving its potential functions toward saprotrophic taxa associated with straw residue decomposition. FAPROTAX functional prediction showed that WSF ",
+      "textSha256": "e952bc3b0e29347baf93ec87eaad80dd5e31db74ef01e0b130a1c55768ce5c2d",
+      "section": "The differentiated response characteristics of rhizosphere microorganisms in spring wheat under straw returning to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:ea042b73ff548c3d1c5d53e7c15a16046183b47a0fead98399030b1525ac3b6f",
+      "text": " et al., 2024). Subsequently, principal component analysis (PCA) was performed based on the topological parameters of each sub-network to derive comprehensive indicators that reflected microbial network complexity. The co-occurrence network was constructed based on statistical correlations among ASV abundances, reflecting the potential co-occurrence associations among microbial taxa.",
+      "textSha256": "ea042b73ff548c3d1c5d53e7c15a16046183b47a0fead98399030b1525ac3b6f",
+      "section": "Microbial ecological networks construction and analysis",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:eb92c9aaac15e2be857bf55f504c4abcf3dd60b39003d67cdc1780686dba487d",
+      "text": "Sucrase activity was determined using the 3,5-dinitrosalicylic acid (DNS) colorimetric method (Ross, 1965) . Samples equivalent to 5.0 g dry soil were added with 1 mL toluene, followed by 15 mL 8% sucrose solution and 5 mL phosphate buffer (pH 5.5). The mixtures were incubated at 37 °C for 24 h. Filtrates were collected after filtration and mixed with DNS reagents. The mixtures were heated 5 min in a boiling water bath. Absorbance was read at 508 nm after cooling. Reducing sugar production was calculated using glucose standard curves.",
+      "textSha256": "eb92c9aaac15e2be857bf55f504c4abcf3dd60b39003d67cdc1780686dba487d",
+      "section": "Determination of physical and chemical properties and enzyme activities of rhizosphere soil",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:ec0da9504eb79033aa44636d429684c9bd0af9641b4723a0d6c15356cb40c648",
+      "text": "PCR reaction systems were prepared with a total volume of 20 μL. Each system contained 4 μL of 5 × TransStart FastPfu buffer, 2 μL of 2.5 mM dNTPs, 0.8 μL of forward primer (5 μM), 0.8 μL of reverse primer (5 μM), 0.4 μL of TransStart FastPfu DNA polymerase, and 10 ng of template DNA. ddH2O was added to bring the final volume up to 20 μL. Amplification conditions for bacterial 16S rRNA gene were as follows: initial denaturation at 95 °C for 3 min; 27 cycles with 95 °C denaturation for 30 s, 55 °C annealing for 30 s, and 72 °C extension for 30 s; final extension at 72 °C for 10 min, followed by storage at 4 °C (Tang et al., 2025). Amplification conditions for fungal ITS region ran as follows: initial denaturation at 95 °C for 3 min; 35 cycles with 95 °C denaturation for 30 s, 55 °C annealing for 30 s, and 72 °C extension for 45 s; final extension at 72 °C for 10 min, followed by storage at 4 °C (Lee et al., 2026). All PCR amplifications were performed on an ABI GeneAmp® 9700 PCR instrument (Li et al., 2025).",
+      "textSha256": "ec0da9504eb79033aa44636d429684c9bd0af9641b4723a0d6c15356cb40c648",
+      "section": "DNA extraction, PCR amplification, and Illumina Nextseq2000 sequencing",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "storage": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:f320d011e12b0acadb2843242f1833a06f1c5771f52a74e32a24857f3f21bcec",
+      "text": "The structure of microbial communities exerts a significant positive and direct influence on the integrated soil fertility. The incorporation of straw into the field introduces substantial amounts of plant residues, which serve as essential carbon sources and energy substrates for functional microorganisms involved in organic matter decomposition and nutrient transformation, thereby markedly enhancing their activity. In contrast, when straw is not returned to the field, the stimulation of these functional groups is considerably limited (Huang et al., 2024). Under WSH and WSF treatments, the addition of straw alters the carbon source supply and nutrient conditions within the rhizosphere microenvironment, facilitating microbial reorganization and potentially disrupting the stability of the original communities. The return of straw to the field not only increases bacterial and fungal community diversity but also enhances the functional stability and environmental adaptability of microbial communities, ultimately contributing to an increase in the soil's comprehensive fertility index (Zhang et al., 2023).",
+      "textSha256": "f320d011e12b0acadb2843242f1833a06f1c5771f52a74e32a24857f3f21bcec",
+      "section": "The multi-level mutual feedback regulatory relationship among straw returning to the field, microbial community, integrated soil fertility, and spring wheat yield",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:f68dec94625110d16b720fd0c4922ec0cdf5d3a9cb194b92b48f1263342a82b9",
+      "text": "lds in the black soil region at the western foot of the Greater Khingan Mountains. The weighted membership function method, 16S/ITS high throughput sequencing, structural equation modeling, and other techniques were used for a comprehensive investigation of rhizosphere soil organic matter, nutrients, integrated soil fertility, microbial community structure, as well as their interrelationships. The study aimed to address the following questions: (1) How do organic matter, nutrients, microorganisms, and integrated soil fertility respond to varying amounts of straw return? (2) What are the connections among rhizosphere microorganism diversity, community composition, and network structure under different straw return levels? (3) How does straw return amount mediate changes in integrated soil fertility via rhizosphere microorganisms? The findings of this research establish a theoretical foundation for elucidating the microbial processes by which straw return enhances the comprehensive fertility of rhizosphere soil in the black soil region, offering valuable insights for optimizing straw utilization and promoting sustainable spring wheat production.",
+      "textSha256": "f68dec94625110d16b720fd0c4922ec0cdf5d3a9cb194b92b48f1263342a82b9",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:fcaca9251e31d2b25ad61efc12aeb6b557078cc4ac3271d5b9d6391a076ba412",
+      "text": "Data on soil physicochemical properties, soil enzyme activities, microbial diversity and spring wheat phenotypes were collected at the full flowering stage of spring wheat in 2024. The experiment included three straw incorporation treatments with three biological replicates per treatment. All datasets were organized using Excel 2021. Soil physicochemical properties, soil enzyme activities and microbial diversity reflect the cumulative effects of two consecutive years of straw incorporation, whereas spring wheat phenotypic data represent observations from the 2024 growing season. Homogeneity-of-variance tests and one-way analysis of variance (ANOVA) were performed using IBM SPSS Statistics 27. Levene's test was used to evaluate variance homogeneity before ANOVA. Data satisfied the homogeneity of variance when the mean-based Levene's test produced P > 0.05. One-way ANOVA was subsequently performed, and Duncan's multiple range test was used for pairwise comparisons among treatments, with the significance level set at P < 0.05. PCA and classification and regression tree (CART) analysis were also conducted via IBM SPSS Statistics 27. PCA was used to reduce the dimensionality of multiple",
+      "textSha256": "fcaca9251e31d2b25ad61efc12aeb6b557078cc4ac3271d5b9d6391a076ba412",
+      "section": "Statistical analysis",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:fd2e2ddb92c322ae2346b4332999d28b91933cfd17688446fe2cd7517bea751f",
+      "text": "cture was the core factor regulating integrated soil fertility.",
+      "textSha256": "fd2e2ddb92c322ae2346b4332999d28b91933cfd17688446fe2cd7517bea751f",
+      "section": "Correlation analysis of microorganisms, nutrients, integrated soil fertility and crop yield under the amount of straw returned to the field",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.3389/fmicb.2026.1985564:fe0e87ea025e07e00a4d1095ff2b97b825d1b8e1ce2000613a76d118e8ed18ca",
+      "text": "It should also be noted that inorganic fertilizer application rates were fixed in this experiment. Varying straw incorporation rates introduce exogenous organic matter as well as extra straw-derived nitrogen, phosphorus and potassium. Hence, the detected changes in soil properties and rhizosphere microbial communities are the combined effects of straw-derived organic matter and its accompanying mineral nutrients. Existing studies show that researchers adopted an equal total nutrient regulation strategy, adjusted chemical fertilizer application rates to compensate for nutrients brought by straw, and applied 13C and 15N isotope tracer techniques to distinguish the independent effects of straw-derived organic matter and straw mineral nutrients under paddy-field straw incorporation (Huang et al., 2021; Yang et al., 2025). For future studies, dual 13C and 15N isotope labeling techniques together with the equal total nutrient regulation strategy can be adopted to quantitatively separate the respective contributions of straw-derived organic matter and straw mineral nutrients to rhizosphere microorganisms and soil fertility.",
+      "textSha256": "fe0e87ea025e07e00a4d1095ff2b97b825d1b8e1ce2000613a76d118e8ed18ca",
+      "section": "Rhizosphere microecological responses to elevated soil integrated fertility under straw return",
+      "source": {
+        "pmcid": "PMC13844575",
+        "doi": "10.3389/fmicb.2026.1985564",
+        "url": "https://doi.org/10.3389/fmicb.2026.1985564",
+        "title": "Straw return reshapes rhizosphere microbial communities and enhances integrated soil fertility in black soil spring wheat fields",
+        "authors": [
+          "Meijuan Cheng",
+          "Jing Fang",
+          "Xiaoqing Zhao",
+          "Haogeng Zhao",
+          "Huimin Shi",
+          "Gongfu Shi",
+          "Shuli Wei",
+          "Xinhui Huang",
+          "Weijing Zhang",
+          "Liuxi Yi"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "0c74deaf7b1b12ecd3e04d594096ff7fcf9fa02ee69f95da3ebaad989bab092a",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13844575&retmode=xml",
+        "retrievalSha256": "cbe587427ba0f1fd6c2e09c225270ab373390c0419a2a4bcd5801a5277e14648"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

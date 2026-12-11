@@ -1,0 +1,1032 @@
+{
+  "source": {
+    "pmcid": "PMC9651577",
+    "doi": "10.1371/journal.pone.0277510",
+    "url": "https://doi.org/10.1371/journal.pone.0277510",
+    "title": "Observations of genetic differentiation between the fall armyworm host strains",
+    "authors": [
+      "Rodney N. Nagoshi"
+    ],
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+    "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0277510:0009b3c4fa8ce0bf859acaea6c7a6e29911308d60ec42358786d574a21448831",
+      "text": "None of the regional collections individually showed a statistically significant departure from the null hypothesis. However, there was a consistent difference in the signs of the metrics, with both D and F* being positive for all locations in ClanC and negative in ClanR (Fig 7). The differences between the means were statistically significant for both D (t = 5.54, df = 3, P = 0.012) and F* (t = 12.46, df = 3, P = 0.0011). The same trend was seen when the collection sequences were pooled to give ensemble D and F* values that were positive for ClanC and negative for ClanR, with F* for the latter showing a significant difference from the null hypothesis. Overall, these data indicate that ClanC and ClanR are experiencing different selection pressures, consistent with the high FST values found in comparisons between ClanC and ClanR.",
+      "textSha256": "0009b3c4fa8ce0bf859acaea6c7a6e29911308d60ec42358786d574a21448831",
+      "section": "Evidence that ClanC and ClanR are evolving under different selection pressures",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:05406f26bcf1ec8609d6856deeb38e250e276e69db93aae03527ce48334c87a1",
+      "text": "These complications are perhaps to be expected if the strains are at an early stage of speciation [35] when reproductive isolation is incomplete and the populations differ by relatively few genes. Under such conditions, cross-hybridization between strains, which has been demonstrated to occur in field populations [10, 36], could compromise the association of these phenotypes with genetic markers. Because of such uncertainties, additional research is needed to assess the legitimacy of the host strain model for FAW and, if confirmed, the accuracy of the available molecular and genetic tools for host strain identification.",
+      "textSha256": "05406f26bcf1ec8609d6856deeb38e250e276e69db93aae03527ce48334c87a1",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:05b5c7cf55d9c811cf0795f1fa0ef327f74ee9b4b439ae2db4a0d9d2fa2bc479",
+      "text": "Quantification and comparisons of genetic variability within and between populations were performed using the DNAsp software package [60]. This include calculations of haplotype diversity (Hd) and nucleotide diversity (p), Tajima’s D [42] and Fu and Li’s F* [43] analyses, and Wright’s fixation index (FST) [41]. Statistical analyses were conducted using GraphPad Prism version 7.00 for Mac (GraphPad Software, La Jolla California USA). Analyses performed included two-tailed, unpaired t-tests, chi-square, and ordinary one-way ANOVA with multiple comparisons post-test. Generation of graphs were done using Excel and Powerpoint (Microsoft, Redmond, WA). Sequences used in the phylogenetic analysis have been deposited into GenBank.",
+      "textSha256": "05b5c7cf55d9c811cf0795f1fa0ef327f74ee9b4b439ae2db4a0d9d2fa2bc479",
+      "section": "Analysis of genetic variation between populations",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:09b5b0874f5db6f5f912d2310f632911486ac3203aa50ab8da535e639e7d22cf",
+      "text": "spite being on an independent genetic element, the mitochondrial COI strain marker showed a similar bias with 73% (47/64) of the C-strain habitat group exhibiting CCOI compared to 11% (4/36) in the rest of the tree (Fig 3C). From these findings two cluster groups or “clans” were defined with one predominated by metrics associated with the C-strain (ClanC) and the other characterized by a majority RTpi and RCOI composition but with no obvious plant host specificity (ClanR).",
+      "textSha256": "09b5b0874f5db6f5f912d2310f632911486ac3203aa50ab8da535e639e7d22cf",
+      "section": "The TpiI4a200 phylogeny",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:0c6305d9f53610f04874b432245d5ccd134c9aafcd8232c5ff9d665a17d4d766",
+      "text": "However, the host strain model is complicated by difficulties in identifying strains. The two strains are morphologically indistinguishable, restricting identification to molecular methods that include mitochondrial polymorphisms and a small number of sex-linked nuclear markers [10, 16–18]. Because these loci are not believed to determine strain-specific behavior, their effectiveness is dependent on how tightly linked they are to the genes that do. This means that the validity and accuracy of these markers can only be extrapolated from their correspondence with the host use phenotype [10]. Additional complications arise from the failure of multiple feeding studies to demonstrate a consistent physiological reason for the host specificity. The overall findings indicate that both strains can survive and develop on the same plant hosts under controlled conditions, with variable performances on different hosts (reviewed in [19]) and at least one report that both strains develop fastest on corn [20]. This suggests that both strains can use the same set of hosts, with the observed differential distribution in the field resulting from differences in host preference rather than a physiologi",
+      "textSha256": "0c6305d9f53610f04874b432245d5ccd134c9aafcd8232c5ff9d665a17d4d766",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:1afec88bdfd17092535200e61fa8d9d1e4008868a3ee397fba7bcc3c94241f0f",
+      "text": "If ClanC and ClanR provide a phylogenetic description of the host strains, then the comparison of these clusters can provide insight into how the strains are diverging. The ClanC and ClanR groups were analyzed by two metrics commonly used to distinguish between neutral and selective evolution. Tajima’s D is based on comparisons between the number of segregating sites and the mean number of nucleotide differences [42], while the Fu and Li’s F* metric is calculated from the number of singletons relative to the average nucleotide differences between the compared pair of sequences [43]. In both cases the null hypothesis is neutral evolution (no selection), which gives a value of 0, while positive values indicate fewer than expected rare alleles and negative values an overabundance of these.",
+      "textSha256": "1afec88bdfd17092535200e61fa8d9d1e4008868a3ee397fba7bcc3c94241f0f",
+      "section": "Evidence that ClanC and ClanR are evolving under different selection pressures",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:1ef591fb89ddcfd985e03e9d824ad0eefe7f5f58dc54e74b31541c3f90e14dac",
+      "text": "To assess the consistency of this cluster pattern the same TpiI4a200 sequence data set was analyzed using Maximum-Likelihood, which is generally believed to provide a more accurate approximation of evolutionary relationships [40] (Fig 4C). The sequences were color-coded for their ClanC/ClanR identity as defined by Fig 4B. The results were comparable to that obtained with Neighbor-Joining showing a segregation of ClanC from ClanR and outgroup rooting localized to the ClanR group.",
+      "textSha256": "1ef591fb89ddcfd985e03e9d824ad0eefe7f5f58dc54e74b31541c3f90e14dac",
+      "section": "Identification of ClanC and ClanR in all collections",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:1fb4b3f79a352d2f919d9d05fe0a0bbf325264db496a96d9bad45f6776f7c3a7",
+      "text": "The C-strain and R-strain are denoted by a C and R, respectively with a subscript specifying how the identification was made. Strain identification using COI was done as described previously [38]. Briefly, a SNP designated mCOI1164D is the diagnostic marker with an A or G at the site indicating CCOI and a T identifying RCOI. Strain identification with Tpi used polymorphisms in the fourth exon (TpiE4) of the presumptive coding region with the SNP designated gTpi183Y generally considered the diagnostic marker to identify CTpi or RTpi (Fig 2).",
+      "textSha256": "1fb4b3f79a352d2f919d9d05fe0a0bbf325264db496a96d9bad45f6776f7c3a7",
+      "section": "Identification of strain using COI and Tpi",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:20488c49d4b17877070861eccecdd5eac644d7b67f5b7af9e6dfcd4c2782a5bc",
+      "text": "An initial analysis was performed using pheromone trap captures from multiple locations and times that should represent a broad cross-section of populations in southern and central Florida (FLT, Fig 1). The TpiI4a200 segment of the Z-linked Tpi gene was previously shown to be both highly variable and potentially strain specific based on associations with the closely linked gTpi183Y marker in the adjacent exon TpiE4 (Fig 2) and to commonly used mitochondrial strain markers that map to the Cytochrome oxidase subunit I (COI) gene [38, 39]. Markers in these genes identifying the C-strain are designated CCOI and CTpi and those for the R-strain are RCOI and RTpi.",
+      "textSha256": "20488c49d4b17877070861eccecdd5eac644d7b67f5b7af9e6dfcd4c2782a5bc",
+      "section": "Results",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:2792b0443f793237c7cd3985dd03401b3945875369eba6123a855e988b4faff7",
+      "text": "In this study, phylogenetic analysis of this TpiI4a200 intron segment using collections from three geographically distant locations consistently identified genetically related clusters (ClanC and ClanR) that corresponded to the strain-specific plant host phenotype and thereby were assumed to provide a genetic description of the host strains. This assertion is supported by comparisons between ClanC and ClanR that agree with past host strain findings based on other methods. For example, ClanR exhibits significantly higher haplotype diversity and three-fold higher nucleotide diversity than ClanC (Fig 7A and 7B). This finding is consistent with AFLP (Amplified Fragment Length Polymorphism) studies reporting higher genetic variation in the R-strain than C-strain [21]. In addition, the AFLP results combined with behavioral observations led to the conclusion that the R-strain is the ancestral population from which the C-strain is derived [45]. This agrees with the TpiI4a200 and TpiE3-4 phylogenetic analyses that indicated by outgroup rooting the ancestral nature of ClanR, with ClanC emerging from a distant ClanR branch (Fig 4).",
+      "textSha256": "2792b0443f793237c7cd3985dd03401b3945875369eba6123a855e988b4faff7",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:2c88760654a5d6b627962c9eb279e8b53ec358e5808b83870b0aae60db3d261d",
+      "text": "Comparisons of the trees revealed substantial differences between ClanC and ClanR with respect to the frequency and geographical distribution of the TpiI4a200 haplotypes. The ClanR group was comprised of 91 haplotypes of which 79 (87%) were private haplotypes (found only once in the surveyed collections), which made up 65% of the 122 ClanR specimens. No ClanR haplotype was common to Florida, Brazil, and Argentina. In contrast, the 151 specimens in ClanC produced only 15 TpiI4a200 haplotypes of which five were private haplotypes (3% of specimens). Unlike ClanR, 125 specimens (83%) in ClanC carried a haplotype found in all three locations, which was due primarily to a single haplotype that made up 61% of ClanC (Fig 4A).",
+      "textSha256": "2c88760654a5d6b627962c9eb279e8b53ec358e5808b83870b0aae60db3d261d",
+      "section": "Identification of ClanC and ClanR in all collections",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:2fb1a3b5d932cfe8cad918feb94b4b3d5462593cac5a46327e293dc35b2ff369",
+      "text": "The correspondence of the ClanC and ClanR clusters with plant hosts is not absolute, with an average of 3% of ClanC discordantly associated with R-strain hosts and 33% of the ClanR population from C-strain host (Fig 5). Such variability is not surprising if the host strains are at an intermediate stage of sympatric speciation [10, 19, 23], such that the penetrance of the distinguishing phenotypes or the degree of reproductive isolation are incomplete. Nevertheless, the results here demonstrated that the host use phenotype is sufficiently consistent to be observed in populations from multiple locations and time periods, supporting it being a fundamental phenotype differentiating the strains. This does not preclude the involvement of other processes, particularly those that contribute to reproductive isolation through assortative mating or hybrid incompatibility as being part of the host strain phenotype [29, 48, 49]. However, at this time differential host use is the only trait demonstrated in host strain populations from both American continents.",
+      "textSha256": "2fb1a3b5d932cfe8cad918feb94b4b3d5462593cac5a46327e293dc35b2ff369",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:376df79abeb5253c6bca65c2db34615b355c0464d2cbba200fed27023d944396",
+      "text": "A total of 100 sequences for TpiI4a200 were obtained from the trap collections and these revealed 37 haplotypes. A Neighbor-Joining phylogenetic tree was generated from these sequences and color-coded for whether the plant composition of the collection site was predicted to attract the C-strain (CHost = corn, sorghum, cotton hosts) or R-strain (RHost = pasture and turf grasses, millet, alfalfa) populations (Fig 3A). One phylogenetic group contained 64 specimens where 63 (98%) originated from traps in C-strain habitats. The remaining clusters did not exhibit a clear host preference, with an overall proportion of 58% (21/38) from C-strain trap locations. The same phylogenetic tree was used to assess the correspondence between the phylogenetic groups and the distribution of the COI and Tpi strain markers. The gTpi183Y site is separated by only 24-bp from the TpiI4a200 intron segment and so a tight association with the TpiI4a200 phylogeny was expected (Fig 2). This was observed as the CTpi allele diagnostic of the C-strain was found in 100% (64/64) of the phylogenetic group that was predominantly from C-strain habitats compared to only 14% (5/36) of the remaining specimens (Fig 3B). De",
+      "textSha256": "376df79abeb5253c6bca65c2db34615b355c0464d2cbba200fed27023d944396",
+      "section": "The TpiI4a200 phylogeny",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:39483cd102bd5e6dbe1d9447adbe3b0c4c7035aa92bd5b94f742005091faf88b",
+      "text": "A complication of Tpi is that male specimens carry two copies of the Z-linked Tpi gene and so can be heterozygous for either gTpi183Y or TpiI4a200. Because DNA sequencing is performed on the PCR product amplified directly from the genomic DNA preparation, heterozygosity for polymorphisms can produce overlapping information. Such ambiguous sequences were not included in the analysis. The frequency of these events varied by collection and was particularly in the pheromone trap population since these are all males. The larval collections were not identified by sex but should be comprised of both genders. The total number of specimens sequenced from each collection to obtain the unambiguous sequence data used in this study were 94 for the ArL collection, 73 for BrL, 87 for FLL, and 524 for FLT.",
+      "textSha256": "39483cd102bd5e6dbe1d9447adbe3b0c4c7035aa92bd5b94f742005091faf88b",
+      "section": "Identification of strain using COI and Tpi",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:3d0903e466c436ff10bf1cc02d60095f379e2fc42056c781532fb43039e0fae4",
+      "text": "Phylogenetic analyses were performed on the TpiI4a200 and TpiEx3-4 segments (Fig 2). Sequences from the collections were aligned and edited as necessary for the particular segment using Geneious Prime 2021.1.1 software [61]. Neighbor-Joining analysis [62] was performed using both Mega version 11 [63] and Geneious Prime 2021.1.1. Maximum Likelihood [64] trees were constructed using Mega version 11. All analyses underwent standard bootstrap with 100 pseudo replicates. Smaller trees are presented in linear format while larger trees are depicted in a circular format. The evolutionary distances were computed using the Maximum Composite Likelihood method [65]. Unless otherwise noted the trees are diagrammed based on midpoint rooting with the evolutionary analysis conducted by Mega version 11 [63].",
+      "textSha256": "3d0903e466c436ff10bf1cc02d60095f379e2fc42056c781532fb43039e0fae4",
+      "section": "Analysis of genetic variation between populations",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:42595b557341ad193b31b4d1bea2a51fb988cefa13e10d04c1c7c45c5ca97ae6",
+      "text": "The correspondence of the ClanC and ClanR clusters to the host phenotype justify their use as a proxy for the C-strain and R-strain, respectively, and facilitated new insights into the characteristics of the strains. The ClanR groups from Brazil and Argentina displayed a strong association with R-strain host plants and levels comparable to the correspondence of ClanC with C-strain hosts (Fig 7). However, no host bias was observed for ClanR in the Florida collections suggesting that this population is behaving as a generalist with respect to host choice. If confirmed, this would represent the first example of geographical differences in strain behavior. While speculative, it is possible that the Florida behavior is a consequence of differences in climate and host availability between the two Americas. The freezing winters experienced in most of North America means that FAW must winter in relatively small areas in southern Florida, southern Texas, and Mexico, where conditions are more temperate and where corn is a common winter crop and often the predominant FAW host. This is followed by a rapid northward migration as far north as Canada in the spring and summer months [4] that corre",
+      "textSha256": "42595b557341ad193b31b4d1bea2a51fb988cefa13e10d04c1c7c45c5ca97ae6",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:4649bae074b0aeb3843e0bd4b28b4bb8ffa9240d168be244f60b050350b55a15",
+      "text": "lates with the northward progression of corn plantings, which provides an abundant and perhaps essential early season host for high density migratory populations [50, 51]. In comparison, the climate of much of South America is compatible with FAW year-round, causing much less seasonal variability in host availability for both strains [52]. It is plausible that these conditions may create selection pressures unique to North America favoring the adaptation of the R-strain to corn.",
+      "textSha256": "4649bae074b0aeb3843e0bd4b28b4bb8ffa9240d168be244f60b050350b55a15",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:47e1505f6ad42f0826f30c1c284cfba4dfcf02bb5282d9ee4ca312f6d4cb9dff",
+      "text": "The FST analyses are especially striking when viewed in the context of the spatial and temporal separation of the collections. The Argentina collections are over 1500 km and seven years separate from the Brazil collections, and both are over 5000 km distant from the Florida collections (Fig 1). Yet no evidence of significant genetic differentiation was found in comparisons within either the ClanC or ClanR groups from different locations. In contrast, substantial differences were observed in all comparisons between groups (ClanC vs ClanR), even when the collections are contemporaneous and from the same region, with CHost and RHost collection sites typically within 100 km separation. These observations indicate sufficient movement of FAW across the hemisphere to limit differentiation between geographically distant populations of the same strain, while exhibiting genetic isolation between strains even when sympatric in their distribution. The latter indicates that despite evidence of cross-hybridization between strains in the field, the frequency is not sufficient to compromise genetic differentiation between strains as measured by FST.",
+      "textSha256": "47e1505f6ad42f0826f30c1c284cfba4dfcf02bb5282d9ee4ca312f6d4cb9dff",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:5ccbbe70640a92c9f63129bd4caf49cc719362f97f69ce432e9414f0e7eab26b",
+      "text": "The PCR products were separated by agarose gel electrophoresis and purified using the Zymoclean Gel DNA Recovery Kit (Zymo Research, Orange, CA). The isolated fragments were directly analyzed by DNA sequencing performed by Azenta Life Sciences (Chelmsford, MA). DNA sequence analysis including alignments were performed using Geneious Prime 2021.1.1 (Biomatters, Auckland, New Zealand).",
+      "textSha256": "5ccbbe70640a92c9f63129bd4caf49cc719362f97f69ce432e9414f0e7eab26b",
+      "section": "DNA sequence analysis",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:605af68a70085a2bd6cda0de303e331bc1cc8f85e0c22e99abb0054a9b803754",
+      "text": "The same analyses were performed on the dataset used in Fig 5A–5C, but this time with the sequences categorized by their ClanC and ClanR identification. The results were comparable with that observed with the host use phenotype. ClanR showed significantly higher Hd (t = 3.46, df = 6, P = 0.013, Fig 5D) and π (t = 8.24, df = 6, P = 0.002, Fig 5E) means than found with ClanC. Similarly, FST values were significantly higher in comparisons between ClanC and ClanR than comparisons within the groups (ANOVA: F = 136, r2 = 0.9158, P<0.0001, S1 Table, Fig 5F). These observations suggest that the genetic differentiation exhibited when the collections were defined by host use was due to their association with ClanC and ClanR.",
+      "textSha256": "605af68a70085a2bd6cda0de303e331bc1cc8f85e0c22e99abb0054a9b803754",
+      "section": "The host use phenotype identifies two genetically differentiated populations",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:6457818046c2d744318fab405e5a89d75a81da3e00a208c3a3744e5c9f1e6bdb",
+      "text": "The noctuid moth Spodoptera frugiperda (JE Smith) (Lepidoptera: Noctuidae), commonly called the fall armyworm (FAW), is an important agricultural pest native to the Americas that has become a global concern with its 2016 discovery in western Africa followed by infestations detected in India (2018), China (2018–2019), and Australia (2020). The estimated cost to the Eastern Hemisphere is in the billions of USD primarily due to reduced yields in corn and sorghum [1–3]. FAW has been associated with hundreds of plant types in the Americas [4, 5], leaving open the possibility of even higher Eastern Hemisphere losses in crops such as millet, forage grasses, rice, and possibly in native food sources whose susceptibilities to FAW are unknown [6].",
+      "textSha256": "6457818046c2d744318fab405e5a89d75a81da3e00a208c3a3744e5c9f1e6bdb",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "rice": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:6db387131953ccf1b30b24d448ac2f49509a87869f54292571aacc6df0d6852e",
+      "text": "Segments from the COI and Tpi genes were amplified by polymerase chain reaction (PCR) amplification in a 30-μl reaction mix containing 3 μl of 10X manufacturer’s reaction buffer, 1 μl 10mM dNTP, 0.5 μl 20-μM primer mix, 1 μl DNA template (between 0.05–0.5 μg), 0.5 units Taq DNA polymerase (New England Biolabs, Beverly, MA) with the remaining volume water. The thermocycling program was 94°C (1 min), followed by 33 cycles of 92°C (30 s), 56°C (45 s), 72°C (45 s), and a final segment of 72°C for 3 min. The COI strain marker segment was amplified using primers c891F (5’-TACACGAGCATATTTTACATC-3’) and c1303R (5’-CAGGATAATCAGAATATCGACG-3’) with sequencing using c891F. Analysis of the gTpi183Y SNP and the sequences of TpiI4a200 was obtained by PCR amplification using t412F (5’-CCGGACTGAAGGTTATCGCTTG-3’) and t1140R (5’-GCGGAAGCATTCGCTGACAACC-3’) or t1195R (5’-AGTCACTGACCCACCATACTG-3’) followed by DNA sequencing using t412F or t1140R. The sequence for TpiE3-4 was obtained in two steps. The sequence for TpiE3 was came from the PCR amplification using t327F (5’-CGCACAAAACTGCTGGAAG-3’) and t823gR (5’-GTCTTTCCGGTGCCAATAG-3’) and sequencing using t327F. The sequence for TpiE4 was from the sequenc",
+      "textSha256": "6db387131953ccf1b30b24d448ac2f49509a87869f54292571aacc6df0d6852e",
+      "section": "DNA sequence analysis",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:724a5eef778b62b813d6494395eea0b40ceeaa33d80f6eb067883ad563f2d195",
+      "text": "One of most commonly used measures for comparing the genetic differentiation between populations is Wright’s fixation index (FST), which compares the distribution of allele frequencies [41]. The FST metric has a maximum of one that is approached with increasing differentiation between populations, while a value of 0 indicates panmixia. Calculations were performed for all pairwise combinations of the collections (S1 Table). All comparisons within the plant host groups gave relatively low FST scores with a mean of 0.1 for CHost vs CHost and 0.06 for RHost vs RHost comparisons (Fig 5C). Both are significantly lower than the mean FST of 0.35 obtained from comparisons between the CHost and RHost groups (ANOVA: F = 15.57, r2 = 0.5547, P<0.0001). The overall results indicate that the populations defined by the use of plant hosts associated with each strain are significantly differentiated from each other. This characteristic was found in populations from both American continents and supports the existence of the host strains and their broad distribution in the hemisphere.",
+      "textSha256": "724a5eef778b62b813d6494395eea0b40ceeaa33d80f6eb067883ad563f2d195",
+      "section": "The host use phenotype identifies two genetically differentiated populations",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:76bd6d21d3a84ec309bf938ac5d30fb9254c1ff33fa796ca375099e92d3889cd",
+      "text": "One caveat to this set of conclusions is that it is based solely on the Z-linked Tpi gene and so may not adequately represent the phylogenetic history of the strains, particularly if autosomal functions are important to strain identity. However, this should not be a significant issue for the host use phenotype since its linkage to Tpi indicates mapping to functions on the Z-chromosome (Fig 6A and 6D). This does not preclude the involvement of autosomal functions controlling other phenotypes that may be involved in differentiating the strains (and there is genetic evidence for at least two such loci [24, 46]). But if autosomal functions did have a predominant role in defining host use, then hybridization between strains (which has been demonstrated to occur at significant levels in the field [36]) will substantially compromise its association with Tpi. This has not occurred as the Tpi-host phenotype linkage can be demonstrated in populations from multiple locations and times in the Western Hemisphere [8, 22, 47]. Additional support for the involvement of the Z-chromosome in host strain identity comes from observations that partial mating incompatibility between the strains is Z-link",
+      "textSha256": "76bd6d21d3a84ec309bf938ac5d30fb9254c1ff33fa796ca375099e92d3889cd",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:7dd9ae6a005c858719c0e376bc868b4283df7c4d6f938142b10bfae426374d65",
+      "text": "An essential characteristic of host strains is that they should exhibit genetic differentiation that corresponds to differential host use. This was observed for FAW by Fst analysis of the Tpi4a200 sequence database categorized by CHost and RHost groups (Fig 5C). The similar result for comparisons between ClanC and ClanR (Fig 5F) underscores the correspondence of the host use phenotype with the phylogenetic groups. Based on this relationship, the finding that ClanC and ClanR exhibit very different Tajima’s D and Fu and Li’s F* metrics (Fig 7) suggests that the strains are experiencing substantially different selection pressures that could be related to their differential host use. These observations support the existence of the host strains as genetically diverging populations and the legitimacy of the ClanC and ClanR groups as descriptors of the strains.",
+      "textSha256": "7dd9ae6a005c858719c0e376bc868b4283df7c4d6f938142b10bfae426374d65",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:7fdd1081141fe2d55ae13b1729c7dcdcf5ed069c19f86d33885525952524900a",
+      "text": "ed [30], and the identification of strain-specific SNPs of which 93% with the highest specificity mapped to the Z-chromosome [24]. If strain identity is predominantly controlled by Z-linked genes, then the inconsistencies in finding strain-specific SNPs in recent studies [24–26] could be a technical issue, reflect variability in how much the Z-chromosome (which is one of 31 chromosomes in FAW) was represented.",
+      "textSha256": "7fdd1081141fe2d55ae13b1729c7dcdcf5ed069c19f86d33885525952524900a",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:a325069f59179a7b4f48eb2138f3d8a2d47c4b8ee2b0d4eaf72db97e6aacd67c",
+      "text": "In this paper the host strains are reassessed using the Z-linked Tpi gene, which encodes for a housekeeping enzyme not thought to be directly involved in strain identity. One Tpi exon contains single nucleotide polymorphisms (SNPs), including site gTpi183Y, that show a consistent correlation with the differential plant host use exhibited by the strains [37]. This linkage implicates the mapping of functions controlling host use to the Z-chromosome. Adjacent to gTpi183Y is an intron sequence (TpiI4a200) with high genetic variability [38, 39] that facilitates phylogenetic analysis. The trees produced from TpiI4a200 were predicted to provide a phylogenetic description of Tpi and that of linked traits (such as the host use phenotype), with the potential to provide new information on the genetic differences between the host strains. This was examined by identifying phylogenetic clusters that were differentially associated with host use and testing whether their comparisons produced data consistent with past findings using other methods. The implications of the results to the genetics and evolution of the host strains and the relative efficacy of commonly used strain markers in different ",
+      "textSha256": "a325069f59179a7b4f48eb2138f3d8a2d47c4b8ee2b0d4eaf72db97e6aacd67c",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:a3eaf332954262dcc4472a904cd02181d80360c4d6b979faf35b95245515aee2",
+      "text": "The collections used in the phylogenetic analysis are described in Fig 1. All specimens are from field collections described in earlier studies and fall into four groups, Florida trap collections [22, 36–39, 53–55] and Florida larvae [22, 56, 57] were done by R. Meagher. Argentina larval collections were coordinated by G. Murúa [8], and Brazil larvae were obtained from P. Silvie [22, 58]. The larvae were collected directly from their host with only one specimen taken per plant to reduce the frequency of siblings. Upon collection, the specimens were dried then stored refrigerated or frozen until transport by mail to CMAVE, Gainesville, FL USA for DNA preparation. Nuclear and mitochondrial DNA were isolated by methods previously described using spin-column chromatography according to manufacturer’s instructions (Zymo Research, Orange, CA) for final purification and concentration [38].",
+      "textSha256": "a3eaf332954262dcc4472a904cd02181d80360c4d6b979faf35b95245515aee2",
+      "section": "Source and treatment of specimens",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:a7afcd176fb68d083f1e83c7ad3f668468c3781799d0434e17b0fee7b414a911",
+      "text": "In summary, the results presented support the existence of the FAW host strains defined as genetically differentiated populations that differ in their propensity to use different host plants. Evidence for such populations were found at collections sites in both American continents, a broad distribution consistent with it being a general characteristic of the species. The phylogenetic analysis of the TpiI4a200 intron segment and the association of clusters to the host strains provided new insight into the genetics and behavior of the strains. These include indications that the strains may differ in their host specificity depending on location, quantification of differences in the selection pressure driving strain divergence, and additional support for the importance of Z-linked functions in determining the differential preference for plant hosts.",
+      "textSha256": "a7afcd176fb68d083f1e83c7ad3f668468c3781799d0434e17b0fee7b414a911",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:ad7d08e198fc6ce4b02a06fe01a398881e39554ca19536e00e416542f6ae4200",
+      "text": "If the TpiI4a200 clusters are descriptive of the host strains then ClanC should be closely associated with the C-strain characteristics of CHost, CTpi, and CCOI, while ClanR will be linked with the R-strain counterparts and therefore have little correspondence with CHost, CTpi, and CCOI. This should be particularly true for the Tpi marker because of the physical linkage of gTpi183Y with the TpiI4a200 segment (Fig 2). Specifically, the expectation was for a high ClanC CTpi and a low ClanR CTpi frequency, both of which were observed with the means significantly different (Fig 6A and 6E).",
+      "textSha256": "ad7d08e198fc6ce4b02a06fe01a398881e39554ca19536e00e416542f6ae4200",
+      "section": "Quantifying the association of host strain identifiers with ClanC and ClanR",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:b12439937fba184377bf82447e3ad53748ed1e3124bbccf7cf6f62567bfe0e4a",
+      "text": "The flight capability of adult FAW makes pheromone trapping only an approximate indicator of the host plant from which the collected specimen originated. A more accurate identification comes from larval surveys where specimens are picked directly from the host. Larvae from multiple locations and host plants in Florida (FLL), Brazil (BrL), and Argentina (ArL) were analyzed with the TpiI4a200 segment. The sequences were pooled and compared to the ClanC and ClanR haplotypes from FLT. The ensemble Neighbor-Joining phylogenetic tree showed that the haplotypes from each collection were widely dispersed with no obvious geographical clustering (Fig 4A). The same tree was color-coded showing the locations of the FLT ClanC (blue) and ClanR (brown) haplotypes (Fig 4B). The ClanC haplotypes identified a cluster comprised of 151 sequences that resolved into 15 TpiI4a200 haplotypes. The remaining specimens associated with ClanR was more diverse, with their 122 specimens producing 91 TpiI4a200 sequence variants. Two Spodoptera species were used as outgroups S. littoralis (Boisduval) and S. eridania (Cramer) and both were rooted within ClanR (Fig 4A and 4B).",
+      "textSha256": "b12439937fba184377bf82447e3ad53748ed1e3124bbccf7cf6f62567bfe0e4a",
+      "section": "Identification of ClanC and ClanR in all collections",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:b3942a0ad416d996a79227be98dd0410613f0f22edad406e97c74a876f053e72",
+      "text": "Despite these complications, statistically significant correlations between the genetic markers and host plant use has been documented multiple times in both Americas [7–9, 22], and these findings are the basis for the long-standing belief that the host strains represent an example of incipient sympatric speciation being driven by differences in host use [10, 19, 23]. However, recent whole genome attempts to identify genomic differentiation between the strains has had mixed results, with one study finding nuclear SNPs exhibiting strain-specificity [24] while others did not [25, 26]. This again has led to concerns about whether the host strains exist as genetically differentiated populations [26]. Related to this possibility are studies describing reproductive isolation mechanisms for the strains that may be unrelated to host and habitat selection. These include evidence of strain differences in female pheromone composition [27–29], partial reproductive incompatibility between the strains [19, 23, 30, 31], and strain differences in the timing of mating activity during scotophase [24, 32–34]. Such mechanisms either singly or in combination could allow divergence of the strains indepe",
+      "textSha256": "b3942a0ad416d996a79227be98dd0410613f0f22edad406e97c74a876f053e72",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:bb964bd106a1bbb8410514eb1491d6a9712f1891ac6222d3e02576e33113c995",
+      "text": "ing of the amplified product from t469F (5’-AAGGACATCGGAGCCAACTG-3’) and t1140R. The sequence data was combined to generate TpiE3-4.",
+      "textSha256": "bb964bd106a1bbb8410514eb1491d6a9712f1891ac6222d3e02576e33113c995",
+      "section": "DNA sequence analysis",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:be14b8562f7a87e059f3d56f735ee370467e4f1c7bfb83e093184af697b7c46f",
+      "text": "One concern was that although the outgroup sequences did align with the FAW TpiI4a200 segment, the homology appeared marginal by eye (S1 Fig). To confirm this rooting pattern the Tpi exon segments TpiE3-4 (Fig 1) were sequenced from the Florida larval and Brazil collections. The much lower genetic variability in the exon sequences allowed for more reliable alignment of the outgroup, in this case from the Spodoptera species S. litura (Fabricius) (S2 Fig). The Maximum-Likelihood phylogenetic tree produced by the TpiE3-4 sequences retained the separation of the ClanC and ClanR groups, with the outgroup rooted once again in ClanR (Fig 4D).",
+      "textSha256": "be14b8562f7a87e059f3d56f735ee370467e4f1c7bfb83e093184af697b7c46f",
+      "section": "Identification of ClanC and ClanR in all collections",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:ce223ce59298715cdfc505e5fc616f19332e1b878ada9f7870df57a4d1f29417",
+      "text": "ndent of differential host selection, i.e., two differentiated populations exist but are not defined by host usage and therefore not “host strains”. Such a demotion of host specificity to an irrelevant or even artifactual phenotype would represent a fundamental change in the current understanding of FAW biology and invalidate the use of strain markers to assess what crops are at risk of FAW infestation.",
+      "textSha256": "ce223ce59298715cdfc505e5fc616f19332e1b878ada9f7870df57a4d1f29417",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:d6187c5ff64784777e77bf9d2e5de3a937f2a7d9540b2caf35170f046a8ddfe8",
+      "text": "cal necessity. This would explain instances when the strains are found on the “wrong” hosts [8, 10, 21], which has elicited challenges about the legitimacy of the host strains as stable, genetically defined populations [21].",
+      "textSha256": "d6187c5ff64784777e77bf9d2e5de3a937f2a7d9540b2caf35170f046a8ddfe8",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:d6ece10c70b60897938eb741cd70613a8393b8e596d3cfb5fdc1bc57210533f5",
+      "text": "Two populations of FAW have been reported in the Western Hemisphere that differ in their distribution on crops of economic importance. This phenotype is the basis for their designation as host strains, with the C-strain typically the majority in corn, sorghum, and cotton infestations while the R-strain predominates in turf, pasture, millet, and alfalfa [7–10]. Strain identification is therefore of practical importance as a means to identify crops at risk in a given area. For example, strain markers in the Triosephosphate isomerase (Tpi) gene indicate that only the C-strain is found in significant numbers in Africa and Asia, consistent with observations that FAW damage has been mostly limited to C-strain preferred plant hosts [11–15]. Based on these observations, programs to prevent the introduction and expansion of the R-strain in the Eastern Hemisphere are recommended [6].",
+      "textSha256": "d6ece10c70b60897938eb741cd70613a8393b8e596d3cfb5fdc1bc57210533f5",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "maize": 1,
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:dfdc3429a73dff1193bd6116a60d578b3b1881f195804660e1184dbb3f17d1de",
+      "text": "The TpiI4a200 sequences from the sibling species S. littoralis and S. eridiania were obtained using a variation of nested PCR. Genomic DNA from these species was previously described and characterized [59]. The first PCR amplification step was performed as described above but with a 48°C annealing temperature and with primers t469F and t1195R. The completed reaction was diluted 1:2 and 1 μl of the mix re-amplified with a 48°C annealing temperature and with primers t412F and t1140R. All primers were synthesized by Integrated DNA Technologies (Coralville, IA).",
+      "textSha256": "dfdc3429a73dff1193bd6116a60d578b3b1881f195804660e1184dbb3f17d1de",
+      "section": "DNA sequence analysis",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:e0df90de676908f0e8bedf568be068b2e417200a95f61e08582da84e92463df4",
+      "text": "The other C-strain pairings of ClanC CCOI and ClanC CHost were found at mean frequencies comparable to that of ClanC CTpi, with the ClanC CCOI frequency lowest in all collections but not significantly different (Fig 6A–6C). No significant differences in the means were found for the ClanR pairings as well (Fig 6D–6F). Pair-wise comparisons between the ClanC and ClanR curves reveal statistically significant differences between the groups and confirm a correspondence between ClanC and ClanR with genetic and behavioral phenotypes indicative of the C-strain and R-strain, respectively. This was particularly the case in the South American collections where the association of the phylogenetic clusters with the host phenotype was comparable with that found for the genetic markers.",
+      "textSha256": "e0df90de676908f0e8bedf568be068b2e417200a95f61e08582da84e92463df4",
+      "section": "Quantifying the association of host strain identifiers with ClanC and ClanR",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:e1da9edd7cd0db28592c2ed12c232a813cacedbfecebf26a062e82e8b092e5fc",
+      "text": "The ClanR CHost curve showed a large variation in CHost frequency where about half of the ClanR in Florida (FLT, FLL) was associated with CHost compared to only 5% (1/20) and 21% (6/28) in the Brazil and Argentina collections, respectively (Fig 6D). While this difference was not detected in the statistical comparison of the means it was seen using chi-square analysis where the ClanR CHost frequency distribution was significantly different from the frequencies of ClanR with either the CCOI or CTpi markers (Table 1). These results suggest that the ClanR population exhibits a higher level of specificity for R-strain plant hosts in Argentina and Brazil than it does in Florida.",
+      "textSha256": "e1da9edd7cd0db28592c2ed12c232a813cacedbfecebf26a062e82e8b092e5fc",
+      "section": "Quantifying the association of host strain identifiers with ClanC and ClanR",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:fe1965b3dee9447a026be1f1ddb12427fac283de3b900eb0483dee266b0dcbca",
+      "text": "The TpiI4a200 sequence dataset derived from all four collections was grouped by the association of each sequence with either C-strain (CHost) or R-strain (RHost) plant hosts. The CHost group exhibited a higher mean haplotype diversity (Hd) than the RHost group, but this was not statistically significant (t = 1.75, df = 6, P = 0.131, Fig 5A). However, a statistically significant difference was observed for nuclear diversity (π) where in all four collections the RHost π was greater than that of the CHost (t = 3.52, df = 6, P = 0.013, Fig 5B).",
+      "textSha256": "fe1965b3dee9447a026be1f1ddb12427fac283de3b900eb0483dee266b0dcbca",
+      "section": "The host use phenotype identifies two genetically differentiated populations",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0277510:ffa6e370153323b61bff069f2ced54e56d0afc143267f4a4745ae123159cf33d",
+      "text": "Host strains, or host races, are defined as being primarily distinguished by their differential use of hosts and are presumed to represent an intermediate stage of sympatric speciation with appreciable gene flow (to distinguish them from host-associated species) and detectable genetic differentiation [44]. FAW has long been proposed to represent an example of host strains, with two populations with different propensities to use certain plant hosts that can be distinguished by a small set of mitochondrial and nuclear genetic markers. However, this proposal has been challenged by the failure of recent whole genome SNP studies to consistently find genetic differences between presumed host strain populations [25, 26].",
+      "textSha256": "ffa6e370153323b61bff069f2ced54e56d0afc143267f4a4745ae123159cf33d",
+      "section": "Discussion",
+      "source": {
+        "pmcid": "PMC9651577",
+        "doi": "10.1371/journal.pone.0277510",
+        "url": "https://doi.org/10.1371/journal.pone.0277510",
+        "title": "Observations of genetic differentiation between the fall armyworm host strains",
+        "authors": [
+          "Rodney N. Nagoshi"
+        ],
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "15b7d247f4f3937b8fe1821782923b3e976bb9996e7cac325f392244d4737ae0",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9651577&retmode=xml",
+        "retrievalSha256": "16774b721252bd066b63d6eac86892dd606c0bc0e2be99c6ce2eaedcb5de8502"
+      },
+      "conceptVector": {
+        "pest": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}

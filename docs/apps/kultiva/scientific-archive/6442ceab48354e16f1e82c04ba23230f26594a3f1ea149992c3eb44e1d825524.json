@@ -1,0 +1,1268 @@
+{
+  "source": {
+    "pmcid": "PMC13847338",
+    "doi": "10.1371/journal.pone.0364386",
+    "url": "https://doi.org/10.1371/journal.pone.0364386",
+    "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+    "authors": [
+      "Habtamu Alemayehu",
+      "Wassie Haile",
+      "Alemayehu Kiflu",
+      "Ashenafi Haile"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+    "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+    "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+  },
+  "fragments": [
+    {
+      "id": "10.1371/journal.pone.0364386:0585045992f840d691dc5762cee56d7861239339c14168d6a68aa563e58db2c5",
+      "text": "Previous studies support these observations, showing that the incorporation of dried Azolla can enhance crop productivity by promoting nitrogen mineralization and nutrient supply [55,58]. In a similar context, Meena et al. [58] reported that combining organic amendments with mineral fertilizers significantly improved tomato yield. These findings highlight the importance of coordinating rapidly available mineral nitrogen with organic materials that release nutrients more gradually, thereby maintaining a balanced nutrient supply that supports improved fruit yield and quality. Overall, the results indicate that combining Azolla biomass with inorganic nitrogen fertilizer represents an effective integrated nutrient management approach for improving tomato production under greenhouse conditions. This strategy enhances nitrogen cycling processes and improves overall nutrient-use efficiency, ultimately contributing to higher crop productivity [59]. Additionally, similar results were reported by Oyange et al. [60], who found that the integrated application of Azolla biomass and inorganic nitrogen improved soil fertility and rice growth and yield, while also reducing production costs. These ",
+      "textSha256": "0585045992f840d691dc5762cee56d7861239339c14168d6a68aa563e58db2c5",
+      "section": "Total fruit yield.",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "rice": 1,
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:065ad4754acc0c1989864ba386af5d3933a04361304bae4cb538888b0e304afc",
+      "text": "Despite this potential, an important knowledge gap remains. Previous studies have mainly focused either on the decomposition and nitrogen-release characteristics of Azolla pinnata or on the effects of organic and inorganic nutrient sources considered alone. Limited trial mark is available on how different rates of Azolla dry biomass interact with inorganic nitrogen fertilizer to influence both soil chemical properties and tomato productivity. In particular, evidence is scarce for greenhouse-grown tomato using soils with contrasting characteristics from southern Ethiopia. This gap is important because the effectiveness of an integrated Azolla–N approach depends not only on nitrogen supply but also on alters in soil organic carbon, total nitrogen, available phosphorus, cation exchange capacity, soil pH, and electrical conductivity. Additionally, controlled greenhouse conditions provide a suitable initial environment for separating treatment effects and understanding the soil–plant response before recommending the practice for field conditions. Therefore, the objective of this study was to evaluate the effects of Azolla dry biomass and inorganic nitrogen fertilizer combinations on sel",
+      "textSha256": "065ad4754acc0c1989864ba386af5d3933a04361304bae4cb538888b0e304afc",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:13508e5662cbb575bce98828f0f8179adea35c8f45bbaae115a71cb1ebb1f27c",
+      "text": "Plant height was significantly influenced by the interaction between Azolla dry biomass and inorganic nitrogen fertilizer across both soil types (p ≤ 0.01; Table 4). The tallest plants were recorded under the combined application of 75 g Azolla pot−1 and 0.69 g N pot−1, reaching 117.67 cm in Hawassa Zuria and 119.34 cm in Wondo Genet soils, representing increases of 135.34% and 71.29% over the controls.",
+      "textSha256": "13508e5662cbb575bce98828f0f8179adea35c8f45bbaae115a71cb1ebb1f27c",
+      "section": "Plant height (cm).",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:223a5a1f0e568b78232ba7d3e6daf1edf093faf3a15870790d8e7c83beb4b0ec",
+      "text": "The combined application of Azolla dry biomass and inorganic nitrogen significantly improved soil chemical properties across both Hawassa Zuria and Wondo Genet soils (p < 0.01; Table 2). Soil organic carbon (OC) and total nitrogen (TN) were highest under 75 g Azolla pot−1 combined with 0.69 g N pot−1, reaching 4.38% and 0.32% in Hawassa Zuria and 5.04% and 0.45% in Wondo Genet soils, representing increases of 103.7% and 57% over the control, respectively. Available phosphorus (Ava.P) and cation exchange capacity (CEC) also responded positively to this integrated treatment, with maximum values of 19.68 mg kg−1 and 29.50 cmol(+) kg−1 in Hawassa Zuria, and 37.37 mg kg−1 and 33.40 cmol(+) kg−1 in Wondo Genet soils. Soil pH was slightly reduced in Hawassa Zuria under Azolla application, likely due to organic acid production during biomass decomposition, whereas electrical conductivity (EC) was not significantly affected in either location.",
+      "textSha256": "223a5a1f0e568b78232ba7d3e6daf1edf093faf3a15870790d8e7c83beb4b0ec",
+      "section": "Effects of azolla dry biomass and inorganic nitrogen fertilizers on soil chemical properties after pot-grown tomato harvest",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:29273372cd55e9669f342d88148174878885b6de80723f73bd20ba4fa01a5d9e",
+      "text": "A comparable pattern was recorded at both locations, where the integrated nutrient treatment significantly (p < 0.05) stimulated fruit cluster development. The superior performance observed in Wondo Genet soil may be attributed to the characteristic physicochemical properties of sandy clay loam of this area. These soils, typically originating from volcanic parent materials, are known for their high organic matter levels, elevated cation exchange capacity (CEC), and strong water-holding capacity. Such characteristics improve nutrient retention and continuous nutrient supply during the reproductive stage, thereby supporting better floral development, effective pollination, and increased fruit set [41]. Similar findings were reported by Zulkurnia et al. [42], who observed that Azolla incorporation significantly increased fruit yield per plant. The improvement was associated with enhanced flower initiation resulting in a higher proportion of flowers successfully developing into fruits.",
+      "textSha256": "29273372cd55e9669f342d88148174878885b6de80723f73bd20ba4fa01a5d9e",
+      "section": "Number of fruits per cluster.",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:3ad6f73b9e97a3316b647e307da85b481bf9c0bf26a657eff34d2286a3632947",
+      "text": "In addition to nitrogen availability, the combined treatment may stimulate root development and improve nutrient uptake efficiency, further contributing to reproductive growth. These findings are consistent with previous studies [40], which reported that high rates of Azolla integrated with inorganic nitrogen increased fruit cluster formation and improved fruit size in tomato. Collectively, these results highlight the advantage of integrated nutrient management in maximizing fruit growth, emphasizing the synergistic benefits of combining organic and inorganic nitrogen sources under greenhouse conditions.",
+      "textSha256": "3ad6f73b9e97a3316b647e307da85b481bf9c0bf26a657eff34d2286a3632947",
+      "section": "Fruit diameter (mm).",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:3da03eec76089b10ee0cb0e877f00651fd7a68a9aebd53fa948362f0a5a6ebaf",
+      "text": "The improvement in yield observed under integrated Azolla and nitrogen fertilization can be explained by enhanced nitrogen cycling and plant nutrient availability. Azolla hosts symbiotic nitrogen-fixing cyanobacteria capable of converting atmospheric nitrogen (N₂) into organic nitrogen forms. When Azolla biomass is incorporated into soil, it gradually decomposes and releases nitrogen mainly as ammonium and nitrate, ensuring a continuous supply during crop growth. At the same time, mineral nitrogen fertilizer provides readily accessible nitrogen that supports early plant establishment and rapid vegetative development. The complementary release patterns of these two nitrogen sources likely maintained an adequate nitrogen supply throughout both vegetative and reproductive stages, promoting higher photosynthetic activity, stronger plant growth, and improved fruit formation [55,56].",
+      "textSha256": "3da03eec76089b10ee0cb0e877f00651fd7a68a9aebd53fa948362f0a5a6ebaf",
+      "section": "Total fruit yield.",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:47280367770364a52d52fbd95f22beaecf4452c57a6750c5234eb528cee78a1a",
+      "text": "Triple superphosphate (TSP) was used as the source of phosphorus (P), and the entire rate was applied via band application for all pots after transplanting. While urea was applied in two equal splits, half dose at transplanting and half at 35 days after transplanting, the amount based on the treatment. All of the Azolla dry biomass was mixed thoroughly 15 days before transplanting except for the control, which was incorporated thoroughly into the upper 15 cm of soil in each pot. 0.23 g P₂O₅ pot−1 soil from TSP was added to each pot at transplanting times for all plots. Water was regularly applied to each pot up to field capacity. Following standard media preparation practices, the pots were filled with 10 kg of 2 mm sieved soil 15 days before planting. Weeding was done as needed to keep the pots free of weeds, and the plants were allowed to grow.",
+      "textSha256": "47280367770364a52d52fbd95f22beaecf4452c57a6750c5234eb528cee78a1a",
+      "section": "Experimental design, treatments, and procedures",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:4f2918c6b92a6a3f045b1564e54ca3e157c1b4cea3ddc50c307f3426ad849aa1",
+      "text": "The combined application of azolla dry biomass and inorganic N fertilizer significantly enhanced soil fertility and tomato productivity under greenhouse conditions. The application of 75 g Azolla pot-1 combined with 0.69 g N pot-1 produced the greatest improvements in soil total nitrogen, organic carbon, available phosphorus, cation exchange capacity, plant growth, and tomato yield, with yield increases of up to 466% over the control. These findings show that combining Azolla dry biomass with inorganic nitrogen can increase nutrient use efficiency while enhancing soil quality and crop yield. The results provide a practical nutrient management approach for farmers, researchers, and agricultural practitioners observing for to improve sustainable tomato production through integrated nutrient management. However, future multi-location field experiments are suggested to validate these findings under varied soil and climatic conditions before broad-scale recommendation.",
+      "textSha256": "4f2918c6b92a6a3f045b1564e54ca3e157c1b4cea3ddc50c307f3426ad849aa1",
+      "section": "Conclusions",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:4fab9dd96eced7d796359e01477a11a99511402aa22294f75a57c17d121fe1f3",
+      "text": "Across both soil collection sites, the combined application of Azolla dry biomass and inorganic nitrogen fertilizer significantly increased marketable fruit yield (p < 0.01). The integrated treatment of 0.69 g N pot−1 and 75 g Azolla pot−1 produced the highest yields, reaching 1088.43 g plant−1 in Hawassa Zuria and 833.73 g plant−1 in Wondo Genet (Fig 1a, 1b). In contrast, the control treatment produced the lowest yields, with the integrated application increasing marketable yield by 81.26% and 75.77% in Hawassa Zuria and Wondo Genet soils, respectively. The Hawassa Zuria soil, characterized as sandy loam, consistently supported higher yields than the sandy clay loam from Wondo Genet.",
+      "textSha256": "4fab9dd96eced7d796359e01477a11a99511402aa22294f75a57c17d121fe1f3",
+      "section": "Marketable fruit yield of tomato.",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:4fb874b7222346028d18c61ceedcdeb4e09fbceaff517224d7b272f135d46aa8",
+      "text": "findings support the potential of integrated Azolla and inorganic nitrogen management as a strategy for improving crop productivity and soil fertility.",
+      "textSha256": "4fb874b7222346028d18c61ceedcdeb4e09fbceaff517224d7b272f135d46aa8",
+      "section": "Total fruit yield.",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:5052694cf6f0177f13ac94ac9dd63622969bf66a69f8e0e8eceaa1bd40a3b12a",
+      "text": "s calculated from healthy, undamaged, and well-developed fruits that met market quality standards. Fruit yields recorded on a per-plant basis were converted to (t ha−1) using the recommended tomato plant population.",
+      "textSha256": "5052694cf6f0177f13ac94ac9dd63622969bf66a69f8e0e8eceaa1bd40a3b12a",
+      "section": "Data collection",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:51a6dc8d68390605b048ed009fd41c1806f827662f74c4926b093c494eb79ba9",
+      "text": "Incorporating Azolla into the soil can improve several physicochemical characteristics, such as increasing cation exchange capacity, stimulating soil microbial populations, and raising organic matter levels. These improvements collectively enhance the soil’s ability to retain nutrients and facilitate their absorption by plants. The comparatively lower yields recorded in treatments lacking Azolla likely reflect reduced nitrogen availability, which may result from the slower decomposition and mineralization of native soil organic matter [57].",
+      "textSha256": "51a6dc8d68390605b048ed009fd41c1806f827662f74c4926b093c494eb79ba9",
+      "section": "Total fruit yield.",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:57089c4eebb47bd59b80c1cf07b90cf01bac049e19a86513956f782ceb00a5d9",
+      "text": "All greenhouse data were collected from the experimental tomato plants using standard agronomic measurement procedures throughout the growing period. Vegetative growth and yield-related parameters were recorded from representative plants in each experimental pot. Vegetative growth parameters included plant height (cm), leaf area (cm²), and the number of primary branches per plant. Plant height was measured from the soil surface to the tip of the main stem using a measuring tape at regular growth intervals until the final harvest. Leaf area was determined from fully expanded leaves using a leaf area meter. The number of primary branches was counted manually at the flowering stage. Yield and yield component data involved the number of flowers per plant, the number of fruits per cluster, the total number of fruits per plant, average fruit weight per plant (g), marketable fruit yield (t ha−1), and total fruit yield (t ha−1). The number of flowers and fruits per cluster was counted during the flowering and fruit-setting stages. Fruits were harvested at the red-ripe stage in successive pickings. At each harvest, fruits were counted and weighed using a digital balance. Marketable yield wa",
+      "textSha256": "57089c4eebb47bd59b80c1cf07b90cf01bac049e19a86513956f782ceb00a5d9",
+      "section": "Data collection",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:58e57a5a1aedd779b61ef15688eaf30057ebe5702a794c4d2b160819da53c301",
+      "text": "Nitrogen plays a fundamental role in plant development and agricultural productivity [15]. Despite its importance, excessive application of inorganic nitrogen fertilizers has generated environmental risks, such as soil quality deterioration, salinity buildup, and nutrient leaching into water bodies [16]. As a result, interest has grown in alternative nitrogen sources such as Azolla, a floating aquatic fern enriched with nitrogen through its symbiotic relationship with nitrogen-fixing cyanobacteria [17]. Once incorporated into soil, Azolla pinnata biomass decomposes quickly, releasing nitrogen and stimulating soil microbial processes [18,19]. Laboratory incubation experiments conducted in southern Ethiopia have shown that adding Azolla significantly increased nitrogen mineralization in soils from Hawassa Zuria and Wondo Genet districts [20]. Its use may also help minimize nitrogen losses through volatilization [21].",
+      "textSha256": "58e57a5a1aedd779b61ef15688eaf30057ebe5702a794c4d2b160819da53c301",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:5cf6d1926cf4ff70333a3e900c81b92877ceb251ff1e543ec708d04bf5fb836e",
+      "text": "Data on soil chemical properties, tomato growth, yield components, and yield were subjected to analysis of variance (ANOVA) using the General Linear Model (GLM) procedure of SAS version 9.4 [29]. The factorial model included the fixed effects of Azolla dry biomass, inorganic N fertilizer, and their interaction. Before analysis, residuals were examined for normality and homogeneity of variance. The significance of treatment effects was evaluated at the 5% probability level. When a significant Azolla dry biomass × N interaction was detected, treatment combinations were compared and interpreted based on the interaction means. Mean comparisons were performed using the least significant difference (LSD) test at P ≤ 0.05.",
+      "textSha256": "5cf6d1926cf4ff70333a3e900c81b92877ceb251ff1e543ec708d04bf5fb836e",
+      "section": "Data analysis",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:650ce5abc185ba9a29b27b7a702185970eb9472e42751149e330a2a5d9ad8aa1",
+      "text": "Furthermore, integrated fertilization enhances root proliferation and stimulates plant growth regulators, improving yield-related traits such as fruit diameter and total fruit weight. Previous studies support this synergistic effect: Mallika et al. [48] and Bipradas et al. [49] reported increased tomato yield under combined organic–inorganic fertilization, while Yang et al. [50] showed that Azolla incorporation with urease inhibitors improved nitrogen-use efficiency and crop productivity. Mixed fertilization strategies have also enhanced yields in other horticultural crops, including eggplant [51] and cabbage [52].",
+      "textSha256": "650ce5abc185ba9a29b27b7a702185970eb9472e42751149e330a2a5d9ad8aa1",
+      "section": "Marketable fruit yield of tomato.",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:66c17b383f3fb04f6e66e52360f0a26eb5c147e1c6f82e32421c99353c293289",
+      "text": "The significant response to combined Azolla and inorganic nitrogen application is mechanistically linked to nitrogen mineralization dynamics. Azolla contains nitrogen-fixing cyanobacteria, which convert atmospheric nitrogen into organic nitrogen. Upon incorporation, this biomass decomposes gradually, releasing ammonium and nitrate ions over time. Inorganic nitrogen fertilizer, in contrast, provides readily available N for immediate uptake. The synchronization of these two nitrogen sources maintains a consistent supply of bioavailable nitrogen, supporting photosynthesis, vegetative growth, fruit set, and protein synthesis during critical reproductive stages.",
+      "textSha256": "66c17b383f3fb04f6e66e52360f0a26eb5c147e1c6f82e32421c99353c293289",
+      "section": "Marketable fruit yield of tomato.",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:672ed9ce660e84d6b6965aa6549a6080022b8c401bfe58353de448ef23ad3810",
+      "text": "The improvement in fruit diameter under integrated fertilization is likely due to enhanced nitrogen dynamics in the soil. Azolla biomass releases nitrogen gradually through microbial mineralization, providing a sustained nutrient supply, while inorganic nitrogen ensures immediate availability during early vegetative growth. This synchronized nitrogen supply supports enhanced photosynthesis, cell division, and fruit expansion, resulting in larger tomato fruits.",
+      "textSha256": "672ed9ce660e84d6b6965aa6549a6080022b8c401bfe58353de448ef23ad3810",
+      "section": "Fruit diameter (mm).",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:6c640a46768cf1ef913ba5009ded1e1be5e5568a3b98fedccf2f4c03152a8fdd",
+      "text": "The greenhouse pot experiment was conducted in 2024–2025 at the greenhouse facility of the School of Plant and Horticultural Sciences, College of Agriculture, Hawassa University. The soil samples were collected at a depth of 0–20 cm from the Hawassa Zuria and Wondo Genet districts of the Sidama Region, Southern Ethiopia. The relative humidity of the greenhouse is 75%. The temperature in the greenhouse ranged from 21–23 °C. The first soil sample was collected at Jara Galalicha Kebele, on a farmer’s farm in Hawassa Zuria district. The second soil sample was collected at Aruma Kebele, on a private farm in Wondo Genet district. An improved tomato variety named Gelilema (Solanum lycopersicum L.) was used as a test crop.",
+      "textSha256": "6c640a46768cf1ef913ba5009ded1e1be5e5568a3b98fedccf2f4c03152a8fdd",
+      "section": "Description of the study areas",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:7028b998771fba3c5064cc85e431d8d3bc2abff63313ac055111b1c563615184",
+      "text": "Integrated nutrient management (INM), which blends organic amendments with inorganic fertilizers, has verified more effective in improving soil biological activity as well as chemical and physical conditions than the single use of either source [7]. By supporting nutrient equilibrium, this strategy promotes long-term agricultural sustainability [8].",
+      "textSha256": "7028b998771fba3c5064cc85e431d8d3bc2abff63313ac055111b1c563615184",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:7c52b81f1a6cb990a7fdbdfe0b00e65f2dcc6c2ad6aede141de36ea232a4efe6",
+      "text": "This enhancement in plant height is likely due to the synchronized availability of nitrogen from both organic and inorganic sources. Nitrogen supplied by Azolla gradually mineralizes through may microbial activity, providing a sustained source of ammonium and nitrate, while inorganic nitrogen delivers immediately available forms to support early vegetative growth. The combined nutrient supply promotes cell division, elongation, and expansion, resulting in increased stem elongation and overall biomass accumulation.",
+      "textSha256": "7c52b81f1a6cb990a7fdbdfe0b00e65f2dcc6c2ad6aede141de36ea232a4efe6",
+      "section": "Plant height (cm).",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:7c74ff3363f23a8f67cbccdf8d9c0d2ddfda35114a7a9f861daf0809e8e88165",
+      "text": "Before setting up the treatment, soil samples were collected from the surface layer (0–20 cm deep) in the Hawassa Zuria and Wondo Genet districts. Different subsamples or individual auger samples were randomly taken from various positions in the experimental field in a zigzag pattern at each location. These samples were then mixed to create one composite sample at each location. Before planting in the pot, composite soil samples were analyzed from soil collected both locations. Soil samples were collected from each treatment of the experimental pot after harvest at the end of the growing season. An auger was used to collect soil samples for all soil analysis parameters. Particle size distribution (soil texture) was determined using the modified Bouyoucos hydrometer method [22]. Soil pH was measured using a glass electrode pH meter in 1:2.5 soil–water suspensions [23]. Electrical conductivity (EC) was measured in a soil–water extract [24]. Cation exchange capacity (CEC) was determined by ammonium acetate saturation [25]. Organic carbon (OC) content was measured by Walkley–Black wet digestion [26]. Total nitrogen was determined using the Kjeldahl method [27]. Available phosphorus (Av",
+      "textSha256": "7c74ff3363f23a8f67cbccdf8d9c0d2ddfda35114a7a9f861daf0809e8e88165",
+      "section": "Soil sampling and soil analysis",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:7cbb9f44edac5b75faf5ec26e26f515f6123d2a169de21caddd7ce2e053baf91",
+      "text": "Tomato total fruit production was significantly affected by the interaction between Azolla biomass incorporation and mineral nitrogen fertilization in soils from both Hawassa Zuria and Wondo Genet (p < 0.01; Fig 2a, 2b). The treatment consisting of 0.69 g N pot−1 together with 75 g Azolla pot−1 produced the maximum yields, recording 1368.50 g plant−1 in Hawassa Zuria soil and 1136.22 g plant−1 in Wondo Genet soil. In comparison, plants grown under the control treatment the lowest yields, measuring 241.60 g plant−1 and 246.21 g plant−1, respectively. Relative to the control, these results correspond to yield increases of 466.40% in Hawassa Zuria and 361.48% in Wondo Genet soils. Overall, tomato yield rose steadily as the application rates of both Azolla biomass and inorganic nitrogen increased, indicating a strong synergistic interaction between the two nutrient sources.",
+      "textSha256": "7cbb9f44edac5b75faf5ec26e26f515f6123d2a169de21caddd7ce2e053baf91",
+      "section": "Total fruit yield.",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:8492786b1a7538294ab4dfe89af88356ad6f130eb4c4c46c8c684ec03b119377",
+      "text": "A significant interaction (p < 0.05) between Azolla dry biomass and inorganic nitrogen was detected for fruit number per cluster in soils obtained from both study sites (Table 4). The highest cluster fruit counts were achieved when 75 g Azolla pot−1 was applied together with 0.69 g N pot−1, producing mean values of 4.00 in Hawassa Zuria soil and 4.34 in Wondo Genet soil (Table 3). These represent increases of 198.5% and 317.3%, respectively, over the untreated control (Table 4).",
+      "textSha256": "8492786b1a7538294ab4dfe89af88356ad6f130eb4c4c46c8c684ec03b119377",
+      "section": "Number of fruits per cluster.",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:9235d145f0ebbc79356b2ae0ca41fd7d2e9fb35970f5315d6e372976d8f8a013",
+      "text": "The pre-planting physicochemical characteristics of the soils used in the pot experiment are summarized in Table 1. Analysis indicated that the Hawassa Zuria soil was classified as sandy loam, whereas the Wondo Genet soil was identified as sandy clay loam. The measured soil reaction showed a clear difference between the two locations: Hawassa Zuria soil exhibited a strongly alkaline pH of 8.52, while the Wondo Genet soil had a neutral pH of 7.08. In general, the evaluated soil properties suggested that the experimental soils possessed favorable conditions for supporting crop growth and productivity.",
+      "textSha256": "9235d145f0ebbc79356b2ae0ca41fd7d2e9fb35970f5315d6e372976d8f8a013",
+      "section": "Soil physicochemical properties before sowing",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:960ba6e7dc14ceeb64f3784e746ce5d840a1292698ebbe33683e19f45275e60c",
+      "text": "Azolla also contributes to improved soil fertility by supplying organic carbon and nitrogen, stimulating microbial biomass, and enhancing enzyme activity, which together accelerate nutrient recycling and support continuous plant growth [36,37]. These results are consistent with previous studies showing that integrated organic–inorganic fertilization improves plant height and overall growth in tomato and other crops [38–40]. Thus, the findings highlight that integrating Azolla with inorganic nitrogen not only increases nitrogen availability but also enhances soil biological activity, creating conditions conducive to optimal vegetative development.",
+      "textSha256": "960ba6e7dc14ceeb64f3784e746ce5d840a1292698ebbe33683e19f45275e60c",
+      "section": "Plant height (cm).",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:9af3c716e4d6f956f00ecd5b5f2602617884c0c0a5064b23e7ab7a28cc9cecf6",
+      "text": "Similar finding was reported by [39] who found significant Azolla × N interactions for tomato yield components and marketable fruit yield, consistent with the response observed in the present study. The integrated application of Azolla biomass and inorganic N may have enhanced tomato productivity by providing complementary sources of nutrients throughout crop growth. The gradual nutrient release from Azolla biomass together with readily available N from inorganic fertilizer could have improved nutrient availability during vegetative growth and fruit development. The superior yield in Hawassa Zuria soil can be attributed to its favorable physical properties. Sandy loam provides an optimal balance of aeration, drainage, and root penetration, facilitating enhanced root system development and nutrient uptake efficiency [45,46]. Increased soil porosity reduces mechanical resistance to root growth and improves water dynamics, resulting in more effective root–soil interactions and physiological responses that promote fruit development and marketable yield [47].",
+      "textSha256": "9af3c716e4d6f956f00ecd5b5f2602617884c0c0a5064b23e7ab7a28cc9cecf6",
+      "section": "Marketable fruit yield of tomato.",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:9f8c365a72307b4dd917e77db936961cb91a1480c968ec336522fb48729e7a96",
+      "text": "The stimulatory effect of nitrogen on branching may be attributed to its role in promoting meristematic activity and the development of new shoots and leaves [43]. The organic amendment Azolla also markedly influenced tomato branching. The greatest number of primary branches occurred at the highest Azolla rate, whereas the lowest was observed in the control treatment. Sarolkar [44] similarly noted that both Azolla and inorganic nitrogen affect branch formation in tomato, although their modes of action may differ. Through its nitrogen-fixing capacity and provision of additional nutrients, Azolla compost can stimulate vegetative growth and encourage branching. While mineral nitrogen delivers readily available N, its impact varies depending on application rate. Moreover, Azolla supplies a broad spectrum of macro- and micronutrients that enhance cell division and elongation, facilitating increased shoot proliferation. Its nutrient-rich composition improves nutrient availability in the rhizosphere, enhances uptake efficiency, and ultimately promotes greater branching in tomato plants [40].",
+      "textSha256": "9f8c365a72307b4dd917e77db936961cb91a1480c968ec336522fb48729e7a96",
+      "section": "Number of branches per plant.",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:a30001c3ed6f145a76c470960f0a5f8edda934dd7a8b77e32148504f78d2dc73",
+      "text": "Tomato (Solanum lycopersicum L.) is one of the world’s most essential vegetable crops and has significant economic and nutritional value in Ethiopia [9]. Nevertheless, national productivity remains far below the global average, with yields around 8 t ha−1 compared to approximately 34 t ha−1 worldwide [10]. The principal causes of this yield gap include declining soil fertility, inefficient fertilizer practices, and inadequate crop management [11,12]. Tomato performance is strongly influenced by soil organic matter levels and the availability of essential nutrients, both of which directly affect fruit yield and its components [11]. Increasing soil organic matter not only improves nutrient supply but also lessens dependence on synthetic fertilizers, thereby contributing to more sustainable production systems [13,14].",
+      "textSha256": "a30001c3ed6f145a76c470960f0a5f8edda934dd7a8b77e32148504f78d2dc73",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:a6d5f15cab4c00b28a15e3bcf90a1baa67c3ea3e478621f2249d41c8dc3342e8",
+      "text": "Ethical approval for this study was obtained from the Research and Publication Directorates of Samara University and Hawassa University, which authorized soil sample collection and access to the study sites. Informed consent was obtained from the participating farmers prior to soil sampling. The study involved only soil sample collection and posed no risk or harm to human participants.",
+      "textSha256": "a6d5f15cab4c00b28a15e3bcf90a1baa67c3ea3e478621f2249d41c8dc3342e8",
+      "section": "Ethics statement",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:af908484eac7f48e032a5541cf9764fd39fd4c0742c5cba22629ad1a54cba71c",
+      "text": "Before application, representative samples of oven-dried and finely ground Azolla biomass were analyzed to determine their chemical composition using standard laboratory procedures. The pH was measured in a 1:2.5 (w/v) biomass-to-water suspension [23]. Total nitrogen (TN) was determined using the Kjeldahl digestion method [27], organic carbon (OC) was determined by the Walkley–Black wet oxidation method [26], available phosphorus (P) was analyzed using the Olsen extraction method [28], and cation exchange capacity (CEC) was determined using the ammonium acetate extraction method at pH 7.09 [25]. The carbon-to-nitrogen (C/N) ratio was calculated from the measured OC and TN values",
+      "textSha256": "af908484eac7f48e032a5541cf9764fd39fd4c0742c5cba22629ad1a54cba71c",
+      "section": "Chemical properties of azolla dry biomass before incorporation",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:bf0e6311c175f797c6730e5e546e67dac8d9d295881413ecb72517af523f1630",
+      "text": "The observed increases in soil OC and TN can be attributed to the gradual mineralization of Azolla biomass. Azolla, containing nitrogen-fixing cyanobacteria, releases ammonium and nitrate during microbial decomposition, providing a sustained nitrogen supply and enhancing overall soil nitrogen content. This slow-release mechanism complements the immediate availability of nitrogen from inorganic fertilizer, maintaining continuous nutrient availability for plant uptake. Moreover, decomposition of Azolla generates humic and fulvic acids, which improve soil structure, cation exchange capacity, and nutrient retention [30,31]. The combined effect of organic and inorganic inputs also stimulates microbial activity, enhancing enzyme-mediated nutrient cycling and increasing the bioavailability of nitrogen and phosphorus.",
+      "textSha256": "bf0e6311c175f797c6730e5e546e67dac8d9d295881413ecb72517af523f1630",
+      "section": "Effects of azolla dry biomass and inorganic nitrogen fertilizers on soil chemical properties after pot-grown tomato harvest",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:c2cd9dd80658a979a2d62de74229ee9f27093555e338a6f4c7319fc4417b5954",
+      "text": "The experiment was conducted under greenhouse conditions in a pot. For the greenhouse plastic pot experiment, ninety-six (96) pots of 45 cm in diameter and 50 cm deep were used, and each pot was filled with 10 kg of 2 mm sieved soil. Both urea (nitrogen) and triple superphosphate (TSP) fertilizers were obtained from Hawassa Agricultural Research Center. Azolla dry biomass as an organic source of N fertilizer was obtained from the School of Animal and Range Science, College of Agriculture, Hawassa University. Treatment-wise, azolla pinnata as an organic N source was incorporated into the prepared soil containing experimental pots 15 days before transplanting.",
+      "textSha256": "c2cd9dd80658a979a2d62de74229ee9f27093555e338a6f4c7319fc4417b5954",
+      "section": "Experimental design, treatments, and procedures",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:c3f4aca213098130986cbc1af497f643a17eb0cc3d57da986da17fe402683633",
+      "text": "Enhanced Ava.P under integrated fertilization is likely due to increased microbial mineralization and the release of previously unavailable phosphorus. Similarly, the higher CEC observed after Azolla integration reflects the accumulation of organic matter and humic compounds, which improve the soil’s nutrient-holding capacity and buffer against pH fluctuations [32]. These findings align with previous studies showing that integrated organic–inorganic fertilization increases soil fertility, improves nutrient availability, and supports sustainable crop production [33–35]. Therefore, the results demonstrate that Azolla combined with inorganic nitrogen not only enhances tomato growth but also significantly improves post-harvest soil chemical fertility, providing a sustainable strategy for maintaining productive soils under greenhouse cultivation.",
+      "textSha256": "c3f4aca213098130986cbc1af497f643a17eb0cc3d57da986da17fe402683633",
+      "section": "Effects of azolla dry biomass and inorganic nitrogen fertilizers on soil chemical properties after pot-grown tomato harvest",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:cbb656c3feae6324ba291869fda359aa9ae79f1e090aedbd0df5c14b99e7246e",
+      "text": "Azolla further contributes to soil quality by improving nutrient retention, and gradually releasing nitrogen that sustains plant growth and fruit development [53,54]. These combined effects improved nitrogen availability, enhanced root architecture, and optimized soil conditions explain the substantial increases in marketable tomato yield observed in this study.",
+      "textSha256": "cbb656c3feae6324ba291869fda359aa9ae79f1e090aedbd0df5c14b99e7246e",
+      "section": "Marketable fruit yield of tomato.",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:cbcd4c546a8ab99c817147a76b070e49ff2335ca1bd4c76e8a87f09ebf60741a",
+      "text": "Fruit diameter was significantly influenced by the combined application of Azolla dry biomass and inorganic nitrogen fertilizer across both soil collection sites (P ≤ 0.01). The integration of 75 g Azolla pot−1 with 0.69 g N pot−1 produced the largest fruits in Hawassa Zuria and Wondo Genet soils, exceeding the respective control treatments by 38.31% and 31.24% (Table 4). Fruit diameter increased progressively with higher nutrient rates, with the combined Azolla–inorganic nitrogen treatment consistently outperforming single-input applications.",
+      "textSha256": "cbcd4c546a8ab99c817147a76b070e49ff2335ca1bd4c76e8a87f09ebf60741a",
+      "section": "Fruit diameter (mm).",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:d2335fc66106e9c25cd560bc0f339d02f416f10df1cfa28a514fc566965144b5",
+      "text": "Soil fertility decline is one of the most significant constraints to crop productivity and food security in Ethiopia [1,2]. This decline is largely driven by reductions in soil organic matter, persistent removal of essential macro- and micronutrients, increasing soil acidity, topsoil erosion, and the weakening of key physical and chemical soil characteristics [3]. Inappropriate land management practices, continuous nutrient extraction, and insufficient nutrient replacement have intensified these problems [4]. Improving crop yields and ensuring food security therefore require external nutrient supplementation, commonly through mineral fertilizers that provide nutrients in forms readily accessible to plants [5]. However, for many smallholder farmers in Ethiopia, high prices and limited availability hinder the proper and timely use of these inputs [2]. Furthermore, long-term and imbalanced reliance on inorganic fertilizers has contributed to soil physicochemical disorders and unsustainable production systems [6].",
+      "textSha256": "d2335fc66106e9c25cd560bc0f339d02f416f10df1cfa28a514fc566965144b5",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:dae2bb6faad6bfd9de66205d0302c0a91c64d817f8fd9c88b7c6b5c56e8ca8b7",
+      "text": "The interaction between Azolla dry biomass and inorganic nitrogen exerted a statistically significant effect (p < 0.05) for both branch number and leaf number per plant in soils collected from the two areas (Table 4). In Hawassa Zuria and Wondo Genet soils, the application of 75 g Azolla pot−1 together with 0.69 g N pot−1 produced the greatest number of branches per plant, reaching 13.67 and 12.67, respectively, compared with the untreated control (Table 4). Relative to the control treatment, this integrated nutrient application increased branch number by 355.7% in Hawassa Zuria soil and by 81% in Wondo Genet soil.",
+      "textSha256": "dae2bb6faad6bfd9de66205d0302c0a91c64d817f8fd9c88b7c6b5c56e8ca8b7",
+      "section": "Number of branches per plant.",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:db788cbaf494294a4357fdce73e461c0992d07f2c9e76d736e0ec919d56251d8",
+      "text": "a.P) was extracted by the Olsen method [28].",
+      "textSha256": "db788cbaf494294a4357fdce73e461c0992d07f2c9e76d736e0ec919d56251d8",
+      "section": "Soil sampling and soil analysis",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:e19a0cf7a5336931b8c018b0bd965f959344e2f8cf3dc944628be598089c2812",
+      "text": "ected soil chemical properties and tomato yield, and to determine the best-performing combination treatment for maximizing yield while improving soil fertility under greenhouse conditions.",
+      "textSha256": "e19a0cf7a5336931b8c018b0bd965f959344e2f8cf3dc944628be598089c2812",
+      "section": "Introduction",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:e8628caa3b24d04c9623a6d83beb198157c1af1252a03aa652c94731563bf4cf",
+      "text": "A combination of four rates of azolla pinnata dry biomass (0, 25, 50, and 75 g pot−1) as an organic nitrogen source and four levels of inorganic N fertilizer (0, 0.23, 0.46, and 0.69 g N pot−1) was evaluated. Urea is used as a source of inorganic N, while TSP is used as a source of phosphorous fertilizers. The treatments were set up in a factorial combination within a completely randomized design (CRD) with three replications. There were a total of 48 experimental units for each collected soil location and 96 experimental units for two locations. Each treatment consisted of one pot, with two plants per pot, totaling 96 plants per location, and the spacing between pots in a row was 50 cm. Urea, with nitrogen (N) content of 46%, served as the inorganic nitrogen source. In the nursery, seeds of tomato Gelilema were sown on a flatbed for one month before transplanting to the pots. Thirty-five (35) day-old and uniform tomato seedlings with 2–3 leaves were transplanted into each pot. It is recommended to transplant either early in the morning or late in the evening.",
+      "textSha256": "e8628caa3b24d04c9623a6d83beb198157c1af1252a03aa652c94731563bf4cf",
+      "section": "Experimental design, treatments, and procedures",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    },
+    {
+      "id": "10.1371/journal.pone.0364386:fadb6f9eb72431b7457133cd54b89febad027cb06674eb7da596d22965923092",
+      "text": "The chemical properties of Azolla before application were presented in Table 3. The analysis results showed that the pH, TN, OC,C/N, Ava.p and CEC were 7.04 (neutral), 5.02%, 47.5%, 9.46, 278.42 mg kg-1, and 44.35 cmol(+) kg-1, respectively.",
+      "textSha256": "fadb6f9eb72431b7457133cd54b89febad027cb06674eb7da596d22965923092",
+      "section": "Chemical properties of azolla pinnata dry biomass before incorporation",
+      "source": {
+        "pmcid": "PMC13847338",
+        "doi": "10.1371/journal.pone.0364386",
+        "url": "https://doi.org/10.1371/journal.pone.0364386",
+        "title": "Effect of Azolla dry biomass and inorganic nitrogen fertilizer on soil chemical properties and yield of tomato (Solanum lycopersicum L.) under greenhouse conditions",
+        "authors": [
+          "Habtamu Alemayehu",
+          "Wassie Haile",
+          "Alemayehu Kiflu",
+          "Ashenafi Haile"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "eed1d81afc721caa93178daf314fcd9f841deee707b9d581153e40a8d5a6770e",
+        "retrievalUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13847338&retmode=xml",
+        "retrievalSha256": "791ce08dfb4899cdbee2dc0c539fc54204b39201879e7f387ad019a7cfc0c013"
+      },
+      "conceptVector": {
+        "soil": 1,
+        "fertilizer": 1,
+        "yield": 1
+      },
+      "scientificValidation": false,
+      "adviceAuthorized": false
+    }
+  ]
+}
