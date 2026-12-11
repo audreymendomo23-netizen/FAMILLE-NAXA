@@ -27,8 +27,12 @@ export function createDuoTaskActionsHttp({appId,origin,directory,taskActions,clo
  }
  return async req=>{
   const u=new URL(req.url);
-  if(u.origin!==new URL(origin).origin||u.protocol!=='https:'||u.search||req.headers.get('sec-fetch-site')==='cross-site'||req.headers.get('origin')&&req.headers.get('origin')!==u.origin)return json({status:'denied'},403);
+  if(u.origin!==new URL(origin).origin||u.protocol!=='https:'||req.headers.get('sec-fetch-site')==='cross-site'||req.headers.get('origin')&&req.headers.get('origin')!==u.origin)return json({status:'denied'},403);
   if(req.method!=='GET'&&(req.method!=='POST'||req.headers.get('origin')!==u.origin||req.headers.get('content-type')?.split(';')[0]!=='application/json'))return json({status:'denied'},403);
+  const query=[...u.searchParams.keys()],paged=query.length>0;
+  if(paged&&(req.method!=='GET'||query.some(k=>!['limit','cursor'].includes(k))||new Set(query).size!==query.length||!u.searchParams.has('limit')||!/^\d{1,3}$/.test(u.searchParams.get('limit'))))return json({status:'invalid'},400);
+  const page=paged?{limit:Number(u.searchParams.get('limit')),cursor:u.searchParams.get('cursor')}:null;
+  if(page&&(page.limit<1||page.limit>100||page.cursor!==null&&!uuid(page.cursor)))return json({status:'invalid'},400);
   try{
    const a=await directory.access(req);if(!allowed(a))return json({status:'session_required'},401);
    const native=req.headers.get('x-duo-native')==='1';
@@ -39,10 +43,11 @@ export function createDuoTaskActionsHttp({appId,origin,directory,taskActions,clo
     cmd=await body(req);const keys=cmd&&typeof cmd==='object'&&!Array.isArray(cmd)?Object.keys(cmd).sort().join(','):'';
     if(!cmd||!uuid(cmd.taskId)||!uuid(cmd.eventId)||!Number.isSafeInteger(cmd.expectedVersion)||cmd.expectedVersion<0||!['assign','start','complete'].includes(cmd.action)||keys!==(cmd.action==='start'?'action,eventId,expectedVersion,taskId':'action,eventId,expectedVersion,referenceId,taskId')||(cmd.action!=='start'&&!uuid(cmd.referenceId)))return json({status:'invalid'},400);
    }
-   const result=await taskActions.list(a),current=await directory.access(req);if(!same(a,current))return json({status:'session_required'},401);
+   if(page&&typeof taskActions.listPage!=='function')return json({status:'unavailable'},503);
+   const result=page?await taskActions.listPage(a,page):await taskActions.list(a),current=await directory.access(req);if(!same(a,current))return json({status:'session_required'},401);
    const rows=project(result,current);
    const binding=native?{appId:current.scope.appId,organizationId:current.scope.organizationId,actorId:current.session.userId,deviceId:current.session.deviceId}:{};
-   if(!cmd)return json({siteId:current.scope.siteId,rows,...binding});
+   if(!cmd){if(page&&result.nextCursor!==null&&!uuid(result.nextCursor))return json({status:'unavailable'},503);return json({siteId:current.scope.siteId,rows,...binding,...(page?{nextCursor:result.nextCursor}:{})})}
    const t=rows.find(x=>x.id===cmd.taskId&&x.version===cmd.expectedVersion&&x.options.some(o=>o.action===cmd.action&&o.referenceId===cmd.referenceId));
    if(!t)return json({status:'review_required'},422);
    const r=await taskActions.execute(current,cmd),after=await directory.access(req);
