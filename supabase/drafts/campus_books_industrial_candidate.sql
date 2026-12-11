@@ -19,6 +19,7 @@ CREATE TABLE campus_books_candidate.years(
 );
 CREATE TABLE campus_books_candidate.catalogue(
  school_id uuid NOT NULL,year_id uuid NOT NULL,id uuid NOT NULL,title text NOT NULL CHECK(length(title) BETWEEN 1 AND 200),grade text NOT NULL,subject text NOT NULL,edition text NOT NULL,isbn text,exchange_key uuid,equivalence_approved boolean NOT NULL DEFAULT false,approved boolean NOT NULL DEFAULT false,
+ author text CHECK(author IS NULL OR length(author) BETWEEN 1 AND 160),publisher text CHECK(publisher IS NULL OR length(publisher) BETWEEN 1 AND 160),
  PRIMARY KEY(school_id,year_id,id),FOREIGN KEY(school_id,year_id) REFERENCES campus_books_candidate.years, CHECK(NOT equivalence_approved OR exchange_key IS NOT NULL)
 );
 CREATE TABLE campus_books_candidate.ledger(
