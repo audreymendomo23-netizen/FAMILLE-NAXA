@@ -141,6 +141,17 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
       - name: Tests E2E et accessibilité axe-core
         run: pnpm test:e2e
+      - name: Restaurer les sources Android réelles avant compilation
+        shell: bash
+        run: |
+          set -euo pipefail
+          git restore --source=HEAD --worktree -- apps/android packages/core-android settings.gradle.kts build.gradle.kts gradle.properties
+          # Remove only untracked generated Android files in the disposable checkout.
+          git clean -fd -- apps/android packages/core-android
+          git diff --exit-code -- apps/android packages/core-android settings.gradle.kts build.gradle.kts gradle.properties
+          grep -q 'packages/duo-android/src/main/java' apps/android/campus237/build.gradle.kts
+          grep -q 'packages/duo-android/src/main/java' apps/android/naxa-hotel/build.gradle.kts
+          echo "FAMILY_REAL_ANDROID_SOURCES_RESTORED PASS"
       - name: Installer Java 17
         uses: actions/setup-java@v4
         with:
@@ -164,7 +175,7 @@ jobs:
           test -s "$sdk/platforms/android-35/android.jar"
           test -x "$sdk/build-tools/35.0.0/aapt2"
           echo "FAMILY_LEGACY_SDK_35 PASS"
-      - name: Générer et vérifier le Gradle Wrapper 9.5.0
+      - name: Générer et vérifier le Gradle Wrapper 8.7
         shell: bash
         run: |
           set -euo pipefail
@@ -174,7 +185,13 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon --version
       - name: Compiler dix APK debug et release et exécuter les tests unitaires
-        run: ./gradlew --no-daemon assembleDebug assembleRelease testDebugUnitTest
+        shell: bash
+        run: |
+          set -euo pipefail
+          apps=(kiosko bootik zipple naxa-services cotiz loyable naxa-hotel campus237 naxa-security grillad)
+          tasks=()
+          for app in "${apps[@]}"; do tasks+=(":${app}:assembleDebug" ":${app}:assembleRelease" ":${app}:testDebugUnitTest"); done
+          ./gradlew --no-daemon "${tasks[@]}"
       - name: Tests Compose instrumentés sur émulateur Android
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -182,7 +199,7 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
-          script: ./gradlew --no-daemon connectedDebugAndroidTest
+          script: ./gradlew --no-daemon :kiosko:connectedDebugAndroidTest :bootik:connectedDebugAndroidTest :zipple:connectedDebugAndroidTest :naxa-services:connectedDebugAndroidTest :cotiz:connectedDebugAndroidTest :loyable:connectedDebugAndroidTest :naxa-hotel:connectedDebugAndroidTest :campus237:connectedDebugAndroidTest :naxa-security:connectedDebugAndroidTest :grillad:connectedDebugAndroidTest
       - name: Fin de prévisualisation historique
         run: echo "Aucun socle généré, wrapper ou lockfile ne sera poussé sur main. Les recettes dédiées font foi pour les applications développées."
   security-real-web:
