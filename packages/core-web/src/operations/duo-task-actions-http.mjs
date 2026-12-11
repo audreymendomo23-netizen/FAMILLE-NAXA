@@ -44,7 +44,7 @@ export function createDuoTaskActionsHttp({appId,origin,directory,taskActions,clo
     if(!cmd||!uuid(cmd.taskId)||!uuid(cmd.eventId)||!Number.isSafeInteger(cmd.expectedVersion)||cmd.expectedVersion<0||!['assign','start','complete'].includes(cmd.action)||keys!==(cmd.action==='start'?'action,eventId,expectedVersion,taskId':'action,eventId,expectedVersion,referenceId,taskId')||(cmd.action!=='start'&&!uuid(cmd.referenceId)))return json({status:'invalid'},400);
    }
    if(page&&typeof taskActions.listPage!=='function')return json({status:'unavailable'},503);
-   const result=page?await taskActions.listPage(a,page):await taskActions.list(a),current=await directory.access(req);if(!same(a,current))return json({status:'session_required'},401);
+   const result=cmd&&typeof taskActions.getActionRow==='function'?await taskActions.getActionRow(a,cmd.taskId):page?await taskActions.listPage(a,page):await taskActions.list(a),current=await directory.access(req);if(!same(a,current))return json({status:'session_required'},401);
    const rows=project(result,current);
    const binding=native?{appId:current.scope.appId,organizationId:current.scope.organizationId,actorId:current.session.userId,deviceId:current.session.deviceId}:{};
    if(!cmd){if(page&&result.nextCursor!==null&&!uuid(result.nextCursor))return json({status:'unavailable'},503);return json({siteId:current.scope.siteId,rows,...binding,...(page?{nextCursor:result.nextCursor}:{})})}
