@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {createDuoTaskPostgres} from '../packages/core-web/src/operations/duo-task-postgres.mjs';
+const {Pool}=createRequire(import.meta.url)('pg');
+const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
+const pool=new Pool({connectionString:process.env.DATABASE_URL});
+const schema='duo_tasks_candidate.';
+test.after(()=>pool.end());
+for(const [appId,kind,leadRole,staffRole,offset] of [['naxa-hotel','cleaning','manager','housekeeping',1],['campus237','lesson_recovery','director','teacher',10]]){
+ test(appId+' serializable ledger, source and staff providers, concurrency, completion and RLS',async()=>{
+ const scope={appId,organizationId:id(offset),siteId:id(offset+1)},k=[appId,scope.organizationId,scope.siteId],lead=id(40),staff=id(41),source=id(42),proof=id(43),device=id(44);
+ const permission=appId==='naxa-hotel'?'hotel.tasks.read':'campus.tasks.read';let now=100;
+ const access=(userId,role)=>({scope,session:{userId,deviceId:device,expiresAt:1000},eligible:new Map([[permission,{roles:[role]}]])});
+ let revoked=false;const authorize=async(db,a)=>revoked?null:{userId:a.session.userId,deviceId:device,roles:a.eligible.get(permission).roles,expiresAt:1000};
+ const write=async(kind,id,body)=>{const db=await pool.connect();try{await db.query('BEGIN');await db.query('SET LOCAL ROLE duo_tasks_source_writer');await db.query("SELECT set_config('duo.tasks.app',$1,true),set_config('duo.tasks.org',$2,true),set_config('duo.tasks.site',$3,true)",k);await db.query('INSERT INTO '+schema+'references(app_id,organization_id,site_id,kind,id,body) VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT(app_id,organization_id,site_id,kind,id) DO UPDATE SET body=EXCLUDED.body',[...k,kind,id,JSON.stringify({...scope,id,...body})]);await db.query('COMMIT')}catch(e){await db.query('ROLLBACK');throw e}finally{db.release()}};
+ await write('source',source,{verified:true,state:'requires_action',kind,dueAt:120});
+ await write('staff',staff,{verified:true,active:true,role:staffRole});
+ let service=createDuoTaskPostgres({pool,authorize,clock:()=>now});const L=access(lead,leadRole),S=access(staff,staffRole);
+ const cycle={businessDate:'2026-12-11',slot:'morning',enqueueNotice:async n=>({status:'queued',dedupeKey:n.dedupeKey})};
+ const imports=await Promise.all([service.cycle(L,cycle),service.cycle(L,cycle)]);assert.equal(imports.reduce((a,b)=>a+b.ingested,0),1);
+ const t=(await service.list(L)).rows[0];assert.equal(t.kind,kind);assert.deepEqual(t.options,[{action:'assign',referenceId:staff}]);
+ const assign={taskId:t.id,eventId:id(45),action:'assign',expectedVersion:0,referenceId:staff};
+ const race=await Promise.all([service.execute(L,assign),service.execute(L,{...assign,eventId:id(46)})]);assert.equal(race.filter(x=>x.status==='committed').length,1);
+ service=createDuoTaskPostgres({pool,authorize,clock:()=>now});assert.equal((await service.dashboard(S)).metrics.assigned,1);
+ await write('staff',staff,{verified:true,active:false,role:staffRole});assert.equal((await service.list(S)).status,'rejected');
+ await write('staff',staff,{verified:true,active:true,role:staffRole});
+ now=130;assert.equal((await service.cycle(L,cycle)).handedOff,1);
+ assert.equal((await service.execute(S,{taskId:t.id,eventId:id(47),action:'start',expectedVersion:1})).task.state,'in_progress');
+ const complete={taskId:t.id,eventId:id(48),action:'complete',expectedVersion:2,referenceId:proof};
+ assert.equal((await service.execute(S,complete)).status,'rejected');
+ await write('evidence',proof,{verified:true,state:'completed',sourceId:source,taskId:t.id});
+ assert.equal((await service.execute(S,complete)).task.state,'completed');assert.equal((await service.dashboard(L)).metrics.completed,1);
+ revoked=true;assert.equal((await service.dashboard(L)).status,'rejected');revoked=false;
+ const db=await pool.connect();try{await db.query('BEGIN');await db.query('SET LOCAL ROLE duo_tasks_runtime');assert.equal((await db.query('SELECT * FROM '+schema+'ledgers')).rowCount,0);
+ await db.query("SELECT set_config('duo.tasks.app',$1,true),set_config('duo.tasks.org',$2,true),set_config('duo.tasks.site',$3,true)",[appId,id(999),id(998)]);assert.equal((await db.query('SELECT * FROM '+schema+'ledgers')).rowCount,0);await db.query('ROLLBACK')}finally{db.release()}
+ });
+}
