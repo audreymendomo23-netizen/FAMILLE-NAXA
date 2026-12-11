@@ -73,8 +73,8 @@ export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,ini
   const o=id(offerId)&&parent(s,actorId)?read('offers',s,offerId):null;if(!o||o.ownerId!==actorId)return deny('OFFER_SCOPE');
   return {status:'available',state:o.state,version:o.version,decision:o.moderation?.decision??null,appeal:o.moderation?.appeal??null};
  },
- reportOffer({schoolId:s,actorId,offerId,reportId,reason}={}){
-  if(!parent(s,actorId)||![offerId,reportId].every(id)||!['book_condition','wrong_edition','privacy','fraud','other'].includes(reason))return deny('REPORT');
+ reportOffer({schoolId:s,actorId,offerSchoolId=s,offerId,reportId,reason}={}){
+  if(offerSchoolId!==s||!parent(s,actorId)||![offerId,reportId].every(id)||!['book_condition','wrong_edition','privacy','fraud','other'].includes(reason))return deny('REPORT');
   return atomic(()=>{const o=read('offers',s,offerId);if(!o||o.ownerId===actorId||!parent(s,o.ownerId)||o.state!=='published'||!recheck(s,o))return deny('OFFER_SCOPE');
    const prior=read('reports',s,reportId);if(prior)return prior.offerId===offerId&&prior.actorId===actorId&&prior.reason===reason?{status:'committed',reportId,replayed:true}:deny('REPORT_COLLISION');
    if(rows('reports',s).some(v=>v.offerId===offerId&&v.actorId===actorId&&v.state==='pending'))return deny('REPORT_PENDING');
