@@ -40,6 +40,7 @@ object NativeProduction{
  private const val MAX=9007199254740991L
  private fun label(x:String)=x.trim().length in 1..120
  fun apply(s:FarmState,c:FarmCommand):FarmResult{
+  if(c.kind in setOf("production.landLead","production.trackReview"))return NativeProductionOperations.apply(s,c)
   fun no()=FarmResult(null,"INVALID_PRODUCTION_DECLARATION")
   if((c.kind!="production.varietyRevise"&&c.expectedVersion!=0)||s.farms.none{it.id==c.farmId}||!Agriculture.date(c.date)||!label(c.reference))return no()
   val p=s.plots.find{it.id==c.plotId&&it.farmId==c.farmId};val cy=s.cycles.find{it.id==c.cycleId&&it.farmId==c.farmId}

@@ -246,6 +246,7 @@ jobs:
         run: |
           python3 apps/kultiva/backend-candidate/corpus_discovery_test.py
           python3 apps/kultiva/backend-candidate/corpus_catalog_test.py
+          python3 apps/kultiva/backend-candidate/corpus_seed_contract_test.py
       - name: Bounded additional OA discovery and rights-checked XML
         id: lot1
         run: |

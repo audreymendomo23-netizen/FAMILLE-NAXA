@@ -28,6 +28,36 @@
           "file": "NativeProductionTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionOperations.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_production_operations.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -93,6 +123,36 @@
         },
         {
           "file": "NativeProductionTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionOperations.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_production_operations.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
         }
@@ -162,6 +222,36 @@
           "file": "NativeProductionTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionOperations.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_production_operations.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -223,6 +313,36 @@
         {
           "file": "AgricultureTest.kt",
           "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionOperations.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_production_operations.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
+          "kind": "implementation_or_test_candidate",
           "verified": false
         }
       ],
@@ -342,6 +462,36 @@
           "file": "NativeStockValueTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionOperations.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_production_operations.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -410,6 +560,36 @@
           "file": "CommerceTest.kt",
           "kind": "related_test_candidate_partial_scope",
           "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionOperations.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_production_operations.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -472,6 +652,36 @@
         {
           "file": "NativeIrrigationTest.kt",
           "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionOperations.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_production_operations.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
+          "kind": "implementation_or_test_candidate",
           "verified": false
         }
       ],
@@ -541,6 +751,36 @@
           "file": "NativeProductionTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionOperations.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_production_operations.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -602,6 +842,36 @@
         {
           "file": "NativeOrganizationTest.kt",
           "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionOperations.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_production_operations.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
+          "kind": "implementation_or_test_candidate",
           "verified": false
         }
       ],
@@ -669,6 +939,36 @@
         },
         {
           "file": "NativeCycleCostsTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionOperations.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_production_operations.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
         }
@@ -1262,6 +1562,36 @@
           "file": "sectors.test.mjs",
           "kind": "related_test_candidate_partial_scope",
           "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionOperations.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_production_operations.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -1332,6 +1662,36 @@
           "file": "sectors.test.mjs",
           "kind": "related_test_candidate_partial_scope",
           "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionOperations.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_production_operations.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -1391,6 +1751,36 @@
         {
           "file": "NativeHerdCoopTest.kt",
           "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionOperations.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_production_operations.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
+          "kind": "implementation_or_test_candidate",
           "verified": false
         }
       ],
@@ -1454,6 +1844,36 @@
         {
           "file": "NativeHerdCoopTest.kt",
           "kind": "related_test_candidate_partial_scope",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionOperations.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_production_operations.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
+          "kind": "implementation_or_test_candidate",
           "verified": false
         }
       ],
@@ -1523,6 +1943,36 @@
           "file": "sectors.test.mjs",
           "kind": "related_test_candidate_partial_scope",
           "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionOperations.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_production_operations.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -1586,6 +2036,36 @@
         },
         {
           "file": "NativeProductionTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionOperations.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_production_operations.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
         }
@@ -2889,6 +3369,36 @@
         },
         {
           "file": "NativeProductionTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionOperations.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_production_operations.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
         }
@@ -4743,6 +5253,36 @@
           "file": "NativeProductionTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionOperations.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_production_operations.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
         }
       ],
       "gates": {
@@ -4808,6 +5348,36 @@
         },
         {
           "file": "NativeProductionTest.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-operations.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionOperations.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/production-ui.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/main/java/cm/naxa/kultiva/NativeProductionPanel.kt",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/web/kultiva/test/cl02_production_operations.test.mjs",
+          "kind": "implementation_or_test_candidate",
+          "verified": false
+        },
+        {
+          "file": "apps/android/kultiva/src/test/java/cm/naxa/kultiva/NativeProductionOperationsTest.kt",
           "kind": "implementation_or_test_candidate",
           "verified": false
         }

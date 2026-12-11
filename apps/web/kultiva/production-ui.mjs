@@ -1,4 +1,5 @@
 import {rotationSummary,currentVarieties,waterBudget} from './production.mjs';
+import {LOYABLE_TERRAIN,productionDossiers,productionTracks} from './production-operations.mjs';
 export function mountProduction(root,s,commit,enabled){
  const el=(tag,t)=>{const n=document.createElement(tag);if(t)n.textContent=t;return n};
  const box=el('section');box.className='panel';box.append(el('h2','Foncier, semences, rotations et pêche'),el('p','Déclarations locales ; aucun titre, semence, autorisation de pêche ou conformité sanitaire certifiés.'));
@@ -14,7 +15,13 @@ export function mountProduction(root,s,commit,enabled){
  const zone=field('Zone de pêche'),species=field('Espèce'),qty=field('Capture (g)','number'),ice=field('Glace (g)','number'),temperature=field('Température (dixièmes °C)','number');
  const send=(farmId,kind,p,version=0)=>commit({id:crypto.randomUUID(),entityId:crypto.randomUUID(),farmId,kind,expectedVersion:version,payload:{date:date.value,reference:ref.value,...p}});
  const btn=(name,fn)=>{const b=el('button',name);b.type='button';b.disabled=!enabled;b.onclick=fn;box.append(b)};
+ const external=el('a','Rechercher un terrain sur LOYABLE');external.href=LOYABLE_TERRAIN;external.target='_blank';external.rel='noopener noreferrer';external.referrerPolicy='no-referrer';box.append(external,el('p','Sélectionner la catégorie Terrain dans LOYABLE. Aucune annonce, disponibilité ou qualité foncière certifiée.'));
+ const listing=field('Identifiant annonce LOYABLE'),city=field('Ville déclarée'),intent=select('Projet foncier',[['rent','Location'],['purchase','Achat à vérifier'],['partner','Partenariat à vérifier']]),review=select('Décision de revue',[['review','Revue déclarée'],['action_required','Action nécessaire']]);
  for(const f of s.farms){box.append(el('h3',f.name));
+  btn('Retenir une annonce LOYABLE · '+f.name,()=>send(f.id,'production.landLead',{listingId:listing.value,city:city.value,intent:intent.value,confirm:confirm.checked}));
+  for(const lead of (s.landLeads??[]).filter(x=>x.farmId===f.id)){const link=el('a',lead.city+' · '+lead.listingId+' · non vérifiée');link.href=lead.url;link.target='_blank';link.rel='noopener noreferrer';link.referrerPolicy='no-referrer';box.append(link)}
+  for(const x of productionDossiers(s,f.id)){box.append(el('h4',productionTracks[x.track]+' · '+x.name));for(const c of x.checks)box.append(el('p',c.key+' : '+(c.ids.length?c.ids.length+' référence(s) locale(s)':'aucune preuve enregistrée')));btn('Consigner revue · '+productionTracks[x.track]+' · '+x.name,()=>send(f.id,'production.trackReview',{track:x.track,targetId:x.targetId,note:reviewNote.value,decision:review.value,confirm:confirm.checked}));}
+  for(const r of (s.productionReviews??[]).filter(x=>x.farmId===f.id))box.append(el('p',r.date+' · '+productionTracks[r.track]+' · '+r.decision+' · '+r.reference+' · qualification non acquise'));
   for(const p of s.plots.filter(x=>x.farmId===f.id)){box.append(el('p',p.name));btn('Consigner le statut foncier de '+p.name,()=>send(f.id,'production.land',{plotId:p.id,status:status.value,confirm:confirm.checked}));
    const b=(s.boundaries??[]).find(x=>x.farmId===f.id&&x.id===p.id);box.append(el('p','Surface déclarée : '+p.areaM2+' m² · '+(b?b.areaM2+' m² estimés, version '+b.version:'Aucune limite déclarée')));
    for(const r of (s.landDeclarations??[]).filter(x=>x.farmId===f.id&&x.plotId===p.id)){box.append(el('p',r.date+' · '+r.status+' · '+r.reference));btn('Associer un justificatif '+r.reference,()=>send(f.id,'production.landDocument',{plotId:p.id,landId:r.id,documentKind:documentKind.value,documentAlias:documentAlias.value,validUntil:validUntil.value,boundaryVersion:b?.version??0,confirm:confirm.checked}));}

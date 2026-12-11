@@ -17,6 +17,7 @@ import java.util.UUID
  Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
   Text("Foncier, semences, rotations et pêche",style=MaterialTheme.typography.titleLarge)
   Text("Déclarations locales, aucune certification foncière, semencière ou sanitaire.")
+  NativeProductionOperationsPanel(s,farmId,enabled,submit)
   OutlinedTextField(date,{date=it.take(10)},label={Text("Date")});OutlinedTextField(ref,{ref=it.take(120)},label={Text("Référence")})
   Row{Checkbox(confirmed,{confirmed=it});Text("Confirmer la déclaration")}
   listOf("owned" to "Possédé","rent" to "Location","partner" to "Partenariat","search" to "Recherche").forEach{(v,l)->OutlinedButton(onClick={status=v}){Text((if(status==v)"✓ " else "")+l)}}
@@ -95,4 +96,21 @@ import java.util.UUID
    s.nativeCaptureCold.filter{it.farmId==farmId&&it.captureId==x.id}.forEach{Text(it.date+" · "+it.temperatureDeciC/10.0+" °C · conformité non évaluée")}
   }
  }
+}
+
+@Composable private fun NativeProductionOperationsPanel(s:FarmState,farmId:String,enabled:Boolean,submit:(FarmCommand)->Unit){
+ val uri=androidx.compose.ui.platform.LocalUriHandler.current
+ var listing by rememberSaveable{mutableStateOf("")};var city by rememberSaveable{mutableStateOf("")};var intent by rememberSaveable{mutableStateOf("rent")};var note by rememberSaveable{mutableStateOf("")};var date by rememberSaveable{mutableStateOf("")};var ref by rememberSaveable{mutableStateOf("")};var confirm by rememberSaveable{mutableStateOf(false)};var decision by rememberSaveable{mutableStateOf("review")}
+ fun id()=UUID.randomUUID().toString()
+ Text("Parcours de production · rapprochement des preuves locales")
+ OutlinedButton(onClick={runCatching{uri.openUri(NativeProductionOperations.LOYABLE_TERRAIN)}}){Text("Rechercher un terrain sur LOYABLE")}
+ Text("Choisir Terrain dans le marketplace. Annonce et droits non vérifiés.")
+ OutlinedTextField(listing,{listing=it.take(100)},label={Text("Identifiant annonce LOYABLE")});OutlinedTextField(city,{city=it.take(120)},label={Text("Ville déclarée")})
+ listOf("rent" to "Location","purchase" to "Achat à vérifier","partner" to "Partenariat à vérifier").forEach{(v,l)->OutlinedButton(onClick={intent=v}){Text((if(intent==v)"✓ " else "")+l)}}
+ OutlinedTextField(date,{date=it.take(10)},label={Text("Date de revue")});OutlinedTextField(ref,{ref=it.take(120)},label={Text("Référence unique")});OutlinedTextField(note,{note=it.take(120)},label={Text("Observation de revue")});Row{Checkbox(confirm,{confirm=it});Text("Confirmer la déclaration")}
+ OutlinedButton(enabled=enabled&&confirm,onClick={submit(FarmCommand(id(),"production.landLead",farmId,id(),lotId=listing,name=city,type=intent,date=date,reference=ref,structure="confirmed"));confirm=false}){Text("Retenir une annonce LOYABLE")}
+ s.nativeLandLeads.filter{it.farmId==farmId}.forEach{lead->OutlinedButton(onClick={runCatching{uri.openUri(lead.url)}}){Text(lead.city+" · "+lead.listingId+" · non vérifiée")}}
+ listOf("review" to "Revue déclarée","action_required" to "Action nécessaire").forEach{(v,l)->OutlinedButton(onClick={decision=v}){Text((if(decision==v)"✓ " else "")+l)}}
+ NativeProductionOperations.dossiers(s,farmId).forEach{x->Text(NativeProductionOperations.tracks[x.track]+" · "+x.name);x.checks.forEach{Text(it.key+" : "+(if(it.ids.isEmpty())"aucune preuve enregistrée" else it.ids.size.toString()+" référence(s) locale(s)"))};OutlinedButton(enabled=enabled&&confirm,onClick={submit(FarmCommand(id(),"production.trackReview",farmId,id(),type=x.track,lotId=x.targetId,name=note,buyerAlias=decision,date=date,reference=ref,structure="confirmed"));confirm=false}){Text("Consigner la revue · "+x.name)}}
+ s.nativeProductionReviews.filter{it.farmId==farmId}.forEach{Text(it.date+" · "+it.track+" · "+it.decision+" · "+it.reference+" · qualification non acquise")}
 }

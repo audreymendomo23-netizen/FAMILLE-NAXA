@@ -106,7 +106,7 @@ def build(out):
             try: result.extend(future.result())
             except Exception as exc: failures.append({"pmcid":pmcid,"reason":str(exc)})
     count=len({x["source"]["pmcid"] for x in result})
-    out.write_text(json.dumps({"schema":1,"articles":count,"requestedArticles":len(SEEDS),"failures":failures,"chunks":result},ensure_ascii=False),encoding="utf8")
+    out.write_text(json.dumps({"schema":1,"articles":count,"requestedArticles":len(SEEDS),"failures":failures,"chunks":result,"scienceValidated":False},ensure_ascii=False),encoding="utf8")
     print(json.dumps({"articles":count,"requestedArticles":len(SEEDS),"chunks":len(result),"failures":failures,"sha256":hashlib.sha256(out.read_bytes()).hexdigest(),"scienceValidated":False}))
     if failures: raise RuntimeError("Incomplete corpus; no false green")
 if __name__=="__main__":

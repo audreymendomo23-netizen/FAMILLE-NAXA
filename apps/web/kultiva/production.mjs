@@ -1,4 +1,5 @@
 import {lotTrace,deliveredQuantity,deliveredAmount} from './market.mjs';
+import {productionOperation} from './production-operations.mjs';
 import {cycleCostSummary} from './cycle-costs.mjs';
 import {herdBlocked} from './herd-safety.mjs';
 // Local declarations only: no legal title, seed certification, fishing authorization or cold-chain certification.
@@ -22,6 +23,7 @@ export function applyProduction(s,c){
  const old=s.outbox.find(x=>x.id===c.id);if(old)return JSON.stringify(stable(old.command))===JSON.stringify(stable(c))?{ok:true,state:s,duplicate:true}:no('EVENT_ID_COLLISION');
  const p=c.payload??{},own=(k)=>(s[k]??[]).filter(x=>x.farmId===c.farmId);
  if(!s.farms.some(x=>x.id===c.farmId)||!day(p.date)||!label(p.reference))return no('INVALID_DECLARATION');
+ if(['production.landLead','production.trackReview'].includes(c.kind))return productionOperation(s,c,p);
  let k,row;const plot=s.plots.find(x=>x.id===p.plotId&&x.farmId===c.farmId),cy=s.cycles.find(x=>x.id===p.cycleId&&x.farmId===c.farmId);
  if(c.kind==='production.land'){
   k='landDeclarations';if(!plot||!['owned','rent','partner','search'].includes(p.status)||p.confirm!==true||own(k).some(x=>x.plotId===plot.id&&x.date>p.date))return no('INVALID_LAND');

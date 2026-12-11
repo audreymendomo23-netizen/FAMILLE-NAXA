@@ -9,6 +9,8 @@ import java.util.UUID
  var learner by rememberSaveable{mutableStateOf("")};var date by rememberSaveable{mutableStateOf("")};var ref by rememberSaveable{mutableStateOf("")}
  fun id()=UUID.randomUUID().toString()
  Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
+  val landUri=androidx.compose.ui.platform.LocalUriHandler.current
+  OutlinedButton(onClick={runCatching{landUri.openUri(NativeProductionOperations.LOYABLE_TERRAIN)}}){Text("Source foncière LOYABLE · choisir Terrain")}
   Text("Academy et projet agricole",style=MaterialTheme.typography.titleLarge);Text("Plan de formation local, achèvement déclaré sans diplôme. Liaison du projet Coach au cycle après préparation.")
   OutlinedTextField(learner,{learner=it.take(120)},label={Text("Alias apprenant")});OutlinedTextField(date,{date=it.take(10)},label={Text("Date / échéance")});OutlinedTextField(ref,{ref=it.take(120)},label={Text("Référence")})
   NativeAcademy.questions.forEach{q->Button(enabled=enabled&&farmId.isNotEmpty(),onClick={submit(FarmCommand(id(),"learningflow.plan",farmId,id(),name=learner,type=q.topic,date=date,reference=ref))}){Text("Planifier : "+q.topic)}}
