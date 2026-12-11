@@ -49,3 +49,26 @@ test('professional task dashboard denies foreign and inconsistent source, projec
  assert.equal((await make({pool,loadTaskDashboard:async()=>({status:'available',scope,metrics:{...metrics,completed:9}})})(req)).status,503);
  assert.equal((await make({loadTaskDashboard:async()=>({status:'available',scope,metrics})})(req)).status,401);
 });
+
+import {openDuoTaskLab,createDuoTaskActionsLab} from '../../src/operations/duo-workspace-task-lab.mjs';
+for(const [appId,appCode,kind,leadRole,staffRole] of [['naxa-hotel','naxa_hotel','cleaning','manager','housekeeping'],['campus237','campus237','lesson_recovery','director','teacher']]){
+ test(appId+' task action host: verified assignment, start, completion, foreign references, stale version and revocation',async()=>{
+  const scoped={...scope,appId},staffId=id(61),leadId=user,taskId=id(62),sourceId=id(63),proofId=id(64),foreignId=id(65);let role=leadRole,actorId=leadId,active=true,proved=false;
+  const lab=openDuoTaskLab({filename:':memory:',clock:()=>100,resolveSource:(s,ref)=>({...scoped,id:ref,verified:true,state:'requires_action',kind,dueAt:200}),resolveStaff:(s,ref)=>({...scoped,id:ref,verified:true,active,role:staffRole,...(ref===staffId?{}:{siteId:id(99)})}),resolveCompletion:(s,ref)=>({...scoped,id:ref,verified:proved,taskId,sourceId,state:'completed',...(ref===proofId?{}:{siteId:id(99)})})});
+  try{
+   assert.equal(lab.ingest({scope:scoped,actor:{...scoped,id:leadId,role:leadRole,verified:true},sourceId,taskId}).status,'committed');
+   const taskActions=createDuoTaskActionsLab(lab,{clock:()=>100,listStaff:()=>[staffId,foreignId],listEvidence:()=>[proofId,foreignId]});
+   const handle=make({appId,authClient:{auth:{getClaims:async()=>({data:{claims:{...claims,sub:actorId}}})}},pool:{connect:async()=>({query:async()=>({rows:[{...row,user_id:actorId,app_code:appCode,role_code:role}]}),release(){}})},taskActions});
+   const url=origin+'/api/duo/task-actions',get=()=>handle(new Request(url)),post=(cmd,o=origin)=>handle(new Request(url,{method:'POST',headers:{origin:o,'content-type':'application/json'},body:JSON.stringify(cmd)}));
+   const cmd={taskId,eventId:id(66),expectedVersion:0,action:'assign',referenceId:staffId};
+   const data=await (await get()).json();assert.deepEqual(data.rows[0].options,[{action:'assign',referenceId:staffId}]);assert.equal(JSON.stringify(data).includes(foreignId),false);
+   assert.equal((await post({...cmd,actorId:leadId})).status,400);assert.equal((await post(cmd,'https://foreign.invalid')).status,403);assert.equal((await post({...cmd,referenceId:foreignId})).status,422);
+   assert.equal((await post(cmd)).status,200);assert.equal((await post(cmd)).status,422);
+   role=staffRole;actorId=staffId;const start={taskId,eventId:id(67),action:'start',expectedVersion:1};
+   active=false;assert.equal((await get()).status,503);assert.equal((await post(start)).status,503);active=true;
+   assert.deepEqual((await (await get()).json()).rows[0].options,[{action:'start'}]);assert.equal((await post(start)).status,200);
+   const complete={taskId,eventId:id(68),action:'complete',expectedVersion:2,referenceId:proofId};assert.equal((await post(complete)).status,422);proved=true;
+   assert.deepEqual((await (await get()).json()).rows[0].options,[{action:'complete',referenceId:proofId}]);const done=await post(complete);assert.equal(done.status,200);assert.equal((await done.json()).state,'completed');assert.deepEqual((await (await get()).json()).rows,[]);
+  }finally{lab.close()}
+ });
+}
