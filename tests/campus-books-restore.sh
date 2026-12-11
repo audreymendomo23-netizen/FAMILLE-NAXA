@@ -33,7 +33,7 @@ BEGIN
  IF NOT EXISTS(SELECT 1 FROM campus_books_candidate.photo_bytes) THEN RAISE EXCEPTION 'RESTORE_PHOTOS'; END IF;
  IF EXISTS(SELECT 1 FROM campus_books_candidate.parent_grants WHERE school_id='00000000-0000-4000-8000-000000000003' AND active) THEN RAISE EXCEPTION 'RESTORE_REVOCATION'; END IF;
 END $$;
-DO $
+DO $$
 DECLARE api_role text;
 BEGIN
  FOREACH api_role IN ARRAY ARRAY['anon','authenticated','service_role'] LOOP
@@ -42,7 +42,7 @@ BEGIN
   END IF;
  END LOOP;
  IF has_table_privilege('campus_books_source','campus_books_candidate.ledger','SELECT') OR has_table_privilege('campus_books_source','campus_books_candidate.photo_bytes','SELECT') THEN RAISE EXCEPTION 'RESTORE_SOURCE_GRANT'; END IF;
-END $;
+END $$;
 BEGIN;
 SET LOCAL ROLE campus_books_runtime;
 DO $$ BEGIN
