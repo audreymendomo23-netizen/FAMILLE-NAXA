@@ -168,9 +168,9 @@ for(const [appId,leadRole,offset,scenarios] of [
   // episode projection commit (or roll back) together. Production upstream ports are not simulated as deployed.
   const db=await pool.connect();let sequence=offset+10;
   try{
-   await db.query('CREATE TEMP TABLE fixture_committed_domain(event_id uuid PRIMARY KEY,body jsonb NOT NULL)');
+   await db.query('CREATE TEMP TABLE fixture_committed_domain(event_id uuid PRIMARY KEY,body jsonb NOT NULL)');await db.query('GRANT SELECT ON fixture_committed_domain TO duo_episode_writer');
    const writer=createDuoEpisodeWriter({readCommittedEvent:async(tx,{scope,domain,eventId})=>(await tx.query('SELECT body FROM fixture_committed_domain WHERE event_id=$1',[eventId])).rows[0]?.body});
-   const persist=async(e,{rollback=false}={})=>{await db.query('BEGIN');try{await db.query('INSERT INTO fixture_committed_domain VALUES($1,$2)',[e.eventId,JSON.stringify(e)]);const r=await writer(db,{scope,domain:e.domain,eventId:e.eventId});assert.equal(r.status,'projected');assert.equal((await writer(db,{scope,domain:e.domain,eventId:e.eventId})).replayed,true);await db.query(rollback?'ROLLBACK':'COMMIT')}catch(err){await db.query('ROLLBACK');throw err}};
+   const persist=async(e,{rollback=false}={})=>{await db.query('BEGIN');try{await db.query('INSERT INTO fixture_committed_domain VALUES($1,$2)',[e.eventId,JSON.stringify(e)]);await db.query('SET LOCAL ROLE duo_episode_writer');const r=await writer(db,{scope,domain:e.domain,eventId:e.eventId});assert.equal(r.status,'projected');assert.equal((await writer(db,{scope,domain:e.domain,eventId:e.eventId})).replayed,true);await db.query(rollback?'ROLLBACK':'COMMIT')}catch(err){await db.query('ROLLBACK');throw err}};
    const opened=[];
    for(const [domain,first,last] of scenarios){
     const episodeId=id(sequence++),aggregateId=id(sequence++),eventId=id(sequence++),dueAt=200;
