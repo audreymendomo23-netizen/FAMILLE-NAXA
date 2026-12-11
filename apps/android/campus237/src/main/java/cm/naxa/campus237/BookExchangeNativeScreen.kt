@@ -26,13 +26,17 @@ fun BookExchangeNativeScreen(host:BookExchangeNativeHost?,onBack:()->Unit){
     val session=if(host!=null)host.session.collectAsState().value else null
     var now by remember{mutableLongStateOf(System.currentTimeMillis())}
     LaunchedEffect(Unit){while(true){now=System.currentTimeMillis();delay(1000)}}
-    val live=session?.takeIf{it.scope.appId=="campus237"&&"campus.books.access" in it.permissions&&it.expiresAt>now}
+    val live=session?.takeIf{it.scope.appId=="campus237"&&it.permissions.any{p->p=="campus.books.access"||p=="campus.books.moderate"}&&it.expiresAt>now}
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
         Text("CAMPUS237 BOOK EXCHANGE",style=MaterialTheme.typography.headlineMedium)
         OutlinedButton(onClick=onBack){Text("Retour")}
         Text("ACCESS gratuit • Aucun encaissement par CAMPUS237")
         if(live==null||host==null){Text("Session parent vérifiée indisponible. Aucun échange possible.");return@Column}
-        key(live.scope,live.expiresAt){BookNativeContent(host,live,vault)}
+        key(live.scope,live.expiresAt,live.permissions){
+            var moderate by remember{mutableStateOf("campus.books.access" !in live.permissions)}
+            if("campus.books.access" in live.permissions&&"campus.books.moderate" in live.permissions)TextButton(onClick={moderate=!moderate}){Text(if(moderate)"Espace parent" else "Espace direction")}
+            if(moderate)BookNativeModeration(host,live) else BookNativeContent(host,live,vault)
+        }
     }
 }
 @Composable
@@ -112,12 +116,13 @@ private fun BookNativeContent(host:BookExchangeNativeHost,session:NativeWorkspac
     }}){Text(t("Publier en ligne","Publish online"))}
     if(online){
         Text(t("Mes offres et échanges","My offers and exchanges"),style=MaterialTheme.typography.titleLarge)
-        for(o in mine?.rows("offers").orEmpty()){val id=o.optString("id");Text(o.optString("mode")+" — "+o.optString("state"));if(o.optString("state")=="published"&&o.optString("mode") in setOf("barter","compensation"))FilterChip(selected=own==id,onClick={own=if(own==id)"" else id},label={Text(t("Choisir mon lot","Select my lot"))})}
+        for(o in mine?.rows("offers").orEmpty()){val id=o.optString("id");Text(o.optString("mode")+" — "+o.optString("state"));if(o.optString("state")=="published"&&o.optString("mode") in setOf("barter","compensation"))FilterChip(selected=own==id,onClick={own=if(own==id)"" else id},label={Text(t("Choisir mon lot","Select my lot"))});key(id){BookNativePhotos(o,true,busy,::call,::run)};if(o.optString("state")=="published")OutlinedButton(enabled=!busy,onClick={run{call("withdraw",bookArgs("offerId" to id,"expectedVersion" to o.optInt("version")));reload()}}){Text(t("Retirer","Withdraw"))}}
         Button(enabled=!busy,onClick={run{results=call("browse",JSONObject().args("yearId" to selectedYear,"network" to network).apply{if(own.isNotBlank())put("ownOfferId",own)}).rows("offers")}}){Text(t("Rechercher","Search"))}
         Button(enabled=!busy&&wanted.isNotEmpty(),onClick={run{call("subscribe",JSONObject().args("watch" to JSONObject().args("id" to BookNativePolicy.newId(),"yearId" to selectedYear,"wanted" to JSONArray(wanted.toList()),"modes" to JSONArray(BookNativePolicy.modes.toList()),"network" to network)));reload()}}){Text(t("Créer une alerte","Create alert"))}
         OutlinedTextField(value=compensation,onValueChange={compensation=it.take(16)},label={Text(t("Compensation FCFA","Adjustment XAF"))})
         FilterChip(selected=payer=="proposer",onClick={payer=if(payer=="proposer")"recipient" else "proposer"},label={Text(if(payer=="proposer")t("Je verse","I pay") else t("L'autre parent verse","Other parent pays"))})
         for(o in results){val m=o.optString("mode");Text(o.rows("items").joinToString{it.optString("title")+" "+it.optString("edition")});Text(m+" • "+o.optLong("priceXaf")+" FCFA")
+            key(o.optString("schoolId"),o.optString("id")){BookNativePhotos(o,false,busy,::call,::run)}
             Button(enabled=!busy&&(m in setOf("sale","donation")||own.isNotBlank())&&(m!="compensation"||(compensation.toLongOrNull()?:0)>0),onClick={run{
                 val p=JSONObject().args("exchangeId" to BookNativePolicy.newId(),"otherOfferId" to o.optString("id"),"targetSchoolId" to o.optString("schoolId"))
                 if(m in setOf("barter","compensation"))p.put("ownOfferId",own);if(m=="compensation"){p.put("compensationXaf",compensation.toLong());p.put("payer",payer)}
@@ -130,11 +135,15 @@ private fun BookNativeContent(host:BookExchangeNativeHost,session:NativeWorkspac
             var declared by remember(x.optString("id"),x.optInt("version")){mutableStateOf(false)}
             fun action(name:String){run{val event=JSONObject().args("id" to BookNativePolicy.newId(),"action" to name,"expectedVersion" to x.optInt("version"));if(name=="accept"&&sum>0)event.args("agreementAmountXaf" to sum,"agreementPayer" to a.optString("payer"));if(name=="confirm_handover"&&sum>0)event.put("paymentDeclared",declared);call("transition",JSONObject().args("exchangeId" to x.optString("id"),"exchangeSchoolId" to x.optString("exchangeSchoolId"),"event" to event));reload()}}
             if(state=="proposed"&&x.optString("role")=="recipient"){Button(enabled=!busy,onClick={action("accept")}){Text(t("Accepter","Accept"))};OutlinedButton(enabled=!busy,onClick={action("decline")}){Text(t("Refuser","Decline"))}}
+            if(state=="proposed"&&x.optString("role")=="proposer")OutlinedButton(enabled=!busy,onClick={action("withdraw")}){Text(t("Retirer la proposition","Withdraw proposal"))}
             if(state=="accepted"){if(sum>0){Row{Checkbox(checked=declared,onCheckedChange={declared=it});Text(t("Règlement déclaré, non vérifié","Settlement declared, not verified"))}}
                 Button(enabled=!busy&&!x.optBoolean("myConfirmed")&&x.optInt("cancellations")==0&&(sum==0L||declared),onClick={action("confirm_handover")}){Text(t("Confirmer la remise","Confirm handover"))}
+                OutlinedButton(enabled=!busy&&!x.optBoolean("myCancelled")&&x.optInt("confirmations")==0,onClick={action("cancel")}){Text(t("Demander / accepter l’annulation","Request / accept cancellation"))}
             }
+            key(x.optString("exchangeSchoolId"),x.optString("id")){BookNativeConversation(x,busy,::call,::run)}
         }
         Text(t("Alertes","Alerts")+" : "+alerts.size)
+        for(w in mine?.rows("watches").orEmpty())OutlinedButton(enabled=!busy,onClick={run{call("unsubscribe",bookArgs("watchId" to w.optString("id")));reload()}}){Text(t("Désactiver cette alerte","Disable this alert"))}
     }
     if(status.isNotBlank())Text(status)
 }
