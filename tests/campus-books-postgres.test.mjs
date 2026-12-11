@@ -129,6 +129,31 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   assert.equal(observed.length,1224);assert.equal(new Set(observed).size,1224);
   const latency=await Promise.all(Array.from({length:32},async()=>{const t=Date.now(),v=await go(A2,'browse',query);assert.equal(v.offers.length,50);return Date.now()-t}));
   latency.sort((a,b)=>a-b);console.log('BOOKS_INDEXED_SCALE PASS 1224 live offers / 50001 unrelated events / 32 concurrent reads',JSON.stringify({totalMs:Date.now()-started,p50:latency[15],p95:latency[30],max:latency[31]}));
+
+  // All these transactions run AFTER more than 50,000 unrelated history rows exist.
+  const mutationStarted=Date.now(),newOffer=id(3000),newExchange=id(3001),otherExchange=id(3002),newWatch=id(3003);
+  const created=await go(B,'publish',{offer:{id:newOffer,yearId:year,mode:'donation',visibility:'network',items:[{catalogueId:bookB,condition:'good',annotated:false,missingPages:false}],wanted:[]}});assert.equal(created.status,'committed');
+  assert.equal((await go(A2,'subscribe',{watch:{id:newWatch,yearId:year,wanted:[bookA],modes:['donation'],network:true,maxPriceXaf:0}})).alertsQueued,1225);
+  assert.equal((await go(A2,'propose',{exchangeId:newExchange,targetSchoolId:b,otherOfferId:newOffer})).status,'committed');
+  assert.equal((await go(A2,'sendMessage',{exchangeId:newExchange,messageId:id(3004),text:'Manuel disponible ?'})).status,'committed');
+  assert.equal((await go(B,'conversation',{exchangeSchoolId:a,exchangeId:newExchange})).messages.length,1);
+  assert.equal((await go(A2,'reportExchange',{exchangeId:newExchange,reportId:id(3005),reason:'book_condition'})).status,'committed');
+  const acceptNew={exchangeSchoolId:a,exchangeId:newExchange,event:{id:id(3006),action:'accept',expectedVersion:0}};
+  assert.equal((await go(B,'transition',acceptNew)).reason,'DISPUTE_PENDING');
+  assert.equal((await go(modA,'reviewExchangeReport',{reportId:id(3005),expectedVersion:0,outcome:'resolved',reviewRef:id(3007)})).status,'committed');
+  assert.equal((await go(A2,'propose',{exchangeId:otherExchange,targetSchoolId:b,otherOfferId:newOffer})).status,'committed');
+  const races=await Promise.all([go(B,'transition',acceptNew),go(B,'transition',{exchangeSchoolId:a,exchangeId:otherExchange,event:{id:id(3008),action:'accept',expectedVersion:0}})]);
+  assert.equal(races.filter(x=>x.status==='committed').length,1);assert.equal(races.filter(x=>x.status==='rejected').length,1);
+  const accepted=races.find(x=>x.status==='committed').exchange.id;
+  const first=await go(A2,'transition',{exchangeId:accepted,event:{id:id(3009),action:'cancel',expectedVersion:1}});assert.equal(first.status,'committed');
+  const finalCancel={exchangeSchoolId:a,exchangeId:accepted,event:{id:id(3010),action:'cancel',expectedVersion:2}};
+  assert.equal((await go(B,'transition',finalCancel)).exchange.state,'cancelled');
+  assert.equal((await go(B,'transition',finalCancel)).replayed,true);
+  assert.equal((await go(A2,'mine')).watches.some(w=>w.id===newWatch),true);
+  assert.equal((await go(A2,'unsubscribe',{watchId:newWatch})).status,'committed');
+  assert.equal((await pool.query("SELECT count(*)::int AS n FROM campus_books_candidate.ledger WHERE school_id=$1 AND kind='notices' AND body::jsonb->>'watchId'=$2",[a,newWatch])).rows[0].n,0);
+  assert.equal((await pool.query("SELECT count(*)::int AS n FROM campus_books_candidate.ledger WHERE school_id=$1 AND kind='events' AND record_id LIKE 'scale-fixture-%'",[b])).rows[0].n,50001);
+  console.log('BOOKS_TARGETED_MUTATIONS PASS publication, 1225 matches, reservation race, dispute, cancellation replay and unsubscribe above global ledger limit',Date.now()-mutationStarted,'ms');
  }finally{await pool.end()}
 });
 test('identity authorizer requires verified family parent role and binds organization/site/device',async()=>{
