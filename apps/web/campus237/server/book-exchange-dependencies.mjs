@@ -38,7 +38,7 @@ export async function loadBookDependencies(db,{action,args,schoolId:s,actorId:u,
    if(!['offers','exchanges','watches'].includes(args.section)||!Number.isSafeInteger(args.pageSize)||args.pageSize<1||args.pageSize>50||args.cursor!==undefined&&(!args.cursor||!uuid(args.cursor.schoolId)||!uuid(args.cursor.id)||!(args.section==='exchanges'?allowed:[s]).includes(args.cursor.schoolId)))break;
    const section=args.section,scopes=section==='exchanges'?allowed:[s],start=args.cursor?.schoolId??scopes[0],after=args.cursor?.id??'';
    const criteria=section==='offers'?"body::jsonb->>'ownerId'=$2":section==='watches'?"body::jsonb->>'actorId'=$2 AND body::jsonb->>'active'='true'":"((body::jsonb->>'proposer'=$2 AND coalesce(body::jsonb->>'proposerSchool',school_id::text)=$3 AND coalesce(body::jsonb->>'recipientSchool',school_id::text)=ANY($1::uuid[]::text[])) OR (body::jsonb->>'recipient'=$2 AND coalesce(body::jsonb->>'recipientSchool',school_id::text)=$3 AND coalesce(body::jsonb->>'proposerSchool',school_id::text)=ANY($1::uuid[]::text[])))";
-   const where="school_id=ANY($1::uuid[]) AND kind=$6 AND $3::uuid IS NOT NULL AND ("+criteria+") AND (school_id,record_id COLLATE \"C\")>($4::uuid,$5::text COLLATE \"C\") ORDER BY school_id,record_id COLLATE \"C\"";
+   const where="school_id=ANY($1::uuid[]) AND kind=$6 AND $3::text IS NOT NULL AND ("+criteria+") AND (school_id,record_id COLLATE \"C\")>($4::uuid,$5::text COLLATE \"C\") ORDER BY school_id,record_id COLLATE \"C\"";
    await query(where,[scopes,u,s,start,after,section],args.pageSize+1);break;
   }
   await query("school_id=$1 AND kind='offers' AND body::jsonb->>'ownerId'=$2",[s,u]);
