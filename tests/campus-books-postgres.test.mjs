@@ -216,6 +216,17 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   await pool.query("UPDATE famille_private.account_devices SET status='revoked' WHERE id=$1",[device]);assert.equal((await webApi(request(true))).status,401);
   console.log('BOOKS_AUTH_HTTP PASS actual SQL identity, cookie and native bearer, wrong scope and revocation; claims fixture only');
   const readiness=await inspectBookReadiness({pool,schoolIds:[c]});assert.equal(readiness.status,'database_ready');assert.equal(readiness.goLiveAuthorized,false);
+  // Adversarial privilege drift in the disposable database, restored immediately.
+  const hasApi=(await pool.query("SELECT EXISTS(SELECT 1 FROM pg_roles WHERE rolname='authenticated') AS ok")).rows[0].ok;
+  if(hasApi){
+   await pool.query('GRANT campus_books_runtime TO authenticated WITH INHERIT FALSE, SET TRUE');
+   try{const bad=await inspectBookReadiness({pool,schoolIds:[c]});assert.equal(bad.status,'blocked');assert.equal(bad.checks.noApiInheritedAccess,false)}finally{await pool.query('REVOKE campus_books_runtime FROM authenticated')}
+  }
+  await pool.query('GRANT UPDATE ON campus_books_candidate.parent_grants TO campus_books_runtime');
+  try{const bad=await inspectBookReadiness({pool,schoolIds:[c]});assert.equal(bad.status,'blocked');assert.equal(bad.checks.sourceRuntimeSeparated,false)}finally{await pool.query('REVOKE UPDATE ON campus_books_candidate.parent_grants FROM campus_books_runtime')}
+  assert.equal((await inspectBookReadiness({pool,schoolIds:[c]})).status,'database_ready');
+  console.log('BOOKS_PRIVILEGE_DRIFT PASS role escalation and source write drift fail closed, grants restored');
+
   const removed={...sourceDoc,snapshot:{...sourceDoc.snapshot,revision:4,parents:[]}};assert.equal((await ops.importSource(signed(removed))).status,'committed');
   assert.equal((await go(session(c,buyer),'catalogue')).reason,'PARENT_GRANT');
   const blocked=await inspectBookReadiness({pool,schoolIds:[c]});assert.equal(blocked.status,'blocked');assert.equal(blocked.checks.sourcesPresent,false);console.log('BOOKS_READINESS PASS fail-closed after revocation, no automatic go-live');
