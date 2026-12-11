@@ -27,7 +27,7 @@ export function createBookBilateralMediation({pool,authorizeCoordinator,verifyAp
    const get=async(k,kind,ref)=>(await db.query("SELECT body FROM "+schema+"ledger WHERE school_id=$1 AND kind=$2 AND record_id=$3 FOR UPDATE",[k,kind,ref])).rows[0];
    const row=await get(s,'exchanges',exchangeId),x=row&&JSON.parse(row.body);
    if(!x||x.proposerSchool!==s||x.recipientSchool!==t||x.state!=='accepted'||x.version!==expectedVersion||x.confirmed?.length!==0||x.agreement?.amountXaf!==0||!Array.isArray(x.offerIds)||x.offerIds.length<1||x.offerIds.length>2||!Array.isArray(x.offerSchools)||x.offerSchools.length!==x.offerIds.length||x.offerSchools.some(k=>!scope.includes(k)))return await finish(reject('MEDIATION_STATE'));
-   if((await db.query("SELECT 1 FROM "+schema+"ledger WHERE school_id=$1 AND kind='reports' AND body::jsonb->>'exchangeId'=$2 AND body::jsonb->>'state'='pending' LIMIT 1",[s,exchangeId])).rowCount)return await finish(reject('DISPUTE_PENDING'));
+   if((await db.query("SELECT 1 FROM "+schema+"ledger WHERE school_id=$1 AND kind='reports' AND body::jsonb->>'exchangeId'=$2 AND (body::jsonb->>'state'='pending' OR body::jsonb->'appeal'->>'state'='pending') LIMIT 1",[s,exchangeId])).rowCount)return await finish(reject('DISPUTE_PENDING'));
    const offers=[];for(let i=0;i<x.offerIds.length;i++){const k=x.offerSchools[i],r=await get(k,'offers',x.offerIds[i]),o=r&&JSON.parse(r.body);if(!o||o.state!=='reserved'||o.reservation!==s+':'+exchangeId)return await finish(reject('RESERVATION_SCOPE'));offers.push({k,o})}
    // Verify on the trusted host using separately authenticated evidence bound to exact case,
    // version, decision and event. Never treat references alone as proof of consent.
