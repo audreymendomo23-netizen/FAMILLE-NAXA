@@ -43,7 +43,11 @@ export function mountProduction(root,s,commit,enabled){
   const evidence=(s.crossWaveLinks??[]).filter(x=>x.farmId===f.id);
   const review=(kind,p)=>send(f.id,'production.'+kind,{...p,note:reviewNote.value,confirm:confirm.checked});
   for(const t of (s.launchDossiers??[]).filter(x=>x.farmId===f.id&&x.domain==='transport'&&x.status==='reviewed_local'&&x.transportStatus==='received'&&!evidence.some(y=>y.kind==='transportProof'&&y.targetId===x.id)))btn('Rapprocher transport reçu '+t.fields.f4,()=>review('transportProof',{targetId:t.id,sourceVersion:t.version}));
-  for(const b of (s.batches??[]).filter(x=>x.farmId===f.id&&!evidence.some(y=>y.kind==='batchEvidence'&&y.targetId===x.id&&y.sourceVersion===x.version)))btn('Tracer qualité et filiation '+b.product,()=>review('batchEvidence',{targetId:b.id,sourceVersion:b.version}));
+  for(const b of (s.batches??[]).filter(x=>x.farmId===f.id)){
+   const prior=evidence.filter(y=>y.kind==='batchEvidence'&&y.targetId===b.id&&y.sourceVersion===b.version);
+   if(!prior.length)btn('Tracer qualité et filiation '+b.product,()=>review('batchEvidence',{targetId:b.id,sourceVersion:b.version}));
+   for(const cold of (s.coldEvents??[]).filter(x=>x.farmId===f.id&&x.batchId===b.id&&!prior.some(y=>y.coldId===x.id)))btn('Relier relevé froid '+b.product+' · '+cold.date+' · '+cold.temperatureDeciC/10+' °C · '+cold.reference,()=>review('batchEvidence',{targetId:b.id,sourceVersion:b.version,coldId:cold.id}));
+  }
   for(const cy of s.cycles.filter(x=>x.farmId===f.id)){
    btn('Consigner indicateur '+cy.crop,()=>review('environmentMeasure',{cycleId:cy.id,metric:metric.value,quantity:measureQty.value===''?NaN:Number(measureQty.value),source:measureSource.value}));
    btn('Figer rapprochement financier '+cy.crop,()=>review('financeReview',{cycleId:cy.id}));
@@ -51,7 +55,7 @@ export function mountProduction(root,s,commit,enabled){
    for(const l of (s.coachLinks??[]).filter(x=>x.farmId===f.id&&x.cycleId===cy.id))btn('Figer bilan Coach '+cy.crop,()=>review('coachReview',{cycleId:cy.id,targetId:l.id}));
    for(const e of (s.experiments??[]).filter(x=>x.farmId===f.id&&x.cycleId===cy.id&&x.status==='closed'&&x.closedDate&&!evidence.some(y=>y.kind==='labReview'&&y.targetId===x.id)))btn('Relier expérience '+e.title,()=>review('labReview',{cycleId:cy.id,targetId:e.id}));
   }
-  for(const x of evidence)box.append(el('p',x.kind+' · '+x.reference+' · '+x.note+(x.quantity===undefined?'':' · '+x.quantity+' '+x.unit)+(x.summary?' · écart indicatif '+x.summary.indicativeDifferenceXaf+' FCFA':'')+(x.quality?' · état historique '+x.quality:'')+' · preuve locale'));
+  for(const x of evidence)box.append(el('p',x.kind+' · '+x.reference+' · '+x.note+(x.quantity===undefined?'':' · '+x.quantity+' '+x.unit)+(x.summary?' · écart indicatif '+x.summary.indicativeDifferenceXaf+' FCFA':'')+(x.quality?' · état historique '+x.quality:'')+(x.coldId?' · relevé froid '+x.coldId:'')+' · preuve locale'));
   btn('Consigner une capture',()=>send(f.id,'production.capture',{zone:zone.value,species:species.value,quantityG:Number(qty.value),iceG:ice.value===''?0:Number(ice.value),confirm:confirm.checked}));
   for(const x of (s.captures??[]).filter(x=>x.farmId===f.id)){box.append(el('p',x.species+' · '+x.quantityG+' g · glace '+x.iceG+' g · '+x.zone+' · '+x.reference));btn('Relever la température '+x.reference,()=>send(f.id,'production.captureCold',{captureId:x.id,temperatureDeciC:Number(temperature.value||NaN)}));for(const r of (s.captureCold??[]).filter(r=>r.farmId===f.id&&r.captureId===x.id))box.append(el('p',r.date+' · '+r.temperatureDeciC/10+' °C · conformité non évaluée'));}
  }root.append(box);

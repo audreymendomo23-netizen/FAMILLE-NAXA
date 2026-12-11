@@ -48,8 +48,13 @@ export function applyProduction(s,c){
    row={kind,targetId:t.id,sourceVersion:t.version,orderId:o.id,lotId:o.lotId,quantity:deliveredQuantity(o),unit:'g',note:p.note.trim()};
   }else if(kind==='batchEvidence'){
    const b=own('batches').find(x=>x.id===p.targetId),trace=b&&lotTrace(s,c.farmId,b.lotId);
-   if(!b||!trace||p.date<b.date||b.version!==p.sourceVersion||own(k).some(x=>x.kind===kind&&x.targetId===b.id&&x.sourceVersion===b.version))return no('INVALID_BATCH_EVIDENCE');
-   const cold=own('coldEvents').filter(x=>x.batchId===b.id&&x.date<=p.date).sort((a,b)=>b.date.localeCompare(a.date))[0];
+   if(!b||!trace||p.date<b.date||b.version!==p.sourceVersion)return no('INVALID_BATCH_EVIDENCE');
+   const prior=own(k).filter(x=>x.kind===kind&&x.targetId===b.id&&x.sourceVersion===b.version);
+   const available=own('coldEvents').filter(x=>x.batchId===b.id&&x.date<=p.date);
+   // Preserve historical implicit selection; explicit readings permit append-only follow-up.
+   const explicit=Object.hasOwn(p,'coldId');
+   const cold=explicit?available.find(x=>x.id===p.coldId):available.sort((a,b)=>b.date.localeCompare(a.date))[0];
+   if(explicit?(!cold||prior.some(x=>x.coldId===cold.id)):prior.length>0)return no('INVALID_BATCH_EVIDENCE');
    row={kind,targetId:b.id,sourceVersion:b.version,lotId:b.lotId,inputG:b.inputG,quantity:b.outputG,unit:'g',lossG:b.inputG-b.outputG,quality:trace.held?'held_by_recall':b.quality,coldId:cold?.id??null,note:p.note.trim()};
   }else if(kind==='environmentMeasure'){
    const units={water:'ml',energy:'Wh',waste:'g',fuel:'ml'};

@@ -71,9 +71,13 @@ import java.util.UUID
   listOf("water" to "Eau (ml)","energy" to "Énergie (Wh)","waste" to "Déchets (g)","fuel" to "Carburant (ml)").forEach{(v,l)->OutlinedButton(onClick={metric=v}){Text((if(metric==v)"✓ " else "")+l)}}
   listOf("measured_declared" to "Mesure déclarée","estimated" to "Estimation").forEach{(v,l)->OutlinedButton(onClick={measureSource=v}){Text((if(measureSource==v)"✓ " else "")+l)}}
   val evidence=s.nativeCrossWaveLinks.filter{it.farmId==farmId}
-  fun review(kind:String,cycle:String="",target:String="",n:Long=0,type:String="",source:String=""){sendLink(FarmCommand(id(),"production."+kind,farmId,id(),cycleId=cycle,lotId=target,studioValue=n,type=type,crop=source,name=reviewNote,date=date,reference=ref,structure="confirmed"))}
+  fun review(kind:String,cycle:String="",target:String="",n:Long=0,type:String="",source:String="",coldId:String=""){sendLink(FarmCommand(id(),"production."+kind,farmId,id(),cycleId=cycle,lotId=target,offerId=coldId,studioValue=n,type=type,crop=source,name=reviewNote,date=date,reference=ref,structure="confirmed"))}
   s.nativeTransports.filter{it.farmId==farmId&&it.status=="received"&&evidence.none{y->y.kind=="transportProof"&&y.targetId==it.id}}.forEach{t->OutlinedButton(enabled=enabled&&confirmed,onClick={review("transportProof",target=t.id,n=t.version.toLong())}){Text("Rapprocher transport reçu "+t.reference)}}
-  s.nativeBatches.filter{it.farmId==farmId&&evidence.none{y->y.kind=="batchEvidence"&&y.targetId==it.id&&y.sourceVersion==it.version}}.forEach{b->OutlinedButton(enabled=enabled&&confirmed,onClick={review("batchEvidence",target=b.id,n=b.version.toLong())}){Text("Tracer qualité et filiation "+b.product)}}
+  s.nativeBatches.filter{it.farmId==farmId}.forEach{b->
+   val prior=evidence.filter{it.kind=="batchEvidence"&&it.targetId==b.id&&it.sourceVersion==b.version}
+   if(prior.isEmpty())OutlinedButton(enabled=enabled&&confirmed,onClick={review("batchEvidence",target=b.id,n=b.version.toLong())}){Text("Tracer qualité et filiation "+b.product)}
+   s.nativeCold.filter{it.farmId==farmId&&it.batchId==b.id&&prior.none{y->y.coldId==it.id}}.forEach{cold->OutlinedButton(enabled=enabled&&confirmed,onClick={review("batchEvidence",target=b.id,n=b.version.toLong(),coldId=cold.id)}){Text("Relier relevé froid "+b.product+" · "+cold.date+" · "+cold.temperatureDeciC/10.0+" °C · "+cold.reference)}}
+  }
   s.cycles.filter{it.farmId==farmId}.forEach{cy->
    OutlinedButton(enabled=enabled&&confirmed,onClick={review("environmentMeasure",cy.id,n=measureQty.toLongOrNull()?:-1,type=metric,source=measureSource)}){Text("Consigner indicateur "+cy.crop)}
    OutlinedButton(enabled=enabled&&confirmed,onClick={review("financeReview",cy.id)}){Text("Figer rapprochement financier "+cy.crop)}
@@ -81,7 +85,7 @@ import java.util.UUID
    s.nativeCoachLinks.filter{it.farmId==farmId&&it.cycleId==cy.id}.forEach{l->OutlinedButton(enabled=enabled&&confirmed,onClick={review("coachReview",cy.id,l.id)}){Text("Figer bilan Coach "+cy.crop)}}
    s.nativeProtocols.filter{it.farmId==farmId&&it.cycleId==cy.id&&it.status=="closed"&&evidence.none{y->y.kind=="labReview"&&y.targetId==it.id}}.forEach{p->OutlinedButton(enabled=enabled&&confirmed,onClick={review("labReview",cy.id,p.id)}){Text("Relier expérience "+p.title)}}
   }
-  evidence.forEach{x->Text(x.kind+" · "+x.reference+" · "+x.note+(x.quantity?.let{" · "+it+" "+x.unit}?:"")+(x.indicativeDifferenceXaf?.let{" · écart indicatif "+it+" FCFA"}?:"")+(x.quality?.let{" · état historique "+it}?:"")+" · preuve locale")}
+  evidence.forEach{x->Text(x.kind+" · "+x.reference+" · "+x.note+(x.quantity?.let{" · "+it+" "+x.unit}?:"")+(x.indicativeDifferenceXaf?.let{" · écart indicatif "+it+" FCFA"}?:"")+(x.quality?.let{" · état historique "+it}?:"")+(x.coldId?.let{" · relevé froid "+it}?:"")+" · preuve locale")}
   Text("Pêche et captures",style=MaterialTheme.typography.titleLarge)
   OutlinedTextField(zone,{zone=it.take(120)},label={Text("Zone")});OutlinedTextField(species,{species=it.take(120)},label={Text("Espèce")});OutlinedTextField(qty,{qty=it.take(16)},label={Text("Capture (g)")});OutlinedTextField(ice,{ice=it.take(16)},label={Text("Glace (g)")});OutlinedTextField(temp,{temp=it.take(5)},label={Text("Température en dixièmes °C")})
   Button(enabled=enabled&&confirmed,onClick={submit(FarmCommand(id(),"production.capture",farmId,id(),name=zone,crop=species,studioValue=qty.toLongOrNull()?:0,studioSecond=if(ice.isBlank())0 else ice.toLongOrNull()?:-1,structure="confirmed",date=date,reference=ref));confirmed=false}){Text("Consigner une capture")}

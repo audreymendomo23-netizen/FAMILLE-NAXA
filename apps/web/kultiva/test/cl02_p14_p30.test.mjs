@@ -9,3 +9,23 @@ test('P14 P16 canonical delivered transport, processed batch, cold evidence and 
 test('P23 P26 positive completed study and coach financial review without stage advance',()=>{const f=setup(),{cmd,p,add,reject}=f;add(cmd('learningflow.plan','plan','plan',{learner:'A',topic:'production',date:'2026-12-02',reference:'PLAN'}));reject(p('studyEvidence','early',{cycleId:'c',targetId:'plan'}));add(cmd('learningflow.assess','a','a',{planId:'plan',answer:0,date:'2026-12-03',reference:'A'},1));add(cmd('learningflow.assessedComplete','done','plan',{date:'2026-12-03',reference:'DONE'},2));add(p('studyEvidence','study',{cycleId:'c',targetId:'plan'}));assert.equal(f.s.crossWaveLinks.at(-1).credential,false);
  add(cmd('coach.create','project','project',{goal:'Projet',region:'Centre',budgetXaf:1000,land:'none',track:'Maïs'},0,'personal'));for(let i=1;i<=7;i++)add(cmd('coach.advance','adv'+i,'project',{reference:'R',confirm:true,landChecked:true},i,'personal'));add(cmd('learningflow.coachLink','link','link',{projectId:'project',cycleId:'c',date:'2026-12-02',reference:'LINK'}));add(p('coachReview','coachreview',{cycleId:'c',targetId:'link'}));assert.equal(f.s.crossWaveLinks.at(-1).stage,7);assert.equal(f.s.coach[0].stage,7);assert.equal(verifyLocalSnapshot(f.s),true)});
 test('P29 P30 actual field trials not simulation and scoped Twin read-only evidence',()=>{const f=setup(),{cmd,p,add,reject}=f;add(cmd('experiment.create','exp','exp',{title:'Essai',category:'culture',hypothesis:'Test',cycleId:'c'}));add(cmd('experiment.start','start','exp',{control:'Témoin',variant:'Variante'},1));for(const arm of ['control','variant'])for(let i=1;i<=2;i++)add(cmd('field.trial',arm+i,arm+i,{experimentId:'exp',arm,date:'2026-12-03',quantityG:100*i,areaM2:10,sample:arm+i,reference:arm+i}));add(cmd('experiment.closeMeasured','close','exp',{conclusion:'Constat',date:'2026-12-03'},2));add(p('labReview','lab',{cycleId:'c',targetId:'exp'}));assert.equal(f.s.crossWaveLinks[0].controlCount,2);assert.equal(f.s.crossWaveLinks[0].variantCount,2);assert.equal(f.s.crossWaveLinks[0].scientificValidation,false);reject(p('labReview','dup',{cycleId:'c',targetId:'exp'}));add(p('environmentMeasure','m1',{cycleId:'c',metric:'water',quantity:100,source:'measured_declared'}));add(p('environmentMeasure','m2',{cycleId:'c',metric:'water',quantity:50,source:'estimated'}));add(cmd('farm.create','other','g',{name:'G',structure:'individual'},0,'g'));const before=JSON.stringify(f.s);const t=farmTwin(f.s,'f');assert.equal(t.crossWave.counts.labReview,1);assert.deepEqual(t.crossWave.environment.map(x=>x.declaredTotal),['100','50']);assert.equal(farmTwin(f.s,'g').crossWave.counts.labReview,0);assert.equal(JSON.stringify(f.s),before);assert.equal(verifyLocalSnapshot(f.s),true)});
+
+test('LOG-03 FACT-02 multiple explicitly selected cold readings preserve history and stock at the same batch version',()=>{
+ const f=setup(),{cmd,p,add,reject}=f;
+ add(cmd('event.record','h','h',{cycleId:'c',type:'harvest',date:'2026-12-02',note:'H',quantity:10000,unit:'g'}));
+ add(cmd('batch.create','b','b',{lotId:'h',product:'Farine',date:'2026-12-03',inputG:2000,outputG:1500,reference:'B'}));
+ add(cmd('cold.record','a','a',{batchId:'b',date:'2026-12-03',temperatureDeciC:40,reference:'A'}));
+ add(p('batchEvidence','first',{targetId:'b',sourceVersion:1}));
+ add(cmd('cold.record','b2','b2',{batchId:'b',date:'2026-12-03',temperatureDeciC:50,reference:'B2'}));
+ add(cmd('cold.record','future','future',{batchId:'b',date:'2026-12-05',temperatureDeciC:60,reference:'FUT'}));
+ const before=JSON.stringify(f.s.batches);
+ reject(p('batchEvidence','implicit2',{targetId:'b',sourceVersion:1}));
+ reject(p('batchEvidence','duplicate',{targetId:'b',sourceVersion:1,coldId:'a'}));
+ reject(p('batchEvidence','future2',{targetId:'b',sourceVersion:1,coldId:'future'}));
+ reject(p('batchEvidence','missing',{targetId:'b',sourceVersion:1,coldId:'unknown'}));
+ reject(p('batchEvidence','stale2',{targetId:'b',sourceVersion:2,coldId:'b2'}));
+ add(p('batchEvidence','second',{targetId:'b',sourceVersion:1,coldId:'b2'}));
+ assert.deepEqual(f.s.crossWaveLinks.map(x=>x.coldId),['a','b2']);assert.equal(JSON.stringify(f.s.batches),before);
+ reject(p('batchEvidence','repeat',{targetId:'b',sourceVersion:1,coldId:'b2'}));
+ assert.equal(verifyLocalSnapshot(f.s),true);
+});
