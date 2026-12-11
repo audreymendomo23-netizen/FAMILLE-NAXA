@@ -14,38 +14,38 @@ export function createBookBilateralMediation({pool,authorizeCoordinator,verifyAp
    await db.query('BEGIN ISOLATION LEVEL SERIALIZABLE');
    const finish=async v=>{await db.query(v.status==='rejected'?'ROLLBACK':'COMMIT');return v};
    const auth=await authorizeCoordinator(db,{schoolIds:scope,exchangeId,eventId,digest});
-   if(auth?.verified!==true||!id(auth.actorId)||auth.expiresAt<=clock()||JSON.stringify(auth.schoolIds)!==JSON.stringify(scope))return finish(reject('MEDIATION_AUTH'));
+   if(auth?.verified!==true||!id(auth.actorId)||auth.expiresAt<=clock()||JSON.stringify(auth.schoolIds)!==JSON.stringify(scope))return await finish(reject('MEDIATION_AUTH'));
    await db.query('SET LOCAL ROLE campus_books_runtime');
    await db.query("SELECT set_config('campus.books.schools',$1,true)",[scope.join(',')]);
    for(const k of scope)await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['campus-books:'+k]);
    const prior=(await db.query("SELECT digest,body FROM "+schema+"ledger WHERE school_id=$1 AND kind='events' AND record_id=$2",[s,eventId])).rows[0];
-   if(prior)return finish(prior.digest===digest?{...JSON.parse(prior.body),replayed:true}:reject('EVENT_COLLISION'));
+   if(prior)return await finish(prior.digest===digest?{...JSON.parse(prior.body),replayed:true}:reject('EVENT_COLLISION'));
    const schools=(await db.query('SELECT * FROM '+schema+'schools WHERE school_id=ANY($1::uuid[])',[scope])).rows;
-   if(schools.length!==2)return finish(reject('MEDIATION_SCOPE'));
+   if(schools.length!==2)return await finish(reject('MEDIATION_SCOPE'));
    const a=schools.find(x=>x.school_id===s),b=schools.find(x=>x.school_id===t);
-   if(a.network_enabled&&b.network_enabled&&a.network_id===b.network_id&&a.peers.includes(t)&&b.peers.includes(s))return finish(reject('NETWORK_ACTIVE'));
+   if(a.network_enabled&&b.network_enabled&&a.network_id===b.network_id&&a.peers.includes(t)&&b.peers.includes(s))return await finish(reject('NETWORK_ACTIVE'));
    const get=async(k,kind,ref)=>(await db.query("SELECT body FROM "+schema+"ledger WHERE school_id=$1 AND kind=$2 AND record_id=$3 FOR UPDATE",[k,kind,ref])).rows[0];
    const row=await get(s,'exchanges',exchangeId),x=row&&JSON.parse(row.body);
-   if(!x||x.proposerSchool!==s||x.recipientSchool!==t||x.state!=='accepted'||x.version!==expectedVersion||x.confirmed?.length!==0||x.agreement?.amountXaf!==0||!Array.isArray(x.offerIds)||x.offerIds.length<1||x.offerIds.length>2||!Array.isArray(x.offerSchools)||x.offerSchools.length!==x.offerIds.length||x.offerSchools.some(k=>!scope.includes(k)))return finish(reject('MEDIATION_STATE'));
-   if((await db.query("SELECT 1 FROM "+schema+"ledger WHERE school_id=$1 AND kind='reports' AND body::jsonb->>'exchangeId'=$2 AND body::jsonb->>'state'='pending' LIMIT 1",[s,exchangeId])).rowCount)return finish(reject('DISPUTE_PENDING'));
-   const offers=[];for(let i=0;i<x.offerIds.length;i++){const k=x.offerSchools[i],r=await get(k,'offers',x.offerIds[i]),o=r&&JSON.parse(r.body);if(!o||o.state!=='reserved'||o.reservation!==s+':'+exchangeId)return finish(reject('RESERVATION_SCOPE'));offers.push({k,o})}
+   if(!x||x.proposerSchool!==s||x.recipientSchool!==t||x.state!=='accepted'||x.version!==expectedVersion||x.confirmed?.length!==0||x.agreement?.amountXaf!==0||!Array.isArray(x.offerIds)||x.offerIds.length<1||x.offerIds.length>2||!Array.isArray(x.offerSchools)||x.offerSchools.length!==x.offerIds.length||x.offerSchools.some(k=>!scope.includes(k)))return await finish(reject('MEDIATION_STATE'));
+   if((await db.query("SELECT 1 FROM "+schema+"ledger WHERE school_id=$1 AND kind='reports' AND body::jsonb->>'exchangeId'=$2 AND body::jsonb->>'state'='pending' LIMIT 1",[s,exchangeId])).rowCount)return await finish(reject('DISPUTE_PENDING'));
+   const offers=[];for(let i=0;i<x.offerIds.length;i++){const k=x.offerSchools[i],r=await get(k,'offers',x.offerIds[i]),o=r&&JSON.parse(r.body);if(!o||o.state!=='reserved'||o.reservation!==s+':'+exchangeId)return await finish(reject('RESERVATION_SCOPE'));offers.push({k,o})}
    // Verify on the trusted host using separately authenticated evidence bound to exact case,
    // version, decision and event. Never treat references alone as proof of consent.
    const requirements=[{role:'parent',schoolId:s,actorId:x.proposer},{role:'parent',schoolId:t,actorId:x.recipient},{role:'director',schoolId:s},{role:'director',schoolId:t}];
-   const identities=new Set([x.proposer,x.recipient,auth.actorId]);if(identities.size!==3)return finish(reject('MEDIATION_CONFLICT'));
+   const identities=new Set([x.proposer,x.recipient,auth.actorId]);if(identities.size!==3)return await finish(reject('MEDIATION_CONFLICT'));
    await db.query('RESET ROLE');
    for(let i=0;i<requirements.length;i++){const req=requirements[i],v=await verifyApproval(db,{...req,approvalRef:approvalRefs[i],exchangeId,schoolId:req.schoolId,caseSchoolId:s,partnerSchoolId:t,expectedVersion,eventId,digest,decision:'cancel_without_handover'});
-    if(v?.verified!==true||v.role!==req.role||v.schoolId!==req.schoolId||v.approvalRef!==approvalRefs[i]||v.digest!==digest||!id(v.actorId)||!Number.isSafeInteger(v.expiresAt)||v.expiresAt<=clock()||(req.actorId?v.actorId!==req.actorId:identities.has(v.actorId)))return finish(reject('APPROVAL_REQUIRED'));
+    if(v?.verified!==true||v.role!==req.role||v.schoolId!==req.schoolId||v.approvalRef!==approvalRefs[i]||v.digest!==digest||!id(v.actorId)||!Number.isSafeInteger(v.expiresAt)||v.expiresAt<=clock()||(req.actorId?v.actorId!==req.actorId:identities.has(v.actorId)))return await finish(reject('APPROVAL_REQUIRED'));
     if(!req.actorId)identities.add(v.actorId);
    }
-   if(auth.expiresAt<=clock())return finish(reject('MEDIATION_AUTH'));
+   if(auth.expiresAt<=clock())return await finish(reject('MEDIATION_AUTH'));
    await db.query('SET LOCAL ROLE campus_books_runtime');
    await db.query("SELECT set_config('campus.books.schools',$1,true)",[scope.join(',')]);
    for(const {k,o} of offers){o.state='withdrawn';o.reservation=null;o.version++;await db.query("UPDATE "+schema+"ledger SET body=$4 WHERE school_id=$1 AND kind='offers' AND record_id=$2 AND recipient=$3",[k,o.id,'',JSON.stringify(o)])}
    x.state='cancelled';x.version++;x.networkMediation={state:'bilateral_closed',eventId,approvalRefs,coordinatorId:auth.actorId,at:clock()};await db.query("UPDATE "+schema+"ledger SET body=$3 WHERE school_id=$1 AND kind='exchanges' AND record_id=$2",[s,exchangeId,JSON.stringify(x)]);
    const result={status:'committed',state:'cancelled',reservationReleased:true,offersRepublished:false,paymentVerified:false};
    await db.query("INSERT INTO "+schema+"ledger(school_id,kind,record_id,digest,body) VALUES($1,'events',$2,$3,$4)",[s,eventId,digest,JSON.stringify(result)]);
-   return finish(result);
+   return await finish(result);
   }catch(e){try{await db.query('ROLLBACK')}catch{broken=true;db.release(e)}throw e}finally{if(!broken)db.release()}
  }};
 }
