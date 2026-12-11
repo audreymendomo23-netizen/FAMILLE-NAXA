@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHmac} from 'node:crypto';
+import {createDuoTaskDelivery,runDuoScheduledTasks} from '../packages/core-web/src/operations/duo-task-delivery-postgres.mjs';
 import {createRequire} from 'node:module';
 import {createDuoTaskPostgres} from '../packages/core-web/src/operations/duo-task-postgres.mjs';
 import {createDuoTaskReferenceProvider,createDuoVerifiedBusinessReader} from '../packages/core-web/src/operations/duo-task-reference-provider.mjs';
@@ -31,7 +33,12 @@ for(const [appId,kind,leadRole,staffRole,offset] of [['naxa-hotel','cleaning','m
  service=createDuoTaskPostgres({pool,authorize,clock:()=>now});assert.equal((await service.dashboard(S)).metrics.assigned,1);
  await write('staff',staff,{verified:true,active:false,role:staffRole});assert.equal((await service.list(S)).status,'rejected');
  await write('staff',staff,{verified:true,active:true,role:staffRole});
- now=130;assert.equal((await service.cycle(L,cycle)).handedOff,1);
+ now=130;
+ const secret=Buffer.alloc(32,17);let sent=0,validAck=false;
+ const delivery=createDuoTaskDelivery({pool,endpoint:'https://fixture.invalid/notify',secret,clock:()=>now,fetchImpl:async(url,init)=>{sent++;const b=JSON.parse(init.body);assert.equal(b.recipientRef,staff);assert.equal(init.headers['x-duo-signature'],createHmac('sha256',secret).update(init.body).digest('hex'));assert.ok(!init.body.includes(t.id));const raw=JSON.stringify({idempotencyKey:b.idempotencyKey,status:'delivered',receiptRef:'fixture-receipt'});return new Response(raw,{headers:{'x-duo-signature':validAck?createHmac('sha256',secret).update(raw).digest('hex'):'0'.repeat(64)}})}});
+ const scheduled=await runDuoScheduledTasks({service,delivery,listAccess:()=>[L],businessDate:'2026-12-11',slot:'morning'});assert.equal(scheduled[0].cycle.handedOff,1);assert.equal(scheduled[0].handoff.results[0].deliveryConfirmed,false);assert.equal(sent,1);
+ validAck=true;const retried=await delivery.drain(scope);assert.equal(retried.results[0].deliveryConfirmed,true);assert.equal(retried.results[0].humanReadConfirmed,false);assert.equal(sent,2);assert.equal((await delivery.drain(scope)).results.length,0);
+
  assert.equal((await service.execute(S,{taskId:t.id,eventId:id(47),action:'start',expectedVersion:1})).task.state,'in_progress');
  const complete={taskId:t.id,eventId:id(48),action:'complete',expectedVersion:2,referenceId:proof};
  assert.equal((await service.execute(S,complete)).status,'rejected');
@@ -54,6 +61,7 @@ for(const [appId,leadRole,kind,offset] of [['naxa-hotel','manager','cleaning',20
   let cursor=null,seen=[];do{const page=await service.listPage(a,{limit:40,cursor});assert.equal(page.status,'available');assert.ok(page.rows.length<=40);seen.push(...page.rows.map(x=>x.id));cursor=page.nextCursor}while(cursor);
   assert.equal(seen.length,125);assert.equal(new Set(seen).size,125);assert.deepEqual(seen,[...seen].sort());
   assert.equal((await service.listPage(a,{limit:101})).status,'rejected');
+  assert.equal((await service.getActionRow(a,seen.at(-1))).rows[0].id,seen.at(-1));
   const reads=await Promise.all(Array.from({length:8},()=>service.listPage(a,{limit:25})));assert.ok(reads.every(x=>x.rows.length===25&&x.nextCursor));
   const foreign={...a,scope:{...scope,siteId:id(999)}};assert.deepEqual((await service.listPage(foreign)).rows,[]);
  });
