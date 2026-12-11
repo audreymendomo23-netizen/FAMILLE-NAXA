@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {generateKeyPairSync,sign} from 'node:crypto';
+import {createBookOperations} from '../apps/web/campus237/server/book-exchange-operations.mjs';
 import {deflateSync} from 'node:zlib';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
@@ -165,6 +167,37 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   assert.equal((await pool.query("SELECT count(*)::int AS n FROM campus_books_candidate.ledger WHERE school_id=$1 AND kind='notices' AND body::jsonb->>'watchId'=$2",[a,newWatch])).rows[0].n,0);
   assert.equal((await pool.query("SELECT count(*)::int AS n FROM campus_books_candidate.ledger WHERE school_id=$1 AND kind='events' AND record_id LIKE 'scale-fixture-%'",[b])).rows[0].n,50001);
   console.log('BOOKS_TARGETED_MUTATIONS PASS publication, 1225 matches, reservation race, dispute, cancellation replay and unsubscribe above global ledger limit',Date.now()-mutationStarted,'ms');
+
+  // End-to-end operational composition on isolated PostgreSQL only.
+  const keyId=id(3100),keypair=generateKeyPairSync('ed25519'),now=Date.now();
+  const sourceDoc={purpose:'campus237.books.approved-source.v1',schoolId:c,sourceRef,keyId,organizationId:org,issuedAt:now-1000,expiresAt:now+600000,snapshot:{complete:true,sourceRef,revision:3,school:{schoolId:c,organizationId:org,networkEnabled:false,peers:[]},parents:[buyer,seller].map(actorId=>({schoolId:c,actorId,childRef:id(21),active:true,adultVerified:true,expiresAt:now+600000})),years:[{schoolId:c,id:year,label:'2026/2027',approved:true}],books:[{schoolId:c,yearId:year,id:bookA,title:'Manuel',grade:'4e',subject:'math',edition:'2026',approved:true,equivalenceApproved:false}]}};
+  const signed=doc=>{const payload=JSON.stringify(doc);return {schoolId:c,sourceRef,keyId,payload,signature:sign(null,Buffer.from(payload),keypair.privateKey).toString('base64')}};
+  let keyActive=true;
+  const resolveKey=async()=>({active:keyActive,schoolId:c,sourceRef,organizationId:org,expiresAt:now+600000,publicKey:keypair.publicKey.export({type:'spki',format:'pem'})});
+  const disabledOps=createBookOperations({schoolIds:[c]});assert.equal((await disabledOps.tick()).status,'disabled');assert.equal((await disabledOps.importSource(signed(sourceDoc))).status,'disabled');
+  await pool.query("CREATE TABLE famille_core.locations(id uuid PRIMARY KEY,organization_id uuid,status text,deleted_at timestamptz); CREATE TABLE famille_core.organization_apps(organization_id uuid,app_id uuid,status text);");
+  await pool.query("INSERT INTO famille_core.locations VALUES($1,$2,'active',NULL)",[c,org]);await pool.query("INSERT INTO famille_core.organization_apps VALUES($1,$2,'active')",[org,app]);
+  const ops=createBookOperations({schoolIds:[c],sourcePool:pool,workerPool:pool,inboxPool:pool,resolveKey,enabled:true});
+  assert.equal((await ops.importSource(signed(sourceDoc))).reason,'SOURCE_SCOPE'); // planned application
+  await pool.query("UPDATE famille_core.applications SET status='active'"); // isolated fixture, not hosted
+  const envelope=signed(sourceDoc);
+  assert.equal((await ops.importSource({...envelope,payload:envelope.payload+' '})).reason,'SOURCE_SCOPE');
+  assert.equal((await ops.importSource(signed({...sourceDoc,expiresAt:now-1}))).reason,'SIGNED_SOURCE_SCOPE');
+  assert.equal((await ops.importSource({...envelope,schoolId:a})).reason,'OPERATIONS_SCOPE');
+  assert.equal((await ops.importSource(envelope)).status,'committed');
+  assert.equal((await ops.importSource(envelope)).replayed,true);
+  keyActive=false;assert.equal((await ops.importSource(envelope)).reason,'SOURCE_SCOPE');keyActive=true;
+  await pool.query("INSERT INTO famille_core.memberships VALUES($1,$2,$3,'active')",[buyer,org,app]);
+  await pool.query("INSERT INTO famille_core.notification_preferences VALUES($1,$2,'in_app',true)",[buyer,app]);
+  assert.equal((await go(session(c,buyer),'catalogue')).books.length,1);
+  const watchC=id(3101),offerC=id(3102);
+  assert.equal((await go(session(c,buyer),'subscribe',{watch:{id:watchC,yearId:year,wanted:[bookA],modes:['donation'],network:false}})).status,'committed');
+  assert.equal((await go(session(c,seller),'publish',{offer:{id:offerC,yearId:year,mode:'donation',visibility:'school',items:[{catalogueId:bookA,condition:'good',annotated:false,missingPages:false}],wanted:[]}})).alertsQueued,1);
+  const batchC=await ops.tick();assert.equal(batchC.delivered,1);assert.equal(batchC.errors,0);assert.equal((await ops.tick()).scanned,0);
+  assert.equal((await pool.query("SELECT count(*)::int AS n FROM famille_core.notifications WHERE user_id=$1 AND payload->>'schoolId'=$2",[buyer,c])).rows[0].n,1);
+  const removed={...sourceDoc,snapshot:{...sourceDoc.snapshot,revision:4,parents:[]}};assert.equal((await ops.importSource(signed(removed))).status,'committed');
+  assert.equal((await go(session(c,buyer),'catalogue')).reason,'PARENT_GRANT');
+  console.log('BOOKS_SIGNED_OPERATIONS PASS signed source, planned/active gate, tamper, expiry, key revocation, actual isolated inbox insertion, dedupe, source revocation');
  }finally{await pool.end()}
 });
 test('identity authorizer requires verified family parent role and binds organization/site/device',async()=>{
