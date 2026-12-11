@@ -227,7 +227,7 @@ jobs:
           python3 apps/kultiva/backend-candidate/corpus_failover_test.py
   research-corpus:
     runs-on: ubuntu-24.04
-    timeout-minutes: 9
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:

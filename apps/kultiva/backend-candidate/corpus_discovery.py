@@ -5,12 +5,13 @@ from pathlib import Path
 from corpus_ingest import fetch_article,SEEDS
 QUERY='OPEN_ACCESS:Y AND (TITLE_ABS:maize OR TITLE_ABS:cassava OR TITLE_ABS:plantain) AND (TITLE_ABS:agriculture OR TITLE_ABS:crop OR TITLE_ABS:disease)'
 NCBI_QUERY='(maize OR cassava OR plantain) AND (agriculture OR crop OR disease) AND open access[filter]'
-def select_candidates(data,limit=4):
+def select_candidates(data,limit=4,excluded=()):
     if not 1<=limit<=4: raise ValueError("batch limit")
     rows=data.get("resultList",{}).get("result",[])
     if not isinstance(rows,list): raise ValueError("discovery shape")
-    seen=set(SEEDS); dois={v.lower() for v in SEEDS.values()}; result=[]
+    seen=set(SEEDS)|{p for p,d in excluded}; dois={v.lower() for v in SEEDS.values()}|{d.lower() for p,d in excluded}; result=[]
     for r in rows:
+        if not isinstance(r,dict):continue
         pmc=r.get("pmcid",""); doi=r.get("doi","")
         if not isinstance(pmc,str) or not re.fullmatch(r"PMC[0-9]+",pmc) or not isinstance(doi,str) or not re.fullmatch(r"10\.\d{4,9}/[^\s]+",doi) or r.get("isOpenAccess")!="Y" or pmc in seen or doi.lower() in dois: continue
         seen.add(pmc);dois.add(doi.lower());result.append((pmc,doi))
@@ -27,7 +28,7 @@ def read_json(url,opener,sleep):
             if isinstance(e,urllib.error.HTTPError) and e.code not in (408,429,500,502,503,504): raise
             if attempt==2: raise
             sleep(2**attempt)
-def ncbi_candidates(opener,sleep):
+def ncbi_candidates(opener,sleep,excluded=()):
     base="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
     found=read_json(base+"esearch.fcgi?"+urllib.parse.urlencode({"db":"pmc","term":NCBI_QUERY,"retmax":25,"retmode":"json"}),opener,sleep)
     ids=found.get("esearchresult",{}).get("idlist",[])
@@ -41,34 +42,45 @@ def ncbi_candidates(opener,sleep):
         doi=next((x.get("value","") for x in item.get("articleids",[]) if x.get("idtype")=="doi"),"")
         # Search filter is only discovery metadata; fetch_article independently checks XML rights.
         rows.append({"pmcid":"PMC"+uid,"doi":doi,"isOpenAccess":"Y"})
-    return select_candidates({"resultList":{"result":rows}})
-def discover(out,opener=urllib.request.urlopen,fetcher=fetch_article,sleep=time.sleep):
+    return select_candidates({"resultList":{"result":rows}},excluded=excluded)
+def discover(out,opener=urllib.request.urlopen,fetcher=fetch_article,sleep=time.sleep,excluded=()):
     url="https://www.ebi.ac.uk/europepmc/webservices/rest/search?"+urllib.parse.urlencode({"query":QUERY,"format":"json","pageSize":25,"resultType":"core"})
-    chunks=[];failures=[];attempted=set();dois=set();providers=[]
+    chunks=[];failures=[];attempted=set();dois=set();providers=[];manifest=[];attempted_pairs=[]
     def acquire(candidates):
         selected=[]
         for pmc,doi in candidates:
             if pmc in attempted or doi.lower() in dois or len(attempted)>=8:continue
-            attempted.add(pmc);dois.add(doi.lower());selected.append((pmc,doi))
+            attempted.add(pmc);dois.add(doi.lower());selected.append((pmc,doi));attempted_pairs.append((pmc,doi))
         with ThreadPoolExecutor(max_workers=2) as pool:
-            futures=[(pmc,pool.submit(fetcher,pmc,doi)) for pmc,doi in selected]
-            for pmc,future in futures:
-                try: chunks.extend(future.result())
+            futures=[(pmc,doi,pool.submit(fetcher,pmc,doi)) for pmc,doi in selected]
+            for pmc,doi,future in futures:
+                try:
+                    rows=future.result()
+                    if not rows or any(c['source']['pmcid']!=pmc or c['source']['doi'].lower()!=doi.lower() or c.get('scientificValidation') is not False for c in rows):raise ValueError('article identity or empty result')
+                    chunks.extend(rows);manifest.append({'pmcid':pmc,'doi':doi})
                 except Exception as e: failures.append({"pmcid":pmc,"reason":str(e)})
     def checkpoint():
         n=len({c["source"]["pmcid"] for c in chunks})
-        report={"schema":2,"articles":n,"requestedArticles":len(attempted),"failures":failures,"providers":providers,"chunks":chunks,"scienceValidated":False}
+        report={"schema":2,"articles":n,"requestedArticles":len(attempted),"failures":failures,"providers":providers,"chunks":chunks,"manifest":manifest,"targetAdditionalArticles":4,"batchStatus":"complete" if n>=4 else "partial" if n else "blocked","scienceValidated":False}
         tmp=out.with_suffix(out.suffix+".tmp");tmp.write_text(json.dumps(report,ensure_ascii=False),encoding="utf8");tmp.replace(out)
         return n
     try:
-        candidates=select_candidates(read_json(url,opener,sleep));providers.append({"provider":"EuropePMC","status":"searched"});acquire(candidates)
+        candidates=select_candidates(read_json(url,opener,sleep),excluded=excluded);providers.append({"provider":"EuropePMC","status":"searched"});acquire(candidates)
     except Exception as e:providers.append({"provider":"EuropePMC","status":"failed","reason":str(e)})
     if checkpoint()<4:
         try:
-            candidates=ncbi_candidates(opener,sleep);providers.append({"provider":"NCBI PMC","status":"searched"});acquire(candidates)
+            candidates=ncbi_candidates(opener,sleep,excluded=[*excluded,*attempted_pairs]);providers.append({"provider":"NCBI PMC","status":"searched"});acquire(candidates)
         except Exception as e:providers.append({"provider":"NCBI PMC","status":"failed","reason":str(e)})
     n=checkpoint()
     print(json.dumps({"additionalDistinctArticles":n,"requested":len(attempted),"failed":len(failures),"providers":providers,"chunks":len(chunks),"artifactSha256":hashlib.sha256(out.read_bytes()).hexdigest(),"scienceValidated":False,"target1500Met":False}))
     if n<4:raise RuntimeError("Expansion incomplete: fewer than four verified new articles; no false green")
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);discover(p.parse_args().out)
+    p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);p.add_argument("--exclude-manifest",type=Path);args=p.parse_args()
+    excluded=[]
+    if args.exclude_manifest:
+        data=json.loads(args.exclude_manifest.read_text(encoding="utf8"))
+        if not isinstance(data,list) or len(data)>10000:raise ValueError("exclude manifest")
+        for row in data:
+            if not isinstance(row,dict) or not isinstance(row.get("pmcid"),str) or not re.fullmatch(r"PMC[0-9]+",row["pmcid"]) or not isinstance(row.get("doi"),str) or not re.fullmatch(r"10\.\d{4,9}/[^\s]+",row["doi"]):raise ValueError("exclude record")
+            excluded.append((row["pmcid"],row["doi"]))
+    discover(args.out,excluded=excluded)

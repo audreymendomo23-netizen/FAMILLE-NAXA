@@ -19,7 +19,7 @@ def opener(req,timeout):
     if "europepmc" in url:raise urllib.error.HTTPError(url,503,"fixture",None,None)
     if "esearch" in url:return Response({"esearchresult":{"idlist":["101","102","103","104"]}})
     return Response({"result":{str(i):{"articleids":[{"idtype":"doi","value":"10.1234/"+str(i)}]} for i in range(101,105)}})
-def fetch(pmc,doi):return [{"source":{"pmcid":pmc,"doi":doi}}]
+def fetch(pmc,doi):return [{"source":{"pmcid":pmc,"doi":doi},"scientificValidation":False}]
 with tempfile.TemporaryDirectory() as d:
     out=Path(d)/"report.json"
     discover(out,opener,fetch,lambda _:None)
@@ -30,3 +30,12 @@ with tempfile.TemporaryDirectory() as d:
     else:raise AssertionError("empty expansion must fail")
     assert json.loads(out.read_text())["articles"]==0
 print("503 retry, independent search fallback and incomplete checkpoint fixture PASS")
+
+assert select_candidates(data,excluded=[("PMC1","10.1234/a")])==[("PMC5","10.1234/e")]
+with tempfile.TemporaryDirectory() as d:
+    out=Path(d)/"partial.json"
+    try:discover(out,opener,lambda p,d:fetch(p,d) if p=="PMC101" else [],lambda _:None)
+    except RuntimeError:pass
+    else:raise AssertionError("partial expansion must remain unqualified")
+    report=json.loads(out.read_text());assert report["batchStatus"]=="partial" and report["articles"]==1 and report["manifest"]==[{"pmcid":"PMC101","doi":"10.1234/101"}]
+print("Cross-batch exclusion, verified identity and partial manifest fixture PASS")

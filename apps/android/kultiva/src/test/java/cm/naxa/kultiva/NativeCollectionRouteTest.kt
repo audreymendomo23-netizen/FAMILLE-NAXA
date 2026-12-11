@@ -25,4 +25,20 @@ class NativeCollectionRouteTest{
   add(FarmCommand("inspect","factory.storage.inspect","f","return3",type="acceptable_declared",name="I",offerId="DOC",buyerAlias="Controle",studioValue=200,date=d,reference="QI",structure="confirmed",expectedVersion=1));val release=FarmCommand("release","factory.storage.releaseReturn","f","return3",name="I",offerId="QI",buyerAlias="Revue",date=d,reference="QR",structure="confirmed",expectedVersion=2);assertNull(Agriculture.apply(s,release).state);add(release.copy(name="A"));assertFalse(NativeFactory.storageBlocked(s,s.nativeFoodStorage[2]));assertTrue(NativeFactory.storageBlocked(s,s.nativeFoodStorage[0]));assertTrue(NativeLocalRecovery.verify(s))
   val pts=listOf(NativeCollectionStop("first","f","hf",1,0,0,"manual","C"),NativeCollectionStop("far","f","hf",1,0,100,"manual","C"),NativeCollectionStop("near","f","hf",1,0,1,"manual","C"));assertEquals(listOf("first","near","far"),NativeLogistics.suggestedOrder(pts).map{it.id})
  }
+
+ private fun qualificationFixture():Pair<FarmState,FarmCommand>{
+  var s=FarmState();val d="2026-12-01";fun add(c:FarmCommand){val r=Agriculture.apply(s,c);s=checkNotNull(r.state){c.kind+": "+r.reason}}
+  for(f in listOf("f","g")){add(FarmCommand(f,"farm.create",f,f,name=f,structure="individual"));add(FarmCommand("p"+f,"plot.create",f,"p"+f,name="P",areaM2=10));add(FarmCommand("c"+f,"cycle.create",f,"c"+f,plotId="p"+f,crop="Maïs",date=d));add(FarmCommand("h"+f,"event.record",f,"h"+f,cycleId="c"+f,type="harvest",date=d,name="H",quantity=1000,unit="g"))}
+  add(FarmCommand("r","logistics.route.create","f","r",name="T",studioValue=1000,crop=d,date=d,reference="R",structure="confirmed"))
+  return s to FarmCommand("a","logistics.route.add","f","r",plotId="f",lotId="hf",quantity=1000,studioValue=90000000,studioSecond=-180000000,type="manual",buyerAlias="C",careSpread="consented",date=d,reference="A",structure="confirmed",expectedVersion=1)
+ }
+ @Test fun LOG01G1CoordinateConsentBoundary(){
+  val (s,a)=qualificationFixture()
+  for(c in listOf(a.copy(careSpread="unknown"),a.copy(studioValue=90000001),a.copy(studioSecond=-180000001),a.copy(type="device_position",locationAccuracyM=0)))assertNull(Agriculture.apply(s,c).state)
+  val next=checkNotNull(Agriculture.apply(s,a).state);assertEquals(90000000L,next.nativeCollectionRoutes.first().stops.first().latitudeE6);assertTrue(NativeLocalRecovery.verify(next))
+ }
+ @Test fun LOG02G1LocalScopeCapacityAndVersion(){
+  val (s,a)=qualificationFixture();for(c in listOf(a.copy(farmId="g"),a.copy(expectedVersion=0),a.copy(quantity=1001)))assertNull(Agriculture.apply(s,c).state)
+  val next=checkNotNull(Agriculture.apply(s,a).state);assertEquals("1000",NativeLogistics.plannedG(next.nativeCollectionRoutes.first()).toString());assertNull(Agriculture.apply(next,a.copy(id="other",reference="B",expectedVersion=2,plotId="g",lotId="hg",quantity=1)).state);assertTrue(NativeLocalRecovery.verify(next))
+ }
 }
