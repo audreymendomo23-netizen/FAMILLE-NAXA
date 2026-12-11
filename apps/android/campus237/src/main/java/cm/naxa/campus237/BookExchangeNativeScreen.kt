@@ -56,7 +56,8 @@ private fun BookNativeContent(host:BookExchangeNativeHost,session:NativeWorkspac
     var price by remember{mutableStateOf("")}
     var items by remember{mutableStateOf(setOf<String>())}
     var wanted by remember{mutableStateOf(setOf<String>())}
-    var condition by remember{mutableStateOf("good")}
+    var details by remember{mutableStateOf<Map<String,BookItemCondition>>(emptyMap())}
+    var filterMode by remember{mutableStateOf("")};var filterGrade by remember{mutableStateOf("")};var filterSubject by remember{mutableStateOf("")};var filterEdition by remember{mutableStateOf("")};var filterCondition by remember{mutableStateOf("")};var maxPrice by remember{mutableStateOf("")}
     var network by remember{mutableStateOf(false)}
     var own by remember{mutableStateOf("")}
     var allowPartial by remember{mutableStateOf(false)}
@@ -86,14 +87,14 @@ private fun BookNativeContent(host:BookExchangeNativeHost,session:NativeWorkspac
         busy=true;status=""
         coroutine.launch{try{block();status=t("Opération enregistrée","Operation recorded")}catch(e:CancellationException){throw e}catch(_:Exception){online=false;catalogue=null;mine=null;results=emptyList();alerts=emptyList();status=t("Non confirmé. Brouillon uniquement.","Not confirmed. Draft only.")}finally{busy=false}}
     }
-    fun draft()=JSONObject().args("yearId" to selectedYear,"mode" to mode,"price" to price,"condition" to condition,"items" to JSONArray(items.toList()),"wanted" to JSONArray(wanted.toList()),"network" to network)
+    fun draft()=JSONObject().args("yearId" to selectedYear,"mode" to mode,"price" to price,"items" to JSONArray(items.sorted().map{(details[it]?:BookItemCondition()).json(it)}),"allowPartial" to (mode=="barter"&&allowPartial),"wanted" to JSONArray(wanted.toList()),"network" to network)
     LaunchedEffect(Unit){
         withContext(Dispatchers.IO){vault.load(scope)}?.let{d->
             selectedYear=d.optString("yearId").takeIf(BookNativePolicy::reference).orEmpty()
             mode=d.optString("mode").takeIf{it in BookNativePolicy.modes}?:"barter"
-            price=d.optString("price").take(16);condition=d.optString("condition").takeIf{it in BookNativePolicy.conditions}?:"good"
+            price=d.optString("price").take(16);allowPartial=d.optBoolean("allowPartial")
             fun refs(k:String):Set<String>{val a=d.optJSONArray(k)?:return emptySet();return (0 until minOf(a.length(),40)).map{a.optString(it)}.filter(BookNativePolicy::reference).toSet()}
-            items=refs("items");wanted=refs("wanted");network=d.optBoolean("network")
+            val saved=bookRows(d,"items");items=saved.map{it.optString("catalogueId")}.filter(BookNativePolicy::reference).toSet();details=saved.associate{it.optString("catalogueId") to BookItemCondition.from(it)};wanted=refs("wanted");network=d.optBoolean("network")
         }
         try{reload()}catch(e:CancellationException){throw e}catch(_:Exception){online=false;catalogue=null;mine=null}
     }
@@ -104,41 +105,47 @@ private fun BookNativeContent(host:BookExchangeNativeHost,session:NativeWorkspac
     for(m in BookNativePolicy.modes){FilterChip(selected=mode==m,onClick={mode=m;if(m in setOf("sale","donation"))wanted=emptySet()},label={Text(when(m){"sale"->t("Vente","Sale");"donation"->t("Don","Donation");"compensation"->t("Compensation","Adjustment");else->t("Échange","Swap")})})}
     if(mode=="barter")Row{Checkbox(checked=allowPartial,onCheckedChange={allowPartial=it});Text(t("Accepter les propositions de troc partiel","Allow partial swaps"))}
     if(mode=="sale")OutlinedTextField(value=price,onValueChange={price=it.take(16)},label={Text("FCFA")})
-    for(c in BookNativePolicy.conditions){FilterChip(selected=condition==c,onClick={condition=c},label={Text(c)})}
+    BookNativeChoice(t("Année scolaire","School year"),selectedYear,catalogue?.rows("years").orEmpty().map{it.optString("id") to it.optString("label")},!busy&&online){v->if(v!=selectedYear)run{selectedYear=v;items=emptySet();details=emptyMap();wanted=emptySet();own="";ownSelection=emptySet();results=emptyList();nextCursor=null;searchArgs=null;filterGrade="";filterSubject="";filterEdition="";reload()}}
     val available=catalogue?.rows("books").orEmpty()
     for(b in available){val id=b.optString("id");if(!BookNativePolicy.reference(id))continue
         Text(listOf(b.optString("title"),b.optString("edition"),b.optString("author"),b.optString("publisher")).filter{it.isNotBlank()&&it!="null"}.joinToString(" — "))
-        Row{Checkbox(checked=id in items,onCheckedChange={items=if(it)items+id else items-id});Text(t("Proposer","Offer"))}
+        Row{Checkbox(checked=id in items,onCheckedChange={items=if(it)items+id else items-id;details=if(it)details+(id to BookItemCondition()) else details-id});Text(t("Proposer","Offer"))}
+        if(id in items){val d=details[id]?:BookItemCondition();BookNativeChoice(t("État du manuel","Book condition"),d.condition,BookNativePolicy.conditions.map{it to bookConditionLabel(it,fr)},!busy){v->details=details+(id to d.copy(condition=v,missingPages=d.missingPages&&v=="damaged"))};Row{Checkbox(checked=d.annotated,onCheckedChange={details=details+(id to d.copy(annotated=it))});Text(t("Annotations","Annotations"))};Row{Checkbox(checked=d.missingPages,enabled=d.condition=="damaged",onCheckedChange={details=details+(id to d.copy(missingPages=it))});Text(t("Pages manquantes","Missing pages"))}}
         if(mode in setOf("barter","compensation"))Row{Checkbox(checked=id in wanted,onCheckedChange={wanted=if(it)wanted+id else wanted-id});Text(t("Rechercher","Want"))}
     }
     if(!online)Text(t("Références du brouillon : ","Draft references: ")+items.size+" / "+wanted.size)
     Row{Checkbox(checked=network,onCheckedChange={network=it},enabled=catalogue?.optBoolean("networkAvailable")==true);Text(t("Réseau autorisé","Authorized network"))}
     Button(enabled=!busy&&live(),onClick={run{val d=draft();withContext(Dispatchers.IO){vault.save(scope,d)}}}){Text(t("Enregistrer le brouillon local","Save local draft"))}
-    OutlinedButton(enabled=!busy,onClick={run{withContext(Dispatchers.IO){vault.clear(scope)};items=emptySet();wanted=emptySet();price=""}}){Text(t("Effacer le brouillon","Delete draft"))}
+    OutlinedButton(enabled=!busy,onClick={run{withContext(Dispatchers.IO){vault.clear(scope)};items=emptySet();details=emptyMap();wanted=emptySet();price=""}}){Text(t("Effacer le brouillon","Delete draft"))}
     val amount=if(mode=="sale")price.toLongOrNull()?:-1 else 0L
     val approved=available.map{it.optString("id")}.toSet()
     Button(enabled=online&&!busy&&BookNativePolicy.canDraft(mode,amount,items.toList(),wanted.toList())&&approved.containsAll(items+wanted)&&BookNativePolicy.reference(selectedYear),onClick={run{
-        val lot=JSONArray();items.forEach{lot.put(JSONObject().args("catalogueId" to it,"condition" to condition,"annotated" to false,"missingPages" to false))}
+        val lot=JSONArray(items.sorted().map{(details[it]?:BookItemCondition()).json(it)})
         call("publish",JSONObject().args("offer" to JSONObject().args("id" to BookNativePolicy.newId(),"yearId" to selectedYear,"mode" to mode,"priceXaf" to amount,"visibility" to if(network)"network" else "school","items" to lot,"wanted" to JSONArray(wanted.toList()),"allowPartial" to (mode=="barter"&&allowPartial))))
-        withContext(Dispatchers.IO){vault.clear(scope)};items=emptySet();wanted=emptySet();reload()
+        withContext(Dispatchers.IO){vault.clear(scope)};items=emptySet();details=emptyMap();wanted=emptySet();reload()
     }}){Text(t("Publier en ligne","Publish online"))}
     if(online){
         Text(t("Mes offres et échanges","My offers and exchanges"),style=MaterialTheme.typography.titleLarge)
         for(o in mine?.rows("offers").orEmpty()){val id=o.optString("id");Text(o.optString("mode")+" — "+o.optString("state"));if(o.optString("state")=="published"&&o.optString("mode") in setOf("barter","compensation"))FilterChip(selected=own==id,onClick={own=if(own==id)"" else id;ownSelection=emptySet()},label={Text(t("Choisir mon lot","Select my lot"))});key(id){BookNativePhotos(o,true,busy,::call,::run);if(o.optString("state")=="suspended")BookNativeAppeal(o,busy,::call,::run){reload()}};if(o.optString("state")=="published")OutlinedButton(enabled=!busy,onClick={run{call("withdraw",bookArgs("offerId" to id,"expectedVersion" to o.optInt("version")));reload()}}){Text(t("Retirer","Withdraw"))}}
         val ownLot=mine?.rows("offers")?.find{it.optString("id")==own}
         if(ownLot?.optBoolean("allowPartial")==true)for(i in ownLot.rows("items")){val ref=i.optString("catalogueId");Row{Checkbox(checked=ref in ownSelection,onCheckedChange={ownSelection=if(it)ownSelection+ref else ownSelection-ref});Text(i.optString("title"))}}
-        Button(enabled=!busy,onClick={run{
-            val query=JSONObject().args("yearId" to selectedYear,"network" to network,"pageSize" to 20).apply{if(own.isNotBlank()&&ownSelection.isEmpty())put("ownOfferId",own)}
+        fun resetSearch(){results=emptyList();nextCursor=null;searchArgs=null}
+        BookNativeChoice(t("Mode","Mode"),filterMode,listOf("" to t("Tous","All"))+BookNativePolicy.modes.map{it to it},!busy){filterMode=it;resetSearch()}
+        for((field,label) in listOf("grade" to t("Classe","Grade"),"subject" to t("Matière","Subject"),"edition" to t("Édition","Edition"))){val current=when(field){"grade"->filterGrade;"subject"->filterSubject;else->filterEdition};BookNativeChoice(label,current,listOf("" to t("Toutes","All"))+available.map{it.optString(field)}.filter{it.isNotBlank()}.distinct().sorted().map{it to it},!busy){v->when(field){"grade"->filterGrade=v;"subject"->filterSubject=v;else->filterEdition=v};resetSearch()}}
+        BookNativeChoice(t("État","Condition"),filterCondition,listOf("" to t("Tous","All"))+BookNativePolicy.conditions.map{it to bookConditionLabel(it,fr)},!busy){filterCondition=it;resetSearch()}
+        OutlinedTextField(value=maxPrice,onValueChange={maxPrice=it.filter(Char::isDigit).take(15);resetSearch()},label={Text(t("Prix maximal FCFA","Maximum price XAF"))})
+        Button(enabled=!busy&&(maxPrice.isEmpty()||maxPrice.toLongOrNull()!=null),onClick={run{
+            val query=JSONObject().args("yearId" to selectedYear,"network" to network,"pageSize" to 20).apply{if(own.isNotBlank()&&ownSelection.isEmpty())put("ownOfferId",own);for((k,v) in listOf("mode" to filterMode,"grade" to filterGrade,"subject" to filterSubject,"edition" to filterEdition,"condition" to filterCondition))if(v.isNotBlank())put(k,v);maxPrice.toLongOrNull()?.let{put("maxPriceXaf",it)}}
             val page=call("browse",query);results=page.rows("offers");nextCursor=page.optJSONObject("nextCursor");searchArgs=query
         }}){Text(t("Rechercher","Search"))}
         if(nextCursor!=null&&searchArgs!=null)OutlinedButton(enabled=!busy,onClick={run{
             val page=call("browse",JSONObject(searchArgs!!.toString()).put("cursor",nextCursor))
             results=(results+page.rows("offers")).distinctBy{it.optString("schoolId")+":"+it.optString("id")};nextCursor=page.optJSONObject("nextCursor")
         }}){Text(t("Afficher plus","Show more"))}
-        Button(enabled=!busy&&wanted.isNotEmpty(),onClick={run{call("subscribe",JSONObject().args("watch" to JSONObject().args("id" to BookNativePolicy.newId(),"yearId" to selectedYear,"wanted" to JSONArray(wanted.toList()),"modes" to JSONArray(BookNativePolicy.modes.toList()),"network" to network)));reload()}}){Text(t("Créer une alerte","Create alert"))}
+        Button(enabled=!busy&&wanted.isNotEmpty(),onClick={run{call("subscribe",JSONObject().args("watch" to JSONObject().args("id" to BookNativePolicy.newId(),"yearId" to selectedYear,"wanted" to JSONArray(wanted.toList()),"modes" to JSONArray(if(filterMode.isBlank())BookNativePolicy.modes.toList() else listOf(filterMode)),"network" to network,"maxPriceXaf" to maxPrice.toLongOrNull())));reload()}}){Text(t("Créer une alerte","Create alert"))}
         OutlinedTextField(value=compensation,onValueChange={compensation=it.take(16)},label={Text(t("Compensation FCFA","Adjustment XAF"))})
         FilterChip(selected=payer=="proposer",onClick={payer=if(payer=="proposer")"recipient" else "proposer"},label={Text(if(payer=="proposer")t("Je verse","I pay") else t("L'autre parent verse","Other parent pays"))})
-        for(o in results){val m=o.optString("mode");Text(o.rows("items").joinToString{it.optString("title")+" "+it.optString("edition")});Text(m+" • "+o.optLong("priceXaf")+" FCFA")
+        for(o in results){val m=o.optString("mode");Text(o.rows("items").joinToString{it.optString("title")+" "+it.optString("edition")+" — "+bookConditionLabel(it.optString("condition"),fr)+(if(it.optBoolean("annotated"))t(" / Annoté"," / Annotated") else "")+(if(it.optBoolean("missingPages"))t(" / Pages manquantes"," / Missing pages") else "")});Text(m+" • "+o.optLong("priceXaf")+" FCFA")
             key(o.optString("schoolId"),o.optString("id")){BookNativePhotos(o,false,busy,::call,::run);if(o.optString("schoolId")==scope.siteId)BookNativeListingReport(o,busy,::call,::run)}
             Button(enabled=!busy&&(m in setOf("sale","donation")||own.isNotBlank())&&(m!="compensation"||(compensation.toLongOrNull()?:0)>0),onClick={run{
                 val p=JSONObject().args("exchangeId" to BookNativePolicy.newId(),"otherOfferId" to o.optString("id"),"targetSchoolId" to o.optString("schoolId"))
@@ -146,7 +153,7 @@ private fun BookNativeContent(host:BookExchangeNativeHost,session:NativeWorkspac
                 call("propose",p);results=emptyList();nextCursor=null;searchArgs=null;reload()
             }}){Text(t("Proposer","Propose"))}
             if(o.optBoolean("allowPartial")&&ownLot?.optBoolean("allowPartial")==true ){
-                var selected by remember(o.optString("id"),own){mutableStateOf(setOf<String>())}
+                var selected by remember(o.optString("schoolId"),o.optString("id"),own){mutableStateOf(setOf<String>())}
                 for(i in o.rows("items")){val ref=i.optString("catalogueId");Row{Checkbox(checked=ref in selected,onCheckedChange={selected=if(it)selected+ref else selected-ref});Text(i.optString("title"))}}
                 OutlinedButton(enabled=!busy&&ownSelection.isNotEmpty()&&selected.isNotEmpty(),onClick={run{
                     call("propose",bookArgs("exchangeId" to BookNativePolicy.newId(),"ownOfferId" to own,"otherOfferId" to o.optString("id"),"targetSchoolId" to o.optString("schoolId"),"partial" to bookArgs("own" to JSONArray(ownSelection.sorted()),"other" to JSONArray(selected.sorted()))));results=emptyList();reload()
