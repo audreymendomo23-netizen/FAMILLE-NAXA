@@ -3,12 +3,18 @@ import kotlinx.serialization.Serializable
 @Serializable data class NativeTransportStep(val date:String,val status:String,val reference:String)
 @Serializable data class NativeTransportReassignment(val previousCarrier:String,val previousDate:String,val previousCapacityG:Long,val carrier:String,val plannedDate:String,val capacityG:Long,val date:String,val reference:String)
 @Serializable data class NativeTransport(val id:String,val farmId:String,val orderId:String,val carrierAlias:String,val plannedDate:String,val capacityG:Long,val reference:String,val status:String="planned",val version:Int=1,val history:List<NativeTransportStep> = emptyList(),val reassignments:List<NativeTransportReassignment> = emptyList())
-@Serializable data class NativeCollectionStop(val id:String,val sourceFarmId:String,val lotId:String,val quantityG:Long,val latitudeE6:Long,val longitudeE6:Long,val source:String,val consentReference:String,val status:String="planned")
-@Serializable data class NativeCollectionEvent(val type:String,val date:String,val reference:String,val stopId:String?=null,val status:String?=null,val reason:String?=null)
+@Serializable data class NativeCollectionStop(val id:String,val sourceFarmId:String,val lotId:String,val quantityG:Long,val latitudeE6:Long,val longitudeE6:Long,val source:String,val consentReference:String,val status:String="planned",val accuracyM:Long?=null,val collectedG:Long?=null,val custody:String?=null)
+@Serializable data class NativeCollectionEvent(val type:String,val date:String,val reference:String,val stopId:String?=null,val status:String?=null,val reason:String?=null,val stopIds:List<String> = emptyList(),val quantityG:Long?=null,val handoverBy:String?=null,val custodian:String?=null,val recipient:String?=null)
 @Serializable data class NativeCollectionRoute(val id:String,val farmId:String,val carrier:String,val capacityG:Long,val plannedDate:String,val date:String,val lastDate:String,val reference:String,val status:String="planned",val version:Int=1,val stops:List<NativeCollectionStop> = emptyList(),val history:List<NativeCollectionEvent> = emptyList())
 object NativeLogistics {
  private fun ready(s:FarmState,x:NativeCollectionStop)=(Commerce.availableLot(s,x.sourceFarmId,x.lotId)?:0)>=x.quantityG
  fun plannedG(r:NativeCollectionRoute)=r.stops.fold(java.math.BigInteger.ZERO){n,x->n+java.math.BigInteger.valueOf(x.quantityG)}
+ fun suggestedOrder(stops:List<NativeCollectionStop>):List<NativeCollectionStop>{
+  if(stops.size<2)return stops.toList()
+  val pending=stops.drop(1).toMutableList();val out=mutableListOf(stops.first())
+  fun score(a:NativeCollectionStop,b:NativeCollectionStop):Long{val dy=a.latitudeE6-b.latitudeE6;val raw=kotlin.math.abs(a.longitudeE6-b.longitudeE6);val dx=minOf(raw,360000000L-raw);return dx*dx+dy*dy}
+  while(pending.isNotEmpty()){var best=0;for(i in 1 until pending.size)if(score(out.last(),pending[i])<score(out.last(),pending[best]))best=i;out.add(pending.removeAt(best))};return out
+ }
  private fun collection(s:FarmState,c:FarmCommand):FarmResult{
   fun no()=FarmResult(null,"INVALID_COLLECTION_ROUTE")
   val rows=s.nativeCollectionRoutes;val r=rows.find{it.id==c.entityId&&it.farmId==c.farmId}
@@ -21,14 +27,27 @@ object NativeLogistics {
    var stops=r.stops;var status=r.status
    val entry=when(c.kind){
     "logistics.route.add"->{
-     if(status!="planned"||stops.size>=50||s.farms.none{it.id==c.plotId}||c.quantity==null||c.quantity !in 1..9007199254740991L||!label(c.buyerAlias)||c.careSpread!="consented"||c.type !in setOf("manual","gps_declared")||c.studioValue !in -90000000L..90000000L||c.studioSecond !in -180000000L..180000000L||plannedG(r)+java.math.BigInteger.valueOf(c.quantity)>java.math.BigInteger.valueOf(r.capacityG))return no()
-     val stop=NativeCollectionStop(c.id,c.plotId,c.lotId,c.quantity,c.studioValue,c.studioSecond,c.type,c.buyerAlias.trim())
+     if(status!="planned"||stops.size>=50||s.farms.none{it.id==c.plotId}||c.quantity==null||c.quantity !in 1..9007199254740991L||!label(c.buyerAlias)||c.careSpread!="consented"||c.type !in setOf("manual","gps_declared","device_position")||c.type=="device_position"&&(c.locationAccuracyM?:0L) !in 1..100000L||c.studioValue !in -90000000L..90000000L||c.studioSecond !in -180000000L..180000000L||plannedG(r)+java.math.BigInteger.valueOf(c.quantity)>java.math.BigInteger.valueOf(r.capacityG))return no()
+     val stop=NativeCollectionStop(c.id,c.plotId,c.lotId,c.quantity,c.studioValue,c.studioSecond,c.type,c.buyerAlias.trim(),accuracyM=if(c.type=="device_position")c.locationAccuracyM else null)
      val h=s.events.find{it.id==stop.lotId&&it.farmId==stop.sourceFarmId&&it.type=="harvest"&&it.unit=="g"}?:return no()
      if(h.date>r.plannedDate||!ready(s,stop)||rows.any{t->t.status in setOf("planned","started")&&t.stops.any{it.sourceFarmId==stop.sourceFarmId&&it.lotId==stop.lotId}})return no()
      stops=stops+stop;NativeCollectionEvent("add_stop",c.date,c.reference.trim(),stopId=stop.id)
     }
+    "logistics.route.optimize"->{
+     if(status!="planned"||stops.size<3)return no();val ordered=suggestedOrder(stops);if(ordered==stops)return no();stops=ordered;NativeCollectionEvent("reorder",c.date,c.reference.trim(),stopIds=ordered.map{it.id})
+    }
+    "logistics.route.pickup"->{
+     val stop=stops.find{it.id==c.offerId}?:return no();val q=c.quantity?:return no()
+     if(status!="started"||stop.status!="visited"||stop.collectedG!=null||q !in 1..stop.quantityG||!label(c.name)||!label(c.buyerAlias)||(Commerce.availableLot(s,stop.sourceFarmId,stop.lotId)?:0)<q)return no()
+     stops=stops.map{if(it.id==stop.id)it.copy(collectedG=q,custody="in_transit")else it};NativeCollectionEvent("pickup",c.date,c.reference.trim(),stopId=stop.id,quantityG=q,handoverBy=c.name.trim(),custodian=c.buyerAlias.trim())
+    }
+    "logistics.route.handover"->{
+     val stop=stops.find{it.id==c.offerId}?:return no()
+     if(status!="started"||stop.custody!="in_transit"||!label(c.name)||c.quantity!=stop.collectedG||NativeRecall.held(s,stop.sourceFarmId,stop.lotId))return no()
+     stops=stops.map{if(it.id==stop.id)it.copy(custody="handed_over_declared")else it};NativeCollectionEvent("handover",c.date,c.reference.trim(),stopId=stop.id,quantityG=stop.collectedG,recipient=c.name.trim())
+    }
     "logistics.route.step"->{
-     status=when{c.type=="started"&&status=="planned"&&stops.isNotEmpty()&&c.date>=r.plannedDate&&stops.all{ready(s,it)}->"started";c.type=="cancelled"&&status=="planned"->"cancelled";c.type=="closed"&&status=="started"&&stops.all{it.status!="planned"}->"closed";else->return no()}
+     status=when{c.type=="started"&&status=="planned"&&stops.isNotEmpty()&&c.date>=r.plannedDate&&stops.all{ready(s,it)}->"started";c.type=="cancelled"&&status=="planned"->"cancelled";c.type=="closed"&&status=="started"&&stops.all{it.status!="planned"&&it.custody!="in_transit"}->"closed";else->return no()}
      NativeCollectionEvent("route_step",c.date,c.reference.trim(),status=status)
     }
     "logistics.route.visit"->{
