@@ -6,10 +6,16 @@ import {createWorkspaceHttp} from './duo-workspace-http.mjs';
 import {createWorkspaceDirectory} from './duo-workspace-directory.mjs';
 import {identityBusinessAuthorizer} from './duo-business-postgres.mjs';
 // Host factory: cookie resolver and pools are deliberately not provisioned by this module.
-export function createProfessionalHttp({appId,origin,authClient,issuer,pool,businessPool,readCredential,commandHandler,executeBusiness,loadP04Status,loadConflictCenter,ackConflict,loadTaskDashboard,taskActions,taskPool,clock=Date.now}={}){
+export function createProfessionalHttp({appId,origin,authClient,issuer,pool,businessPool,readCredential,commandHandler,executeBusiness,loadP04Status,loadConflictCenter,ackConflict,loadTaskDashboard,taskActions,taskPool,allowNativeTaskActions=false,clock=Date.now}={}){
  // Explicit opt-in; never fall back to a synthetic ledger when the configured database fails.
  if(taskPool){const service=createDuoTaskPostgres({pool:taskPool,clock});taskActions=service;loadTaskDashboard=service.dashboard}
- const directory=createWorkspaceDirectory({appId,authClient,issuer,pool,businessPool,readCredential,enableP04Status:typeof loadP04Status==='function',enableConflictCenter:typeof loadConflictCenter==='function',enableConflictAck:typeof ackConflict==='function',enableTaskDashboard:typeof loadTaskDashboard==='function'||typeof taskActions?.list==='function'&&typeof taskActions?.execute==='function',clock});
+ const credentialReader=async(req,app)=>{
+  if(new URL(req.url).pathname!=='/api/duo/task-actions'||req.headers.get('x-duo-native')!=='1')return readCredential(req,app);
+  if(!allowNativeTaskActions)return null;
+  const token=/^Bearer ([A-Za-z0-9._-]{20,8192})$/.exec(req.headers.get('authorization')??'')?.[1],organizationId=req.headers.get('x-duo-organization'),siteId=req.headers.get('x-duo-site');
+  if(!token)return null;return {token,organizationId,siteId};
+ };
+ const directory=createWorkspaceDirectory({appId,authClient,issuer,pool,businessPool,readCredential:credentialReader,enableP04Status:typeof loadP04Status==='function',enableConflictCenter:typeof loadConflictCenter==='function',enableConflictAck:typeof ackConflict==='function',enableTaskDashboard:typeof loadTaskDashboard==='function'||typeof taskActions?.list==='function'&&typeof taskActions?.execute==='function',clock});
  const json=(x,status=200)=>new Response(JSON.stringify(x),{status,headers:{'content-type':'application/json','cache-control':'no-store, private','x-content-type-options':'nosniff'}});
  return async req=>{
   const url=new URL(req.url);
