@@ -2,7 +2,7 @@ package cm.naxa.kultiva
 import kotlinx.serialization.Serializable
 @Serializable data class NativeBatch(val id:String,val farmId:String,val lotId:String,val product:String,val inputG:Long,val outputG:Long,val date:String,val reference:String,val quality:String="held",val version:Int=1,val reviewReference:String?=null,val reviewDate:String?=null)
 @Serializable data class NativeCold(val id:String,val farmId:String,val batchId:String,val date:String,val temperatureDeciC:Long,val reference:String)
-@Serializable data class NativeFoodStorageHistory(val type:String,val date:String,val reference:String,val quantityG:Long,val expectedG:Long?=null,val differenceG:Long?=null,val countReference:String?=null,val reason:String?=null,val lossReference:String?=null,val ledgerId:String?=null,val amountXaf:Long?=null,val decision:String?=null,val inspector:String?=null,val evidenceReference:String?=null,val inspectionReference:String?=null,val approver:String?=null,val temperatureDeciC:Long?=null,val observer:String?=null,val source:String?=null,val compliance:String?=null)
+@Serializable data class NativeFoodStorageHistory(val type:String,val date:String,val reference:String,val quantityG:Long,val expectedG:Long?=null,val differenceG:Long?=null,val countReference:String?=null,val reason:String?=null,val lossReference:String?=null,val ledgerId:String?=null,val amountXaf:Long?=null,val decision:String?=null,val inspector:String?=null,val evidenceReference:String?=null,val inspectionReference:String?=null,val approver:String?=null,val temperatureDeciC:Long?=null,val observer:String?=null,val source:String?=null,val compliance:String?=null,val incidentReference:String?=null,val temperatureReference:String?=null,val originLotId:String?=null,val originFarmId:String?=null)
 @Serializable data class NativeFoodStorage(val id:String,val farmId:String,val sourceKind:String,val sourceId:String,val location:String,val initialG:Long,val remainingG:Long,val date:String,val lastDate:String,val reference:String,val version:Int=1,val history:List<NativeFoodStorageHistory> = emptyList(),val lossG:Long=0,val originFarmId:String?=null,val originLotId:String?=null,val collectionRouteId:String?=null,val collectionStopId:String?=null,val quarantine:Boolean=false)
 @Serializable data class NativeFoodWarehouseHistory(val capacityG:Long,val date:String,val reference:String)
 @Serializable data class NativeFoodWarehouse(val id:String,val farmId:String,val name:String,val capacityG:Long,val date:String,val reference:String,val version:Int=1,val history:List<NativeFoodWarehouseHistory> = emptyList())
@@ -27,7 +27,12 @@ object NativeFactory{
   val entries=s.ledgerEntries.filter{it.farmId==x.farmId}
   return if(entries.any{it.id==link.ledgerId}&&entries.none{it.reversalOf==link.ledgerId})"linked_declared" else "reversed_or_missing"
  }
+ fun activeIncident(x:NativeFoodStorage)=x.history.lastOrNull{h->h.type=="conservation_incident"&&x.history.none{it.type=="conservation_close"&&it.incidentReference==h.reference}}
+ fun incidentOrigin(s:FarmState,x:NativeFoodStorage):String?=when(x.sourceKind){"harvest"->x.sourceId;"batch"->s.nativeBatches.find{it.farmId==x.farmId&&it.id==x.sourceId}?.lotId;else->null}
+ fun conservationHeld(s:FarmState,farmId:String,lotId:String)=s.nativeFoodStorage.any{it.farmId==farmId&&incidentOrigin(s,it)==lotId&&activeIncident(it)!=null}
  fun storageBlocked(s:FarmState,x:NativeFoodStorage):Boolean{
+  val origin=x.originLotId?:incidentOrigin(s,x)
+  if(activeIncident(x)!=null||origin!=null&&conservationHeld(s,x.originFarmId?:x.farmId,origin))return true
   if(x.sourceKind=="collection"||x.quarantine)return true
   val b=if(x.sourceKind=="batch")s.nativeBatches.find{it.id==x.sourceId&&it.farmId==x.farmId}else null
   return NativeRecall.held(s,x.farmId,b?.lotId?:x.sourceId)||(x.sourceKind=="batch"&&b?.quality!="released_declared")
@@ -54,6 +59,21 @@ object NativeFactory{
     "factory.storage.temperature"->{
      if(x.remainingG<=0||c.studioSecond !in -1000L..1000L||!label(c.name)||!label(c.offerId))return no()
      NativeFoodStorageHistory("temperature",c.date,c.reference.trim(),x.remainingG,evidenceReference=c.offerId.trim(),temperatureDeciC=c.studioSecond,observer=c.name.trim(),source="declared",compliance="not_assessed")
+    }
+    "factory.storage.incident"->{
+     val measurement=x.history.find{it.type=="temperature"&&it.reference==c.offerId}?:return no()
+     if(x.remainingG<=0||activeIncident(x)!=null||x.history.any{it.type=="conservation_incident"&&it.temperatureReference==measurement.reference}||!label(c.name)||!label(c.buyerAlias)||!label(c.plotId))return no()
+     NativeFoodStorageHistory("conservation_incident",c.date,c.reference.trim(),x.remainingG,reason=c.buyerAlias.trim(),evidenceReference=c.plotId.trim(),temperatureDeciC=measurement.temperatureDeciC,observer=c.name.trim(),temperatureReference=measurement.reference,originLotId=incidentOrigin(s,x)?:x.originLotId,originFarmId=x.originFarmId?:x.farmId)
+    }
+    "factory.storage.incidentReview"->{
+     val incident=activeIncident(x)?:return no();val measurement=x.history.find{it.type=="temperature"&&it.reference==c.offerId}?:return no()
+     if(c.lotId!=incident.reference||x.history.indexOf(measurement)<=x.history.indexOf(incident)||c.type !in setOf("maintain_hold","reviewed_declared")||!label(c.name)||c.name.trim().equals(incident.observer,ignoreCase=true)||!label(c.buyerAlias)||!label(c.plotId)||x.remainingG<=0)return no()
+     NativeFoodStorageHistory("conservation_review",c.date,c.reference.trim(),x.remainingG,reason=c.buyerAlias.trim(),decision=c.type,inspector=c.name.trim(),evidenceReference=c.plotId.trim(),incidentReference=incident.reference,temperatureReference=measurement.reference)
+    }
+    "factory.storage.incidentClose"->{
+     val incident=activeIncident(x)?:return no();val review=x.history.lastOrNull()?:return no()
+     if(c.lotId!=incident.reference||review.type!="conservation_review"||review.incidentReference!=incident.reference||review.reference!=c.offerId||review.decision!="reviewed_declared"||review.quantityG!=x.remainingG||!label(c.name)||c.name.trim().equals(incident.observer,ignoreCase=true)||c.name.trim().equals(review.inspector,ignoreCase=true)||!label(c.buyerAlias)||!label(c.plotId)||x.remainingG<=0)return no()
+     NativeFoodStorageHistory("conservation_close",c.date,c.reference.trim(),x.remainingG,reason=c.buyerAlias.trim(),evidenceReference=c.plotId.trim(),inspectionReference=review.reference,approver=c.name.trim(),incidentReference=incident.reference,compliance="not_assessed")
     }
     "factory.storage.inspect"->{
      if(x.collectionStopId==null||!x.quarantine||x.remainingG<=0||q!=x.remainingG||c.type !in setOf("acceptable_declared","rejected_declared")||!label(c.name)||!label(c.offerId)||!label(c.buyerAlias))return no()

@@ -1,5 +1,6 @@
 import {boundary} from './geo.mjs';
-import {lotAvailability,lotTrace,lotHeld} from './market.mjs';
+import {lotAvailability,lotTrace,lotHeld,formalLotRecall,conservationLotHeld,activeStorageIncident,incidentOrigin} from './market.mjs';
+export {activeStorageIncident} from './market.mjs';
 const id=x=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(x);
 const label=x=>typeof x==='string'&&x.trim().length>0&&x.trim().length<=120;
 const pos=x=>Number.isSafeInteger(x)&&x>0;
@@ -9,6 +10,9 @@ const no=reason=>({ok:false,reason});
 export const supplyState=s=>({boundaries:s.boundaries??[],batches:s.batches??[],coldEvents:s.coldEvents??[],equipment:s.equipment??[],bookings:s.bookings??[]});
 // Food store is a reservation of canonical harvest/output, not another receipt or sale.
 export function foodStorageStatus(s,row){
+ const origin=incidentOrigin(s,row);
+ if(formalLotRecall(s,row.originFarmId??row.farmId,row.originLotId??origin??row.sourceId))return {blocked:true,quality:'held_by_recall'};
+ if(activeStorageIncident(row)||conservationLotHeld(s,row.originFarmId??row.farmId,row.originLotId??origin))return {blocked:true,quality:'held_by_conservation_incident'};
  if(row.sourceKind==='collection'||row.quarantine===true)return {blocked:true,quality:lotHeld(s,row.originFarmId??row.farmId,row.originLotId??row.sourceId)?'held_by_recall':row.history.filter(h=>h.type==='quality_inspection').at(-1)?.decision==='acceptable_declared'?'reviewed_declared_still_held':'receipt_quarantine_declared'};
  const batch=row.sourceKind==='batch'?(s.batches??[]).find(x=>x.id===row.sourceId&&x.farmId===row.farmId):null;
  const held=lotHeld(s,row.farmId,batch?.lotId??row.sourceId);
@@ -57,6 +61,18 @@ function applyFoodStorage(s,c,p){
   }else if(c.kind==='batch.storageTemperature'){
    if(x.remainingG<=0||!Number.isSafeInteger(p.temperatureDeciC)||p.temperatureDeciC< -1000||p.temperatureDeciC>1000||!label(p.observer)||!label(p.evidenceReference))return no('INVALID_STORAGE_TEMPERATURE');
    entry={type:'temperature',quantityG:x.remainingG,temperatureDeciC:p.temperatureDeciC,observer:p.observer.trim(),evidenceReference:p.evidenceReference.trim(),source:'declared',compliance:'not_assessed'};
+  }else if(c.kind==='batch.storageIncident'){
+   const measurement=x.history.find(h=>h.type==='temperature'&&h.reference===p.temperatureReference);
+   if(x.remainingG<=0||activeStorageIncident(x)||!measurement||x.history.some(h=>h.type==='conservation_incident'&&h.temperatureReference===measurement.reference)||!label(p.observer)||!label(p.reason)||!label(p.evidenceReference))return no('INVALID_CONSERVATION_INCIDENT');
+   entry={type:'conservation_incident',quantityG:x.remainingG,temperatureReference:measurement.reference,temperatureDeciC:measurement.temperatureDeciC,observer:p.observer.trim(),reason:p.reason.trim(),evidenceReference:p.evidenceReference.trim(),originLotId:incidentOrigin(s,x)??x.originLotId??null,originFarmId:x.originFarmId??x.farmId};
+  }else if(c.kind==='batch.storageIncidentReview'){
+   const incident=activeStorageIncident(x),measurement=x.history.find(h=>h.type==='temperature'&&h.reference===p.temperatureReference);
+   if(!incident||p.incidentReference!==incident.reference||!measurement||x.history.indexOf(measurement)<=x.history.indexOf(incident)||!['maintain_hold','reviewed_declared'].includes(p.decision)||!label(p.inspector)||foodKey(p.inspector)===foodKey(incident.observer)||!label(p.reason)||!label(p.evidenceReference)||x.remainingG<=0)return no('INVALID_CONSERVATION_REVIEW');
+   entry={type:'conservation_review',quantityG:x.remainingG,incidentReference:incident.reference,temperatureReference:measurement.reference,decision:p.decision,inspector:p.inspector.trim(),reason:p.reason.trim(),evidenceReference:p.evidenceReference.trim()};
+  }else if(c.kind==='batch.storageIncidentClose'){
+   const incident=activeStorageIncident(x),review=x.history.at(-1);
+   if(!incident||p.incidentReference!==incident.reference||review?.type!=='conservation_review'||review.incidentReference!==incident.reference||review.reference!==p.inspectionReference||review.decision!=='reviewed_declared'||review.quantityG!==x.remainingG||!label(p.approver)||[incident.observer,review.inspector].some(v=>foodKey(v)===foodKey(p.approver))||!label(p.reason)||!label(p.evidenceReference)||x.remainingG<=0)return no('INVALID_CONSERVATION_CLOSE');
+   entry={type:'conservation_close',quantityG:x.remainingG,incidentReference:incident.reference,inspectionReference:review.reference,approver:p.approver.trim(),reason:p.reason.trim(),evidenceReference:p.evidenceReference.trim(),compliance:'not_assessed'};
   }else if(c.kind==='batch.storageInspect'){
    if(!x.collectionStopId||!x.quarantine||x.remainingG<=0||p.quantityG!==x.remainingG||!['acceptable_declared','rejected_declared'].includes(p.decision)||!label(p.inspector)||!label(p.evidenceReference)||!label(p.reason))return no('QUALITY_INSPECTION_REQUIRED');
    entry={type:'quality_inspection',quantityG:x.remainingG,decision:p.decision,inspector:p.inspector.trim(),evidenceReference:p.evidenceReference.trim(),reason:p.reason.trim()};
@@ -88,7 +104,7 @@ export function applySupply(s,c){
  const prior=s.outbox.find(x=>x.id===c.id);if(prior)return JSON.stringify(canon(prior.command))===JSON.stringify(canon(c))?{ok:true,state:s,duplicate:true}:no('EVENT_ID_COLLISION');
  if(!s.farms.some(x=>x.id===c.farmId))return no('UNKNOWN_FARM');
  const p=c.payload??{};if(['batch.warehouseCreate','batch.warehouseResize'].includes(c.kind))return applyFoodWarehouse(s,c,p);
- if(['batch.storageIn','batch.storageOut','batch.storageCount','batch.storageApproveLoss','batch.storageLinkLoss','batch.storageInspect','batch.storageReleaseReturn','batch.storageTemperature'].includes(c.kind))return applyFoodStorage(s,c,p);
+ if(['batch.storageIn','batch.storageOut','batch.storageCount','batch.storageApproveLoss','batch.storageLinkLoss','batch.storageInspect','batch.storageReleaseReturn','batch.storageTemperature','batch.storageIncident','batch.storageIncidentReview','batch.storageIncidentClose'].includes(c.kind))return applyFoodStorage(s,c,p);
  const n=supplyState(s);
  const get=(k,eid=c.entityId)=>n[k].find(x=>x.id===eid&&x.farmId===c.farmId);
  const fresh=k=>c.expectedVersion===0&&!n[k].some(x=>x.id===c.entityId);

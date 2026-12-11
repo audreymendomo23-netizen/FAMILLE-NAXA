@@ -30,3 +30,18 @@ test('LOG-03 G1 food storage temperature is scoped, versioned, evidence-linked a
  add(temp);const x=s.foodStorage[0];assert.equal(x.history[0].temperatureDeciC,-1000);assert.equal(x.history[0].compliance,'not_assessed');assert.equal(x.remainingG,300);assert.equal(foodStorageStatus(s,x).blocked,true);assert.equal(reduceLocal(s,temp).duplicate,true);
  deny({...temp,id:'new',expectedVersion:2});add({...temp,id:'next',expectedVersion:2,payload:{...temp.payload,reference:'T2',temperatureDeciC:1000}});assert.equal(s.foodStorage[0].history.length,2);assert.equal(verifyLocalSnapshot(s),true);
 });
+
+test('LOG-03 FACT-02 TRACE-03 conservation incident propagates to canonical lot, requires fresh evidence and distinct human aliases',()=>{
+ let s=initial();const c=(kind,id,entityId,payload,expectedVersion=0,farmId='f')=>({kind,id,entityId,payload,expectedVersion,farmId});const add=x=>{const r=reduceLocal(s,x);assert.equal(r.ok,true,x.kind+': '+r.reason);s=r.state};const deny=x=>{const before=JSON.stringify(s);assert.equal(reduceLocal(s,x).ok,false);assert.equal(JSON.stringify(s),before)};
+ add(c('farm.create','f','f',{name:'F',structure:'individual'}));add(c('farm.create','g','g',{name:'G',structure:'individual'},0,'g'));add(c('plot.create','p','p',{name:'P',areaM2:10}));add(c('cycle.create','c','c',{plotId:'p',crop:'Maïs',start:'2026-12-01'}));add(c('event.record','h','h',{cycleId:'c',type:'harvest',date:'2026-12-02',note:'H',quantity:1000,unit:'g'}));
+ add(c('batch.create','b','b',{lotId:'h',product:'Farine',date:'2026-12-03',inputG:400,outputG:300,reference:'B'}));add(c('batch.review','r','b',{decision:'released_declared',reference:'R'},1));
+ for(const [id,kind,source,q] of [['s','batch','b',300],['hstore','harvest','h',200]])add(c('batch.storageIn',id,id,{sourceKind:kind,sourceId:source,quantityG:q,location:'A',date:'2026-12-03',reference:id,confirm:true}));
+ const event=(kind,id,v,p)=>c('batch.storage'+kind,id,'s',{date:'2026-12-04',reference:id,confirm:true,...p},v);
+ const temperature=(id,v)=>event('Temperature',id,v,{temperatureDeciC:80,observer:'A',evidenceReference:'probe'});
+ add(temperature('t1',1));const incident=event('Incident','inc',2,{temperatureReference:'t1',observer:'A',reason:'écart déclaré',evidenceReference:'e1'});
+ deny({...incident,farmId:'g'});deny({...incident,payload:{...incident.payload,temperatureReference:'missing'}});add(incident);assert.equal(lotAvailability(s,'f','h').availableG,0);assert.ok(s.foodStorage.every(x=>foodStorageStatus(s,x).blocked));
+ deny(event('Out','out',3,{quantityG:1}));deny(c('offer.create','offer','offer',{lotId:'h',title:'H',quantityG:1,priceXafPerKg:1000}));
+ const review=event('IncidentReview','review',3,{incidentReference:'inc',temperatureReference:'t1',inspector:'B',decision:'reviewed_declared',reason:'contrôle',evidenceReference:'e2'});deny(review);add(temperature('t2',3));
+ const r2={...review,expectedVersion:4,payload:{...review.payload,temperatureReference:'t2'}};deny({...r2,payload:{...r2.payload,inspector:'a'}});add(r2);
+ const close=event('IncidentClose','close',5,{incidentReference:'inc',inspectionReference:'review',approver:'C',reason:'revue',evidenceReference:'e3'});deny({...close,payload:{...close.payload,approver:'b'}});add(close);assert.equal(lotAvailability(s,'f','h').availableG,400);assert.ok(s.foodStorage.every(x=>!foodStorageStatus(s,x).blocked));assert.deepEqual(s.foodStorage.map(x=>x.remainingG),[300,200]);assert.equal(verifyLocalSnapshot(s),true);
+});

@@ -37,6 +37,7 @@ private fun factoryId()=UUID.randomUUID().toString()
    x.history.filter{it.type=="temperature"}.forEach{h->Text(h.date+" · "+((h.temperatureDeciC?:0L)/10.0)+" °C · "+h.observer+" · "+h.evidenceReference+" · "+h.reference+" · conformité non évaluée")}
    if(x.remainingG>0)OutlinedButton(enabled=enabled&&confirmStorage,onClick={submit(FarmCommand(factoryId(),"factory.storage.temperature",farmId,x.id,date=date,reference=reference,name=coldObserver,offerId=coldEvidence,studioSecond=temp.toLongOrNull()?:Long.MIN_VALUE,structure="confirmed",expectedVersion=x.version));confirmStorage=false}){Text("Consigner température du lot "+x.location)}
    val last=x.history.lastOrNull()
+   if(x.remainingG>0)NativeConservationIncidentPanel(x,farmId,date,reference,enabled&&confirmStorage){command->submit(command);confirmStorage=false}
    if(x.collectionStopId!=null&&x.quarantine&&x.remainingG>0)NativeReceiptQualityPanel(x,farmId,date,reference,enabled&&confirmStorage){command->submit(command);confirmStorage=false}
    if(last?.type=="count"&&(last.differenceG?:0)<0)OutlinedButton(enabled=enabled&&confirmStorage,onClick={submit(FarmCommand(factoryId(),"factory.storage.approveLoss",farmId,x.id,name=lossReason,offerId=last.reference,date=date,reference=reference,structure="confirmed",expectedVersion=x.version));confirmStorage=false}){Text("Approuver la perte déclarée")}
    if(last?.type=="count"&&(last.differenceG?:0)>0)Text("Surplus à investiguer : aucune création de stock.")
@@ -66,4 +67,21 @@ private fun factoryId()=UUID.randomUUID().toString()
  val review=x.history.lastOrNull()
  if(x.sourceKind=="harvest"&&review?.type=="quality_inspection"&&review.decision=="acceptable_declared")OutlinedButton(enabled=enabled,onClick={submit(FarmCommand(factoryId(),"factory.storage.releaseReturn",farmId,x.id,name=actor,offerId=review.reference,buyerAlias=reason,date=date,reference=reference,structure="confirmed",expectedVersion=x.version))}){Text("Lever localement l’isolement du retour")}
  if(x.sourceKind=="collection")Text("Stock tiers bloqué : transfert de propriété et autorisation non établis.")
+}
+
+@Composable private fun NativeConservationIncidentPanel(x:NativeFoodStorage,farmId:String,date:String,reference:String,enabled:Boolean,submit:(FarmCommand)->Unit){
+ var actor by rememberSaveable(x.id){mutableStateOf("")};var evidence by rememberSaveable(x.id){mutableStateOf("")};var reason by rememberSaveable(x.id){mutableStateOf("")}
+ val incident=NativeFactory.activeIncident(x);val last=x.history.lastOrNull();val temperatures=x.history.filter{it.type=="temperature"}
+ x.history.filter{it.type.startsWith("conservation_")}.forEach{Text(it.date+" · "+it.type+" · "+it.reference+" · "+it.reason+" · "+it.evidenceReference)}
+ if(temperatures.isNotEmpty()){
+  Text("Incidents de conservation · blocage local, aucune certification")
+  OutlinedTextField(actor,{actor=it.take(120)},label={Text("Alias responsable")});OutlinedTextField(evidence,{evidence=it.take(120)},label={Text("Référence preuve")});OutlinedTextField(reason,{reason=it.take(120)},label={Text("Motif / constat")})
+  fun command(kind:String,link:String,decision:String="",incidentRef:String=""){submit(FarmCommand(factoryId(),kind,farmId,x.id,name=actor,plotId=evidence,buyerAlias=reason,offerId=link,lotId=incidentRef,type=decision,date=date,reference=reference,structure="confirmed",expectedVersion=x.version))}
+  if(incident==null)temperatures.filter{h->x.history.none{it.type=="conservation_incident"&&it.temperatureReference==h.reference}}.forEach{h->OutlinedButton(enabled=enabled,onClick={command("factory.storage.incident",h.reference)}){Text("Déclarer incident · "+h.reference)}}
+  else{
+   Text("Incident actif "+incident.reference+" · sortie bloquée")
+   temperatures.filter{x.history.indexOf(it)>x.history.indexOf(incident)}.forEach{h->listOf("maintain_hold" to "Maintenir le blocage","reviewed_declared" to "Revue déclarée favorable").forEach{(v,label)->OutlinedButton(enabled=enabled,onClick={command("factory.storage.incidentReview",h.reference,v,incident.reference)}){Text(label+" · "+h.reference)}}}
+   if(last?.type=="conservation_review"&&last.decision=="reviewed_declared")OutlinedButton(enabled=enabled,onClick={command("factory.storage.incidentClose",last.reference,incidentRef=incident.reference)}){Text("Clôturer le blocage conservatoire local")}
+  }
+ }
 }

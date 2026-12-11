@@ -1,4 +1,4 @@
-import {supplyState,passport,foodStorageStatus,foodWarehouseUsed,foodLossLedgerStatus} from './supply.mjs';
+import {supplyState,passport,foodStorageStatus,foodWarehouseUsed,foodLossLedgerStatus,activeStorageIncident} from './supply.mjs';
 import {lotAvailability} from './market.mjs';
 const el=(tag,value)=>{const x=document.createElement(tag);if(value!==undefined)x.textContent=value;return x};
 const opened=new Set();
@@ -36,7 +36,21 @@ export function mountSupply(host,s,commit,enabled){
    for(const h of row.history)if(h.type==='count')d.append(el('p',h.date+' · comptage '+h.observedG+' g · écart '+h.differenceG+' g · '+h.reference));
    for(const h of row.history.filter(h=>h.type==='temperature'))d.append(el('p',h.date+' · '+(h.temperatureDeciC/10)+' °C · '+h.observer+' · '+h.evidenceReference+' · '+h.reference+' · conformité non évaluée'));
    if(row.remainingG>0)form(d,'Relevé de température du lot · '+row.location,[num('temperatureDeciC','Température (dixièmes °C)'),['observer','Alias observateur'],['evidenceReference','Référence du relevé'],day('date','Date'),['reference','Référence unique'],['confirm','Confirmer',[['no','Non'],['yes','Oui']]]],v=>send('batch.storageTemperature',farm.id,row.id,{...v,temperatureDeciC:String(v.temperatureDeciC).trim()===''?null:Number(v.temperatureDeciC),confirm:v.confirm==='yes'},row.version));
-   const last=row.history.at(-1);
+   const last=row.history.at(-1),incident=activeStorageIncident(row);
+   for(const h of row.history.filter(h=>h.type.startsWith('conservation_')))d.append(el('p',h.date+' · '+h.type+' · '+h.reference+' · '+h.reason+' · '+h.evidenceReference));
+   if(row.remainingG>0){
+    const temperatures=row.history.filter(h=>h.type==='temperature');
+    const common=[['actor','Alias responsable'],['reason','Motif / constat'],['evidenceReference','Référence preuve'],day('date','Date'),['reference','Référence décision'],['confirm','Confirmer',[['no','Non'],['yes','Oui']]]];
+    const sendIncident=(kind,v,extra)=>send(kind,farm.id,row.id,{...v,...extra,confirm:v.confirm==='yes'},row.version);
+    const unused=temperatures.filter(h=>!row.history.some(z=>z.type==='conservation_incident'&&z.temperatureReference===h.reference));
+    if(!incident&&unused.length)form(d,'Déclarer incident de conservation et bloquer la sortie',[['temperatureReference','Relevé concerné',opts(unused.map(h=>({...h,id:h.reference})),h=>h.reference+' · '+h.temperatureDeciC/10+' °C')],...common],v=>sendIncident('batch.storageIncident',v,{observer:v.actor}));
+    if(incident){
+     d.append(el('p','Incident actif '+incident.reference+' · blocage conservatoire · aucune certification.'));
+     const fresh=temperatures.filter(h=>row.history.indexOf(h)>row.history.indexOf(incident));
+     if(fresh.length)form(d,'Revue humaine de l’incident',[['temperatureReference','Nouveau relevé',opts(fresh.map(h=>({...h,id:h.reference})),h=>h.reference)],['decision','Décision',[['maintain_hold','Maintenir le blocage'],['reviewed_declared','Revue déclarée favorable']]],...common],v=>sendIncident('batch.storageIncidentReview',v,{inspector:v.actor,incidentReference:incident.reference}));
+     if(last?.type==='conservation_review'&&last.decision==='reviewed_declared')form(d,'Clôturer le blocage conservatoire local (pas une certification)',common,v=>sendIncident('batch.storageIncidentClose',v,{approver:v.actor,incidentReference:incident.reference,inspectionReference:last.reference}));
+    }
+   }
    if(row.collectionStopId&&row.quarantine&&row.remainingG>0){
     form(d,'Contrôle qualité déclaré · '+row.location,[['decision','Constat',[['acceptable_declared','Acceptable déclaré'],['rejected_declared','Rejet déclaré']]],['inspector','Alias contrôleur'],['evidenceReference','Référence preuve externe'],['reason','Observations'],day('date','Date'),['reference','Référence contrôle'],['confirm','Confirmer',[['no','Non'],['yes','Oui']]]],v=>send('batch.storageInspect',farm.id,row.id,{...v,quantityG:row.remainingG,confirm:v.confirm==='yes'},row.version));
     if(row.sourceKind==='harvest'&&last?.type==='quality_inspection'&&last.decision==='acceptable_declared')form(d,'Lever localement l’isolement du retour (pas une certification sanitaire)',[['approver','Alias approbateur distinct'],['reason','Motif'],day('date','Date'),['reference','Référence décision'],['confirm','Confirmer',[['no','Non'],['yes','Oui']]]],v=>send('batch.storageReleaseReturn',farm.id,row.id,{...v,inspectionReference:last.reference,confirm:v.confirm==='yes'},row.version));

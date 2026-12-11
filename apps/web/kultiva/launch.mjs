@@ -2063,7 +2063,7 @@ export function applyLaunch(s,c){
   const previous=x.transportStatus??'planned',allowed={planned:['dispatched','cancelled'],dispatched:['received','returned']};
   if(!allowed[previous]?.includes(p.to)||(x.transportHistory??[]).some(y=>y.date>p.date)||(x.reassignments??[]).some(y=>y.date>p.date))return reject('INVALID_TRANSPORT_TRANSITION');
   const order=candidates(s,c.farmId,'order').find(y=>y.id===x.fields.f0);
-  const held=order&&rows.some(y=>y.farmId===c.farmId&&y.domain==='recall'&&y.status==='reviewed_local'&&y.fields.f0===order.lotId);
+  const held=order&&lotHeld(s,c.farmId,order.lotId);
   if(!order||p.to==='dispatched'&&(!['reserved','partial'].includes(order.state)||held||!Number.isSafeInteger(x.fields.f3)||x.fields.f3<order.quantityG-deliveredQuantity(order)||rows.some(y=>y.id!==x.id&&y.farmId===c.farmId&&y.domain==='transport'&&y.fields.f0===order.id&&y.transportStatus==='dispatched'))||p.to==='received'&&(order.state!=='delivered'||held))return reject('TRANSPORT_ORDER_NOT_READY');
   next=rows.map(y=>y.id===x.id?{...y,transportStatus:p.to,transportHistory:[...(x.transportHistory??[]),{date:p.date,status:p.to,reference:p.reference.trim()}],version:y.version+1}:y);
  }else if(c.kind==='launch.closeVote'){
