@@ -5,6 +5,9 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.unit.dp
 import java.util.UUID
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 @Composable fun NativeProductionPanel(s:FarmState,farmId:String,enabled:Boolean,submit:(FarmCommand)->Unit){
  var date by rememberSaveable{mutableStateOf("")};var ref by rememberSaveable{mutableStateOf("")};var confirmed by rememberSaveable{mutableStateOf(false)}
  var status by rememberSaveable{mutableStateOf("search")};var variety by rememberSaveable{mutableStateOf("")};var supplier by rememberSaveable{mutableStateOf("")};var seedLot by rememberSaveable{mutableStateOf("")};var expiry by rememberSaveable{mutableStateOf("")};var nextCrop by rememberSaveable{mutableStateOf("")};var action by rememberSaveable{mutableStateOf("rotation")}
@@ -100,6 +103,7 @@ import java.util.UUID
 
 @Composable private fun NativeProductionOperationsPanel(s:FarmState,farmId:String,enabled:Boolean,submit:(FarmCommand)->Unit){
  val uri=androidx.compose.ui.platform.LocalUriHandler.current
+ val scope=rememberCoroutineScope();var remoteCity by rememberSaveable{mutableStateOf("")};var remoteBudget by rememberSaveable{mutableStateOf("")};var remoteConsent by rememberSaveable{mutableStateOf(false)};var searchStatus by remember{mutableStateOf("")};var remotePage by remember{mutableStateOf<NativeLandPage?>(null)};var searching by remember{mutableStateOf(false)}
  var outputLocation by rememberSaveable{mutableStateOf("")};var outputQty by rememberSaveable{mutableStateOf("")};var countRef by rememberSaveable{mutableStateOf("")};var outputAction by rememberSaveable{mutableStateOf("count")};var leadAction by rememberSaveable{mutableStateOf("visit_planned")};var evidence by rememberSaveable{mutableStateOf("")}
  var commercialActor by rememberSaveable{mutableStateOf("")};var commercialProof by rememberSaveable{mutableStateOf("")};var amount by rememberSaveable{mutableStateOf("")};var distinct by rememberSaveable{mutableStateOf(false)}
  var listing by rememberSaveable{mutableStateOf("")};var city by rememberSaveable{mutableStateOf("")};var intent by rememberSaveable{mutableStateOf("rent")};var note by rememberSaveable{mutableStateOf("")};var date by rememberSaveable{mutableStateOf("")};var ref by rememberSaveable{mutableStateOf("")};var confirm by rememberSaveable{mutableStateOf(false)};var decision by rememberSaveable{mutableStateOf("review")}
@@ -107,6 +111,12 @@ import java.util.UUID
  Text("Parcours de production · rapprochement des preuves locales")
  OutlinedButton(onClick={runCatching{uri.openUri(NativeProductionOperations.LOYABLE_TERRAIN)}}){Text("Rechercher un terrain sur LOYABLE")}
  Text("Choisir Terrain dans le marketplace. Annonce et droits non vérifiés.")
+ OutlinedTextField(remoteCity,{remoteCity=it.take(120)},label={Text("Ville de recherche LOYABLE")});OutlinedTextField(remoteBudget,{remoteBudget=it.take(10)},label={Text("Loyer maximal FCFA facultatif")});Row{Checkbox(remoteConsent,{remoteConsent=it});Text("Autoriser recherche publique ville et budget")}
+ fun search(offset:Int){val c=NativeLandSearch.criteria(remoteCity,remoteBudget,offset,remoteConsent);if(c==null){searchStatus="Critères ou consentement invalides";return};if(BuildConfig.LAND_SEARCH_URL.isEmpty()){searchStatus="Relais de recherche non configuré";return};searching=true;scope.launch{val result=withContext(Dispatchers.IO){NativeLandSearch.search(c)};remotePage=result;searchStatus=if(result==null)"Recherche indisponible" else if(result.rows.isEmpty())"Aucun terrain visible" else "Résultats publics, usage agricole non vérifié";searching=false}}
+ OutlinedButton(enabled=!searching,onClick={search(0)}){Text("Rechercher terrains LOYABLE")}
+ Text(searchStatus)
+ remotePage?.rows?.forEach{r->Text(r.title+" · "+r.city+" · loyer déclaré "+r.rent+" FCFA");OutlinedButton(enabled=enabled,onClick={listing=r.id;city=r.city;searchStatus="Annonce sélectionnée, confirmer la présélection"}){Text("Retenir ce terrain")}}
+ remotePage?.next_offset?.let{n->OutlinedButton(enabled=!searching,onClick={search(n)}){Text("Résultats suivants")}}
  OutlinedTextField(listing,{listing=it.take(100)},label={Text("Identifiant annonce LOYABLE")});OutlinedTextField(city,{city=it.take(120)},label={Text("Ville déclarée")})
  listOf("rent" to "Location","purchase" to "Achat à vérifier","partner" to "Partenariat à vérifier").forEach{(v,l)->OutlinedButton(onClick={intent=v}){Text((if(intent==v)"✓ " else "")+l)}}
  OutlinedTextField(date,{date=it.take(10)},label={Text("Date de revue")});OutlinedTextField(ref,{ref=it.take(120)},label={Text("Référence unique")});OutlinedTextField(note,{note=it.take(120)},label={Text("Observation de revue")});Row{Checkbox(confirm,{confirm=it});Text("Confirmer la déclaration")}
@@ -119,7 +129,7 @@ import java.util.UUID
  OutlinedTextField(outputLocation,{outputLocation=it.take(120)},label={Text("Emplacement")});OutlinedTextField(outputQty,{outputQty=it.take(16)},label={Text("Quantité comptée / perte exacte")});OutlinedTextField(countRef,{countRef=it.take(120)},label={Text("Référence dernier comptage")})
  listOf("count" to "Comptage","loss" to "Perte","transfer" to "Transfert").forEach{(v,l)->OutlinedButton(onClick={outputAction=v}){Text((if(outputAction==v)"✓ " else "")+l)}}
  NativeProductionOperations.productiveSources(s,farmId).filter{x->s.nativeProductiveOutputs.none{it.farmId==farmId&&it.sourceKind==x.kind&&it.sourceId==x.id}}.forEach{x->OutlinedButton(enabled=enabled&&confirm,onClick={submit(FarmCommand(id(),"production.outputRegister",farmId,id(),lotId=x.id,type=x.kind,name=outputLocation,date=date,reference=ref,structure="confirmed"));confirm=false}){Text("Enregistrer sortie "+x.kind+" · "+x.quantity+" "+x.unit)}}
- s.nativeProductiveOutputs.filter{it.farmId==farmId}.forEach{x->val b=NativeProductionOperations.balance(s,x);Text(x.sourceKind+" · "+b.quantity+" "+b.unit+" · "+b.location+" · vente non autorisée");OutlinedButton(enabled=enabled&&confirm,onClick={submit(FarmCommand(id(),"production.outputEvent",farmId,id(),lotId=x.id,type=outputAction,name=note,buyerAlias=outputLocation,offerId=countRef,date=date,reference=ref,structure="confirmed",studioValue=outputQty.toLongOrNull()?:-1L,studioSecond=b.version.toLong()));confirm=false}){Text("Consigner mouvement "+x.sourceId)}}
+ s.nativeProductiveOutputs.filter{it.farmId==farmId}.forEach{x->val b=NativeProductionOperations.balance(s,x);Text(x.sourceKind+" · "+b.quantity+" "+b.unit+" · "+b.location+" · vente distante non confirmée");OutlinedButton(enabled=enabled&&confirm,onClick={submit(FarmCommand(id(),"production.outputEvent",farmId,id(),lotId=x.id,type=outputAction,name=note,buyerAlias=outputLocation,offerId=countRef,date=date,reference=ref,structure="confirmed",studioValue=outputQty.toLongOrNull()?:-1L,studioSecond=b.version.toLong()));confirm=false}){Text("Consigner mouvement "+x.sourceId)}}
  listOf("review" to "Revue déclarée","action_required" to "Action nécessaire").forEach{(v,l)->OutlinedButton(onClick={decision=v}){Text((if(decision==v)"✓ " else "")+l)}}
 
  OutlinedTextField(commercialActor,{commercialActor=it.take(120)},label={Text("Alias intervenant commerce")});OutlinedTextField(commercialProof,{commercialProof=it.take(120)},label={Text("Référence externe / alias acheteur")});OutlinedTextField(amount,{amount=it.take(16)},label={Text("Montant total déclaré FCFA")});Row{Checkbox(distinct,{distinct=it});Text("Coût distinct non déjà affecté")}

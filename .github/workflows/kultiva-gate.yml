@@ -258,7 +258,7 @@ jobs:
         run: |
           test -f /tmp/agricolte-research-expansion.json
           python3 apps/kultiva/backend-candidate/corpus_catalog.py --prior /tmp/agricolte-catalog-start.json --out /tmp/agricolte-catalog-interim.json --exclude /tmp/agricolte-exclude.json --run "$GITHUB_RUN_ID" --sha "$GITHUB_SHA" /tmp/agricolte-research-expansion.json
-          python3 apps/kultiva/backend-candidate/corpus_discovery.py --exclude-manifest /tmp/agricolte-exclude.json --out /tmp/agricolte-research-expansion-2.json
+          python3 apps/kultiva/backend-candidate/corpus_discovery.py --exclude-manifest /tmp/agricolte-exclude.json --exclude-attempts /tmp/agricolte-research-expansion.json --out /tmp/agricolte-research-expansion-2.json
       - name: Preserve cumulative catalog candidate even on partial collection
         if: ${{ !cancelled() }}
         run: |

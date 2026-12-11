@@ -97,7 +97,7 @@ def discover(out,opener=urllib.request.urlopen,fetcher=fetch_article,sleep=time.
     print(json.dumps({"additionalDistinctArticles":n,"requested":len(attempted),"failed":len(failures),"rejections":failures,"providers":providers,"chunks":len(chunks),"artifactSha256":hashlib.sha256(out.read_bytes()).hexdigest(),"scienceValidated":False,"target1500Met":False}))
     if n<4:raise RuntimeError("Expansion incomplete: fewer than four verified new articles; no false green")
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);p.add_argument("--exclude-manifest",type=Path);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);p.add_argument("--exclude-manifest",type=Path);p.add_argument("--exclude-attempts",type=Path);args=p.parse_args()
     excluded=[]
     if args.exclude_manifest:
         data=json.loads(args.exclude_manifest.read_text(encoding="utf8"))
@@ -105,4 +105,8 @@ if __name__=="__main__":
         for row in data:
             if not isinstance(row,dict) or not isinstance(row.get("pmcid"),str) or not re.fullmatch(r"PMC[0-9]+",row["pmcid"]) or not isinstance(row.get("doi"),str) or not re.fullmatch(r"10\.\d{4,9}/[^\s]+",row["doi"]):raise ValueError("exclude record")
             excluded.append((row["pmcid"],row["doi"]))
+    if args.exclude_attempts:
+        prior=json.loads(args.exclude_attempts.read_text(encoding="utf8"))
+        for row in prior.get("failures",[]):
+            if isinstance(row,dict) and re.fullmatch(r"PMC[0-9]+",str(row.get("pmcid",""))) and re.fullmatch(r"10\.\d{4,9}/[^\s]+",str(row.get("doi",""))):excluded.append((row["pmcid"],row["doi"]))
     discover(args.out,excluded=excluded)

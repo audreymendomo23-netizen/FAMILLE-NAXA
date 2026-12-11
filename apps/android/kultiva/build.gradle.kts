@@ -5,11 +5,13 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization") version "2.2.21"
     id("org.jetbrains.kotlin.kapt") version "2.2.21"
 }
+val landSearchUrl = providers.gradleProperty("agricolteLandSearchUrl").orElse("").get()
+require(landSearchUrl.isEmpty() || Regex("https://[A-Za-z0-9.-]+/land-search").matches(landSearchUrl)) { "Invalid land search HTTPS endpoint" }
 android {
     namespace = "cm.naxa.kultiva"
     compileSdk = 36
-    defaultConfig { applicationId = "cm.naxa.kultiva"; minSdk = 24; targetSdk = 36; versionCode = 1; versionName = "0.1.0"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
-    buildFeatures { compose = true }
+    defaultConfig { applicationId = "cm.naxa.kultiva"; minSdk = 24; targetSdk = 36; versionCode = 1; versionName = "0.1.0"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"; buildConfigField("String", "LAND_SEARCH_URL", "\"$landSearchUrl\"") }
+    buildFeatures { compose = true; buildConfig = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
 }
 kotlin { jvmToolchain(17) }
