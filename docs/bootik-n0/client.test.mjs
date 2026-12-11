@@ -346,7 +346,7 @@ test('F03 release readiness cannot promote stale, queued or incomplete qualifica
  const {evaluateReleaseReadiness}=await import('./release-readiness.mjs');
  const sha='a'.repeat(40);
  const run={id:1,run_attempt:1,head_sha:sha,head_branch:'work/bootik-n0-20261126',path:'.github/workflows/bootik-n0.yml',status:'completed',conclusion:'success'};
- const jobs=['contracts','web','android','android-device','jobly-inventory'].map(name=>({name,status:'completed',conclusion:'success',run_id:1,head_sha:sha,run_attempt:1}));
+ const jobs=['contracts','web','android','android-device','jobly-inventory','f01-fixed-rpc'].map(name=>({name,status:'completed',conclusion:'success',run_id:1,head_sha:sha,run_attempt:1}));
  const artifacts=['bootik-debug-test-apks','bootik-web-qualification-build','bootik-instrumentation-report'].map(name=>({name,expired:false,size_in_bytes:10,workflow_run:{id:1,head_sha:sha}}));
  const hosted_controls=['all_tables_force_rls','consignment_table_and_function','identity_v2_activation','identity_v2_retired_identifiers','network_execute_scope','network_function_contract','network_invitation','network_settlements','network_table_client_isolation','network_trade','runtime_roles_no_elevated_privileges','schema_present','stock_import_opening_value'].map(control=>({control,passed:true}));
  const e={candidate_sha:sha,run,jobs,artifacts,hosted_controls};
