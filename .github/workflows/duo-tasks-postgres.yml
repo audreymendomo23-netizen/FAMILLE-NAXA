@@ -7,6 +7,9 @@ on:
       - '.github/workflows/duo-tasks-postgres.yml'
       - 'supabase/drafts/duo_tasks_industrial_candidate.sql'
       - 'packages/core-web/src/operations/duo-task-postgres.mjs'
+      - 'packages/core-web/src/operations/duo-task-reference-provider.mjs'
+      - 'packages/core-web/src/operations/duo-task-domain-sources.mjs'
+      - 'packages/core-web/src/operations/duo-task-delivery-postgres.mjs'
       - 'packages/core-web/src/operations/duo-workspace-task-lab.mjs'
       - 'tests/duo-tasks-postgres.test.mjs'
 permissions:
