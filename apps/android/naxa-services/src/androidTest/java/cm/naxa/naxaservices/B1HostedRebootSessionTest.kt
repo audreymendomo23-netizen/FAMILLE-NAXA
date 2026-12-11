@@ -28,6 +28,8 @@ class B1HostedRebootSessionTest {
   check(BuildConfig.AUTH_FUNCTION_URL=="https://idupfjbkwjcavyisxteo.supabase.co/functions/v1/naxa-services-auth")
   val input=File(context.filesDir,"ns-b1-input.json")
   val meta=File(context.noBackupFilesDir,"ns-b1-reboot-meta.json")
+  val proof=File(context.filesDir,"ns-b1-proof.txt")
+  check(!proof.exists())
   val credentials=try{JSONObject(input.readText())}finally{input.delete()}
   val api=AuthApi(context)
   fun claims(s:AuthSession)=JSONObject(String(Base64.decode(s.accessToken.split(".")[1],Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING),Charsets.UTF_8))
@@ -52,7 +54,7 @@ class B1HostedRebootSessionTest {
    j.save(JSONObject().put("id",id).put("occurred_ms",System.currentTimeMillis()).put("event","staff_clock_in").put("stage",JSONObject().put("latitude",4.05)).put("jpeg","synthetic-no-upload"))
    check(j.replayable(j.read()!!))
    meta.writeText(JSONObject().put("boot",j.boot()).put("id",id).put("member",a.memberId).put("org",a.organizationId).put("device",session.deviceId).put("site",site).put("session_id",jwt.getString("session_id")).put("iat",jwt.getLong("iat")).toString())
-   println("B1_HOSTED_PREBOOT_NATIVE_AUTH_PASS")
+   proof.writeText("B1_HOSTED_PREBOOT_NATIVE_AUTH_PASS")
   }else if(phase=="verify"){
    try {
     val old=JSONObject(meta.readText())
@@ -64,8 +66,8 @@ class B1HostedRebootSessionTest {
     val id=UUID.randomUUID().toString()
     j.save(JSONObject().put("id",id).put("occurred_ms",System.currentTimeMillis()).put("event","staff_clock_in").put("stage",JSONObject().put("latitude",4.05)).put("jpeg","synthetic-no-upload"))
     try{check(j.replayable(j.read()!!))}finally{j.remove(id)}
-    println("B1_HOSTED_POSTBOOT_NEW_SERVER_SESSION_LOCAL_CAPTURE_PASS_NO_ATTENDANCE_WRITE")
    }finally{meta.delete();api.logout(session.accessToken)}
+   proof.writeText("B1_HOSTED_POSTBOOT_NEW_SERVER_SESSION_LOCAL_CAPTURE_PASS_NO_ATTENDANCE_WRITE")
   }else error("Unexpected phase")
  }
 }

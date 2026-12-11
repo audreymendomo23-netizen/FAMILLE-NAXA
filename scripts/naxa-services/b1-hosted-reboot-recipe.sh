@@ -9,8 +9,9 @@ adb install -r "$testapk"
 run_phase() (
   local phase="$1"
   # Fallback cleanup on every phase exit, including instrumentation or input failure.
-  trap 'adb shell run-as cm.naxa.naxaservices rm -f files/ns-b1-input.json >/dev/null 2>&1 || true' EXIT
+  trap 'adb shell run-as cm.naxa.naxaservices rm -f files/ns-b1-input.json files/ns-b1-proof.txt >/dev/null 2>&1 || true' EXIT
   adb shell run-as cm.naxa.naxaservices mkdir -p files
+  adb shell run-as cm.naxa.naxaservices rm -f files/ns-b1-proof.txt
   node -e 'process.stdout.write(JSON.stringify({login:process.env.NS_E2E_PROMOTER_LOGIN,password:process.env.NS_E2E_PROMOTER_PASSWORD}))' | adb shell -T 'run-as cm.naxa.naxaservices sh -c "umask 077; cat > files/ns-b1-input.json"'
   local log="$RUNNER_TEMP/ns-b1-native-$phase.log"
   if ! adb shell am instrument -w -r -e class cm.naxa.naxaservices.B1HostedRebootSessionTest -e nsPhase "$phase" cm.naxa.naxaservices.test/androidx.test.runner.AndroidJUnitRunner > "$log" 2>&1; then echo "B1_NATIVE_INSTRUMENTATION_FAILED $phase"; return 1; fi
@@ -23,7 +24,9 @@ run_phase() (
     verify) marker=B1_HOSTED_POSTBOOT_NEW_SERVER_SESSION_LOCAL_CAPTURE_PASS_NO_ATTENDANCE_WRITE ;;
     *) return 1 ;;
   esac
-  grep -F "$marker" "$log" >/dev/null || { echo "B1_NATIVE_PROOF_MISSING $phase"; return 1; }
+  local actual
+  actual="$(adb shell run-as cm.naxa.naxaservices cat files/ns-b1-proof.txt | tr -d '\r')" || { echo "B1_NATIVE_PROOF_MISSING $phase"; return 1; }
+  [[ "$actual" == "$marker" ]] || { echo "B1_NATIVE_PROOF_MISMATCH $phase"; return 1; }
   echo "$marker"
 )
 adb shell svc wifi enable
