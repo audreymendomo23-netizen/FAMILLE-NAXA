@@ -13,9 +13,9 @@ export function createBookExchangeHttp({origin,lab,service,resolveSession,modera
  const reader=req.body?.getReader();if(!reader)return json({status:'invalid'},400);let size=0,parts=[];for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>(service&&!moderation?2900000:98304)){await reader.cancel();return json({status:'invalid'},413)}parts.push(value)}const bytes=new Uint8Array(size);let off=0;for(const p of parts){bytes.set(p,off);off+=p.length}let body;try{body=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes))}catch{return json({status:'invalid'},400)}
  if(!body||typeof body!=='object'||!Object.hasOwn(allowedFields,body.action)||Object.keys(body).some(k=>k!=='action'&&!allowedFields[body.action].includes(k)))return json({status:'invalid'},400);
  if(size>16384&&body.action!=='stagePhoto')return json({status:'invalid'},413);
- if(service){const args=Object.fromEntries(allowedFields[body.action].map(k=>[k,body[k]]));const result=await service.execute(req,body.action,args);return json(result,['SESSION','PARENT_GRANT','SCHOOL_SCOPE'].includes(result?.reason)?401:result?.status==='rejected'?422:200)}
+ if(service){const args=Object.fromEntries(allowedFields[body.action].filter(k=>Object.hasOwn(body,k)).map(k=>[k,body[k]]));const result=await service.execute(req,body.action,args);return json(result,['SESSION','PARENT_GRANT','SCHOOL_SCOPE'].includes(result?.reason)?401:result?.status==='rejected'?422:200)}
  const b=await resolveSession(req);if(!valid(b)||['actorId','schoolId','deviceId'].some(k=>a[k]!==b[k]))return json({status:'session_required'},401);
- const args=Object.fromEntries(allowedFields[body.action].map(k=>[k,body[k]]));const result=await lab[body.action]({...args,schoolId:b.schoolId,actorId:b.actorId});return json(result,result?.status==='rejected'?422:200);
+ const args=Object.fromEntries(allowedFields[body.action].filter(k=>Object.hasOwn(body,k)).map(k=>[k,body[k]]));const result=await lab[body.action]({...args,schoolId:b.schoolId,actorId:b.actorId});return json(result,result?.status==='rejected'?422:200);
  }catch{return json({status:'unavailable'},503)}
  };
 }
