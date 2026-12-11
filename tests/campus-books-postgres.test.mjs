@@ -328,6 +328,20 @@ test('PostgreSQL authoritative ledger: default deny, approved catalogue, cross-s
   // Existing listing reports by this actor count toward the daily cap.
   let capped=false;for(let i=0;i<12;i++){const oid=id(3440+i),rid=id(3460+i);assert.equal((await go(B,'publish',{offer:{id:oid,yearId:year,mode:'donation',items:[item(bookB)],wanted:[]}})).status,'committed');const r=await go(B2,'reportOffer',{offerId:oid,reportId:rid,reason:'other'});if(r.reason==='REPORT_RATE'){capped=true;break}assert.equal(r.status,'committed')}
   assert.equal(capped,true);console.log('BOOKS_REPORT_RATE PASS same-version duplicate and daily cap');
+  const tr=id(3480),trEvent=id(3481);
+  assert.equal((await go(B2,'reportExchange',{exchangeId:mExchange,reportId:tr,reason:'book_condition'})).status,'committed');
+  assert.equal((await go(modB,'reviewExchangeReport',{reportId:tr,expectedVersion:0,outcome:'resolved',reviewRef:id(3482)})).status,'committed');
+  const trAppeal={exchangeId:mExchange,reportId:tr,eventId:trEvent,expectedVersion:1};
+  assert.equal((await go(B2,'appealExchangeReport',trAppeal)).report.appeal,'pending');
+  assert.equal((await go(B2,'appealExchangeReport',trAppeal)).replayed,true);
+  assert.equal((await go(B,'transition',{exchangeId:mExchange,event:{id:id(3483),action:'confirm_handover',expectedVersion:4}})).reason,'DISPUTE_PENDING');
+  const trReview={reportId:tr,expectedVersion:2,outcome:'reopened',reviewRef:id(3484)};
+  assert.equal((await go(modB,'reviewExchangeAppeal',trReview)).status,'rejected');
+  assert.equal((await go(reviewer2,'exchangeAppealQueue')).appeals.some(v=>v.id===tr),true);
+  assert.equal((await go(reviewer2,'reviewExchangeAppeal',trReview)).report.state,'pending');
+  assert.equal((await inspect(b,'offers',mOffer)).state,'reserved');
+  console.log('BOOKS_TRANSACTION_APPEAL PASS independent review, replay, dispute freeze and no reservation release');
+
 
   // End-to-end operational composition on isolated PostgreSQL only.
   const keyId=id(3100),keypair=generateKeyPairSync('ed25519'),now=Date.now();
