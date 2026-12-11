@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {loadBookDependencies,targetedBookActions} from './book-exchange-dependencies.mjs';
 import {openBookExchangeLab} from './book-exchange-lab.mjs';
 import {verifySupabaseClaims} from '../../../../packages/core-web/src/operations/duo-postgres-http.mjs';
 import {resolveIdentity} from '../../../../packages/core-web/src/operations/duo-identity-postgres.mjs';
@@ -58,7 +59,7 @@ export function createBookExchangePostgres({pool,authorize,authorizeModerator,cl
     const grant=parents.find(p=>p.school_id===a.schoolId&&p.actor_id===a.actorId);if(!moderate&&!grant){await db.query('ROLLBACK');begun=false;return deny('PARENT_GRANT')}
     const years=(await db.query('SELECT school_id,year_id,label,approved FROM '+schema+'years WHERE school_id=ANY($1::uuid[]) AND approved LIMIT 1501',[readSchools])).rows;if(years.length>1500)throw Error('YEAR_LIMIT');
     const books=(await db.query('SELECT c.* FROM '+schema+'catalogue c JOIN '+schema+'years y USING(school_id,year_id) WHERE c.school_id=ANY($1::uuid[]) AND c.approved AND y.approved'+(paged?' AND c.year_id=$2':'')+' LIMIT 25001',paged?[readSchools,args.yearId]:[readSchools])).rows;if(books.length>25000)throw Error('CATALOGUE_PAGE_REQUIRED');
-    const prior=catalogueOnly||paged?[]:(await db.query('SELECT school_id,kind,record_id,recipient,digest,body FROM '+schema+'ledger WHERE school_id=ANY($1::uuid[]) LIMIT 50001',[allowed])).rows.map(fromDb);if(prior.length>50000)throw Error('LEDGER_PAGE_REQUIRED');
+    const prior=catalogueOnly||paged?[]:targetedBookActions.has(action)?(await loadBookDependencies(db,{action,args,schoolId:a.schoolId,actorId:a.actorId,allowed})).map(fromDb):(await db.query('SELECT school_id,kind,record_id,recipient,digest,body FROM '+schema+'ledger WHERE school_id=ANY($1::uuid[]) LIMIT 50001',[allowed])).rows.map(fromDb);if(prior.length>50000)throw Error('LEDGER_PAGE_REQUIRED');
     const resolveParent=(s,u)=>{const p=parents.find(x=>x.school_id===s&&x.actor_id===u),expiresAt=Number(p?.expires_ms);if(!p||!Number.isSafeInteger(expiresAt)||expiresAt<=clock())return null;return {verified:true,actorId:u,role:'parent',child:{id:p.child_ref,schoolId:s},context:{level:2,appId:'campus237',status:'active',expiresAt,subscriptionActive:false,grants:[{childId:p.child_ref,schoolId:s,active:true,permissions:['book_exchange']}]}}};
     const resolveNetwork=s=>{const x=schoolRows.find(v=>v.school_id===s);return x?.network_enabled&&id(x.network_id)?{verified:true,enabled:true,schoolId:s,networkId:x.network_id,schoolIds:x.peers.filter(k=>allowed.includes(k))}:null};
     const resolveYears=s=>years.filter(y=>y.school_id===s).map(y=>({schoolId:s,id:y.year_id,label:y.label,approved:y.approved}));
