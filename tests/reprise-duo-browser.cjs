@@ -15,7 +15,8 @@ async function qualifyBooks(page,base){
  try{
  await page.goto(new URL('?workspace=books',base).href);await loc('books-year').waitFor();
  await loc('books-filter').selectOption('sale');await loc('books-search').click();await page.waitForFunction(()=>!document.querySelector('[data-testid="books-search"]')?.disabled);assert.equal(await loc('books-offer').count(),0);
- await loc('books-network').check();await loc('books-search').click();await loc('books-offer').waitFor();assert.match(await loc('books-offer').textContent(),/1[\s\u00a0\u202f]?500 FCFA/);
+ await loc('books-network').check();await loc('books-subject').selectOption('math');await loc('books-edition').selectOption('2026');await loc('books-condition-filter').selectOption('damaged');await loc('books-search').click();await page.waitForFunction(()=>!document.querySelector('[data-testid="books-search"]')?.disabled);assert.equal(await loc('books-offer').count(),0);
+ await loc('books-condition-filter').selectOption('good');await loc('books-search').click();await loc('books-offer').waitFor();console.log('CAMPUS_BOOKS_FILTER_PARITY PASS subject, edition, condition positive and negative');assert.match(await loc('books-offer').textContent(),/1[\s\u00a0\u202f]?500 FCFA/);
  await loc('books-offer').getByRole('button',{name:'Envoyer une proposition',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[data-testid="books-connected-result"]')?.textContent?.includes('enregistrée'));
  assert.equal(lab.mine({schoolId:a,actorId:p}).exchanges.length,1);
  const ex=lab.mine({schoolId:a,actorId:p}).exchanges[0];
@@ -64,6 +65,24 @@ async function qualifyBooks(page,base){
  await page.getByText(/Troc partiel — livres remis \/ reçus/).waitFor();
  const partial=lab.mine({schoolId:a,actorId:p}).exchanges.find(x=>x.partial);assert.deepEqual(partial.partial,{own:[book],other:[remote]});
  console.log('CAMPUS_BOOKS_V11_UI PASS meeting, listing report, cross-school partial proposal and selected books');
+ // Independent appeal via actual parent and director interfaces, without altering a handover.
+ await page.locator('article.result').filter({hasText:'Paiement non vérifié'}).getByRole('button',{name:'Conversation privée',exact:true}).click();
+ await page.getByRole('button',{name:'Contester la décision',exact:true}).click();
+ await page.getByText('Recours — pending',{exact:true}).waitFor();
+ assert.equal(lab.conversation({schoolId:a,actorId:p,exchangeId:ex.id}).reports.find(v=>v.id===report.id).appeal,'pending');
+ const secondModerator={...moderator,id:id(929)};
+ modAllowed=true;
+ const secondGateway=createBookExchangeHttp({origin,moderation:true,service:{execute:async(req,action,args)=>modAllowed?{...lab[action]({...args,schoolId:a,actor:secondModerator}),sessionExpiresAt:Date.now()+600000}:{status:'rejected',reason:'SESSION'}}});
+ await page.route(modUrl,async route=>{const response=await secondGateway(new Request(origin+'/api/campus/book-moderation',{method:'POST',headers:{origin,'content-type':'application/json'},body:route.request().postData()}));await route.fulfill({status:response.status,contentType:'application/json',body:await response.text()})});
+ await page.goto(new URL('?workspace=book-moderation',base).href);
+ await page.getByRole('button',{name:'Examiner les recours sur les litiges',exact:true}).click();
+ await page.getByRole('button',{name:'Rouvrir le litige',exact:true}).click();
+ await page.getByRole('button',{name:'Rouvrir le litige',exact:true}).waitFor({state:'detached'});
+ assert.equal(lab.conversation({schoolId:a,actorId:p,exchangeId:ex.id}).reports.find(v=>v.id===report.id).state,'pending');
+ modAllowed=false;await page.getByRole('button',{name:'Actualiser',exact:true}).click();await page.getByText('Session ou file indisponible. Aucun contenu accessible.',{exact:true}).waitFor();
+ await page.unroute(modUrl);await page.goto(new URL('?workspace=books',base).href);await loc('books-year').waitFor();
+ console.log('CAMPUS_BOOKS_APPEAL_UI PASS parent appeal, independent director and revocation');
+
 
  await loc('books-mode').selectOption('sale');await loc('books-price').waitFor();await loc('books-mode').selectOption('donation');await loc('books-price').waitFor({state:'detached'});
  await page.getByRole('button',{name:'Enregistrer le brouillon local',exact:true}).click();
