@@ -29,7 +29,7 @@ export function createDuoTaskPostgres({pool,authorize,clock=Date.now}={}){
     if(page){
      const leadKinds=role==='manager'||role==='director'?null:role==='academic_supervisor'?['lesson_recovery']:[];
      const args=[...k,page.cursor??'00000000-0000-0000-0000-000000000000',auth.userId,leadKinds,page.limit+1];
-     const selected=(await db.query('SELECT id::text,record FROM '+schema+"task_index WHERE "+where+" AND state<>'completed' AND id>$4::uuid AND ($6::text[] IS NULL OR kind=ANY($6::text[]) OR assignee_id=$5::uuid) ORDER BY id LIMIT $7",args)).rows;
+     const selected=page.taskId?(await db.query('SELECT id::text,record FROM '+schema+"task_index WHERE "+where+" AND state<>'completed' AND id=$4::uuid AND ($6::text[] IS NULL OR kind=ANY($6::text[]) OR assignee_id=$5::uuid)",[...k,page.taskId,auth.userId,leadKinds])).rows:(await db.query('SELECT id::text,record FROM '+schema+"task_index WHERE "+where+" AND state<>'completed' AND id>$4::uuid AND ($6::text[] IS NULL OR kind=ANY($6::text[]) OR assignee_id=$5::uuid) ORDER BY id LIMIT $7",args)).rows;
      page.next=selected.length>page.limit?selected[page.limit-1].id:null;
      initial={...empty(),tasks:selected.slice(0,page.limit).map(x=>x.record)};
     }else{
@@ -68,6 +68,10 @@ export function createDuoTaskPostgres({pool,authorize,clock=Date.now}={}){
    if(!Number.isSafeInteger(limit)||limit<1||limit>100||cursor!==null&&!uuid(cursor))return deny('PAGE');
    const page={limit,cursor,next:null};
    return transact(a,(lab,ctx,refs)=>({...lab.actionOptions({...ctx,staffRefs:refsOf(refs,'staff'),evidenceRefs:refsOf(refs,'evidence')}),scope:{...ctx.scope},nextCursor:page.next}),false,page);
+  },
+  getActionRow:async(a,taskId)=>{
+   if(!uuid(taskId))return deny('REFERENCE');
+   return transact(a,(lab,ctx,refs)=>({...lab.actionOptions({...ctx,staffRefs:refsOf(refs,'staff'),evidenceRefs:refsOf(refs,'evidence')}),scope:{...ctx.scope}}),false,{limit:1,taskId});
   },
   execute:(a,{taskId,eventId,action,expectedVersion,referenceId})=>transact(a,(lab,ctx)=>lab.transition({...ctx,taskId,event:{id:eventId,action,expectedVersion,...(action==='assign'?{assigneeId:referenceId}:action==='complete'?{evidenceId:referenceId}:{})}}),true),
   // Scheduler only: durable handoff to caller after commit. No external I/O in the transaction.
