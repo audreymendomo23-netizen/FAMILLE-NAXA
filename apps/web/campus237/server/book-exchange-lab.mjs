@@ -40,7 +40,7 @@ export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,ini
  const matchWatch=(s,w,t,x)=>w.active&&w.yearId===x.yearId&&w.actorId!==x.ownerId&&parent(s,w.actorId)&&parent(t,x.ownerId)&&x.state==='published'&&recheck(t,x)&&w.modes.includes(terms(x).mode)&&(w.maxPriceXaf===null||terms(x).priceXaf<=w.maxPriceXaf)&&visible(s,t,x)&&(s===t||w.network)&&w.wanted.some(k=>approved(s,w.yearId,k)&&(s===t?x.items.some(i=>i.catalogueId===k):eq(s,w.yearId,k)&&itemKeys(t,x.yearId,x.items).includes(eq(s,w.yearId,k))));
  const matchNotice=(s,w,t,x)=>matchWatch(s,w,t,x)?notice(s,'match:'+t+':'+x.id+':'+w.id,w.actorId,'book_exchange_match',{watchId:w.id,offerId:x.id,offerSchoolId:t}):0;
  const notifyOffer=(s,x)=>{let queued=0;for(const t of schools(s,terms(x).visibility==='network'))for(const w of rows('watches',t))queued+=matchNotice(t,w,s,x);return queued};
- const eligiblePair=(s,a,t,b)=>a&&b&&a.ownerId!==b.ownerId&&a.yearId===b.yearId&&a.state==='published'&&b.state==='published'&&parent(s,a.ownerId)&&parent(t,b.ownerId)&&recheck(s,a)&&recheck(t,b)&&visible(s,t,b)&&visible(t,s,a)&&['barter','compensation'].includes(terms(a).mode)&&['barter','compensation'].includes(terms(b).mode)&&compare(s,a,t,b);
+ const eligiblePair=(s,a,t,b)=>a&&b&&terms(a).mode===terms(b).mode&&a.ownerId!==b.ownerId&&a.yearId===b.yearId&&a.state==='published'&&b.state==='published'&&parent(s,a.ownerId)&&parent(t,b.ownerId)&&recheck(s,a)&&recheck(t,b)&&visible(s,t,b)&&visible(t,s,a)&&['barter','compensation'].includes(terms(a).mode)&&['barter','compensation'].includes(terms(b).mode)&&compare(s,a,t,b);
  const reservation=(s,x)=>s+':'+x.id;
  const participant=(s,u,k,x)=>!!x&&parent(s,u)&&peers(s,k)&&peers(x.proposerSchool??k,x.recipientSchool??k)&&((x.proposer===u&&(x.proposerSchool??k)===s)||(x.recipient===u&&(x.recipientSchool??k)===s));
  const otherParticipant=(s,u,k,x)=>x.proposer===u&&(x.proposerSchool??k)===s?{school:x.recipientSchool??k,id:x.recipient}:{school:x.proposerSchool??k,id:x.proposer};
@@ -91,9 +91,14 @@ export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,ini
    const m={id:messageId,exchangeId,senderId:actorId,senderSchool:s,text:text.trim(),at:clock()};db.prepare('INSERT INTO messages VALUES(?,?,?)').run(s0,m.id,JSON.stringify(m));return {status:'committed',messageId};
   });
  },
- conversation({schoolId:s,actorId,exchangeSchoolId:k=s,exchangeId}={}){
+ conversation({schoolId:s,actorId,exchangeSchoolId:k=s,exchangeId,pageSize,cursor}={}){
   if(![k,exchangeId].every(id))return deny('SCOPE');const x=read('exchanges',k,exchangeId);if(!participant(s,actorId,k,x))return deny('CONVERSATION_SCOPE');
-  return {status:'available',messages:rows('messages',k).filter(m=>m.exchangeId===exchangeId).sort((a,b)=>a.at-b.at||a.id.localeCompare(b.id)).map(m=>({id:m.id,text:m.text,at:m.at,mine:m.senderId===actorId&&m.senderSchool===s})),reports:rows('reports',k).filter(v=>v.exchangeId===exchangeId).map(reportView),canSend:['proposed','accepted'].includes(x.state)&&!openDispute(k,x)};
+  const paged=pageSize!==undefined||cursor!==undefined;
+  if(paged&&(!Number.isSafeInteger(pageSize)||pageSize<1||pageSize>50||cursor!==undefined&&(!cursor||!Number.isSafeInteger(cursor.at)||cursor.at<0||!id(cursor.id))))return deny('PAGE');
+  const all=rows('messages',k).filter(m=>m.exchangeId===exchangeId).sort((a,b)=>a.at-b.at||a.id.localeCompare(b.id));
+  const selected=paged?all.filter(m=>!cursor||m.at>cursor.at||m.at===cursor.at&&m.id>cursor.id).slice(0,pageSize+1):all;
+  const more=paged&&selected.length>pageSize,visibleMessages=more?selected.slice(0,pageSize):selected,last=visibleMessages.at(-1);
+  return {status:'available',messages:visibleMessages.map(m=>({id:m.id,text:m.text,at:m.at,mine:m.senderId===actorId&&m.senderSchool===s})),reports:rows('reports',k).filter(v=>v.exchangeId===exchangeId).map(reportView),canSend:['proposed','accepted'].includes(x.state)&&!openDispute(k,x),...(paged?{nextCursor:more?{at:last.at,id:last.id}:null}:{})};
  },
  reportExchange({schoolId:s,actorId,exchangeSchoolId:k=s,exchangeId,reportId,reason,messageId=null}={}){
   if(![k,exchangeId,reportId].every(id)||!reportReasons.includes(reason)||messageId!==null&&!id(messageId))return deny('REPORT');
@@ -185,7 +190,20 @@ export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,ini
   return parent(other.school,other.id)&&(n.template!=='book_exchange_proposed'||x.state==='proposed');
  },
  alerts({schoolId:s,actorId}={}){if(!parent(s,actorId))return deny('SCOPE');return {status:'available',alerts:db.prepare('SELECT body FROM notices WHERE school=? AND recipient=? ORDER BY event LIMIT 500').all(s,actorId).map(x=>JSON.parse(x.body)).filter(n=>{if(!n.watchId)return true;const w=read('watches',s,n.watchId),o=read('offers',n.offerSchoolId,n.offerId);return !!w&&!!o&&matchWatch(s,w,n.offerSchoolId,o)}).map(n=>({template:n.template,watchId:n.watchId??null,offerId:n.offerId??null,offerSchoolId:n.offerSchoolId??null,deliveryConfirmed:false}))}},
- mine({schoolId:s,actorId}={}){if(!parent(s,actorId))return deny('SCOPE');return {status:'available',offers:rows('offers',s).filter(x=>x.ownerId===actorId).map(x=>offerView(x,s)),exchanges:schools(s,true).flatMap(t=>rows('exchanges',t).filter(x=>x.proposer===actorId&&(x.proposerSchool??t)===s||x.recipient===actorId&&(x.recipientSchool??t)===s).map(x=>({...exchangeView(x,t),role:x.proposer===actorId?'proposer':'recipient',myConfirmed:x.confirmed.includes(actorId),myCancelled:x.cancelled.includes(actorId)}))),watches:rows('watches',s).filter(x=>x.actorId===actorId&&x.active).map(({id,yearId,wanted,modes,network,maxPriceXaf})=>({id,yearId,wanted,modes,network,maxPriceXaf}))}},
+ mine({schoolId:s,actorId,section,pageSize,cursor}={}){
+  if(!parent(s,actorId))return deny('SCOPE');
+  const paged=section!==undefined||pageSize!==undefined||cursor!==undefined;
+  if(paged&&(!['offers','exchanges','watches'].includes(section)||!Number.isSafeInteger(pageSize)||pageSize<1||pageSize>50||cursor!==undefined&&(!cursor||!id(cursor.schoolId)||!id(cursor.id)||!schools(s,section==='exchanges').includes(cursor.schoolId))))return deny('PAGE');
+  const offers=()=>rows('offers',s).filter(x=>x.ownerId===actorId).map(x=>offerView(x,s));
+  const exchanges=()=>schools(s,true).flatMap(t=>rows('exchanges',t).filter(x=>(x.proposer===actorId&&(x.proposerSchool??t)===s||x.recipient===actorId&&(x.recipientSchool??t)===s)&&peers(x.proposerSchool??t,x.recipientSchool??t)).map(x=>({...exchangeView(x,t),role:x.proposer===actorId?'proposer':'recipient',myConfirmed:x.confirmed.includes(actorId),myCancelled:x.cancelled.includes(actorId)})));
+  const watches=()=>rows('watches',s).filter(x=>x.actorId===actorId&&x.active).map(({id,yearId,wanted,modes,network,maxPriceXaf})=>({id,yearId,wanted,modes,network,maxPriceXaf}));
+  if(!paged)return {status:'available',offers:offers(),exchanges:exchanges(),watches:watches()};
+  const loc=x=>x.exchangeSchoolId??x.schoolId??s;
+  const all=({offers,exchanges,watches})[section]().sort((a,b)=>(loc(a)+a.id).localeCompare(loc(b)+b.id)).filter(x=>!cursor||loc(x)+x.id>cursor.schoolId+cursor.id);
+  const page=all.slice(0,pageSize),last=page.at(-1);
+  return {status:'available',[section]:page,nextCursor:all.length>pageSize?{schoolId:loc(last),id:last.id}:null};
+ },
+
  // Internal persistence bridge, never an HTTP action.
  exportRecords(){return Object.keys(tables).flatMap(kind=>db.prepare('SELECT * FROM '+kind).all().map(row=>({kind,...row})))},
  close(){db.close()}
