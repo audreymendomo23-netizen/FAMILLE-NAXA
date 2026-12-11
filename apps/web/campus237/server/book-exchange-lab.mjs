@@ -49,7 +49,29 @@ export function openBookExchangeLab({filename,resolveParent,resolveCatalogue,ini
  const reportView=x=>({id:x.id,exchangeId:x.exchangeId,state:x.state,reason:x.reason,version:x.version,outcome:x.outcome??null});
  const openDispute=(k,x)=>rows('reports',k).some(v=>v.exchangeId===x.id&&v.state==='pending');
 
+ const moderator=(k,actor)=>id(k)&&id(actor?.id)&&actor.verified===true&&actor.schoolId===k&&actor.role==='moderator';
+ const networkHold=(k,kind,x)=>{
+  if(!x)return false;
+  if(kind==='exchanges'){const ps=x.proposerSchool??k,rs=x.recipientSchool??k;return ['proposed','accepted'].includes(x.state)&&ps!==rs&&!peers(ps,rs)}
+  if(kind==='offers'&&x.state==='reserved'&&typeof x.reservation==='string'){const [remote,exchange,...rest]=x.reservation.split(':');return !rest.length&&id(remote)&&id(exchange)&&remote!==k&&!peers(k,remote)}
+  return false;
+ };
+ const holdView=(kind,x)=>({kind,id:x.id,state:x.state,version:x.version,mediation:x.networkMediation?.state??'required',reviewRef:x.networkMediation?.reviewRef??null});
  return {
+ networkHoldQueue({schoolId:k,actor}={}){
+  if(!moderator(k,actor))return deny('MODERATION_SCOPE');
+  const holds=[...rows('exchanges',k).filter(x=>networkHold(k,'exchanges',x)&&![x.proposer,x.recipient].includes(actor.id)).map(x=>holdView('exchanges',x)),...rows('offers',k).filter(x=>networkHold(k,'offers',x)&&x.ownerId!==actor.id).map(x=>holdView('offers',x))];
+  return {status:'available',holds:holds.slice(0,50),hasMore:holds.length>50};
+ },
+ reviewNetworkHold({schoolId:k,actor,kind,referenceId,eventId,expectedVersion,reviewRef}={}){
+  if(!moderator(k,actor)||!['offers','exchanges'].includes(kind)||![referenceId,eventId,reviewRef].every(id)||!Number.isSafeInteger(expectedVersion))return deny('MODERATION_SCOPE');
+  return atomic(()=>{const x=read(kind,k,referenceId);if(!networkHold(k,kind,x)||(kind==='offers'?x.ownerId===actor.id:[x.proposer,x.recipient].includes(actor.id)))return deny('MEDIATION_SCOPE');
+   const d=hash(['network_hold',actor.id,k,kind,referenceId,expectedVersion,reviewRef]),old=replay(k,eventId,d);if(old)return old;
+   if(x.version!==expectedVersion)return deny('VERSION');
+   x.networkMediation={state:'coordination_required',reviewRef,reviewedAt:clock(),reviewerId:actor.id};x.version++;save(kind,k,x);
+   return record(k,eventId,d,{status:'committed',hold:holdView(kind,x),reservationReleased:false,paymentVerified:false});
+  });
+ },
  stagePhoto({schoolId:s,actorId,offerId,photoId,base64}={}){
   if(!parent(s,actorId)||![offerId,photoId].every(id))return deny('PHOTO_SCOPE');const clean=normalizeBookPhoto(base64,{hd:hdPhotos});if(!clean)return deny('PHOTO_FORMAT');
   return atomic(()=>{const o=read('offers',s,offerId);if(!o||o.ownerId!==actorId||o.state!=='published')return deny('PHOTO_SCOPE');
