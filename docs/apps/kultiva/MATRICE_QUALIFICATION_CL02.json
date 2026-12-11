@@ -6700,7 +6700,7 @@
     "priorAndroidFailure": "Maven HTTP 429 dependency resolution",
     "priorInstrumentedRun": 48342979415,
     "priorInstrumentedStatus": "in_progress",
-    "latestRun": 48687214522,
+    "latestRun": 48733385404,
     "latestStatus": "success",
     "qualificationRule": "Candidate association is not coverage of every subcriterion; verify exact revision, role, UI, replay and scope before green.",
     "correctedWebRun": 48352823334,
@@ -6715,7 +6715,7 @@
     "latestAndroidJob": 149652993998,
     "latestInstrumentedStatus": "success",
     "latestInstrumentedJob": 149654349900,
-    "latestQualifiedAppSha": "a5afae313efe44e916ea5a7a265cfddb0815d0e4",
+    "latestQualifiedAppSha": "d745ca6426456d4c4f246eab37ed2c5dd379d831",
     "latestWebBrowserScripts": 13,
     "bothPlatformTestCandidates": 76,
     "newTestsPending": true,
@@ -6809,6 +6809,15 @@
       "G5": 76,
       "G6": 76,
       "total": 1140
+    },
+    "latestScientificAcquisition": {
+      "run": 48733385404,
+      "job": 149807837672,
+      "additionalArticles": 8,
+      "additionalFragments": 515,
+      "candidateCatalog": 18,
+      "persistedCatalog": 10,
+      "scienceValidated": false
     }
   }
 }

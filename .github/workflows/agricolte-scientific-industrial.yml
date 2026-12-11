@@ -1,0 +1,42 @@
+name: AGRICOLTE — independent scientific acquisition
+on:
+  push:
+    branches: ['work/kultiva']
+    paths: ['apps/kultiva/backend-candidate/corpus_industrial*.py','.github/workflows/agricolte-scientific-industrial.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: agricolte-scientific-industrial
+  cancel-in-progress: false
+jobs:
+  scientific:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Research provenance and synthetic negative tests
+        run: |
+          python3 apps/kultiva/backend-candidate/corpus_ingest_test.py
+          python3 apps/kultiva/backend-candidate/corpus_catalog_test.py
+          python3 apps/kultiva/backend-candidate/corpus_industrial_test.py
+      - name: Retrieve exact prior scientific artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: agricolte-oa-research-corpus
+          run-id: 48733385404
+          github-token: ${{ github.token }}
+          path: /tmp/agricolte-prior
+      - name: Reconcile prior and acquire six thematic lots
+        run: |
+          python3 apps/kultiva/backend-candidate/corpus_industrial.py --baseline docs/apps/kultiva/CORPUS_CATALOG.json --prior /tmp/agricolte-prior --out /tmp/agricolte-industrial --run "$GITHUB_RUN_ID" --sha "$GITHUB_SHA" --prior-run 48733385404 --prior-sha d745ca6426456d4c4f246eab37ed2c5dd379d831
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agricolte-scientific-industrial-candidate
+          path: /tmp/agricolte-industrial
+          retention-days: 30
+          if-no-files-found: error
