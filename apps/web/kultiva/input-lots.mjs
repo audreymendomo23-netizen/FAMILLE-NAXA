@@ -8,11 +8,19 @@ const stable=x=>Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Object.fro
 const own=(s,item)=>(s.inputLots??[]).filter(x=>x.farmId===item.farmId&&x.inputId===item.id);
 export const untrackedQuantity=(s,item)=>Math.max(0,item.quantity-own(s,item).reduce((n,x)=>n+x.remaining,0));
 export function nextLot(s,item,date){return own(s,item).filter(x=>x.remaining>0&&x.received<=date&&date<=x.expiry).sort((a,b)=>a.expiry.localeCompare(b.expiry)||a.received.localeCompare(b.received)||(a.id<b.id?-1:a.id>b.id?1:0))[0]??null}
+// Whole remaining lot relocation; no second receipt, issue, or financial posting.
+export function lotLocation(s,lot){return (s.inputLotMoves??[]).filter(x=>x.farmId===lot.farmId&&x.inputId===lot.inputId&&x.lotId===lot.id&&x.type==='relocation').at(-1)?.destination??null}
 export function applyInputLots(s,c){
  if(s?.schema!==1||![c?.id,c?.entityId,c?.farmId].every(id))return no('INVALID_COMMAND');
  const prior=s.outbox.find(x=>x.id===c.id);if(prior)return JSON.stringify(stable(prior.command))===JSON.stringify(stable(c))?{ok:true,state:s,duplicate:true}:no('EVENT_ID_COLLISION');
  const p=c.payload??{},item=(s.inputs??[]).find(x=>x.id===p.inputId&&x.farmId===c.farmId),lots=s.inputLots??[],moves=s.inputLotMoves??[];
  if(!item||item.version!==c.expectedVersion||!Number.isSafeInteger(item.version+1)||!day(p.date)||!positive(p.quantity)||!label(p.reference)||moves.some(x=>x.farmId===c.farmId&&x.inputId===item.id&&(x.date>p.date||x.reference.toUpperCase()===p.reference.trim().toUpperCase())))return no('INVALID_LOT_MOVEMENT');
+ if(c.kind==='inputlot.relocate'){
+  const lot=lots.find(x=>x.id===c.entityId&&x.farmId===c.farmId&&x.inputId===item.id),origin=lot&&lotLocation(s,lot);
+  if(!lot||p.date<lot.received||p.quantity!==lot.remaining||p.quantity>item.quantity||!label(p.destination)||p.confirm!==true||p.origin!==origin||(origin!==null&&origin.toUpperCase()===p.destination.trim().toUpperCase()))return no('INVALID_LOT_RELOCATION');
+  const movement={id:c.id,farmId:c.farmId,inputId:item.id,lotId:lot.id,type:'relocation',quantity:p.quantity,unit:item.unit,date:p.date,reference:p.reference.trim(),origin,destination:p.destination.trim()};
+  return {ok:true,state:{...s,inputs:s.inputs.map(x=>x.id===item.id?{...x,version:x.version+1}:x),inputLotMoves:[...moves,movement],outbox:[...s.outbox,{id:c.id,command:JSON.parse(JSON.stringify(c)),state:'local_only'}]}};
+ }
  let nextLots,quantity,lotId,cycleId=null,supplier=null,type;
  if(c.kind==='inputlot.receive'){
   if(!label(p.code)||!label(p.supplier)||!day(p.expiry)||p.expiry<p.date||lots.some(x=>x.id===c.entityId||x.farmId===c.farmId&&x.inputId===item.id&&x.code.toUpperCase()===p.code.trim().toUpperCase())||!Number.isSafeInteger(item.quantity+p.quantity))return no('INVALID_LOT_RECEIPT');

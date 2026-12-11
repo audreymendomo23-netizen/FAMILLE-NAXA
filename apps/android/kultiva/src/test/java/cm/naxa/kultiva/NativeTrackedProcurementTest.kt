@@ -11,5 +11,11 @@ class NativeTrackedProcurementTest{
   val a=FarmCommand("a","procurement.allocate","f","a",plotId="p",lotId="r",buyerAlias="m",date="2026-12-03",reference="A",studioValue=200,expectedVersion=2)
   assertNull(Agriculture.apply(s,a.copy(date="2026-12-06")).state);add(a)
   assertEquals(200L,s.nativeInputLots.first().remaining);assertEquals(200L,s.nativeInputs.first().quantity);assertEquals(90L,NativeLedger.distributionSources(s,"f").first().amountXaf)
+  val move=FarmCommand("move","inputlot.relocate","f","r",plotId="i",name="Magasin A",date="2026-12-04",reference="MOVE",studioValue=200,structure="confirmed",expectedVersion=3)
+  val lots=s.nativeInputLots;val movements=s.nativeInputMoves;val value=NativeStockValue.calculate(s,"f").remainingXaf
+  assertNull(Agriculture.apply(s,move.copy(studioValue=199)).state);assertNull(Agriculture.apply(s,move.copy(buyerAlias="Autre")).state);assertNull(Agriculture.apply(s,move.copy(structure="")).state);assertNull(Agriculture.apply(s,move.copy(farmId="g")).state)
+  add(move);assertEquals(lots,s.nativeInputLots);assertEquals(movements,s.nativeInputMoves);assertEquals(200L,s.nativeInputs.first().quantity);assertEquals("Magasin A",NativeInputLots.location(s,s.nativeInputLots.first()));assertEquals(value,NativeStockValue.calculate(s,"f").remainingXaf);assertEquals(listOf(LocalStockLocationValue("Magasin A","90",1)),NativeStockValue.calculate(s,"f").byLocation);assertTrue(Agriculture.apply(s,move).duplicate)
+  assertNull(Agriculture.apply(s,move.copy(id="stale")).state)
+  add(move.copy(id="move2",expectedVersion=4,buyerAlias="Magasin A",name="Magasin B",date="2026-12-05",reference="MOVE2"));assertEquals("Magasin B",NativeInputLots.location(s,s.nativeInputLots.first()));assertEquals("90",NativeStockValue.calculate(s,"f").remainingXaf)
  }
 }

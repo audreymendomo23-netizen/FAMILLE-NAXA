@@ -31,7 +31,8 @@ import java.util.Locale
   }
   val value=NativeStockValue.calculate(s,farmId)
   Text("Valeur directe résiduelle des lots d’achat : "+value.remainingXaf+" FCFA")
-  value.lots.forEach{Text(it.reference+" · "+it.remaining+" g · "+it.remainingXaf+" FCFA")}
+  value.lots.forEach{Text(it.reference+" · "+it.remaining+" g · "+it.remainingXaf+" FCFA · "+(it.location?:"emplacement non renseigné"))}
+  value.byLocation.forEach{Text("Emplacement "+(it.location?:"non renseigné")+" · valeur directe "+it.remainingXaf+" FCFA · "+it.lotCount+" lots valorisés")}
   if(value.unknownLots>0||value.untrackedItems>0)Text("Valeur inconnue : "+value.unknownLots+" lots sans coût et "+value.untrackedItems+" articles non entièrement tracés.")
   if(value.invalidLots>0)Text("Lots à rapprocher, exclus : "+value.invalidLots)
   Text("Coûts indirects exclus ; inventaire comptable complet non certifié.")
