@@ -12,6 +12,7 @@ on:
       - 'apps/web/campus237/src/parent-access.mjs'
       - 'packages/core-web/src/operations/duo-identity-postgres.mjs'
       - 'tests/campus-books-postgres.test.mjs'
+      - 'tests/campus-books-restore.sh'
 permissions:
   contents: read
 jobs:
@@ -41,6 +42,20 @@ jobs:
         with:
           node-version: '22'
       - run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Simulate explicit API default grants in disposable database
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE anon NOLOGIN;
+          CREATE ROLE authenticated NOLOGIN;
+          CREATE ROLE service_role NOLOGIN BYPASSRLS;
+          ALTER DEFAULT PRIVILEGES GRANT ALL ON TABLES TO anon,authenticated,service_role;
+          ALTER DEFAULT PRIVILEGES GRANT EXECUTE ON FUNCTIONS TO anon,authenticated,service_role;
+          ALTER DEFAULT PRIVILEGES GRANT USAGE ON SCHEMAS TO anon,authenticated,service_role;
+          SQL
       - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/drafts/campus_books_industrial_candidate.sql
       - run: npm install --prefix "$RUNNER_TEMP/books-tests" --no-save --ignore-scripts pg@8.16.3
       - run: NODE_PATH="$RUNNER_TEMP/books-tests/node_modules" node --test tests/campus-books-postgres.test.mjs
+      - name: Restore synthetic database and verify private data and RLS
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: bash tests/campus-books-restore.sh
