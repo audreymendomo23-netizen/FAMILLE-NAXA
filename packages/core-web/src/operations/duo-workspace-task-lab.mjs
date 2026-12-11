@@ -17,7 +17,9 @@ export function openDuoTaskLab({filename,resolveSource,resolveStaff,resolveCompl
  const read=(s,id)=>{const x=db.prepare('SELECT body FROM tasks WHERE app=? AND org=? AND site=? AND id=?').get(...key(s),id);return x?JSON.parse(x.body):null};
  const all=s=>db.prepare('SELECT body FROM tasks WHERE app=? AND org=? AND site=? ORDER BY id').all(...key(s)).map(x=>JSON.parse(x.body));
  const project=t=>({id:t.id,kind:t.kind,state:t.state,version:t.version,assigneeId:t.assigneeId,dueAt:t.dueAt});
- const visible=(s,a)=>all(s).filter(t=>kindOK(s,a,t.kind)||t.assigneeId===a.id&&kinds[s.appId][t.kind].includes(a.role));
+ const activeStaff=(s,a)=>{const staff=resolveStaff(s,a.id);return same(s,staff)&&staff.verified===true&&staff.active===true&&staff.id===a.id&&staff.role===a.role};
+ const owns=(s,a,t)=>t.assigneeId===a.id&&kinds[s.appId][t.kind].includes(a.role)&&activeStaff(s,a);
+ const visible=(s,a)=>all(s).filter(t=>kindOK(s,a,t.kind)||owns(s,a,t));
  const summarize=(rows,now)=>({total:rows.length,open:rows.filter(t=>t.state==='open').length,assigned:rows.filter(t=>t.state==='assigned').length,inProgress:rows.filter(t=>t.state==='in_progress').length,completed:rows.filter(t=>t.state==='completed').length,overdue:rows.filter(t=>t.state!=='completed'&&t.dueAt<=now).length});
  return {
  ingest({scope:s,sourceId,taskId,actor}={}){
@@ -28,7 +30,7 @@ export function openDuoTaskLab({filename,resolveSource,resolveStaff,resolveCompl
  },
  transition({scope:s,actor,taskId,event}={}){
   if(!actorOK(s,actor)||!uuid(taskId)||!uuid(event?.id)||!Number.isSafeInteger(event.expectedVersion)||!['assign','start','complete'].includes(event.action))return deny('SCOPE');
-  return atomic(()=>{const t=read(s,taskId);if(!t)return deny('TASK');const isLead=kindOK(s,actor,t.kind),own=t.assigneeId===actor.id&&kinds[s.appId][t.kind].includes(actor.role);if(event.action==='assign'?!isLead:!own)return deny('PERMISSION');
+  return atomic(()=>{const t=read(s,taskId);if(!t)return deny('TASK');const isLead=kindOK(s,actor,t.kind),own=owns(s,actor,t);if(event.action==='assign'?!isLead:!own)return deny('PERMISSION');
    const h=digest([actor.id,taskId,event.action,event.expectedVersion,event.assigneeId??null,event.evidenceId??null]);const prior=db.prepare('SELECT digest,body FROM events WHERE app=? AND org=? AND site=? AND id=?').get(...key(s),event.id);if(prior)return prior.digest===h?{...JSON.parse(prior.body),replayed:true}:deny('EVENT_COLLISION');
    if(t.version!==event.expectedVersion||t.version>=Number.MAX_SAFE_INTEGER)return deny('VERSION');
    const next={...t,version:t.version+1};
@@ -37,7 +39,7 @@ export function openDuoTaskLab({filename,resolveSource,resolveStaff,resolveCompl
    if(event.action==='complete'){if(t.state!=='in_progress'||!uuid(event.evidenceId))return deny('STATE');const proof=resolveCompletion(s,event.evidenceId);if(!same(s,proof)||proof.verified!==true||proof.id!==event.evidenceId||proof.taskId!==taskId||proof.sourceId!==t.sourceId||proof.state!=='completed')return deny('EVIDENCE');next.state='completed'}
    db.prepare('UPDATE tasks SET body=? WHERE app=? AND org=? AND site=? AND id=?').run(JSON.stringify(next),...key(s),taskId);const result={status:'committed',task:project(next)};db.prepare('INSERT INTO events VALUES(?,?,?,?,?,?)').run(...key(s),event.id,h,JSON.stringify(result));return result});
  },
- dashboard({scope:s,actor}={}){if(!actorOK(s,actor))return deny('SCOPE');const rows=visible(s,actor);return {status:'available',metrics:summarize(rows,clock()),tasks:rows.map(project)}},
+ dashboard({scope:s,actor}={}){if(!actorOK(s,actor)||(!lead(s,actor)&&!activeStaff(s,actor)))return deny('SCOPE');const rows=visible(s,actor);return {status:'available',metrics:summarize(rows,clock()),tasks:rows.map(project)}},
  queueReminders({scope:s,actor}={}){if(!lead(s,actor))return deny('SCOPE');return atomic(()=>{let queued=0;const now=clock();for(const t of all(s)){if(!kindOK(s,actor,t.kind)||!t.assigneeId||t.state==='completed'||t.dueAt>now)continue;const staff=resolveStaff(s,t.assigneeId);if(!same(s,staff)||staff.verified!==true||staff.active!==true||staff.id!==t.assigneeId||!kinds[s.appId][t.kind].includes(staff.role))continue;const notice={taskId:t.id,recipientId:t.assigneeId,kind:'overdue',status:'queued',deliveryConfirmed:false};queued+=db.prepare('INSERT OR IGNORE INTO reminders VALUES(?,?,?,?,?,?,?)').run(...key(s),t.id,t.version,'overdue',JSON.stringify(notice)).changes}return {status:'committed',queued,deliveryConfirmed:false}})},
  prepareBriefing({scope:s,actor,businessDate,slot}={}){if(!lead(s,actor)||actor.role==='academic_supervisor'||!date(businessDate)||!['morning','evening'].includes(slot))return deny('SCOPE');return atomic(()=>{const now=clock();const prior=db.prepare('SELECT body FROM briefings WHERE app=? AND org=? AND site=? AND day=? AND slot=?').get(...key(s),businessDate,slot);if(prior)return {status:'committed',report:JSON.parse(prior.body),replayed:true};const report={businessDate,slot,asOf:now,metrics:summarize(all(s),now),deliveryConfirmed:false};db.prepare('INSERT INTO briefings VALUES(?,?,?,?,?,?)').run(...key(s),businessDate,slot,JSON.stringify(report));return {status:'committed',report}})},
  close(){db.close()}
