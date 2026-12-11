@@ -3,7 +3,7 @@
 // The qualified synchronous domain engine still checks every authorization and transition.
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
 const prefix='SELECT school_id,kind,record_id,recipient,digest,body FROM campus_books_candidate.ledger WHERE ';
-export const targetedBookActions=new Set(['publish','withdraw','propose','transition','subscribe','unsubscribe','sendMessage','conversation','reportExchange','reviewExchangeReport','stagePhoto','photosForOffer','photoContent','removePhoto','reviewPhoto','moderationPhotoContent','mine','alerts','moderationQueue','networkHoldQueue','reviewNetworkHold']);
+export const targetedBookActions=new Set(['publish','withdraw','propose','transition','subscribe','unsubscribe','sendMessage','conversation','reportExchange','reviewExchangeReport','stagePhoto','photosForOffer','photoContent','removePhoto','reviewPhoto','moderationPhotoContent','mine','alerts','moderationQueue','networkHoldQueue','reviewNetworkHold','meeting','planMeeting','offerModeration','reportOffer','offerReviewQueue','reviewOfferReport','appealOffer','reviewOfferAppeal']);
 export async function loadBookDependencies(db,{action,args,schoolId:s,actorId:u,allowed}){
  const result=new Map(),scope=new Set(allowed);
  const add=rows=>{for(const x of rows){if(!scope.has(x.school_id))throw Error('DEPENDENCY_SCOPE');result.set(JSON.stringify([x.school_id,x.kind,x.record_id,x.recipient]),x)}if(result.size>50000)throw Error('DEPENDENCY_LIMIT');return rows};
@@ -48,6 +48,18 @@ export async function loadBookDependencies(db,{action,args,schoolId:s,actorId:u,
   const rows=await query("school_id=$1 AND kind='notices' AND recipient=$2 ORDER BY record_id",[s,u],500);
   for(const row of rows){const n=JSON.parse(row.body);if(n.watchId){await exact(s,'watches',n.watchId);await exact(n.offerSchoolId,'offers',n.offerId)}}break;
  }
+ case 'meeting':case 'planMeeting':
+  await exact(k,'exchanges',args.exchangeId);await related(k,'reports','exchangeId',args.exchangeId);if(action==='planMeeting')await exact(k,'events',args.eventId);break;
+ case 'offerModeration':case 'appealOffer':case 'reportOffer':
+  await exact(s,'offers',args.offerId);if(action==='appealOffer')await exact(s,'events',args.eventId);
+  if(action==='reportOffer'){await exact(s,'reports',args.reportId);await related(s,'reports','offerId',args.offerId)}break;
+ case 'offerReviewQueue':{
+  const list=await query("school_id=$1 AND kind='reports' AND body::jsonb ? 'offerId' AND body::jsonb->>'state'='pending'",[s]);
+  for(const row of list)await exact(s,'offers',JSON.parse(row.body).offerId);
+  await query("school_id=$1 AND kind='offers' AND body::jsonb->>'state'='suspended' AND body::jsonb->'moderation'->>'appeal'='pending'",[s]);break;
+ }
+ case 'reviewOfferReport':{const v=await exact(s,'reports',args.reportId);if(v)await exact(s,'offers',v.offerId);break}
+ case 'reviewOfferAppeal':{const o=await exact(s,'offers',args.offerId);if(o&&args.outcome==='restored'){await watchesFor(o.yearId);await matchNotices(s,o.id)}break}
  case 'networkHoldQueue':
   await query("school_id=$1 AND kind='exchanges' AND body::jsonb->>'state' IN ('proposed','accepted')",[s]);
   await query("school_id=$1 AND kind='offers' AND body::jsonb->>'state'='reserved'",[s]);break;
@@ -55,7 +67,7 @@ export async function loadBookDependencies(db,{action,args,schoolId:s,actorId:u,
   if(['offers','exchanges'].includes(args.kind))await exact(s,args.kind,args.referenceId);
   await exact(s,'events',args.eventId);break;
  case 'moderationQueue':{
-  const reports=await query("school_id=$1 AND kind='reports' AND body::jsonb->>'state'='pending' ORDER BY record_id",[s]);
+  const reports=await query("school_id=$1 AND kind='reports' AND body::jsonb ? 'exchangeId' AND body::jsonb->>'state'='pending' ORDER BY record_id",[s]);
   for(const row of reports){const v=JSON.parse(row.body);await exact(s,'exchanges',v.exchangeId);await exact(s,'messages',v.messageId)}
   await query("school_id=$1 AND kind='photos' AND body::jsonb->>'state'='pending' AND body::jsonb->>'ownerId'<>$2 ORDER BY record_id",[s,u]);break;
  }
